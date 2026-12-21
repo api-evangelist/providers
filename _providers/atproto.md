@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.9
-  scored_at: '2026-12-12'
+  score: 45.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -388,7 +392,7 @@ plans:
 - name: AT Protocol Plans Pricing
   plan_count: 3
   slug: atproto-plans-pricing
-random_paper: 21
+random_paper: 17
 rate_limits:
 - limit_count: 17
   name: AT Protocol Rate Limits
@@ -419,14 +423,14 @@ rules:
   slug: atproto-rules
 score:
   band: thin
-  composite: 38.9
+  composite: 39.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -434,9 +438,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.28
+    base: 40.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.92
+    uncapped: 39.19
   coverage:
     artifact_dirs: 31
     catalog_earned: 72.0
@@ -444,11 +448,11 @@ score:
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.5
+  delta: 0.3
   facets:
     access_clarity: 6.4
     contract_governance: 31.8
-    contract_quality: 70.7
+    contract_quality: 70.8
     developer_ergonomics: 39.0
     discoverability: 66.1
     operational_transparency: 23.8
@@ -458,7 +462,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.4
+  previous_composite: 38.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -474,9 +478,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

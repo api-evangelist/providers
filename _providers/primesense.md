@@ -26,22 +26,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 0
 common:
@@ -50,7 +54,7 @@ common:
   type: IssueTracker
   url: https://github.com/PrimeSense/Sensor/issues
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/PrimeSense/Sensor/blob/master/LICENSE
 - group: build
@@ -80,7 +84,7 @@ name: Primesense
 nav: Providers
 network: true
 overview: Primesense is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, 3D Sensing, Depth Camera, Computer Vision, and Middleware.
-random_paper: 19
+random_paper: 3
 score:
   band: minimal
   composite: 0.0
@@ -124,8 +128,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

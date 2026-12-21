@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.2
-  scored_at: '2026-12-12'
+  score: 54.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 164
   human_in_the_loop: 0
@@ -1139,7 +1143,7 @@ common:
   url: https://docs.ashbyhq.com/initial-setup-and-migrations
 - group: other
   href: https://artifacts.apis.io/ashby/capabilities/ashby-capability-edges.yml
-  title: ''
+  title: Ashby Business Capability Map
   type: CapabilityMap
   url: capabilities/ashby-capability-edges.yml
 - group: agent
@@ -1238,6 +1242,10 @@ common:
   title: ''
   type: FinOps
   url: finops/ashby-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.ashbyhq.com/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -1306,7 +1314,7 @@ overview: 'Ashby publishes 2 API contracts, indexed on the [APIs.io](https://api
   The Ashby catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Ashby''s developer surface includes getting-started guide, authentication, documentation, API reference, pricing, engineering blog, support, and 42 more developer resources.'
+  Ashby''s developer surface includes getting-started guide, authentication, documentation, API reference, pricing, engineering blog, support, and 43 more developer resources.'
 plans:
 - name: Ashby Plans Pricing
   plan_count: 5
@@ -1314,7 +1322,7 @@ plans:
 - name: Ashby Price Estimates
   plan_count: 0
   slug: ashby-price-estimates
-random_paper: 3
+random_paper: 15
 rate_limits:
 - limit_count: 2
   name: Ashby Rate Limits
@@ -1334,14 +1342,14 @@ rules:
   slug: ashby-rules
 score:
   band: strong
-  composite: 65.8
+  composite: 66.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.65
+      contribution: 3.8
       facet: regulatory
       mean: 18.8
-      score: 43.1
+      score: 44.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1349,9 +1357,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.88
+    base: 63.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.82
+    uncapped: 66.22
   coverage:
     artifact_dirs: 39
     catalog_earned: 55.8
@@ -1359,15 +1367,15 @@ score:
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 13.2
+  delta: 0.4
   facets:
     access_clarity: 93.6
     contract_governance: 35.6
-    contract_quality: 58.9
+    contract_quality: 59.9
     developer_ergonomics: 55.2
     discoverability: 70.0
     operational_transparency: 54.8
-  previous_composite: 52.6
+  previous_composite: 65.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1389,10 +1397,10 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 43.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 44.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

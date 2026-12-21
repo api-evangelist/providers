@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -62,26 +66,90 @@ apis:
   baseurl_source: declared
   description: The Auth API from Athelas — 1 operation(s) for auth.
   name: Athelas Auth API
+  phrasing_intents:
+  - id: login
+    intent: Log in to the Athelas API
+    question: How do I get a bearer token to call the Athelas API?
+  phrasing_ops: 1
   slug: athelas-auth-api
 - baseURL: https://api.athelas.com/enterprise/v1
   baseurl_source: declared
   description: The Patients API from Athelas — 8 operation(s) for patients.
   name: Athelas Patients API
+  phrasing_intents:
+  - id: create
+    intent: Create a RPM patient
+    question: How do I enroll a patient in remote RPM with the right devices?
+  - id: edit
+    intent: Update a RPM patient's details
+    question: Can I change an RPM patient's device preferences after they are enrolled?
+  - id: activate-1
+    intent: Activate a patient
+    question: How do I activate a patient so they start receiving messages?
+  - id: deactivate
+    intent: Deactivate a patient
+    question: How do I stop messages going to a patient?
+  - id: get
+    intent: Get a patient's profile
+    question: What are the details of a patient, like their address and insurance?
+  - id: view-test-results
+    intent: View a patient's test results
+    question: What blood pressure and weight readings has a patient sent?
+  - id: verify-address
+    intent: Verify a patient's address
+    question: How do I confirm a patient's address is deliverable?
+  - id: address-verified
+    intent: Check whether a patient's address was verified
+    question: Has the address verification I queued for a patient succeeded?
+  phrasing_ops: 8
   slug: athelas-patients-api
 - baseURL: https://api.athelas.com/enterprise/v1
   baseurl_source: declared
   description: The Prescribers API from Athelas — 3 operation(s) for prescribers.
   name: Athelas Prescribers API
+  phrasing_intents:
+  - id: create-2
+    intent: Create a prescriber
+    question: How do I add a doctor as a prescriber for a patient?
+  - id: update-1
+    intent: Update a prescriber
+    question: How do I change a prescriber's NPI number?
+  - id: get-2
+    intent: Get a prescriber
+    question: What NPI and title does a given prescriber have?
+  phrasing_ops: 3
   slug: athelas-prescribers-api
 - baseURL: https://api.athelas.com/enterprise/v1
   baseurl_source: declared
   description: The Sites API from Athelas — 5 operation(s) for sites.
   name: Athelas Sites API
+  phrasing_intents:
+  - id: create-1
+    intent: Create a site
+    question: How do I create a new site for a group of patients?
+  - id: edit-1
+    intent: Update a site
+    question: How do I change a site's address or name?
+  - id: get-1
+    intent: Get a site
+    question: What address and status does a site have?
+  - id: get-patients
+    intent: List a site's patients
+    question: Which patients are assigned to a site?
+  - id: get-prescribers
+    intent: List a site's prescribers
+    question: Which prescribers are linked to a site?
+  phrasing_ops: 5
   slug: athelas-sites-api
 - baseURL: https://api.athelas.com/enterprise/v1
   baseurl_source: declared
   description: The Test Types API from Athelas — 1 operation(s) for test types.
   name: Athelas Test Types API
+  phrasing_intents:
+  - id: queue-rpm-device-for-shipping
+    intent: Queue an RPM device for shipment
+    question: How do I ship a remote patient monitoring device to a patient?
+  phrasing_ops: 1
   slug: athelas-test-types-api
 artifact_total: 19
 asyncapis:
@@ -111,7 +179,7 @@ common:
   url: https://www.postman.com/kinlaneapi/athelas/overview
 - group: other
   href: https://artifacts.apis.io/athelas/capabilities/athelas-capability-edges.yml
-  title: ''
+  title: Athelas Business Capability Map
   type: CapabilityMap
   url: capabilities/athelas-capability-edges.yml
 - group: company
@@ -283,7 +351,7 @@ overview: 'Athelas publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   Athelas'' developer surface includes documentation, API reference, getting-started guide, authentication, changelog, sandbox, engineering blog, and 28 more developer resources.'
-random_paper: 10
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -303,15 +371,15 @@ scopes:
   slug: athelas-scopes
   summary_line: 31 scopes · authorizationCode/clientCredentials
 score:
-  band: strong
-  composite: 54.4
+  band: developing
+  composite: 53.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 5.25
+      contribution: 4.07
       facet: regulatory
       mean: 12.1
-      score: 47.1
+      score: 39.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -321,7 +389,7 @@ score:
       weight: 0.1
     base: 49.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.42
+    uncapped: 53.24
   coverage:
     artifact_dirs: 36
     catalog_earned: 41.5
@@ -329,7 +397,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -1.2
   facets:
     access_clarity: 29.8
     contract_governance: 31.8
@@ -337,7 +405,7 @@ score:
     developer_ergonomics: 65.7
     discoverability: 73.2
     operational_transparency: 35.7
-  previous_composite: 54.7
+  previous_composite: 54.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -352,14 +420,16 @@ score:
     applies: true
     jurisdictions:
     - jurisdiction: US
+      standard: us-core
+    - jurisdiction: US
       standard: uscdi
     jurisdictions_satisfied: 1
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 47.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 39.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

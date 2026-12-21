@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -145,11 +149,11 @@ common:
   type: YouTube
   url: https://www.youtube.com/user/legalzoom
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/legalzoom/claude-plugins
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/legalzoom/tsindex
 created: '2026-05-25'
@@ -169,21 +173,21 @@ overview: 'LegalZoom is profiled on the [APIs.io](https://apis.io/) network. Tag
 
 
   LegalZoom''s developer surface includes pricing, engineering blog, GitHub presence, YouTube channel, and 22 more developer resources.'
-random_paper: 18
+random_paper: 10
 score:
-  band: minimal
-  composite: 10.8
+  band: emerging
+  composite: 11.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.51
+      contribution: -0.01
       facet: regulatory
       mean: 13.2
-      score: 9.8
+      score: 13.1
       weight: 0.15
     base: 11.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.77
+    uncapped: 11.26
   coverage:
     artifact_dirs: 7
     catalog_earned: 27.0
@@ -191,7 +195,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.5
   facets:
     access_clarity: 8.5
     contract_governance: 0.0
@@ -199,7 +203,7 @@ score:
     developer_ergonomics: 8.6
     discoverability: 60.0
     operational_transparency: 14.3
-  previous_composite: 9.5
+  previous_composite: 10.8
   provenance:
     mcp: first-party
   regulatory:
@@ -207,9 +211,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

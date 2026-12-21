@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 67
   human_in_the_loop: 8
@@ -896,7 +900,7 @@ common:
   url: https://www.ibm.com/
 - group: other
   href: https://artifacts.apis.io/websphere/capabilities/websphere-capability-edges.yml
-  title: ''
+  title: IBM WebSphere Business Capability Map
   type: CapabilityMap
   url: capabilities/websphere-capability-edges.yml
 - group: agent
@@ -925,47 +929,47 @@ common:
   url: https://www.postman.com/kinlaneapi/ibm-websphere/overview
 - group: design
   href: https://artifacts.apis.io/websphere/arazzo/websphere-application-deploy-workflow.yml
-  title: ''
+  title: WebSphere Deploy and Start Application
   type: Arazzo
   url: arazzo/websphere-application-deploy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/websphere/arazzo/websphere-cluster-restart-workflow.yml
-  title: ''
+  title: WebSphere Cluster Controlled Restart
   type: Arazzo
   url: arazzo/websphere-cluster-restart-workflow.yml
 - group: design
   href: https://artifacts.apis.io/websphere/arazzo/websphere-collective-member-recovery-workflow.yml
-  title: ''
+  title: Liberty Collective Member Recovery
   type: Arazzo
   url: arazzo/websphere-collective-member-recovery-workflow.yml
 - group: design
   href: https://artifacts.apis.io/websphere/arazzo/websphere-datasource-connectivity-check-workflow.yml
-  title: ''
+  title: WebSphere Data Source Connectivity Check
   type: Arazzo
   url: arazzo/websphere-datasource-connectivity-check-workflow.yml
 - group: design
   href: https://artifacts.apis.io/websphere/arazzo/websphere-liberty-app-restart-diagnostic-workflow.yml
-  title: ''
+  title: Liberty Application Restart with Diagnostics
   type: Arazzo
   url: arazzo/websphere-liberty-app-restart-diagnostic-workflow.yml
 - group: design
   href: https://artifacts.apis.io/websphere/arazzo/websphere-liberty-config-update-workflow.yml
-  title: ''
+  title: Liberty Server Configuration Update
   type: Arazzo
   url: arazzo/websphere-liberty-config-update-workflow.yml
 - group: design
   href: https://artifacts.apis.io/websphere/arazzo/websphere-mq-send-and-verify-workflow.yml
-  title: ''
+  title: IBM MQ Send Message and Verify Depth
   type: Arazzo
   url: arazzo/websphere-mq-send-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/websphere/arazzo/websphere-server-restart-workflow.yml
-  title: ''
+  title: WebSphere Server Controlled Restart
   type: Arazzo
   url: arazzo/websphere-server-restart-workflow.yml
 - group: design
   href: https://artifacts.apis.io/websphere/arazzo/websphere-vulnerability-remediation-workflow.yml
-  title: ''
+  title: WebSphere Automation Vulnerability Remediation
   type: Arazzo
   url: arazzo/websphere-vulnerability-remediation-workflow.yml
 - group: start
@@ -2283,7 +2287,7 @@ plans:
 - name: IBM WebSphere Plans Pricing
   plan_count: 1
   slug: websphere-plans-pricing
-random_paper: 13
+random_paper: 5
 rate_limits:
 - limit_count: 1
   name: IBM WebSphere Rate Limits
@@ -2314,14 +2318,14 @@ rules:
   slug: websphere-spectral-rules
 score:
   band: strong
-  composite: 61.3
+  composite: 61.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -2331,7 +2335,7 @@ score:
       weight: 0.1
     base: 59.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.35
+    uncapped: 61.59
   coverage:
     artifact_dirs: 32
     catalog_earned: 64.5
@@ -2339,7 +2343,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.3
   facets:
     access_clarity: 74.5
     contract_governance: 13.6
@@ -2353,7 +2357,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 61.7
+  previous_composite: 61.3
   provenance:
     agentic_access: derived
     contracts:
@@ -2366,9 +2370,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

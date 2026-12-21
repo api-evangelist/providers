@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 42.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1098
   human_in_the_loop: 0
@@ -59,11 +63,63 @@ apis:
   baseurl_source: declared
   description: The Account API from Pipeliner CRM — 68 operation(s) for account.
   name: Pipeliner CRM Account API
+  phrasing_intents:
+  - id: Accounts.get
+    intent: Get an account
+    question: How do I look up one account by its ID?
+  - id: Accounts.delete
+    intent: Delete an account
+    question: How do I permanently remove an account?
+  - id: Accounts.update
+    intent: Update an account
+    question: How do I change an account's address or phone number?
+  - id: Accounts.list
+    intent: List accounts
+    question: Which accounts exist in the system?
+  - id: Accounts.create
+    intent: Create an account
+    question: How do I create a new account for a customer?
+  - id: Accounts.merge
+    intent: Merge accounts into one
+    question: Can I combine duplicate accounts into a single master account?
+  - id: Accounts.batch_delete
+    intent: Delete a batch of accounts by id
+    question: Can I delete a whole list of accounts in one request?
+  - id: Accounts.batch_create_or_update
+    intent: Create or update many accounts in one call
+    question: Can I create or update a batch of accounts in a single request?
+  phrasing_ops: 107
   slug: pipeliner-account-api
 - baseURL: https://us-east.api.pipelinersales.com/api/v100/rest/spaces/{space_id}
   baseurl_source: declared
   description: The Activity API from Pipeliner CRM — 79 operation(s) for activity.
   name: Pipeliner CRM Activity API
+  phrasing_intents:
+  - id: Activities.get
+    intent: Get an activity
+    question: How do I look up one activity by its ID?
+  - id: Activities.list
+    intent: List activities
+    question: What activities are defined in the activities entity?
+  - id: ActivityComments.get
+    intent: Get an activity comment
+    question: How do I read a single comment on an activity?
+  - id: ActivityComments.delete
+    intent: Delete an activity comment
+    question: How do I remove a comment left on an activity?
+  - id: ActivityComments.update
+    intent: Edit an activity comment
+    question: How do I change the text of an existing activity comment?
+  - id: ActivityComments.list
+    intent: List activity comments
+    question: What comments have been left on activities?
+  - id: ActivityComments.create
+    intent: Add a comment to an activity
+    question: How do I add a comment to an activity?
+  - id: ActivityComments.batch_delete
+    intent: Bulk delete activity comments
+    question: Can I remove many activity comments in one call by passing a list of IDs?
+  phrasing_ops: 124
   slug: pipeliner-activity-api
 - baseURL: https://us-east.api.pipelinersales.com/api/v100/rest/spaces/{space_id}
   baseurl_source: declared
@@ -206,6 +262,32 @@ apis:
   baseurl_source: declared
   description: The Contact API from Pipeliner CRM — 83 operation(s) for contact.
   name: Pipeliner CRM Contact API
+  phrasing_intents:
+  - id: Contacts.get
+    intent: Get one contact
+    question: What fields are on a single contact?
+  - id: Contacts.delete
+    intent: Delete a contact
+    question: How do I permanently remove a contact?
+  - id: Contacts.update
+    intent: Update a contact
+    question: How do I change a contact's email or phone number?
+  - id: Contacts.list
+    intent: List contacts
+    question: Which contacts are in my account?
+  - id: Contacts.create
+    intent: Create a contact
+    question: How do I add a new contact?
+  - id: Contacts.merge
+    intent: Merge contacts into one
+    question: How do I combine duplicate contacts into a master record?
+  - id: Contacts.batch_delete
+    intent: Delete many contacts at once
+    question: Can I delete a list of contacts in a single request?
+  - id: Contacts.batch_create_or_update
+    intent: Create or update contacts in bulk
+    question: How do I upsert a batch of contacts?
+  phrasing_ops: 131
   slug: pipeliner-contact-api
 - baseURL: https://us-east.api.pipelinersales.com/api/v100/rest/spaces/{space_id}
   baseurl_source: declared
@@ -273,6 +355,32 @@ apis:
   baseurl_source: declared
   description: The Custom Entity API from Pipeliner CRM — 17 operation(s) for custom entity.
   name: Pipeliner CRM Custom Entity API
+  phrasing_intents:
+  - id: '{custom_entity_api_name}.get'
+    intent: Get a custom entity record by id
+    question: Can I fetch a single record of one of my custom entities by its id?
+  - id: '{custom_entity_api_name}.delete'
+    intent: Delete a custom entity record
+    question: How do I remove one record from a custom entity?
+  - id: '{custom_entity_api_name}.update'
+    intent: Update a custom entity record
+    question: How do I change the owner of a custom entity record?
+  - id: '{custom_entity_api_name}.list'
+    intent: List records of a custom entity
+    question: Which records exist in one of my custom entities?
+  - id: '{custom_entity_api_name}.create'
+    intent: Create a custom entity record
+    question: How do I add a new record to a custom entity?
+  - id: '{custom_entity_api_name}.batch_delete'
+    intent: Delete many custom entity records at once
+    question: Can I delete several custom entity records in one request?
+  - id: '{custom_entity_api_name}.batch_create_or_update'
+    intent: Create or update many custom entity records
+    question: How do I create and update many custom entity records in a single call?
+  - id: '{custom_entity_api_name}.batch_restore'
+    intent: Restore deleted custom entity records
+    question: How do I undelete records of a custom entity?
+  phrasing_ops: 26
   slug: pipeliner-custom-entity-api
 - baseURL: https://us-east.api.pipelinersales.com/api/v100/rest/spaces/{space_id}
   baseurl_source: declared
@@ -601,6 +709,32 @@ apis:
   baseurl_source: declared
   description: The Lead & Opportunity API from Pipeliner CRM — 104 operation(s) for lead & opportunity.
   name: Pipeliner CRM Lead & Opportunity API
+  phrasing_intents:
+  - id: Leads.get
+    intent: Get a lead
+    question: How do I look up one lead by its ID?
+  - id: Leads.delete
+    intent: Delete a lead
+    question: How do I delete a lead?
+  - id: Leads.update
+    intent: Update a lead
+    question: How do I change a lead's owner or ranking?
+  - id: Leads.list
+    intent: List leads
+    question: Which leads are in my pipeline?
+  - id: Leads.create
+    intent: Create a lead
+    question: How do I create a new lead from a contact form?
+  - id: Leads.batch_delete
+    intent: Delete several leads at once
+    question: How do I remove a batch of leads in one call?
+  - id: Leads.batch_create_or_update
+    intent: Create or update leads in bulk
+    question: How do I upsert many leads in a single request?
+  - id: Leads.batch_restore
+    intent: Restore deleted leads
+    question: How do I bring back leads I deleted by mistake?
+  phrasing_ops: 164
   slug: pipeliner-lead-opportunity-api
 - baseURL: https://us-east.api.pipelinersales.com/api/v100/rest/spaces/{space_id}
   baseurl_source: declared
@@ -1447,7 +1581,7 @@ common:
   url: plans/pipeliner-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/pipeliner/capabilities/pipeliner-capability-edges.yml
-  title: ''
+  title: Pipeliner CRM Business Capability Map
   type: CapabilityMap
   url: capabilities/pipeliner-capability-edges.yml
 - group: agent
@@ -1860,7 +1994,7 @@ plans:
 - name: Pipeliner CRM Price Estimates
   plan_count: 0
   slug: pipeliner-price-estimates
-random_paper: 16
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -1876,14 +2010,14 @@ rules:
   slug: pipeliner-rules
 score:
   band: strong
-  composite: 59.7
+  composite: 59.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -1893,7 +2027,7 @@ score:
       weight: 0.1
     base: 55.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.65
+    uncapped: 59.86
   coverage:
     artifact_dirs: 39
     catalog_earned: 75.8
@@ -1901,7 +2035,7 @@ score:
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: 0.2
   facets:
     access_clarity: 100.0
     contract_governance: 22.0
@@ -1909,7 +2043,7 @@ score:
     developer_ergonomics: 20.3
     discoverability: 69.6
     operational_transparency: 16.7
-  previous_composite: 67.4
+  previous_composite: 59.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1925,10 +2059,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

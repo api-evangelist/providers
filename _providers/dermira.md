@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Eli Lilly
   type: ParentCompany
   url: https://apis.io/providers/eli-lilly/
 created: '2026-07-17'
@@ -24,7 +24,7 @@ name: Dermira
 nav: Providers
 network: true
 overview: Dermira is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biopharmaceutical, Pharmaceuticals, Dermatology, and Healthcare.
-random_paper: 12
+random_paper: 20
 slug: dermira
 tags:
 - Company

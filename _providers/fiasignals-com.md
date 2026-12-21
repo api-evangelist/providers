@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -106,7 +110,7 @@ artifact_total: 26
 common:
 - group: other
   href: https://artifacts.apis.io/fiasignals-com/capabilities/fiasignals-com-capability-edges.yml
-  title: ''
+  title: Fia & Greed Business Capability Map
   type: CapabilityMap
   url: capabilities/fiasignals-com-capability-edges.yml
 - group: agent
@@ -255,10 +259,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.92
+      contribution: -1.98
       facet: regulatory
       mean: 20.6
-      score: 7.8
+      score: 7.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -268,7 +272,7 @@ score:
       weight: 0.1
     base: 25.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.92
+    uncapped: 22.86
   coverage:
     artifact_dirs: 19
     catalog_earned: 60.8
@@ -305,9 +309,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 7.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

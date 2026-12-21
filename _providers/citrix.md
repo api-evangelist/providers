@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 97
   human_in_the_loop: 0
@@ -369,7 +373,7 @@ common:
   url: finops/citrix-finops.yml
 - group: other
   href: https://artifacts.apis.io/citrix/capabilities/citrix-capability-edges.yml
-  title: ''
+  title: Citrix Business Capability Map
   type: CapabilityMap
   url: capabilities/citrix-capability-edges.yml
 - group: build
@@ -467,6 +471,10 @@ common:
   title: ''
   type: Spectral
   url: rules/citrix-rules.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.citrix.com/partners/
 created: '2024-01-01'
 description: Citrix is a global software company providing virtualization, networking, workspace, and digital experience products that allow organizations to deliver applications and desktops securely from data centers and clouds to any device. Citrix exposes its programmable surface through the Citrix Cloud platform and developer.citrix.com / developer-docs.citrix.com, with REST APIs spanning Virtual Apps and Desktops, DaaS, Workspace, Citrix Cloud, ADC (NetScaler) NITRO, Endpoint Management, Secure Private Access, and Analytics. Authentication uses OAuth 2.0 bearer tokens issued through Citrix Cloud customer-id-scoped credentials.
 finops:
@@ -634,7 +642,7 @@ overview: 'Citrix publishes 7 API contracts, indexed on the [APIs.io](https://ap
   The Citrix catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Citrix''s developer surface includes authentication, developer portal, getting-started guide, engineering blog, support, and 21 more developer resources.'
+  Citrix''s developer surface includes authentication, developer portal, getting-started guide, engineering blog, support, and 22 more developer resources.'
 plans:
 - name: Citrix Plans Pricing
   plan_count: 3
@@ -655,7 +663,7 @@ press:
 - date: ''
   title: Citrix Systems Archives - Software Strategies Blog
   url: http://softwarestrategiesblog.com/tag/citrix-systems/
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 3
   name: Citrix Rate Limits
@@ -686,14 +694,14 @@ rules:
   slug: citrix-rules
 score:
   band: developing
-  composite: 40.4
+  composite: 40.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.24
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 13.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -703,15 +711,15 @@ score:
       weight: 0.1
     base: 41.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.42
+    uncapped: 40.83
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 55.5
     catalog_earned_first_party: 0.0
     catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.4
   facets:
     access_clarity: 17.0
     contract_governance: 13.6
@@ -725,7 +733,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 41.4
+  previous_composite: 40.4
   provenance:
     agentic_access: derived
     contracts:
@@ -738,9 +746,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

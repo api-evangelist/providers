@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -175,7 +179,7 @@ plans:
 - name: TimezoneDB Plans Pricing
   plan_count: 3
   slug: timezonedb-plans-pricing
-random_paper: 9
+random_paper: 33
 rate_limits:
 - limit_count: 2
   name: TimezoneDB Rate Limits
@@ -194,18 +198,18 @@ rules:
   slug: timezonedb-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 36.4
+  composite: 36.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.24
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 13.5
       weight: 0.15
     base: 37.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.41
+    uncapped: 36.82
   coverage:
     artifact_dirs: 16
     catalog_earned: 66.8
@@ -213,7 +217,7 @@ score:
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.4
   facets:
     access_clarity: 25.5
     contract_governance: 23.5
@@ -221,7 +225,7 @@ score:
     developer_ergonomics: 20.9
     discoverability: 66.1
     operational_transparency: 4.8
-  previous_composite: 36.5
+  previous_composite: 36.4
   provenance:
     agentic_access: derived
     contracts:
@@ -234,9 +238,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

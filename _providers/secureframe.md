@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: First-party hosted (remote) Model Context Protocol server exposing the Secureframe compliance platform as 112 tools across 41 categories — 63 read, 49 write — mapped one-for-one onto the Public API op
@@ -677,7 +681,7 @@ artifact_total: 56
 common:
 - group: other
   href: https://artifacts.apis.io/secureframe/capabilities/secureframe-capability-edges.yml
-  title: ''
+  title: Secureframe Business Capability Map
   type: CapabilityMap
   url: capabilities/secureframe-capability-edges.yml
 - group: company
@@ -763,6 +767,10 @@ common:
   title: ''
   type: Blog
   url: https://secureframe.com/blog
+- group: build
+  title: ''
+  type: Integrations
+  url: https://secureframe.com/integrations
 - group: agent
   href: https://artifacts.apis.io/secureframe/mcp/secureframe-mcp.yml
   title: ''
@@ -918,7 +926,7 @@ overview: 'Secureframe publishes 1 API contract, indexed on the [APIs.io](https:
   The Secureframe catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Secureframe''s developer surface includes documentation, API reference, pricing, signup flow, support, changelog, engineering blog, and 40 more developer resources.'
+  Secureframe''s developer surface includes documentation, API reference, pricing, signup flow, support, changelog, engineering blog, and 41 more developer resources.'
 plans:
 - name: Secureframe Plans Pricing
   plan_count: 3
@@ -926,7 +934,7 @@ plans:
 - name: Secureframe Price Estimates
   plan_count: 0
   slug: secureframe-price-estimates
-random_paper: 22
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: Secureframe Rate Limits
@@ -951,14 +959,14 @@ scopes:
   summary_line: 1 scope
 score:
   band: strong
-  composite: 59.4
+  composite: 59.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.18
+      contribution: 3.21
       facet: regulatory
       mean: 15.1
-      score: 36.3
+      score: 36.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -968,7 +976,7 @@ score:
       weight: 0.1
     base: 56.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.43
+    uncapped: 59.47
   coverage:
     artifact_dirs: 37
     catalog_earned: 64.5
@@ -976,7 +984,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
@@ -984,7 +992,7 @@ score:
     developer_ergonomics: 36.6
     discoverability: 75.0
     operational_transparency: 69.0
-  previous_composite: 59.6
+  previous_composite: 59.4
   provenance:
     conformance: first-party
     contracts:
@@ -999,9 +1007,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

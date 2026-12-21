@@ -27,25 +27,48 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
+- group: agent
+  href: https://artifacts.apis.io/haber/llms/haber-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/haber-llms.txt
+- group: other
+  href: https://artifacts.apis.io/haber/hosts/haber-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/haber-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/haber/vendors/haber-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/haber-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://haberwater.com/news
 - group: company
   title: ''
   type: Website
@@ -82,6 +105,13 @@ common:
   title: ''
   type: Attestations
   url: compliance/haber-compliance.yml
+coverage:
+  detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
+  evidence:
+  - status: 200
+    url: https://www.haberwater.com
+  reason: no-developer-program
+  state: none
 created: '2026-07-17'
 description: Haber (Elixa Technologies Private Limited), headquartered in Pune, India with a US presence in Chicago, is an industrial AI company delivering AI-led automation for smart manufacturing across heavy industries including pulp, paper, packaging and tissue, metals and mining, food and beverages, oil and gas, and water/utility institutions. Its product suite spans eLIXA, an IIoT-powered process intelligence platform; Mt. Fuji for historical data storage, visualizations, digital twins and predictive interventions; Kaiznn, an optimization engine for trim-loss reduction, inventory and production scheduling; plus Kensei and FiMorph. The platform emphasizes real-time monitoring, predictive analytics, and enterprise-grade security (SOC 2 Type 2, ISO/IEC 27001:2022). Surfaced as a portfolio company of Accel and enriched into the API Evangelist network.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/haber.png
@@ -93,36 +123,36 @@ network: true
 overview: 'Haber is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Automation, Artificial Intelligence, Industrial Automation, and Smart Manufacturing.
 
 
-  Haber''s developer surface includes engineering blog and 7 more developer resources.'
-random_paper: 10
+  Haber''s developer surface includes engineering blog and 11 more developer resources.'
+random_paper: 34
 score:
-  band: minimal
-  composite: 10.9
+  band: emerging
+  composite: 11.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.04
+      contribution: -0.94
       facet: regulatory
       mean: 15.1
-      score: 8.2
+      score: 8.8
       weight: 0.15
-    base: 11.96
+    base: 12.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.93
+    uncapped: 11.19
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.3
-    discoverability: 55.4
+    discoverability: 57.1
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -132,15 +162,16 @@ score:
     regions:
     - india-south-asia
   previous_composite: 10.9
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 8.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

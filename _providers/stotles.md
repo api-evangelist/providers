@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 66.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Hosted, remote Model Context Protocol server exposing Stotles public sector market data to AI chat tools and agents. Streamable-HTTP transport at api.stotles.com/mcp, authenticated with the same x-api
@@ -106,7 +110,7 @@ artifact_total: 17
 common:
 - group: other
   href: https://artifacts.apis.io/stotles/capabilities/stotles-capability-edges.yml
-  title: ''
+  title: Stotles Business Capability Map
   type: CapabilityMap
   url: capabilities/stotles-capability-edges.yml
 - group: operate
@@ -214,6 +218,10 @@ common:
   title: ''
   type: Plans
   url: plans/stotles-plans-pricing.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.stotles.com/integrations
 - group: commercial
   href: https://artifacts.apis.io/stotles/terms/stotles-terms-of-service.yml
   title: ''
@@ -262,7 +270,7 @@ overview: 'Stotles publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Stotles catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Stotles'' developer surface includes documentation, support, getting-started guide, signup flow, pricing, engineering blog, and 24 more developer resources.'
+  Stotles'' developer surface includes documentation, support, getting-started guide, signup flow, pricing, engineering blog, and 25 more developer resources.'
 plans:
 - name: Stotles Plans Pricing
   plan_count: 10
@@ -270,7 +278,7 @@ plans:
 - name: Stotles Price Estimates
   plan_count: 0
   slug: stotles-price-estimates
-random_paper: 26
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Stotles Rate Limits
@@ -290,18 +298,18 @@ rules:
   slug: stotles-rules
 score:
   band: strong
-  composite: 58.0
+  composite: 58.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.8
+      contribution: 0.98
       facet: regulatory
       mean: 13.3
-      score: 18.6
+      score: 19.8
       weight: 0.15
     base: 57.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.0
+    uncapped: 58.18
   coverage:
     artifact_dirs: 35
     catalog_earned: 64.5
@@ -309,7 +317,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
@@ -326,7 +334,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 58.2
+  previous_composite: 58.0
   provenance:
     conformance: first-party
     contracts:
@@ -345,9 +353,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

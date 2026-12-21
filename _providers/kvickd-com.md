@@ -1,20 +1,4 @@
 ---
-access_model:
-  confidence: high
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
-  pricing: freemium
-  public: false
-  source:
-  - plans
-  - authentication
-  - rate-limits
-  - security
-  trial: false
-  try_now: true
 agent_readiness:
   band: agent-native
   dimensions:
@@ -33,22 +17,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.1
-  scored_at: '2026-12-12'
+  score: 54.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 237
   human_in_the_loop: 0
@@ -148,47 +136,7 @@ apis:
   description: The Skatt, INK2 och årsredovisning API from Kvickd, for skatt, ink2 och årsredovisning.
   name: Kvickd Skatt, INK2 och årsredovisning API
   slug: kvickd-com-skatt-ink2-och-arsredovisning-api
-- baseURL: https://api.kvickd.com
-  baseurl_source: declared
-  description: The Anläggningstillgångar API from Kvickd, for anläggningstillgångar.
-  name: Kvickd Anläggningstillgångar API
-  slug: kvickd-com-anl-ggningstillg-ngar-api
-- baseURL: https://api.kvickd.com
-  baseurl_source: declared
-  description: The Avstämning API from Kvickd, for avstämning.
-  name: Kvickd Avstämning API
-  slug: kvickd-com-avst-mning-api
-- baseURL: https://api.kvickd.com
-  baseurl_source: declared
-  description: The Bokföring och huvudbok API from Kvickd, for bokföring och huvudbok.
-  name: Kvickd Bokföring och huvudbok API
-  slug: kvickd-com-bokf-ring-och-huvudbok-api
-- baseURL: https://api.kvickd.com
-  baseurl_source: declared
-  description: The Bokslut och räkenskapsår API from Kvickd, for bokslut och räkenskapsår.
-  name: Kvickd Bokslut och räkenskapsår API
-  slug: kvickd-com-bokslut-och-r-kenskaps-r-api
-- baseURL: https://api.kvickd.com
-  baseurl_source: declared
-  description: The Bolag och översikt API from Kvickd, for bolag och översikt.
-  name: Kvickd Bolag och översikt API
-  slug: kvickd-com-bolag-och-versikt-api
-- baseURL: https://api.kvickd.com
-  baseurl_source: declared
-  description: The Lön API from Kvickd, for lön.
-  name: Kvickd Lön API
-  slug: kvickd-com-l-n-api
-- baseURL: https://api.kvickd.com
-  baseurl_source: declared
-  description: The Leverantörsfakturor API from Kvickd, for leverantörsfakturor.
-  name: Kvickd Leverantörsfakturor API
-  slug: kvickd-com-leverant-rsfakturor-api
-- baseURL: https://api.kvickd.com
-  baseurl_source: declared
-  description: The Skatt, INK2 och årsredovisning API from Kvickd, for skatt, ink2 och årsredovisning.
-  name: Kvickd Skatt, INK2 och årsredovisning API
-  slug: kvickd-com-skatt-ink2-och-rsredovisning-api
-artifact_total: 40
+artifact_total: 32
 common:
 - group: operate
   href: https://artifacts.apis.io/kvickd-com/rate-limits/kvickd-com-rate-limits.yml
@@ -212,7 +160,7 @@ common:
   url: mcp/kvickd-com-mcp.yml
 - group: other
   href: https://artifacts.apis.io/kvickd-com/capabilities/kvickd-com-capability-edges.yml
-  title: ''
+  title: Kvickd Business Capability Map
   type: CapabilityMap
   url: capabilities/kvickd-com-capability-edges.yml
 - group: build
@@ -341,12 +289,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.kvickd.com/integritet
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.kvickd.com/integrationer
 - group: company
   title: ''
   type: Website
   url: https://kvickd.com/
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/kvickd/kvickd-plugin
 created: '2026-11-14'
@@ -370,18 +322,18 @@ modified: '2026-12-06'
 name: Kvickd
 nav: Providers
 network: true
-overview: 'Kvickd publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Instruktioner och policyer API, Kopplingar (Shopify, Stripe m.fl.) API, Kundfakturor API, and 23 more. Tagged areas include Accounting, Artificial Intelligence, Bookkeeping, Software-as-a-Service, and Sweden.
+overview: 'Kvickd publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Instruktioner och policyer API, Kopplingar (Shopify, Stripe m.fl.) API, Kundfakturor API, and 15 more. Tagged areas include Accounting, Artificial Intelligence, Bookkeeping, Software-as-a-Service, and Sweden.
 
 
   The Kvickd catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Kvickd''s developer surface includes authentication, documentation, API reference, pricing, and 30 more developer resources.'
+  Kvickd''s developer surface includes authentication, documentation, API reference, pricing, and 31 more developer resources.'
 plans:
 - name: Kvickd Plans Pricing
   plan_count: 3
   slug: kvickd-com-plans-pricing
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 3
   name: Kvickd Rate Limits
@@ -401,14 +353,14 @@ rules:
   slug: kvickd-com-rules
 score:
   band: developing
-  composite: 50.6
+  composite: 51.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.34
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 17.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -416,23 +368,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.97
+    base: 51.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.59
+    uncapped: 51.27
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 77.2
     catalog_earned_first_party: 24.0
     catalog_gap: 37.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 15.5
+  delta: 0.7
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 72.2
     developer_ergonomics: 29.7
-    discoverability: 76.7
+    discoverability: 83.3
     operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -442,7 +394,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 35.1
+  previous_composite: 50.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -458,10 +410,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

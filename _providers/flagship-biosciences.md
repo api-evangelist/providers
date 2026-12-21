@@ -27,34 +27,42 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
 - group: other
+  title: ''
+  type: Leadership
+  url: https://flagshipbio.com/leadership/
+- group: other
   href: https://artifacts.apis.io/flagship-biosciences/hosts/flagship-biosciences-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/flagship-biosciences-hosts.yml
 - group: other
   href: https://artifacts.apis.io/flagship-biosciences/vendors/flagship-biosciences-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/flagship-biosciences-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/flagship-biosciences/security/flagship-biosciences-domain-security.yml
@@ -64,9 +72,33 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.nasdaqprivatemarket.com/
+  url: https://flagshipbio.com
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://flagshipbio.com/privacy-policy/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://flagshipbio.com/standard-terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://flagshipbio.com/contact-us/
+- group: company
+  title: ''
+  type: Blog
+  url: https://flagshipbio.com/category/news/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://flagshipbio.com/resources/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://flagshipbio.com/resources/
 coverage:
-  checked: '2026-12-02'
+  checked: '2026-12-18'
   detail: Flagship Biosciences website provides service descriptions but no public developer documentation or API specifications.
   evidence:
   - status: 200
@@ -74,49 +106,46 @@ coverage:
   reason: no-developer-program
   state: none
 created: '2026-12-02'
-description: 'Flagship Biosciences is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Flagship Biosciences is a CLIA‑Certified and CAP‑Accredited technology‑driven spatial biology and biomarker services company. Since 2009, it provides cutting‑edge solutions in spatial biology, image analysis, genomics, and companion diagnostics to accelerate drug development and clinical research. The firm offers AI‑powered analysis, comprehensive pathology services, and regulatory support for pharmaceutical and biotech partners.
 layout: provider
 modified: '2026-12-02'
 name: Flagship Biosciences
 nav: Providers
 network: true
-overview: Flagship Biosciences is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 6
+overview: 'Flagship Biosciences is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Diagnostics, Spatial Biology, and Artificial Intelligence.
+
+
+  Flagship Biosciences'' developer surface includes support, engineering blog, documentation, API reference, and 7 more developer resources.'
+random_paper: 10
 score:
-  band: minimal
-  composite: 0.4
+  band: emerging
+  composite: 11.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -0.76
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 10.0
       weight: 0.15
-    base: 2.68
+    base: 12.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.42
+    uncapped: 11.94
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 15.0
+    artifact_dirs: 7
+    catalog_earned: 25.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.5
   facets:
-    access_clarity: 0.0
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 26.8
+    developer_ergonomics: 23.3
+    discoverability: 46.4
     operational_transparency: 0.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: venue_as_website
   previous_composite: 0.4
   provenance:
     mcp: derived
@@ -125,10 +154,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 10.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -137,9 +166,13 @@ security:
 - kind: domain-security
   name: Flagship Biosciences Domain Security
   slug: flagship-biosciences-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: flagship-biosciences
 tags:
 - Company
-website: https://www.nasdaqprivatemarket.com/
+- Biotechnology
+- Diagnostics
+- Spatial Biology
+- Artificial Intelligence
+website: https://flagshipbio.com
 ---

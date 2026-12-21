@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.4
-  scored_at: '2026-12-12'
+  score: 35.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 739
   human_in_the_loop: 21
@@ -664,7 +668,7 @@ asyncapis:
   slug: wazo-webhookd-asyncapi
 common:
 - group: commercial
-  title: ''
+  title: GPL-3.0
   type: License
   url: https://github.com/wazo-platform/wazo-provd/blob/master/LICENSE
 - group: other
@@ -913,62 +917,62 @@ common:
   url: rate-limits/wazo-rate-limits.yml
 - group: docs
   href: https://artifacts.apis.io/wazo/asyncapi/wazo-unattributed-asyncapi.yml
-  title: ''
+  title: undefined events
   type: AsyncAPI
   url: asyncapi/wazo-unattributed-asyncapi.yml
 - group: docs
   href: https://artifacts.apis.io/wazo/asyncapi/wazo-agentd-asyncapi.yml
-  title: ''
+  title: wazo-agentd events
   type: AsyncAPI
   url: asyncapi/wazo-agentd-asyncapi.yml
 - group: docs
   href: https://artifacts.apis.io/wazo/asyncapi/wazo-amid-asyncapi.yml
-  title: ''
+  title: wazo-amid events
   type: AsyncAPI
   url: asyncapi/wazo-amid-asyncapi.yml
 - group: docs
   href: https://artifacts.apis.io/wazo/asyncapi/wazo-auth-asyncapi.yml
-  title: ''
+  title: wazo-auth events
   type: AsyncAPI
   url: asyncapi/wazo-auth-asyncapi.yml
 - group: docs
   href: https://artifacts.apis.io/wazo/asyncapi/wazo-call-logd-asyncapi.yml
-  title: ''
+  title: wazo-call_logd events
   type: AsyncAPI
   url: asyncapi/wazo-call-logd-asyncapi.yml
 - group: docs
   href: https://artifacts.apis.io/wazo/asyncapi/wazo-calld-asyncapi.yml
-  title: ''
+  title: wazo-calld events
   type: AsyncAPI
   url: asyncapi/wazo-calld-asyncapi.yml
 - group: docs
   href: https://artifacts.apis.io/wazo/asyncapi/wazo-chatd-asyncapi.yml
-  title: ''
+  title: wazo-chatd events
   type: AsyncAPI
   url: asyncapi/wazo-chatd-asyncapi.yml
 - group: docs
   href: https://artifacts.apis.io/wazo/asyncapi/wazo-confd-asyncapi.yml
-  title: ''
+  title: wazo-confd events
   type: AsyncAPI
   url: asyncapi/wazo-confd-asyncapi.yml
 - group: docs
   href: https://artifacts.apis.io/wazo/asyncapi/wazo-dird-asyncapi.yml
-  title: ''
+  title: wazo-dird events
   type: AsyncAPI
   url: asyncapi/wazo-dird-asyncapi.yml
 - group: docs
   href: https://artifacts.apis.io/wazo/asyncapi/wazo-plugind-asyncapi.yml
-  title: ''
+  title: wazo-plugind events
   type: AsyncAPI
   url: asyncapi/wazo-plugind-asyncapi.yml
 - group: docs
   href: https://artifacts.apis.io/wazo/asyncapi/wazo-sysconfd-asyncapi.yml
-  title: ''
+  title: wazo-sysconfd events
   type: AsyncAPI
   url: asyncapi/wazo-sysconfd-asyncapi.yml
 - group: docs
   href: https://artifacts.apis.io/wazo/asyncapi/wazo-webhookd-asyncapi.yml
-  title: ''
+  title: wazo-webhookd events
   type: AsyncAPI
   url: asyncapi/wazo-webhookd-asyncapi.yml
 - group: commercial
@@ -1018,7 +1022,7 @@ plans:
 - name: Wazo Plans Pricing
   plan_count: 0
   slug: wazo-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Wazo Rate Limits
@@ -1038,14 +1042,14 @@ rules:
   slug: wazo-rules
 score:
   band: developing
-  composite: 49.0
+  composite: 49.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.81
+      contribution: -0.64
       facet: regulatory
       mean: 20.4
-      score: 15.0
+      score: 16.1
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -1055,9 +1059,9 @@ score:
       weight: 0.1
     base: 44.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.98
+    uncapped: 49.15
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -1071,7 +1075,7 @@ score:
     developer_ergonomics: 80.8
     discoverability: 78.6
     operational_transparency: 26.2
-  previous_composite: 48.9
+  previous_composite: 49.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1087,9 +1091,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 15.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

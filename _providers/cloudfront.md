@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.3
-  scored_at: '2026-12-12'
+  score: 40.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 89
   human_in_the_loop: 3
@@ -805,7 +809,7 @@ common:
   url: overlays/cloudfront-publickeys-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/cloudfront/capabilities/cloudfront-capability-edges.yml
-  title: ''
+  title: CloudFront Business Capability Map
   type: CapabilityMap
   url: capabilities/cloudfront-capability-edges.yml
 - group: agent
@@ -860,7 +864,7 @@ common:
   url: packages/cloudfront-packages.yml
 - group: build
   href: https://artifacts.apis.io/cloudfront/packages/cloudfront-packages.yml
-  title: ''
+  title: First-party AWS SDK clients for CloudFront
   type: SDKs
   url: packages/cloudfront-packages.yml
 - group: agent
@@ -913,7 +917,7 @@ common:
   url: conventions/cloudfront-conventions.yml
 - group: design
   href: https://artifacts.apis.io/cloudfront/conventions/cloudfront-conventions.yml
-  title: ''
+  title: CallerReference replay protection (partial coverage) + ETag/If-Match concurrency
   type: Idempotency
   url: conventions/cloudfront-conventions.yml
 - group: operate
@@ -1486,7 +1490,7 @@ plans:
 - name: CloudFront Price Estimates
   plan_count: 0
   slug: cloudfront-price-estimates
-random_paper: 24
+random_paper: 8
 rate_limits:
 - limit_count: 12
   name: CloudFront Rate Limits
@@ -1506,14 +1510,14 @@ rules:
   slug: cloudfront-rules
 score:
   band: exemplar
-  composite: 81.9
+  composite: 82.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1523,7 +1527,7 @@ score:
       weight: 0.1
     base: 79.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 81.93
+    uncapped: 81.98
   coverage:
     artifact_dirs: 44
     catalog_earned: 92.8
@@ -1544,7 +1548,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 81.8
+  previous_composite: 81.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1560,9 +1564,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -17,7 +17,7 @@ agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
-    agent_card: false
+    agent_card: conformant
     agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: true
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 47.8
-  scored_at: '2026-12-12'
+  score: 53.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -57,33 +61,87 @@ agentic_access:
   summary_line: 12 operations · 6 acting
 api_count: 1
 apis:
-- baseURL: https://clockrook.com
+- baseURL: https://clockrook.com/v1
   baseurl_source: declared
-  description: The Account API from Clockrook — 1 operation(s) for account.
+  description: The Account API from Clockrook, covering account operations of the Clockrook scheduled-jobs service.
   name: Clockrook Account API
   slug: clockrook-account-api
-- baseURL: https://clockrook.com
+- baseURL: https://clockrook.com/v1
   baseurl_source: declared
-  description: The Accounts API from Clockrook — 1 operation(s) for accounts.
+  description: The Accounts API from Clockrook, covering accounts operations of the Clockrook scheduled-jobs service.
   name: Clockrook Accounts API
   slug: clockrook-accounts-api
-- baseURL: https://clockrook.com
+- baseURL: https://clockrook.com/v1
   baseurl_source: declared
-  description: The Jobs API from Clockrook — 6 operation(s) for jobs.
+  description: The Jobs API from Clockrook schedules, lists, inspects, runs on demand, pauses, resumes and deletes scheduled jobs and returns their run history. Jobs (one-off, interval, cron, uptime checks and chang
   name: Clockrook Jobs API
   slug: clockrook-jobs-api
-- baseURL: https://clockrook.com
+- baseURL: https://clockrook.com/v1
   baseurl_source: declared
-  description: The Pricing API from Clockrook — 1 operation(s) for pricing.
+  description: The Pricing API from Clockrook, covering pricing operations of the Clockrook scheduled-jobs service.
   name: Clockrook Pricing API
   slug: clockrook-pricing-api
-- baseURL: https://clockrook.com
+- baseURL: https://clockrook.com/v1
   baseurl_source: declared
-  description: The Usage API from Clockrook — 1 operation(s) for usage.
+  description: The Usage API from Clockrook, covering usage operations of the Clockrook scheduled-jobs service.
   name: Clockrook Usage API
   slug: clockrook-usage-api
 artifact_total: 17
 common:
+- group: design
+  title: ''
+  type: ErrorCatalog
+  url: https://clockrook.com/problems/
+- group: design
+  title: ''
+  type: X-ErrorCatalog-JSON
+  url: https://clockrook.com/problems.json
+- group: operate
+  title: ''
+  type: RateLimits
+  url: https://clockrook.com/rate-limits/
+- group: operate
+  title: ''
+  type: X-RateLimits-JSON
+  url: https://clockrook.com/rate-limits.json
+- group: design
+  title: ''
+  type: Lifecycle
+  url: https://clockrook.com/lifecycle/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://clockrook.com/lifecycle/
+- group: agent
+  title: ''
+  type: X-llms-txt
+  url: https://clockrook.com/llms.txt
+- group: other
+  title: ''
+  type: APICatalog
+  url: https://clockrook.com/.well-known/api-catalog
+- group: other
+  title: ''
+  type: AgentCard
+  url: https://clockrook.com/.well-known/agent-card.json
+- group: auth
+  title: ''
+  type: OAuth
+  url: https://clockrook.com/.well-known/oauth-authorization-server
+- group: other
+  title: ''
+  type: Sitemap
+  url: https://clockrook.com/sitemap.xml
+- group: design
+  href: https://artifacts.apis.io/clockrook/vocabulary/clockrook-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/clockrook-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/clockrook/a2a/clockrook-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/clockrook-a2a.yml
 - group: agent
   href: https://artifacts.apis.io/clockrook/agentic-access/clockrook-agentic-access.yml
   title: ''
@@ -235,15 +293,19 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://clockrook.com/privacy/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://clockrook.com/status/
 created: '2026-11-13'
-description: Clockrook is a scheduled-jobs service for AI agents, run by API Evangelist LLC. Because agents do not persist between sessions, Clockrook lets an agent schedule a reminder or callback once, every N seconds or on a cron (with timezone), check that a URL is up, or watch a page or JSON document for changes, and have the result delivered to an https URL signed with Standard Webhooks, a Hookpie inbox, or the owner by email. It exposes a REST API (POST /v1/jobs, OpenAPI 3.1) and a remote MCP server with 12 tools, authenticated by OAuth or an API key, and shares one account and prepaid balance with the other agent-first sites (Yawplet, Yarnhen, Hagglebee, Eventwren, Hookpie), with pay-as-you-go card billing or x402 top-ups.
+description: Clockrook is a scheduled-jobs service for AI agents, run by API Evangelist LLC. Because agents do not persist between sessions, Clockrook lets an agent schedule a reminder or callback once, every N seconds or on a cron (with timezone), check that a URL is up, or watch a page or JSON document for changes, and have the result delivered to an https URL signed with Standard Webhooks, a Hookpie inbox, or the owner by email. It exposes a REST API (POST /v1/jobs, OpenAPI 3.1) and a remote MCP server, authenticated by OAuth or an API key, and shares one account and prepaid balance with the other agent-first sites (Yawplet, Yarnhen, Hagglebee, Eventwren, Hookpie), with pay-as-you-go card billing or x402 top-ups.
 image: https://clockrook.com/og.png
 layout: provider
 mcp_servers:
 - description: Remote MCP server at clockrook.com requiring OAuth; 12 tools listed.
   name: Clockrook MCP server
   slug: clockrook
-modified: '2026-11-13'
+modified: '2026-12-18'
 name: Clockrook
 nav: Providers
 network: true
@@ -253,25 +315,25 @@ overview: 'Clockrook publishes 1 API contract, indexed on the [APIs.io](https://
   The Clockrook catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Clockrook''s developer surface includes getting-started guide, authentication, documentation, API reference, pricing, and 27 more developer resources.'
+  Clockrook''s developer surface includes getting-started guide, authentication, documentation, API reference, pricing, and 41 more developer resources.'
 plans:
 - name: Clockrook Plans Pricing
   plan_count: 1
   slug: clockrook-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
-- limit_count: 2
+- limit_count: 8
   name: Clockrook Rate Limits
   slug: clockrook-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 86
+  effective_rule_count: 92
   extends:
   - spectral:oas
   name: Clockrook API Rules
-  rule_count: 45
+  rule_count: 51
   severity_counts:
-    error: 43
+    error: 49
     hint: 0
     info: 1
     warn: 1
@@ -283,7 +345,7 @@ scopes:
   summary_line: 3 scopes
 score:
   band: strong
-  composite: 54.8
+  composite: 58.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -298,31 +360,31 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.7
+    base: 55.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.76
+    uncapped: 58.31
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 57.5
-    catalog_earned_first_party: 16.0
-    catalog_gap: 57.5
+    artifact_dirs: 25
+    catalog_earned: 62.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 3.5
   facets:
     access_clarity: 42.6
-    contract_governance: 31.8
+    contract_governance: 35.6
     contract_quality: 64.4
     developer_ergonomics: 50.6
     discoverability: 85.0
-    operational_transparency: 35.7
+    operational_transparency: 59.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.0
+  previous_composite: 54.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -339,8 +401,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

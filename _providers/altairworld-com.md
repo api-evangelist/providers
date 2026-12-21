@@ -145,7 +145,7 @@ overview: 'Altair AI is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   Altair AI''s developer surface includes documentation, getting-started guide, support, and 19 more developer resources.'
-random_paper: 13
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 54

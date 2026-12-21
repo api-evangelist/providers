@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Nyxory API provides AI‑powered platform endpoints as documented.
@@ -151,7 +155,7 @@ plans:
 - name: Nyxory Plans Pricing
   plan_count: 3
   slug: nyxory-com-plans-pricing
-random_paper: 25
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 66
@@ -167,18 +171,18 @@ rules:
   slug: nyxory-com-rules
 score:
   band: thin
-  composite: 31.1
+  composite: 31.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 1.91
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 27.8
       weight: 0.15
     base: 29.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.09
+    uncapped: 31.03
   coverage:
     artifact_dirs: 16
     catalog_earned: 48.5
@@ -194,7 +198,7 @@ score:
     developer_ergonomics: 32.6
     discoverability: 64.3
     operational_transparency: 9.5
-  previous_composite: 31.2
+  previous_composite: 31.1
   provenance:
     conformance: derived
     contracts:
@@ -209,9 +213,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

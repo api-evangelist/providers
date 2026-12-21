@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
-    mcp_server: false
+    mcp_registry_listing: hosted
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.4
-  scored_at: '2026-12-12'
+  score: 62.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 3
@@ -406,7 +410,7 @@ apis:
     question: How do I unregister an OAuth client I registered earlier?
   phrasing_ops: 7
   slug: pydantic-ai-oauth-api
-artifact_total: 70
+artifact_total: 72
 collections:
 - collection_type: postman
   name: Pydantic API Discovery Alerts API
@@ -511,9 +515,19 @@ collections:
   name: Pydantic API Discovery Alerts Variables API
   slug: open-pydantic-ai-variables-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/pydantic-ai/mcp/pydantic-ai-logfire-us-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/pydantic-ai-logfire-us-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/pydantic-ai/mcp/pydantic-ai-logfire-eu-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/pydantic-ai-logfire-eu-mcp.yml
 - group: other
   href: https://artifacts.apis.io/pydantic-ai/capabilities/pydantic-ai-capability-edges.yml
-  title: ''
+  title: PydanticAI Business Capability Map
   type: CapabilityMap
   url: capabilities/pydantic-ai-capability-edges.yml
 - group: operate
@@ -529,7 +543,7 @@ common:
   type: ContributionGuide
   url: https://github.com/pydantic/pydantic-ai/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/pydantic/pydantic-ai/blob/main/LICENSE
 - group: build
@@ -538,7 +552,7 @@ common:
   url: https://www.postman.com/kinlaneapi/pydanticai/overview
 - group: other
   href: https://artifacts.apis.io/pydantic-ai/a2a/pydantic-ai-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/pydantic-ai-a2a.yml
 - group: agent
@@ -646,23 +660,23 @@ common:
   type: DataLicense
   url: data-license/pydantic-ai-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/pydantic/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/pydantic/logfire
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/pydantic/monty
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/pydantic/genai-prices
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://pydantic.dev/.well-known/agent-skills/index.json
 created: '2026-06-12'
@@ -704,6 +718,13 @@ jsonld:
   property_count: 0
   slug: pydantic-ai-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at logfire-us.pydantic.dev over HTTP.
+  name: Pydantic Logfire MCP (US region)
+  slug: pydantic-logfire-mcp-us-region
+- description: Remote MCP server at logfire-eu.pydantic.dev over HTTP.
+  name: Pydantic Logfire MCP (EU region)
+  slug: pydantic-logfire-mcp-eu-region
 modified: '2026-06-12'
 name: PydanticAI
 nav: Providers
@@ -714,7 +735,7 @@ overview: 'PydanticAI publishes 2 API contracts, indexed on the [APIs.io](https:
   The PydanticAI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  PydanticAI''s developer surface includes authentication, documentation, engineering blog, changelog, pricing, support, and 30 more developer resources.'
+  PydanticAI''s developer surface includes authentication, documentation, engineering blog, changelog, pricing, support, and 32 more developer resources.'
 plans:
 - name: PydanticAI Plans Pricing
   plan_count: 4
@@ -722,7 +743,7 @@ plans:
 - name: PydanticAI Price Estimates
   plan_count: 0
   slug: pydantic-ai-price-estimates
-random_paper: 15
+random_paper: 27
 rate_limits:
 - limit_count: 6
   name: PydanticAI Rate Limits
@@ -746,19 +767,19 @@ scopes:
   summary_line: 38 scopes · authorizationCode
 score:
   band: strong
-  composite: 55.8
+  composite: 57.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.91
+      contribution: 3.27
       facet: regulatory
       mean: 15.1
-      score: 34.5
+      score: 36.9
       weight: 0.15
     - against: base
-      contribution: -0.39
+      contribution: 0.91
       facet: open_source
-      score: 50.0
+      score: 63.3
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -766,23 +787,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.94
+    base: 54.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.75
+    uncapped: 57.66
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 31
     catalog_earned: 71.2
     catalog_earned_first_party: 12.0
     catalog_gap: 43.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 1.9
   facets:
     access_clarity: 53.2
     contract_governance: 23.5
     contract_quality: 67.0
     developer_ergonomics: 54.0
-    discoverability: 64.3
+    discoverability: 66.7
     operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -792,8 +813,8 @@ score:
     - united-kingdom-ireland
   open_source:
     applies: true
-    score: 50.0
-  previous_composite: 54.8
+    score: 63.3
+  previous_composite: 55.8
   provenance:
     agentic_access: derived
     contracts:
@@ -801,14 +822,15 @@ score:
       derived: 0
       marker_coverage: 5.9
       total: 17
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

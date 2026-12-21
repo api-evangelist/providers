@@ -33,7 +33,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/floridaroofreplacementcost-com/capabilities/floridaroofreplacementcost-com-capability-edges.yml
-  title: ''
+  title: floridaroofreplacementcost-com Business Capability Map
   type: CapabilityMap
   url: capabilities/floridaroofreplacementcost-com-capability-edges.yml
 - group: agent
@@ -151,7 +151,7 @@ overview: 'floridaroofreplacementcost-com publishes 1 API contract, indexed on t
 
 
   floridaroofreplacementcost-com''s developer surface includes authentication and 20 more developer resources.'
-random_paper: 12
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 89

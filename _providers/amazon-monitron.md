@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -58,16 +62,58 @@ apis:
   baseurl_source: declared
   description: The ProjectAdmins API from Amazon Monitron — 2 operation(s) for projectadmins.
   name: Amazon Monitron ProjectAdmins API
+  phrasing_intents:
+  - id: ListProjectAdminUsers
+    intent: List admins of a Monitron project
+    question: Who are the administrators of my Monitron project?
+  - id: AssociateProjectAdminUser
+    intent: Add an admin to a Monitron project
+    question: How do I make a user an administrator of a Monitron project?
+  - id: DisassociateProjectAdminUser
+    intent: Remove an admin from a Monitron project
+    question: How do I remove an administrator from a Monitron project?
+  - id: GetProjectAdminUser
+    intent: Get a Monitron project admin
+    question: What are the details of one admin on a Monitron project?
+  phrasing_ops: 4
   slug: amazon-monitron-projectadmins-api
 - baseURL: https://monitron.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Projects API from Amazon Monitron — 2 operation(s) for projects.
   name: Amazon Monitron Projects API
+  phrasing_intents:
+  - id: ListProjects
+    intent: List Monitron projects
+    question: Which Monitron projects exist in my AWS account?
+  - id: CreateProject
+    intent: Create a Monitron project
+    question: How do I create a new Monitron project?
+  - id: DeleteProject
+    intent: Delete a Monitron project
+    question: How do I delete a Monitron project?
+  - id: GetProject
+    intent: Get a Monitron project
+    question: What are the details of one Monitron project?
+  - id: UpdateProject
+    intent: Update a Monitron project's KMS key
+    question: Can I change the KMS key used to encrypt an existing project?
+  phrasing_ops: 5
   slug: amazon-monitron-projects-api
 - baseURL: https://monitron.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon Monitron — 1 operation(s) for tags.
   name: Amazon Monitron Tags API
+  phrasing_intents:
+  - id: UntagResource
+    intent: Remove tags from a Monitron resource
+    question: How do I remove a tag from a Monitron device?
+  - id: ListTagsForResource
+    intent: List tags on a Monitron resource
+    question: Which tags are attached to my Monitron device?
+  - id: TagResource
+    intent: Add tags to a Monitron resource
+    question: How do I tag a Monitron device with a name and environment?
+  phrasing_ops: 3
   slug: amazon-monitron-tags-api
 artifact_total: 50
 collections:
@@ -415,7 +461,7 @@ plans:
 - name: Amazon Monitron Plans Pricing
   plan_count: 6
   slug: amazon-monitron-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Amazon Monitron Rate Limits
@@ -462,10 +508,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 33.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -475,15 +521,15 @@ score:
       weight: 0.1
     base: 56.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.79
+    uncapped: 58.85
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 87.0
     catalog_earned_first_party: 12.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.7
+  delta: 0.0
   facets:
     access_clarity: 91.5
     contract_governance: 31.8
@@ -491,7 +537,7 @@ score:
     developer_ergonomics: 57.0
     discoverability: 91.1
     operational_transparency: 42.9
-  previous_composite: 57.1
+  previous_composite: 58.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -506,9 +552,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

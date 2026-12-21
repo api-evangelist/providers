@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -57,31 +61,91 @@ apis:
   baseurl_source: declared
   description: Input uploads for v3 generations
   name: neurall-io Files API
+  phrasing_intents:
+  - id: postV3FilesUpload
+    intent: Upload a file to get a file id
+    question: How do I turn a local image or audio file into a file id for generations?
+  - id: postV3FilesUploadUrl
+    intent: Get a signed upload URL for a file
+    question: How do I upload a file without sending my API key with the bytes?
+  phrasing_ops: 2
   slug: neurall-io-files-api
 - baseURL: https://api.neurall.io
   baseurl_source: declared
   description: Async generations that produce content assets (v3)
   name: neurall-io Generations API
+  phrasing_intents:
+  - id: postV3Generations
+    intent: Submit an async generation
+    question: How do I generate a logo reveal or video without waiting?
+  - id: getV3Generations
+    intent: List my generations
+    question: Which generations have I submitted recently?
+  - id: getV3GenerationsById
+    intent: Poll a generation's status
+    question: Has my generation finished yet?
+  - id: deleteV3GenerationsById
+    intent: Delete a generation early
+    question: Can I remove a generation and its assets before it expires?
+  phrasing_ops: 4
   slug: neurall-io-generations-api
 - baseURL: https://api.neurall.io
   baseurl_source: declared
   description: The same /v3 surface exposed as MCP tools for AI agents (v3)
   name: neurall-io MCP API
+  phrasing_intents:
+  - id: postV3Mcp
+    intent: Call the MCP generation tools endpoint
+    question: How does an agent browse templates and generate content through MCP?
+  phrasing_ops: 1
   slug: neurall-io-mcp-api
 - baseURL: https://api.neurall.io
   baseurl_source: declared
   description: Per-feature pricing of your plan (v3)
   name: neurall-io Pricing API
+  phrasing_intents:
+  - id: getV3Pricing
+    intent: See how much each feature costs
+    question: How much does each feature cost on my plan?
+  phrasing_ops: 1
   slug: neurall-io-pricing-api
 - baseURL: https://api.neurall.io
   baseurl_source: declared
   description: 'Ready-made styles per feature: previews plus the prompt behind each one (v3)'
   name: neurall-io Templates API
+  phrasing_intents:
+  - id: getV3Templates
+    intent: List ready-made generation templates
+    question: Which pre-made templates are available for a feature like image or video?
+  - id: getV3TemplatesByPreviewId
+    intent: Get the prompt behind a template preview
+    question: What prompt does a template preview resolve to?
+  phrasing_ops: 2
   slug: neurall-io-templates-api
 - baseURL: https://api.neurall.io
   baseurl_source: declared
   description: The Neurall voice catalog and the project's own cloned voices (v3)
   name: neurall-io Voices API
+  phrasing_intents:
+  - id: postV3Voices
+    intent: Clone a voice from an audio sample
+    question: How do I clone a voice from a sample of my own speech?
+  - id: getV3Voices
+    intent: List available voices
+    question: Which voices can my project speak with?
+  - id: getV3VoicesById
+    intent: Get one voice
+    question: How do I check whether a voice clone has finished training?
+  - id: deleteV3VoicesById
+    intent: Delete a cloned voice
+    question: How do I delete a voice clone I no longer need?
+  - id: putV3VoicesByIdFavorite
+    intent: Star a catalog voice
+    question: How do I favorite a catalog voice for my project?
+  - id: deleteV3VoicesByIdFavorite
+    intent: Unfavorite a catalog voice for this project
+    question: How do I remove a favorite voice from my project?
+  phrasing_ops: 6
   slug: neurall-io-voices-api
 artifact_total: 17
 asyncapis:
@@ -91,7 +155,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/neurall-io/capabilities/neurall-io-capability-edges.yml
-  title: ''
+  title: neurall-io Business Capability Map
   type: CapabilityMap
   url: capabilities/neurall-io-capability-edges.yml
 - group: agent
@@ -270,7 +334,7 @@ plans:
 - name: neurall-io Plans Pricing
   plan_count: 0
   slug: neurall-io-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: neurall-io Rate Limits
@@ -294,10 +358,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.34
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 17.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -307,15 +371,15 @@ score:
       weight: 0.1
     base: 49.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.09
+    uncapped: 49.1
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 56.2
     catalog_earned_first_party: 0.0
     catalog_gap: 58.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.6
+  delta: 0.0
   facets:
     access_clarity: 40.4
     contract_governance: 35.6
@@ -329,7 +393,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.7
+  previous_composite: 49.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -345,9 +409,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

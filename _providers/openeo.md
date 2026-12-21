@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 2
@@ -394,7 +398,7 @@ plans:
 - name: openEO Plans Pricing
   plan_count: 0
   slug: openeo-plans-pricing
-random_paper: 2
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: openEO Rate Limits
@@ -426,14 +430,14 @@ rules:
   slug: openeo-rules
 score:
   band: developing
-  composite: 51.2
+  composite: 51.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 0.27
       facet: regulatory
       mean: 15.1
-      score: 16.7
+      score: 16.9
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -441,9 +445,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 50.54
+    base: 50.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.19
+    uncapped: 51.27
   coverage:
     artifact_dirs: 33
     catalog_earned: 60.8
@@ -455,11 +459,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 35.6
-    contract_quality: 78.2
+    contract_quality: 78.4
     developer_ergonomics: 73.8
     discoverability: 73.2
     operational_transparency: 35.7
-  previous_composite: 51.1
+  previous_composite: 51.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -475,9 +479,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

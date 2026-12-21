@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -68,7 +72,7 @@ apis:
   description: The Stations API from Air Quality Programmatic APIs — 5 operation(s) for stations.
   name: Air Quality Programmatic APIs Stations API
   slug: air-quality-programmatic-apis-stations-api
-artifact_total: 59
+artifact_total: 63
 collections:
 - collection_type: open
   name: Air Quality Programmatic APIs Real-time Air Quality Tile Air Quality Programmatic APIs Real Time Air Quality Tile API API
@@ -135,35 +139,39 @@ common:
   type: GitHubOrganization
   url: https://github.com/USEPA
 - group: operate
-  title: ''
+  title: AQICN FAQ
   type: FAQ
   url: https://aqicn.org/faq/
 - group: auth
-  title: ''
+  title: AQICN API Token
   type: Authentication
   url: https://aqicn.org/data-platform/token/
 - group: start
-  title: ''
+  title: AQICN Map
   type: Portal
   url: https://aqicn.org/map/
 - group: start
-  title: ''
+  title: AQICN Data Platform
   type: Portal
   url: https://aqicn.org/data-platform/
 - group: commercial
-  title: ''
+  title: AQICN Terms of Use
   type: TermsOfService
   url: https://aqicn.org/api/tos/
 - group: design
   href: https://artifacts.apis.io/air-quality-programmatic-apis/rules/aqicn-spectral-rules.yml
-  title: ''
+  title: AQICN Spectral Rules
   type: SpectralRules
   url: rules/aqicn-spectral-rules.yml
 - group: design
   href: https://artifacts.apis.io/air-quality-programmatic-apis/vocabulary/aqicn-vocabulary.yaml
-  title: ''
+  title: AQICN Vocabulary
   type: Vocabulary
   url: vocabulary/aqicn-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aqicn.org/integrations
 - group: commercial
   href: https://artifacts.apis.io/air-quality-programmatic-apis/terms/air-quality-programmatic-apis-terms-of-service.yml
   title: ''
@@ -235,6 +243,15 @@ finops:
   slug: air-quality-programmatic-apis-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/air-quality-programmatic-apis.png
+integrations:
+- description: Integrate AQI map tiles with Leaflet.js for interactive air quality maps.
+  name: Leaflet Maps
+- description: Overlay AQI data on Google Maps using the tile API.
+  name: Google Maps
+- description: Data aggregated from US EPA AirNow monitoring network.
+  name: US EPA AirNow
+- description: Complementary open air quality data platform with API access.
+  name: OpenAQ
 json_schemas:
 - name: AQIStation
   property_count: 2
@@ -307,12 +324,12 @@ overview: 'Air Quality Programmatic APIs publishes 1 API contract, indexed on th
   The Air Quality Programmatic APIs catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Air Quality Programmatic APIs'' developer surface includes engineering blog, authentication, FAQ, developer portal, and 15 more developer resources.'
+  Air Quality Programmatic APIs'' developer surface includes engineering blog, authentication, FAQ, developer portal, and 16 more developer resources.'
 plans:
 - name: Air Quality Programmatic APIs Plans Pricing
   plan_count: 3
   slug: air-quality-programmatic-apis-plans-pricing
-random_paper: 3
+random_paper: 23
 rate_limits:
 - limit_count: 5
   name: Air Quality Programmatic APIs Rate Limits
@@ -355,18 +372,18 @@ rules:
   slug: aqicn-spectral-rules
 score:
   band: thin
-  composite: 32.6
+  composite: 32.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.21
+      contribution: 0.42
       facet: regulatory
       mean: 13.3
-      score: 14.7
+      score: 16.1
       weight: 0.15
     base: 32.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.57
+    uncapped: 32.78
   coverage:
     artifact_dirs: 23
     catalog_earned: 58.0
@@ -374,7 +391,7 @@ score:
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 23.4
     contract_governance: 27.3
@@ -382,7 +399,7 @@ score:
     developer_ergonomics: 39.5
     discoverability: 57.1
     operational_transparency: 11.9
-  previous_composite: 32.8
+  previous_composite: 32.6
   provenance:
     agentic_access: derived
     contracts:
@@ -395,9 +412,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

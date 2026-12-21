@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 396
   human_in_the_loop: 16
@@ -1870,7 +1874,7 @@ apis:
     question: How do I register a new OAuth client for Reclaim?
   phrasing_ops: 1
   slug: reclaim-ai-oauth2-api
-artifact_total: 323
+artifact_total: 422
 asyncapis:
 - description: ''
   name: Reclaim Ai Webhooks
@@ -2245,7 +2249,7 @@ common:
   url: https://help.reclaim.ai/en/articles/7830342-okta-sso-setup-guide-app-catalog
 - group: other
   href: https://artifacts.apis.io/reclaim-ai/capabilities/reclaim-ai-capability-edges.yml
-  title: ''
+  title: Reclaim.ai Business Capability Map
   type: CapabilityMap
   url: capabilities/reclaim-ai-capability-edges.yml
 - group: agent
@@ -2386,9 +2390,18 @@ json_schemas:
 - name: AnonymousFlags
   property_count: 1
   slug: reclaim-ai-anonymous-flags
+- name: AnonymousPartner
+  property_count: 1
+  slug: reclaim-ai-anonymous-partner
 - name: ApiKey
   property_count: 6
   slug: reclaim-ai-api-key
+- name: ApplyScheduleActionsRequest
+  property_count: 3
+  slug: reclaim-ai-apply-schedule-actions-request
+- name: ApplyScheduleActionsResponse
+  property_count: 3
+  slug: reclaim-ai-apply-schedule-actions-response
 - name: AsanaAttachedResource
   property_count: 9
   slug: reclaim-ai-asana-attached-resource
@@ -2413,9 +2426,21 @@ json_schemas:
 - name: AssistantInteractionUpdate
   property_count: 0
   slug: reclaim-ai-assistant-interaction-update
+- name: AttendeeResolutionView
+  property_count: 5
+  slug: reclaim-ai-attendee-resolution-view
 - name: AuthorizedDelegatedAccessView
   property_count: 2
   slug: reclaim-ai-authorized-delegated-access-view
+- name: AvailablePolicyTypesResponse
+  property_count: 1
+  slug: reclaim-ai-available-policy-types-response
+- name: BasicTimeSchemeView
+  property_count: 6
+  slug: reclaim-ai-basic-time-scheme-view
+- name: BogusRequest
+  property_count: 3
+  slug: reclaim-ai-bogus-request
 - name: BuildingView
   property_count: 6
   slug: reclaim-ai-building-view
@@ -2479,6 +2504,9 @@ json_schemas:
 - name: ClockwiseImportDto
   property_count: 7
   slug: reclaim-ai-clockwise-import-dto
+- name: CompleteQuestRequest
+  property_count: 2
+  slug: reclaim-ai-complete-quest-request
 - name: ConnectedAccount
   property_count: 63
   slug: reclaim-ai-connected-account
@@ -2497,6 +2525,21 @@ json_schemas:
 - name: CreateDelegateAccessRequest
   property_count: 1
   slug: reclaim-ai-create-delegate-access-request
+- name: CreateReclaimTaskRequest
+  property_count: 5
+  slug: reclaim-ai-create-reclaim-task-request
+- name: CreateSmartHabitCustomTemplateRequest
+  property_count: 18
+  slug: reclaim-ai-create-smart-habit-custom-template-request
+- name: CreateSmartHabitRequest
+  property_count: 37
+  slug: reclaim-ai-create-smart-habit-request
+- name: CreateSmartMeetingRequest
+  property_count: 37
+  slug: reclaim-ai-create-smart-meeting-request
+- name: CreateTaskAtTimeView
+  property_count: 2
+  slug: reclaim-ai-create-task-at-time-view
 - name: CreateZoomMeetingRequest
   property_count: 4
   slug: reclaim-ai-create-zoom-meeting-request
@@ -2509,6 +2552,9 @@ json_schemas:
 - name: Credential
   property_count: 22
   slug: reclaim-ai-credential
+- name: CustomTimePolicy
+  property_count: 4
+  slug: reclaim-ai-custom-time-policy
 - name: DailyHabit_1
   property_count: 42
   slug: reclaim-ai-daily-habit-1
@@ -2554,6 +2600,9 @@ json_schemas:
 - name: EventList
   property_count: 1
   slug: reclaim-ai-event-list
+- name: EventMatcherTag
+  property_count: 0
+  slug: reclaim-ai-event-matcher-tag
 - name: Event
   property_count: 58
   slug: reclaim-ai-event
@@ -2590,6 +2639,9 @@ json_schemas:
 - name: HabitTemplateKey
   property_count: 0
   slug: reclaim-ai-habit-template-key
+- name: IdealTimeAvailabilityView
+  property_count: 1
+  slug: reclaim-ai-ideal-time-availability-view
 - name: InteractionRecordView
   property_count: 9
   slug: reclaim-ai-interaction-record-view
@@ -2605,6 +2657,9 @@ json_schemas:
 - name: InterpretedPlansGet
   property_count: 1
   slug: reclaim-ai-interpreted-plans-get
+- name: InviteeEligibility
+  property_count: 4
+  slug: reclaim-ai-invitee-eligibility
 - name: JiraIntegrationPatch
   property_count: 9
   slug: reclaim-ai-jira-integration-patch
@@ -2635,27 +2690,78 @@ json_schemas:
 - name: LockChangedMetadataView
   property_count: 4
   slug: reclaim-ai-lock-changed-metadata-view
+- name: MatchingEventsRequest
+  property_count: 4
+  slug: reclaim-ai-matching-events-request
 - name: MessagePost
   property_count: 3
   slug: reclaim-ai-message-post
+- name: MigrateUserAssistResponse
+  property_count: 0
+  slug: reclaim-ai-migrate-user-assist-response
+- name: Moment
+  property_count: 3
+  slug: reclaim-ai-moment
 - name: NotificationKeyRequest
   property_count: 1
   slug: reclaim-ai-notification-key-request
+- name: NotificationSettingsRequest
+  property_count: 2
+  slug: reclaim-ai-notification-settings-request
+- name: NotificationSettingsView
+  property_count: 2
+  slug: reclaim-ai-notification-settings-view
+- name: NotificationWithMessages
+  property_count: 2
+  slug: reclaim-ai-notification-with-messages
 - name: Notification
   property_count: 6
   slug: reclaim-ai-notification
+- name: NotionIntegrationView
+  property_count: 3
+  slug: reclaim-ai-notion-integration-view
+- name: OAuthClient
+  property_count: 10
+  slug: reclaim-ai-oauth-client
+- name: OAuth2ClientController.CreateClientRequest
+  property_count: 5
+  slug: reclaim-ai-oauth2-client-controller-create-client-request
+- name: OAuth2ClientController.UpdateClientRequest
+  property_count: 4
+  slug: reclaim-ai-oauth2-client-controller-update-client-request
+- name: OAuth2RegistrationController.RegistrationRequest
+  property_count: 3
+  slug: reclaim-ai-oauth2-registration-controller-registration-request
+- name: OnboardedState
+  property_count: 11
+  slug: reclaim-ai-onboarded-state
 - name: OnboardingChecklist
   property_count: 3
   slug: reclaim-ai-onboarding-checklist
+- name: OptionsLoadEndpointRequest
+  property_count: 2
+  slug: reclaim-ai-options-load-endpoint-request
 - name: OrgMetadata
   property_count: 7
   slug: reclaim-ai-org-metadata
+- name: Page_ReclaimTaskView_
+  property_count: 7
+  slug: reclaim-ai-page-reclaim-task-view
 - name: Page_RecurringSeriesView_
   property_count: 7
   slug: reclaim-ai-page-recurring-series-view
 - name: Page_UserMemoryView_
   property_count: 7
   slug: reclaim-ai-page-user-memory-view
+- name: PatchSmartHabitCustomTemplateRequest
+  property_count: 18
+  slug: reclaim-ai-patch-smart-habit-custom-template-request
+- name: PatchSmartHabitRequest
+  property_count: 32
+  slug: reclaim-ai-patch-smart-habit-request
+- name: PatchSmartMeetingRequest
+  property_count: 32
+  slug: reclaim-ai-patch-smart-meeting-request
 - name: PeriodSkippedDueToReservedWordMetadataView
   property_count: 5
   slug: reclaim-ai-period-skipped-due-to-reserved-word-metadata-view
@@ -2668,27 +2774,123 @@ json_schemas:
 - name: PlannerActionIntermediateResult
   property_count: 4
   slug: reclaim-ai-planner-action-intermediate-result
+- name: ProductUsageReport
+  property_count: 7
+  slug: reclaim-ai-product-usage-report
+- name: ReclaimTask
+  property_count: 12
+  slug: reclaim-ai-reclaim-task
+- name: RecommendedPoliciesResponse
+  property_count: 1
+  slug: reclaim-ai-recommended-policies-response
+- name: RecommendedTaskGroup
+  property_count: 4
+  slug: reclaim-ai-recommended-task-group
+- name: RecommendedTask
+  property_count: 10
+  slug: reclaim-ai-recommended-task
+- name: RecurringAssignmentInstance
+  property_count: 8
+  slug: reclaim-ai-recurring-assignment-instance
+- name: RecurringOneOnOne_1
+  property_count: 42
+  slug: reclaim-ai-recurring-one-on-one-1
+- name: RecurringOneOnOne_2
+  property_count: 42
+  slug: reclaim-ai-recurring-one-on-one-2
+- name: RecurringOneOnOneRespondRequest
+  property_count: 1
+  slug: reclaim-ai-recurring-one-on-one-respond-request
+- name: RecurringOneOnOne
+  property_count: 37
+  slug: reclaim-ai-recurring-one-on-one
+- name: Reindex
+  property_count: 2
+  slug: reclaim-ai-reindex
+- name: RepairCustomersRequest
+  property_count: 1
+  slug: reclaim-ai-repair-customers-request
+- name: Resources
+  property_count: 6
+  slug: reclaim-ai-resources
 - name: RoomView
   property_count: 12
   slug: reclaim-ai-room-view
 - name: RsvpResponseBody
   property_count: 4
   slug: reclaim-ai-rsvp-response-body
+- name: ScheduleActionRequest
+  property_count: 3
+  slug: reclaim-ai-schedule-action-request
+- name: ScheduleActionResponse
+  property_count: 5
+  slug: reclaim-ai-schedule-action-response
 - name: SchedulePolicy
   property_count: 0
   slug: reclaim-ai-schedulepolicy
+- name: ScimPatch
+  property_count: 2
+  slug: reclaim-ai-scim-patch
+- name: ScimUser
+  property_count: 14
+  slug: reclaim-ai-scim-user
+- name: SessionAwareIdealTimeAvailabilityRequest
+  property_count: 5
+  slug: reclaim-ai-session-aware-ideal-time-availability-request
 - name: SessionInteractionRequest
   property_count: 4
   slug: reclaim-ai-session-interaction-request
 - name: SessionInteractionResponse
   property_count: 7
   slug: reclaim-ai-session-interaction-response
+- name: SharedSmartHabit
+  property_count: 8
+  slug: reclaim-ai-shared-smart-habit
+- name: SlackSettingsView
+  property_count: 1
+  slug: reclaim-ai-slack-settings-view
 - name: SlackSettings
   property_count: 19
   slug: reclaim-ai-slacksettings
+- name: SmartHabitCustomTemplateView
+  property_count: 21
+  slug: reclaim-ai-smart-habit-custom-template-view
+- name: SmartHabitTemplate
+  property_count: 14
+  slug: reclaim-ai-smart-habit-template
+- name: SmartMeetingCandidatesResponse
+  property_count: 1
+  slug: reclaim-ai-smart-meeting-candidates-response
+- name: SmartSeriesActionPlannedResult
+  property_count: 4
+  slug: reclaim-ai-smart-series-action-planned-result
+- name: SmartSeriesAttendeeRequest
+  property_count: 9
+  slug: reclaim-ai-smart-series-attendee-request
 - name: SmartSeriesEventMovedView
   property_count: 9
   slug: reclaim-ai-smart-series-event-moved-view
+- name: SmartSeriesLineageView
+  property_count: 10
+  slug: reclaim-ai-smart-series-lineage-view
+- name: SmartSeriesPeriodView
+  property_count: 15
+  slug: reclaim-ai-smart-series-period-view
+- name: SubscribeAction
+  property_count: 2
+  slug: reclaim-ai-subscribe-action
+- name: SuggestedTimesRequest
+  property_count: 7
+  slug: reclaim-ai-suggested-times-request
+- name: SuggestedTimesView
+  property_count: 1
+  slug: reclaim-ai-suggested-times-view
+- name: TaskPatch
+  property_count: 3
+  slug: reclaim-ai-task-patch
+- name: Task
+  property_count: 32
+  slug: reclaim-ai-task
 - name: Task
   property_count: 32
   slug: reclaim-ai-task
@@ -2710,15 +2912,63 @@ json_schemas:
 - name: TeamMetadataFilterView
   property_count: 2
   slug: reclaim-ai-team-metadata-filter-view
+- name: TeamOOOCalendarCreateRequest
+  property_count: 2
+  slug: reclaim-ai-team-ooocalendar-create-request
+- name: TeamOOOCalendarDetailedView
+  property_count: 14
+  slug: reclaim-ai-team-ooocalendar-detailed-view
+- name: TeamOOOCalendarLinkRequest
+  property_count: 1
+  slug: reclaim-ai-team-ooocalendar-link-request
+- name: TeamOOOCalendarView
+  property_count: 13
+  slug: reclaim-ai-team-ooocalendar-view
+- name: TeamOOOCalendarViewUpdateRequest
+  property_count: 11
+  slug: reclaim-ai-team-ooocalendar-view-update-request
+- name: TentativeSlot
+  property_count: 24
+  slug: reclaim-ai-tentative-slot
 - name: ThinPerson
   property_count: 7
   slug: reclaim-ai-thin-person
+- name: TimeSchemeCreateRequest
+  property_count: 7
+  slug: reclaim-ai-time-scheme-create-request
+- name: TimeSchemeIntegrationRuleCreateRequest
+  property_count: 8
+  slug: reclaim-ai-time-scheme-integration-rule-create-request
+- name: TimeSchemeIntegrationRuleReindexRequest
+  property_count: 4
+  slug: reclaim-ai-time-scheme-integration-rule-reindex-request
+- name: TimeSchemeIntegrationRule
+  property_count: 11
+  slug: reclaim-ai-time-scheme-integration-rule
+- name: TimeSchemeIntegrationRuleUpdateRequest
+  property_count: 5
+  slug: reclaim-ai-time-scheme-integration-rule-update-request
+- name: TimeScheme
+  property_count: 10
+  slug: reclaim-ai-time-scheme
+- name: TimeSchemeUpdateRequest
+  property_count: 7
+  slug: reclaim-ai-time-scheme-update-request
+- name: TimeWindowOverrideRequest
+  property_count: 3
+  slug: reclaim-ai-time-window-override-request
+- name: TimeWindowOverridesView
+  property_count: 2
+  slug: reclaim-ai-time-window-overrides-view
 - name: TimePolicy
   property_count: 3
   slug: reclaim-ai-timepolicy
 - name: TodoistIntegrationDetails
   property_count: 15
   slug: reclaim-ai-todoist-integration-details
+- name: TodoistIntegrationPatch
+  property_count: 9
+  slug: reclaim-ai-todoist-integration-patch
 - name: TodoistIntegration
   property_count: 15
   slug: reclaim-ai-todoist-integration
@@ -2728,6 +2978,24 @@ json_schemas:
 - name: TokenPage_RoomView_
   property_count: 3
   slug: reclaim-ai-token-page-room-view
+- name: UnsubscribeAction
+  property_count: 1
+  slug: reclaim-ai-unsubscribe-action
+- name: UpcomingPolicyEventsResponse
+  property_count: 0
+  slug: reclaim-ai-upcoming-policy-events-response
+- name: UpdateReclaimTaskRequest
+  property_count: 6
+  slug: reclaim-ai-update-reclaim-task-request
+- name: UpdateRecommendedTaskStatusRequest
+  property_count: 1
+  slug: reclaim-ai-update-recommended-task-status-request
+- name: UserAdventures
+  property_count: 1
+  slug: reclaim-ai-user-adventures
+- name: UserAssistMigrationLogView
+  property_count: 7
+  slug: reclaim-ai-user-assist-migration-log-view
 - name: UserFocusSettingsCreateRequest
   property_count: 9
   slug: reclaim-ai-user-focus-settings-create-request
@@ -2740,15 +3008,48 @@ json_schemas:
 - name: UserPayload
   property_count: 6
   slug: reclaim-ai-user-payload
+- name: UserPostOnboardPatchRequest
+  property_count: 15
+  slug: reclaim-ai-user-post-onboard-patch-request
+- name: UserQuests
+  property_count: 1
+  slug: reclaim-ai-user-quests
 - name: User
   property_count: 46
   slug: reclaim-ai-user
+- name: UserWithIntercomHash
+  property_count: 47
+  slug: reclaim-ai-user-with-intercom-hash
 - name: User
   property_count: 46
   slug: reclaim-ai-user
 - name: UserView
   property_count: 3
   slug: reclaim-ai-userview
+- name: WebSocketResponseEnvelope
+  property_count: 6
+  slug: reclaim-ai-web-socket-response-envelope
+- name: WebhookConfigRequest
+  property_count: 5
+  slug: reclaim-ai-webhook-config-request
+- name: WebhookConfig
+  property_count: 6
+  slug: reclaim-ai-webhook-config
+- name: WebhookMessageView
+  property_count: 12
+  slug: reclaim-ai-webhook-message-view
+- name: WebhookRetryRequest
+  property_count: 1
+  slug: reclaim-ai-webhook-retry-request
+- name: WebhookSecret
+  property_count: 1
+  slug: reclaim-ai-webhook-secret
+- name: WeeklyReportTemplateData
+  property_count: 18
+  slug: reclaim-ai-weekly-report-template-data
+- name: WeeklyReportUnsubscribeRequest
+  property_count: 2
+  slug: reclaim-ai-weekly-report-unsubscribe-request
 - name: ZoomMeetingAssets
   property_count: 19
   slug: reclaim-ai-zoom-meeting-assets
@@ -2779,7 +3080,7 @@ plans:
 - name: Reclaim.ai Price Estimates
   plan_count: 0
   slug: reclaim-ai-price-estimates
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Reclaim.ai Rate Limits
@@ -2815,24 +3116,24 @@ scopes:
   summary_line: 3 scopes
 score:
   band: strong
-  composite: 65.1
+  composite: 62.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.0
+      contribution: 4.15
       facet: regulatory
       mean: 15.1
-      score: 41.8
+      score: 42.8
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 59.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.09
+    uncapped: 62.46
   coverage:
     artifact_dirs: 38
     catalog_earned: 81.0
@@ -2840,7 +3141,7 @@ score:
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 23.3
+  delta: -2.6
   facets:
     access_clarity: 80.9
     contract_governance: 45.5
@@ -2848,7 +3149,7 @@ score:
     developer_ergonomics: 48.3
     discoverability: 83.9
     operational_transparency: 35.7
-  previous_composite: 41.8
+  previous_composite: 65.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2868,13 +3169,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 42.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/reclaim-ai/reclaim-ai-2026-06-20T192710.png
 security:
 - kind: authentication

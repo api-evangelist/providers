@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 26.5
-  scored_at: '2026-12-12'
+  score: 26.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Aident Loadout provides an API platform for third‑party app integration.
@@ -155,27 +159,27 @@ common:
   type: DataLicense
   url: data-license/aident-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/aident-ai/aident-skill
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/aident-ai/create-loadout-skill
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/aident-ai/aident-codex-plugins
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/aident-ai/yunda-profiles-google-sheet
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.aident.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.aident.ai/.well-known/skills/index.json
 coverage:
@@ -202,21 +206,21 @@ overview: 'Aident Loadout is listed with 1 API on the [APIs.io](https://apis.io/
 
 
   Aident Loadout''s developer surface includes authentication, signup flow, pricing, changelog, engineering blog, getting-started guide, documentation, and 21 more developer resources.'
-random_paper: 13
+random_paper: 29
 score:
   band: emerging
-  composite: 25.9
+  composite: 26.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.15
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 14.1
       weight: 0.15
     base: 26.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.86
+    uncapped: 26.07
   coverage:
     artifact_dirs: 16
     catalog_earned: 32.0
@@ -232,7 +236,7 @@ score:
     developer_ergonomics: 36.5
     discoverability: 66.7
     operational_transparency: 19.0
-  previous_composite: 25.7
+  previous_composite: 25.9
   provenance:
     mcp: first-party
   regulatory:
@@ -240,9 +244,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

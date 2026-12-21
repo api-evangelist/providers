@@ -1,12 +1,9 @@
 ---
 access_model:
   confidence: high
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
-  pricing: freemium
+  label: Paid
+  onboarding: unknown
+  pricing: paid
   public: false
   source:
   - plans
@@ -14,12 +11,12 @@ access_model:
   - rate-limits
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
@@ -32,23 +29,27 @@ agent_readiness:
     error_semantics: false
     event_surface_described: verified
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.7
-  scored_at: '2026-12-12'
+  score: 37.3
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Roofr provides a private API accessible via sales‑gated access; no public OpenAPI spec was found.
@@ -57,12 +58,17 @@ apis:
 - description: Roofr API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-10); not the provider's own document.
   name: Roofr API
   slug: roofr-api
-artifact_total: 15
+artifact_total: 17
 asyncapis:
 - description: ''
   name: Roofr Webhooks
   slug: roofr-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/roofr/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: operate
   href: https://artifacts.apis.io/roofr/rate-limits/roofr-rate-limits.yml
   title: ''
@@ -259,12 +265,12 @@ overview: 'Roofr is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The Roofr catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Roofr''s developer surface includes authentication, getting-started guide, documentation, pricing, engineering blog, support, signup flow, and 25 more developer resources.'
+  Roofr''s developer surface includes authentication, getting-started guide, documentation, pricing, engineering blog, support, signup flow, and 26 more developer resources.'
 plans:
 - name: Roofr Plans Pricing
-  plan_count: 7
+  plan_count: 3
   slug: roofr-plans-pricing
-random_paper: 20
+random_paper: 32
 rate_limits:
 - limit_count: 15
   name: Roofr Rate Limits
@@ -284,34 +290,34 @@ rules:
   slug: roofr-rules
 score:
   band: developing
-  composite: 47.0
+  composite: 48.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.42
+      contribution: 0.55
       facet: regulatory
       mean: 19.5
-      score: 22.3
+      score: 23.2
       weight: 0.15
-    base: 46.54
+    base: 47.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.96
+    uncapped: 48.36
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 33
     catalog_earned: 81.8
     catalog_earned_first_party: 24.0
     catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 32.4
+  delta: 1.4
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 32.9
-    developer_ergonomics: 34.9
+    developer_ergonomics: 41.2
     discoverability: 75.0
     operational_transparency: 45.2
-  previous_composite: 14.6
+  previous_composite: 47.0
   provenance:
     conformance: derived
     contracts:
@@ -320,15 +326,16 @@ score:
       marker_coverage: 100.0
       total: 1
     mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 23.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -343,6 +350,12 @@ security:
   name: Roofr Domain Security
   slug: roofr-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: roofr-create-and-retrieve-tag
+  slug: roofr-create-and-retrieve-tag
+- name: roofr-manage-chat-goals
+  slug: roofr-manage-chat-goals
 slug: roofr
 tags:
 - Company

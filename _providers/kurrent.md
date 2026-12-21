@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'The primary protocol for KurrentDB. The published protocol buffer definitions cover the v2 streams service (multi-stream appends, reads), the schema registry service, the secondary index service, and '
@@ -543,15 +547,15 @@ common:
   type: DataLicense
   url: data-license/kurrent-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/kurrent-io/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/kurrent-io/coding-agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/kurrent-io/kcap
 created: '2026-07-17'
@@ -589,7 +593,7 @@ plans:
 - name: Kurrent Price Estimates
   plan_count: 0
   slug: kurrent-price-estimates
-random_paper: 23
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -610,14 +614,14 @@ scopes:
   summary_line: 14 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: strong
-  composite: 55.7
+  composite: 55.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.1
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 29.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -627,7 +631,7 @@ score:
       weight: 0.1
     base: 54.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.71
+    uncapped: 55.81
   coverage:
     artifact_dirs: 41
     catalog_earned: 56.5
@@ -643,7 +647,7 @@ score:
     developer_ergonomics: 87.2
     discoverability: 71.7
     operational_transparency: 47.6
-  previous_composite: 55.6
+  previous_composite: 55.7
   provenance:
     conformance: derived
     contracts:
@@ -658,9 +662,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

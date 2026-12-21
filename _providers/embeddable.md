@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 5.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Server-side REST APIs for managing Embeddable deployments — mint short-lived JWT security tokens for embeds, list embeddables (dashboards), manage published versions, and read data-model schemas. All '
@@ -212,21 +216,21 @@ plans:
 - name: Embeddable Plans Pricing
   plan_count: 3
   slug: embeddable-plans-pricing
-random_paper: 5
+random_paper: 13
 score:
   band: developing
-  composite: 48.5
+  composite: 48.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.24
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 30.0
       weight: 0.15
     base: 46.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.47
+    uncapped: 48.56
   coverage:
     artifact_dirs: 24
     catalog_earned: 49.0
@@ -242,7 +246,7 @@ score:
     developer_ergonomics: 79.1
     discoverability: 73.2
     operational_transparency: 40.5
-  previous_composite: 48.4
+  previous_composite: 48.5
   provenance:
     conformance: first-party
     skills: first-party
@@ -255,9 +259,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 47.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 60
   human_in_the_loop: 0
@@ -814,7 +818,7 @@ common:
   url: https://www.dynatrace.com/
 - group: other
   href: https://artifacts.apis.io/dynatrace/capabilities/dynatrace-capability-edges.yml
-  title: ''
+  title: Dynatrace Business Capability Map
   type: CapabilityMap
   url: capabilities/dynatrace-capability-edges.yml
 - group: agent
@@ -848,7 +852,7 @@ common:
   type: OAuthScopes
   url: scopes/dynatrace-scopes.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/Dynatrace/dynatrace-for-ai
 - group: build
@@ -857,77 +861,77 @@ common:
   url: https://www.postman.com/kinlaneapi/dynatrace/overview
 - group: design
   href: https://artifacts.apis.io/dynatrace/arazzo/dynatrace-account-access-audit-workflow.yml
-  title: ''
+  title: Dynatrace Audit Account Access
   type: Arazzo
   url: arazzo/dynatrace-account-access-audit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dynatrace/arazzo/dynatrace-annotate-deployment-event-workflow.yml
-  title: ''
+  title: Dynatrace Annotate a Deployment with a Custom Event
   type: Arazzo
   url: arazzo/dynatrace-annotate-deployment-event-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dynatrace/arazzo/dynatrace-entity-dependency-map-workflow.yml
-  title: ''
+  title: Dynatrace Map an Entity's Dependencies
   type: Arazzo
   url: arazzo/dynatrace-entity-dependency-map-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dynatrace/arazzo/dynatrace-entity-type-discovery-workflow.yml
-  title: ''
+  title: Dynatrace Discover an Entity Type and Sample Its Entities
   type: Arazzo
   url: arazzo/dynatrace-entity-type-discovery-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dynatrace/arazzo/dynatrace-error-log-investigation-workflow.yml
-  title: ''
+  title: Dynatrace Investigate Error Logs and Annotate
   type: Arazzo
   url: arazzo/dynatrace-error-log-investigation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dynatrace/arazzo/dynatrace-export-logs-for-siem-workflow.yml
-  title: ''
+  title: Dynatrace Export Logs for SIEM Forwarding
   type: Arazzo
   url: arazzo/dynatrace-export-logs-for-siem-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dynatrace/arazzo/dynatrace-ingest-and-search-logs-workflow.yml
-  title: ''
+  title: Dynatrace Ingest Log Records and Search Them Back
   type: Arazzo
   url: arazzo/dynatrace-ingest-and-search-logs-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dynatrace/arazzo/dynatrace-ingest-and-verify-metric-workflow.yml
-  title: ''
+  title: Dynatrace Ingest a Custom Metric and Verify It
   type: Arazzo
   url: arazzo/dynatrace-ingest-and-verify-metric-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dynatrace/arazzo/dynatrace-metric-threshold-alert-workflow.yml
-  title: ''
+  title: Dynatrace Query a Metric and Raise an Alert Event
   type: Arazzo
   url: arazzo/dynatrace-metric-threshold-alert-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dynatrace/arazzo/dynatrace-onboard-account-user-workflow.yml
-  title: ''
+  title: Dynatrace Onboard a User into a New Group
   type: Arazzo
   url: arazzo/dynatrace-onboard-account-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dynatrace/arazzo/dynatrace-problem-comment-lifecycle-workflow.yml
-  title: ''
+  title: Dynatrace Manage a Problem Comment Lifecycle
   type: Arazzo
   url: arazzo/dynatrace-problem-comment-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dynatrace/arazzo/dynatrace-problem-comment-thread-workflow.yml
-  title: ''
+  title: Dynatrace Add a Comment to a Problem and Read the Thread
   type: Arazzo
   url: arazzo/dynatrace-problem-comment-thread-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dynatrace/arazzo/dynatrace-problem-triage-and-close-workflow.yml
-  title: ''
+  title: Dynatrace Triage and Close a Problem
   type: Arazzo
   url: arazzo/dynatrace-problem-triage-and-close-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dynatrace/arazzo/dynatrace-service-health-snapshot-workflow.yml
-  title: ''
+  title: Dynatrace Service Health Snapshot
   type: Arazzo
   url: arazzo/dynatrace-service-health-snapshot-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dynatrace/arazzo/dynatrace-service-problem-lookup-workflow.yml
-  title: ''
+  title: Dynatrace Find Problems Affecting a Named Service
   type: Arazzo
   url: arazzo/dynatrace-service-problem-lookup-workflow.yml
 - group: company
@@ -1170,7 +1174,7 @@ common:
   url: json-ld/dynatrace-problems-webhook-header-context.jsonld
 - group: design
   href: https://artifacts.apis.io/dynatrace/json-ld/dynatrace-problems-webhook-notification-config-context.jsonld
-  title: ''
+  title: Dynatrace Account Management API (full spec, harvested from https://api.dynatrace.com/openapi.json — 57 paths, 96 operations)
   type: JSONLD
   url: json-ld/dynatrace-problems-webhook-notification-config-context.jsonld
 - group: build
@@ -1180,7 +1184,7 @@ common:
   url: packages/dynatrace-packages.yml
 - group: build
   href: https://artifacts.apis.io/dynatrace/packages/dynatrace-packages.yml
-  title: ''
+  title: First-party SDK inventory with registry versions and release dates
   type: SDKs
   url: packages/dynatrace-packages.yml
 - group: agent
@@ -1195,7 +1199,7 @@ common:
   url: well-known/dynatrace-security.txt
 - group: other
   href: https://artifacts.apis.io/dynatrace/well-known/dynatrace-openid-configuration.json
-  title: ''
+  title: OIDC discovery for https://sso.dynatrace.com
   type: OpenIDConnect
   url: well-known/dynatrace-openid-configuration.json
 - group: agent
@@ -1220,7 +1224,7 @@ common:
   url: conformance/dynatrace-conformance.yml
 - group: auth
   href: https://artifacts.apis.io/dynatrace/security/dynatrace-trust-center.yml
-  title: ''
+  title: SOC 2, ISO 27001/27017/27018, PCI DSS, HIPAA, FedRAMP, GDPR, CSA STAR
   type: Compliance
   url: security/dynatrace-trust-center.yml
 - group: design
@@ -1234,7 +1238,7 @@ common:
   type: Lifecycle
   url: lifecycle/dynatrace-lifecycle.yml
 - group: operate
-  title: ''
+  title: Dynatrace API deprecation and migration guides
   type: Deprecation
   url: https://docs.dynatrace.com/docs/discover-dynatrace/references/dynatrace-api/basics/deprecation-migration-guides
 - group: design
@@ -1249,12 +1253,12 @@ common:
   url: changelog/dynatrace-changelog.yml
 - group: build
   href: https://artifacts.apis.io/dynatrace/cli/dynatrace-cli.yml
-  title: ''
+  title: monaco, dtctl, dt-app and dt-cli
   type: CLI
   url: cli/dynatrace-cli.yml
 - group: design
   href: https://artifacts.apis.io/dynatrace/components/dynatrace-components.yml
-  title: ''
+  title: Strato design system
   type: Components
   url: components/dynatrace-components.yml
 - group: design
@@ -1279,12 +1283,12 @@ common:
   url: finops/dynatrace-finops.yml
 - group: design
   href: https://artifacts.apis.io/dynatrace/asyncapi/dynatrace-problems-asyncapi.yml
-  title: ''
+  title: Dynatrace problem notification webhooks
   type: Webhooks
   url: asyncapi/dynatrace-problems-asyncapi.yml
 - group: agent
   href: https://artifacts.apis.io/dynatrace/skills/_index.yml
-  title: ''
+  title: 17 Dynatrace-published Agent Skills plus 3 REST-grounded skills
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
@@ -1303,7 +1307,7 @@ common:
   type: AgentSkill
   url: skills/dynatrace-manage-account-access.md
 - group: other
-  title: ''
+  title: Dynatrace Remote MCP Server on Dynatrace Hub
   type: Marketplace
   url: https://www.dynatrace.com/hub/detail/dynatrace-mcp-server/
 - group: other
@@ -1356,18 +1360,13 @@ common:
   type: SignUp
   url: https://www.dynatrace.com/signup/
 - group: build
-  title: ''
+  title: Community Postman workspace maintained by API Evangelist, not by Dynatrace
   type: Postman
   url: https://www.postman.com/kinlaneapi/dynatrace/overview
 - group: start
   title: ''
   type: Trial
   url: https://www.dynatrace.com/trial/
-- group: docs
-  href: https://artifacts.apis.io/dynatrace/openapi/dynatrace-account-management-api-openapi.json
-  title: ''
-  type: OpenAPI
-  url: openapi/dynatrace-account-management-api-openapi.json
 - group: operate
   href: https://artifacts.apis.io/dynatrace/deprecation/dynatrace-deprecation-policy.yml
   title: ''
@@ -1404,11 +1403,11 @@ common:
   type: DataLicense
   url: data-license/dynatrace-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/dynatrace/backstage-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/dynatrace/dtctl
 created: '2025-01-08'
@@ -2851,7 +2850,7 @@ overview: 'Dynatrace publishes 7 API contracts, indexed on the [APIs.io](https:/
   The Dynatrace catalog on APIs.io includes 1 event-driven AsyncAPI specification, 21 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Dynatrace''s developer surface includes sandbox, authentication, developer portal, documentation, getting-started guide, API reference, changelog, and 139 more developer resources.'
+  Dynatrace''s developer surface includes sandbox, authentication, developer portal, documentation, getting-started guide, API reference, changelog, and 138 more developer resources.'
 plans:
 - name: Dynatrace Plans Pricing
   plan_count: 19
@@ -2859,7 +2858,7 @@ plans:
 - name: Dynatrace Price Estimates
   plan_count: 0
   slug: dynatrace-price-estimates
-random_paper: 3
+random_paper: 35
 rate_limits:
 - limit_count: 8
   name: Dynatrace Rate Limits
@@ -2919,14 +2918,14 @@ scopes:
   summary_line: 3 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 87.3
+  composite: 85.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -2934,23 +2933,23 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 81.29
+    base: 79.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 87.31
+    uncapped: 85.78
   coverage:
     artifact_dirs: 55
-    catalog_earned: 87.0
+    catalog_earned: 77.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.0
+    catalog_gap: 38.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.7
+  delta: -1.5
   facets:
     access_clarity: 100.0
     contract_governance: 45.5
-    contract_quality: 67.1
+    contract_quality: 67.2
     developer_ergonomics: 95.9
-    discoverability: 75.0
+    discoverability: 58.3
     operational_transparency: 95.2
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -2958,7 +2957,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 85.6
+  previous_composite: 87.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2974,9 +2973,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

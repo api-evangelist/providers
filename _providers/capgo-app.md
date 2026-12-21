@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 52.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 2
@@ -99,7 +103,7 @@ artifact_total: 36
 common:
 - group: other
   href: https://artifacts.apis.io/capgo-app/capabilities/capgo-app-capability-edges.yml
-  title: ''
+  title: Capgo Business Capability Map
   type: CapabilityMap
   url: capabilities/capgo-app-capability-edges.yml
 - group: start
@@ -291,19 +295,19 @@ common:
   type: Eligibility
   url: eligibility/capgo-app-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cap-go/capgo-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cap-go/website
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cap-go/cursor-capgo-plugin
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://capgo.app/.well-known/agent-skills/index.json
 created: '2026-11-04'
@@ -312,7 +316,7 @@ finops:
 - has_sources: true
   method: derived
   name: Capgo Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: capgo-app-finops
   template: false
@@ -390,7 +394,7 @@ plans:
 - name: Capgo Plans Pricing
   plan_count: 8
   slug: capgo-app-plans-pricing
-random_paper: 20
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -411,14 +415,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 74.4
+  composite: 74.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.0
+      contribution: 4.15
       facet: regulatory
       mean: 15.1
-      score: 41.8
+      score: 42.8
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -428,7 +432,7 @@ score:
       weight: 0.1
     base: 68.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.4
+    uncapped: 74.55
   coverage:
     artifact_dirs: 36
     catalog_earned: 77.8
@@ -444,7 +448,7 @@ score:
     developer_ergonomics: 66.9
     discoverability: 85.7
     operational_transparency: 42.9
-  previous_composite: 74.2
+  previous_composite: 74.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -460,9 +464,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 42.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

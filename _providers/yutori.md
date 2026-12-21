@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.3
-  scored_at: '2026-12-12'
+  score: 52.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -59,26 +63,87 @@ apis:
   baseurl_source: declared
   description: The Browsing API from Yutori — 3 operation(s) for browsing.
   name: Yutori Browsing API
+  phrasing_intents:
+  - id: agent_run_endpoint_v1_browsing_tasks_post
+    intent: Run a browsing task
+    question: How do I get a website navigation agent to fill a form for me?
+  - id: list_browsing_tasks_v1_browsing_tasks_get
+    intent: List my browsing tasks
+    question: Which browsing tasks have I launched?
+  - id: get_agent_run_status_v1_browsing_tasks__id__get
+    intent: Check a browsing task's status
+    question: Has my browsing task finished yet?
+  - id: get_task_trajectory_v1_browsing_tasks__id__trajectory_get
+    intent: Download a browsing task's trajectory
+    question: Can I download the step-by-step actions a browsing agent took?
+  phrasing_ops: 4
   slug: yutori-browsing-api
 - baseURL: https://api.yutori.com
   baseurl_source: declared
   description: The Chat Completions API from Yutori — 1 operation(s) for chat completions.
   name: Yutori Chat Completions API
+  phrasing_intents:
+  - id: create_chat_completion_v1_chat_completions_post
+    intent: Get a chat completion
+    question: How do I get a chat completion from the browser navigator?
+  phrasing_ops: 1
   slug: yutori-chat-completions-api
 - baseURL: https://api.yutori.com
   baseurl_source: declared
   description: The Health API from Yutori — 1 operation(s) for health.
   name: Yutori Health API
+  phrasing_intents:
+  - id: health_v1_health_get
+    intent: Check the service health
+    question: Is the Yutori service up right now?
+  phrasing_ops: 1
   slug: yutori-health-api
 - baseURL: https://api.yutori.com
   baseurl_source: declared
   description: The Research API from Yutori — 2 operation(s) for research.
   name: Yutori Research API
+  phrasing_intents:
+  - id: create_research_task_v1_research_tasks_post
+    intent: Launch a one-time web research task
+    question: How do I ask Yutori to research something on the web for me?
+  - id: list_research_tasks_v1_research_tasks_get
+    intent: List my research tasks
+    question: Which research tasks have I started?
+  - id: get_research_task_status_v1_research_tasks__task_id__get
+    intent: Get a research task's status and results
+    question: Has my research task finished and what did it find?
+  phrasing_ops: 3
   slug: yutori-research-api
 - baseURL: https://api.yutori.com
   baseurl_source: declared
   description: The Scouting API from Yutori — 16 operation(s) for scouting.
   name: Yutori Scouting API
+  phrasing_intents:
+  - id: get_all_updates_api_v1_scouting_updates_get
+    intent: List all scouting updates over a time range
+    question: How do I see every update across all my scouts between two dates?
+  - id: get_updates_api_v1_scouting_tasks__scout_id__updates_get
+    intent: List updates for one scout
+    question: What updates has a specific scout produced?
+  - id: get_usage_v1_usage_get
+    intent: Get usage statistics and rate limits
+    question: How many scouts am I running and what are my rate limits?
+  - id: create_scout_task_v1_scouting_tasks_post
+    intent: Create a new scout
+    question: How do I set up a new scout to monitor something?
+  - id: get_scouts_v1_scouting_tasks_get
+    intent: List my scouting tasks
+    question: Which scouts am I running?
+  - id: edit_scout_v1_scouting_tasks__scout_id__put
+    intent: Replace a scout's query and settings
+    question: How do I change the query and settings of an existing scout?
+  - id: patch_scout_v1_scouting_tasks__scout_id__patch
+    intent: Change some fields of an existing scout
+    question: Can I change just the output interval of a scout without resending its query?
+  - id: get_scout_detail_v1_scouting_tasks__scout_id__get
+    intent: Get a scout's details
+    question: What is the query and settings of a specific scout?
+  phrasing_ops: 20
   slug: yutori-scouting-api
 artifact_total: 19
 asyncapis:
@@ -296,7 +361,7 @@ plans:
 - name: Yutori Plans Pricing
   plan_count: 10
   slug: yutori-plans-pricing
-random_paper: 12
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -312,14 +377,14 @@ rules:
   slug: yutori-rules
 score:
   band: strong
-  composite: 55.2
+  composite: 55.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: 0.36
       facet: regulatory
       mean: 17.9
-      score: 17.3
+      score: 20.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -329,7 +394,7 @@ score:
       weight: 0.1
     base: 55.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.15
+    uncapped: 55.6
   coverage:
     artifact_dirs: 36
     catalog_earned: 56.5
@@ -337,7 +402,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.4
   facets:
     access_clarity: 72.3
     contract_governance: 18.2
@@ -345,7 +410,7 @@ score:
     developer_ergonomics: 69.8
     discoverability: 75.0
     operational_transparency: 19.0
-  previous_composite: 56.3
+  previous_composite: 55.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -361,9 +426,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -377,7 +442,7 @@ security:
 - kind: domain-security
   name: Yutori Domain Security
   slug: yutori-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: DMARC
 skill_count: 1
 skills:
 - name: yutori-api

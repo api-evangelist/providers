@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.1
-  scored_at: '2026-12-12'
+  score: 55.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 43
   human_in_the_loop: 1
@@ -57,7 +61,7 @@ agentic_access:
   operation_count: 92
   slug: github-copilot-agentic-access
   summary_line: 92 operations · 43 acting · 1 human-in-the-loop
-api_count: 2
+api_count: 1
 apis:
 - description: API for GitHub Copilot Chat interactions and conversations.
   name: GitHub Copilot Chat API
@@ -154,36 +158,6 @@ apis:
     question: How do I ask Copilot to review a pull request?
   phrasing_ops: 1
   slug: github-copilot-pulls-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: Organization-level Copilot billing and subscription information
-  name: GitHub Copilot Copilot Billing API
-  slug: github-copilot-copilot-billing-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: Manage content exclusion path rules for organizations
-  name: GitHub Copilot Copilot Content Exclusion API
-  slug: github-copilot-copilot-content-exclusion-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: Aggregated Copilot usage metrics by organization and team
-  name: GitHub Copilot Copilot Metrics API
-  slug: github-copilot-copilot-metrics-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: Seat assignment management for organizations
-  name: GitHub Copilot Copilot Seats API
-  slug: github-copilot-copilot-seats-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: Downloadable usage metrics reports for enterprises and organizations
-  name: GitHub Copilot Copilot Usage Reports API
-  slug: github-copilot-copilot-usage-reports-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: Add and remove individual users and teams from Copilot subscriptions
-  name: GitHub Copilot Copilot User Management API
-  slug: github-copilot-copilot-user-management-api
 arazzos:
 - description: List all Copilot seat assignments for an organization and drill into the first seat's details.
   name: GitHub Copilot Audit Seat Assignments
@@ -206,7 +180,7 @@ arazzos:
 - description: Pull organization-wide Copilot metrics, then drill into a specific team's aggregated metrics.
   name: GitHub Copilot Team Metrics Report
   slug: github-copilot-team-metrics-report-workflow
-artifact_total: 208
+artifact_total: 202
 asyncapis:
 - description: ''
   name: Github Copilot Webhooks
@@ -302,7 +276,7 @@ common:
   url: plans/github-copilot-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/github-copilot/capabilities/github-copilot-capability-edges.yml
-  title: ''
+  title: GitHub Copilot Business Capability Map
   type: CapabilityMap
   url: capabilities/github-copilot-capability-edges.yml
 - group: operate
@@ -326,7 +300,7 @@ common:
   type: ContributionGuide
   url: https://github.com/github/github-mcp-server/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/github/github-mcp-server/blob/main/LICENSE
 - group: agent
@@ -420,37 +394,37 @@ common:
   url: https://www.postman.com/kinlaneapi/github-copilot/overview
 - group: design
   href: https://artifacts.apis.io/github-copilot/arazzo/github-copilot-audit-seats-workflow.yml
-  title: ''
+  title: GitHub Copilot Audit Seat Assignments
   type: Arazzo
   url: arazzo/github-copilot-audit-seats-workflow.yml
 - group: design
   href: https://artifacts.apis.io/github-copilot/arazzo/github-copilot-deprovision-users-workflow.yml
-  title: ''
+  title: GitHub Copilot Deprovision Seats for Users
   type: Arazzo
   url: arazzo/github-copilot-deprovision-users-workflow.yml
 - group: design
   href: https://artifacts.apis.io/github-copilot/arazzo/github-copilot-enterprise-metrics-report-workflow.yml
-  title: ''
+  title: GitHub Copilot Enterprise Metrics Report
   type: Arazzo
   url: arazzo/github-copilot-enterprise-metrics-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/github-copilot/arazzo/github-copilot-org-metrics-report-workflow.yml
-  title: ''
+  title: GitHub Copilot Organization Metrics Report
   type: Arazzo
   url: arazzo/github-copilot-org-metrics-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/github-copilot/arazzo/github-copilot-provision-teams-workflow.yml
-  title: ''
+  title: GitHub Copilot Provision Seats for Teams
   type: Arazzo
   url: arazzo/github-copilot-provision-teams-workflow.yml
 - group: design
   href: https://artifacts.apis.io/github-copilot/arazzo/github-copilot-provision-users-workflow.yml
-  title: ''
+  title: GitHub Copilot Provision Seats for Users
   type: Arazzo
   url: arazzo/github-copilot-provision-users-workflow.yml
 - group: design
   href: https://artifacts.apis.io/github-copilot/arazzo/github-copilot-team-metrics-report-workflow.yml
-  title: ''
+  title: GitHub Copilot Team Metrics Report
   type: Arazzo
   url: arazzo/github-copilot-team-metrics-report-workflow.yml
 - group: start
@@ -1041,7 +1015,7 @@ modified: '2026-09-16'
 name: GitHub Copilot
 nav: Providers
 network: true
-overview: 'GitHub Copilot publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Copilot API, Copilot Spaces API, Merge Queue API, and 13 more. Tagged areas include Agents, Artificial Intelligence, Code Generation, Code Review, and Coding Agents.
+overview: 'GitHub Copilot publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Copilot API, Copilot Spaces API, Merge Queue API, and 7 more. Tagged areas include Agents, Artificial Intelligence, Code Generation, Code Review, and Coding Agents.
 
 
   The GitHub Copilot catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
@@ -1055,7 +1029,7 @@ plans:
 - name: GitHub Copilot Price Estimates
   plan_count: 0
   slug: github-copilot-price-estimates
-random_paper: 22
+random_paper: 10
 rate_limits:
 - limit_count: 11
   name: GitHub Copilot Rate Limits
@@ -1103,7 +1077,7 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 74.1
+  composite: 73.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1113,7 +1087,7 @@ score:
       score: 41.8
       weight: 0.15
     - against: base
-      contribution: 3.24
+      contribution: 3.32
       facet: open_source
       score: 100.0
       weight: 0.1
@@ -1123,28 +1097,28 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.59
+    base: 66.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.13
+    uncapped: 73.45
   coverage:
-    artifact_dirs: 49
+    artifact_dirs: 51
     catalog_earned: 68.0
     catalog_earned_first_party: 12.0
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -0.6
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 70.4
+    contract_quality: 67.4
     developer_ergonomics: 66.3
     discoverability: 58.3
     operational_transparency: 64.3
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 74.0
+  previous_composite: 74.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1152,7 +1126,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 10
+      total: 4
     mcp: first-party
   regulatory:
     applies: true
@@ -1160,8 +1134,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

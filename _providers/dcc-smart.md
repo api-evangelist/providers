@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -93,7 +97,7 @@ common:
   type: IssueTracker
   url: https://github.com/SmartDCCInnovation/dccboxed-signing-tool/issues
 - group: commercial
-  title: ''
+  title: GPL-3.0
   type: License
   url: https://github.com/SmartDCCInnovation/dccboxed-signing-tool/blob/main/LICENSE
 - group: agent
@@ -284,7 +288,7 @@ overview: 'Smart DCC publishes 1 API contract, indexed on the [APIs.io](https://
 
 
   Smart DCC''s developer surface includes engineering blog, documentation, CLI, sandbox, changelog, support, pricing, and 36 more developer resources.'
-random_paper: 26
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -300,14 +304,14 @@ rules:
   slug: dcc-smart-rules
 score:
   band: developing
-  composite: 45.1
+  composite: 45.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.94
+      contribution: 3.14
       facet: regulatory
       mean: 13.2
-      score: 32.8
+      score: 34.1
       weight: 0.15
     - against: base
       contribution: -1.98
@@ -322,7 +326,7 @@ score:
       weight: 0.1
     base: 44.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.09
+    uncapped: 45.28
   coverage:
     artifact_dirs: 33
     catalog_earned: 37.8
@@ -330,7 +334,7 @@ score:
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.2
   facets:
     access_clarity: 27.7
     contract_governance: 35.6
@@ -349,7 +353,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 46.8
+  previous_composite: 45.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -371,9 +375,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 32.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

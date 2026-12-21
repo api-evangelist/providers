@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 6
 common:
@@ -52,55 +56,55 @@ common:
   type: DomainSecurity
   url: security/regular-expressions-domain-security.yml
 - group: company
-  title: ''
+  title: Regular-Expressions.info
   type: Website
   url: https://www.regular-expressions.info/
 - group: company
-  title: ''
+  title: Regex101 - Online Regex Tester and Debugger
   type: Website
   url: https://regex101.com/
 - group: docs
-  title: ''
+  title: Python re Module Documentation
   type: Documentation
   url: https://docs.python.org/3/library/re.html
 - group: docs
-  title: ''
+  title: MDN JavaScript Regular Expressions Guide
   type: Documentation
   url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions
 - group: docs
-  title: ''
+  title: PCRE - Perl Compatible Regular Expressions
   type: Documentation
   url: https://www.pcre.org/
 - group: build
-  title: ''
+  title: Awesome Regex - Curated Regex Resources
   type: GitHubOrg
   url: https://github.com/nicowillis/awesome-regex
 - group: docs
-  title: ''
+  title: Regular Expression Library - Community Pattern Repository
   type: Documentation
   url: https://regexlib.com/
 - group: docs
-  title: ''
+  title: Regular Expression - Wikipedia
   type: Documentation
   url: https://en.wikipedia.org/wiki/Regular_expression
 - group: docs
-  title: ''
+  title: Regular Expression Pattern JSON Schema
   type: JSONSchema
   url: https://raw.githubusercontent.com/api-evangelist/regular-expressions/refs/heads/main/json-schema/regular-expressions-pattern-schema.json
 - group: design
-  title: ''
+  title: Regular Expression Pattern JSON Structure
   type: JSONStructure
   url: https://raw.githubusercontent.com/api-evangelist/regular-expressions/refs/heads/main/json-structure/regular-expressions-pattern-structure.json
 - group: design
-  title: ''
+  title: Regular Expressions JSON-LD Context
   type: JSONLD
   url: https://raw.githubusercontent.com/api-evangelist/regular-expressions/refs/heads/main/json-ld/regular-expressions-context.jsonld
 - group: design
-  title: ''
+  title: Regular Expressions Vocabulary
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/regular-expressions/refs/heads/main/vocabulary/regular-expressions-vocabulary.yml
 - group: build
-  title: ''
+  title: Email Pattern Example
   type: Examples
   url: https://raw.githubusercontent.com/api-evangelist/regular-expressions/refs/heads/main/examples/regular-expressions-email-pattern-example.json
 created: '2025-01-01'
@@ -135,7 +139,7 @@ overview: 'Regular Expressions is profiled on the [APIs.io](https://apis.io/) ne
 
 
   Regular Expressions'' developer surface includes documentation, code examples, and 12 more developer resources.'
-random_paper: 2
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -150,18 +154,18 @@ rules:
   slug: regular-expressions-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 12.1
+  composite: 12.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.23
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 6.9
       weight: 0.15
     base: 13.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.08
+    uncapped: 12.38
   coverage:
     artifact_dirs: 10
     catalog_earned: 38.3
@@ -169,7 +173,7 @@ score:
     catalog_gap: 76.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 9.8
@@ -177,16 +181,16 @@ score:
     developer_ergonomics: 9.3
     discoverability: 48.2
     operational_transparency: 4.8
-  previous_composite: 13.8
+  previous_composite: 12.1
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -197,7 +201,7 @@ security:
 - kind: domain-security
   name: Regular Expressions Domain Security
   slug: regular-expressions-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: regular-expressions
 tags:
 - Pattern Matching

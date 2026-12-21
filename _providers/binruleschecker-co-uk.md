@@ -39,7 +39,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/binruleschecker-co-uk/capabilities/binruleschecker-co-uk-capability-edges.yml
-  title: ''
+  title: Bin Rules Checker Business Capability Map
   type: CapabilityMap
   url: capabilities/binruleschecker-co-uk-capability-edges.yml
 - group: agent
@@ -185,7 +185,7 @@ overview: 'Bin Rules Checker publishes 1 API contract, indexed on the [APIs.io](
 
 
   Bin Rules Checker''s developer surface includes authentication, API reference, support, and 24 more developer resources.'
-random_paper: 17
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 90

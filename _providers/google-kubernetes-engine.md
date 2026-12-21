@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.7
-  scored_at: '2026-12-12'
+  score: 41.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 126
   human_in_the_loop: 2
@@ -217,7 +221,7 @@ common:
   url: finops/google-kubernetes-engine-finops.yml
 - group: other
   href: https://artifacts.apis.io/google-kubernetes-engine/capabilities/google-kubernetes-engine-capability-edges.yml
-  title: ''
+  title: Google Kubernetes Engine Business Capability Map
   type: CapabilityMap
   url: capabilities/google-kubernetes-engine-capability-edges.yml
 - group: agent
@@ -277,6 +281,10 @@ common:
   title: ''
   type: Support
   url: https://cloud.google.com/support
+- group: build
+  title: ''
+  type: Integrations
+  url: https://cloud.google.com/marketplace
 created: '2026-03-26'
 description: Google Kubernetes Engine (GKE) is a managed Kubernetes service on Google Cloud that provides a production-ready environment for deploying, managing, and scaling containerized applications. It offers autopilot and standard modes, built-in security, multi-cluster management, and seamless integration with Google Cloud services.
 finops:
@@ -378,12 +386,12 @@ overview: 'Google Kubernetes Engine publishes 4 API contracts, indexed on the [A
   The Google Kubernetes Engine catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Google Kubernetes Engine''s developer surface includes CLI, changelog, sandbox, getting-started guide, API reference, authentication, documentation, and 34 more developer resources.'
+  Google Kubernetes Engine''s developer surface includes CLI, changelog, sandbox, getting-started guide, API reference, authentication, documentation, and 35 more developer resources.'
 plans:
 - name: Google Kubernetes Engine Plans Pricing
   plan_count: 3
   slug: google-kubernetes-engine-plans-pricing
-random_paper: 1
+random_paper: 37
 rate_limits:
 - limit_count: 5
   name: Google Kubernetes Engine Rate Limits
@@ -408,14 +416,14 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: strong
-  composite: 63.1
+  composite: 63.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.18
+      contribution: 3.38
       facet: regulatory
       mean: 15.1
-      score: 36.3
+      score: 37.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -425,7 +433,7 @@ score:
       weight: 0.1
     base: 60.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.13
+    uncapped: 63.33
   coverage:
     artifact_dirs: 37
     catalog_earned: 71.8
@@ -433,7 +441,7 @@ score:
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.2
   facets:
     access_clarity: 34.0
     contract_governance: 22.0
@@ -441,7 +449,7 @@ score:
     developer_ergonomics: 79.1
     discoverability: 80.0
     operational_transparency: 57.1
-  previous_composite: 61.8
+  previous_composite: 63.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -456,9 +464,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

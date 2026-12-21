@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -256,7 +260,7 @@ common:
   url: finops/nats-finops.yml
 - group: other
   href: https://artifacts.apis.io/nats/capabilities/nats-capability-edges.yml
-  title: ''
+  title: NATS Business Capability Map
   type: CapabilityMap
   url: capabilities/nats-capability-edges.yml
 - group: agent
@@ -430,7 +434,7 @@ plans:
 - name: NATS Plans Pricing
   plan_count: 8
   slug: nats-plans-pricing
-random_paper: 18
+random_paper: 38
 rate_limits:
 - limit_count: 8
   name: NATS Rate Limits
@@ -473,18 +477,18 @@ rules:
   slug: nats-rules
 score:
   band: developing
-  composite: 46.1
+  composite: 46.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.31
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 17.2
       weight: 0.15
     base: 46.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.08
+    uncapped: 46.45
   coverage:
     artifact_dirs: 38
     catalog_earned: 63.2
@@ -492,7 +496,7 @@ score:
     catalog_gap: 51.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.9
+  delta: 0.4
   facets:
     access_clarity: 25.5
     contract_governance: 22.0
@@ -500,7 +504,7 @@ score:
     developer_ergonomics: 62.8
     discoverability: 64.3
     operational_transparency: 26.2
-  previous_composite: 39.2
+  previous_composite: 46.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -515,10 +519,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 17.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

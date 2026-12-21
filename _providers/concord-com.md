@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 66.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 71
   human_in_the_loop: 1
@@ -54,6 +58,9 @@ agentic_access:
   summary_line: 117 operations · 71 acting · 1 human-in-the-loop
 api_count: 2
 apis:
+- description: Primary REST API for Concord platform providing access to contracts, templates, and other resources.
+  name: Concord Main API
+  slug: concord-com-main-api
 - baseURL: https://api.concordnow.com/api/rest/1
   baseurl_source: declared
   description: An Agreement is a contract, disregarding its status. A draft, a contract in progress, a negotiation, an executed document, a template are Agreements. You can create, edit and share Agreements.
@@ -426,10 +433,10 @@ apis:
   slug: concord-com-tags-api
 - baseURL: https://api.concordnow.com/api/rest/1
   baseurl_source: declared
-  description: The Webhooks API from Concord — 0 operation(s) for webhooks.
-  name: Concord Webhooks API
+  description: Events sent by Concord to your custom URL.
+  name: Concord Webhooks (Outbound Events)
   slug: concord-com-webhooks-api
-artifact_total: 238
+artifact_total: 239
 asyncapis:
 - description: ''
   name: Concord Com Webhooks
@@ -596,7 +603,7 @@ common:
   url: https://www.concord.app/blog
 - group: other
   href: https://artifacts.apis.io/concord-com/capabilities/concord-com-capability-edges.yml
-  title: ''
+  title: Concord Business Capability Map
   type: CapabilityMap
   url: capabilities/concord-com-capability-edges.yml
 - group: agent
@@ -1101,7 +1108,7 @@ modified: '2026-10-06'
 name: Concord
 nav: Providers
 network: true
-overview: 'Concord publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 75 APIs, including Agreement API, Agreement Versions API, Automated Template API, and 72 more. Tagged areas include Contract Management, Contract Lifecycle Management, Contracts, Agreements, and E-Signature.
+overview: 'Concord publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 76 APIs, including Agreement API, Agreement Versions API, Automated Template API, and 73 more. Tagged areas include Contract Management, Contract Lifecycle Management, Contracts, Agreements, and E-Signature.
 
 
   The Concord catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -1112,7 +1119,7 @@ plans:
 - name: Concord Plans Pricing
   plan_count: 3
   slug: concord-com-plans-pricing
-random_paper: 16
+random_paper: 28
 rate_limits:
 - limit_count: 3
   name: Concord Rate Limits
@@ -1131,25 +1138,25 @@ rules:
     warn: 12
   slug: concord-com-rules
 score:
-  band: exemplar
-  composite: 68.7
+  band: strong
+  composite: 66.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
-      contribution: 9.29
+      contribution: 6.51
       facet: upsert
       mean: 7.06
-      score: 100.0
+      score: 72.2
       weight: 0.1
-    base: 56.37
+    base: 56.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.69
+    uncapped: 66.15
   coverage:
     artifact_dirs: 34
     catalog_earned: 68.8
@@ -1157,15 +1164,15 @@ score:
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 38.8
+  delta: -2.6
   facets:
     access_clarity: 55.3
     contract_governance: 22.0
-    contract_quality: 73.9
+    contract_quality: 74.0
     developer_ergonomics: 58.7
     discoverability: 75.0
     operational_transparency: 38.1
-  previous_composite: 29.9
+  previous_composite: 68.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1181,13 +1188,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 100.0
+    score: 72.2
 screenshot: https://apis.io/screenshots/concord-com/concord-com-2026-07-25T210223.png
 security:
 - kind: authentication

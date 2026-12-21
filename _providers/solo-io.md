@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - baseURL: https://portal.example.com/v1
@@ -409,7 +413,7 @@ common:
   url: finops/solo-io-finops.yml
 - group: other
   href: https://artifacts.apis.io/solo-io/capabilities/solo-io-capability-edges.yml
-  title: ''
+  title: Solo.io Business Capability Map
   type: CapabilityMap
   url: capabilities/solo-io-capability-edges.yml
 - group: operate
@@ -426,7 +430,7 @@ common:
   type: Overlay
   url: overlays/solo-io-ai-gateway-guardrail-webhook-overlay.yaml
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/solo-io/gloo-portal-idp-connect/blob/main/LICENSE
 - group: company
@@ -581,7 +585,7 @@ common:
   url: well-known/solo-io-well-known.yml
 - group: other
   href: https://artifacts.apis.io/solo-io/grpc/solo-io-gloo-v1-proxy.proto
-  title: ''
+  title: Gloo v1 resource protos (Proxy, Upstream, Endpoint, Secret, Artifact)
   type: Protobuf
   url: grpc/solo-io-gloo-v1-proxy.proto
 - group: design
@@ -695,15 +699,15 @@ common:
   type: DataLicense
   url: data-license/solo-io-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/solo-io/fe-enterprise-agentgateway-workshop
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/solo-io/platform-portal-backstage-plugin-backend
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/solo-io/fe-enterprise-standalone-agentgateway-workshop
 crds:
@@ -851,7 +855,7 @@ plans:
 - name: Solo.io Plans Pricing
   plan_count: 0
   slug: solo-io-plans-pricing
-random_paper: 6
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: Solo.io Rate Limits
@@ -870,17 +874,17 @@ rules:
   slug: solo-io-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 62.4
+  composite: 62.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.44
+      contribution: 2.68
       facet: regulatory
       mean: 15.1
-      score: 31.4
+      score: 33.0
       weight: 0.15
     - against: base
-      contribution: -3.72
+      contribution: -3.73
       facet: open_source
       score: 25.0
       weight: 0.1
@@ -890,9 +894,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 62.19
+    base: 62.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.43
+    uncapped: 62.74
   coverage:
     artifact_dirs: 47
     catalog_earned: 55.8
@@ -900,18 +904,18 @@ score:
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.3
   facets:
     access_clarity: 59.6
     contract_governance: 28.0
-    contract_quality: 65.2
+    contract_quality: 65.5
     developer_ergonomics: 79.1
     discoverability: 76.7
     operational_transparency: 54.8
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 62.3
+  previous_composite: 62.4
   provenance:
     conformance: derived
     contracts:
@@ -926,9 +930,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

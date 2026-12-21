@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Everledger Platform API — marketed as Amplify — is a suite of REST APIs that let organizations access and embed blockchain-backed provenance data in their own systems. Core APIs include the Proven
@@ -65,7 +69,7 @@ common:
   type: Documentation
   url: https://everledger.io/our-platform/platform-amplify
 - group: commercial
-  title: ''
+  title: Everledger pricing plans
   type: Pricing
   url: https://everledger.io/our-platform/pricing/
 - group: commercial
@@ -89,12 +93,12 @@ common:
   type: SignUp
   url: https://everledger.io/everledger-developer-community/
 - group: operate
-  title: ''
+  title: Everledger product updates
   type: ChangeLog
   url: https://everledger.io/release-notes-blockchain-more/
 - group: operate
   href: https://artifacts.apis.io/everledger/changelog/everledger-changelog.yml
-  title: ''
+  title: Everledger changelog artifact
   type: ChangeLog
   url: changelog/everledger-changelog.yml
 - group: design
@@ -128,7 +132,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/everledger-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Everledger vulnerability disclosure policy
   type: Security
   url: https://everledger.io/.well-known/security.txt
 - group: auth
@@ -178,25 +182,25 @@ plans:
 - name: Everledger Plans
   plan_count: 3
   slug: everledger-plans
-random_paper: 25
+random_paper: 21
 rate_limits:
 - limit_count: 1
   name: Everledger Rate Limits
   slug: everledger-rate-limits
 score:
   band: thin
-  composite: 31.6
+  composite: 31.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: 0.84
       facet: regulatory
       mean: 15.1
-      score: 19.6
+      score: 20.7
       weight: 0.15
     base: 30.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.59
+    uncapped: 31.76
   coverage:
     artifact_dirs: 14
     catalog_earned: 57.0
@@ -204,7 +208,7 @@ score:
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 76.6
     contract_governance: 0.0
@@ -212,16 +216,16 @@ score:
     developer_ergonomics: 14.0
     discoverability: 66.1
     operational_transparency: 47.6
-  previous_composite: 31.7
+  previous_composite: 31.6
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

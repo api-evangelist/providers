@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -356,7 +360,7 @@ common:
   url: finops/terraform-finops.yml
 - group: other
   href: https://artifacts.apis.io/terraform/capabilities/terraform-capability-edges.yml
-  title: ''
+  title: Terraform Business Capability Map
   type: CapabilityMap
   url: capabilities/terraform-capability-edges.yml
 - group: agent
@@ -396,12 +400,12 @@ common:
   url: llms/terraform-llms.txt
 - group: other
   href: https://artifacts.apis.io/terraform/overlays/terraform-hcp-terraform-overlay.yaml
-  title: ''
+  title: HCP Terraform API Overlay
   type: Overlay
   url: overlays/terraform-hcp-terraform-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/terraform/overlays/terraform-terraform-registry-overlay.yaml
-  title: ''
+  title: Terraform Registry API Overlay
   type: Overlay
   url: overlays/terraform-terraform-registry-overlay.yaml
 - group: design
@@ -450,39 +454,39 @@ common:
   type: TrustCenter
   url: security/terraform-trust-center.yml
 - group: start
-  title: ''
+  title: HashiCorp Developer Portal
   type: Portal
   url: https://developer.hashicorp.com/terraform
 - group: other
-  title: ''
+  title: Terraform GitHub Organization
   type: Repository
   url: https://github.com/hashicorp/terraform
 - group: start
-  title: ''
+  title: Terraform Registry
   type: Portal
   url: https://registry.terraform.io
 - group: start
-  title: ''
+  title: HCP Terraform
   type: Portal
   url: https://app.terraform.io
 - group: operate
-  title: ''
+  title: Terraform Changelog
   type: ChangeLog
   url: https://github.com/hashicorp/terraform/blob/main/CHANGELOG.md
 - group: operate
-  title: ''
+  title: Terraform Community Forum
   type: Forums
   url: https://discuss.hashicorp.com/c/terraform-core
 - group: other
-  title: ''
+  title: Terraform GitHub CLI
   type: Repository
   url: https://github.com/hashicorp/terraform
 - group: build
-  title: ''
+  title: Terraform CDK
   type: SDKs
   url: https://github.com/hashicorp/terraform-cdk
 - group: build
-  title: ''
+  title: Terraform Go SDK
   type: SDKs
   url: https://github.com/hashicorp/go-tfe
 - group: company
@@ -491,67 +495,67 @@ common:
   url: https://www.hashicorp.com/en/blog
 - group: design
   href: https://artifacts.apis.io/terraform/arazzo/terraform-provision-workspace-workflow.yml
-  title: ''
+  title: Terraform Provision a Workspace with Initial Variables
   type: Arazzo
   url: arazzo/terraform-provision-workspace-workflow.yml
 - group: design
   href: https://artifacts.apis.io/terraform/arazzo/terraform-plan-and-apply-run-workflow.yml
-  title: ''
+  title: Terraform Plan a Run and Apply or Discard It
   type: Arazzo
   url: arazzo/terraform-plan-and-apply-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/terraform/arazzo/terraform-destroy-workspace-workflow.yml
-  title: ''
+  title: Terraform Destroy Infrastructure and Delete the Workspace
   type: Arazzo
   url: arazzo/terraform-destroy-workspace-workflow.yml
 - group: design
   href: https://artifacts.apis.io/terraform/arazzo/terraform-upsert-workspace-variable-workflow.yml
-  title: ''
+  title: Terraform Upsert a Workspace Variable
   type: Arazzo
   url: arazzo/terraform-upsert-workspace-variable-workflow.yml
 - group: design
   href: https://artifacts.apis.io/terraform/arazzo/terraform-cancel-stuck-run-workflow.yml
-  title: ''
+  title: Terraform Find and Cancel a Stuck Run
   type: Arazzo
   url: arazzo/terraform-cancel-stuck-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/terraform/arazzo/terraform-migrate-state-version-workflow.yml
-  title: ''
+  title: Terraform Push a New State Version Under Lock
   type: Arazzo
   url: arazzo/terraform-migrate-state-version-workflow.yml
 - group: design
   href: https://artifacts.apis.io/terraform/arazzo/terraform-onboard-project-workflow.yml
-  title: ''
+  title: Terraform Onboard a Project and Its First Workspace
   type: Arazzo
   url: arazzo/terraform-onboard-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/terraform/arazzo/terraform-onboard-policy-workflow.yml
-  title: ''
+  title: Terraform Onboard a Sentinel or OPA Policy
   type: Arazzo
   url: arazzo/terraform-onboard-policy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/terraform/arazzo/terraform-onboard-team-workflow.yml
-  title: ''
+  title: Terraform Onboard a Team into an Organization
   type: Arazzo
   url: arazzo/terraform-onboard-team-workflow.yml
 - group: design
   href: https://artifacts.apis.io/terraform/arazzo/terraform-audit-organization-inventory-workflow.yml
-  title: ''
+  title: Terraform Audit an Organization's Full Inventory
   type: Arazzo
   url: arazzo/terraform-audit-organization-inventory-workflow.yml
 - group: design
   href: https://artifacts.apis.io/terraform/arazzo/terraform-discover-module-workflow.yml
-  title: ''
+  title: Terraform Discover a Registry Module and Vet It
   type: Arazzo
   url: arazzo/terraform-discover-module-workflow.yml
 - group: design
   href: https://artifacts.apis.io/terraform/arazzo/terraform-pin-module-version-workflow.yml
-  title: ''
+  title: Terraform Pin a Module to a Specific Version and Resolve Its Source
   type: Arazzo
   url: arazzo/terraform-pin-module-version-workflow.yml
 - group: design
   href: https://artifacts.apis.io/terraform/arazzo/terraform-audit-namespace-modules-workflow.yml
-  title: ''
+  title: Terraform Audit a Namespace's Published Modules
   type: Arazzo
   url: arazzo/terraform-audit-namespace-modules-workflow.yml
 created: '2026-03-16'
@@ -608,7 +612,7 @@ plans:
 - name: Terraform Plans Pricing
   plan_count: 3
   slug: terraform-plans-pricing
-random_paper: 26
+random_paper: 18
 rate_limits:
 - limit_count: 5
   name: Terraform Rate Limits
@@ -639,14 +643,14 @@ rules:
   slug: terraform-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 44.5
+  composite: 44.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.86
+      contribution: 2.13
       facet: regulatory
       mean: 15.1
-      score: 27.5
+      score: 29.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -656,7 +660,7 @@ score:
       weight: 0.1
     base: 43.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.5
+    uncapped: 44.77
   coverage:
     artifact_dirs: 35
     catalog_earned: 55.5
@@ -664,7 +668,7 @@ score:
     catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.3
   facets:
     access_clarity: 12.8
     contract_governance: 18.2
@@ -678,7 +682,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.3
+  previous_composite: 44.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -693,9 +697,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

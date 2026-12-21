@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 36.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 60
   human_in_the_loop: 3
@@ -54,11 +58,6 @@ agentic_access:
   summary_line: 88 operations · 60 acting · 3 human-in-the-loop
 api_count: 3
 apis:
-- baseURL: https://api.lemonway.com
-  baseurl_source: declared
-  description: REST API for online KYC/KYB onboarding flows, enabling marketplace operators to collect identity verification, document uploads, and account creation for both individual and legal entity account holde
-  name: Lemonway Onboarding API
-  slug: lemonway-onboarding-api
 - baseURL: https://api.lemonway.com
   baseurl_source: declared
   description: The Accounts | Admin API from Lemonway — 9 operation(s) for accounts | admin.
@@ -151,7 +150,7 @@ apis:
   slug: lemonway-moneyouts-api
 - baseURL: https://api.lemonway.com
   baseurl_source: declared
-  description: The onboarding API from Lemonway — 1 operation(s) for onboarding.
+  description: REST API for online KYC/KYB onboarding flows, enabling marketplace operators to collect identity verification, document uploads, and account creation for both individual and legal entity account holde
   name: Lemonway Onboarding API
   slug: lemonway-onboarding-api
 - baseURL: https://api.lemonway.com
@@ -169,11 +168,11 @@ apis:
   description: The Refunds API from Lemonway — 2 operation(s) for refunds.
   name: Lemonway Refunds API
   slug: lemonway-refunds-api
-artifact_total: 99
+artifact_total: 98
 common:
 - group: other
   href: https://artifacts.apis.io/lemonway/capabilities/lemonway-capability-edges.yml
-  title: ''
+  title: Lemonway Business Capability Map
   type: CapabilityMap
   url: capabilities/lemonway-capability-edges.yml
 - group: agent
@@ -546,7 +545,7 @@ modified: '2026-06-13'
 name: Lemonway
 nav: Providers
 network: true
-overview: 'Lemonway publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Onboarding API, Accounts | Admin API, Accounts API, and 20 more. Tagged areas include Payments, Marketplace, IBAN, KYC, and Wallets.
+overview: 'Lemonway publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Accounts | Admin API, Accounts API, Accounts | Create & KYC API, and 19 more. Tagged areas include Payments, Marketplace, IBAN, KYC, and Wallets.
 
 
   The Lemonway catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -560,7 +559,7 @@ plans:
 - name: Plans
   plan_count: 14
   slug: plans
-random_paper: 8
+random_paper: 36
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -580,14 +579,14 @@ rules:
   slug: lemonway-rules
 score:
   band: strong
-  composite: 54.4
+  composite: 54.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.23
+      contribution: 1.62
       facet: regulatory
       mean: 19.5
-      score: 27.7
+      score: 30.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -597,7 +596,7 @@ score:
       weight: 0.1
     base: 53.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.37
+    uncapped: 54.76
   coverage:
     artifact_dirs: 31
     catalog_earned: 73.6
@@ -605,7 +604,7 @@ score:
     catalog_gap: 41.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.4
+  delta: 0.4
   facets:
     access_clarity: 54.9
     contract_governance: 22.0
@@ -618,7 +617,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 50.0
+  previous_composite: 54.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -633,9 +632,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

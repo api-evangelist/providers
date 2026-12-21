@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -59,41 +63,123 @@ apis:
   baseurl_source: declared
   description: The Account API from Verisoul — 3 operation(s) for account.
   name: Verisoul Account API
+  phrasing_intents:
+  - id: getAccountByAccountId
+    intent: Get an account by ID
+    question: How do I look up a single account by its ID?
+  - id: putAccountByAccountId
+    intent: Update an account's details
+    question: How do I change the email or phone on an account?
+  - id: deleteAccountByAccountId
+    intent: Delete an account
+    question: How do I permanently delete an account?
+  - id: getAccountByAccountIdSessions
+    intent: List an account's sessions
+    question: Which sessions have been recorded for this account?
+  - id: getAccountByAccountIdAccountsLinked
+    intent: List accounts linked to an account
+    question: Which other accounts are linked to this one?
+  phrasing_ops: 5
   slug: verisoul-account-api
 - baseURL: https://api.prod.verisoul.ai
   baseurl_source: declared
   description: The Email API from Verisoul — 1 operation(s) for email.
   name: Verisoul Email API
+  phrasing_intents:
+  - id: postEmail
+    intent: Submit a batch of emails for analysis
+    question: How do I check a batch of email addresses for deliverability and identity risk?
+  phrasing_ops: 1
   slug: verisoul-email-api
 - baseURL: https://api.prod.verisoul.ai
   baseurl_source: declared
   description: The Enrollment API from Verisoul — 1 operation(s) for enrollment.
   name: Verisoul Enrollment API
+  phrasing_intents:
+  - id: enrollFaceMatch
+    intent: Enroll an account in Face Match
+    question: How do I enroll a user account in Face Match?
+  phrasing_ops: 1
   slug: verisoul-enrollment-api
 - baseURL: https://api.prod.verisoul.ai
   baseurl_source: declared
   description: The List API from Verisoul — 3 operation(s) for list.
   name: Verisoul List API
+  phrasing_intents:
+  - id: getList
+    intent: List all verification lists
+    question: Which lists of accounts are available to me?
+  - id: getListByListName
+    intent: Get the accounts in a list
+    question: What accounts are in a particular list?
+  - id: postListByListName
+    intent: Create a verification list
+    question: How do I create a new list to group accounts?
+  - id: deleteListByListName
+    intent: Delete a verification list
+    question: Can I delete a list I no longer need?
+  - id: postListByListNameAccountByAccountId
+    intent: Add an account to a list
+    question: How do I add an account to a list?
+  - id: deleteListByListNameAccountByAccountId
+    intent: Remove an account from a list
+    question: How do I take an account off a list?
+  phrasing_ops: 6
   slug: verisoul-list-api
 - baseURL: https://api.prod.verisoul.ai
   baseurl_source: declared
   description: The Phone API from Verisoul — 1 operation(s) for phone.
   name: Verisoul Phone API
+  phrasing_intents:
+  - id: postPhone
+    intent: Verify a phone number and carrier
+    question: Can I check which carrier a phone number belongs to?
+  phrasing_ops: 1
   slug: verisoul-phone-api
 - baseURL: https://api.prod.verisoul.ai
   baseurl_source: declared
   description: The Public API from Verisoul — 1 operation(s) for public.
   name: Verisoul Public API
+  phrasing_intents:
+  - id: redirectToFaceMatch
+    intent: Redirect to the Face Match verification
+    question: How do I send a user to the Face Match liveness check?
+  phrasing_ops: 1
   slug: verisoul-public-api
 - baseURL: https://api.prod.verisoul.ai
   baseurl_source: declared
   description: The Session API from Verisoul — 4 operation(s) for session.
   name: Verisoul Session API
+  phrasing_intents:
+  - id: createFaceMatchSession
+    intent: Start a Face Match session
+    question: How do I begin a Face Match verification session?
+  - id: getSessionBySessionId
+    intent: Get a Face Match session
+    question: What are the details of a Face Match session?
+  - id: postSessionAuthenticate
+    intent: Authenticate a Face Match session
+    question: How do I authenticate a Face Match session with an account?
+  - id: postSessionUnauthenticated
+    intent: Evaluate a Face Match session without authentication
+    question: Can I evaluate a Face Match session without logging in?
+  phrasing_ops: 4
   slug: verisoul-session-api
 - baseURL: https://api.prod.verisoul.ai
   baseurl_source: declared
   description: The Verification API from Verisoul — 3 operation(s) for verification.
   name: Verisoul Verification API
+  phrasing_intents:
+  - id: verifyIdentityFaceMatch
+    intent: Match a live face to an enrolled face
+    question: How do I confirm a live selfie matches the face enrolled for an account?
+  - id: verifyFace
+    intent: Score a completed face match session
+    question: What risk signals and decision does a completed face match session return?
+  - id: verifyID
+    intent: Verify an identity document
+    question: How do I validate an identity document submitted in a face match session?
+  phrasing_ops: 3
   slug: verisoul-verification-api
 artifact_total: 28
 asyncapis:
@@ -128,7 +214,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/verisoul/capabilities/verisoul-capability-edges.yml
-  title: ''
+  title: Verisoul Business Capability Map
   type: CapabilityMap
   url: capabilities/verisoul-capability-edges.yml
 - group: other
@@ -341,7 +427,7 @@ overview: 'Verisoul publishes 8 API contracts indexed on the [APIs.io](https://a
 
 
   Verisoul''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 36 more developer resources.'
-random_paper: 21
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Verisoul Rate Limits
@@ -365,10 +451,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.23
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 23.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -378,7 +464,7 @@ score:
       weight: 0.1
     base: 54.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.35
+    uncapped: 55.32
   coverage:
     artifact_dirs: 39
     catalog_earned: 44.5
@@ -386,7 +472,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.0
   facets:
     access_clarity: 57.4
     contract_governance: 18.2
@@ -394,7 +480,7 @@ score:
     developer_ergonomics: 71.5
     discoverability: 78.6
     operational_transparency: 23.8
-  previous_composite: 55.7
+  previous_composite: 55.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -410,9 +496,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

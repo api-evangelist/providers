@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -92,7 +96,7 @@ common:
   url: finops/trino-finops.yml
 - group: other
   href: https://artifacts.apis.io/trino/capabilities/trino-capability-edges.yml
-  title: ''
+  title: Trino Business Capability Map
   type: CapabilityMap
   url: capabilities/trino-capability-edges.yml
 - group: agent
@@ -106,83 +110,87 @@ common:
   type: DomainSecurity
   url: security/trino-domain-security.yml
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/trinodb
 - group: build
-  title: ''
+  title: Trino Python Client
   type: PythonSDK
   url: https://github.com/trinodb/trino-python-client
 - group: build
-  title: ''
+  title: Trino Go Client
   type: GoSDK
   url: https://github.com/trinodb/trino-go-client
 - group: build
-  title: ''
+  title: Trino JavaScript Client
   type: JavaScriptSDK
   url: https://github.com/trinodb/trino-js-client
 - group: other
-  title: ''
+  title: Trino Helm Charts
   type: HelmChart
   url: https://github.com/trinodb/charts
 - group: build
-  title: ''
+  title: Trino Admin Tool
   type: CLI
   url: https://github.com/trinodb/trino-admin
 - group: design
   href: https://artifacts.apis.io/trino/json-ld/trino-context.jsonld
-  title: ''
+  title: Trino JSON-LD Context
   type: JSONLDContext
   url: json-ld/trino-context.jsonld
 - group: docs
   href: https://artifacts.apis.io/trino/json-schema/trino-query-results-schema.json
-  title: ''
+  title: Trino Query Results Schema
   type: JSONSchema
   url: json-schema/trino-query-results-schema.json
 - group: design
   href: https://artifacts.apis.io/trino/vocabulary/trino-vocabulary.yml
-  title: ''
+  title: Trino Vocabulary
   type: Vocabulary
   url: vocabulary/trino-vocabulary.yml
 - group: design
   href: https://artifacts.apis.io/trino/rules/trino-rules.yml
-  title: ''
+  title: Trino Spectral Rules
   type: SpectralRules
   url: rules/trino-rules.yml
 - group: company
-  title: ''
+  title: Trino | Distributed SQL query engine for big data
   type: Website
   url: https://trino.io/
 - group: docs
-  title: ''
+  title: Trino documentation  Trino 476 Documentation
   type: Documentation
   url: https://trino.io/docs/current/
 - group: auth
-  title: ''
+  title: Security  Trino 476 Documentation
   type: Security
   url: https://trino.io/docs/current/security.html
+- group: build
+  title: Connectors  Trino 476 Documentation
+  type: Integrations
+  url: https://trino.io/docs/current/connector.html
 - group: other
-  title: ''
+  title: Glossary  Trino 476 Documentation
   type: Glossary
   url: https://trino.io/docs/current/glossary.html
 - group: operate
-  title: ''
+  title: Release notes  Trino 476 Documentation
   type: ChangeLog
   url: https://trino.io/docs/current/release.html
 - group: start
-  title: ''
+  title: Trino | Get started with Trino
   type: GettingStarted
   url: https://trino.io/download
 - group: other
-  title: ''
+  title: Trino | Trino Community
   type: Events
   url: https://trino.io/community#events
 - group: company
-  title: ''
+  title: Trino | Trino blog
   type: Blog
   url: https://trino.io/blog/
 - group: operate
-  title: ''
+  title: Trino | Trino Community
   type: Forums
   url: https://trino.io/community
 created: '2025-06-05'
@@ -395,12 +403,12 @@ overview: 'Trino publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Trino catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Trino''s developer surface includes CLI, documentation, changelog, getting-started guide, engineering blog, and 20 more developer resources.'
+  Trino''s developer surface includes CLI, documentation, changelog, getting-started guide, engineering blog, and 21 more developer resources.'
 plans:
 - name: Trino Plans Pricing
   plan_count: 3
   slug: trino-plans-pricing
-random_paper: 24
+random_paper: 36
 rate_limits:
 - limit_count: 5
   name: Trino Rate Limits
@@ -431,14 +439,14 @@ rules:
   slug: trino-rules
 score:
   band: thin
-  composite: 34.9
+  composite: 35.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.57
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 11.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -448,7 +456,7 @@ score:
       weight: 0.1
     base: 36.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.95
+    uncapped: 35.02
   coverage:
     artifact_dirs: 20
     catalog_earned: 58.0
@@ -456,7 +464,7 @@ score:
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.1
   facets:
     access_clarity: 6.4
     contract_governance: 27.3
@@ -464,7 +472,7 @@ score:
     developer_ergonomics: 37.2
     discoverability: 57.1
     operational_transparency: 35.7
-  previous_composite: 34.6
+  previous_composite: 34.9
   provenance:
     agentic_access: derived
     contracts:
@@ -477,9 +485,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

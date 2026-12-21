@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -132,21 +136,21 @@ overview: 'Atmosphere is profiled on the [APIs.io](https://apis.io/) network. Ta
 
 
   Atmosphere''s developer surface includes support, getting-started guide, engineering blog, signup flow, FAQ, changelog, and 11 more developer resources.'
-random_paper: 16
+random_paper: 0
 score:
   band: emerging
   composite: 18.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.3
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 13.1
       weight: 0.15
     base: 19.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.65
+    uncapped: 18.71
   coverage:
     artifact_dirs: 9
     catalog_earned: 27.0
@@ -170,9 +174,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -183,7 +187,7 @@ security:
 - kind: domain-security
   name: Atmosphere Domain Security
   slug: atmosphere-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: atmosphere
 tags:
 - Company

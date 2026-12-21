@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -76,31 +80,109 @@ apis:
   baseurl_source: declared
   description: Manage customer accounts.
   name: Triton One Accounts API
+  phrasing_intents:
+  - id: listAccounts
+    intent: List customer accounts
+    question: Which customer accounts exist in Triton One?
+  - id: getAccount
+    intent: Get a customer account
+    question: What subscriptions and deactivation reasons does an account have?
+  - id: updateAccount
+    intent: Update a customer account's billing details
+    question: How do I change a customer's billing address?
+  phrasing_ops: 3
   slug: triton-one-accounts-api
 - baseURL: https://customers.triton.one/api/v1
   baseurl_source: declared
   description: Manage on-chain address watch lists for collections and Merkle trees.
   name: Triton One AddressWatchLists API
+  phrasing_intents:
+  - id: listAddressWatchLists
+    intent: List address watch lists
+    question: Which addresses are on my watch lists?
+  - id: createAddressWatchList
+    intent: Add an address to a watch list
+    question: How do I watch a Merkle tree root for changes?
+  - id: deleteAddressWatchList
+    intent: Remove an address watch list
+    question: How do I stop watching an address?
+  phrasing_ops: 3
   slug: triton-one-addresswatchlists-api
 - baseURL: https://customers.triton.one/api/v1
   baseurl_source: declared
   description: Read methods for compressed and standard digital assets.
   name: Triton One Assets API
+  phrasing_intents:
+  - id: callDigitalAssetsRpc
+    intent: Call Metaplex Digital Assets RPC methods
+    question: How do I fetch a compressed NFT's metadata with the Digital Assets RPC?
+  phrasing_ops: 1
   slug: triton-one-assets-api
 - baseURL: https://customers.triton.one/api/v1
   baseurl_source: declared
   description: Manage RPC endpoints attached to subscriptions.
   name: Triton One Endpoints API
+  phrasing_intents:
+  - id: listEndpoints
+    intent: List RPC endpoints
+    question: Which RPC endpoints does a subscription have?
+  - id: createEndpoint
+    intent: Create an RPC endpoint
+    question: How do I add a new RPC endpoint to a subscription?
+  - id: updateEndpoint
+    intent: Update an RPC endpoint
+    question: Can I change the rate tier of an existing endpoint?
+  - id: activateEndpoint
+    intent: Activate an RPC endpoint
+    question: How do I turn an inactive endpoint back on?
+  - id: deactivateEndpoint
+    intent: Deactivate an RPC endpoint
+    question: How do I temporarily disable an RPC endpoint?
+  phrasing_ops: 5
   slug: triton-one-endpoints-api
 - baseURL: https://customers.triton.one/api/v1
   baseurl_source: declared
   description: Manage subscriptions (Developer, Mainnet-Shared, Mainnet-Dedicated).
   name: Triton One Subscriptions API
+  phrasing_intents:
+  - id: listSubscriptions
+    intent: List subscriptions
+    question: Which subscriptions does my reseller token have access to?
+  - id: createSubscription
+    intent: Create a subscription
+    question: How do I create a new subscription for an account?
+  - id: getSubscription
+    intent: Get a subscription
+    question: What are the details of one subscription?
+  - id: updateSubscription
+    intent: Rename a subscription
+    question: Can I rename an existing subscription?
+  - id: activateSubscription
+    intent: Activate a deactivated subscription
+    question: How do I reactivate a subscription I previously deactivated?
+  - id: deactivateSubscription
+    intent: Deactivate an active subscription
+    question: How do I stop a subscription before its end date?
+  phrasing_ops: 6
   slug: triton-one-subscriptions-api
 - baseURL: https://customers.triton.one/api/v1
   baseurl_source: declared
   description: Manage RPC consumption tokens.
   name: Triton One Tokens API
+  phrasing_intents:
+  - id: listTokens
+    intent: List RPC consumption tokens
+    question: Which RPC consumption tokens exist on my subscription?
+  - id: createToken
+    intent: Create an RPC consumption token
+    question: How do I generate a new RPC token for a subscription?
+  - id: activateToken
+    intent: Activate an RPC consumption token
+    question: How do I turn on a disabled RPC token?
+  - id: deactivateToken
+    intent: Deactivate an RPC consumption token
+    question: How do I disable an RPC token?
+  phrasing_ops: 4
   slug: triton-one-tokens-api
 artifact_total: 68
 collections:
@@ -162,7 +244,7 @@ common:
   url: https://blog.triton.one/rss/
 - group: other
   href: https://artifacts.apis.io/triton-one/capabilities/triton-one-capability-edges.yml
-  title: ''
+  title: Triton One Business Capability Map
   type: CapabilityMap
   url: capabilities/triton-one-capability-edges.yml
 - group: company
@@ -245,27 +327,27 @@ common:
   type: Tiers
   url: https://docs.triton.one/account-management/api-access/rate-tiers
 - group: build
-  title: ''
+  title: Yellowstone gRPC
   type: SDKs
   url: https://github.com/rpcpool/yellowstone-grpc
 - group: build
-  title: ''
+  title: Yellowstone Vixen
   type: SDKs
   url: https://github.com/rpcpool/yellowstone-vixen
 - group: build
-  title: ''
+  title: Yellowstone Jet
   type: SDKs
   url: https://github.com/rpcpool/yellowstone-jet
 - group: build
-  title: ''
+  title: Yellowstone Fumarole
   type: SDKs
   url: https://github.com/rpcpool/yellowstone-fumarole
 - group: build
-  title: ''
+  title: Yellowstone Faithful
   type: SDKs
   url: https://github.com/rpcpool/yellowstone-faithful
 - group: build
-  title: ''
+  title: Solana RPC Ansible Playbooks
   type: Tools
   url: https://github.com/rpcpool/solana-rpc-ansible
 - group: commercial
@@ -355,7 +437,7 @@ plans:
 - name: Triton One Price Estimates
   plan_count: 0
   slug: triton-one-price-estimates
-random_paper: 3
+random_paper: 39
 rate_limits:
 - limit_count: 0
   name: Triton One Rate Limits
@@ -374,14 +456,14 @@ rules:
   slug: triton-one-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 47.5
+  composite: 47.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.15
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 16.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -391,15 +473,15 @@ score:
       weight: 0.1
     base: 48.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.54
+    uncapped: 47.75
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 70.3
     catalog_earned_first_party: 12.0
     catalog_gap: 44.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 48.9
     contract_governance: 9.8
@@ -407,7 +489,7 @@ score:
     developer_ergonomics: 64.0
     discoverability: 62.5
     operational_transparency: 11.9
-  previous_composite: 47.8
+  previous_composite: 47.5
   provenance:
     agentic_access: derived
     contracts:
@@ -420,9 +502,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

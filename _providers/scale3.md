@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -82,7 +86,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/scale3/capabilities/scale3-capability-edges.yml
-  title: ''
+  title: Scale3 Business Capability Map
   type: CapabilityMap
   url: capabilities/scale3-capability-edges.yml
 - group: commercial
@@ -292,18 +296,18 @@ rules:
   slug: scale3-rules
 score:
   band: strong
-  composite: 63.6
+  composite: 63.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.39
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 24.4
       weight: 0.15
     base: 62.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.6
+    uncapped: 63.74
   coverage:
     artifact_dirs: 37
     catalog_earned: 56.5
@@ -319,7 +323,7 @@ score:
     developer_ergonomics: 73.8
     discoverability: 73.2
     operational_transparency: 26.2
-  previous_composite: 63.5
+  previous_composite: 63.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -335,9 +339,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

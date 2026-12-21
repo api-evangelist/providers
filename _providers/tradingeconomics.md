@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 54.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -90,7 +94,7 @@ apis:
   description: The Markets API from Trading Economics — 9 operation(s) for markets.
   name: Trading Economics Markets API
   slug: tradingeconomics-markets-api
-artifact_total: 24
+artifact_total: 34
 asyncapis:
 - description: 'AsyncAPI 2.6 description of the Trading Economics **WebSocket streaming surface** at `wss://stream.tradingeconomics.com/`. Unlike many data providers whose "streaming" is HTTP polling or SSE, Trading '
   name: Trading Economics Streaming API (WebSocket)
@@ -118,6 +122,93 @@ collections:
   name: Trading Economics API
   slug: open-tradingeconomics
 common:
+- group: design
+  href: https://artifacts.apis.io/tradingeconomics/rules/tradingeconomics-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tradingeconomics-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tradingeconomics/rules/tradingeconomics-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tradingeconomics-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tradingeconomics/json-ld/tradingeconomics-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/tradingeconomics-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/tradingeconomics/vocabulary/tradingeconomics-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/tradingeconomics-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/tradingeconomics/data-model/tradingeconomics-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/tradingeconomics-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/tradingeconomics/changelog/tradingeconomics-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/tradingeconomics-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/tradingeconomics/security/tradingeconomics-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/tradingeconomics-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/tradingeconomics/conformance/tradingeconomics-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tradingeconomics-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/tradingeconomics/llms/tradingeconomics-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/tradingeconomics-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/tradingeconomics/mcp/tradingeconomics-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/tradingeconomics-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/tradingeconomics/well-known/tradingeconomics-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/tradingeconomics-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/tradingeconomics/hosts/tradingeconomics-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tradingeconomics-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/tradingeconomics/vendors/tradingeconomics-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/tradingeconomics-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/tradingeconomics/packages/tradingeconomics-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/tradingeconomics-packages.yml
+- group: build
+  href: https://artifacts.apis.io/tradingeconomics/packages/tradingeconomics-packages.yml
+  title: ''
+  type: Packages
+  url: packages/tradingeconomics-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://tradingeconomics.com/japan/terms-of-trade
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://tradingeconomics.com/news
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.tradingeconomics.com/mcp/get-started/index
 - group: agent
   href: https://artifacts.apis.io/tradingeconomics/agentic-access/tradingeconomics-agentic-access.yml
   title: ''
@@ -173,6 +264,10 @@ common:
   title: ''
   type: FinOps
   url: finops/tradingeconomics-finops.yml
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.tradingeconomics.com
 created: '2026-07-11'
 description: Trading Economics provides economic data for 196 countries - more than 20 million time series covering economic indicators like interest rates, inflation, GDP, and unemployment - alongside an economic calendar, proprietary macro forecasts, historical data, and live market quotes, all delivered through a single REST API and a WebSocket streaming service.
 finops:
@@ -184,6 +279,36 @@ finops:
   slug: tradingeconomics-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/tradingeconomics.png
+json_schemas:
+- name: CalendarEvent
+  property_count: 15
+  slug: tradingeconomics-calendar-event
+- name: CreditRating
+  property_count: 9
+  slug: tradingeconomics-credit-rating
+- name: Financial
+  property_count: 8
+  slug: tradingeconomics-financial
+- name: Forecast
+  property_count: 14
+  slug: tradingeconomics-forecast
+- name: HistoricalValue
+  property_count: 7
+  slug: tradingeconomics-historical-value
+- name: Indicator
+  property_count: 13
+  slug: tradingeconomics-indicator
+- name: MarketHistoricalPrice
+  property_count: 6
+  slug: tradingeconomics-market-historical-price
+- name: MarketQuote
+  property_count: 18
+  slug: tradingeconomics-market-quote
+jsonld:
+- class_count: 7
+  name: Tradingeconomics Context
+  property_count: 54
+  slug: tradingeconomics-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.tradingeconomics.com over HTTP.
@@ -196,10 +321,10 @@ network: true
 overview: 'Trading Economics publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Streaming API, Economic Calendar API, Financials API, and 4 more. Tagged areas include Economic Indicators, Interest Rates, Macroeconomics, Financial Data, and Economic Calendar.
 
 
-  The Trading Economics catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Trading Economics catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Trading Economics'' developer surface includes authentication, documentation, pricing, and 9 more developer resources.'
+  Trading Economics'' developer surface includes changelog, getting-started guide, authentication, documentation, pricing, and 26 more developer resources.'
 plans:
 - name: Trading Economics Plans Pricing
   plan_count: 4
@@ -222,38 +347,51 @@ rules:
     info: 0
     warn: 6
   slug: tradingeconomics-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: Trading Economics API Rules
+  rule_count: 60
+  severity_counts:
+    error: 58
+    hint: 0
+    info: 1
+    warn: 1
+  slug: tradingeconomics-rules
 score:
-  band: thin
-  composite: 31.6
+  band: developing
+  composite: 47.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 1.65
       facet: regulatory
       mean: 15.1
-      score: 17.6
+      score: 26.1
       weight: 0.15
-    base: 31.26
+    base: 45.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.64
+    uncapped: 47.27
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 46.8
+    artifact_dirs: 29
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.3
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 15.7
   facets:
-    access_clarity: 14.9
-    contract_governance: 11.4
-    contract_quality: 52.5
-    developer_ergonomics: 20.9
-    discoverability: 68.3
-    operational_transparency: 21.4
-  previous_composite: 31.7
+    access_clarity: 23.4
+    contract_governance: 22.0
+    contract_quality: 64.9
+    developer_ergonomics: 48.8
+    discoverability: 76.7
+    operational_transparency: 35.7
+  previous_composite: 31.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
@@ -265,10 +403,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 26.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.7
-  scored_at: '2026-12-12'
+  score: 50.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 126
   human_in_the_loop: 7
@@ -328,6 +332,10 @@ collections:
   name: openobserve
   slug: open-openobserve
 common:
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/openobserve/claude-code-plugin
 - group: design
   href: https://artifacts.apis.io/openobserve/rules/openobserve-rules.yml
   title: ''
@@ -439,7 +447,7 @@ common:
   url: finops/openobserve-finops.yml
 - group: other
   href: https://artifacts.apis.io/openobserve/capabilities/openobserve-capability-edges.yml
-  title: ''
+  title: OpenObserve Business Capability Map
   type: CapabilityMap
   url: capabilities/openobserve-capability-edges.yml
 - group: operate
@@ -459,7 +467,7 @@ common:
   type: ContributionGuide
   url: https://github.com/openobserve/openobserve/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: AGPL-3.0
   type: License
   url: https://github.com/openobserve/openobserve/blob/main/LICENSE
 - group: agent
@@ -487,17 +495,21 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/openobserve
 - group: company
-  title: ''
+  title: OpenObserve Website
   type: Website
   url: https://openobserve.ai
 - group: docs
-  title: ''
+  title: OpenObserve Documentation
   type: Documentation
   url: https://openobserve.ai/docs/
 - group: build
-  title: ''
+  title: OpenObserve GitHub
   type: GitHubOrg
   url: https://github.com/openobserve
+- group: build
+  title: ''
+  type: Integrations
+  url: https://openobserve.ai/partners/
 - group: agent
   title: ''
   type: LlmsText
@@ -511,10 +523,6 @@ common:
   title: ''
   type: Attestations
   url: compliance/openobserve-compliance.yml
-- group: agent
-  title: ''
-  type: AgentSkills
-  url: https://github.com/openobserve/claude-code-plugin
 created: '2026-03-25'
 description: OpenObserve is an open‑source, cloud‑native observability platform that provides unified logs, metrics, traces and front‑end telemetry. It supports petabyte‑scale data, offers SQL and PromQL querying, and includes a web UI for dashboards, alerts, pipelines and real‑user monitoring. The platform can be self‑hosted under the AGPL‑3.0 license and integrates with various data sources via its HTTP API.
 finops:
@@ -715,12 +723,12 @@ overview: 'OpenObserve publishes 1 API contract, indexed on the [APIs.io](https:
   The OpenObserve catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OpenObserve''s developer surface includes pricing, API reference, getting-started guide, authentication, documentation, engineering blog, and 35 more developer resources.'
+  OpenObserve''s developer surface includes pricing, API reference, getting-started guide, authentication, documentation, engineering blog, and 36 more developer resources.'
 plans:
 - name: OpenObserve Plans Pricing
   plan_count: 3
   slug: openobserve-plans-pricing
-random_paper: 16
+random_paper: 32
 rate_limits:
 - limit_count: 5
   name: OpenObserve Rate Limits
@@ -740,19 +748,19 @@ rules:
   slug: openobserve-rules
 score:
   band: strong
-  composite: 60.3
+  composite: 61.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.44
+      contribution: 2.85
       facet: regulatory
       mean: 15.1
-      score: 31.4
+      score: 34.1
       weight: 0.15
     - against: base
-      contribution: 3.31
+      contribution: 2.92
       facet: open_source
-      score: 85.0
+      score: 82.1
       weight: 0.1
     - against: peer mean
       contribution: 2.62
@@ -760,28 +768,28 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 51.95
+    base: 52.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.32
+    uncapped: 61.27
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 39
     catalog_earned: 68.8
     catalog_earned_first_party: 0.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 17.3
+  delta: 1.0
   facets:
     access_clarity: 40.4
     contract_governance: 35.6
-    contract_quality: 67.5
-    developer_ergonomics: 43.6
+    contract_quality: 67.6
+    developer_ergonomics: 48.1
     discoverability: 75.0
     operational_transparency: 50.0
   open_source:
     applies: true
-    score: 85.0
-  previous_composite: 43.0
+    score: 82.1
+  previous_composite: 60.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -791,16 +799,16 @@ score:
       marker_coverage: 0.0
       total: 33
     mcp: first-party
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 33.3

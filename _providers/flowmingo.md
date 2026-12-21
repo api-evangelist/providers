@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 71.4
-  scored_at: '2026-12-12'
+  score: 71.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -164,6 +168,11 @@ asyncapis:
   name: Flowmingo Webhooks
   slug: flowmingo-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/flowmingo/capabilities/flowmingo-capability-edges.yml
+  title: Flowmingo Business Capability Map
+  type: CapabilityMap
+  url: capabilities/flowmingo-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/flowmingo/plans/flowmingo-plans-pricing.yml
   title: ''
@@ -374,7 +383,7 @@ common:
   type: DataLicense
   url: data-license/flowmingo-data-license.yml
 created: '2026-10-20'
-description: Flowmingo AI is a free AI hiring platform for recruiters, offering an AI interviewer that conducts unlimited AI‑driven interviews in over 60 languages. Recruiters receive recordings, transcripts, and scored evaluations. The platform includes CV evaluation, skills tests, and a full applicant tracking system at no per‑candidate fee, serving high‑volume hiring teams, agencies, and BPOs worldwide.
+description: A free yet powerful AI interviewer & ATS that brings its own candidates, built for BPOs, recruitment agencies, staffing firms and high-volume hiring teams. Flowmingo powers the recruitment lifecycle from talent sourcing and a free ATS (applicant tracking system) to AI interviews, AI-powered assessments and hiring automation. Backed by Y Combinator and Antler, it is trusted by 4,000+ recruiting teams assessing 1M+ candidates a year across 60+ languages.
 image: https://flowmingo.ai/og-default.png?v=3
 json_schemas:
 - name: AddApplicationDto
@@ -471,7 +480,7 @@ mcp_servers:
 - description: Remote MCP server at mcp.flowmingo.ai requiring OAuth.
   name: Flowmingo MCP Server
   slug: flowmingo-hosted-mcp-yml
-modified: '2026-10-20'
+modified: '2026-12-16'
 name: Flowmingo
 nav: Providers
 network: true
@@ -481,12 +490,12 @@ overview: 'Flowmingo publishes 2 API contracts, indexed on the [APIs.io](https:/
   The Flowmingo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Flowmingo''s developer surface includes support, authentication, documentation, signup flow, pricing, engineering blog, and 39 more developer resources.'
+  Flowmingo''s developer surface includes support, authentication, documentation, signup flow, pricing, engineering blog, and 40 more developer resources.'
 plans:
 - name: Flowmingo Plans Pricing
   plan_count: 4
   slug: flowmingo-plans-pricing
-random_paper: 26
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 112
@@ -502,14 +511,14 @@ rules:
   slug: flowmingo-rules
 score:
   band: strong
-  composite: 63.8
+  composite: 64.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.85
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 34.1
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -519,15 +528,15 @@ score:
       weight: 0.1
     base: 59.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.8
+    uncapped: 64.01
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 26.5
+  delta: 0.2
   facets:
     access_clarity: 93.6
     contract_governance: 22.0
@@ -541,7 +550,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 37.3
+  previous_composite: 63.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -557,10 +566,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 27.8

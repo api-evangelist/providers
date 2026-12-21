@@ -5,7 +5,8 @@ access_model:
   onboarding: unknown
   pricing: unknown
   public: false
-  source: []
+  source:
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -26,47 +27,56 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
-artifact_total: 0
+artifact_total: 1
 common:
-- group: company
+- group: auth
+  href: https://artifacts.apis.io/kitchensurfing/security/kitchensurfing-domain-security.yml
   title: ''
+  type: DomainSecurity
+  url: security/kitchensurfing-domain-security.yml
+- group: company
+  title: kitchensurfing.com - domain re-registered by an unrelated cooking-products publisher, NOT the original company
   type: Website
   url: https://www.kitchensurfing.com/
 - group: other
-  title: ''
+  title: Kitchensurfing original site, Internet Archive snapshot (2016-04-01)
   type: Archive
   url: http://web.archive.org/web/20160401035206/https://www.kitchensurfing.com/
 - group: build
-  title: ''
+  title: Kitchensurfing on GitHub - 11 public repos, last active 2016, forks and internal projects, no SDK or API definition
   type: GitHubOrganization
   url: https://github.com/kitchensurfing
 - group: company
-  title: ''
+  title: 'Recode: On-demand chef service Kitchensurfing shuts down (2016-04-15)'
   type: News
   url: https://www.recode.net/2016/4/15/11586178/on-demand-chef-service-kitchensurfing-shuts-down
 - group: company
-  title: ''
+  title: 'Fast Company: After raising $20M, Kitchensurfing closes'
   type: News
   url: https://www.fastcompany.com/4003566/after-raising-20m-kitchensurfing-closes-2
 - group: other
-  title: ''
+  title: Kitchensurfing company profile on CB Insights
   type: Profile
   url: https://www.cbinsights.com/company/kitchensurfing
 created: '2026-07-17'
@@ -81,13 +91,13 @@ network: true
 overview: 'Kitchensurfing is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Defunct, Food and Beverage, Marketplace, and On-Demand.
 
 
-  Kitchensurfing''s developer surface includes product news and 5 more developer resources.'
-random_paper: 24
+  Kitchensurfing''s developer surface includes product news and 6 more developer resources.'
+random_paper: 28
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 4
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -102,12 +112,6 @@ score:
     discoverability: 0.0
     operational_transparency: 0.0
   lifecycle: defunct
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: never_enriched
   previous_composite: 0.0
   provenance: null
   regulatory:
@@ -115,15 +119,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 1.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/kitchensurfing/kitchensurfing-2026-07-25T223903.png
+security:
+- kind: domain-security
+  name: Kitchensurfing Domain Security
+  slug: kitchensurfing-domain-security
+  summary_line: TLSv1.2 · DNSSEC
 slug: kitchensurfing
 tags:
 - Company

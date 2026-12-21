@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 50.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 331
   human_in_the_loop: 7
@@ -3138,7 +3142,7 @@ common:
   url: https://www.docusign.com/
 - group: other
   href: https://artifacts.apis.io/docusign/capabilities/docusign-capability-edges.yml
-  title: ''
+  title: Docusign Business Capability Map
   type: CapabilityMap
   url: capabilities/docusign-capability-edges.yml
 - group: agent
@@ -3167,92 +3171,92 @@ common:
   url: https://www.postman.com/kinlaneapi/docusign/overview
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-bulk-send-from-template-workflow.yml
-  title: ''
+  title: DocuSign Bulk Send From Template
   type: Arazzo
   url: arazzo/docusign-bulk-send-from-template-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-correct-recipient-email-and-resend-workflow.yml
-  title: ''
+  title: DocuSign Correct Recipient Email and Resend
   type: Arazzo
   url: arazzo/docusign-correct-recipient-email-and-resend-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-create-template-and-send-envelope-workflow.yml
-  title: ''
+  title: DocuSign Create Template and Send Envelope
   type: Arazzo
   url: arazzo/docusign-create-template-and-send-envelope-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-download-completed-documents-workflow.yml
-  title: ''
+  title: DocuSign Download Completed Documents
   type: Arazzo
   url: arazzo/docusign-download-completed-documents-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-draft-envelope-add-recipients-and-send-workflow.yml
-  title: ''
+  title: DocuSign Build a Draft Envelope and Send
   type: Arazzo
   url: arazzo/docusign-draft-envelope-add-recipients-and-send-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-draft-envelope-sender-view-workflow.yml
-  title: ''
+  title: DocuSign Draft Envelope Sender View
   type: Arazzo
   url: arazzo/docusign-draft-envelope-sender-view-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-embedded-signing-view-workflow.yml
-  title: ''
+  title: DocuSign Embedded Signing View
   type: Arazzo
   url: arazzo/docusign-embedded-signing-view-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-find-template-and-send-workflow.yml
-  title: ''
+  title: DocuSign Find Template and Send
   type: Arazzo
   url: arazzo/docusign-find-template-and-send-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-inspect-recipient-tabs-workflow.yml
-  title: ''
+  title: DocuSign Inspect Recipient Tabs
   type: Arazzo
   url: arazzo/docusign-inspect-recipient-tabs-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-list-sent-envelopes-and-check-status-workflow.yml
-  title: ''
+  title: DocuSign List Sent Envelopes and Check Status
   type: Arazzo
   url: arazzo/docusign-list-sent-envelopes-and-check-status-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-multi-signer-routing-order-workflow.yml
-  title: ''
+  title: DocuSign Multi-Signer Sequential Routing
   type: Arazzo
   url: arazzo/docusign-multi-signer-routing-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-prefill-text-tabs-and-send-workflow.yml
-  title: ''
+  title: DocuSign Prefill Text Tabs and Send
   type: Arazzo
   url: arazzo/docusign-prefill-text-tabs-and-send-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-resend-envelope-to-pending-recipients-workflow.yml
-  title: ''
+  title: DocuSign Resend Envelope to Pending Recipients
   type: Arazzo
   url: arazzo/docusign-resend-envelope-to-pending-recipients-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-send-envelope-and-track-status-workflow.yml
-  title: ''
+  title: DocuSign Send Envelope and Track Status
   type: Arazzo
   url: arazzo/docusign-send-envelope-and-track-status-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-send-envelope-with-custom-fields-workflow.yml
-  title: ''
+  title: DocuSign Send Envelope With Custom Fields
   type: Arazzo
   url: arazzo/docusign-send-envelope-with-custom-fields-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-send-from-template-and-poll-workflow.yml
-  title: ''
+  title: DocuSign Send From Template and Poll
   type: Arazzo
   url: arazzo/docusign-send-from-template-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-update-template-recipients-workflow.yml
-  title: ''
+  title: DocuSign Update Template Recipients
   type: Arazzo
   url: arazzo/docusign-update-template-recipients-workflow.yml
 - group: design
   href: https://artifacts.apis.io/docusign/arazzo/docusign-void-envelope-if-not-completed-workflow.yml
-  title: ''
+  title: DocuSign Void Envelope If Not Completed
   type: Arazzo
   url: arazzo/docusign-void-envelope-if-not-completed-workflow.yml
 - group: company
@@ -3359,8 +3363,16 @@ common:
   title: ''
   type: SDKs
   url: https://developers.docusign.com/docs/sdks/
-- group: agent
+- group: other
   title: ''
+  type: UseCases
+  url: https://www.docusign.com/use-cases
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.docusign.com/integrations
+- group: agent
+  title: MCP Server
   type: MCPServer
   url: https://github.com/docusign/mcp-agent-foundry-procurement-python
 - group: commercial
@@ -3389,11 +3401,11 @@ common:
   type: DataLicense
   url: data-license/docusign-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/docusign/docusign-claude-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/docusign/docusign-antigravity-plugin
 created: '2024-06-07T00:00:00.000Z'
@@ -4144,7 +4156,7 @@ overview: 'Docusign publishes 10 API contracts, indexed on the [APIs.io](https:/
   The Docusign catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Docusign''s developer surface includes sandbox, documentation, pricing, authentication, developer portal, support, Stack Overflow tag, and 77 more developer resources.'
+  Docusign''s developer surface includes sandbox, documentation, pricing, authentication, developer portal, support, Stack Overflow tag, and 79 more developer resources.'
 plans:
 - name: Docusign Plans Pricing
   plan_count: 10
@@ -4212,14 +4224,14 @@ scopes:
   summary_line: 13 scopes · authorizationCode/implicit
 score:
   band: exemplar
-  composite: 79.3
+  composite: 79.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.62
+      contribution: 3.96
       facet: regulatory
       mean: 15.1
-      score: 39.2
+      score: 41.5
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -4229,7 +4241,7 @@ score:
       weight: 0.1
     base: 70.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 79.35
+    uncapped: 79.69
   coverage:
     artifact_dirs: 50
     catalog_earned: 84.0
@@ -4237,7 +4249,7 @@ score:
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.8
+  delta: 0.4
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
@@ -4256,7 +4268,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 71.5
+  previous_composite: 79.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -4272,10 +4284,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 41.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 61.1

@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 86.2
-  scored_at: '2026-12-12'
+  score: 86.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 4
@@ -176,33 +180,7 @@ apis:
     question: How do I know when a payment session reaches paid or delivered?
   phrasing_ops: 1
   slug: smklog-com-webhooks-api
-- baseURL: https://quote-api.smklog.com
-  baseurl_source: declared
-  description: Agent-prepared payment sessions completed by a human on smklog.com.
-  name: SMKlog Checkout API
-  phrasing_intents:
-  - id: createPaymentSession
-    intent: Price a shipment and hand off to checkout
-    question: How do I price a package and send the customer to pay for it?
-  - id: getCheckoutStatus
-    intent: Check a payment session's stage
-    question: Has the customer paid for their package yet?
-  - id: cancelPaymentSession
-    intent: Cancel a checkout session
-    question: How do I cancel a package checkout before the customer pays?
-  phrasing_ops: 3
-  slug: smklog-com-checkout-api
-- baseURL: https://quote-api.smklog.com
-  baseurl_source: declared
-  description: Live parcel rate quotes from a US origin.
-  name: SMKlog Quotes API
-  phrasing_intents:
-  - id: getParcelQuote
-    intent: Price a US parcel shipment across carriers
-    question: What would it cost to ship a guitar from New York to London?
-  phrasing_ops: 1
-  slug: smklog-com-quotes-api
-artifact_total: 47
+artifact_total: 45
 asyncapis:
 - description: 'What SMKlog sends to an agent''s endpoint after a payment session is created with a callback_url (createPaymentSession, upsertPaymentSession or updatePaymentSession on https://quote-api.smklog.com): on'
   name: SMKlog payment-session webhooks
@@ -360,7 +338,7 @@ common:
   url: https://smklog.com/.well-known/http-message-signatures-directory
 - group: other
   href: https://artifacts.apis.io/smklog-com/capabilities/smklog-com-capability-edges.yml
-  title: ''
+  title: SMKlog Business Capability Map
   type: CapabilityMap
   url: capabilities/smklog-com-capability-edges.yml
 - group: commercial
@@ -429,7 +407,7 @@ common:
   type: LLMsTxt
   url: llms/smklog-com-llms.txt
 - group: agent
-  title: ''
+  title: Provider-hosted llms.txt
   type: LLMsTxt
   url: https://smklog.com/llms.txt
 - group: other
@@ -490,7 +468,7 @@ common:
   type: About
   url: https://smklog.com/about
 - group: other
-  title: ''
+  title: Founder and CEO
   type: Leadership
   url: https://smklog.com/about
 - group: company
@@ -498,7 +476,7 @@ common:
   type: Newsroom
   url: https://smklog.com/news/
 - group: company
-  title: ''
+  title: Cost guides (1,600+ articles, Atom feed at /feed.xml)
   type: Blog
   url: https://smklog.com/lp/
 - group: start
@@ -542,7 +520,7 @@ common:
   type: RateLimits
   url: https://smklog.com/developers/rate-limits
 - group: operate
-  title: ''
+  title: Rate limits, machine-readable
   type: RateLimits
   url: https://smklog.com/developers/rate-limits.yaml
 - group: operate
@@ -646,62 +624,62 @@ common:
   type: HTTPMessageSignatures
   url: https://smklog.com/.well-known/http-message-signatures-directory
 - group: build
-  title: ''
+  title: MCP stdio bridge (open source)
   type: GitHubRepository
   url: https://github.com/smklog/parcel-shipping-rates-mcp
 - group: design
   href: https://artifacts.apis.io/smklog-com/rules/smklog-com-spectral-rules.yml
-  title: ''
+  title: Provider-published copy (first-party)
   type: SpectralRules
   url: rules/smklog-com-spectral-rules.yml
 - group: design
   href: https://artifacts.apis.io/smklog-com/vocabulary/smklog-com-vocabulary.yaml
-  title: ''
+  title: Provider-published copy (first-party)
   type: Vocabulary
   url: vocabulary/smklog-com-vocabulary.yaml
 - group: commercial
   href: https://artifacts.apis.io/smklog-com/finops/smklog-com-finops.yml
-  title: ''
+  title: Provider-published copy (first-party)
   type: FinOps
   url: finops/smklog-com-finops.yml
 - group: design
   href: https://artifacts.apis.io/smklog-com/json-ld/smklog-com-context.jsonld
-  title: ''
+  title: Provider-published copy (first-party)
   type: JSONLD
   url: json-ld/smklog-com-context.jsonld
 - group: build
   href: https://artifacts.apis.io/smklog-com/postman/smklog-com-quote-api.postman_collection.json
-  title: ''
+  title: Provider-published copy (first-party)
   type: Postman
   url: postman/smklog-com-quote-api.postman_collection.json
 - group: other
   href: https://artifacts.apis.io/smklog-com/overlays/smklog-com-agent-crosswalk-overlay.yaml
-  title: ''
+  title: Provider-published copy (first-party)
   type: Overlay
   url: overlays/smklog-com-agent-crosswalk-overlay.yaml
 - group: build
   href: https://artifacts.apis.io/smklog-com/examples/smklog-com-get-parcel-quote-request-example.json
-  title: ''
+  title: Provider-published example payloads (6 files in examples/)
   type: Examples
   url: examples/smklog-com-get-parcel-quote-request-example.json
 - group: build
-  title: ''
+  title: Official client libraries (open source)
   type: GitHubRepository
   url: https://github.com/smklog/smklog-sdk
 - group: build
-  title: ''
+  title: 'JavaScript / TypeScript SDK (npm: smklog)'
   type: SDK
   url: https://www.npmjs.com/package/smklog
 - group: build
-  title: ''
+  title: 'Python SDK (PyPI: smklog-sdk)'
   type: SDK
   url: https://pypi.org/project/smklog-sdk/
 - group: build
-  title: ''
+  title: Go SDK (module github.com/smklog/smklog-sdk/go)
   type: SDK
   url: https://github.com/smklog/smklog-sdk/tree/main/go
 - group: build
-  title: ''
+  title: smklog command line (ships with the Python package)
   type: CLI
   url: https://pypi.org/project/smklog-sdk/#command-line
 - group: commercial
@@ -725,7 +703,7 @@ common:
   type: Eligibility
   url: eligibility/smklog-com-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://quote-api.smklog.com/.well-known/agent-skills/index.json
 created: '2026-09-19'
@@ -806,7 +784,7 @@ modified: '2026-12-07'
 name: SMKlog
 nav: Providers
 network: true
-overview: 'SMKlog publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Operations API, Dimensional Weight API, Holiday Shipping API, and 9 more. Tagged areas include Company, Shipping, Logistics, Parcel Shipping, and Shipping Rates.
+overview: 'SMKlog publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Operations API, Dimensional Weight API, Holiday Shipping API, and 7 more. Tagged areas include Company, Shipping, Logistics, Parcel Shipping, and Shipping Rates.
 
 
   The SMKlog catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
@@ -820,7 +798,7 @@ plans:
 - name: SMKlog Price Estimates
   plan_count: 0
   slug: smklog-com-price-estimates
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 3
   name: SMKlog Rate Limits
@@ -861,10 +839,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 11.57
+      contribution: 11.3
       facet: regulatory
       mean: 15.1
-      score: 92.2
+      score: 90.4
       weight: 0.15
     - against: peer mean
       contribution: 9.29
@@ -874,7 +852,7 @@ score:
       weight: 0.1
     base: 88.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 109.72
+    uncapped: 109.45
   coverage:
     artifact_dirs: 48
     catalog_earned: 97.5
@@ -898,7 +876,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
-      total: 12
+      total: 10
     mcp: first-party
     skills: first-party
   regulatory:
@@ -906,9 +884,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 92.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 90.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

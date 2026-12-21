@@ -36,22 +36,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 55.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 674
   human_in_the_loop: 7
@@ -1774,7 +1778,7 @@ common:
   url: https://www.hubspot.com/
 - group: other
   href: https://artifacts.apis.io/hubspot/capabilities/hubspot-capability-edges.yml
-  title: ''
+  title: HubSpot Business Capability Map
   type: CapabilityMap
   url: capabilities/hubspot-capability-edges.yml
 - group: operate
@@ -1817,112 +1821,112 @@ common:
   url: https://www.postman.com/kinlaneapi/hubspot/overview
 - group: design
   href: https://artifacts.apis.io/hubspot/arazzo/hubspot-add-note-to-record-workflow.yml
-  title: ''
+  title: Add a Note to a Record
   type: Arazzo
   url: arazzo/hubspot-add-note-to-record-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hubspot/arazzo/hubspot-advance-deal-stage-workflow.yml
-  title: ''
+  title: Advance a Deal Stage
   type: Arazzo
   url: arazzo/hubspot-advance-deal-stage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hubspot/arazzo/hubspot-associate-records-workflow.yml
-  title: ''
+  title: Associate Two CRM Records
   type: Arazzo
   url: arazzo/hubspot-associate-records-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hubspot/arazzo/hubspot-batch-import-contacts-workflow.yml
-  title: ''
+  title: Batch Import Contacts
   type: Arazzo
   url: arazzo/hubspot-batch-import-contacts-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hubspot/arazzo/hubspot-capture-analytics-event-workflow.yml
-  title: ''
+  title: Query Behavioral Analytics Events
   type: Arazzo
   url: arazzo/hubspot-capture-analytics-event-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hubspot/arazzo/hubspot-create-cms-page-workflow.yml
-  title: ''
+  title: Create and Publish a CMS Page
   type: Arazzo
   url: arazzo/hubspot-create-cms-page-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hubspot/arazzo/hubspot-create-contact-with-company-workflow.yml
-  title: ''
+  title: Create a Contact With a Company
   type: Arazzo
   url: arazzo/hubspot-create-contact-with-company-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hubspot/arazzo/hubspot-create-deal-with-associations-workflow.yml
-  title: ''
+  title: Create a Deal With Associations
   type: Arazzo
   url: arazzo/hubspot-create-deal-with-associations-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hubspot/arazzo/hubspot-create-followup-task-workflow.yml
-  title: ''
+  title: Create a Follow-up Task
   type: Arazzo
   url: arazzo/hubspot-create-followup-task-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hubspot/arazzo/hubspot-create-ticket-for-contact-workflow.yml
-  title: ''
+  title: Create a Ticket For a Contact
   type: Arazzo
   url: arazzo/hubspot-create-ticket-for-contact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hubspot/arazzo/hubspot-list-payments-workflow.yml
-  title: ''
+  title: List and Read Commerce Payments
   type: Arazzo
   url: arazzo/hubspot-list-payments-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hubspot/arazzo/hubspot-log-call-on-contact-workflow.yml
-  title: ''
+  title: Log a Call on a Contact
   type: Arazzo
   url: arazzo/hubspot-log-call-on-contact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hubspot/arazzo/hubspot-log-email-engagement-workflow.yml
-  title: ''
+  title: Log an Email Engagement
   type: Arazzo
   url: arazzo/hubspot-log-email-engagement-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hubspot/arazzo/hubspot-log-meeting-on-deal-workflow.yml
-  title: ''
+  title: Log a Meeting on a Deal
   type: Arazzo
   url: arazzo/hubspot-log-meeting-on-deal-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hubspot/arazzo/hubspot-manage-hubdb-table-workflow.yml
-  title: ''
+  title: Manage a HubDB Table
   type: Arazzo
   url: arazzo/hubspot-manage-hubdb-table-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hubspot/arazzo/hubspot-oauth-token-lifecycle-workflow.yml
-  title: ''
+  title: OAuth Token Lifecycle
   type: Arazzo
   url: arazzo/hubspot-oauth-token-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hubspot/arazzo/hubspot-publish-blog-post-workflow.yml
-  title: ''
+  title: Publish a Blog Post
   type: Arazzo
   url: arazzo/hubspot-publish-blog-post-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hubspot/arazzo/hubspot-respond-to-conversation-workflow.yml
-  title: ''
+  title: Respond to a Conversation
   type: Arazzo
   url: arazzo/hubspot-respond-to-conversation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hubspot/arazzo/hubspot-search-and-add-to-list-workflow.yml
-  title: ''
+  title: Search and Add to a List
   type: Arazzo
   url: arazzo/hubspot-search-and-add-to-list-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hubspot/arazzo/hubspot-send-marketing-email-workflow.yml
-  title: ''
+  title: Send a Transactional Marketing Email
   type: Arazzo
   url: arazzo/hubspot-send-marketing-email-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hubspot/arazzo/hubspot-triage-tasks-workflow.yml
-  title: ''
+  title: Triage Tasks
   type: Arazzo
   url: arazzo/hubspot-triage-tasks-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hubspot/arazzo/hubspot-upsert-contact-workflow.yml
-  title: ''
+  title: Upsert a Contact
   type: Arazzo
   url: arazzo/hubspot-upsert-contact-workflow.yml
 - group: company
@@ -1965,6 +1969,10 @@ common:
   title: ''
   type: Events
   url: https://www.hubspot.com/developer-community-events
+- group: build
+  title: ''
+  type: Integrations
+  url: https://ecosystem.hubspot.com/marketplace/apps
 - group: commercial
   title: ''
   type: PrivacyPolicy
@@ -1974,114 +1982,114 @@ common:
   type: TermsOfService
   url: https://legal.hubspot.com/terms-of-service
 - group: start
-  title: ''
+  title: Getting started overview | HubSpot
   type: GettingStarted
   url: https://developers.hubspot.com/docs/getting-started/developer-overview
 - group: docs
-  title: ''
+  title: Guides | HubSpot
   type: Documentation
   url: https://developers.hubspot.com/docs/guides/api
 - group: docs
-  title: ''
+  title: HubSpot API reference | HubSpot
   type: Documentation
   url: https://developers.hubspot.com/docs/reference/api/overview
 - group: start
-  title: ''
+  title: HubSpot Login and Sign in
   type: Login
   url: https://app.hubspot.com/login
 - group: operate
-  title: ''
+  title: HubSpot Customer Platform Demo
   type: Contact
   url: https://offers.hubspot.com/crm-platform-demo
 - group: docs
-  title: ''
+  title: About HubSpot | HubSpots Story
   type: Documentation
   url: https://www.hubspot.com/our-story
 - group: company
-  title: ''
+  title: HubSpot Blog | Marketing, Sales, Agency, and Customer Success Content
   type: Blog
   url: https://blog.hubspot.com/
 - group: auth
-  title: ''
+  title: HubSpot Security Program
   type: Security
   url: https://legal.hubspot.com/security
 - group: company
-  title: ''
+  title: HubSpot Affiliate Program | Overview
   type: Partners
   url: https://www.hubspot.com/partners/affiliates
 - group: company
-  title: ''
+  title: HubSpot Partner Programs
   type: Partners
   url: https://www.hubspot.com/partners
 - group: commercial
-  title: ''
+  title: Marketing Software Pricing | HubSpot
   type: Pricing
   url: https://www.hubspot.com/pricing/marketing/enterprise
 - group: other
-  title: ''
+  title: Case Studies | HubSpot
   type: Showcase
   url: https://www.hubspot.com/case-studies
 - group: start
-  title: ''
+  title: HubSpot Developer Sign Up
   type: Signup
   url: https://app.hubspot.com/signup/developers
 - group: auth
-  title: ''
+  title: HubSpot Authentication Overview
   type: Authentication
   url: https://developers.hubspot.com/docs/api/intro-to-auth
 - group: operate
-  title: ''
+  title: HubSpot API Usage Guidelines and Limits
   type: RateLimits
   url: https://developers.hubspot.com/docs/developer-tooling/platform/usage-guidelines
 - group: operate
-  title: ''
+  title: HubSpot Status
   type: StatusPage
   url: https://status.hubspot.com
 - group: operate
-  title: ''
+  title: HubSpot APIs and Integrations Community
   type: Support
   url: https://community.hubspot.com/t5/APIs-Integrations/bd-p/integrations
 - group: build
-  title: ''
+  title: HubSpot GitHub Organization
   type: GitHubOrganization
   url: https://github.com/HubSpot
 - group: build
-  title: ''
+  title: HubSpot Public API Spec Collection
   type: GitHubRepository
   url: https://github.com/HubSpot/HubSpot-public-api-spec-collection
 - group: build
-  title: ''
+  title: HubSpot Client Libraries
   type: SDKs
   url: https://developers.hubspot.com/docs/developer-tooling/sdks/node
 - group: operate
-  title: ''
+  title: HubSpot on Stack Overflow
   type: StackOverflow
   url: https://stackoverflow.com/questions/tagged/hubspot
 - group: other
-  title: ''
+  title: HubSpot Public API Postman Workspace
   type: Resources
   url: https://www.postman.com/hubspot/hubspot-public-api-workspace/overview
 - group: other
-  title: ''
+  title: HubSpot Developer Tools
   type: Resources
   url: https://developers.hubspot.com/developer-tools
 - group: docs
-  title: ''
+  title: HubSpot APIs by Product Tier
   type: APIReference
   url: https://developers.hubspot.com/apisbytier
 - group: docs
   href: https://artifacts.apis.io/hubspot/json-schema/hubspot-crm-object-schema.json
-  title: ''
+  title: HubSpot CRM Object JSON Schema
   type: JSONSchema
   url: json-schema/hubspot-crm-object-schema.json
 - group: docs
   href: https://artifacts.apis.io/hubspot/json-schema/hubspot-crm-search-request-schema.json
-  title: ''
+  title: HubSpot CRM Search Request JSON Schema
   type: JSONSchema
   url: json-schema/hubspot-crm-search-request-schema.json
 - group: design
   href: https://artifacts.apis.io/hubspot/json-ld/hubspot-context.jsonld
-  title: ''
+  title: HubSpot JSON-LD Context
   type: JSONLD
   url: json-ld/hubspot-context.jsonld
 - group: build
@@ -2294,148 +2302,148 @@ common:
   url: vocabulary/hubspot-vocabulary.yaml
 - group: agent
   href: https://artifacts.apis.io/hubspot/mcp/hubspot-mcp.yml
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: mcp/hubspot-mcp.yml
 - group: build
-  title: ''
+  title: HubSpot NOC Skills Evaluation Repository
   type: GitHubRepository
   url: https://github.com/HubSpot/noc-skills
 - group: build
   href: https://artifacts.apis.io/hubspot/packages/hubspot-packages.yml
-  title: ''
+  title: HubSpot Client Libraries and Packages
   type: Packages
   url: packages/hubspot-packages.yml
 - group: build
   href: https://artifacts.apis.io/hubspot/packages/hubspot-packages.yml
-  title: ''
+  title: HubSpot SDKs
   type: SDKs
   url: packages/hubspot-packages.yml
 - group: agent
   href: https://artifacts.apis.io/hubspot/well-known/hubspot-well-known.yml
-  title: ''
+  title: HubSpot Well-Known Discovery Probe
   type: WellKnown
   url: well-known/hubspot-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/hubspot/well-known/hubspot-security.txt
-  title: ''
+  title: HubSpot security.txt
   type: SecurityTxt
   url: well-known/hubspot-security.txt
 - group: auth
-  title: ''
+  title: HubSpot Security and Vulnerability Disclosure Policy
   type: Security
   url: https://hackerone.com/hubspot
 - group: auth
-  title: ''
+  title: HubSpot Compliance and Certifications
   type: Compliance
   url: https://trust.hubspot.com/
 - group: build
   href: https://artifacts.apis.io/hubspot/mcp/hubspot-tool-crosswalk.yml
-  title: ''
+  title: HubSpot MCP Tool Crosswalk
   type: ToolCrosswalk
   url: mcp/hubspot-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/hubspot/llms/hubspot-llms.txt
-  title: ''
+  title: HubSpot llms.txt
   type: LLMsTxt
   url: llms/hubspot-llms.txt
 - group: other
   href: https://artifacts.apis.io/hubspot/overlays/_index.yml
-  title: ''
+  title: API Evangelist OpenAPI Overlays for HubSpot
   type: Overlay
   url: overlays/_index.yml
 - group: design
   href: https://artifacts.apis.io/hubspot/conformance/hubspot-conformance.yml
-  title: ''
+  title: HubSpot Standards Conformance
   type: Conformance
   url: conformance/hubspot-conformance.yml
 - group: design
   href: https://artifacts.apis.io/hubspot/errors/hubspot-problem-types.yml
-  title: ''
+  title: HubSpot Error Catalog
   type: ErrorCatalog
   url: errors/hubspot-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/hubspot/lifecycle/hubspot-lifecycle.yml
-  title: ''
+  title: HubSpot API Lifecycle and Versioning
   type: Lifecycle
   url: lifecycle/hubspot-lifecycle.yml
 - group: operate
-  title: ''
+  title: HubSpot Status
   type: StatusPage
   url: https://status.hubspot.com
 - group: operate
-  title: ''
+  title: HubSpot Deprecation and Date-Based Version Policy
   type: Deprecation
   url: https://developers.hubspot.com/changelog
 - group: design
   href: https://artifacts.apis.io/hubspot/conventions/hubspot-conventions.yml
-  title: ''
+  title: HubSpot API Conventions
   type: Conventions
   url: conventions/hubspot-conventions.yml
 - group: operate
   href: https://artifacts.apis.io/hubspot/changelog/hubspot-changelog.yml
-  title: ''
+  title: HubSpot Developer Changelog
   type: ChangeLog
   url: changelog/hubspot-changelog.yml
 - group: build
   href: https://artifacts.apis.io/hubspot/cli/hubspot-cli.yml
-  title: ''
+  title: HubSpot CLI
   type: CLI
   url: cli/hubspot-cli.yml
 - group: design
   href: https://artifacts.apis.io/hubspot/components/hubspot-components.yml
-  title: ''
+  title: HubSpot Embedded UI Components
   type: Components
   url: components/hubspot-components.yml
 - group: start
   href: https://artifacts.apis.io/hubspot/sandbox/hubspot-sandbox.yml
-  title: ''
+  title: HubSpot Sandboxes and Developer Test Accounts
   type: Sandbox
   url: sandbox/hubspot-sandbox.yml
 - group: design
   href: https://artifacts.apis.io/hubspot/data-model/hubspot-data-model.yml
-  title: ''
+  title: HubSpot Data Model
   type: DataModel
   url: data-model/hubspot-data-model.yml
 - group: docs
   href: https://artifacts.apis.io/hubspot/asyncapi/hubspot-webhooks-asyncapi.yml
-  title: ''
+  title: HubSpot Webhooks AsyncAPI
   type: AsyncAPI
   url: asyncapi/hubspot-webhooks-asyncapi.yml
 - group: design
   href: https://artifacts.apis.io/hubspot/asyncapi/hubspot-webhooks-asyncapi.yml
-  title: ''
+  title: HubSpot Webhooks
   type: Webhooks
   url: asyncapi/hubspot-webhooks-asyncapi.yml
 - group: agent
   href: https://artifacts.apis.io/hubspot/skills/_index.yml
-  title: ''
+  title: HubSpot Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: commercial
   href: https://artifacts.apis.io/hubspot/plans/hubspot-plans-pricing.yml
-  title: ''
+  title: HubSpot Plans and Pricing
   type: Plans
   url: plans/hubspot-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/hubspot/rate-limits/hubspot-rate-limits.yml
-  title: ''
+  title: HubSpot API Rate Limits
   type: RateLimits
   url: rate-limits/hubspot-rate-limits.yml
 - group: start
-  title: ''
+  title: HubSpot Developer Portal
   type: DeveloperPortal
   url: https://developers.hubspot.com/
 - group: start
-  title: ''
+  title: HubSpot Developer Sign Up
   type: SignUp
   url: https://app.hubspot.com/signup/developers
 - group: build
-  title: ''
+  title: HubSpot Public API Postman Workspace
   type: Postman
   url: https://www.postman.com/hubspot/hubspot-public-api-workspace/overview
 - group: docs
-  title: ''
+  title: HubSpot Error Handling Reference
   type: APIReference
   url: https://developers.hubspot.com/docs/reference/api/other-resources/error-handling
 - group: commercial
@@ -2469,11 +2477,11 @@ common:
   type: DataLicense
   url: data-license/hubspot-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/hubspot/agent-cli-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/hubspot/hubspot-mcp-plugins
 created: 2023/11/14
@@ -9380,7 +9388,7 @@ overview: 'HubSpot publishes 107 API contracts, indexed on the [APIs.io](https:/
   The HubSpot catalog on APIs.io includes 1 event-driven AsyncAPI specification, 61 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  HubSpot''s developer surface includes authentication, API reference, developer portal, documentation, changelog, support, engineering blog, and 185 more developer resources.'
+  HubSpot''s developer surface includes authentication, API reference, developer portal, documentation, changelog, support, engineering blog, and 186 more developer resources.'
 plans:
 - name: HubSpot Plans Pricing
   plan_count: 4
@@ -9388,7 +9396,7 @@ plans:
 - name: HubSpot Price Estimates
   plan_count: 0
   slug: hubspot-price-estimates
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 13
   name: HubSpot Rate Limits
@@ -9448,14 +9456,14 @@ scopes:
   summary_line: 29 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 94.0
+  composite: 94.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.78
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 47.0
       weight: 0.15
     - against: peer mean
       contribution: 9.29
@@ -9465,7 +9473,7 @@ score:
       weight: 0.1
     base: 80.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 94.04
+    uncapped: 94.32
   coverage:
     artifact_dirs: 56
     catalog_earned: 87.0
@@ -9473,7 +9481,7 @@ score:
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.7
+  delta: 0.3
   facets:
     access_clarity: 100.0
     contract_governance: 45.5
@@ -9486,7 +9494,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 92.3
+  previous_composite: 94.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -9502,9 +9510,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 47.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

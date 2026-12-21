@@ -20,7 +20,7 @@ modified: '2026-12-06'
 name: Point Nine Capital
 nav: Providers
 network: true
-random_paper: 17
+random_paper: 25
 slug: point-nine
 tags:
 - Venture Capital

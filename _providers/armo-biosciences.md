@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Eli Lilly
   type: ParentCompany
   url: https://apis.io/providers/eli-lilly/
 created: '2026-07-17'
@@ -24,7 +24,7 @@ name: ARMO BioSciences *
 nav: Providers
 network: true
 overview: ARMO BioSciences * is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Life Sciences, Biotechnology, Immuno-Oncology, and Pharmaceuticals.
-random_paper: 11
+random_paper: 35
 slug: armo-biosciences
 tags:
 - Company

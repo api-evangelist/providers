@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 2
@@ -136,7 +140,7 @@ common:
   type: ContributionGuide
   url: https://github.com/apache/flink/blob/master/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/apache/flink/blob/master/LICENSE
 - group: agent
@@ -178,6 +182,10 @@ common:
   title: ''
   type: Community
   url: https://flink.apache.org/community/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://flink.apache.org/ecosystem/
 created: '2025-01-01'
 description: Apache Flink is an open-source framework and distributed processing engine for stateful computations over unbounded and bounded data streams. It is designed to run in all common cluster environments and to perform computations at in-memory speed and at any scale. Flink exposes a REST API on the JobManager Dispatcher that allows external systems to query cluster status, submit and manage jobs, trigger savepoints and checkpoints, upload and run JARs, and inspect metrics, accumulators, and exception histories. The same REST endpoints power the Flink Web UI.
 finops:
@@ -200,12 +208,12 @@ overview: 'Apache Flink publishes 1 API contract, indexed on the [APIs.io](https
   The Apache Flink catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Apache Flink''s developer surface includes documentation, engineering blog, and 13 more developer resources.'
+  Apache Flink''s developer surface includes documentation, engineering blog, and 14 more developer resources.'
 plans:
 - name: Apache Flink Plans Pricing
   plan_count: 3
   slug: flink-plans-pricing
-random_paper: 0
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: Apache Flink Rate Limits
@@ -225,14 +233,14 @@ rules:
   slug: flink-rules
 score:
   band: emerging
-  composite: 25.3
+  composite: 25.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.49
+      contribution: -0.1
       facet: regulatory
       mean: 15.1
-      score: 11.8
+      score: 14.4
       weight: 0.15
     - against: base
       contribution: 1.5
@@ -247,7 +255,7 @@ score:
       weight: 0.1
     base: 24.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.29
+    uncapped: 25.68
   coverage:
     artifact_dirs: 13
     catalog_earned: 42.5
@@ -255,7 +263,7 @@ score:
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.4
   facets:
     access_clarity: 6.4
     contract_governance: 13.6
@@ -266,7 +274,7 @@ score:
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 25.4
+  previous_composite: 25.3
   provenance:
     agentic_access: derived
     contracts:
@@ -279,9 +287,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

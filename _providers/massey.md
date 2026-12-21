@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -26,20 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.0
-  scored_at: '2026-11-21'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Massey University's own SAML 2.0 / Shibboleth Identity Provider. The metadata document is public, machine-readable and continuously published to federation partners. It advertises SAML 2.0, SAML 1.1 a
@@ -286,7 +293,7 @@ modified: '2026-09-16'
 name: Massey University
 nav: Providers
 network: true
-overview: 'Massey University publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Core API, Discovery API, News API, and 9 more. Tagged areas include Education, Higher Education, University, New Zealand, and Research.
+overview: 'Massey University publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Core API, Discovery API, News API, and 9 more. Tagged areas include Education, Higher Education, University, New Zealand, and Research.
 
 
   The Massey University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -297,7 +304,7 @@ plans:
 - name: Massey University Plans Pricing
   plan_count: 2
   slug: massey-plans-pricing
-random_paper: 14
+random_paper: 18
 rate_limits:
 - limit_count: 1
   name: Massey University Rate Limits
@@ -316,18 +323,18 @@ rules:
   slug: massey-openapi-rules
 score:
   band: thin
-  composite: 28.5
+  composite: 28.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.03
+      contribution: 0.38
       facet: regulatory
       mean: 18.4
-      score: 18.6
+      score: 20.9
       weight: 0.15
-    base: 28.47
+    base: 27.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.5
+    uncapped: 28.06
   coverage:
     artifact_dirs: 23
     catalog_earned: 57.8
@@ -335,12 +342,12 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 27.7
     contract_governance: 11.4
-    contract_quality: 29.2
-    developer_ergonomics: 35.7
+    contract_quality: 32.3
+    developer_ergonomics: 27.9
     discoverability: 58.9
     operational_transparency: 9.5
   jurisdiction:
@@ -350,7 +357,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 28.5
+  previous_composite: 27.7
   provenance:
     conformance: derived
     contracts:
@@ -363,9 +370,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 18.6
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -380,7 +387,7 @@ security:
 - kind: domain-security
   name: Massey University Domain Security
   slug: massey-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: massey
 tags:
 - Education

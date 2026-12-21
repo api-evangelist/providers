@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.8
-  scored_at: '2026-12-12'
+  score: 17.9
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - description: Agent2Agent agent at https://publicdata-agent.songt50.us — a JSON-RPC 2.0 endpoint at the host root (POST only) with an A2A 0.3.0 agent card at /.well-known/agent-card.json and the legacy /.well-known
@@ -84,7 +88,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/SongT-50
 - group: docs
-  title: ''
+  title: Repository READMEs (the provider publishes no other documentation)
   type: Documentation
   url: https://github.com/SongT-50/korean-public-data-mcp
 - group: build
@@ -92,7 +96,7 @@ common:
   type: SourceCode
   url: https://github.com/SongT-50
 - group: learn
-  title: ''
+  title: 삽질코딩 YouTube channel
   type: YouTube
   url: https://www.youtube.com/channel/UCSHxaZHNDOrp0h0Ux8_6CVQ
 - group: other
@@ -106,7 +110,7 @@ common:
   type: MCPServer
   url: mcp/songt50-us-mcp.yml
 - group: agent
-  title: ''
+  title: Official MCP registry entries (four servers)
   type: MCPServer
   url: https://registry.modelcontextprotocol.io/v0/servers?search=io.github.SongT-50
 - group: agent
@@ -214,25 +218,25 @@ plans:
 - name: sapjilcoding Plans Pricing
   plan_count: 3
   slug: songt50-us-plans-pricing
-random_paper: 9
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: sapjilcoding Rate Limits
   slug: songt50-us-rate-limits
 score:
   band: emerging
-  composite: 23.1
+  composite: 23.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: -0.47
       facet: regulatory
       mean: 13.3
-      score: 10.8
+      score: 10.2
       weight: 0.15
     base: 23.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.08
+    uncapped: 22.99
   coverage:
     artifact_dirs: 18
     catalog_earned: 52.0
@@ -255,7 +259,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 23.2
+  previous_composite: 23.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -264,9 +268,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

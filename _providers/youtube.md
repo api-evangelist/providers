@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 55
   human_in_the_loop: 0
@@ -877,7 +881,7 @@ common:
   url: https://www.youtube.com/
 - group: other
   href: https://artifacts.apis.io/youtube/capabilities/youtube-capability-edges.yml
-  title: ''
+  title: Youtube Business Capability Map
   type: CapabilityMap
   url: capabilities/youtube-capability-edges.yml
 - group: agent
@@ -911,97 +915,97 @@ common:
   url: https://www.postman.com/kinlaneapi/youtube/overview
 - group: design
   href: https://artifacts.apis.io/youtube/arazzo/youtube-channel-comment-threads-reply-workflow.yml
-  title: ''
+  title: YouTube Channel Comment Threads and Reply
   type: Arazzo
   url: arazzo/youtube-channel-comment-threads-reply-workflow.yml
 - group: design
   href: https://artifacts.apis.io/youtube/arazzo/youtube-channel-playlists-items-workflow.yml
-  title: ''
+  title: YouTube Channel Playlists and Items
   type: Arazzo
   url: arazzo/youtube-channel-playlists-items-workflow.yml
 - group: design
   href: https://artifacts.apis.io/youtube/arazzo/youtube-copy-playlist-items-workflow.yml
-  title: ''
+  title: YouTube Copy Playlist Items
   type: Arazzo
   url: arazzo/youtube-copy-playlist-items-workflow.yml
 - group: design
   href: https://artifacts.apis.io/youtube/arazzo/youtube-create-playlist-add-items-workflow.yml
-  title: ''
+  title: YouTube Create Playlist and Add Items
   type: Arazzo
   url: arazzo/youtube-create-playlist-add-items-workflow.yml
 - group: design
   href: https://artifacts.apis.io/youtube/arazzo/youtube-discover-and-comment-workflow.yml
-  title: ''
+  title: YouTube Discover and Comment
   type: Arazzo
   url: arazzo/youtube-discover-and-comment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/youtube/arazzo/youtube-mine-channel-uploads-workflow.yml
-  title: ''
+  title: YouTube My Channel Uploads
   type: Arazzo
   url: arazzo/youtube-mine-channel-uploads-workflow.yml
 - group: design
   href: https://artifacts.apis.io/youtube/arazzo/youtube-moderate-comment-threads-workflow.yml
-  title: ''
+  title: YouTube Moderate Comment Threads
   type: Arazzo
   url: arazzo/youtube-moderate-comment-threads-workflow.yml
 - group: design
   href: https://artifacts.apis.io/youtube/arazzo/youtube-post-and-moderate-comment-workflow.yml
-  title: ''
+  title: YouTube Post and Moderate a Comment Thread
   type: Arazzo
   url: arazzo/youtube-post-and-moderate-comment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/youtube/arazzo/youtube-post-comment-thread-reply-workflow.yml
-  title: ''
+  title: YouTube Post Comment Thread and Reply
   type: Arazzo
   url: arazzo/youtube-post-comment-thread-reply-workflow.yml
 - group: design
   href: https://artifacts.apis.io/youtube/arazzo/youtube-search-channel-subscribe-workflow.yml
-  title: ''
+  title: YouTube Search Channel and Subscribe
   type: Arazzo
   url: arazzo/youtube-search-channel-subscribe-workflow.yml
 - group: design
   href: https://artifacts.apis.io/youtube/arazzo/youtube-search-playlist-list-items-workflow.yml
-  title: ''
+  title: YouTube Search Playlist and List Items
   type: Arazzo
   url: arazzo/youtube-search-playlist-list-items-workflow.yml
 - group: design
   href: https://artifacts.apis.io/youtube/arazzo/youtube-search-video-captions-workflow.yml
-  title: ''
+  title: YouTube Search Video and List Captions
   type: Arazzo
   url: arazzo/youtube-search-video-captions-workflow.yml
 - group: design
   href: https://artifacts.apis.io/youtube/arazzo/youtube-search-video-comment-threads-workflow.yml
-  title: ''
+  title: YouTube Search to Video Comment Threads
   type: Arazzo
   url: arazzo/youtube-search-video-comment-threads-workflow.yml
 - group: design
   href: https://artifacts.apis.io/youtube/arazzo/youtube-subscribe-and-confirm-workflow.yml
-  title: ''
+  title: YouTube Subscribe and Confirm
   type: Arazzo
   url: arazzo/youtube-subscribe-and-confirm-workflow.yml
 - group: design
   href: https://artifacts.apis.io/youtube/arazzo/youtube-trending-to-playlist-workflow.yml
-  title: ''
+  title: YouTube Trending Videos to Playlist
   type: Arazzo
   url: arazzo/youtube-trending-to-playlist-workflow.yml
 - group: design
   href: https://artifacts.apis.io/youtube/arazzo/youtube-update-video-metadata-workflow.yml
-  title: ''
+  title: YouTube Update Video Metadata
   type: Arazzo
   url: arazzo/youtube-update-video-metadata-workflow.yml
 - group: design
   href: https://artifacts.apis.io/youtube/arazzo/youtube-upload-update-caption-workflow.yml
-  title: ''
+  title: YouTube Upload and Update a Caption Track
   type: Arazzo
   url: arazzo/youtube-upload-update-caption-workflow.yml
 - group: design
   href: https://artifacts.apis.io/youtube/arazzo/youtube-upload-video-add-to-playlist-workflow.yml
-  title: ''
+  title: YouTube Upload Video and Add to Playlist
   type: Arazzo
   url: arazzo/youtube-upload-video-add-to-playlist-workflow.yml
 - group: design
   href: https://artifacts.apis.io/youtube/arazzo/youtube-video-engagement-report-workflow.yml
-  title: ''
+  title: YouTube Video Engagement Report
   type: Arazzo
   url: arazzo/youtube-video-engagement-report-workflow.yml
 - group: build
@@ -1089,180 +1093,180 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/youtube
 - group: start
-  title: ''
+  title: Portal
   type: Portal
   url: https://developers.google.com/youtube/v3
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://developers.google.com/youtube/v3/getting-started
 - group: docs
-  title: ''
+  title: Documentation
   type: Documentation
   url: https://developers.google.com/youtube/v3
 - group: start
-  title: ''
+  title: Guides
   type: GettingStarted
   url: https://developers.google.com/youtube/v3/getting-started
 - group: build
-  title: ''
+  title: Code Examples
   type: CodeExamples
   url: https://developers.google.com/youtube/v3/code_samples
 - group: operate
-  title: ''
+  title: Support
   type: Support
   url: https://developers.google.com/youtube/v3/support
 - group: build
-  title: ''
+  title: SDK
   type: SDKs
   url: https://developers.google.com/youtube/v3/libraries
 - group: auth
-  title: ''
+  title: Authentication
   type: Authentication
   url: https://developers.google.com/youtube/v3/guides/authentication
 - group: operate
-  title: ''
+  title: Change Log
   type: ChangeLog
   url: https://developers.google.com/youtube/v3/revision_history
 - group: operate
-  title: ''
+  title: Rate Limits
   type: RateLimits
   url: https://developers.google.com/youtube/v3/determine_quota_cost
 - group: build
-  title: ''
+  title: GitHub Repository
   type: GitHubRepository
   url: https://github.com/youtube/api-samples
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/youtube
 - group: learn
-  title: ''
+  title: YouTube
   type: YouTube
   url: https://www.youtube.com/user/YouTubeDev
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://developers.google.com/youtube/terms/api-services-terms-of-service
 - group: other
-  title: ''
+  title: Branding
   type: Branding
   url: https://developers.google.com/youtube/terms/branding-guidelines
 - group: operate
-  title: ''
+  title: Change Log
   type: ChangeLog
   url: https://developers.google.com/youtube/terms/revision-history
 - group: operate
-  title: ''
+  title: Support
   type: Support
   url: https://issuetracker.google.com/issues?q=componentid:186600
 - group: operate
-  title: ''
+  title: Stack Overflow
   type: StackOverflow
   url: https://stackoverflow.com/questions/tagged/youtube-api
 - group: start
-  title: ''
+  title: Sign Up
   type: Signup
   url: https://developers.google.com/youtube/registering_an_application
 - group: docs
-  title: ''
+  title: API Reference
   type: APIReference
   url: https://developers.google.com/youtube/v3/docs
 - group: design
-  title: ''
+  title: Errors
   type: ErrorCodes
   url: https://developers.google.com/youtube/v3/docs/errors
 - group: auth
-  title: ''
+  title: Compliance
   type: Compliance
   url: https://developers.google.com/youtube/terms/developer-policies
 - group: auth
-  title: ''
+  title: Compliance
   type: Compliance
   url: https://developers.google.com/youtube/v3/guides/quota_and_compliance_audits
 - group: start
-  title: ''
+  title: Guides
   type: GettingStarted
   url: https://developers.google.com/youtube/v3/guides/implementation
 - group: other
-  title: ''
+  title: X
   type: X
   url: https://x.com/YouTubeDev
 - group: docs
-  title: ''
+  title: Documentation
   type: Documentation
   url: https://developers.google.com/youtube/documentation/
 - group: operate
-  title: ''
+  title: Status Page
   type: StatusPage
   url: https://status.cloud.google.com
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://blog.youtube/news-and-events/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://policies.google.com/privacy
 - group: build
-  title: ''
+  title: Geo Search Tool
   type: CodeExamples
   url: https://github.com/youtube/geo-search-tool
 - group: build
-  title: ''
+  title: iOS Player Helper
   type: SDKs
   url: https://github.com/youtube/youtube-ios-player-helper
 - group: design
   href: https://artifacts.apis.io/youtube/json-ld/youtube-context.jsonld
-  title: ''
+  title: JSON-LD
   type: JSONLD
   url: json-ld/youtube-context.jsonld
 - group: design
   href: https://artifacts.apis.io/youtube/json-ld/youtube-data-context.jsonld
-  title: ''
+  title: JSON-LD Data API
   type: JSONLD
   url: json-ld/youtube-data-context.jsonld
 - group: design
   href: https://artifacts.apis.io/youtube/json-ld/youtube-analytics-context.jsonld
-  title: ''
+  title: JSON-LD Analytics API
   type: JSONLD
   url: json-ld/youtube-analytics-context.jsonld
 - group: design
   href: https://artifacts.apis.io/youtube/json-ld/youtube-live-context.jsonld
-  title: ''
+  title: JSON-LD Live Streaming API
   type: JSONLD
   url: json-ld/youtube-live-context.jsonld
 - group: design
   href: https://artifacts.apis.io/youtube/json-ld/youtube-reporting-context.jsonld
-  title: ''
+  title: JSON-LD Reporting API
   type: JSONLD
   url: json-ld/youtube-reporting-context.jsonld
 - group: docs
   href: https://artifacts.apis.io/youtube/json-schema/youtube-video-schema.json
-  title: ''
+  title: JSON Schema
   type: JSONSchema
   url: json-schema/youtube-video-schema.json
 - group: docs
   href: https://artifacts.apis.io/youtube/json-schema/youtube-channel-schema.json
-  title: ''
+  title: JSON Schema
   type: JSONSchema
   url: json-schema/youtube-channel-schema.json
 - group: design
   href: https://artifacts.apis.io/youtube/rules/youtube-spectral-rules.yml
-  title: ''
+  title: Spectral Rules
   type: SpectralRules
   url: rules/youtube-spectral-rules.yml
 - group: design
   href: https://artifacts.apis.io/youtube/vocabulary/youtube-vocabulary.yaml
-  title: ''
+  title: Vocabulary
   type: Vocabulary
   url: vocabulary/youtube-vocabulary.yaml
 - group: commercial
-  title: ''
+  title: Plans
   type: Plans
   url: ''
 - group: operate
-  title: ''
+  title: Rate Limits
   type: RateLimits
   url: https://developers.google.com/youtube/v3/determine_quota_cost
 - group: start
@@ -2464,7 +2468,7 @@ plans:
 - name: YouTube Plans Pricing
   plan_count: 3
   slug: youtube-plans-pricing
-random_paper: 25
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: YouTube Rate Limits
@@ -2512,14 +2516,14 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: strong
-  composite: 65.9
+  composite: 66.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -2529,7 +2533,7 @@ score:
       weight: 0.1
     base: 62.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.9
+    uncapped: 66.02
   coverage:
     artifact_dirs: 52
     catalog_earned: 57.4
@@ -2537,7 +2541,7 @@ score:
     catalog_gap: 57.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.1
   facets:
     access_clarity: 61.7
     contract_governance: 31.8
@@ -2550,7 +2554,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 65.3
+  previous_composite: 65.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2566,9 +2570,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

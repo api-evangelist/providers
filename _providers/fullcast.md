@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 53.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Fullcast''s remote Model Context Protocol server, exposing go-to-market planning, territory and team hierarchy, coverage, targets, reporting, commissions and document operations to external AI clients '
@@ -171,6 +175,10 @@ common:
   title: ''
   type: Pricing
   url: https://www.fullcast.com/plans-and-pricing-2/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.fullcast.com/product/integrations/
 - group: start
   title: ''
   type: Login
@@ -359,7 +367,7 @@ overview: 'Fullcast publishes 1 API contract, indexed on the [APIs.io](https://a
   The Fullcast catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Fullcast''s developer surface includes authentication, documentation, support, getting-started guide, engineering blog, pricing, changelog, and 35 more developer resources.'
+  Fullcast''s developer surface includes authentication, documentation, support, getting-started guide, engineering blog, pricing, changelog, and 36 more developer resources.'
 plans:
 - name: Fullcast Plans Pricing
   plan_count: 3
@@ -389,14 +397,14 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: strong
-  composite: 55.6
+  composite: 55.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: 1.16
       facet: regulatory
       mean: 15.1
-      score: 20.6
+      score: 22.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -406,7 +414,7 @@ score:
       weight: 0.1
     base: 55.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.56
+    uncapped: 55.89
   coverage:
     artifact_dirs: 39
     catalog_earned: 53.5
@@ -414,7 +422,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
@@ -422,7 +430,7 @@ score:
     developer_ergonomics: 62.2
     discoverability: 75.0
     operational_transparency: 40.5
-  previous_composite: 55.9
+  previous_composite: 55.6
   provenance:
     conformance: first-party
     contracts:
@@ -441,9 +449,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

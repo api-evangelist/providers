@@ -4,6 +4,6 @@ layout: provider
 name: analysis
 nav: Providers
 network: true
-random_paper: 0
+random_paper: 28
 slug: analysis
 ---

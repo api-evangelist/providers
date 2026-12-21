@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 54.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 1
@@ -58,77 +62,195 @@ apis:
   baseurl_source: declared
   description: The Balance API from Citation — 1 operation(s) for balance.
   name: Citation Balance API
+  phrasing_intents:
+  - id: balance
+    intent: Check my available API credits
+    question: How many API credits do I have left?
+  phrasing_ops: 1
   slug: citation-co-balance-api
 - baseURL: https://citation.co/api/v1
   baseurl_source: declared
   description: The Checks API from Citation — 1 operation(s) for checks.
   name: Citation Checks API
+  phrasing_intents:
+  - id: checkJob
+    intent: Queue a Check review of a document
+    question: How do I queue a Check review of my document?
+  phrasing_ops: 1
   slug: citation-co-checks-api
 - baseURL: https://citation.co/api/v1
   baseurl_source: declared
   description: The Documents API from Citation — 17 operation(s) for documents.
   name: Citation Documents API
+  phrasing_intents:
+  - id: listDocuments
+    intent: List documents in my workspace
+    question: Which documents can my API key see in its workspace?
+  - id: createDocument
+    intent: Create a new document
+    question: How do I create a new blank document with a title?
+  - id: readDocument
+    intent: Read a document's text
+    question: How do I read the text of a document from a given offset?
+  - id: updateDocument
+    intent: Update a document's text or title
+    question: How do I change the title of an existing document?
+  - id: trashDocument
+    intent: Move a document to trash
+    question: How do I delete a document without permanently removing it?
+  - id: restoreDocument
+    intent: Restore a trashed document
+    question: How do I bring a document back from the trash?
+  - id: history
+    intent: List a document's version history
+    question: Which versions have been saved for a document?
+  - id: historyEntry
+    intent: Read a saved document version
+    question: How do I read the plain text of a saved document version?
+  phrasing_ops: 25
   slug: citation-co-documents-api
 - baseURL: https://citation.co/api/v1
   baseurl_source: declared
   description: The Events API from Citation — 1 operation(s) for events.
   name: Citation Events API
+  phrasing_intents:
+  - id: events
+    intent: Read document, source and job events
+    question: What document, source and job events happened in my workspace?
+  phrasing_ops: 1
   slug: citation-co-events-api
 - baseURL: https://citation.co/api/v1
   baseurl_source: declared
   description: The Exports API from Citation — 1 operation(s) for exports.
   name: Citation Exports API
+  phrasing_intents:
+  - id: exportJob
+    intent: Export a document as DOCX, PDF, TXT, BibTeX or RIS
+    question: How do I export a document as a PDF or BibTeX?
+  phrasing_ops: 1
   slug: citation-co-exports-api
 - baseURL: https://citation.co/api/v1
   baseurl_source: declared
   description: The Files API from Citation — 3 operation(s) for files.
   name: Citation Files API
+  phrasing_intents:
+  - id: deleteFile
+    intent: Delete a private file
+    question: How do I delete a private file and release its storage?
+  - id: upload
+    intent: Upload a DOCX, TXT or PDF file
+    question: How do I upload a DOCX, TXT or PDF to the private API?
+  - id: download
+    intent: Download a ready private file
+    question: How do I download a private file that's ready?
+  phrasing_ops: 3
   slug: citation-co-files-api
 - baseURL: https://citation.co/api/v1
   baseurl_source: declared
   description: The Imports API from Citation — 1 operation(s) for imports.
   name: Citation Imports API
+  phrasing_intents:
+  - id: importJob
+    intent: Import an uploaded file for citation processing
+    question: How do I queue an uploaded file for citation import?
+  phrasing_ops: 1
   slug: citation-co-imports-api
 - baseURL: https://citation.co/api/v1
   baseurl_source: declared
   description: The Jobs API from Citation — 5 operation(s) for jobs.
   name: Citation Jobs API
+  phrasing_intents:
+  - id: job
+    intent: Check a job's status or result
+    question: Has my Check job finished yet?
+  - id: cancelJob
+    intent: Cancel a running job
+    question: How do I stop a job that is still running?
+  - id: checkReview
+    intent: Read Check review progress and findings
+    question: What progress has my Check job made?
+  - id: applyWriting
+    intent: Apply writing suggestions to the document
+    question: How do I accept the suggestions from a writing job?
+  - id: decideFinding
+    intent: Accept or dismiss a Check finding
+    question: How do I mark a Check finding as accepted or dismissed?
+  phrasing_ops: 5
   slug: citation-co-jobs-api
 - baseURL: https://citation.co/api/v1
   baseurl_source: declared
   description: The Ledger API from Citation — 1 operation(s) for ledger.
   name: Citation Ledger API
+  phrasing_intents:
+  - id: ledger
+    intent: Read API credit movements
+    question: How do I see my account's API credit spending history?
+  phrasing_ops: 1
   slug: citation-co-ledger-api
 - baseURL: https://citation.co/api/v1
   baseurl_source: declared
   description: The Me API from Citation — 1 operation(s) for me.
   name: Citation Me API
+  phrasing_intents:
+  - id: connection
+    intent: Verify my API key and read its account
+    question: Is my API key still valid and what scopes does it have?
+  phrasing_ops: 1
   slug: citation-co-me-api
 - baseURL: https://citation.co/api/v1
   baseurl_source: declared
   description: The Pricing API from Citation — 1 operation(s) for pricing.
   name: Citation Pricing API
+  phrasing_intents:
+  - id: pricing
+    intent: Read API credit prices and charges
+    question: How many credits does each paid operation cost?
+  phrasing_ops: 1
   slug: citation-co-pricing-api
 - baseURL: https://citation.co/api/v1
   baseurl_source: declared
   description: The Sources API from Citation — 1 operation(s) for sources.
   name: Citation Sources API
+  phrasing_intents:
+  - id: resolveJob
+    intent: Look up sources by DOI, ISBN or URL
+    question: How do I resolve a DOI or ISBN to a source?
+  phrasing_ops: 1
   slug: citation-co-sources-api
 - baseURL: https://citation.co/api/v1
   baseurl_source: declared
   description: The Webhooks API from Citation — 3 operation(s) for webhooks.
   name: Citation Webhooks API
+  phrasing_intents:
+  - id: webhooks
+    intent: List webhook subscriptions
+    question: Which webhooks am I subscribed to?
+  - id: createWebhook
+    intent: Subscribe a URL to events
+    question: How do I send webhook events to my own HTTPS endpoint?
+  - id: deleteWebhook
+    intent: Unsubscribe a webhook
+    question: How do I stop a webhook from receiving events?
+  - id: webhookDeliveries
+    intent: Check a webhook's delivery history
+    question: Did my webhook receive the events I sent?
+  phrasing_ops: 4
   slug: citation-co-webhooks-api
 - baseURL: https://citation.co/api/v1
   baseurl_source: declared
   description: The Write API from Citation — 1 operation(s) for write.
   name: Citation Write API
+  phrasing_intents:
+  - id: writeJob
+    intent: Write a proposal for a document section
+    question: How do I get a proposal for a section of a document?
+  phrasing_ops: 1
   slug: citation-co-write-api
 artifact_total: 45
 common:
 - group: other
   href: https://artifacts.apis.io/citation-co/capabilities/citation-co-capability-edges.yml
-  title: ''
+  title: Citation Business Capability Map
   type: CapabilityMap
   url: capabilities/citation-co-capability-edges.yml
 - group: agent
@@ -416,7 +538,7 @@ overview: 'Citation publishes 1 API contract, indexed on the [APIs.io](https://a
 
 
   Citation''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 34 more developer resources.'
-random_paper: 22
+random_paper: 34
 rate_limits:
 - limit_count: 0
   name: Citation Rate Limits
@@ -441,14 +563,14 @@ scopes:
   summary_line: 13 scopes
 score:
   band: strong
-  composite: 58.6
+  composite: 58.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.01
+      contribution: 4.13
       facet: regulatory
       mean: 18.4
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -458,7 +580,7 @@ score:
       weight: 0.1
     base: 55.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.64
+    uncapped: 58.76
   coverage:
     artifact_dirs: 39
     catalog_earned: 62.0
@@ -466,7 +588,7 @@ score:
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.2
   facets:
     access_clarity: 66.0
     contract_governance: 19.7
@@ -480,7 +602,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 58.5
+  previous_composite: 58.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -496,9 +618,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -512,7 +634,7 @@ security:
 - kind: domain-security
   name: Citation Domain Security
   slug: citation-co-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Citation Vulnerability Disclosure
   slug: citation-co-vulnerability-disclosure

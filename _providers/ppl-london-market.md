@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
@@ -137,6 +141,23 @@ collections:
   name: submission
   slug: open-ppl-london-market-submissions
 common:
+- group: company
+  title: ''
+  type: Website
+  url: https://placingplatformlimited.com/
+- group: operate
+  href: https://artifacts.apis.io/ppl-london-market/changelog/ppl-london-market-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/ppl-london-market-changelog.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.ppl-london.com/news
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.ppl-london.com/leadership
 - group: design
   href: https://artifacts.apis.io/ppl-london-market/rules/ppl-london-market-rules.yml
   title: ''
@@ -164,7 +185,7 @@ common:
   url: vendors/ppl-london-market-vendors.yml
 - group: other
   href: https://artifacts.apis.io/ppl-london-market/capabilities/ppl-london-market-capability-edges.yml
-  title: ''
+  title: PPL Business Capability Map
   type: CapabilityMap
   url: capabilities/ppl-london-market-capability-edges.yml
 - group: other
@@ -194,77 +215,77 @@ common:
   url: overlays/ppl-london-market-events-overlay.yaml
 - group: auth
   href: https://artifacts.apis.io/ppl-london-market/authentication/ppl-london-market-authentication.yml
-  title: ''
+  title: PPL authentication profile (Entra ID + mutual TLS)
   type: Authentication
   url: authentication/ppl-london-market-authentication.yml
 - group: auth
   href: https://artifacts.apis.io/ppl-london-market/scopes/ppl-london-market-scopes.yml
-  title: ''
+  title: PPL OAuth scopes (user_impersonation)
   type: OAuthScopes
   url: scopes/ppl-london-market-scopes.yml
 - group: design
   href: https://artifacts.apis.io/ppl-london-market/conventions/ppl-london-market-conventions.yml
-  title: ''
+  title: PPL API conventions
   type: Conventions
   url: conventions/ppl-london-market-conventions.yml
 - group: design
   href: https://artifacts.apis.io/ppl-london-market/conventions/ppl-london-market-conventions.yml
-  title: ''
+  title: Idempotent methods and the X-Last-Modified concurrency precondition
   type: Idempotency
   url: conventions/ppl-london-market-conventions.yml
 - group: design
   href: https://artifacts.apis.io/ppl-london-market/errors/ppl-london-market-problem-types.yml
-  title: ''
+  title: PPL error envelope and documented error codes
   type: ErrorCatalog
   url: errors/ppl-london-market-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/ppl-london-market/lifecycle/ppl-london-market-lifecycle.yml
-  title: ''
+  title: PPL versioning, release status and support lifecycle
   type: Lifecycle
   url: lifecycle/ppl-london-market-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/ppl-london-market/conformance/ppl-london-market-conformance.yml
-  title: ''
+  title: Standards conformance assessment
   type: Conformance
   url: conformance/ppl-london-market-conformance.yml
 - group: start
   href: https://artifacts.apis.io/ppl-london-market/sandbox/ppl-london-market-sandbox.yml
-  title: ''
+  title: Sand (JIT2) / PreProd / Prod environments
   type: Sandbox
   url: sandbox/ppl-london-market-sandbox.yml
 - group: design
   href: https://artifacts.apis.io/ppl-london-market/data-model/ppl-london-market-data-model.yml
-  title: ''
+  title: Placement to negotiation entity graph
   type: DataModel
   url: data-model/ppl-london-market-data-model.yml
 - group: agent
   href: https://artifacts.apis.io/ppl-london-market/mcp/ppl-london-market-mcp.yml
-  title: ''
+  title: Derived candidate MCP tool surface (no server published by PPL)
   type: X-MCPServerCandidate
   url: mcp/ppl-london-market-mcp.yml
 - group: build
   href: https://artifacts.apis.io/ppl-london-market/mcp/ppl-london-market-tool-crosswalk.yml
-  title: ''
+  title: MCP tool to OpenAPI operationId crosswalk
   type: ToolCrosswalk
   url: mcp/ppl-london-market-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/ppl-london-market/skills/_index.yml
-  title: ''
+  title: Packaged agent skills for the PPL marquee flows
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/ppl-london-market/llms/ppl-london-market-llms.txt
-  title: ''
+  title: Generated llms.txt for PPL
   type: LLMsTxt
   url: llms/ppl-london-market-llms.txt
 - group: agent
   href: https://artifacts.apis.io/ppl-london-market/well-known/ppl-london-market-well-known.yml
-  title: ''
+  title: Probed /.well-known/ surface (none published)
   type: WellKnown
   url: well-known/ppl-london-market-well-known.yml
 - group: build
   href: https://artifacts.apis.io/ppl-london-market/packages/ppl-london-market-packages.yml
-  title: ''
+  title: Client library search (no first-party SDKs published)
   type: Packages
   url: packages/ppl-london-market-packages.yml
 - group: start
@@ -272,7 +293,7 @@ common:
   type: GettingStarted
   url: https://developer.pplnextgen.com/Get-Started
 - group: build
-  title: ''
+  title: PPL API catalogue - five downloadable Postman collections
   type: Postman
   url: https://developer.pplnextgen.com/Explore-Innovate
 - group: agent
@@ -288,7 +309,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://placingplatformlimited.com/
+  url: https://www.ppl-london.com/
 - group: start
   title: ''
   type: DeveloperPortal
@@ -552,8 +573,8 @@ overview: 'Placing Platform Limited publishes 5 API contracts, indexed on the [A
   The Placing Platform Limited catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Placing Platform Limited''s developer surface includes authentication, sandbox, getting-started guide, documentation, API reference, signup flow, support, and 46 more developer resources.'
-random_paper: 8
+  Placing Platform Limited''s developer surface includes changelog, authentication, sandbox, getting-started guide, documentation, API reference, signup flow, and 50 more developer resources.'
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -573,15 +594,15 @@ scopes:
   slug: ppl-london-market-scopes
   summary_line: 1 scope · authorizationCode/onBehalfOf/clientCredentials
 score:
-  band: thin
-  composite: 38.6
+  band: developing
+  composite: 39.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.39
+      contribution: 0.93
       facet: regulatory
       mean: 16.6
-      score: 32.5
+      score: 22.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -589,24 +610,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.91
+    base: 39.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.59
+    uncapped: 39.42
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 42
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.0
+  delta: 0.8
   facets:
     access_clarity: 21.3
     contract_governance: 22.0
-    contract_quality: 68.6
+    contract_quality: 68.9
     developer_ergonomics: 25.0
-    discoverability: 78.6
-    operational_transparency: 0.0
+    discoverability: 82.1
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -615,7 +636,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 48.6
+  previous_composite: 38.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -631,10 +652,10 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 32.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 22.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
