@@ -1,7 +1,4 @@
-# Mirrored from api-search/signals/_data/scoring.yml by build-sections.py — do not edit here.
-# GENERATED — mirrored from signals/_data/scoring.yml by build.py (_mirror_rubric).
-# Do not edit here; edit the source and rebuild. Rendered by /rating/ and the
-# per-provider rating popover.
+# Mirrored from api-search/signals/_data/scoring.yml by build-listing.py — do not edit here.
 # Kin Score — Scoring Rubric (the API Evangelist rating system, licensed by APIs.io)
 #
 # Per-artifact checks produce raw points. Points roll up into facet sub-scores
@@ -11,8 +8,8 @@
 # All weights and point values are tunable. Keep this file the single source
 # of truth for the rubric — code that scores providers should read from here.
 
-schema_version: 0.42.1
-last_updated: '2026-12-18'
+schema_version: 0.43.0
+last_updated: '2026-12-21'
 maintainer: kin@apievangelist.com
 
 # The public "what changed" note. The apis.io /rating/ page renders this rather than
@@ -22,16 +19,19 @@ maintainer: kin@apievangelist.com
 # checked against schema_version by test_rubric_record.py: a rubric cannot reach a
 # rebuild carrying the previous release's story.
 release_note:
-  version: 0.42.1
+  version: 0.43.0
   body: |
-    Band cuts re-cut, nothing else. 0.41.0 added a graded domain-security check that almost every provider
-    partly passes, so composites drifted up and the cuts stopped sitting where they did in the distribution:
-    against 0.40.0, 832 providers changed band at the old cuts, 820 of them up. Each cut now rises to keep
-    the population at or above it where it was under 0.40.0 (exemplar 66.6, strong 54.4, developing 39.4,
-    thin 26.4, emerging 11.2). Against 0.40.0, 470 providers now change band, 360 up and 110 down -- the
-    providers whose measured posture actually differs, not the catalog-wide drift. Calibrated on full-catalog
-    snapshots of 0.40.0 and 0.42.0 (54,499 providers each). No checks, points, weights or regime means change.
-    roadmap#1300.
+    Three new checks, all additive (N/A where the provider ships nothing to judge). Agent Readiness gains
+    per_operation_cost_declared (roadmap#1238, slot 33) and ratelimit_headers_declared (roadmap#1239, slot
+    34), 2 points each, graded: a first-party OpenAPI that publishes a machine-readable cost per operation, or
+    the IETF RateLimit / RateLimit-Policy response headers (full) or only the earlier draft names (partial).
+    Vendor X-RateLimit-* does not earn the second; it is already credited by rate_limit_signal. The
+    open-source portfolio gains os_registry_release_agree (roadmap#1281, 6 points): the share of compared
+    packages whose latest registry version equals the repo's latest stable GitHub release, with a pair more
+    than one major apart set aside. Full-catalog snapshots of 0.42.1 and 0.43.0 (57,899 providers each): 420
+    providers earn the cost check (346 full, 74 partial) and 495 the header check (315 full, 180 partial);
+    no provider changes composite band, 49 composites move by at most 0.7, and 10 providers move up an
+    agent band (8 agent-aware to agent-ready, 2 agent-ready to agent-native). Band cuts unchanged.
 
 aliases:
   # 0.13 (roadmap#71) — the Examples family. A provider publishing a separate example
@@ -337,8 +337,11 @@ attribution:
   os_install_verified_share: harvest
   usage_api: harvest
   model_metadata: harvest
+  per_operation_cost_declared: harvest
+  ratelimit_headers_declared: harvest
   os_current_share: harvest
   os_license_machine_readable: harvest
+  os_registry_release_agree: harvest
   os_standalone_present: harvest
   agentic_access: harvest
   asyncapi_3_x: harvest
@@ -3332,6 +3335,17 @@ artifacts:
         rule: 'at least one consumer repo is standalone, from the open-source portfolio artifact; N/A without a current assessment'
         description: >
           roadmap#1224. Something a consumer can run without buying the platform it came from.
+      - id: os_registry_release_agree
+        label: Registry matches release
+        facet: open_source
+        points: 6
+        rule: 'share of compared consumer-repo packages whose latest registry version equals the repo''s latest stable GitHub release (verify.py `version_drift: false`), from the open-source portfolio artifact; a pair whose major versions differ by more than one is a mismatched pairing and leaves the denominator; N/A without a current assessment carrying `version_drift_checked` and a compared package'
+        description: >
+          roadmap#1281. An agent installs what the registry serves and reads what the release notes describe;
+          when the two disagree it installs something other than what the docs say. Measured 2026-12-19 over
+          the 77 open-source-delivery providers: 613 packages compared in 71, 139 drift, 128 once pairs more
+          than one major apart are set aside. Scored as a SHARE per provider so one large portfolio (Gravitee's
+          64) cannot decide a cohort. Provisional points, like the rest of the portfolio sub-group (#1228).
 
   upsert:
     label: Create-or-Update Ergonomics
@@ -4455,6 +4469,36 @@ agent_readiness:
         metadata the provider publishes. Measured 2026-12-17: 335 providers' own specs list models; 47 name
         context window and price, 53 one of them. Conditional on an AI surface because /models elsewhere means
         3D or data models. Additive. APPENDED at slot 32; not drawn in the glyph.
+    - id: per_operation_cost_declared
+      label: Per-Operation Cost
+      points: 2
+      graded: true
+      credit:
+        full: 1.00
+        partial: 0.50
+      signal: '(0.43.0) the provider''s own OpenAPI (not one API Evangelist authored) carries a cost, price, credit, quota or x402 payment extension WITH A VALUE (a number, a numeric string or a structure holding one) on at least half its operations (full), or, failing that, declares a per-call charge response header (X-Credits-Charged, X-Request-Cost) on at least half (partial). ADDITIVE ONLY: anything else is na'
+      description: >
+        roadmap#1238. An AI gateway meters tokens and dollars per call and can only do that from cost the
+        contract publishes; a price on a web page has to be re-keyed by hand. Measured 2026-12-18 over the
+        13,063 providers with a first-party OpenAPI: 636 carry a per-operation cost extension (480 of them
+        x402 offers), 204 a charge header. Static prices are all-or-nothing -- the median adopter prices 99% of
+        its operations -- so the half-of-operations bar rarely binds. Mirrors the reader in
+        engine/build-gateway-profiles.py. Additive. APPENDED at slot 33.
+    - id: ratelimit_headers_declared
+      label: Standard Rate-Limit Headers
+      points: 2
+      graded: true
+      credit:
+        full: 1.00
+        partial: 0.50
+      signal: '(0.43.0) the provider''s own OpenAPI (not one API Evangelist authored) declares the IETF RateLimit or RateLimit-Policy response header on at least one operation (full), or, failing that, the earlier draft''s RateLimit-Limit / RateLimit-Remaining / RateLimit-Reset (partial). Vendor X-RateLimit-* does not earn it. ADDITIVE ONLY: anything else is na'
+      description: >
+        roadmap#1239. A gateway or agent can only pace itself from limits it can parse without per-vendor rules,
+        which is what the IETF RateLimit fields standardise; X-RateLimit-* needs a parser per vendor and is
+        already credited for existing at all by rate_limit_signal. Measured 2026-12-18 over the 13,063 providers
+        with a first-party OpenAPI: 329 declare RateLimit / RateLimit-Policy (2.5%), 181 only the earlier draft
+        names (1.4%), 602 vendor X-RateLimit-* (4.6%). Response headers are read with local response $refs
+        resolved. Mirrors the reader in engine/build-gateway-profiles.py (IETF_RL). Additive. APPENDED at slot 34.
   # Cut points calibrated against the real distribution (re-cut 2026-07-28,
   # 25,573 providers) — re-derive with band_distribution.rb after any change to
   # dimensions or points. The spread is deliberately bimodal: a large floor at
