@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -451,8 +453,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -475,30 +477,43 @@ skill_count: 13
 skills:
 - name: disclosure-compiler-compile-disclosure
   slug: viridisconservation-com-disclosure-compiler-compile_disclosure
+  url: https://artifacts.apis.io/viridisconservation-com/skills/viridisconservation-com-disclosure-compiler-compile_disclosure.md
 - name: ghg-ledger-calculate-inventory
   slug: viridisconservation-com-ghg-ledger-calculate_inventory
+  url: https://artifacts.apis.io/viridisconservation-com/skills/viridisconservation-com-ghg-ledger-calculate_inventory.md
 - name: hive-solve
   slug: viridisconservation-com-hive-solve
+  url: https://artifacts.apis.io/viridisconservation-com/skills/viridisconservation-com-hive-solve.md
 - name: maxwell-defense-rehearse-defense
   slug: viridisconservation-com-maxwell-defense-rehearse_defense
+  url: https://artifacts.apis.io/viridisconservation-com/skills/viridisconservation-com-maxwell-defense-rehearse_defense.md
 - name: os-decisions-build-decision-report
   slug: viridisconservation-com-os-decisions-build_decision_report
+  url: https://artifacts.apis.io/viridisconservation-com/skills/viridisconservation-com-os-decisions-build_decision_report.md
 - name: quantity-takeoff-calculate-takeoff
   slug: viridisconservation-com-quantity-takeoff-calculate_takeoff
+  url: https://artifacts.apis.io/viridisconservation-com/skills/viridisconservation-com-quantity-takeoff-calculate_takeoff.md
 - name: regulatory-radar-monitor-changes
   slug: viridisconservation-com-regulatory-radar-monitor_changes
+  url: https://artifacts.apis.io/viridisconservation-com/skills/viridisconservation-com-regulatory-radar-monitor_changes.md
 - name: regulatory-radar-scan-regulations
   slug: viridisconservation-com-regulatory-radar-scan_regulations
+  url: https://artifacts.apis.io/viridisconservation-com/skills/viridisconservation-com-regulatory-radar-scan_regulations.md
 - name: security-preflight-scan-source
   slug: viridisconservation-com-security-preflight-scan_source
+  url: https://artifacts.apis.io/viridisconservation-com/skills/viridisconservation-com-security-preflight-scan_source.md
 - name: security-preflight-screen-injection
   slug: viridisconservation-com-security-preflight-screen_injection
+  url: https://artifacts.apis.io/viridisconservation-com/skills/viridisconservation-com-security-preflight-screen_injection.md
 - name: security-preflight-security-preflight
   slug: viridisconservation-com-security-preflight-security_preflight
+  url: https://artifacts.apis.io/viridisconservation-com/skills/viridisconservation-com-security-preflight-security_preflight.md
 - name: taxcredit-engine-calculate-tax-credit
   slug: viridisconservation-com-taxcredit-engine-calculate_tax_credit
+  url: https://artifacts.apis.io/viridisconservation-com/skills/viridisconservation-com-taxcredit-engine-calculate_tax_credit.md
 - name: wu-wei-router-plan-workload
   slug: viridisconservation-com-wu-wei-router-plan_workload
+  url: https://artifacts.apis.io/viridisconservation-com/skills/viridisconservation-com-wu-wei-router-plan_workload.md
 slug: viridisconservation-com
 tags:
 - Conservation

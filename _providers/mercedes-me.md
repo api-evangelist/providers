@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -86,56 +88,186 @@ apis:
   baseurl_source: declared
   description: The Components API from Mercedes-Benz Mercedes me — 7 operation(s) for components.
   name: Mercedes-Benz Mercedes me Components API
+  phrasing_intents:
+  - id: imageComponentsGET
+    intent: List all vehicle component images
+    question: Where can I get the highest-res images of a car's engine, rims and trim?
+  - id: imageComponentsEngineGET
+    intent: Get a vehicle's engine image
+    question: What does the engine of a specific car look like in a high-res image?
+  - id: imageComponentsEquipmentsGET
+    intent: Get a vehicle's equipment images
+    question: Where can I see the equipment images of a car, like its wheels and trim?
+  - id: imageComponentsPaintGET
+    intent: Get a vehicle's paint images
+    question: What colors are available for a car's paint?
+  - id: imageComponentsRimGET
+    intent: Get a vehicle's rim image
+    question: What does a car's wheel rim look like in a high-res image?
+  - id: imageComponentsTrimGET
+    intent: Get a vehicle's trim image
+    question: What does the trim of a car look like in a high-res image?
+  - id: imageComponentsUpholsteryGET
+    intent: Get a vehicle's upholstery images
+    question: What do the interior seats of a car look like in a high-res image?
+  phrasing_ops: 7
   slug: mercedes-me-components-api
 - baseURL: https://api.mercedes-benz.com/configurator/v1
   baseurl_source: declared
   description: Select equipment and configure a car
   name: Mercedes-Benz Mercedes me Configurations API
+  phrasing_intents:
+  - id: modelConfigurationsGET
+    intent: Get a car's initial configuration
+    question: What does the factory configuration of a Mercedes-Benz model look like in my country?
+  - id: modelConfigurationGET
+    intent: Get a saved car configuration
+    question: How do I retrieve a car configuration I saved earlier?
+  - id: modelConfigurationAlternativesGET
+    intent: See alternative configurations
+    question: What would the car look like with different wheels or paint?
+  - id: modelConfigurationSelectablesGET
+    intent: List selectable components on a configuration
+    question: Which wheels or paint colors can I choose for my saved config?
+  phrasing_ops: 4
   slug: mercedes-me-configurations-api
 - baseURL: https://api.mercedes-benz.com/dealer/v1
   baseurl_source: declared
   description: Resources that provide search functions for dealers (dealer, garage, retailer, etc.) based on given attributes.
   name: Mercedes-Benz Mercedes me Dealer search API
+  phrasing_intents:
+  - id: dealersGET
+    intent: Find dealers near a location
+    question: Which Mercedes-Benz dealers are near my current location?
+  - id: dealerGET
+    intent: Get one dealer's details
+    question: What are the details of a specific dealer?
+  phrasing_ops: 2
   slug: mercedes-me-dealer-search-api
 - baseURL: https://api.mercedes-benz.com/remotediagnostic/v1
   baseurl_source: declared
   description: Remote Diagnostic Support service for view dtc snapshot List.
   name: Mercedes-Benz Mercedes me Diagnostic Trouble Code (DTC) Snapshots API
+  phrasing_intents:
+  - id: getDtcSnapshotReadoutsUsingPOST
+    intent: Read a DTC snapshot readout
+    question: How do I read the snapshot data for a specific diagnostic trouble code on a vehicle?
+  phrasing_ops: 1
   slug: mercedes-me-diagnostic-trouble-code-dtc-snapshots-api
 - baseURL: https://api.mercedes-benz.com/remotediagnostic/v1
   baseurl_source: declared
   description: Remote Diagnostic Support service for view dtc List.
   name: Mercedes-Benz Mercedes me Diagnostic Trouble Codes (DTC's) API
+  phrasing_intents:
+  - id: getDtcDataListByEcuUsingPOST
+    intent: Read diagnostic trouble codes for a vehicle
+    question: How do I read the trouble codes stored in my car's ECUs?
+  phrasing_ops: 1
   slug: mercedes-me-diagnostic-trouble-codes-dtc-s-api
 - baseURL: https://api.mercedes-benz.com/remotediagnostic/v1
   baseurl_source: declared
   description: Remote Diagnostic Support services for view ecu List.
   name: Mercedes-Benz Mercedes me Electronical Control Units (ECU's) API
+  phrasing_intents:
+  - id: getEcuDataListByVehicleIdUsingPOST
+    intent: Read electronic control unit data for a vehicle
+    question: How do I read the ECU readouts for a vehicle?
+  phrasing_ops: 1
   slug: mercedes-me-electronical-control-units-ecu-s-api
 - baseURL: https://api.mercedes-benz.com/configurator/v1
   baseurl_source: declared
   description: Get images for the vehicle configuration and its components
   name: Mercedes-Benz Mercedes me Images API
+  phrasing_intents:
+  - id: imageComponentsGET
+    intent: Get all vehicle image components
+    question: Where can I get high-res images of a car's engine, rims, trim and paint?
+  - id: imageComponentsEngineGET
+    intent: Get the engine image
+    question: Can I get a close-up image of the engine in a configured car?
+  - id: imageComponentsEquipmentsGET
+    intent: Get images of all vehicle equipment
+    question: Where are the images of every equipment on a configured car?
+  - id: imageComponentsEquipmentsByCodeGET
+    intent: Get an equipment image by component code
+    question: Can I fetch just one equipment image by its component code?
+  - id: imageComponentsPaintGET
+    intent: Get the paint images
+    question: Where are the images of a car's paint colours?
+  - id: imageComponentsRimGET
+    intent: Get the rim image
+    question: Can I get a close-up of the wheels on a configured car?
+  - id: imageComponentsTrimGET
+    intent: Get the trim image
+    question: Where are the images of a car's trim details?
+  - id: imageComponentsUpholsteryGET
+    intent: Get the upholstery images
+    question: Where are the images of a car's interior upholstery?
+  phrasing_ops: 9
   slug: mercedes-me-images-api
 - baseURL: https://api.mercedes-benz.com/image/v1/vehicles
   baseurl_source: declared
   description: The Perspectives API from Mercedes-Benz Mercedes me — 1 operation(s) for perspectives.
   name: Mercedes-Benz Mercedes me Perspectives API
+  phrasing_intents:
+  - id: imageVehicleGET
+    intent: Get vehicle images with a transparent background
+    question: Can I get PNG images of a car with a transparent background?
+  phrasing_ops: 1
   slug: mercedes-me-perspectives-api
 - baseURL: https://api.mercedes-benz.com/configurator/v1
   baseurl_source: declared
   description: Provide static reference data about cars like markets, bodies, classes, etc.
   name: Mercedes-Benz Mercedes me References API
+  phrasing_intents:
+  - id: marketsGET
+    intent: List all vehicle markets
+    question: Which countries and languages can I configure vehicle options for?
+  - id: marketGET
+    intent: Get a vehicle market
+    question: What details are available for one vehicle market?
+  - id: bodiesGET
+    intent: List vehicle body styles for a market
+    question: What body styles are available for a vehicle class in a given market?
+  - id: bodyGET
+    intent: Get a vehicle body style
+    question: What are the details of one vehicle body style?
+  - id: classesGET
+    intent: List vehicle classes for a market
+    question: Which vehicle classes are available in a given market?
+  - id: classGET
+    intent: Get a vehicle class
+    question: What are the details of one vehicle class?
+  - id: modelsGET
+    intent: List vehicle models for a market
+    question: Which vehicle models are available in a given market?
+  - id: modelGET
+    intent: Get a vehicle model
+    question: What are the details of one vehicle model?
+  phrasing_ops: 10
   slug: mercedes-me-references-api
 - baseURL: https://api.mercedes-benz.com/remotediagnostic/v1
   baseurl_source: declared
   description: Remote Diagnostic Support service for view all resources.
   name: Mercedes-Benz Mercedes me Resources API
+  phrasing_intents:
+  - id: getResourceReadoutsUsingPOST
+    intent: Request a readout of a vehicle's resources
+    question: How do I get a readout of the resources available on a vehicle?
+  phrasing_ops: 1
   slug: mercedes-me-resources-api
 - baseURL: https://api.mercedes-benz.com/configurator/v1
   baseurl_source: declared
   description: Store and load configurations with an onlinecode
   name: Mercedes-Benz Mercedes me Saved configurations API
+  phrasing_intents:
+  - id: onlineCodePOST
+    intent: Save a car configuration to get an online code
+    question: How do I save a Mercedes-Benz car configuration so it can be restored or shared later?
+  - id: onlineCodeGET
+    intent: Get a saved car configuration
+    question: How do I retrieve a saved car configuration by its online code?
+  phrasing_ops: 2
   slug: mercedes-me-saved-configurations-api
 artifact_total: 54
 asyncapis:
@@ -497,7 +629,7 @@ score:
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 25.5
     contract_governance: 45.5
@@ -505,7 +637,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 62.5
     operational_transparency: 14.3
-  previous_composite: 48.7
+  previous_composite: 48.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -522,8 +654,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -546,12 +678,16 @@ skill_count: 4
 skills:
 - name: mercedes-me-configure-and-save-vehicle
   slug: mercedes-me-configure-and-save-vehicle
+  url: https://artifacts.apis.io/mercedes-me/skills/mercedes-me-configure-and-save-vehicle.md
 - name: mercedes-me-find-dealer
   slug: mercedes-me-find-dealer
+  url: https://artifacts.apis.io/mercedes-me/skills/mercedes-me-find-dealer.md
 - name: mercedes-me-remote-diagnostic-readout
   slug: mercedes-me-remote-diagnostic-readout
+  url: https://artifacts.apis.io/mercedes-me/skills/mercedes-me-remote-diagnostic-readout.md
 - name: mercedes-me-render-vehicle-imagery
   slug: mercedes-me-render-vehicle-imagery
+  url: https://artifacts.apis.io/mercedes-me/skills/mercedes-me-render-vehicle-imagery.md
 slug: mercedes-me
 tags:
 - Automotive

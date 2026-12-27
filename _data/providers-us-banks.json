@@ -27,8 +27,8 @@
       "developer_ergonomics": 85.5,
       "access_clarity": 80.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -85,7 +85,9 @@
       "oss_license_coverage": "most",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Aggregators & Open Finance",
      "rank": 1
@@ -106,8 +108,8 @@
       "developer_ergonomics": 71.5,
       "access_clarity": 95.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -149,7 +151,9 @@
       "oss_license_coverage": "most",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Banking-as-a-Service",
      "rank": 2
@@ -170,8 +174,8 @@
       "developer_ergonomics": 77.2,
       "access_clarity": 87.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -213,7 +217,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Banking-as-a-Service",
      "rank": 3
@@ -234,8 +240,8 @@
       "developer_ergonomics": 76.2,
       "access_clarity": 48.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -277,7 +283,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Banking-as-a-Service",
      "rank": 4
@@ -298,8 +306,8 @@
       "developer_ergonomics": 66.9,
       "access_clarity": 78.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -341,7 +349,9 @@
       "oss_license_coverage": "full",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Banking-as-a-Service",
      "rank": 5
@@ -373,8 +383,8 @@
       "developer_ergonomics": 72.7,
       "access_clarity": 74.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -416,7 +426,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Aggregators & Open Finance",
      "rank": 6
@@ -437,8 +449,8 @@
       "developer_ergonomics": 76.2,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -480,7 +492,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Digital & Neobank",
      "rank": 7
@@ -501,8 +515,8 @@
       "developer_ergonomics": 69.1,
       "access_clarity": 85.1
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -551,7 +565,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Aggregators & Open Finance",
      "rank": 8
@@ -572,8 +588,8 @@
       "developer_ergonomics": 55.2,
       "access_clarity": 61.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -615,7 +631,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Digital & Neobank",
      "rank": 9
@@ -636,7 +654,7 @@
      "slug": "td-bank",
      "description": "TD Bank, N.A. (America's Most Convenient Bank) is the U.S. retail and commercial subsidiary of Toronto-Dominion Bank, serving more than 10 million customers from Maine to Florida through roughly 1,100 branches. TD's Open Banking developer portal (hosted at developer.td.com / openbanking.amcb.developer.td.com) exposes an FDX-aligned API suite — Account Basic, Account Detailed, Customer, Transactions, Statements, Tax Forms, Bill Payment, Rewards — plus Consent, Token, Service Token, Apps Management, and Notifications utility APIs that are operated for vetted fintechs and data aggregators via the Akoya Data Access Network. TD also exposes TD Online Mart Recurring Payment APIs through its US/Canadian Merchant Solutions (Worldline-backed).",
      "screenshot": "https://artifacts.apis.io/td-bank/screenshots/td-bank-2026-08-17T082254.png",
-     "score": 51.9,
+     "score": 52.0,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -647,13 +665,13 @@
       "developer_ergonomics": 47.1,
       "access_clarity": 40.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
       "regime_id": "banking_open_finance",
-      "score": 30.4,
+      "score": 30.8,
       "matched_via": "tags"
      },
      "agent_score": 28.5,
@@ -690,7 +708,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Super-Regional",
      "rank": 10
@@ -711,8 +731,8 @@
       "developer_ergonomics": 51.2,
       "access_clarity": 28.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -754,7 +774,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Banking-as-a-Service",
      "rank": 11
@@ -775,8 +797,8 @@
       "developer_ergonomics": 29.7,
       "access_clarity": 76.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -818,7 +840,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Money-Center & Custody",
      "rank": 12
@@ -839,8 +863,8 @@
       "developer_ergonomics": 50.6,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -882,7 +906,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Banking-as-a-Service",
      "rank": 13
@@ -903,8 +929,8 @@
       "developer_ergonomics": 41.9,
       "access_clarity": 44.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -946,7 +972,9 @@
       "oss_license_coverage": "full",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Banking-as-a-Service",
      "rank": 14
@@ -967,8 +995,8 @@
       "developer_ergonomics": 76.2,
       "access_clarity": 10.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -1017,7 +1045,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Aggregators & Open Finance",
      "rank": 15
@@ -1038,8 +1068,8 @@
       "developer_ergonomics": 76.7,
       "access_clarity": 17.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -1081,7 +1111,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Super-Regional",
      "rank": 16
@@ -1102,8 +1134,8 @@
       "developer_ergonomics": 23.3,
       "access_clarity": 38.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -1145,7 +1177,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Banking-as-a-Service",
      "rank": 17
@@ -1166,8 +1200,8 @@
       "developer_ergonomics": 59.9,
       "access_clarity": 19.1
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -1209,7 +1243,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Aggregators & Open Finance",
      "rank": 18
@@ -1230,8 +1266,8 @@
       "developer_ergonomics": 52.9,
       "access_clarity": 19.1
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -1273,7 +1309,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Super-Regional",
      "rank": 19
@@ -1294,8 +1332,8 @@
       "developer_ergonomics": 43.6,
       "access_clarity": 44.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -1337,7 +1375,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Money-Center & Custody",
      "rank": 20
@@ -1358,8 +1398,8 @@
       "developer_ergonomics": 39.5,
       "access_clarity": 14.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -1401,7 +1441,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Digital & Neobank",
      "rank": 21
@@ -1422,8 +1464,8 @@
       "developer_ergonomics": 44.2,
       "access_clarity": 36.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -1465,7 +1507,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Super-Regional",
      "rank": 22
@@ -1486,8 +1530,8 @@
       "developer_ergonomics": 39.0,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -1536,7 +1580,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Digital & Neobank",
      "rank": 23
@@ -1557,8 +1603,8 @@
       "developer_ergonomics": 51.7,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -1600,7 +1646,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Regional",
      "rank": 24
@@ -1621,8 +1669,8 @@
       "developer_ergonomics": 49.4,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -1664,7 +1712,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Super-Regional",
      "rank": 25
@@ -1685,8 +1735,8 @@
       "developer_ergonomics": 45.9,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -1728,7 +1778,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Super-Regional",
      "rank": 26
@@ -1749,8 +1801,8 @@
       "developer_ergonomics": 32.6,
       "access_clarity": 44.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -1792,7 +1844,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Money-Center & Custody",
      "rank": 27
@@ -1823,8 +1877,8 @@
       "developer_ergonomics": 39.5,
       "access_clarity": 34.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -1866,7 +1920,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Banking-as-a-Service",
      "rank": 28
@@ -1887,8 +1943,8 @@
       "developer_ergonomics": 19.2,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -1930,10 +1986,78 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Money-Center & Custody",
      "rank": 29
+    },
+    {
+     "name": "BankUnited",
+     "slug": "bankunited",
+     "description": "BankUnited, N.A. is a national bank (OCC-chartered National Association) and the principal subsidiary of BankUnited, Inc. (NYSE: BKU), a bank holding company headquartered in Miami Lakes, Florida. With roughly $35 billion in total assets and banking centers across Florida, the New York metro area, Dallas, Atlanta, New Jersey and North Carolina, it is a mid-size regional commercial and consumer bank focused on business banking, commercial lending and treasury/depository services. On the open-finance front, BankUnited runs a first-party developer portal branded the \"API Experience Hub\" (developer.bankunited.com), a Salesforce Experience Cloud site fronting a MuleSoft Anypoint Exchange catalog with self-service registration, OAuth application provisioning and API contracts; the specific API products and any OpenAPI specifications sit behind portal registration/login rather than being openly downloadable. No FDX-conformant public data-access API or published CFPB Section 1033 posture is documented; consumer-permissioned account data is reached primarily through third-party aggregators (e.g. Plaid) rather than a public first-party consumer data API.",
+     "screenshot": "https://artifacts.apis.io/bankunited/screenshots/bankunited-2026-07-25T202350.png",
+     "score": 37.4,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 73.2,
+      "contract_quality": 30.1,
+      "contract_governance": 35.6,
+      "operational_transparency": 14.3,
+      "developer_ergonomics": 32.6,
+      "access_clarity": 40.4
+     },
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Banking & Open Finance",
+      "regime_id": "banking_open_finance",
+      "score": 32.6,
+      "matched_via": "tags"
+     },
+     "agent_score": 15.9,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": "derived",
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
+     },
+     "tier": "Regional",
+     "rank": 30
     },
     {
      "name": "Synapse",
@@ -1951,8 +2075,8 @@
       "developer_ergonomics": 34.9,
       "access_clarity": 10.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1994,10 +2118,12 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Banking-as-a-Service",
-     "rank": 30
+     "rank": 31
     },
     {
      "name": "Financial Data Exchange (FDX)",
@@ -2015,8 +2141,8 @@
       "developer_ergonomics": 36.0,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -2058,10 +2184,12 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Industry Bodies & Standards",
-     "rank": 31
+     "rank": 32
     },
     {
      "name": "Capital One",
@@ -2079,8 +2207,8 @@
       "developer_ergonomics": 20.2,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -2129,10 +2257,12 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Money-Center & Custody",
-     "rank": 32
+     "rank": 33
     },
     {
      "name": "First Citizens BancShares",
@@ -2150,8 +2280,8 @@
       "developer_ergonomics": 20.9,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -2193,10 +2323,12 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Super-Regional",
-     "rank": 33
+     "rank": 34
     },
     {
      "name": "Regions Financial Corporation",
@@ -2214,8 +2346,8 @@
       "developer_ergonomics": 18.0,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -2257,10 +2389,12 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Super-Regional",
-     "rank": 34
+     "rank": 35
     },
     {
      "name": "Navy Federal Credit Union",
@@ -2278,8 +2412,8 @@
       "developer_ergonomics": 44.2,
       "access_clarity": 40.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -2321,10 +2455,12 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Credit Union",
-     "rank": 35
+     "rank": 36
     },
     {
      "name": "US Bancorp",
@@ -2342,8 +2478,8 @@
       "developer_ergonomics": 11.6,
       "access_clarity": 4.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -2385,10 +2521,12 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Money-Center & Custody",
-     "rank": 36
+     "rank": 37
     },
     {
      "name": "Huntington Bancshares",
@@ -2406,8 +2544,8 @@
       "developer_ergonomics": 20.9,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -2449,73 +2587,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Super-Regional",
-     "rank": 37
-    },
-    {
-     "name": "BankUnited",
-     "slug": "bankunited",
-     "description": "BankUnited, N.A. is a national bank (OCC-chartered National Association) and the principal subsidiary of BankUnited, Inc. (NYSE: BKU), a bank holding company headquartered in Miami Lakes, Florida. With roughly $35 billion in total assets and banking centers across Florida, the New York metro area, Dallas, Atlanta, New Jersey and North Carolina, it is a mid-size regional commercial and consumer bank focused on business banking, commercial lending and treasury/depository services. On the open-finance front, BankUnited runs a first-party developer portal branded the \"API Experience Hub\" (developer.bankunited.com), a Salesforce Experience Cloud site fronting a MuleSoft Anypoint Exchange catalog with self-service registration, OAuth application provisioning and API contracts; the specific API products and any OpenAPI specifications sit behind portal registration/login rather than being openly downloadable. No FDX-conformant public data-access API or published CFPB Section 1033 posture is documented; consumer-permissioned account data is reached primarily through third-party aggregators (e.g. Plaid) rather than a public first-party consumer data API.",
-     "screenshot": "https://artifacts.apis.io/bankunited/screenshots/bankunited-2026-07-25T202350.png",
-     "score": 27.8,
-     "band": "thin",
-     "band_label": "Thin",
-     "facets": {
-      "discoverability": 73.2,
-      "contract_quality": 0.0,
-      "contract_governance": 18.2,
-      "operational_transparency": 14.3,
-      "developer_ergonomics": 32.6,
-      "access_clarity": 40.4
-     },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
-     "regulatory": {
-      "applies": true,
-      "regime": "Banking & Open Finance",
-      "regime_id": "banking_open_finance",
-      "score": 32.6,
-      "matched_via": "tags"
-     },
-     "agent_score": 2.5,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na",
-      "oss_license_coverage": "na",
-      "usage_api": "na",
-      "mcp_registry_listing": "na",
-      "model_metadata": "na"
-     },
-     "tier": "Regional",
      "rank": 38
     },
     {
@@ -2534,8 +2610,8 @@
       "developer_ergonomics": 51.2,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Securities & Market Data",
@@ -2577,7 +2653,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Money-Center & Custody",
      "rank": 39
@@ -2598,8 +2676,8 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 19.1
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -2641,7 +2719,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Aggregators & Open Finance",
      "rank": 40
@@ -2672,8 +2752,8 @@
       "developer_ergonomics": 12.8,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -2715,7 +2795,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Money-Center & Custody",
      "rank": 41
@@ -2736,8 +2818,8 @@
       "developer_ergonomics": 32.6,
       "access_clarity": 4.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -2779,7 +2861,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Money-Center & Custody",
      "rank": 42
@@ -2800,8 +2884,8 @@
       "developer_ergonomics": 23.3,
       "access_clarity": 4.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -2843,7 +2927,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Super-Regional",
      "rank": 43
@@ -2864,8 +2950,8 @@
       "developer_ergonomics": 14.0,
       "access_clarity": 38.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -2914,7 +3000,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Super-Regional",
      "rank": 44
@@ -2935,8 +3023,8 @@
       "developer_ergonomics": 27.9,
       "access_clarity": 44.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -2978,7 +3066,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Digital & Neobank",
      "rank": 45
@@ -2999,8 +3089,8 @@
       "developer_ergonomics": 30.2,
       "access_clarity": 44.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -3042,7 +3132,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Money-Center & Custody",
      "rank": 46
@@ -3063,8 +3155,8 @@
       "developer_ergonomics": 16.3,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -3106,7 +3198,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Digital & Neobank",
      "rank": 47
@@ -3127,8 +3221,8 @@
       "developer_ergonomics": 44.2,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -3170,7 +3264,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Regional",
      "rank": 48
@@ -3191,8 +3287,8 @@
       "developer_ergonomics": 25.6,
       "access_clarity": 40.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -3234,7 +3330,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Regional",
      "rank": 49
@@ -3255,8 +3353,8 @@
       "developer_ergonomics": 27.9,
       "access_clarity": 34.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -3298,7 +3396,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Regional",
      "rank": 50
@@ -3319,8 +3419,8 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 46.8
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -3362,7 +3462,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Regional",
      "rank": 51
@@ -3383,8 +3485,8 @@
       "developer_ergonomics": 16.3,
       "access_clarity": 40.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -3426,7 +3528,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Regional",
      "rank": 52
@@ -3447,8 +3551,8 @@
       "developer_ergonomics": 16.3,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -3490,7 +3594,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Super-Regional",
      "rank": 53
@@ -3511,8 +3617,8 @@
       "developer_ergonomics": 16.3,
       "access_clarity": 36.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -3554,7 +3660,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Regional",
      "rank": 54
@@ -3575,8 +3683,8 @@
       "developer_ergonomics": 16.3,
       "access_clarity": 36.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -3618,7 +3726,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Regional",
      "rank": 55
@@ -3639,8 +3749,8 @@
       "developer_ergonomics": 2.3,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -3682,7 +3792,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Super-Regional",
      "rank": 56
@@ -3703,8 +3815,8 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -3746,7 +3858,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Super-Regional",
      "rank": 57
@@ -3767,8 +3881,8 @@
       "developer_ergonomics": 16.3,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -3810,7 +3924,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Regional",
      "rank": 58
@@ -3831,8 +3947,8 @@
       "developer_ergonomics": 16.3,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -3874,7 +3990,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Super-Regional",
      "rank": 59
@@ -3895,8 +4013,8 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 40.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -3938,7 +4056,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Digital & Neobank",
      "rank": 60
@@ -3959,8 +4079,8 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 40.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -4002,7 +4122,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Credit Union",
      "rank": 61
@@ -4022,8 +4144,8 @@
       "developer_ergonomics": 14.0,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -4065,7 +4187,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Digital & Neobank",
      "rank": 62
@@ -4086,8 +4210,8 @@
       "developer_ergonomics": 25.6,
       "access_clarity": 10.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -4129,7 +4253,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Super-Regional",
      "rank": 63
@@ -4150,8 +4276,8 @@
       "developer_ergonomics": 16.3,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -4193,7 +4319,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Super-Regional",
      "rank": 64
@@ -4214,8 +4342,8 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -4257,7 +4385,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Credit Union",
      "rank": 65
@@ -4278,8 +4408,8 @@
       "developer_ergonomics": 14.0,
       "access_clarity": 25.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -4321,7 +4451,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Regional",
      "rank": 66
@@ -4341,8 +4473,8 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 38.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -4384,7 +4516,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Regional",
      "rank": 67
@@ -4405,8 +4539,8 @@
       "developer_ergonomics": 16.3,
       "access_clarity": 25.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -4448,7 +4582,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Digital & Neobank",
      "rank": 68
@@ -4469,8 +4605,8 @@
       "developer_ergonomics": 4.7,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -4512,7 +4648,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Regional",
      "rank": 69
@@ -4533,8 +4671,8 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -4576,7 +4714,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Regional",
      "rank": 70
@@ -4596,8 +4736,8 @@
       "developer_ergonomics": 15.1,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -4639,7 +4779,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Super-Regional",
      "rank": 71
@@ -4660,8 +4802,8 @@
       "developer_ergonomics": 16.3,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -4703,7 +4845,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Regional",
      "rank": 72
@@ -4724,8 +4868,8 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 34.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -4767,7 +4911,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Credit Union",
      "rank": 73
@@ -4798,8 +4944,8 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -4841,7 +4987,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Regional",
      "rank": 74
@@ -4862,8 +5010,8 @@
       "developer_ergonomics": 20.9,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -4905,7 +5053,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Money-Center & Custody",
      "rank": 75
@@ -4926,8 +5076,8 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -4969,7 +5119,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Super-Regional",
      "rank": 76
@@ -4990,8 +5142,8 @@
       "developer_ergonomics": 10.5,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -5033,7 +5185,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Regional",
      "rank": 77
@@ -5054,8 +5208,8 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -5097,7 +5251,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Regional",
      "rank": 78
@@ -5118,8 +5274,8 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -5161,7 +5317,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Regional",
      "rank": 79
@@ -5182,8 +5340,8 @@
       "developer_ergonomics": 4.7,
       "access_clarity": 25.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -5225,7 +5383,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Regional",
      "rank": 80
@@ -5246,8 +5406,8 @@
       "developer_ergonomics": 4.7,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -5289,7 +5449,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Regional",
      "rank": 81
@@ -5310,8 +5472,8 @@
       "developer_ergonomics": 16.3,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -5353,7 +5515,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Regional",
      "rank": 82
@@ -5374,8 +5538,8 @@
       "developer_ergonomics": 25.6,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -5417,7 +5581,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Regional",
      "rank": 83
@@ -5438,8 +5604,8 @@
       "developer_ergonomics": 18.6,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -5481,7 +5647,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Super-Regional",
      "rank": 84
@@ -5502,8 +5670,8 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -5545,7 +5713,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Credit Union",
      "rank": 85
@@ -5566,8 +5736,8 @@
       "developer_ergonomics": 3.5,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -5609,7 +5779,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Credit Union",
      "rank": 86
@@ -5630,8 +5802,8 @@
       "developer_ergonomics": 11.6,
       "access_clarity": 17.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -5673,7 +5845,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Credit Union",
      "rank": 87
@@ -5694,8 +5868,8 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 19.1
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -5737,7 +5911,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Credit Union",
      "rank": 88
@@ -5758,8 +5934,8 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -5801,7 +5977,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Credit Union",
      "rank": 89
@@ -5822,8 +6000,8 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -5865,7 +6043,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Regional",
      "rank": 90
@@ -5886,8 +6066,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 19.1
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -5929,10 +6109,78 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Super-Regional",
      "rank": 91
+    },
+    {
+     "name": "Mountain America Credit Union",
+     "slug": "mountain-america",
+     "description": "Mountain America Credit Union (MACU) is a federally chartered, member-owned not-for-profit financial cooperative headquartered in Sandy, Utah, founded in 1936 and regulated and insured by the National Credit Union Administration (NCUA). It is one of the largest credit unions in the United States, with roughly $21.9 billion in assets, more than 1.4 million members, and over 100 branches serving Utah, Idaho, Montana, Nevada, and Arizona, offering consumer and business checking, savings, mortgages, auto loans, credit cards, and wealth services. Like the vast majority of US credit unions, Mountain America exposes no public first-party developer API or developer portal: there is no developer.macu.com or api.macu.com host, and every path under macu.com returns the same client-rendered application shell. Consumer-permissioned data access is intermediated through its core banking provider and data aggregators (Plaid, MX, Finicity, Akoya) rather than a directly published API. US open finance is voluntary and fragmented, and no public FDX participation or CFPB Section 1033 data-access posture is documented for this institution at the time of review.",
+     "screenshot": "https://artifacts.apis.io/mountain-america/screenshots/mountain-america-2026-08-07T184345.png",
+     "score": 6.3,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 9.3,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Banking & Open Finance",
+      "regime_id": "banking_open_finance",
+      "score": 6.6,
+      "matched_via": "tags"
+     },
+     "agent_score": 1.1,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
+     },
+     "tier": "Credit Union",
+     "rank": 92
     },
     {
      "name": "PenFed Credit Union",
@@ -5950,8 +6198,8 @@
       "developer_ergonomics": 4.7,
       "access_clarity": 14.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -5993,10 +6241,12 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Credit Union",
-     "rank": 92
+     "rank": 93
     },
     {
      "name": "DCU (Digital Federal Credit Union)",
@@ -6014,8 +6264,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 14.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -6057,10 +6307,12 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Credit Union",
-     "rank": 93
+     "rank": 94
     },
     {
      "name": "Pinnacle Financial",
@@ -6078,8 +6330,8 @@
       "developer_ergonomics": 4.7,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -6121,10 +6373,12 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Regional",
-     "rank": 94
+     "rank": 95
     },
     {
      "name": "Sallie Mae Bank",
@@ -6142,8 +6396,8 @@
       "developer_ergonomics": 2.3,
       "access_clarity": 10.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -6185,10 +6439,12 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Regional",
-     "rank": 95
+     "rank": 96
     },
     {
      "name": "Comerica",
@@ -6206,8 +6462,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -6249,10 +6505,12 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Super-Regional",
-     "rank": 96
+     "rank": 97
     },
     {
      "name": "Suncoast Credit Union",
@@ -6270,8 +6528,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 4.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -6313,10 +6571,12 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Credit Union",
-     "rank": 97
+     "rank": 98
     },
     {
      "name": "VyStar Credit Union",
@@ -6334,8 +6594,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -6377,71 +6637,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
-     },
-     "tier": "Credit Union",
-     "rank": 98
-    },
-    {
-     "name": "Mountain America Credit Union",
-     "slug": "mountain-america",
-     "description": "Mountain America Credit Union (MACU) is a federally chartered, member-owned not-for-profit financial cooperative headquartered in Sandy, Utah, founded in 1936 and regulated and insured by the National Credit Union Administration (NCUA). It is one of the largest credit unions in the United States, with roughly $21.9 billion in assets, more than 1.4 million members, and over 100 branches serving Utah, Idaho, Montana, Nevada, and Arizona, offering consumer and business checking, savings, mortgages, auto loans, credit cards, and wealth services. Like the vast majority of US credit unions, Mountain America exposes no public first-party developer API or developer portal: there is no developer.macu.com or api.macu.com host, and every path under macu.com returns the same client-rendered application shell. Consumer-permissioned data access is intermediated through its core banking provider and data aggregators (Plaid, MX, Finicity, Akoya) rather than a directly published API. US open finance is voluntary and fragmented, and no public FDX participation or CFPB Section 1033 data-access posture is documented for this institution at the time of review.",
-     "screenshot": "https://artifacts.apis.io/mountain-america/screenshots/mountain-america-2026-08-07T184345.png",
-     "score": 2.3,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 48.2,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 0.0,
-      "access_clarity": 0.0
-     },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
-     "regulatory": {
-      "applies": true,
-      "regime": "Banking & Open Finance",
-      "regime_id": "banking_open_finance",
-      "score": 3.6,
-      "matched_via": "tags"
-     },
-     "agent_score": 1.1,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": "signal",
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na",
-      "oss_license_coverage": "na",
-      "usage_api": "na",
-      "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Credit Union",
      "rank": 99
@@ -6462,8 +6660,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -6505,7 +6703,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Credit Union",
      "rank": 100

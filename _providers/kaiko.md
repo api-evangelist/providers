@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -73,22 +75,45 @@ apis:
   baseurl_source: declared
   description: Canton oracle pricing endpoints.
   name: Kaiko Canton Oracle API
+  phrasing_intents:
+  - id: getCantonOracleBtcUsdPrice
+    intent: Get the BTC-USD oracle price
+    question: What is the current BTC-USD price according to the Canton oracle?
+  - id: getCantonOracleBtcUsdBrr
+    intent: Get the BTC-USD benchmark reference rate
+    question: What is the benchmark reference rate for BTC-USD?
+  phrasing_ops: 2
   slug: kaiko-canton-oracle-api
 - baseURL: https://us.market-api.kaiko.io/v2
   baseurl_source: declared
   conformant_ops: 0
   description: Reference-rate data for Kaiko indices.
   name: Kaiko Index Reference Data API
+  phrasing_intents:
+  - id: getIndexReferenceRates
+    intent: Get reference rates for indices
+    question: What reference rates are published for Kaiko indices?
+  phrasing_ops: 1
   slug: kaiko-index-reference-data-api
 - baseURL: https://us.market-api.kaiko.io/v2
   baseurl_source: declared
   description: Index composition and replication data.
   name: Kaiko Indices API
+  phrasing_intents:
+  - id: getIndexDigitalAssetRatesComposition
+    intent: Get digital asset index composition
+    question: What does each digital asset rate index hold?
+  phrasing_ops: 1
   slug: kaiko-indices-api
 - baseURL: https://us.market-api.kaiko.io/v2
   baseurl_source: declared
   description: Asset supply and market-capitalization rankings.
   name: Kaiko Supply API
+  phrasing_intents:
+  - id: getTopSupplyAssets
+    intent: Get top market-cap rankings
+    question: Which assets rank highest by market cap?
+  phrasing_ops: 1
   slug: kaiko-supply-api
 artifact_total: 27
 collections:
@@ -441,8 +466,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 28.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -466,8 +491,10 @@ skill_count: 2
 skills:
 - name: read-canton-oracle-btc-usd-pricing
   slug: kaiko-canton-oracle-pricing
+  url: https://artifacts.apis.io/kaiko/skills/kaiko-canton-oracle-pricing.md
 - name: pull-kaiko-index-rates-composition-and-supply-rankings
   slug: kaiko-index-rates-and-supply
+  url: https://artifacts.apis.io/kaiko/skills/kaiko-index-rates-and-supply.md
 slug: kaiko
 tags:
 - Web3

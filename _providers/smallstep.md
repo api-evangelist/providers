@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 1
@@ -486,7 +488,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 57.4
     contract_governance: 18.2
@@ -494,7 +496,7 @@ score:
     developer_ergonomics: 75.0
     discoverability: 73.2
     operational_transparency: 42.9
-  previous_composite: 60.9
+  previous_composite: 61.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -511,8 +513,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -535,10 +537,13 @@ skill_count: 3
 skills:
 - name: Search, inspect, and revoke Smallstep certificates
   slug: smallstep-issue-and-revoke-certificates
+  url: https://artifacts.apis.io/smallstep/skills/smallstep-issue-and-revoke-certificates.md
 - name: Manage the Smallstep device inventory
   slug: smallstep-manage-device-inventory
+  url: https://artifacts.apis.io/smallstep/skills/smallstep-manage-device-inventory.md
 - name: Provision a Smallstep certificate authority and provisioner
   slug: smallstep-provision-certificate-authority
+  url: https://artifacts.apis.io/smallstep/skills/smallstep-provision-certificate-authority.md
 slug: smallstep
 tags:
 - Company

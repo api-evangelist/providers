@@ -197,6 +197,7 @@ skill_count: 1
 skills:
 - name: fmlane-com-dataset-search-workflow
   slug: fmlane-com-dataset-search-workflow
+  url: https://artifacts.apis.io/fmlane-com/skills/fmlane-com-dataset-search-workflow.md
 slug: fmlane-com
 tags:
 - Facility Management

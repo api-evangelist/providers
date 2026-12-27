@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 1
@@ -64,51 +66,197 @@ apis:
   baseurl_source: declared
   description: The Alerts API from Flock Safety — 3 operation(s) for alerts.
   name: Flock Safety Alerts API
+  phrasing_intents:
+  - id: getAlertsByAlertId
+    intent: Get a single alert
+    question: Can I fetch one alert by its ID?
+  - id: putAlertsByAlertId
+    intent: Update an existing alert
+    question: Can I change the title or priority of an alert already in FlockOS?
+  - id: getAlerts
+    intent: List recent alerts
+    question: What recent alerts are showing in FlockOS?
+  - id: postAlerts
+    intent: Create a generic alert
+    question: How do I create a new alert that shows up in FlockOS?
+  - id: postAlertsByAlertIdClose
+    intent: Close an alert
+    question: How do I make an alert stop showing in FlockOS?
+  phrasing_ops: 5
   slug: flock-safety-alerts-api
 - baseURL: https://api.flocksafety.com/api/v3
   baseurl_source: declared
   description: The CAD Events API from Flock Safety — 7 operation(s) for cad events.
   name: Flock Safety CAD Events API
+  phrasing_intents:
+  - id: getCadEventsActive
+    intent: List active CAD events
+    question: Which CAD events are still open right now?
+  - id: postCadEventsActive
+    intent: Create or update CAD events and close stale ones
+    question: How do I push new CAD events and close the ones I leave out?
+  - id: getCadEventsByExternalId
+    intent: Get a CAD event by external ID
+    question: How do I look up one CAD event by its external ID?
+  - id: getCadEvents
+    intent: List CAD events in a time range
+    question: How do I pull CAD events from a given start time?
+  - id: postCadEvents
+    intent: Create or update a CAD event
+    question: How do I log a new CAD event or update an existing one?
+  - id: postCadEventsByExternalIdClose
+    intent: Close a CAD event
+    question: How do I close an incident that's been resolved?
+  - id: postCadEventsByExternalIdNarrative
+    intent: Add a narrative to a CAD event
+    question: How do I add a narrative entry to an existing incident?
+  - id: postCadEventsByExternalIdOpen
+    intent: Reopen a CAD event
+    question: How do I reopen an incident that was closed by mistake?
+  phrasing_ops: 9
   slug: flock-safety-cad-events-api
 - baseURL: https://api.flocksafety.com/api/v3
   baseurl_source: declared
   description: The Custom Hotlists API from Flock Safety — 5 operation(s) for custom hotlists.
   name: Flock Safety Custom Hotlists API
+  phrasing_intents:
+  - id: deleteHotlistsByHotlistId
+    intent: Delete a custom hotlist
+    question: How do I remove a custom hotlist I no longer need?
+  - id: getHotlistsByHotlistId
+    intent: Get a custom hotlist
+    question: How do I look up one custom hotlist by its ID?
+  - id: putHotlistsByHotlistId
+    intent: Replace a custom hotlist's entries
+    question: How do I overwrite all the license plates in a hotlist?
+  - id: getHotlistsByHotlistIdEntries
+    intent: List a hotlist's entries
+    question: Which license plates are in a hotlist?
+  - id: getHotlists
+    intent: List custom hotlists
+    question: What custom hotlists exist in my organization?
+  - id: postHotlists
+    intent: Create a custom hotlist
+    question: How do I create a new hotlist of license plates?
+  - id: postHotlistsByHotlistIdEntriesAddBatch
+    intent: Add a batch of entries to a hotlist
+    question: How do I bulk add license plates to an existing hotlist?
+  - id: postHotlistsByHotlistIdEntriesDeleteBatch
+    intent: Remove a batch of entries from a hotlist
+    question: How do I remove several license plates from a hotlist at once?
+  phrasing_ops: 8
   slug: flock-safety-custom-hotlists-api
 - baseURL: https://api.flocksafety.com/api/v3
   baseurl_source: declared
   description: The Devices API from Flock Safety — 3 operation(s) for devices.
   name: Flock Safety Devices API
+  phrasing_intents:
+  - id: getDevicesByDeviceId
+    intent: Get one device
+    question: What are the details of a specific Flock Safety device?
+  - id: patchDevicesByDeviceId
+    intent: Rename or update a device
+    question: How do I rename a device or change its metadata?
+  - id: getDevices
+    intent: List devices
+    question: Which devices does my organization have?
+  - id: postDevices
+    intent: Create a device
+    question: How do I add a new device to my organization?
+  - id: postDevicesByDeviceIdDecommission
+    intent: Decommission a device
+    question: How do I retire a device so it stops ingesting vehicle images?
+  phrasing_ops: 5
   slug: flock-safety-devices-api
 - baseURL: https://api.flocksafety.com/api/v3
   baseurl_source: declared
   description: The LPR Hotlist Alert Subscriptions API from Flock Safety — 2 operation(s) for lpr hotlist alert subscriptions.
   name: Flock Safety LPR Hotlist Alert Subscriptions API
+  phrasing_intents:
+  - id: deleteIntegrationsLprAlertsSubscriptionsById
+    intent: Delete an LPR hotlist alert subscription
+    question: How do I stop receiving hotlist alerts by removing a webhook subscription?
+  - id: getIntegrationsLprAlertsSubscriptionsById
+    intent: Get an LPR hotlist alert subscription
+    question: What URL and credentials does one of my LPR hotlist alert subscriptions use?
+  - id: getIntegrationsLprAlertsSubscriptions
+    intent: List LPR hotlist alert subscriptions
+    question: Which webhook subscriptions are set up to receive hotlist license plate alerts?
+  - id: postIntegrationsLprAlertsSubscriptions
+    intent: Create an LPR hotlist alert subscription
+    question: How do I start receiving hotlist license plate alerts as webhooks?
+  - id: putIntegrationsLprAlertsSubscriptions
+    intent: Update an LPR hotlist alert subscription
+    question: Can I change the callback URL or credentials of an existing hotlist alert subscription?
+  phrasing_ops: 5
   slug: flock-safety-lpr-hotlist-alert-subscriptions-api
 - baseURL: https://api.flocksafety.com/api/v3
   baseurl_source: declared
   description: The Plate Reads API from Flock Safety — 2 operation(s) for plate reads.
   name: Flock Safety Plate Reads API
+  phrasing_intents:
+  - id: getReadsLookupPageByPageId
+    intent: View a page of plate read lookup results
+    question: How do I see the next page of license plate read lookup results?
+  - id: postReadsLookup
+    intent: Look up license plate reads
+    question: How do I find every license plate read for a specific plate number?
+  phrasing_ops: 2
   slug: flock-safety-plate-reads-api
 - baseURL: https://api.flocksafety.com/api/v3
   baseurl_source: declared
   description: The Tracked Subject Types API from Flock Safety — 2 operation(s) for tracked subject types.
   name: Flock Safety Tracked Subject Types API
+  phrasing_intents:
+  - id: deleteGeoTypesByTypeId
+    intent: Delete a tracked subject type
+    question: How do I stop tracking a subject type?
+  - id: getGeoTypes
+    intent: List tracked subject types
+    question: Which subject types are currently tracked?
+  - id: postGeoTypes
+    intent: Register a tracked subject type
+    question: How do I start tracking a new subject type?
+  phrasing_ops: 3
   slug: flock-safety-tracked-subject-types-api
 - baseURL: https://api.flocksafety.com/api/v3
   baseurl_source: declared
   description: The Tracked Subjects API from Flock Safety — 2 operation(s) for tracked subjects.
   name: Flock Safety Tracked Subjects API
+  phrasing_intents:
+  - id: deleteGeoSubjectsByExternalSubjectId
+    intent: Disable a tracked subject
+    question: How do I stop tracking a subject?
+  - id: getGeoSubjectsByExternalSubjectId
+    intent: Get a tracked subject's current location
+    question: Where is a tracked subject right now?
+  - id: getGeoSubjects
+    intent: List tracked subjects' current locations
+    question: Which tracked subjects are currently active?
+  - id: putGeoSubjects
+    intent: Add or update a tracked subject's location
+    question: How do I add a new tracked subject?
+  phrasing_ops: 4
   slug: flock-safety-tracked-subjects-api
 - baseURL: https://api.flocksafety.com/api/v3
   baseurl_source: declared
   description: The Vehicle Images API from Flock Safety — 1 operation(s) for vehicle images.
   name: Flock Safety Vehicle Images API
+  phrasing_intents:
+  - id: postDevicesByDeviceIdImages
+    intent: Upload a vehicle image for processing
+    question: How do I upload a photo of a car that was caught on a Flock camera?
+  phrasing_ops: 1
   slug: flock-safety-vehicle-images-api
 - baseURL: https://api.flocksafety.com/api/v3
   baseurl_source: declared
   description: The OAuth2 API from Flock Safety — 1 operation(s) for oauth2.
   name: Flock Safety O Auth2 API
+  phrasing_intents:
+  - id: postOauthToken
+    intent: Get an access token for the API
+    question: How do I get an access token to call the Flock Safety API?
+  phrasing_ops: 1
   slug: flock-safety-oauth2-api
 artifact_total: 60
 asyncapis:
@@ -547,7 +695,7 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.4
+  delta: 0.0
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
@@ -555,7 +703,7 @@ score:
     developer_ergonomics: 61.0
     discoverability: 73.2
     operational_transparency: 85.7
-  previous_composite: 62.7
+  previous_composite: 68.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -572,9 +720,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 42.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 27.8
@@ -600,14 +748,19 @@ skill_count: 5
 skills:
 - name: get-a-flock-safety-api-access-token
   slug: flock-safety-authenticate
+  url: https://artifacts.apis.io/flock-safety/skills/flock-safety-authenticate.md
 - name: create-a-custom-hotlist-and-add-plate-entries
   slug: flock-safety-manage-custom-hotlist
+  url: https://artifacts.apis.io/flock-safety/skills/flock-safety-manage-custom-hotlist.md
 - name: look-up-license-plate-reads
   slug: flock-safety-plate-lookup
+  url: https://artifacts.apis.io/flock-safety/skills/flock-safety-plate-lookup.md
 - name: upsert-a-cad-event-and-append-a-narrative
   slug: flock-safety-push-cad-event
+  url: https://artifacts.apis.io/flock-safety/skills/flock-safety-push-cad-event.md
 - name: subscribe-to-real-time-lpr-hotlist-alert-webhooks
   slug: flock-safety-subscribe-lpr-alerts
+  url: https://artifacts.apis.io/flock-safety/skills/flock-safety-subscribe-lpr-alerts.md
 slug: flock-safety
 tags:
 - Company

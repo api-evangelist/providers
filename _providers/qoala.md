@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -299,7 +301,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 23.4
     contract_governance: 18.2
@@ -314,7 +316,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 42.1
+  previous_composite: 42.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -331,8 +333,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 14.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -351,14 +353,19 @@ skill_count: 5
 skills:
 - name: Activate a Qoala gadget policy after verification
   slug: qoala-activate-gadget-policy
+  url: https://artifacts.apis.io/qoala/skills/qoala-activate-gadget-policy.md
 - name: Create and refresh a Qoala Enterprise session
   slug: qoala-authenticate-session
+  url: https://artifacts.apis.io/qoala/skills/qoala-authenticate-session.md
 - name: Cancel a Qoala policy
   slug: qoala-cancel-policy
+  url: https://artifacts.apis.io/qoala/skills/qoala-cancel-policy.md
 - name: File and track a Qoala claim
   slug: qoala-file-and-track-claim
+  url: https://artifacts.apis.io/qoala/skills/qoala-file-and-track-claim.md
 - name: Issue a Qoala insurance policy (asynchronous)
   slug: qoala-issue-policy
+  url: https://artifacts.apis.io/qoala/skills/qoala-issue-policy.md
 slug: qoala
 tags:
 - Insurance

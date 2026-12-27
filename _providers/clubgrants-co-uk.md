@@ -239,8 +239,10 @@ skill_count: 2
 skills:
 - name: find-a-fund
   slug: clubgrants-co-uk-find-a-fund
+  url: https://artifacts.apis.io/clubgrants-co-uk/skills/clubgrants-co-uk-find-a-fund.md
 - name: submit-enquiry
   slug: clubgrants-co-uk-submit-enquiry
+  url: https://artifacts.apis.io/clubgrants-co-uk/skills/clubgrants-co-uk-submit-enquiry.md
 slug: clubgrants-co-uk
 tags:
 - Company

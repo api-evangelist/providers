@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 76
   human_in_the_loop: 1
@@ -78,111 +80,419 @@ apis:
   baseurl_source: declared
   description: The Customers API from Google Android — 9 operation(s) for customers.
   name: Google Android Customers API
+  phrasing_intents:
+  - id: androiddeviceprovisioning.customers.list
+    intent: List zero-touch customers
+    question: Which zero-touch customers do I have?
+  - id: androiddeviceprovisioning.customers.configurations.delete
+    intent: Delete an unused zero-touch configuration
+    question: Can I delete a zero-touch configuration that devices are still using?
+  - id: androiddeviceprovisioning.customers.configurations.get
+    intent: Get a zero-touch configuration
+    question: What contact email and DPC does a particular zero-touch configuration use?
+  - id: androiddeviceprovisioning.customers.configurations.patch
+    intent: Update a zero-touch configuration
+    question: Can I change the contact email or phone shown to users during zero-touch setup?
+  - id: androiddeviceprovisioning.customers.configurations.create
+    intent: Create a zero-touch configuration
+    question: How do I create a zero-touch configuration for a new device team?
+  - id: androiddeviceprovisioning.customers.configurations.list
+    intent: List zero-touch configurations
+    question: What zero-touch configurations exist for a customer?
+  - id: androiddeviceprovisioning.customers.dpcs.list
+    intent: List zero-touch DPCs
+    question: Which device policy controllers support zero-touch enrollment?
+  - id: androiddeviceprovisioning.customers.devices.removeConfiguration
+    intent: Remove a zero-touch configuration from a device
+    question: Can I take a zero-touch configuration off a device without unclaiming it?
+  phrasing_ops: 12
   slug: google-android-customers-api
 - baseURL: https://androidenterprise.googleapis.com
   baseurl_source: declared
   description: The Devices API from Google Android — 4 operation(s) for devices.
   name: Google Android Devices API
+  phrasing_intents:
+  - id: androidenterprise.devices.getState
+    intent: Check a user's device access to Google services
+    question: Is a particular device allowed to access Google Play and other Google apps?
+  - id: androidenterprise.devices.setState
+    intent: Enable or disable a user's device access to Google services
+    question: How do I block a user's device from accessing Google Play?
+  - id: androidenterprise.devices.update
+    intent: Update a user's device policy or hardware details
+    question: How do I change the policy enforced on a user's device?
+  - id: androidenterprise.devices.get
+    intent: Get the details of a user's device
+    question: What are the model, brand and Android ID of a user's device?
+  - id: androidenterprise.devices.list
+    intent: List a user's managed devices
+    question: Which devices are enrolled under a user's account?
+  - id: androidenterprise.devices.forceReportUpload
+    intent: Force a device to upload its app state report
+    question: How do I make a device upload its app state report right away?
+  phrasing_ops: 6
   slug: google-android-devices-api
 - baseURL: https://androidenterprise.googleapis.com
   baseurl_source: declared
   description: The EnrollmentTokens API from Google Android — 1 operation(s) for enrollmenttokens.
   name: Google Android Enrollment Tokens API
+  phrasing_intents:
+  - id: androidenterprise.enrollmentTokens.create
+    intent: Create an enrollment token for a device
+    question: How do I generate a token for a device to enroll in Android Enterprise?
+  phrasing_ops: 1
   slug: google-android-enrollmenttokens-api
 - baseURL: https://androidenterprise.googleapis.com
   baseurl_source: declared
   description: The Enterprises API from Google Android — 35 operation(s) for enterprises.
   name: Google Android Enterprises API
+  phrasing_intents:
+  - id: androidenterprise.enterprises.generateEnterpriseUpgradeUrl
+    intent: Upgrade a managed Google Play Accounts enterprise
+    question: How do I upgrade a managed Google Play Accounts enterprise to a managed Google domain?
+  - id: androidenterprise.enterprises.sendTestPushNotification
+    intent: Send a test push to validate Pub/Sub
+    question: How do I test that my EMM integration with Google Cloud Pub/Sub works?
+  - id: androidenterprise.enterprises.enroll
+    intent: Enroll an enterprise with the EMM
+    question: How do I enroll an enterprise with my EMM?
+  - id: androidenterprise.enterprises.get
+    intent: Get an enterprise's name and domain
+    question: What name and domain does an enterprise have?
+  - id: androidenterprise.enterprises.unenroll
+    intent: Unenroll an enterprise from the EMM
+    question: How do I unenroll an enterprise from my EMM?
+  - id: androidenterprise.enterprises.getServiceAccount
+    intent: Get the enterprise service account credentials
+    question: Where do I get the service account credentials for an enterprise?
+  - id: androidenterprise.enterprises.completeSignup
+    intent: Complete the enterprise signup flow
+    question: How do I finish the enterprise signup after generating the signup URL?
+  - id: androidenterprise.enterprises.pullNotificationSet
+    intent: Pull pending enterprise notifications
+    question: How do I fetch the notifications waiting for my enterprise?
+  phrasing_ops: 49
   slug: google-android-enterprises-api
 - baseURL: https://androidenterprise.googleapis.com
   baseurl_source: declared
   description: The Entitlements API from Google Android — 2 operation(s) for entitlements.
   name: Google Android Entitlements API
+  phrasing_intents:
+  - id: androidenterprise.entitlements.delete
+    intent: Remove an app entitlement for a user
+    question: How do I revoke an app entitlement from a user?
+  - id: androidenterprise.entitlements.get
+    intent: Get an app entitlement for a user
+    question: What does a specific app entitlement look like for one user?
+  - id: androidenterprise.entitlements.update
+    intent: Add or update an app entitlement for a user
+    question: How do I give a user an app entitlement through the deprecated API?
+  - id: androidenterprise.entitlements.list
+    intent: List app entitlements for a user
+    question: Which apps has a user been given entitlements for?
+  phrasing_ops: 4
   slug: google-android-entitlements-api
 - baseURL: https://androidenterprise.googleapis.com
   baseurl_source: declared
   description: The Grouplicenses API from Google Android — 2 operation(s) for grouplicenses.
   name: Google Android Grouplicenses API
+  phrasing_intents:
+  - id: androidenterprise.grouplicenses.list
+    intent: List products with group licenses
+    question: Which products has my enterprise been licensed to use?
+  - id: androidenterprise.grouplicenses.get
+    intent: Get a group license for a product
+    question: What does our group license cover for a specific product?
+  phrasing_ops: 2
   slug: google-android-grouplicenses-api
 - baseURL: https://androidenterprise.googleapis.com
   baseurl_source: declared
   description: The Grouplicenseusers API from Google Android — 1 operation(s) for grouplicenseusers.
   name: Google Android Grouplicenseusers API
+  phrasing_intents:
+  - id: androidenterprise.grouplicenseusers.list
+    intent: List users with group license entitlements
+    question: Which users in my enterprise have been granted a group license for an app?
+  phrasing_ops: 1
   slug: google-android-grouplicenseusers-api
 - baseURL: https://androidenterprise.googleapis.com
   baseurl_source: declared
   description: The Installs API from Google Android — 2 operation(s) for installs.
   name: Google Android Installs API
+  phrasing_intents:
+  - id: androidenterprise.installs.list
+    intent: List apps installed on a device
+    question: Which apps are installed on a managed Android device?
+  - id: androidenterprise.installs.delete
+    intent: Remove an app from a device
+    question: How do I uninstall an app from a managed Android device?
+  - id: androidenterprise.installs.update
+    intent: Install or update an app on a device
+    question: How do I install the latest version of an app on a managed device?
+  - id: androidenterprise.installs.get
+    intent: Get an app install on a device
+    question: What state is a particular app install on a device in?
+  phrasing_ops: 4
   slug: google-android-installs-api
 - baseURL: https://androidenterprise.googleapis.com
   baseurl_source: declared
   description: The Managedconfigurationsfordevice API from Google Android — 2 operation(s) for managedconfigurationsfordevice.
   name: Google Android Managedconfigurationsfordevice API
+  phrasing_intents:
+  - id: androidenterprise.managedconfigurationsfordevice.list
+    intent: List per-device managed configurations for a device
+    question: Which per-device managed configurations are set on a particular device?
+  - id: androidenterprise.managedconfigurationsfordevice.get
+    intent: Get a per-device managed configuration
+    question: What values are set in one per-device managed configuration for a device?
+  - id: androidenterprise.managedconfigurationsfordevice.delete
+    intent: Remove per-device managed configurations from a device
+    question: How do I remove per-device managed configurations from a device?
+  - id: androidenterprise.managedconfigurationsfordevice.update
+    intent: Set per-device managed configurations for a device
+    question: How do I set per-device managed configurations for an app on a device?
+  phrasing_ops: 4
   slug: google-android-managedconfigurationsfordevice-api
 - baseURL: https://androidenterprise.googleapis.com
   baseurl_source: declared
   description: The Managedconfigurationsforuser API from Google Android — 2 operation(s) for managedconfigurationsforuser.
   name: Google Android Managedconfigurationsforuser API
+  phrasing_intents:
+  - id: androidenterprise.managedconfigurationsforuser.list
+    intent: List per-user managed configurations for a user
+    question: Which per-user managed configurations are set for a specific user?
+  - id: androidenterprise.managedconfigurationsforuser.delete
+    intent: Remove a per-user managed configuration
+    question: How do I remove a managed configuration from one user?
+  - id: androidenterprise.managedconfigurationsforuser.update
+    intent: Set per-user managed configuration settings
+    question: How do I apply managed configuration settings to one user?
+  - id: androidenterprise.managedconfigurationsforuser.get
+    intent: Get a per-user managed configuration
+    question: What settings are applied to a user's managed configuration for an app?
+  phrasing_ops: 4
   slug: google-android-managedconfigurationsforuser-api
 - baseURL: https://androidenterprise.googleapis.com
   baseurl_source: declared
   description: The Managedconfigurationssettings API from Google Android — 1 operation(s) for managedconfigurationssettings.
   name: Google Android Managedconfigurationssettings API
+  phrasing_intents:
+  - id: androidenterprise.managedconfigurationssettings.list
+    intent: List an app's managed configurations settings
+    question: What managed configurations settings are defined for an app in my enterprise?
+  phrasing_ops: 1
   slug: google-android-managedconfigurationssettings-api
 - baseURL: https://androiddeviceprovisioning.googleapis.com
   baseurl_source: declared
   description: The Operations API from Google Android — 1 operation(s) for operations.
   name: Google Android Operations API
+  phrasing_intents:
+  - id: androiddeviceprovisioning.operations.get
+    intent: Check a long-running operation
+    question: Has my long-running provisioning operation finished?
+  phrasing_ops: 1
   slug: google-android-operations-api
 - baseURL: https://androiddeviceprovisioning.googleapis.com
   baseurl_source: declared
   description: The Partners API from Google Android — 13 operation(s) for partners.
   name: Google Android Partners API
+  phrasing_intents:
+  - id: androiddeviceprovisioning.partners.devices.unclaim
+    intent: Unclaim a device from zero-touch enrollment
+    question: Can I unclaim a single device from a customer so it leaves zero-touch enrollment?
+  - id: androiddeviceprovisioning.partners.devices.unclaimAsync
+    intent: Unclaim devices in bulk
+    question: Can I unclaim a batch of devices for a customer in one request?
+  - id: androiddeviceprovisioning.partners.devices.updateMetadataAsync
+    intent: Update reseller metadata on devices
+    question: How do I update the reseller metadata on a batch of devices?
+  - id: androiddeviceprovisioning.partners.devices.findByOwner
+    intent: Find devices claimed for customers
+    question: Which devices has my reseller account claimed for a particular customer?
+  - id: androiddeviceprovisioning.partners.devices.claim
+    intent: Claim a device for a customer
+    question: How do I claim an Android device for a customer so it enters zero-touch enrollment?
+  - id: androiddeviceprovisioning.partners.devices.getSimLockState
+    intent: Check a device's SIM lock state
+    question: Is a device locked to a carrier's SIM?
+  - id: androiddeviceprovisioning.partners.devices.get
+    intent: Get a device
+    question: What are the details of a single device?
+  - id: androiddeviceprovisioning.partners.devices.claimAsync
+    intent: Claim devices in bulk
+    question: Can I claim a batch of devices for a customer in one request?
+  phrasing_ops: 14
   slug: google-android-partners-api
 - baseURL: https://androidenterprise.googleapis.com
   baseurl_source: declared
   description: The Permissions API from Google Android — 1 operation(s) for permissions.
   name: Google Android Permissions API
+  phrasing_intents:
+  - id: androidenterprise.permissions.get
+    intent: Look up an Android app permission
+    question: What does a particular Android app permission allow?
+  phrasing_ops: 1
   slug: google-android-permissions-api
 - baseURL: https://androidenterprise.googleapis.com
   baseurl_source: declared
   description: The Products API from Google Android — 7 operation(s) for products.
   name: Google Android Products API
+  phrasing_intents:
+  - id: androidenterprise.products.get
+    intent: Get an enterprise app product
+    question: What are the details of an app a customer has approved for their enterprise?
+  - id: androidenterprise.products.getPermissions
+    intent: List an app's permissions
+    question: Which Android permissions does an enterprise app require?
+  - id: androidenterprise.products.generateApprovalUrl
+    intent: Generate an app approval iframe URL
+    question: How does an admin review an app's permissions before approving it?
+  - id: androidenterprise.products.unapprove
+    intent: Unapprove an enterprise app
+    question: How do I remove an app from an enterprise's approved list?
+  - id: androidenterprise.products.approve
+    intent: Approve an enterprise app
+    question: How do I approve an app for my enterprise?
+  - id: androidenterprise.products.list
+    intent: List approved enterprise apps
+    question: Which apps have been approved for my enterprise?
+  - id: androidenterprise.products.getAppRestrictionsSchema
+    intent: Get an app's configurable restrictions
+    question: What settings can an admin configure for an enterprise app?
+  phrasing_ops: 7
   slug: google-android-products-api
 - baseURL: https://androidmanagement.googleapis.com
   baseurl_source: declared
   description: The ProvisioningInfo API from Google Android — 1 operation(s) for provisioninginfo.
   name: Google Android Provisioning Info API
+  phrasing_intents:
+  - id: androidmanagement.provisioningInfo.get
+    intent: Get device provisioning info
+    question: How do I look up the device provisioning information from a sign-in URL?
+  phrasing_ops: 1
   slug: google-android-provisioninginfo-api
 - baseURL: https://androidenterprise.googleapis.com
   baseurl_source: declared
   description: The Serviceaccountkeys API from Google Android — 2 operation(s) for serviceaccountkeys.
   name: Google Android Serviceaccountkeys API
+  phrasing_intents:
+  - id: androidenterprise.serviceaccountkeys.insert
+    intent: Generate new service account credentials
+    question: How do I rotate the service account credentials for my enterprise?
+  - id: androidenterprise.serviceaccountkeys.list
+    intent: List an enterprise's service account keys
+    question: Which service account credentials exist for my enterprise?
+  - id: androidenterprise.serviceaccountkeys.delete
+    intent: Revoke a service account key
+    question: How do I invalidate a leaked service account key?
+  phrasing_ops: 3
   slug: google-android-serviceaccountkeys-api
 - baseURL: https://androidmanagement.googleapis.com
   baseurl_source: declared
   description: The SignupUrls API from Google Android — 1 operation(s) for signupurls.
   name: Google Android Signup URLs API
+  phrasing_intents:
+  - id: androidmanagement.signupUrls.create
+    intent: Create an enterprise signup URL
+    question: How do I generate a link for an admin to set up an enterprise?
+  phrasing_ops: 1
   slug: google-android-signupurls-api
 - baseURL: https://androidenterprise.googleapis.com
   baseurl_source: declared
   description: The Storelayoutclusters API from Google Android — 2 operation(s) for storelayoutclusters.
   name: Google Android Storelayoutclusters API
+  phrasing_intents:
+  - id: androidenterprise.storelayoutclusters.insert
+    intent: Add a cluster to a store layout page
+    question: How do I add a new cluster of apps to a page in my store layout?
+  - id: androidenterprise.storelayoutclusters.list
+    intent: List clusters on a store layout page
+    question: Which app clusters are on a page of my enterprise's store layout?
+  - id: androidenterprise.storelayoutclusters.update
+    intent: Update a store layout cluster
+    question: How do I change the products in an existing store layout cluster?
+  - id: androidenterprise.storelayoutclusters.get
+    intent: Get a store layout cluster
+    question: What products are in a specific cluster on my store layout?
+  - id: androidenterprise.storelayoutclusters.delete
+    intent: Delete a store layout cluster
+    question: How do I remove a cluster from my store layout?
+  phrasing_ops: 5
   slug: google-android-storelayoutclusters-api
 - baseURL: https://androidenterprise.googleapis.com
   baseurl_source: declared
   description: The Storelayoutpages API from Google Android — 2 operation(s) for storelayoutpages.
   name: Google Android Storelayoutpages API
+  phrasing_intents:
+  - id: androidenterprise.storelayoutpages.get
+    intent: Get a store layout page
+    question: What links and name does one page of the managed Google Play store have?
+  - id: androidenterprise.storelayoutpages.delete
+    intent: Delete a store layout page
+    question: How do I remove a page from the managed Play store layout?
+  - id: androidenterprise.storelayoutpages.update
+    intent: Update a store layout page
+    question: How do I change the links shown on a store page?
+  - id: androidenterprise.storelayoutpages.list
+    intent: List store layout pages
+    question: What pages make up the managed Play store layout?
+  - id: androidenterprise.storelayoutpages.insert
+    intent: Add a page to the store layout
+    question: How do I add a new page to the managed Play store layout?
+  phrasing_ops: 5
   slug: google-android-storelayoutpages-api
 - baseURL: https://androidenterprise.googleapis.com
   baseurl_source: declared
   description: The Users API from Google Android — 5 operation(s) for users.
   name: Google Android Users API
+  phrasing_intents:
+  - id: androidenterprise.users.getAvailableProductSet
+    intent: Get a user's product entitlements (deprecated)
+    question: Which apps and licenses is a user entitled to access?
+  - id: androidenterprise.users.setAvailableProductSet
+    intent: Set the products a user is entitled to
+    question: Can I restrict a user to only access approved products?
+  - id: androidenterprise.users.list
+    intent: Look up an EMM-managed user by email
+    question: How do I find an EMM-managed user by their email address?
+  - id: androidenterprise.users.insert
+    intent: Create an EMM-managed user
+    question: How do I add a new EMM-managed user to an enterprise?
+  - id: androidenterprise.users.revokeDeviceAccess
+    intent: Revoke a user's device access
+    question: How do I stop a user from using the managed Play store on their devices?
+  - id: androidenterprise.users.delete
+    intent: Delete an EMM-managed user
+    question: How do I remove an EMM-managed user from my enterprise?
+  - id: androidenterprise.users.update
+    intent: Update a user's details
+    question: How do I rename an EMM-managed user?
+  - id: androidenterprise.users.get
+    intent: Get a user's details
+    question: What are the details of a user in my enterprise?
+  phrasing_ops: 9
   slug: google-android-users-api
 - baseURL: https://androidenterprise.googleapis.com
   baseurl_source: declared
   description: The Webapps API from Google Android — 2 operation(s) for webapps.
   name: Google Android Webapps API
+  phrasing_intents:
+  - id: androidenterprise.webapps.insert
+    intent: Add a web app to an enterprise
+    question: How do I add a web app to my enterprise?
+  - id: androidenterprise.webapps.list
+    intent: List web apps in an enterprise
+    question: Which web apps are published in my enterprise?
+  - id: androidenterprise.webapps.update
+    intent: Update a web app
+    question: How do I change the start URL of a web app?
+  - id: androidenterprise.webapps.get
+    intent: Get a web app
+    question: What are the details of one web app?
+  - id: androidenterprise.webapps.delete
+    intent: Delete a web app
+    question: How do I remove a web app from my enterprise?
+  phrasing_ops: 5
   slug: google-android-webapps-api
 arazzos:
 - description: Confirm the target policy exists, mint an enrollment token, then poll the fleet until the new device appears.
@@ -784,7 +1094,7 @@ score:
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 59.6
     contract_governance: 22.0
@@ -792,7 +1102,7 @@ score:
     developer_ergonomics: 62.8
     discoverability: 75.0
     operational_transparency: 57.1
-  previous_composite: 66.8
+  previous_composite: 66.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -808,8 +1118,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://api.nearspacelabs.net
@@ -283,7 +285,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 12.8
     contract_governance: 18.2
@@ -291,7 +293,7 @@ score:
     developer_ergonomics: 69.2
     discoverability: 73.2
     operational_transparency: 26.2
-  previous_composite: 38.8
+  previous_composite: 38.9
   provenance:
     conformance: derived
     contracts:
@@ -307,8 +309,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 13.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -327,12 +329,16 @@ skill_count: 4
 skills:
 - name: Authenticate with Near Space Labs
   slug: near-space-labs-authenticate
+  url: https://artifacts.apis.io/near-space-labs/skills/near-space-labs-authenticate.md
 - name: Detect change in a survey over time
   slug: near-space-labs-detect-change
+  url: https://artifacts.apis.io/near-space-labs/skills/near-space-labs-detect-change.md
 - name: Find imagery for an area of interest
   slug: near-space-labs-find-imagery-for-an-area
+  url: https://artifacts.apis.io/near-space-labs/skills/near-space-labs-find-imagery-for-an-area.md
 - name: Serve Near Space Labs tiles in a web map
   slug: near-space-labs-serve-a-basemap
+  url: https://artifacts.apis.io/near-space-labs/skills/near-space-labs-serve-a-basemap.md
 slug: near-space-labs
 tags:
 - Company

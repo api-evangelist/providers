@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,7 +11,9 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
+  - sandbox
   trial: false
   try_now: true
 agent_readiness:
@@ -22,18 +24,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    cli: na
+    cli: full
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
     mcp_registry_listing: na
-    mcp_server: verified
+    mcp_server: documented
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
@@ -42,16 +44,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-12-20'
+  score: 37.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -106,20 +110,6 @@ apis:
   baseurl_source: declared
   description: Create and manage workspace variables
   name: Tinybird Environment Variables API
-  phrasing_intents:
-  - id: listEnvironmentVariables
-    intent: List environment variables
-    question: Which environment variables are set in my workspace?
-  - id: createEnvironmentVariable
-    intent: Create an environment variable
-    question: How do I add a new environment variable for use in my pipes?
-  - id: updateEnvironmentVariable
-    intent: Update an environment variable
-    question: How do I change the value of an existing environment variable?
-  - id: deleteEnvironmentVariable
-    intent: Delete an environment variable
-    question: How do I remove an environment variable from my workspace?
-  phrasing_ops: 4
   slug: tinybird-environment-variables-api
 - baseURL: https://api.tinybird.co
   baseurl_source: declared
@@ -243,6 +233,10 @@ apis:
   phrasing_ops: 6
   slug: tinybird-tokens-api
 artifact_total: 55
+asyncapis:
+- description: ''
+  name: Tinybird Webhooks
+  slug: tinybird-webhooks
 collections:
 - collection_type: postman
   name: Tinybird Analyze API
@@ -308,6 +302,125 @@ collections:
   name: Tinybird API
   slug: open-tinybird
 common:
+- group: design
+  href: https://artifacts.apis.io/tinybird/rules/tinybird-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tinybird-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tinybird/rules/tinybird-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tinybird-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tinybird/json-ld/tinybird-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/tinybird-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/tinybird/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/tinybird/asyncapi/tinybird-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/tinybird-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/tinybird/data-model/tinybird-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/tinybird-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/tinybird/cli/tinybird-cli.yml
+  title: ''
+  type: CLI
+  url: cli/tinybird-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/tinybird/changelog/tinybird-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/tinybird-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/tinybird/conventions/tinybird-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/tinybird-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/tinybird/sandbox/tinybird-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/tinybird-sandbox.yml
+- group: operate
+  href: https://artifacts.apis.io/tinybird/lifecycle/tinybird-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/tinybird-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/tinybird/lifecycle/tinybird-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/tinybird-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/tinybird/errors/tinybird-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/tinybird-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/tinybird/errors/tinybird-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/tinybird-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/tinybird/conformance/tinybird-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tinybird-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/tinybird/overlays/tinybird-analyze-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/tinybird-analyze-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/tinybird/llms/tinybird-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/tinybird-llms.txt
+- group: build
+  href: https://artifacts.apis.io/tinybird/mcp/tinybird-tool-crosswalk.yml
+  title: ''
+  type: X-ToolCrosswalk
+  url: mcp/tinybird-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/tinybird/mcp/tinybird-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/tinybird-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/tinybird/hosts/tinybird-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/tinybird-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/tinybird/integrations/tinybird-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/tinybird-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/tinybird/vendors/tinybird-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/tinybird-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/tinybird/packages/tinybird-packages.yml
+  title: ''
+  type: Packages
+  url: packages/tinybird-packages.yml
+- group: build
+  title: ''
+  type: SDKs
+  url: https://www.tinybird.co/glossary/sdks
 - group: commercial
   href: https://artifacts.apis.io/tinybird/plans/tinybird-plans-pricing.yml
   title: ''
@@ -326,7 +439,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/tinybird/capabilities/tinybird-capability-edges.yml
   title: Tinybird Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/tinybird-capability-edges.yml
 - group: build
   title: ''
@@ -363,43 +476,80 @@ common:
 - group: docs
   title: ''
   type: Documentation
+  url: https://www.tinybird.co/docs/forward/quickstarts
+- group: docs
+  title: ''
+  type: APIReference
   url: https://www.tinybird.co/docs/api-reference
 - group: start
   title: ''
   type: GettingStarted
-  url: https://www.tinybird.co/docs/get-started
+  url: https://www.tinybird.co/docs/forward/quickstarts
 - group: start
   title: ''
-  type: Signup
-  url: https://www.tinybird.co/signup
+  type: SignUp
+  url: https://cloud.tinybird.co/signup
+- group: start
+  title: ''
+  type: Login
+  url: https://cloud.tinybird.co/login
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.tinybird.co/pricing
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.tinybird.co/docs/forward/support
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.tinybird.co/docs/changelog
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.tinybird.co/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.tinybird.co/security
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.tinybird.co/terms-and-conditions
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.tinybird.co/privacy
+- group: operate
+  title: ''
+  type: Community
+  url: https://www.tinybird.co/docs/community
+- group: company
+  title: ''
+  type: Twitter
+  url: https://x.com/tinybird
+- group: learn
+  title: ''
+  type: YouTube
+  url: https://www.youtube.com/channel/UCpaq31GdKM0sqDOiT30g0pg
+- group: agent
+  title: ''
+  type: LLMsTxt
+  url: https://www.tinybird.co/llms.txt
 - group: company
   title: ''
   type: Blog
   url: https://www.tinybird.co/blog
-- group: docs
-  title: ''
-  type: OpenAPI
-  url: https://raw.githubusercontent.com/api-evangelist/tinybird/refs/heads/main/openapi/tinybird-openapi.yml
 - group: design
-  title: ''
-  type: JSONLDContext
-  url: https://raw.githubusercontent.com/api-evangelist/tinybird/refs/heads/main/json-ld/tinybird-context.jsonld
-- group: design
+  href: https://artifacts.apis.io/tinybird/vocabulary/tinybird-vocabulary.yml
   title: ''
   type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/tinybird/refs/heads/main/vocabulary/tinybird-vocabulary.yml
-- group: design
-  title: ''
-  type: SpectralRules
-  url: https://raw.githubusercontent.com/api-evangelist/tinybird/refs/heads/main/rules/tinybird-rules.yml
+  url: vocabulary/tinybird-vocabulary.yml
 - group: build
   title: ''
   type: GitHubOrganization
   url: https://github.com/tinybirdco
-- group: agent
-  title: MCP Server
-  type: MCPServer
-  url: https://github.com/tinybirdco/mcp-tinybird
 - group: agent
   title: Agent Skills
   type: AgentSkills
@@ -410,7 +560,7 @@ common:
   type: Attestations
   url: compliance/tinybird-compliance.yml
 created: '2025-01-08'
-description: Tinybird is a real-time data platform that allows you to ingest, process, and expose data through low-latency, high-concurrency APIs. The platform supports real-time analytics at scale with a SQL-based transformation layer and instant REST API endpoint publishing.
+description: Tinybird is a real-time data platform built on managed ClickHouse that gives developers the data infrastructure and tooling to ship enterprise-grade analytical features faster and at lower cost. Teams ingest streaming and batch data (Events API, Kafka, S3 and other connectors), transform it with SQL pipes, and publish the results as low-latency, high-concurrency REST API endpoints, connect BI tools, or let AI agents query the data through an MCP server.
 examples:
 - key_count: 2
   name: Tinybird Execute Sql Query Example
@@ -451,23 +601,20 @@ jsonld:
   slug: tinybird-context
 layout: provider
 mcp_servers:
-- description: ''
-  name: MCP Server
-  slug: mcp-server
-- description: Remote MCP server at mcp.tinybird.co over HTTP.
+- description: Remote MCP server at mcp.tinybird.co over streamable HTTP requiring an API key; 7 tools listed.
   name: Tinybird MCP Server
-  slug: tinybird
-modified: '2026-05-19'
+  slug: tinybird-mcp
+modified: '2026-12-24'
 name: Tinybird
 nav: Providers
 network: true
 overview: 'Tinybird publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Analyze API, Data Sources API, Environment Variables API, and 7 more. Tagged areas include Analytics, Data, Real-Time, SQL, and Streaming.
 
 
-  The Tinybird catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Tinybird catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Tinybird''s developer surface includes authentication, documentation, getting-started guide, signup flow, engineering blog, and 18 more developer resources.'
+  Tinybird''s developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, getting-started guide, and 49 more developer resources.'
 plans:
 - name: Tinybird Plans Pricing
   plan_count: 5
@@ -477,7 +624,7 @@ plans:
   slug: tinybird-price-estimates
 random_paper: 29
 rate_limits:
-- limit_count: 5
+- limit_count: 15
   name: Tinybird Rate Limits
   slug: tinybird-rate-limits
 rules:
@@ -505,15 +652,15 @@ rules:
     warn: 4
   slug: tinybird-rules
 score:
-  band: developing
-  composite: 46.2
+  band: exemplar
+  composite: 71.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.45
+      contribution: 2.4
       facet: regulatory
       mean: 15.1
-      score: 18.1
+      score: 31.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -521,42 +668,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.48
+    base: 69.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.22
+    uncapped: 71.58
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 72.9
-    catalog_earned_first_party: 12.0
-    catalog_gap: 42.1
+    artifact_dirs: 46
+    catalog_earned: 81.9
+    catalog_earned_first_party: 24.0
+    catalog_gap: 33.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 25.4
   facets:
-    access_clarity: 53.2
-    contract_governance: 13.6
-    contract_quality: 66.8
-    developer_ergonomics: 42.3
+    access_clarity: 78.7
+    contract_governance: 31.8
+    contract_quality: 68.6
+    developer_ergonomics: 72.7
     discoverability: 75.0
-    operational_transparency: 11.9
-  previous_composite: 45.9
+    operational_transparency: 85.7
+  previous_composite: 46.2
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 10
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 31.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -565,7 +714,7 @@ security:
 - kind: authentication
   name: Tinybird Authentication
   slug: tinybird-authentication
-  summary_line: http · 1 scheme
+  summary_line: http/apiKey · 2 schemes
 - kind: domain-security
   name: Tinybird Domain Security
   slug: tinybird-domain-security
@@ -573,7 +722,7 @@ security:
 - kind: trust-center
   name: Tinybird Trust Center
   slug: tinybird-trust-center
-  summary_line: SOC 2, HIPAA, GDPR
+  summary_line: trust center published
 skill_count: 4
 skills:
 - name: tinybird-cli-guidelines
@@ -591,5 +740,8 @@ tags:
 - Real-Time
 - SQL
 - Streaming
+- ClickHouse
+- Database
+- Ingestion
 website: https://www.tinybird.co/
 ---

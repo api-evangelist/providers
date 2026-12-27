@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -66,36 +68,149 @@ apis:
   baseurl_source: declared
   description: The Cotações API from 180 Insurance — 2 operation(s) for cotações.
   name: 180 Insurance Cotações API
+  phrasing_intents:
+  - id: postSagasV1Cotacoes
+    intent: Quote a product for a risk
+    question: How do I get a quote for a product and risk combination?
+  - id: getSagasV1CotacoesByIdCotacao
+    intent: Get a quote
+    question: What coverages and price did a quote return?
+  phrasing_ops: 2
   slug: 180-insurance-cota-es-api
 - baseURL: https://sagas.staging.180s.com.br
   baseurl_source: declared
   description: The Produtos API from 180 Insurance — 1 operation(s) for produtos.
   name: 180 Insurance Produtos API
+  phrasing_intents:
+  - id: getSagasV1Combos
+    intent: List product configurations
+    question: What product configurations are available?
+  phrasing_ops: 1
   slug: 180-insurance-produtos-api
 - baseURL: https://sagas.staging.180s.com.br
   baseurl_source: declared
   description: The Propostas API from 180 Insurance — 7 operation(s) for propostas.
   name: 180 Insurance Propostas API
+  phrasing_intents:
+  - id: getSagasV1BoletoByPaymentIntentId
+    intent: Get the boleto PDF for a payment intent
+    question: Where do I get the boleto for a payment intent?
+  - id: getSagasV1DocumentosPropostasByIdPropostaProdutosByIdProduto
+    intent: Get a proposal document
+    question: Can I download the proposal document for a product?
+  - id: postSagasV1Propostas
+    intent: Issue a proposal from a quotation
+    question: How do I issue a proposal from a quotation?
+  - id: getSagasV1PropostasByIdProposta
+    intent: Get a proposal's details
+    question: What are the details of a proposal?
+  - id: patchSagasV1PropostasByIdProposta
+    intent: Update a proposal's products
+    question: Can I change the products on an existing proposal?
+  - id: patchSagasV1PropostasByIdPropostaClienteSegurado
+    intent: Update the insured's details on a pending proposal
+    question: Can I change the insured's details on a proposal that's still pending?
+  - id: postSagasV1PropostasByIdPropostaReenviarComunicacaoByComunicacao
+    intent: Re-send a proposal communication
+    question: Can I resend the terms and conditions to the client?
+  - id: postSagasV1PropostasByIdPropostaSolicitarCancelamento
+    intent: Cancel a pending proposal
+    question: Can I cancel a proposal that's still pending?
+  phrasing_ops: 8
   slug: 180-insurance-propostas-api
 - baseURL: https://sagas.staging.180s.com.br
   baseurl_source: declared
   description: The Renovações API from 180 Insurance — 3 operation(s) for renovações.
   name: 180 Insurance Renovações API
+  phrasing_intents:
+  - id: getSagasV1Renovacoes
+    intent: List renewal applications
+    question: Which renewal applications are waiting to be started?
+  - id: getSagasV1RenovacoesByIdRenovacao
+    intent: Get a renewal application
+    question: What are the details of one renewal application?
+  - id: postSagasV1RenovacoesByIdRenovacaoIniciar
+    intent: Start a renewal application
+    question: How do I start a renewal application that is available?
+  phrasing_ops: 3
   slug: 180-insurance-renova-es-api
 - baseURL: https://sagas.staging.180s.com.br
   baseurl_source: declared
   description: The Sinistros API from 180 Insurance — 8 operation(s) for sinistros.
   name: 180 Insurance Sinistros API
+  phrasing_intents:
+  - id: postSagasV1SinistrosWhitelabelGerarUrl
+    intent: Generate a whitelabel sinistro management URL
+    question: Can I get a temporary whitelabel link for a customer to manage their claim?
+  - id: getSagasV1SinistrosByNumeroSinistro
+    intent: Get a sinistro's details
+    question: What is the current status and approved amount of a sinistro?
+  - id: postSagasV1SinistrosByNumeroSinistroDadosPagamento
+    intent: Submit payment details for a sinistro
+    question: How do I record a beneficiary's bank details for a claim?
+  - id: getSagasV1SinistrosByNumeroSinistroDocumentosByFileId
+    intent: Download a sinistro document file
+    question: How do I download an uploaded document for a sinistro?
+  - id: getSagasV1SinistrosByNumeroSinistroDocumentosByFileIdDownloadUrl
+    intent: Generate a download link for a sinistro document
+    question: Can I get a pre-signed link to download a sinistro document?
+  - id: postSagasV1SinistrosByNumeroSinistroEnviarDocumento
+    intent: Generate an upload link for a sinistro document
+    question: How do I get a link to upload a document for a sinistro?
+  - id: postSagasV1SinistrosByNumeroSinistroSaldoDevedor
+    intent: Update a sinistro's outstanding balance
+    question: Can I adjust the remaining balance on a sinistro?
+  - id: postSagasV1VendasByIdVendaAbrirSinistro
+    intent: Open a sinistro for a policy
+    question: How do I open a claim for a policy after an incident?
+  phrasing_ops: 8
   slug: 180-insurance-sinistros-api
 - baseURL: https://sagas.staging.180s.com.br
   baseurl_source: declared
   description: The Vendas API from 180 Insurance — 6 operation(s) for vendas.
   name: 180 Insurance Vendas API
+  phrasing_intents:
+  - id: getSagasV1DocumentosVendasByIdVendaProdutosByIdProduto
+    intent: Get a customer's policy certificate
+    question: How do I download the policy certificate issued to a customer?
+  - id: postSagasV1ObterVenda
+    intent: Find a sale by a unique key
+    question: Can I look up a sale by its proposal ID instead of its sale ID?
+  - id: postSagasV1Vendas
+    intent: List a customer's sales
+    question: Which sales are linked to a particular insured customer?
+  - id: getSagasV1VendasByIdVenda
+    intent: Get a sale and its related entities
+    question: What are the details of one specific sale and its related entities?
+  - id: postSagasV1VendasByIdVendaAlteracoes
+    intent: Request changes to a sale after it's done
+    question: Can a customer request changes to a sale after it has been concluded?
+  - id: postSagasV1VendasByIdVendaSolicitarCancelamento
+    intent: Cancel a sale
+    question: How do I cancel a sale for a customer?
+  phrasing_ops: 6
   slug: 180-insurance-vendas-api
 - baseURL: https://sagas.staging.180s.com.br
   baseurl_source: declared
   description: The Webhooks API from 180 Insurance — 3 operation(s) for webhooks.
   name: 180 Insurance Webhooks API
+  phrasing_intents:
+  - id: getSagasV1Webhooks
+    intent: List active webhook subscriptions
+    question: Which webhook URLs am I currently subscribed to?
+  - id: postSagasV1Webhooks
+    intent: Subscribe a URL to Saga events
+    question: How do I start receiving Saga webhooks at my own URL?
+  - id: deleteSagasV1WebhooksByIdWebhook
+    intent: Delete a webhook subscription
+    question: How do I permanently stop Saga from sending webhooks to a URL?
+  - id: patchSagasV1WebhooksByIdWebhook
+    intent: Update a webhook subscription
+    question: Can I temporarily pause webhooks to a URL without deleting it?
+  - id: postSagasV1WebhooksByIdWebhookRotacionarChaveHmac
+    intent: Rotate a webhook HMAC key
+    question: How do I rotate the HMAC key on a webhook subscription?
+  phrasing_ops: 5
   slug: 180-insurance-webhooks-api
 artifact_total: 15
 asyncapis:
@@ -325,13 +440,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 46.88
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
     access_clarity: 29.8
     contract_governance: 35.6
@@ -346,7 +461,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 47.8
+  previous_composite: 46.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -367,8 +482,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 25.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -387,8 +502,10 @@ skill_count: 2
 skills:
 - name: Quote to policy (cotação → proposta → venda)
   slug: 180-insurance-quote-to-policy
+  url: https://artifacts.apis.io/180-insurance/skills/180-insurance-quote-to-policy.md
 - name: Subscribe to and verify 180 Seguros webhooks
   slug: 180-insurance-webhook-subscription
+  url: https://artifacts.apis.io/180-insurance/skills/180-insurance-webhook-subscription.md
 slug: 180-insurance
 tags:
 - Company

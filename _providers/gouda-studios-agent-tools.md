@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 49.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -197,7 +199,7 @@ score:
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
@@ -205,7 +207,7 @@ score:
     developer_ergonomics: 34.2
     discoverability: 83.3
     operational_transparency: 0.0
-  previous_composite: 30.1
+  previous_composite: 30.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -222,8 +224,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 13.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -242,16 +244,22 @@ skill_count: 6
 skills:
 - name: run-gleif-company-lei-lookup
   slug: gouda-studios-agent-tools-run-gleif-company-lei-lookup
+  url: https://artifacts.apis.io/gouda-studios-agent-tools/skills/gouda-studios-agent-tools-run-gleif-company-lei-lookup.md
 - name: run-sam-gov-opportunities-feed
   slug: gouda-studios-agent-tools-run-sam-gov-opportunities-feed
+  url: https://artifacts.apis.io/gouda-studios-agent-tools/skills/gouda-studios-agent-tools-run-sam-gov-opportunities-feed.md
 - name: run-sec-edgar-filings-feed
   slug: gouda-studios-agent-tools-run-sec-edgar-filings-feed
+  url: https://artifacts.apis.io/gouda-studios-agent-tools/skills/gouda-studios-agent-tools-run-sec-edgar-filings-feed.md
 - name: run-usaspending-awards-search
   slug: gouda-studios-agent-tools-run-usaspending-awards-search
+  url: https://artifacts.apis.io/gouda-studios-agent-tools/skills/gouda-studios-agent-tools-run-usaspending-awards-search.md
 - name: run-website-contact-extractor
   slug: gouda-studios-agent-tools-run-website-contact-extractor
+  url: https://artifacts.apis.io/gouda-studios-agent-tools/skills/gouda-studios-agent-tools-run-website-contact-extractor.md
 - name: run-youtube-transcript-extractor
   slug: gouda-studios-agent-tools-run-youtube-transcript-extractor
+  url: https://artifacts.apis.io/gouda-studios-agent-tools/skills/gouda-studios-agent-tools-run-youtube-transcript-extractor.md
 slug: gouda-studios-agent-tools
 tags:
 - Data

@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 5.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Circle Pharma website at circlepharma.com: the route index of the site''s content management system, catalogued as one site surface rather than as separat'
@@ -257,8 +259,8 @@ score:
     regime: Health
     regime_id: health
     score: 15.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -278,10 +280,13 @@ skill_count: 3
 skills:
 - name: Assemble a Circle Pharma company brief
   slug: circle-pharma-company-brief
+  url: https://artifacts.apis.io/circle-pharma/skills/circle-pharma-company-brief.md
 - name: Build the Circle Pharma people roster
   slug: circle-pharma-people-roster
+  url: https://artifacts.apis.io/circle-pharma/skills/circle-pharma-people-roster.md
 - name: Track Circle Pharma news and publications
   slug: circle-pharma-track-news
+  url: https://artifacts.apis.io/circle-pharma/skills/circle-pharma-track-news.md
 slug: circle-pharma
 tags:
 - Company

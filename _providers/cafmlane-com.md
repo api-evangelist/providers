@@ -220,18 +220,25 @@ skill_count: 7
 skills:
 - name: dataset-columns
   slug: cafmlane-com-dataset-columns
+  url: https://artifacts.apis.io/cafmlane-com/skills/cafmlane-com-dataset-columns.md
 - name: dataset-compare
   slug: cafmlane-com-dataset-compare
+  url: https://artifacts.apis.io/cafmlane-com/skills/cafmlane-com-dataset-compare.md
 - name: dataset-provenance
   slug: cafmlane-com-dataset-provenance
+  url: https://artifacts.apis.io/cafmlane-com/skills/cafmlane-com-dataset-provenance.md
 - name: dataset-row
   slug: cafmlane-com-dataset-row
+  url: https://artifacts.apis.io/cafmlane-com/skills/cafmlane-com-dataset-row.md
 - name: dataset-search
   slug: cafmlane-com-dataset-search
+  url: https://artifacts.apis.io/cafmlane-com/skills/cafmlane-com-dataset-search.md
 - name: dataset-stats
   slug: cafmlane-com-dataset-stats
+  url: https://artifacts.apis.io/cafmlane-com/skills/cafmlane-com-dataset-stats.md
 - name: dataset-top
   slug: cafmlane-com-dataset-top
+  url: https://artifacts.apis.io/cafmlane-com/skills/cafmlane-com-dataset-top.md
 slug: cafmlane-com
 tags:
 - Company

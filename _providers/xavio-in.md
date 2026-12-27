@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 59.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -63,47 +65,188 @@ apis:
   baseurl_source: declared
   description: Bookable services (listings), open slots, and the bookings on them. Customer contact only with customers:pii.
   name: xavio-in Bookings API
+  phrasing_intents:
+  - id: getApiV1BookingListings
+    intent: List my bookable services
+    question: Which services can customers book on my storefront?
+  - id: postApiV1BookingListings
+    intent: Create a bookable service
+    question: How do I add a new service people can book?
+  - id: getApiV1BookingListingsById
+    intent: Get one of my services
+    question: What are the details of a specific service?
+  - id: patchApiV1BookingListingsById
+    intent: Change a service
+    question: How do I rename a service or change its hours?
+  - id: getApiV1BookingListingsByIdSlots
+    intent: See open slots on a service
+    question: When are slots free on a service for a given date?
+  - id: getApiV1Bookings
+    intent: List my bookings
+    question: Who has booked my services this week?
+  - id: getApiV1BookingsById
+    intent: Get one booking
+    question: What are the details of a single booking?
+  - id: patchApiV1BookingsById
+    intent: Confirm, cancel or complete a booking
+    question: How do I confirm a booking or mark a no-show?
+  phrasing_ops: 8
   slug: xavio-in-bookings-api
 - baseURL: https://nafafy.com
   baseurl_source: declared
   conformant_ops: 1
   description: Public endpoints — no auth. Discover components, categories, audiences.
   name: xavio-in Discovery API
+  phrasing_intents:
+  - id: getApiV1PublicComponents
+    intent: List story overlay components and their schemas
+    question: Which overlay components can I use in stories and what config does each expect?
+  - id: getApiV1PublicCategories
+    intent: List active story categories
+    question: Which story categories are currently active?
+  - id: getApiV1PublicAudiences
+    intent: List audience kinds and companion id requirements
+    question: Which audience kinds exist and which ones need a companion id?
+  phrasing_ops: 3
   slug: xavio-in-discovery-api
 - baseURL: https://nafafy.com
   baseurl_source: declared
   description: Lead inbox + ingestion.
   name: xavio-in Leads API
+  phrasing_intents:
+  - id: getApiV1Leads
+    intent: List leads for my host
+    question: Which leads have come in for my host?
+  - id: postApiV1Leads
+    intent: Submit a lead to a lead form
+    question: How do I send a new lead into one of my lead forms?
+  - id: postApiV1LeadsOutcome
+    intent: Report a lead's outcome
+    question: How do I mark a lead as won and record its value?
+  phrasing_ops: 3
   slug: xavio-in-leads-api
 - baseURL: https://nafafy.com
   baseurl_source: declared
   description: Model Context Protocol — JSON-RPC 2.0 over HTTP.
   name: xavio-in MCP API
+  phrasing_intents:
+  - id: postApiMcp
+    intent: Call the MCP JSON-RPC 2.0 endpoint
+    question: How do I call the MCP JSON-RPC 2.0 endpoint over HTTP?
+  phrasing_ops: 1
   slug: xavio-in-mcp-api
 - baseURL: https://nafafy.com
   baseurl_source: declared
   description: List and read orders, move them through fulfilment, add tracking, confirm cash-on-delivery and issue refunds (refunds:write). Contact details only with customers:pii.
   name: xavio-in Orders API
+  phrasing_intents:
+  - id: getApiV1Orders
+    intent: List orders
+    question: Which orders have I received?
+  - id: getApiV1OrdersById
+    intent: Get an order
+    question: What's in a particular order?
+  - id: postApiV1OrdersByIdStatus
+    intent: Move an order through fulfilment
+    question: How do I mark an order as shipped?
+  - id: postApiV1OrdersByIdTracking
+    intent: Add or correct tracking on an order
+    question: How do I update a shipment's tracking number?
+  - id: getApiV1OrdersByIdRefunds
+    intent: List refunds on an order
+    question: Has a customer been refunded for an order?
+  - id: postApiV1OrdersByIdRefunds
+    intent: Refund an order
+    question: How do I refund a customer's order?
+  - id: postApiV1OrdersByIdCod
+    intent: Confirm or cancel a cash-on-delivery order
+    question: How do I confirm a cash-on-delivery order?
+  phrasing_ops: 7
   slug: xavio-in-orders-api
 - baseURL: https://nafafy.com
   baseurl_source: declared
   description: Catalog management.
   name: xavio-in Products API
+  phrasing_intents:
+  - id: getApiV1Products
+    intent: List my products
+    question: Which products have I published?
+  - id: postApiV1Products
+    intent: Create a product with variants
+    question: How do I create a product and its variants in one request?
+  - id: getApiV1ProductsById
+    intent: Get a product and its variants
+    question: What are the variants of a product?
+  - id: patchApiV1ProductsById
+    intent: Update a product
+    question: How do I change a product's price or stock?
+  - id: deleteApiV1ProductsById
+    intent: Soft delete a product
+    question: How do I deactivate a product?
+  - id: getApiV1ProductsByIdVariants
+    intent: List a product's variants
+    question: Which variants does a product have?
+  - id: postApiV1ProductsByIdVariants
+    intent: Create or update a product's variants
+    question: How do I add variants to a product?
+  - id: putApiV1ProductsByIdStock
+    intent: Set or adjust a product's stock
+    question: How do I sync a product's inventory stock in bulk?
+  phrasing_ops: 10
   slug: xavio-in-products-api
 - baseURL: https://nafafy.com
   baseurl_source: declared
   description: Publish + manage stories.
   name: xavio-in Stories API
+  phrasing_intents:
+  - id: postApiV1Stories
+    intent: Publish a story or slide cluster
+    question: How do I publish a story to a specific audience?
+  - id: getApiV1StoriesById
+    intent: Fetch a story cluster
+    question: Can I read one story cluster by its ID?
+  - id: patchApiV1StoriesById
+    intent: Update a story's caption or audience
+    question: How do I change a story's caption?
+  - id: deleteApiV1StoriesById
+    intent: Soft-delete a story cluster
+    question: Can I remove a story cluster without deleting its slides?
+  - id: postApiV1StoriesByIdComponents
+    intent: Attach an overlay component to a story
+    question: Can I add a button or text overlay to an existing story?
+  - id: getApiV1Components
+    intent: List story components available to my tier
+    question: Which story components can I use at my account tier?
+  phrasing_ops: 6
   slug: xavio-in-stories-api
 - baseURL: https://nafafy.com
   baseurl_source: declared
   description: Presigned URLs for direct media upload.
   name: xavio-in Uploads API
+  phrasing_intents:
+  - id: postApiV1UploadsSign
+    intent: Mint a presigned upload URL
+    question: How do I upload a file from the browser to Supabase Storage without sending it through my server?
+  phrasing_ops: 1
   slug: xavio-in-uploads-api
 - baseURL: https://nafafy.com
   baseurl_source: declared
   description: 'Signed (X-Nafafy-Signature) event deliveries. Event names: components.schemas.WebhookEvent; payloads: GET /api/v1/public/webhook-events.'
   name: xavio-in Webhooks API
+  phrasing_intents:
+  - id: getApiV1Webhooks
+    intent: List webhook endpoints
+    question: Which webhook URLs are registered on my shop?
+  - id: postApiV1Webhooks
+    intent: Register a webhook endpoint
+    question: How do I get webhook notifications sent to my own URL?
+  - id: getApiV1WebhooksDeliveries
+    intent: List webhook deliveries
+    question: Did my webhook endpoint receive a notification?
+  - id: postApiV1WebhooksDeliveriesByIdRedeliver
+    intent: Redeliver a webhook delivery
+    question: My webhook failed to receive a notification; can I send it again?
+  phrasing_ops: 4
   slug: xavio-in-webhooks-api
 artifact_total: 33
 asyncapis:
@@ -388,13 +531,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 55.92
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
@@ -408,7 +551,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.8
+  previous_composite: 55.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -425,8 +568,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -449,6 +592,7 @@ skill_count: 1
 skills:
 - name: agents
   slug: xavio-in-agents
+  url: https://artifacts.apis.io/xavio-in/skills/xavio-in-agents.md
 slug: xavio-in
 tags:
 - Company

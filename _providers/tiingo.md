@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -65,67 +67,204 @@ apis:
   baseurl_source: declared
   description: The BOATS API from Tiingo — 2 operation(s) for boats.
   name: Tiingo BOATS API
+  phrasing_intents:
+  - id: getBoatsTopOfBook
+    intent: Get overnight top-of-book and last-sale quotes
+    question: What were the overnight top-of-book and last-sale prices for a stock?
+  - id: getBoatsHistoricalPrices
+    intent: Get overnight BOATS intraday prices
+    question: Can I get overnight BOATS intraday prices for a stock?
+  phrasing_ops: 2
   slug: tiingo-boats-api
 - baseURL: https://api.tiingo.com/tiingo/daily
   baseurl_source: declared
   description: The Corporate Actions API from Tiingo — 5 operation(s) for corporate actions.
   name: Tiingo Corporate Actions API
+  phrasing_intents:
+  - id: getDistributionYield
+    intent: Get a ticker's trailing distribution yield
+    question: What is the trailing distribution yield for a stock?
+  - id: getTickerDistributions
+    intent: List a ticker's dividend distributions
+    question: What dividends has a company paid out?
+  - id: getBulkDistributions
+    intent: List dividend distributions on a single ex-date
+    question: Which stocks paid dividends on a given date?
+  - id: getTickerSplits
+    intent: List a ticker's stock splits
+    question: Has a company split its stock?
+  - id: getBulkSplits
+    intent: List stock splits across all tickers on an ex-date
+    question: Which stocks split on a given date?
+  phrasing_ops: 5
   slug: tiingo-corporate-actions-api
 - baseURL: https://api.tiingo.com/tiingo/daily
   baseurl_source: declared
   description: The Crypto API from Tiingo — 3 operation(s) for crypto.
   name: Tiingo Crypto API
+  phrasing_intents:
+  - id: listCryptoMeta
+    intent: List metadata for crypto tickers
+    question: What is the base and quote currency for a crypto ticker?
+  - id: getCryptoTopOfBook
+    intent: Get top-of-book quotes for crypto tickers
+    question: What is the best bid and ask for a crypto pair right now?
+  - id: getCryptoPrices
+    intent: Get historical crypto price data
+    question: Can I get OHLC candles for a crypto pair over a date range?
+  phrasing_ops: 3
   slug: tiingo-crypto-api
 - baseURL: https://api.tiingo.com/tiingo/daily
   baseurl_source: declared
   description: The Crypto Yield API from Tiingo — 4 operation(s) for crypto yield.
   name: Tiingo Crypto Yield API
+  phrasing_intents:
+  - id: listCryptoYieldPlatforms
+    intent: List crypto yield platforms
+    question: Which crypto yield platforms does Tiingo cover?
+  - id: listCryptoYieldPools
+    intent: List crypto yield pools
+    question: What yield pools exist on a given platform?
+  - id: getCryptoYieldTicks
+    intent: Get latest crypto yield ticks
+    question: What are the latest yield metrics for my pools?
+  - id: getCryptoYieldMetrics
+    intent: Get historical yield metrics for a pool
+    question: What has been the historical yield of a pool over time?
+  phrasing_ops: 4
   slug: tiingo-crypto-yield-api
 - baseURL: https://api.tiingo.com/tiingo/daily
   baseurl_source: declared
   description: The End-of-Day API from Tiingo — 2 operation(s) for end-of-day.
   name: Tiingo End Of Day API
+  phrasing_intents:
+  - id: getDailyMeta
+    intent: Get end-of-day metadata for a ticker
+    question: What is the end-of-day metadata for a stock ticker?
+  - id: getDailyPrices
+    intent: Get end-of-day price history for a ticker
+    question: How do I get a stock's daily price history?
+  phrasing_ops: 2
   slug: tiingo-end-of-day-api
 - baseURL: https://api.tiingo.com/tiingo/daily
   baseurl_source: declared
   description: The Equity Realtime API from Tiingo — 2 operation(s) for equity realtime.
   name: Tiingo Equity Realtime API
+  phrasing_intents:
+  - id: getEquityRealtimeTopOfBook
+    intent: Get consolidated equity top-of-book snapshots
+    question: Can I get the top-of-book snapshot for several stocks at once?
+  - id: getEquityRealtimeHistoricalPrices
+    intent: Get consolidated equity intraday historical prices
+    question: Can I get hourly OHLC bars for a stock over a date range?
+  phrasing_ops: 2
   slug: tiingo-equity-realtime-api
 - baseURL: https://api.tiingo.com/tiingo/daily
   baseurl_source: declared
   description: The Forex API from Tiingo — 2 operation(s) for forex.
   name: Tiingo Forex API
+  phrasing_intents:
+  - id: getForexTopOfBook
+    intent: Get forex top-of-book quotes
+    question: What is the best bid and ask for a currency pair right now?
+  - id: getForexPrices
+    intent: Get historical forex rates
+    question: What has the historical exchange rate been for a currency pair?
+  phrasing_ops: 2
   slug: tiingo-forex-api
 - baseURL: https://api.tiingo.com/tiingo/daily
   baseurl_source: declared
   description: The Fund Fees API from Tiingo — 2 operation(s) for fund fees.
   name: Tiingo Fund Fees API
+  phrasing_intents:
+  - id: getFundFees
+    intent: Get a fund's latest fee data
+    question: What are the latest expense ratios for an ETF?
+  - id: getFundFeeMetrics
+    intent: Get a fund's historical fee metrics
+    question: How have a fund's fees changed over time?
+  phrasing_ops: 2
   slug: tiingo-fund-fees-api
 - baseURL: https://api.tiingo.com/tiingo/daily
   baseurl_source: declared
   description: The Fundamentals API from Tiingo — 4 operation(s) for fundamentals.
   name: Tiingo Fundamentals API
+  phrasing_intents:
+  - id: getFundamentalsDefinitions
+    intent: List the available fundamentals fields
+    question: What fundamental data fields does the fundamentals API support?
+  - id: getFundamentalsMeta
+    intent: Get fundamentals metadata for tickers
+    question: What fundamental data is available for a given ticker?
+  - id: getFundamentalsStatements
+    intent: Get a ticker's financial statement history
+    question: Can I pull a company's income statement and balance sheet history?
+  - id: getFundamentalsDaily
+    intent: Get daily fundamentals metrics for a ticker
+    question: What is the daily fundamental data for a company?
+  phrasing_ops: 4
   slug: tiingo-fundamentals-api
 - baseURL: https://api.tiingo.com/tiingo/daily
   baseurl_source: declared
   description: The IEX API from Tiingo — 2 operation(s) for iex.
   name: Tiingo IEX API
+  phrasing_intents:
+  - id: getIexTopOfBook
+    intent: Get IEX top-of-book and last-sale quotes
+    question: What is the best bid and ask for a stock right now?
+  - id: getIexHistoricalPrices
+    intent: Get IEX intraday prices for a ticker
+    question: Can I get minute-by-minute IEX prices for a stock?
+  phrasing_ops: 2
   slug: tiingo-iex-api
 - baseURL: https://api.tiingo.com/tiingo/daily
   baseurl_source: declared
   description: The News API from Tiingo — 3 operation(s) for news.
   name: Tiingo News API
+  phrasing_intents:
+  - id: listNews
+    intent: Get curated financial news articles
+    question: Can I get the latest news headlines for a stock?
+  - id: listNewsBulkFiles
+    intent: List available bulk news downloads
+    question: Which bulk news files are available to download?
+  - id: downloadNewsBulkFile
+    intent: Download a bulk news batch file
+    question: How do I download a bulk news file by its id?
+  phrasing_ops: 3
   slug: tiingo-news-api
 - baseURL: https://api.tiingo.com/tiingo/daily
   baseurl_source: declared
   description: The Small Exchange API from Tiingo — 4 operation(s) for small exchange.
   name: Tiingo Small Exchange API
+  phrasing_intents:
+  - id: getSmallXMeta
+    intent: Get metadata for Small Exchange contracts
+    question: What contract metadata is available for Small Exchange?
+  - id: getSmallXTopOfBook
+    intent: Get top-of-book quotes for Small Exchange
+    question: What are the best bid and ask prices for Small Exchange stocks?
+  - id: getSmallXIntradayPrices
+    intent: Get Small Exchange intraday price history
+    question: Can I get minute-by-minute Small Exchange price history for a stock?
+  - id: getSmallXEodPrices
+    intent: Get Small Exchange end-of-day price history
+    question: What were the Small Exchange closing prices for a stock last year?
+  phrasing_ops: 4
   slug: tiingo-small-exchange-api
 - baseURL: https://api.tiingo.com/tiingo/daily
   baseurl_source: declared
   conformant_ops: 1
   description: The Utilities API from Tiingo — 2 operation(s) for utilities.
   name: Tiingo Utilities API
+  phrasing_intents:
+  - id: searchAssets
+    intent: Search for stocks, funds or crypto by ticker or name
+    question: How do I find the ticker for a company by its name?
+  - id: testConnection
+    intent: Test API connectivity and authentication
+    question: Is my API key working and can I reach the server?
+  phrasing_ops: 2
   slug: tiingo-utilities-api
 artifact_total: 62
 asyncapis:
@@ -527,7 +666,7 @@ score:
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.0
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
@@ -535,7 +674,7 @@ score:
     developer_ergonomics: 70.2
     discoverability: 73.2
     operational_transparency: 38.1
-  previous_composite: 49.7
+  previous_composite: 54.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -552,9 +691,9 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 25.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -573,12 +712,16 @@ skill_count: 4
 skills:
 - name: Snapshot crypto and forex markets
   slug: tiingo-crypto-fx-snapshot
+  url: https://artifacts.apis.io/tiingo/skills/tiingo-crypto-fx-snapshot.md
 - name: Pull end-of-day price history for backtesting
   slug: tiingo-eod-price-history
+  url: https://artifacts.apis.io/tiingo/skills/tiingo-eod-price-history.md
 - name: Research company fundamentals
   slug: tiingo-fundamentals-research
+  url: https://artifacts.apis.io/tiingo/skills/tiingo-fundamentals-research.md
 - name: Scan ticker-tagged market news
   slug: tiingo-market-news-scan
+  url: https://artifacts.apis.io/tiingo/skills/tiingo-market-news-scan.md
 slug: tiingo
 tags:
 - Fintech

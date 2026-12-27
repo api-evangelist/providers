@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 83
   human_in_the_loop: 3
@@ -65,146 +67,597 @@ apis:
   baseurl_source: declared
   description: The alerts API from SigNoz — 1 operation(s) for alerts.
   name: SigNoz Alerts API
+  phrasing_intents:
+  - id: GetAlerts
+    intent: List my organization's alerts
+    question: What alerts are firing in my organization right now?
+  phrasing_ops: 1
   slug: signoz-alerts-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The authdomains API from SigNoz — 2 operation(s) for authdomains.
   name: SigNoz Authdomains API
+  phrasing_intents:
+  - id: ListAuthDomains
+    intent: List auth domains
+    question: Which auth domains are configured for my tenant?
+  - id: CreateAuthDomain
+    intent: Create an auth domain
+    question: How do I add a new OIDC auth domain?
+  - id: DeleteAuthDomain
+    intent: Delete an auth domain
+    question: How do I remove an auth domain?
+  - id: UpdateAuthDomain
+    intent: Update an auth domain configuration
+    question: Can I change the certificate or host of an auth domain?
+  phrasing_ops: 4
   slug: signoz-authdomains-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The authz API from SigNoz — 2 operation(s) for authz.
   name: SigNoz Authz API
+  phrasing_intents:
+  - id: AuthzCheck
+    intent: Check whether I have permissions for a transaction
+    question: Can I check whether the current user is allowed to perform a given transaction?
+  - id: AuthzResources
+    intent: List available authorization resources
+    question: What resources can I request permissions for?
+  phrasing_ops: 2
   slug: signoz-authz-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The channels API from SigNoz — 4 operation(s) for channels.
   name: SigNoz Channels API
+  phrasing_intents:
+  - id: ListChannels
+    intent: List notification channels
+    question: Which notification channels are set up for my organization?
+  - id: CreateChannel
+    intent: Create a notification channel
+    question: How do I send alerts to Slack when a service goes down?
+  - id: DeleteChannelByID
+    intent: Delete a notification channel
+    question: How do I remove an alert channel I no longer use?
+  - id: GetChannelByID
+    intent: Get a notification channel
+    question: How do I look up one notification channel by ID?
+  - id: UpdateChannelByID
+    intent: Update a notification channel
+    question: How do I change the Slack webhook on an existing channel?
+  - id: TestChannel
+    intent: Test a notification channel
+    question: How do I send a test alert to a channel before going live?
+  - id: TestChannelDeprecated
+    intent: Test a notification channel (legacy)
+    question: Is there an older endpoint for testing a notification channel?
+  phrasing_ops: 7
   slug: signoz-channels-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The dashboard API from SigNoz — 3 operation(s) for dashboard.
   name: SigNoz Dashboard API
+  phrasing_intents:
+  - id: DeletePublicDashboard
+    intent: Disable public sharing on a dashboard
+    question: How do I stop a dashboard from being publicly shared?
+  - id: GetPublicDashboard
+    intent: Get a dashboard's public sharing config
+    question: How do I see the public sharing settings of a dashboard?
+  - id: CreatePublicDashboard
+    intent: Enable public sharing on a dashboard
+    question: How do I make a dashboard publicly shareable?
+  - id: UpdatePublicDashboard
+    intent: Update a dashboard's public sharing config
+    question: How do I change the default time range on a public dashboard?
+  - id: GetPublicDashboardData
+    intent: Get sanitized data for a public dashboard
+    question: How do I fetch the sanitized dashboard data for public sharing?
+  - id: GetPublicDashboardWidgetQueryRange
+    intent: Get a public dashboard widget's query range
+    question: How do I get the query range result for a widget on a public dashboard?
+  phrasing_ops: 6
   slug: signoz-dashboard-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The downtimeschedules API from SigNoz — 2 operation(s) for downtimeschedules.
   name: SigNoz Downtimeschedules API
+  phrasing_intents:
+  - id: ListDowntimeSchedules
+    intent: List planned maintenance schedules
+    question: Which planned maintenance windows are scheduled?
+  - id: CreateDowntimeSchedule
+    intent: Create a planned maintenance schedule
+    question: How do I schedule planned maintenance for a set of alerts?
+  - id: DeleteDowntimeScheduleByID
+    intent: Delete a downtime schedule
+    question: How do I remove a planned maintenance window?
+  - id: GetDowntimeScheduleByID
+    intent: Get a downtime schedule
+    question: What schedule is set up for a particular downtime ID?
+  - id: UpdateDowntimeScheduleByID
+    intent: Update a downtime schedule
+    question: Can I change the schedule of an existing downtime window?
+  phrasing_ops: 5
   slug: signoz-downtimeschedules-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The features API from SigNoz — 1 operation(s) for features.
   name: SigNoz Features API
+  phrasing_intents:
+  - id: GetFeatures
+    intent: List supported features
+    question: Which features does SigNoz support?
+  phrasing_ops: 1
   slug: signoz-features-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The fields API from SigNoz — 2 operation(s) for fields.
   name: SigNoz Fields API
+  phrasing_intents:
+  - id: GetFieldsKeys
+    intent: List field keys for a signal
+    question: Which field keys are available for a given metric or log signal?
+  - id: GetFieldsValues
+    intent: List values for a field
+    question: What values exist for a particular field key?
+  phrasing_ops: 2
   slug: signoz-fields-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The gateway API from SigNoz — 5 operation(s) for gateway.
   name: SigNoz Gateway API
+  phrasing_intents:
+  - id: GetIngestionKeys
+    intent: List ingestion keys for a workspace
+    question: Which ingestion keys are set up for my workspace?
+  - id: CreateIngestionKey
+    intent: Create an ingestion key
+    question: How do I generate a new ingestion key for my workspace?
+  - id: DeleteIngestionKey
+    intent: Delete an ingestion key
+    question: How do I revoke an ingestion key?
+  - id: UpdateIngestionKey
+    intent: Rename or expire an ingestion key
+    question: Can I rename an existing ingestion key?
+  - id: CreateIngestionKeyLimit
+    intent: Set a limit on an ingestion key
+    question: How do I cap how much data an ingestion key can send?
+  - id: DeleteIngestionKeyLimit
+    intent: Remove a limit from an ingestion key
+    question: How do I remove a data limit from an ingestion key?
+  - id: UpdateIngestionKeyLimit
+    intent: Change an ingestion key's limit
+    question: Can I change the config of an existing ingestion key limit?
+  - id: SearchIngestionKeys
+    intent: Find ingestion keys by name
+    question: Which ingestion key is named for a particular service?
+  phrasing_ops: 8
   slug: signoz-gateway-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The global API from SigNoz — 1 operation(s) for global.
   name: SigNoz Global API
+  phrasing_intents:
+  - id: GetGlobalConfig
+    intent: Get the global configuration
+    question: What global configuration is currently set for SigNoz?
+  phrasing_ops: 1
   slug: signoz-global-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The health API from SigNoz — 3 operation(s) for health.
   name: SigNoz Health API
+  phrasing_intents:
+  - id: Healthz
+    intent: Check the SigNoz API health
+    question: Is the SigNoz API up and responding?
+  - id: Livez
+    intent: Check liveness of the SigNoz API
+    question: Is the SigNoz API process still alive?
+  - id: Readyz
+    intent: Check readiness of the SigNoz API
+    question: Is the SigNoz API ready to accept traces and logs?
+  phrasing_ops: 3
   slug: signoz-health-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The inframonitoring API from SigNoz — 2 operation(s) for inframonitoring.
   name: SigNoz Inframonitoring API
+  phrasing_intents:
+  - id: ListHosts
+    intent: List infrastructure hosts with metrics
+    question: Which servers are reporting infrastructure metrics right now?
+  - id: ListPods
+    intent: List Kubernetes pods with metrics
+    question: Which Kubernetes pods are running in my clusters?
+  phrasing_ops: 2
   slug: signoz-inframonitoring-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The llmpricingrules API from SigNoz — 2 operation(s) for llmpricingrules.
   name: SigNoz Llmpricingrules API
+  phrasing_intents:
+  - id: ListLLMPricingRules
+    intent: List LLM pricing rules
+    question: What LLM pricing rules are configured for my organization?
+  - id: CreateOrUpdateLLMPricingRules
+    intent: Create or update LLM pricing rules
+    question: How do I upload a batch of LLM pricing rules?
+  - id: DeleteLLMPricingRule
+    intent: Delete an LLM pricing rule
+    question: How do I remove an LLM pricing rule?
+  - id: GetLLMPricingRule
+    intent: Get an LLM pricing rule
+    question: What does one LLM pricing rule contain?
+  phrasing_ops: 4
   slug: signoz-llmpricingrules-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The logs API from SigNoz — 2 operation(s) for logs.
   name: SigNoz Logs API
+  phrasing_intents:
+  - id: HandleExportRawDataPOST
+    intent: Export raw trace or log data
+    question: How do I export raw logs for a time range so I can load them into a data warehouse?
+  - id: ListPromotedAndIndexedPaths
+    intent: List promoted and indexed log paths
+    question: Which log paths are promoted and indexed?
+  - id: HandlePromoteAndIndexPaths
+    intent: Promote and index log paths
+    question: How do I make a log path searchable by name?
+  phrasing_ops: 3
   slug: signoz-logs-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The metrics API from SigNoz — 10 operation(s) for metrics.
   name: SigNoz Metrics API
+  phrasing_intents:
+  - id: ListMetrics
+    intent: List metric names
+    question: Which metric names have been recorded in SigNoz?
+  - id: GetMetricAlerts
+    intent: List alerts for a metric
+    question: What alerts are configured for a particular metric?
+  - id: GetMetricAttributes
+    intent: List attribute keys and values for a metric
+    question: What unique attribute values exist for a metric?
+  - id: GetMetricDashboards
+    intent: List dashboards a metric is on
+    question: Which dashboards include a given metric?
+  - id: GetMetricHighlights
+    intent: Get a metric's data highlights
+    question: How many data points and time series does a metric have?
+  - id: GetMetricMetadata
+    intent: Get a metric's description, unit and type
+    question: What is the description and unit of a metric?
+  - id: UpdateMetricMetadata
+    intent: Update a metric's metadata
+    question: How do I change a metric's description or unit?
+  - id: InspectMetrics
+    intent: Inspect raw metric data points
+    question: Can I see the raw data points of a metric within a time range?
+  phrasing_ops: 11
   slug: signoz-metrics-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The orgs API from SigNoz — 1 operation(s) for orgs.
   name: SigNoz Orgs API
+  phrasing_intents:
+  - id: GetMyOrganization
+    intent: Get my organization
+    question: Which organization does my user belong to?
+  - id: UpdateMyOrganization
+    intent: Update my organization
+    question: Can I change the display name of the organization I belong to?
+  phrasing_ops: 2
   slug: signoz-orgs-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The preferences API from SigNoz — 4 operation(s) for preferences.
   name: SigNoz Preferences API
+  phrasing_intents:
+  - id: ListOrgPreferences
+    intent: List organization preferences
+    question: What preferences are set for my organization?
+  - id: GetOrgPreference
+    intent: Get an organization preference
+    question: What value does a specific org preference have?
+  - id: UpdateOrgPreference
+    intent: Update an organization preference
+    question: How do I change an organization preference?
+  - id: ListUserPreferences
+    intent: List user preferences
+    question: What preferences are set for the current user?
+  - id: GetUserPreference
+    intent: Get a user preference
+    question: What value does a specific user preference have?
+  - id: UpdateUserPreference
+    intent: Update a user preference
+    question: How do I change my personal preference?
+  phrasing_ops: 6
   slug: signoz-preferences-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The querier API from SigNoz — 2 operation(s) for querier.
   name: SigNoz Querier API
+  phrasing_intents:
+  - id: QueryRangeV5
+    intent: Query logs, metrics and traces over a time range
+    question: How do I run a PromQL or ClickHouse SQL query over a time range?
+  - id: ReplaceVariables
+    intent: Substitute variables into a query
+    question: How do I resolve variables in a query before running it?
+  phrasing_ops: 2
   slug: signoz-querier-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The role API from SigNoz — 3 operation(s) for role.
   name: SigNoz Role API
+  phrasing_intents:
+  - id: ListRoles
+    intent: List roles
+    question: Which roles are defined in SigNoz?
+  - id: CreateRole
+    intent: Create a role
+    question: How do I create a new role?
+  - id: DeleteRole
+    intent: Delete a role
+    question: How do I delete a role?
+  - id: GetRole
+    intent: Get a role
+    question: What does a particular role define?
+  - id: PatchRole
+    intent: Update a role's description
+    question: How do I change a role's description?
+  - id: GetObjects
+    intent: List objects connected to a role
+    question: Which objects are connected to a role through a relation?
+  - id: PatchObjects
+    intent: Add or remove objects from a role
+    question: How do I add objects to a role?
+  phrasing_ops: 7
   slug: signoz-role-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The routepolicies API from SigNoz — 2 operation(s) for routepolicies.
   name: SigNoz Routepolicies API
+  phrasing_intents:
+  - id: GetAllRoutePolicies
+    intent: List route policies
+    question: Which route policies exist in my organization?
+  - id: CreateRoutePolicy
+    intent: Create a route policy
+    question: How do I route logs to a channel with a condition?
+  - id: DeleteRoutePolicyByID
+    intent: Delete a route policy
+    question: How do I remove a routing rule?
+  - id: GetRoutePolicyByID
+    intent: Get a route policy
+    question: What channels and expression does a given route policy use?
+  - id: UpdateRoutePolicy
+    intent: Update a route policy
+    question: How do I change the channels a route policy routes to?
+  phrasing_ops: 5
   slug: signoz-routepolicies-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The rules API from SigNoz — 9 operation(s) for rules.
   name: SigNoz Rules API
+  phrasing_intents:
+  - id: ListRules
+    intent: List alert rules
+    question: Which alert rules are configured in SigNoz?
+  - id: CreateRule
+    intent: Create an alert rule
+    question: How do I create a new alert rule?
+  - id: DeleteRuleByID
+    intent: Delete an alert rule
+    question: How do I delete an alert rule?
+  - id: GetRuleByID
+    intent: Get an alert rule by ID
+    question: How do I look up one alert rule by its ID?
+  - id: PatchRuleByID
+    intent: Partially update an alert rule
+    question: Can I change just the condition of an existing rule without resending the rest?
+  - id: UpdateRuleByID
+    intent: Replace an alert rule
+    question: How do I overwrite an existing alert rule's condition and settings?
+  - id: GetRuleHistoryFilterKeys
+    intent: List label keys in rule history
+    question: Which label keys appear in a rule's history?
+  - id: GetRuleHistoryFilterValues
+    intent: List label values for a key in rule history
+    question: What values does a particular label take in a rule's history?
+  phrasing_ops: 13
   slug: signoz-rules-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The sessions API from SigNoz — 7 operation(s) for sessions.
   name: SigNoz Sessions API
+  phrasing_intents:
+  - id: CreateSessionByGoogleCallback
+    intent: Create a session from a Google callback
+    question: How do I create a session after a user signs in with Google?
+  - id: CreateSessionByOIDCCallback
+    intent: Create a session from an OIDC callback
+    question: How do I create a session after a user signs in with an OIDC provider?
+  - id: CreateSessionBySAMLCallback
+    intent: Create a session from a SAML callback
+    question: How do I create a session after a user signs in with SAML?
+  - id: DeleteSession
+    intent: Delete the current session
+    question: How do I sign out the current user?
+  - id: GetSessionContext
+    intent: Get the current session context
+    question: What context is attached to my current session?
+  - id: CreateSessionByEmailPassword
+    intent: Create a session with email and password
+    question: How do I create a session by logging in with an email and password?
+  - id: RotateSession
+    intent: Rotate the current session
+    question: How do I refresh a session with a refresh token?
+  phrasing_ops: 7
   slug: signoz-sessions-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The spanmapper API from SigNoz — 4 operation(s) for spanmapper.
   name: SigNoz Spanmapper API
+  phrasing_intents:
+  - id: ListSpanMapperGroups
+    intent: List span attribute mapping groups
+    question: Which span attribute mapping groups exist in my org?
+  - id: CreateSpanMapperGroup
+    intent: Create a span attribute mapping group
+    question: How do I group span attributes so they map to the same field?
+  - id: DeleteSpanMapperGroup
+    intent: Delete a span attribute mapping group
+    question: What happens to the mappers when I delete a mapping group?
+  - id: UpdateSpanMapperGroup
+    intent: Update a span attribute mapping group
+    question: Can I rename an existing span mapping group?
+  - id: ListSpanMappers
+    intent: List span mappers in a group
+    question: Which span mappers belong to a particular mapping group?
+  - id: CreateSpanMapper
+    intent: Add a span mapper to a group
+    question: How do I map a span attribute to a field context?
+  - id: DeleteSpanMapper
+    intent: Delete a span mapper
+    question: Can I remove one mapper from a mapping group?
+  - id: UpdateSpanMapper
+    intent: Update a span mapper
+    question: Can I change the field context of an existing span mapper?
+  phrasing_ops: 8
   slug: signoz-spanmapper-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The tracedetail API from SigNoz — 1 operation(s) for tracedetail.
   name: SigNoz Tracedetail API
+  phrasing_intents:
+  - id: GetWaterfall
+    intent: Get the waterfall view of a trace
+    question: How do I see the waterfall view of spans for a trace?
+  phrasing_ops: 1
   slug: signoz-tracedetail-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The traces API from SigNoz — 1 operation(s) for traces.
   name: SigNoz Traces API
+  phrasing_intents:
+  - id: HandleExportRawDataPOST
+    intent: Export raw trace and log data
+    question: How do I export raw trace and log data for a time range?
+  phrasing_ops: 1
   slug: signoz-traces-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The users API from SigNoz — 16 operation(s) for users.
   name: SigNoz Users API
+  phrasing_intents:
+  - id: GetResetPasswordTokenDeprecated
+    intent: Get a legacy reset password token
+    question: How do I get a reset password token by id with the older v1 endpoint?
+  - id: CreateInvite
+    intent: Invite another user to the organization
+    question: How do I invite a colleague to join my SigNoz organization?
+  - id: CreateBulkInvite
+    intent: Invite several users at once
+    question: Can I invite a whole team of users in one request?
+  - id: ResetPassword
+    intent: Reset a password with a token
+    question: How do I set a new password after receiving a reset token?
+  - id: ListUsersDeprecated
+    intent: List users (legacy v1)
+    question: How do I list all users with the older v1 endpoint?
+  - id: DeleteUser
+    intent: Delete a user
+    question: How do I remove a user from my organization?
+  - id: GetUserDeprecated
+    intent: Get a user (legacy v1)
+    question: How do I look up one user by id with the older v1 endpoint?
+  - id: UpdateUserDeprecated
+    intent: Update a user (legacy v1)
+    question: How do I change a user's email or role with the older v1 endpoint?
+  phrasing_ops: 22
   slug: signoz-users-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The zeus API from SigNoz — 2 operation(s) for zeus.
   name: SigNoz Zeus API
+  phrasing_intents:
+  - id: GetHosts
+    intent: Get host info from Zeus
+    question: Which hosts are registered in Zeus?
+  - id: PutHost
+    intent: Register a host in Zeus
+    question: How do I register a host with Zeus for a deployment?
+  - id: PutProfile
+    intent: Save a deployment profile in Zeus
+    question: How do I save a deployment's profile in Zeus?
+  phrasing_ops: 3
   slug: signoz-zeus-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The Cloud Integration API from SigNoz, for cloud integration.
   name: SigNoz Cloud Integration API
+  phrasing_intents:
+  - id: AgentCheckInDeprecated
+    intent: Check in a deprecated cloud agent (v1)
+    question: How do I send a legacy check-in from a cloud agent to SigNoz?
+  - id: ListAccounts
+    intent: List cloud integration accounts
+    question: Which cloud accounts are connected to SigNoz?
+  - id: CreateAccount
+    intent: Connect a cloud account
+    question: How do I connect my AWS or GCP account to SigNoz?
+  - id: DisconnectAccount
+    intent: Disconnect a cloud account
+    question: How do I disconnect a cloud account from SigNoz?
+  - id: GetAccount
+    intent: Get a cloud integration account
+    question: What are the details of one connected cloud account?
+  - id: UpdateAccount
+    intent: Update a cloud integration account
+    question: Can I change the config of an existing cloud account?
+  - id: UpdateService
+    intent: Update a service in a cloud account
+    question: Can I change the config of a service in a connected cloud account?
+  - id: AgentCheckIn
+    intent: Check in a cloud agent
+    question: How does a deployed cloud agent check in?
+  phrasing_ops: 11
   slug: signoz-cloud-integration-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
   description: The Service Account API from SigNoz, for service account.
   name: SigNoz Service Account API
+  phrasing_intents:
+  - id: ListServiceAccounts
+    intent: List service accounts
+    question: Which service accounts exist in my organisation?
+  - id: CreateServiceAccount
+    intent: Create a service account
+    question: How do I create a service account for a bot or CI process?
+  - id: DeleteServiceAccount
+    intent: Delete a service account
+    question: How do I delete a service account I no longer use?
+  - id: GetServiceAccount
+    intent: Get a service account
+    question: What are the details of one service account?
+  - id: UpdateServiceAccount
+    intent: Rename a service account
+    question: Can I rename an existing service account?
+  - id: ListServiceAccountKeys
+    intent: List a service account's keys
+    question: What API keys does a service account have?
+  - id: CreateServiceAccountKey
+    intent: Create a key for a service account
+    question: How do I generate a new API key for a service account?
+  - id: RevokeServiceAccountKey
+    intent: Revoke a service account key
+    question: How do I revoke an API key a service account uses?
+  phrasing_ops: 14
   slug: signoz-service-account-api
 artifact_total: 205
 collections:
@@ -943,14 +1396,14 @@ rules:
   slug: signoz-rules
 score:
   band: strong
-  composite: 62.9
+  composite: 63.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.4
+      contribution: 2.52
       facet: regulatory
       mean: 15.1
-      score: 31.1
+      score: 31.9
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -960,15 +1413,15 @@ score:
       weight: 0.1
     base: 59.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.94
+    uncapped: 63.06
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.2
+  delta: 0.2
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
@@ -976,7 +1429,7 @@ score:
     developer_ergonomics: 49.4
     discoverability: 73.2
     operational_transparency: 54.8
-  previous_composite: 54.7
+  previous_composite: 62.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -992,10 +1445,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+    score: 31.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

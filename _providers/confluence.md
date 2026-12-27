@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 56.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 151
   human_in_the_loop: 7
@@ -63,636 +65,99 @@ agentic_access:
   summary_line: 355 operations · 151 acting · 7 human-in-the-loop
 api_count: 3
 apis:
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  conformant_ops: 0
-  description: Store and retrieve custom data against Confluence content.
+- description: Store and retrieve custom data against Confluence content.
   name: Confluence Content Properties API
-  phrasing_intents:
-  - id: getAttachmentContentProperties
-    intent: List content properties on an attachment
-    question: What custom metadata properties are stored on a Confluence attachment?
-  - id: createAttachmentProperty
-    intent: Add a content property to an attachment
-    question: How do I store my own key-value metadata on an uploaded attachment?
-  - id: getAttachmentContentPropertiesById
-    intent: Get one attachment content property by id
-    question: What value does a particular content property hold on an attachment?
-  - id: updateAttachmentPropertyById
-    intent: Update an attachment content property
-    question: How do I change the value of an existing property on an attachment?
-  - id: deleteAttachmentPropertyById
-    intent: Delete a content property from an attachment
-    question: Can I remove a stored metadata property from an attachment?
-  - id: getBlogpostContentProperties
-    intent: List content properties on a blog post
-    question: Which content properties have apps stored on a Confluence blog post?
-  - id: createBlogpostProperty
-    intent: Add a content property to a blog post
-    question: How do I save custom metadata against a blog post?
-  - id: getBlogpostContentPropertiesById
-    intent: Get one blog post content property by id
-    question: What is stored in a specific property on a blog post?
-  phrasing_ops: 45
-  slug: confluence-content-properties-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  description: Search for content in Confluence using CQL (Confluence Query Language).
+  slug: confluence-content-properties-api-2
+- description: Search for content in Confluence using CQL (Confluence Query Language).
   name: Confluence Search API
-  phrasing_intents:
-  - id: searchByCQL
-    intent: Search Confluence with CQL
-    question: How do I search across pages, blogs, spaces and attachments with a CQL query?
-  - id: searchUser
-    intent: Search for users with CQL
-    question: Can I find Confluence users by full name with a CQL user query?
-  phrasing_ops: 2
-  slug: confluence-search-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  description: Create, read, update, delete, and archive content including pages and blog posts in Confluence Cloud.
+  slug: confluence-search-api-2
+- description: Create, read, update, delete, and archive content including pages and blog posts in Confluence Cloud.
   name: Confluence Content API
-  phrasing_intents:
-  - id: archivePages
-    intent: Archive a batch of pages
-    question: How do I archive several Confluence pages at once?
-  - id: publishSharedDraft
-    intent: Publish a shared blueprint draft
-    question: How do I publish a shared draft that was created from a blueprint?
-  - id: publishLegacyDraft
-    intent: Publish a legacy blueprint draft
-    question: Can I still publish an old-style legacy draft made from a blueprint?
-  - id: searchContentByCQL
-    intent: Find content objects with a CQL query
-    question: Can I get full content objects back from a Confluence Query Language query?
-  - id: convertContentIdsToContentTypes
-    intent: Look up the content type for content ids
-    question: I only stored content ids from the v1 API; how can I find out whether each is a page, blog post or comment?
-  phrasing_ops: 5
-  slug: confluence-content-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  conformant_ops: 0
-  description: Manage Confluence spaces including creation, configuration, permissions, and settings.
+  slug: confluence-content-api-2
+- description: Manage Confluence spaces including creation, configuration, permissions, and settings.
   name: Confluence Space API
-  phrasing_intents:
-  - id: getSpaces
-    intent: List spaces
-    question: What spaces exist on my Confluence site?
-  - id: createSpace
-    intent: Create a space with role assignments
-    question: How do I create a space and assign roles to people at the same time?
-  - id: getSpaceById
-    intent: Get a space by id
-    question: What details can I see for one space if I know its id?
-  - id: getPagesInSpace
-    intent: List pages in a space
-    question: Which pages live in a particular space?
-  - id: postWikiRestApiSpace
-    intent: Create a space with explicit permissions
-    question: How do I create a space with a key and permissions on the classic REST endpoint?
-  - id: createPrivateSpace
-    intent: Create a private space only I can see
-    question: How do I make a personal space nobody else can view?
-  - id: updateSpace
-    intent: Update a space's name, description or homepage
-    question: Can I rename a space or change its homepage through the API?
-  - id: deleteSpace
-    intent: Permanently delete a space
-    question: How do I permanently delete a space without sending it to the trash?
-  phrasing_ops: 8
-  slug: confluence-space-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  description: Add, remove, and manage labels on Confluence content for organization and discovery.
+  slug: confluence-space-api-2
+- description: Add, remove, and manage labels on Confluence content for organization and discovery.
   name: Confluence Content Labels API
-  phrasing_intents:
-  - id: addLabelsToContent
-    intent: Add labels to content
-    question: How do I tag a page with extra labels?
-  - id: removeLabelFromContentUsingQueryParameter
-    intent: Remove a label by name via query
-    question: How do I remove a label whose name contains a slash?
-  - id: removeLabelFromContent
-    intent: Remove a label from content
-    question: How do I take a label off a page?
-  phrasing_ops: 3
-  slug: confluence-content-labels-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  description: Retrieve analytics data including content views and viewer counts for Confluence Cloud.
+  slug: confluence-content-labels-api-2
+- description: Retrieve analytics data including content views and viewer counts for Confluence Cloud.
   name: Confluence Analytics API
-  phrasing_intents:
-  - id: getViews
-    intent: Count total views of content
-    question: How many times has a page been viewed?
-  - id: getViewers
-    intent: Count distinct viewers of content
-    question: How many different people have viewed a page?
-  phrasing_ops: 2
-  slug: confluence-analytics-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  conformant_ops: 3
-  description: Access and manage audit log records for compliance and security tracking in Confluence Cloud.
+  slug: confluence-analytics-api-2
+- description: Access and manage audit log records for compliance and security tracking in Confluence Cloud.
   name: Confluence Audit API
-  phrasing_intents:
-  - id: getAuditRecords
-    intent: Search the audit log
-    question: How do I see who exported a space or changed group membership?
-  - id: createAuditRecord
-    intent: Write a record to the audit log
-    question: Can my app add its own entry to the Confluence audit log?
-  - id: exportAuditRecords
-    intent: Export audit records to a file
-    question: How do I download the audit log as a CSV?
-  - id: getRetentionPeriod
-    intent: Get the audit log retention period
-    question: How long are audit records kept before they're deleted?
-  - id: setRetentionPeriod
-    intent: Set the audit log retention period
-    question: Can I keep audit records for longer, and what's the maximum?
-  - id: getAuditRecordsForTimePeriod
-    intent: Get recent audit records for a time window
-    question: What happened in the audit log over the last few months?
-  phrasing_ops: 6
-  slug: confluence-audit-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  conformant_ops: 2
-  description: Manage content templates and blueprints for standardized page creation in Confluence Cloud.
+  slug: confluence-audit-api-2
+- description: Manage content templates and blueprints for standardized page creation in Confluence Cloud.
   name: Confluence Template API
-  phrasing_intents:
-  - id: updateContentTemplate
-    intent: Update a content template
-    question: How do I edit an existing page template's body or name?
-  - id: createContentTemplate
-    intent: Create a content template
-    question: How do I add a new page template to a space?
-  - id: getBlueprintTemplates
-    intent: List blueprint templates
-    question: Which blueprint templates are available in a space?
-  - id: getContentTemplates
-    intent: List content templates
-    question: What user-created page templates exist on the site?
-  - id: getContentTemplate
-    intent: Get a content template
-    question: What is in the body of a specific template?
-  - id: removeTemplate
-    intent: Delete or reset a template
-    question: What happens when I remove a modified blueprint template?
-  phrasing_ops: 6
-  slug: confluence-template-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  conformant_ops: 2
-  description: Manage user groups and group membership in Confluence Cloud.
+  slug: confluence-template-api-2
+- description: Manage user groups and group membership in Confluence Cloud.
   name: Confluence Group API
-  phrasing_intents:
-  - id: getGroups
-    intent: List user groups
-    question: What user groups exist on my Confluence site?
-  - id: createGroup
-    intent: Create a user group
-    question: How do I create a new user group in Confluence?
-  - id: getGroupByGroupId
-    intent: Get a group by its id
-    question: Can I look up a group's details from its group id?
-  - id: removeGroupById
-    intent: Delete a user group
-    question: How do I delete a user group I no longer need?
-  - id: searchGroups
-    intent: Search groups by partial name
-    question: Can I find groups by typing just part of their name?
-  - id: getGroupMembersByGroupId
-    intent: List the members of a group
-    question: Who are the users in a particular Confluence group?
-  - id: addUserToGroupByGroupId
-    intent: Add a user to a group
-    question: How do I add someone to a Confluence group?
-  - id: removeMemberFromGroupByGroupId
-    intent: Remove a user from a group
-    question: How do I take a user out of a group?
-  phrasing_ops: 8
-  slug: confluence-group-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  conformant_ops: 2
-  description: Retrieve user information, manage user properties, and check permissions in Confluence Cloud.
+  slug: confluence-group-api-2
+- description: Retrieve user information, manage user properties, and check permissions in Confluence Cloud.
   name: Confluence Users API
-  phrasing_intents:
-  - id: getUser
-    intent: Look up a user by account ID
-    question: How do I get someone's display name and profile picture from their account ID?
-  - id: getAnonymousUser
-    intent: See how anonymous users are shown
-    question: What display name and avatar does Confluence show for anonymous visitors?
-  - id: getCurrentUser
-    intent: Get the logged-in user
-    question: Who am I authenticated as in Confluence?
-  - id: getGroupMembershipsForUser
-    intent: List the groups a user belongs to
-    question: Which groups is a given user a member of?
-  - id: getBulkUserLookup
-    intent: Look up several users at once
-    question: Can I fetch details for many account IDs in a single request?
-  - id: getPrivacyUnsafeUserEmail
-    intent: Get a user's email address
-    question: How do I get a user's email even if their profile hides it?
-  - id: getPrivacyUnsafeUserEmailBulk
-    intent: Get email addresses for several users
-    question: Can I fetch email addresses for a batch of account IDs at once?
-  phrasing_ops: 7
-  slug: confluence-users-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  conformant_ops: 0
-  description: Manage content workflow states such as draft, in progress, and review in Confluence Cloud.
+  slug: confluence-users-api-2
+- description: Manage content workflow states such as draft, in progress, and review in Confluence Cloud.
   name: Confluence Content States API
-  phrasing_intents:
-  - id: getContentState
-    intent: Get the status label set on a page
-    question: What content state, like 'In progress' or 'Ready for review', is set on a page?
-  - id: setContentState
-    intent: Set a content state on a page
-    question: How do I mark a page as 'Ready for review' through the API?
-  - id: removeContentState
-    intent: Clear the content state from a page
-    question: How do I remove the status label from a page?
-  - id: getAvailableContentStates
-    intent: List the states a page can be set to
-    question: Which content states can I choose from for this page?
-  - id: getCustomContentStates
-    intent: List my custom content states
-    question: What custom content states have I created?
-  - id: getSpaceContentStates
-    intent: List a space's suggested content states
-    question: Which content states does a space suggest to its authors?
-  - id: getContentStateSettings
-    intent: Get a space's content state settings
-    question: Are content states turned on at all in a given space?
-  - id: getContentsWithState
-    intent: Find content in a space with a given state
-    question: Which pages in a space are currently marked with a particular state?
-  phrasing_ops: 8
-  slug: confluence-content-states-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  description: Manage read and update restrictions on Confluence content for access control.
+  slug: confluence-content-states-api-2
+- description: Manage read and update restrictions on Confluence content for access control.
   name: Confluence Content Restrictions API
-  phrasing_intents:
-  - id: getRestrictions
-    intent: List the restrictions on content
-    question: Who is restricted from viewing or editing a particular page?
-  - id: updateRestrictions
-    intent: Replace all restrictions on content
-    question: How do I overwrite a page's existing restrictions with a new set?
-  - id: addRestrictions
-    intent: Add restrictions to content
-    question: Can I add a restriction to a page without touching the restrictions already there?
-  - id: deleteRestrictions
-    intent: Remove all restrictions from content
-    question: How do I clear every read and edit restriction from a page?
-  - id: getRestrictionsByOperation
-    intent: Get content restrictions grouped by operation
-    question: Can I see a page's restrictions organised by read versus update?
-  - id: getRestrictionsForOperation
-    intent: Get content restrictions for one operation
-    question: Who exactly is allowed to edit a restricted page?
-  - id: getIndividualGroupRestrictionStatusByGroupId
-    intent: Check if a group is in a content restriction
-    question: Does a particular group have read access under a page's restriction?
-  - id: addGroupToContentRestrictionByGroupId
-    intent: Grant a group access via a content restriction
-    question: How do I let one group edit a page that's otherwise restricted?
-  phrasing_ops: 12
-  slug: confluence-content-restrictions-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  description: Manage permissions for Confluence spaces including user and group access levels.
+  slug: confluence-content-restrictions-api-2
+- description: Manage permissions for Confluence spaces including user and group access levels.
   name: Confluence Space Permissions API
-  phrasing_intents:
-  - id: addPermissionToSpace
-    intent: Grant a user or group a space permission
-    question: How do I give a group permission to edit pages in a space?
-  - id: addCustomContentPermissions
-    intent: Grant an app's custom content permissions in a space
-    question: How does my app grant permissions on its own custom content type in a space?
-  - id: removePermission
-    intent: Revoke a space permission
-    question: How do I take a permission away from someone in a space?
-  - id: getSpacePermissionsAssignments
-    intent: List the permission assignments in a space
-    question: Who has which permissions in a given space?
-  - id: getAvailableSpacePermissions
-    intent: List all possible space permissions
-    question: Which space permissions exist that a role can include?
-  phrasing_ops: 5
-  slug: confluence-space-permissions-api
+  slug: confluence-space-permissions-api-2
 - description: Query Confluence data using GraphQL for efficient cross-product data retrieval with field-level precision.
   name: Confluence GraphQL API
   slug: confluence-graphql-api
 - description: REST API for Confluence Data Center and Server for on-premise content, space, and user management.
   name: Confluence Data Center REST API
   slug: confluence-data-center-rest-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  description: Upload, retrieve, update, and delete file attachments on Confluence content.
+- description: Upload, retrieve, update, and delete file attachments on Confluence content.
   name: Confluence Content Attachments API
-  phrasing_intents:
-  - id: createOrUpdateAttachments
-    intent: Upload a file, replacing it if it already exists
-    question: How do I upload a file to a page and have it create a new version if one with that name already exists?
-  - id: createAttachment
-    intent: Attach a new file to a page
-    question: How do I add a brand-new attachment to a Confluence page without touching existing ones?
-  - id: updateAttachmentProperties
-    intent: Rename or move an attachment
-    question: How do I rename an attachment or change its media type without re-uploading it?
-  - id: updateAttachmentData
-    intent: Replace the file contents of an attachment
-    question: How do I upload a new version of an existing attachment by its ID?
-  - id: downloadAttatchment
-    intent: Download an attachment
-    question: How do I download a file attached to a Confluence page?
-  phrasing_ops: 5
-  slug: confluence-content-attachments-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  description: Convert content body representations between storage, editor, view, and export formats.
+  slug: confluence-content-attachments-api-2
+- description: Convert content body representations between storage, editor, view, and export formats.
   name: Confluence Content Body API
-  phrasing_intents:
-  - id: asyncConvertContentBodyRequest
-    intent: Start converting a content body to another format
-    question: How do I convert storage format into a rendered view in the background?
-  - id: asyncConvertContentBodyResponse
-    intent: Get the result of a body conversion task
-    question: Is my content body conversion finished yet?
-  - id: bulkAsyncConvertContentBodyRequest
-    intent: Start bulk content body conversions
-    question: How do I convert several content bodies in one request?
-  - id: bulkAsyncConvertContentBodyResponse
-    intent: Get results of several body conversion tasks
-    question: Can I check many conversion tasks at once?
-  phrasing_ops: 4
-  slug: confluence-content-body-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  description: Retrieve children and descendants of Confluence content for navigating content hierarchies.
+  slug: confluence-content-body-api-2
+- description: Retrieve children and descendants of Confluence content for navigating content hierarchies.
   name: Confluence Content Children and Descendants API
-  phrasing_intents:
-  - id: movePage
-    intent: Move a page in the page tree
-    question: How do I move a page under a different parent?
-  - id: getContentDescendants
-    intent: Get all descendants of content
-    question: What's everything nested under a page at every level?
-  - id: getDescendantsOfType
-    intent: List descendants of a given type
-    question: Which comments or attachments exist anywhere below a page?
-  - id: copyPageHierarchy
-    intent: Copy a page and all its descendants
-    question: How do I duplicate a whole page tree under a new parent?
-  - id: copyPage
-    intent: Copy a single page
-    question: How do I copy just one page, without its children?
-  phrasing_ops: 5
-  slug: confluence-content-children-and-descendants-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  description: Retrieve the body of a macro in Confluence content by macro ID.
+  slug: confluence-content-children-and-descendants-api-2
+- description: Retrieve the body of a macro in Confluence content by macro ID.
   name: Confluence Content Macro Body API
-  phrasing_intents:
-  - id: getMacroBodyByMacroId
-    intent: Get a macro's body in storage format
-    question: How can I read the raw storage-format body and parameters of a macro on a page?
-  - id: getAndConvertMacroBodyByMacroId
-    intent: Convert a macro body to another format now
-    question: Can I get a macro rendered as view HTML instead of storage format in a single call?
-  - id: getAndAsyncConvertMacroBodyByMacroId
-    intent: Start an async conversion of a macro body
-    question: How do I convert a large macro in the background and fetch the result later?
-  phrasing_ops: 3
-  slug: confluence-content-macro-body-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  description: Check content permissions for users to determine read and update access.
+  slug: confluence-content-macro-body-api-2
+- description: Check content permissions for users to determine read and update access.
   name: Confluence Content Permissions API
-  phrasing_intents:
-  - id: checkContentPermission
-    intent: Check if someone can act on content
-    question: Can a given user edit a specific page?
-  phrasing_ops: 1
-  slug: confluence-content-permissions-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  description: Manage content version history including retrieval, restoration, and deletion of versions.
+  slug: confluence-content-permissions-api-2
+- description: Manage content version history including retrieval, restoration, and deletion of versions.
   name: Confluence Content Versions API
-  phrasing_intents:
-  - id: restoreContentVersion
-    intent: Restore an earlier content version
-    question: How do I roll a page back to an older version?
-  - id: deleteContentVersion
-    intent: Delete a historical content version
-    question: Can I delete an old version from a page's history?
-  phrasing_ops: 2
-  slug: confluence-content-versions-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  description: Manage content and space watches to receive notifications on updates.
+  slug: confluence-content-versions-api-2
+- description: Manage content and space watches to receive notifications on updates.
   name: Confluence Content Watches API
-  phrasing_intents:
-  - id: getWatchesForPage
-    intent: List who is watching a page
-    question: Who gets notified when a particular Confluence page is updated?
-  - id: getWatchesForSpace
-    intent: List space watches for the space a page is in
-    question: Starting from a page, how do I find who watches the space it lives in?
-  - id: getWatchersForSpace
-    intent: List the watchers of a space by key
-    question: Who is watching a space when I know its space key?
-  - id: getContentWatchStatus
-    intent: Check whether a user watches a piece of content
-    question: Am I watching a specific page right now?
-  - id: addContentWatcher
-    intent: Start watching a piece of content
-    question: How do I subscribe to updates on a single Confluence page?
-  - id: removeContentWatcher
-    intent: Stop watching a piece of content
-    question: How do I stop getting notifications for one page?
-  - id: isWatchingLabel
-    intent: Check whether a user watches a label
-    question: Am I following a particular label?
-  - id: addLabelWatcher
-    intent: Start watching a label
-    question: How do I get notified about content tagged with a certain label?
-  phrasing_ops: 12
-  slug: confluence-content-watches-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  description: Register and manage dynamic modules for Confluence Connect apps.
+  slug: confluence-content-watches-api-2
+- description: Register and manage dynamic modules for Confluence Connect apps.
   name: Confluence Dynamic Modules API
-  phrasing_intents:
-  - id: getModules
-    intent: List an app's dynamically registered modules
-    question: Which modules has my Connect app registered at runtime?
-  - id: registerModules
-    intent: Register dynamic modules for an app
-    question: How do I register Connect modules at runtime instead of in the descriptor?
-  - id: removeModules
-    intent: Remove dynamically registered modules
-    question: How do I unregister a dynamic module my app added?
-  phrasing_ops: 3
-  slug: confluence-dynamic-modules-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  description: Experimental endpoints for Confluence Cloud that may change or be removed.
+  slug: confluence-dynamic-modules-api-2
+- description: Experimental endpoints for Confluence Cloud that may change or be removed.
   name: Confluence Experimental API
-  phrasing_intents:
-  - id: deletePageTree
-    intent: Trash a page and all its descendants
-    question: How do I move a whole page tree, including every child page, to the trash?
-  - id: getLabelsForSpace
-    intent: List a space's labels by space key
-    question: How do I see the labels on a space when I only know its key?
-  - id: addLabelsToSpace
-    intent: Add labels to a space
-    question: How do I tag a space with new labels without removing its existing ones?
-  - id: deleteLabelFromSpace
-    intent: Remove a label from a space
-    question: How do I untag a space?
-  phrasing_ops: 4
-  slug: confluence-experimental-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  description: Retrieve information about labels used across Confluence content.
+  slug: confluence-experimental-api-2
+- description: Retrieve information about labels used across Confluence content.
   name: Confluence Label Info API
-  phrasing_intents:
-  - id: getAllLabelContent
-    intent: Get a label and the content tagged with it
-    question: What pages and blog posts are tagged with a particular label?
-  phrasing_ops: 1
-  slug: confluence-label-info-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  conformant_ops: 2
-  description: Monitor the status and results of long-running asynchronous tasks in Confluence.
+  slug: confluence-label-info-api-2
+- description: Monitor the status and results of long-running asynchronous tasks in Confluence.
   name: Confluence Long-Running Task API
-  phrasing_intents:
-  - id: getTasks
-    intent: List active long-running tasks
-    question: Which long-running jobs, like space exports, are running on my site right now?
-  - id: getTask
-    intent: Check progress of a long-running task
-    question: What percentage of my space export has completed?
-  phrasing_ops: 2
-  slug: confluence-long-running-task-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  description: Manage relationships between Confluence entities such as content and users.
+  slug: confluence-long-running-task-api-2
+- description: Manage relationships between Confluence entities such as content and users.
   name: Confluence Relation API
-  phrasing_intents:
-  - id: findTargetFromSource
-    intent: Find what an entity is related to
-    question: How do I list all the pages a user has marked as favourite?
-  - id: getRelationship
-    intent: Check if a relationship exists between two entities
-    question: Has a user favourited a specific page?
-  - id: createRelationship
-    intent: Create a relationship such as a favourite
-    question: How do I mark a page as a favourite for a user through the API?
-  - id: deleteRelationship
-    intent: Remove a relationship between two entities
-    question: How do I unfavourite a page for a user?
-  - id: findSourcesForTarget
-    intent: Find who is related to a target entity
-    question: Which users have a 'collaborator' relationship to a page?
-  phrasing_ops: 5
-  slug: confluence-relation-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  conformant_ops: 2
-  description: Retrieve and manage Confluence site settings and configuration.
+  slug: confluence-relation-api-2
+- description: Retrieve and manage Confluence site settings and configuration.
   name: Confluence Settings API
-  phrasing_intents:
-  - id: getLookAndFeelSettings
-    intent: Get look and feel settings
-    question: What color scheme and styling does my site or a space use?
-  - id: updateLookAndFeel
-    intent: Choose which look and feel a space uses
-    question: How do I switch a space between global, custom and theme styling?
-  - id: updateLookAndFeelSettings
-    intent: Customize look and feel colors and styles
-    question: How do I change heading, link and menu colors for my site?
-  - id: resetLookAndFeelSettings
-    intent: Reset custom look and feel to defaults
-    question: How do I undo my custom styling and go back to the defaults?
-  - id: getSystemInfo
-    intent: Get system info for the Confluence tenant
-    question: What system information does my Confluence Cloud tenant report?
-  phrasing_ops: 5
-  slug: confluence-settings-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  description: Manage settings for individual Confluence spaces.
+  slug: confluence-settings-api-2
+- description: Manage settings for individual Confluence spaces.
   name: Confluence Space Settings API
-  phrasing_intents:
-  - id: getSpaceSettings
-    intent: Get a space's settings
-    question: What settings are configured for a particular space?
-  - id: updateSpaceSettings
-    intent: Update a space's settings
-    question: How do I turn route override on or off for a space?
-  phrasing_ops: 2
-  slug: confluence-space-settings-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  conformant_ops: 1
-  description: Retrieve theme information for Confluence spaces and the global site.
+  slug: confluence-space-settings-api-2
+- description: Retrieve theme information for Confluence spaces and the global site.
   name: Confluence Themes API
-  phrasing_intents:
-  - id: getThemes
-    intent: List the installed themes
-    question: What themes are installed on my Confluence site?
-  - id: getGlobalTheme
-    intent: Get the site-wide theme
-    question: Which theme is set globally for the whole site?
-  - id: getTheme
-    intent: Get a theme by key
-    question: What's the name, description and icon of a particular theme?
-  - id: getSpaceTheme
-    intent: Get the theme set on a space
-    question: Which theme is a space using?
-  - id: setSpaceTheme
-    intent: Apply a theme to a space
-    question: How do I change the theme of a single space?
-  - id: resetSpaceTheme
-    intent: Reset a space to the global theme
-    question: How do I make a space go back to the site's default look and feel?
-  phrasing_ops: 6
-  slug: confluence-themes-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  description: Store and retrieve custom properties associated with Confluence users.
+  slug: confluence-themes-api-2
+- description: Store and retrieve custom properties associated with Confluence users.
   name: Confluence User Properties API
-  phrasing_intents:
-  - id: getUserProperties
-    intent: List a user's property keys
-    question: What properties has an app stored against a Confluence user?
-  - id: getUserProperty
-    intent: Get a user property by key
-    question: What value is saved under a specific property key for a user?
-  - id: updateUserProperty
-    intent: Update a user property's value
-    question: How do I change the value of an existing user property?
-  - id: createUserProperty
-    intent: Create a user property
-    question: How do I store a new custom setting on a user account?
-  - id: deleteUserProperty
-    intent: Delete a user property
-    question: Can I remove a stored property from a user?
-  phrasing_ops: 5
-  slug: confluence-user-properties-api
+  slug: confluence-user-properties-api-2
 - description: Create, retrieve, update, and delete pages using the Confluence Cloud REST API v2.
   name: Confluence V2 Page API
   slug: confluence-v2-page-api
@@ -780,195 +245,6 @@ apis:
 - description: Manage admin API keys for Confluence Cloud using the v2 API.
   name: Confluence V2 Admin Key API
   slug: confluence-v2-admin-key-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  conformant_ops: 0
-  description: Manage file attachments on content
-  name: Confluence Attachment API
-  phrasing_intents:
-  - id: getAttachmentById
-    intent: Get an attachment by id
-    question: What details can I get about a single Confluence attachment?
-  - id: deleteAttachment
-    intent: Delete an attachment
-    question: How do I delete a file attachment from Confluence?
-  - id: getPageAttachments
-    intent: List attachments on a page
-    question: Which files are attached to a specific page?
-  - id: getAttachments
-    intent: List all attachments across the site
-    question: How do I list every attachment on my Confluence site?
-  - id: getBlogpostAttachments
-    intent: List attachments on a blog post
-    question: What files are attached to a particular blog post?
-  - id: getCustomContentAttachments
-    intent: List attachments on custom content
-    question: Which attachments belong to a custom content item?
-  - id: getLabelAttachments
-    intent: List attachments carrying a label
-    question: Which attachments have been tagged with a given label?
-  - id: getAttachmentThumbnailById
-    intent: Download an attachment's thumbnail image
-    question: How do I get a preview thumbnail for an attachment?
-  phrasing_ops: 8
-  slug: confluence-attachment-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  conformant_ops: 0
-  description: Create, retrieve, update, and delete blog posts
-  name: Confluence Blog Post API
-  phrasing_intents:
-  - id: getBlogPosts
-    intent: List blog posts across the site
-    question: How do I list every blog post on my Confluence site?
-  - id: createBlogPost
-    intent: Publish a blog post
-    question: How do I write a new blog post in a space?
-  - id: getBlogPostById
-    intent: Get a blog post
-    question: How do I read a specific blog post with its content?
-  - id: updateBlogPost
-    intent: Edit a blog post
-    question: How do I edit an existing blog post?
-  - id: deleteBlogPost
-    intent: Delete a blog post
-    question: Can I delete a blog post I no longer need?
-  - id: getLabelBlogPosts
-    intent: List blog posts with a label
-    question: Which blog posts are tagged with a given label?
-  - id: getBlogPostsInSpace
-    intent: List the blog posts in a space
-    question: What blog posts have been published in a particular space?
-  phrasing_ops: 7
-  slug: confluence-blog-post-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  conformant_ops: 0
-  description: Create, retrieve, update, and delete comments on pages and blog posts
-  name: Confluence Comment API
-  phrasing_intents:
-  - id: getFooterComments
-    intent: List the footer comments on a page
-    question: How do I read the comments left at the bottom of a Confluence page?
-  - id: getInlineComments
-    intent: List the inline comments on a page
-    question: Where can I see the comments people highlighted inside a specific page's text?
-  - id: createFooterComment
-    intent: Add a footer comment to a page or blog post
-    question: How do I post a comment at the bottom of a Confluence page?
-  - id: getFooterComments
-    intent: List footer comments across the whole site
-    question: Can I pull every footer comment across the site, not just one page?
-  - id: createInlineComment
-    intent: Add an inline comment to selected text
-    question: How do I comment on a specific highlighted sentence in a page?
-  - id: getInlineComments
-    intent: List inline comments across the whole site
-    question: Can I get every inline comment in the site in one list?
-  - id: getCommentById
-    intent: Get a comment by its id
-    question: How do I look up a single comment when I only know its id, without knowing if it is footer or inline?
-  - id: updateComment
-    intent: Edit a comment through the generic comments endpoint
-    question: How do I change the text of a comment by id when the version number must go up?
-  phrasing_ops: 22
-  slug: confluence-comment-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  conformant_ops: 2
-  description: Manage labels on content
-  name: Confluence Label API
-  phrasing_intents:
-  - id: getPageLabels
-    intent: List the labels on a page
-    question: What labels are tagged on a specific Confluence page?
-  - id: getLabelById
-    intent: Get a label by its id
-    question: How do I look up a label's name when all I have is its id?
-  - id: getAttachmentLabels
-    intent: List the labels on an attachment
-    question: Which labels are applied to an uploaded file?
-  - id: getBlogPostLabels
-    intent: List the labels on a blog post
-    question: What labels does a given blog post carry?
-  - id: getCustomContentLabels
-    intent: List the labels on custom content
-    question: Which labels are attached to an app's custom content item?
-  - id: getLabels
-    intent: List every label on the site
-    question: What labels exist across the whole Confluence site?
-  - id: getSpaceLabels
-    intent: List the labels on a space itself
-    question: Which labels are applied to a space as a whole, not its pages?
-  - id: getSpaceContentLabels
-    intent: List labels used on content in a space
-    question: What labels are used across the pages and blog posts inside a space?
-  phrasing_ops: 8
-  slug: confluence-label-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  conformant_ops: 1
-  description: Create, retrieve, update, and delete pages
-  name: Confluence Page API
-  phrasing_intents:
-  - id: getPages
-    intent: List pages across the site
-    question: How do I list all pages on my Confluence site?
-  - id: createPage
-    intent: Create a page
-    question: How do I create a new Confluence page in a space?
-  - id: getPageById
-    intent: Get a page
-    question: How do I fetch a single page with its content?
-  - id: updatePage
-    intent: Update a page's content
-    question: How do I edit the body of an existing page?
-  - id: deletePage
-    intent: Delete a page
-    question: What happens when I delete a page — does it go to the trash?
-  - id: getChildPages
-    intent: List a page's direct child pages
-    question: Which pages sit directly under a given page?
-  - id: getPagesInSpace
-    intent: List the pages in a space
-    question: What pages does a particular space contain?
-  - id: getLabelPages
-    intent: List pages with a label
-    question: Which pages have been tagged with a particular label?
-  phrasing_ops: 9
-  slug: confluence-page-api
-- baseURL: https://your-domain.atlassian.net/wiki/rest/api
-  baseurl_source: declared
-  conformant_ops: 0
-  description: Retrieve and manage Confluence spaces
-  name: Confluence Space API
-  phrasing_intents:
-  - id: getSpaces
-    intent: List spaces
-    question: What spaces exist on my Confluence site?
-  - id: createSpace
-    intent: Create a space with role assignments
-    question: How do I create a space and assign roles to people at the same time?
-  - id: getSpaceById
-    intent: Get a space by id
-    question: What details can I see for one space if I know its id?
-  - id: getPagesInSpace
-    intent: List pages in a space
-    question: Which pages live in a particular space?
-  - id: postWikiRestApiSpace
-    intent: Create a space with explicit permissions
-    question: How do I create a space with a key and permissions on the classic REST endpoint?
-  - id: createPrivateSpace
-    intent: Create a private space only I can see
-    question: How do I make a personal space nobody else can view?
-  - id: updateSpace
-    intent: Update a space's name, description or homepage
-    question: Can I rename a space or change its homepage through the API?
-  - id: deleteSpace
-    intent: Permanently delete a space
-    question: How do I permanently delete a space without sending it to the trash?
-  phrasing_ops: 8
-  slug: confluence-space-api
 - description: The Atlassian GraphQL gateway. Anonymous introspection succeeds and returns 27,710 types, of which 1,113 are Confluence-prefixed, across 3,369 Query fields; executing most Confluence fields requires a
   name: Confluence Cloud GraphQL API
   slug: confluence-cloud-graphql-api
@@ -2037,6 +1313,195 @@ apis:
     question: How do I delete a whiteboard?
   phrasing_ops: 3
   slug: confluence-whiteboard-api
+- baseURL: https://your-domain.atlassian.net/wiki/rest/api
+  baseurl_source: declared
+  conformant_ops: 0
+  description: Manage file attachments on content
+  name: Confluence Attachment API
+  phrasing_intents:
+  - id: getAttachmentById
+    intent: Get an attachment by id
+    question: What details can I get about a single Confluence attachment?
+  - id: deleteAttachment
+    intent: Delete an attachment
+    question: How do I delete a file attachment from Confluence?
+  - id: getPageAttachments
+    intent: List attachments on a page
+    question: Which files are attached to a specific page?
+  - id: getAttachments
+    intent: List all attachments across the site
+    question: How do I list every attachment on my Confluence site?
+  - id: getBlogpostAttachments
+    intent: List attachments on a blog post
+    question: What files are attached to a particular blog post?
+  - id: getCustomContentAttachments
+    intent: List attachments on custom content
+    question: Which attachments belong to a custom content item?
+  - id: getLabelAttachments
+    intent: List attachments carrying a label
+    question: Which attachments have been tagged with a given label?
+  - id: getAttachmentThumbnailById
+    intent: Download an attachment's thumbnail image
+    question: How do I get a preview thumbnail for an attachment?
+  phrasing_ops: 8
+  slug: confluence-attachment-api
+- baseURL: https://your-domain.atlassian.net/wiki/rest/api
+  baseurl_source: declared
+  conformant_ops: 0
+  description: Create, retrieve, update, and delete blog posts
+  name: Confluence Blog Post API
+  phrasing_intents:
+  - id: getBlogPosts
+    intent: List blog posts across the site
+    question: How do I list every blog post on my Confluence site?
+  - id: createBlogPost
+    intent: Publish a blog post
+    question: How do I write a new blog post in a space?
+  - id: getBlogPostById
+    intent: Get a blog post
+    question: How do I read a specific blog post with its content?
+  - id: updateBlogPost
+    intent: Edit a blog post
+    question: How do I edit an existing blog post?
+  - id: deleteBlogPost
+    intent: Delete a blog post
+    question: Can I delete a blog post I no longer need?
+  - id: getLabelBlogPosts
+    intent: List blog posts with a label
+    question: Which blog posts are tagged with a given label?
+  - id: getBlogPostsInSpace
+    intent: List the blog posts in a space
+    question: What blog posts have been published in a particular space?
+  phrasing_ops: 7
+  slug: confluence-blog-post-api
+- baseURL: https://your-domain.atlassian.net/wiki/rest/api
+  baseurl_source: declared
+  conformant_ops: 0
+  description: Create, retrieve, update, and delete comments on pages and blog posts
+  name: Confluence Comment API
+  phrasing_intents:
+  - id: getFooterComments
+    intent: List the footer comments on a page
+    question: How do I read the comments left at the bottom of a Confluence page?
+  - id: getInlineComments
+    intent: List the inline comments on a page
+    question: Where can I see the comments people highlighted inside a specific page's text?
+  - id: createFooterComment
+    intent: Add a footer comment to a page or blog post
+    question: How do I post a comment at the bottom of a Confluence page?
+  - id: getFooterComments
+    intent: List footer comments across the whole site
+    question: Can I pull every footer comment across the site, not just one page?
+  - id: createInlineComment
+    intent: Add an inline comment to selected text
+    question: How do I comment on a specific highlighted sentence in a page?
+  - id: getInlineComments
+    intent: List inline comments across the whole site
+    question: Can I get every inline comment in the site in one list?
+  - id: getCommentById
+    intent: Get a comment by its id
+    question: How do I look up a single comment when I only know its id, without knowing if it is footer or inline?
+  - id: updateComment
+    intent: Edit a comment through the generic comments endpoint
+    question: How do I change the text of a comment by id when the version number must go up?
+  phrasing_ops: 22
+  slug: confluence-comment-api
+- baseURL: https://your-domain.atlassian.net/wiki/rest/api
+  baseurl_source: declared
+  conformant_ops: 2
+  description: Manage labels on content
+  name: Confluence Label API
+  phrasing_intents:
+  - id: getPageLabels
+    intent: List the labels on a page
+    question: What labels are tagged on a specific Confluence page?
+  - id: getLabelById
+    intent: Get a label by its id
+    question: How do I look up a label's name when all I have is its id?
+  - id: getAttachmentLabels
+    intent: List the labels on an attachment
+    question: Which labels are applied to an uploaded file?
+  - id: getBlogPostLabels
+    intent: List the labels on a blog post
+    question: What labels does a given blog post carry?
+  - id: getCustomContentLabels
+    intent: List the labels on custom content
+    question: Which labels are attached to an app's custom content item?
+  - id: getLabels
+    intent: List every label on the site
+    question: What labels exist across the whole Confluence site?
+  - id: getSpaceLabels
+    intent: List the labels on a space itself
+    question: Which labels are applied to a space as a whole, not its pages?
+  - id: getSpaceContentLabels
+    intent: List labels used on content in a space
+    question: What labels are used across the pages and blog posts inside a space?
+  phrasing_ops: 8
+  slug: confluence-label-api
+- baseURL: https://your-domain.atlassian.net/wiki/rest/api
+  baseurl_source: declared
+  conformant_ops: 1
+  description: Create, retrieve, update, and delete pages
+  name: Confluence Page API
+  phrasing_intents:
+  - id: getPages
+    intent: List pages across the site
+    question: How do I list all pages on my Confluence site?
+  - id: createPage
+    intent: Create a page
+    question: How do I create a new Confluence page in a space?
+  - id: getPageById
+    intent: Get a page
+    question: How do I fetch a single page with its content?
+  - id: updatePage
+    intent: Update a page's content
+    question: How do I edit the body of an existing page?
+  - id: deletePage
+    intent: Delete a page
+    question: What happens when I delete a page — does it go to the trash?
+  - id: getChildPages
+    intent: List a page's direct child pages
+    question: Which pages sit directly under a given page?
+  - id: getPagesInSpace
+    intent: List the pages in a space
+    question: What pages does a particular space contain?
+  - id: getLabelPages
+    intent: List pages with a label
+    question: Which pages have been tagged with a particular label?
+  phrasing_ops: 9
+  slug: confluence-page-api
+- baseURL: https://your-domain.atlassian.net/wiki/rest/api
+  baseurl_source: declared
+  conformant_ops: 0
+  description: Retrieve and manage Confluence spaces
+  name: Confluence Space API
+  phrasing_intents:
+  - id: getSpaces
+    intent: List spaces
+    question: What spaces exist on my Confluence site?
+  - id: postSpaces
+    intent: Create a space with role assignments
+    question: How do I create a space and assign roles to people at the same time?
+  - id: getSpaceById
+    intent: Get a space by id
+    question: What details can I see for one space if I know its id?
+  - id: getPagesInSpace
+    intent: List pages in a space
+    question: Which pages live in a particular space?
+  - id: createSpace
+    intent: Create a space with explicit permissions
+    question: How do I create a space with a key and permissions on the classic REST endpoint?
+  - id: createPrivateSpace
+    intent: Create a private space only I can see
+    question: How do I make a personal space nobody else can view?
+  - id: updateSpace
+    intent: Update a space's name, description or homepage
+    question: Can I rename a space or change its homepage through the API?
+  - id: deleteSpace
+    intent: Permanently delete a space
+    question: How do I permanently delete a space without sending it to the trash?
+  phrasing_ops: 8
+  slug: confluence-space-api
 arazzos:
 - description: Find a blog post by title, archive it to preserve the record, and optionally delete it.
   name: Confluence Archive or Delete a Blog Post
@@ -2077,7 +1542,7 @@ arazzos:
 - description: Find a page by title within a space and update it if it exists, otherwise create it.
   name: Confluence Upsert a Page by Title
   slug: confluence-upsert-page-by-title-workflow
-artifact_total: 318
+artifact_total: 473
 asyncapis:
 - description: Asynchronous event notifications from Confluence Cloud. Webhooks allow applications to receive real-time notifications when content, spaces, or other entities are created, updated, or deleted in Confl
   name: Confluence Cloud Webhooks
@@ -2123,6 +1588,72 @@ collections:
   name: Confluence Cloud REST API v2 Attachment Space API
   slug: open-confluence-space-api
 common:
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://developer.atlassian.com/platform/deprecation-policy/
+- group: operate
+  href: https://artifacts.apis.io/confluence/rate-limits/confluence-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/confluence-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/confluence/rules/confluence-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/confluence-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/confluence/rules/confluence-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/confluence-rules.yml
+- group: design
+  href: https://artifacts.apis.io/confluence/rules/confluence-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/confluence-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/confluence/rules/confluence-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/confluence-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/confluence/vocabulary/confluence-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/confluence-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/confluence/asyncapi/confluence-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/confluence-webhooks.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.atlassian.com/trust
+- group: other
+  href: https://artifacts.apis.io/confluence/hosts/confluence-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/confluence-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/confluence/integrations/confluence-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/confluence-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/confluence/vendors/confluence-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/confluence-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.atlassian.com/software/jira/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.atlassian.com/company/news/press-kit
 - group: commercial
   href: https://artifacts.apis.io/confluence/plans/confluence-plans-pricing.yml
   title: ''
@@ -2136,7 +1667,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/confluence/capabilities/confluence-capability-edges.yml
   title: Confluence Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/confluence-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/confluence/overlays/confluence-rest-v2-overlay.yaml
@@ -2156,7 +1687,7 @@ common:
 - group: build
   href: https://artifacts.apis.io/confluence/mcp/confluence-tool-crosswalk.yml
   title: ''
-  type: ToolCrosswalk
+  type: X-ToolCrosswalk
   url: mcp/confluence-tool-crosswalk.yml
 - group: docs
   title: ''
@@ -2746,6 +2277,114 @@ integrations:
 - description: Embed code snippets and link repositories to Confluence documentation.
   name: GitHub
 json_schemas:
+- name: AccountIdEmailRecordArray
+  property_count: 0
+  slug: confluence-account-id-email-record-array
+- name: AccountIdEmailRecord
+  property_count: 2
+  slug: confluence-account-id-email-record
+- name: AccountId
+  property_count: 1
+  slug: confluence-account-id
+- name: AdminKeyResponse
+  property_count: 2
+  slug: confluence-admin-key-response
+- name: Ancestor
+  property_count: 2
+  slug: confluence-ancestor
+- name: AsyncContentBodyArray
+  property_count: 0
+  slug: confluence-async-content-body-array
+- name: AsyncContentBody
+  property_count: 10
+  slug: confluence-async-content-body
+- name: AsyncIdArray
+  property_count: 0
+  slug: confluence-async-id-array
+- name: AsyncId
+  property_count: 1
+  slug: confluence-async-id
+- name: AttachmentBulk_2
+  property_count: 16
+  slug: confluence-attachment-bulk-2
+- name: AttachmentBulk
+  property_count: 2
+  slug: confluence-attachment-bulk
+- name: AttachmentPropertiesUpdateBody
+  property_count: 8
+  slug: confluence-attachment-properties-update-body
+- name: Attachment
+  property_count: 13
+  slug: confluence-attachment
+- name: AttachmentVersion
+  property_count: 6
+  slug: confluence-attachment-version
+- name: AuditRecordArray
+  property_count: 5
+  slug: confluence-audit-record-array
+- name: AuditRecordCreate
+  property_count: 10
+  slug: confluence-audit-record-create
+- name: AuditRecord
+  property_count: 11
+  slug: confluence-audit-record
+- name: AvailableContentStates
+  property_count: 2
+  slug: confluence-available-content-states
+- name: BlogPostBulk_2
+  property_count: 9
+  slug: confluence-blog-post-bulk-2
+- name: BlogPostBulk
+  property_count: 2
+  slug: confluence-blog-post-bulk
+- name: BlogPostCreateRequest
+  property_count: 4
+  slug: confluence-blog-post-create-request
+- name: BlogPostInlineCommentModel
+  property_count: 9
+  slug: confluence-blog-post-inline-comment-model
+- name: BlogPost
+  property_count: 10
+  slug: confluence-blog-post
+- name: BlogPostUpdateRequest
+  property_count: 5
+  slug: confluence-blog-post-update-request
+- name: BlogPostVersion
+  property_count: 6
+  slug: confluence-blog-post-version
+- name: BlueprintTemplateArray
+  property_count: 5
+  slug: confluence-blueprint-template-array
+- name: BulkAssignRolesRequest
+  property_count: 2
+  slug: confluence-bulk-assign-roles-request
+- name: BulkContentBodyConversionInput
+  property_count: 1
+  slug: confluence-bulk-content-body-conversion-input
+- name: BulkRemoveAccessRequest
+  property_count: 2
+  slug: confluence-bulk-remove-access-request
+- name: BulkTransitionTaskResponse
+  property_count: 3
+  slug: confluence-bulk-transition-task-response
+- name: BulkTransitionTaskStatusResponse
+  property_count: 3
+  slug: confluence-bulk-transition-task-status-response
+- name: BulkUserLookupArray
+  property_count: 5
+  slug: confluence-bulk-user-lookup-array
+- name: ChildCustomContent
+  property_count: 5
+  slug: confluence-child-custom-content
+- name: ChildPage
+  property_count: 5
+  slug: confluence-child-page
+- name: ChildrenResponse
+  property_count: 6
+  slug: confluence-children-response
+- name: ClassificationLevel
+  property_count: 7
+  slug: confluence-classification-level
 - name: AttachmentBulk
   property_count: 1
   slug: confluence-cloud-v2-attachment-bulk
@@ -2875,12 +2514,336 @@ json_schemas:
 - name: VersionWrite
   property_count: 2
   slug: confluence-cloud-v2-version-write
+- name: Comment
+  property_count: 13
+  slug: confluence-comment
+- name: CommentVersion
+  property_count: 6
+  slug: confluence-comment-version
+- name: ConnectModules
+  property_count: 1
+  slug: confluence-connect-modules
+- name: ContentArray
+  property_count: 5
+  slug: confluence-content-array
+- name: ContentBlueprintDraft
+  property_count: 6
+  slug: confluence-content-blueprint-draft
+- name: ContentBodyCreate
+  property_count: 2
+  slug: confluence-content-body-create
+- name: ContentBody
+  property_count: 7
+  slug: confluence-content-body
+- name: ContentChildren
+  property_count: 9
+  slug: confluence-content-children
+- name: ContentIdToContentTypeResponse
+  property_count: 1
+  slug: confluence-content-id-to-content-type-response
+- name: ContentPermissionRequest
+  property_count: 2
+  slug: confluence-content-permission-request
+- name: ContentPropertyUpdateRequest
+  property_count: 3
+  slug: confluence-content-property-update-request
+- name: ContentRestrictionAddOrUpdateArray
+  property_count: 0
+  slug: confluence-content-restriction-add-or-update-array
+- name: ContentRestrictionArray
+  property_count: 6
+  slug: confluence-content-restriction-array
+- name: ContentRestriction
+  property_count: 5
+  slug: confluence-content-restriction
+- name: Content
+  property_count: 20
+  slug: confluence-content
+- name: ContentStateResponse
+  property_count: 2
+  slug: confluence-content-state-response
+- name: ContentStateRestInput
+  property_count: 3
+  slug: confluence-content-state-rest-input
+- name: ContentState
+  property_count: 3
+  slug: confluence-content-state
+- name: ContentStateSettings
+  property_count: 4
+  slug: confluence-content-state-settings
+- name: ContentTemplateArray
+  property_count: 5
+  slug: confluence-content-template-array
+- name: ContentTemplateCreate
+  property_count: 6
+  slug: confluence-content-template-create
+- name: ContentTemplate
+  property_count: 12
+  slug: confluence-content-template
+- name: ContentTemplateUpdate
+  property_count: 7
+  slug: confluence-content-template-update
+- name: CopyPageHierarchyRequest
+  property_count: 8
+  slug: confluence-copy-page-hierarchy-request
+- name: CopyPageRequest
+  property_count: 8
+  slug: confluence-copy-page-request
+- name: CustomContentBulk
+  property_count: 13
+  slug: confluence-custom-content-bulk
+- name: CustomContentSingle
+  property_count: 17
+  slug: confluence-custom-content-single
+- name: CustomContentVersion
+  property_count: 6
+  slug: confluence-custom-content-version
+- name: DataPolicyMetadata
+  property_count: 1
+  slug: confluence-data-policy-metadata
+- name: DataPolicySpace
+  property_count: 7
+  slug: confluence-data-policy-space
+- name: DatabaseSingle
+  property_count: 13
+  slug: confluence-database-single
+- name: DeleteSpaceRoleResponse
+  property_count: 1
+  slug: confluence-delete-space-role-response
+- name: DescendantsResponse
+  property_count: 7
+  slug: confluence-descendants-response
+- name: DetailedVersion
+  property_count: 9
+  slug: confluence-detailed-version
+- name: FolderSingle
+  property_count: 13
+  slug: confluence-folder-single
+- name: FooterCommentModel
+  property_count: 15
+  slug: confluence-footer-comment-model
+- name: GenericLinks
+  property_count: 0
+  slug: confluence-generic-links
+- name: GroupArrayWithLinks
+  property_count: 6
+  slug: confluence-group-array-with-links
+- name: GroupName
+  property_count: 1
+  slug: confluence-group-name
+- name: Group
+  property_count: 6
+  slug: confluence-group
+- name: InlineCommentChildrenModel
+  property_count: 9
+  slug: confluence-inline-comment-children-model
+- name: InlineCommentModel
+  property_count: 16
+  slug: confluence-inline-comment-model
+- name: Label_2
+  property_count: 3
+  slug: confluence-label-2
+- name: LabelArray
+  property_count: 2
+  slug: confluence-label-array
+- name: LabelCreateArray
+  property_count: 0
+  slug: confluence-label-create-array
+- name: LabelCreate
+  property_count: 2
+  slug: confluence-label-create
+- name: LabelDetails
+  property_count: 2
+  slug: confluence-label-details
+- name: Label
+  property_count: 3
+  slug: confluence-label
+- name: Like
+  property_count: 1
+  slug: confluence-like
+- name: ListSpacePermissionCombinationsResponse
+  property_count: 3
+  slug: confluence-list-space-permission-combinations-response
+- name: LongTask
+  property_count: 3
+  slug: confluence-long-task
+- name: LongTaskStatusArray
+  property_count: 5
+  slug: confluence-long-task-status-array
+- name: LongTaskStatusWithLinks
+  property_count: 12
+  slug: confluence-long-task-status-with-links
+- name: LookAndFeel
+  property_count: 8
+  slug: confluence-look-and-feel
+- name: LookAndFeelSelection
+  property_count: 2
+  slug: confluence-look-and-feel-selection
+- name: LookAndFeelSettings
+  property_count: 4
+  slug: confluence-look-and-feel-settings
+- name: LookAndFeelWithLinks
+  property_count: 9
+  slug: confluence-look-and-feel-with-links
+- name: MacroInstance
+  property_count: 4
+  slug: confluence-macro-instance
+- name: MultiEntityLinks
+  property_count: 2
+  slug: confluence-multi-entity-links
+- name: PageBulk_2
+  property_count: 15
+  slug: confluence-page-bulk-2
+- name: PageCreateRequest
+  property_count: 5
+  slug: confluence-page-create-request
 - name: Confluence Page
   property_count: 19
   slug: confluence-page
+- name: PageSingle
+  property_count: 20
+  slug: confluence-page-single
+- name: PageUpdateRequest
+  property_count: 7
+  slug: confluence-page-update-request
+- name: PageVersion
+  property_count: 6
+  slug: confluence-page-version
+- name: PermissionCheckResponse
+  property_count: 3
+  slug: confluence-permission-check-response
+- name: PermittedOperationsResponse
+  property_count: 1
+  slug: confluence-permitted-operations-response
+- name: RedactionResponse
+  property_count: 2
+  slug: confluence-redaction-response
+- name: RelationArray
+  property_count: 5
+  slug: confluence-relation-array
+- name: Relation
+  property_count: 6
+  slug: confluence-relation
+- name: RetentionPeriod
+  property_count: 2
+  slug: confluence-retention-period
+- name: SearchPageResponseSearchResult
+  property_count: 9
+  slug: confluence-search-page-response-search-result
+- name: SmartLinkSingle
+  property_count: 14
+  slug: confluence-smart-link-single
+- name: Space_2
+  property_count: 18
+  slug: confluence-space-2
+- name: SpaceBulk_2
+  property_count: 13
+  slug: confluence-space-bulk-2
+- name: SpaceCreate
+  property_count: 5
+  slug: confluence-space-create
+- name: SpacePermissionAssignment
+  property_count: 3
+  slug: confluence-space-permission-assignment
+- name: SpacePermissionCustomContent
+  property_count: 2
+  slug: confluence-space-permission-custom-content
+- name: SpacePermissionRequest
+  property_count: 3
+  slug: confluence-space-permission-request
+- name: SpacePermission
+  property_count: 4
+  slug: confluence-space-permission
+- name: SpacePermissionV2
+  property_count: 4
+  slug: confluence-space-permission-v2
+- name: SpacePropertyCreateRequest
+  property_count: 2
+  slug: confluence-space-property-create-request
+- name: SpaceProperty
+  property_count: 6
+  slug: confluence-space-property
+- name: SpacePropertyUpdateRequest
+  property_count: 3
+  slug: confluence-space-property-update-request
+- name: SpaceRoleAssignment
+  property_count: 2
+  slug: confluence-space-role-assignment
+- name: SpaceRole
+  property_count: 5
+  slug: confluence-space-role
 - name: Confluence Space
   property_count: 15
   slug: confluence-space
+- name: SpaceSettings
+  property_count: 5
+  slug: confluence-space-settings
+- name: SpaceSettingsUpdate
+  property_count: 2
+  slug: confluence-space-settings-update
+- name: SpaceUpdate
+  property_count: 5
+  slug: confluence-space-update
+- name: SpaceWatchArray
+  property_count: 5
+  slug: confluence-space-watch-array
+- name: SystemInfoEntity
+  property_count: 9
+  slug: confluence-system-info-entity
+- name: Task
+  property_count: 14
+  slug: confluence-task
+- name: ThemeArray
+  property_count: 5
+  slug: confluence-theme-array
+- name: Theme
+  property_count: 5
+  slug: confluence-theme
+- name: ThemeUpdate
+  property_count: 1
+  slug: confluence-theme-update
+- name: UpdateInlineCommentModel
+  property_count: 3
+  slug: confluence-update-inline-comment-model
+- name: UpdateSpaceRoleResponse
+  property_count: 5
+  slug: confluence-update-space-role-response
+- name: UserAnonymous
+  property_count: 6
+  slug: confluence-user-anonymous
+- name: UserArray
+  property_count: 6
+  slug: confluence-user-array
+- name: UserPropertyCreate
+  property_count: 1
+  slug: confluence-user-property-create
+- name: UserPropertyKeyArray
+  property_count: 5
+  slug: confluence-user-property-key-array
+- name: UserProperty
+  property_count: 6
+  slug: confluence-user-property
+- name: UserPropertyUpdate
+  property_count: 1
+  slug: confluence-user-property-update
+- name: User
+  property_count: 10
+  slug: confluence-user
+- name: UserWatch
+  property_count: 1
+  slug: confluence-user-watch
+- name: VersionRestore
+  property_count: 2
+  slug: confluence-version-restore
+- name: Version
+  property_count: 14
+  slug: confluence-version
+- name: WatchArray
+  property_count: 5
+  slug: confluence-watch-array
+- name: WhiteboardSingle
+  property_count: 13
+  slug: confluence-whiteboard-single
 json_structures:
 - name: Confluence Cloud V2 Attachment Bulk Structure
   property_count: 1
@@ -3029,13 +2992,13 @@ modified: '2026-06-20'
 name: Confluence
 nav: Providers
 network: true
-overview: 'Confluence publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 117 APIs, including Content Properties API, Search API, Content API, and 114 more. Tagged areas include Collaboration, Content Management, Documentation, Knowledge Base, and Wiki.
+overview: 'Confluence publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 117 APIs, including Admin Key API, Analytics API, Ancestors API, and 114 more. Tagged areas include Collaboration, Content Management, Documentation, Knowledge Base, and Wiki.
 
 
-  The Confluence catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
+  The Confluence catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Confluence''s developer surface includes API reference, signup flow, changelog, CLI, sandbox, authentication, developer portal, and 92 more developer resources.'
+  Confluence''s developer surface includes API reference, signup flow, changelog, CLI, sandbox, authentication, developer portal, and 106 more developer resources.'
 plans:
 - name: Confluence Plans Pricing
   plan_count: 4
@@ -3073,6 +3036,18 @@ rules:
     warn: 4
   slug: confluence-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 108
+  extends:
+  - spectral:oas
+  name: Confluence API Rules
+  rule_count: 67
+  severity_counts:
+    error: 39
+    hint: 0
+    info: 5
+    warn: 23
+  slug: confluence-rules
+- authorship: generated
   effective_rule_count: 59
   extends:
   - spectral:oas
@@ -3091,7 +3066,7 @@ scopes:
   summary_line: 9 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 78.5
+  composite: 85.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -3106,33 +3081,33 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 71.1
+    base: 77.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.51
+    uncapped: 85.16
   coverage:
-    artifact_dirs: 49
-    catalog_earned: 61.5
+    artifact_dirs: 53
+    catalog_earned: 66.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 53.5
+    catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 6.7
   facets:
-    access_clarity: 91.5
-    contract_governance: 18.2
-    contract_quality: 70.7
+    access_clarity: 97.9
+    contract_governance: 45.5
+    contract_quality: 71.0
     developer_ergonomics: 94.8
-    discoverability: 71.7
-    operational_transparency: 52.4
+    discoverability: 73.3
+    operational_transparency: 66.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - australia
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 78.2
+  previous_composite: 78.5
   provenance:
     agentic_access: derived
-    conformance: derived
+    conformance: first-party
     contracts:
       callable: 10.9
       derived: 0
@@ -3146,9 +3121,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 47.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 33.3
@@ -3170,6 +3145,38 @@ security:
   name: Confluence Trust Center
   slug: confluence-trust-center
   summary_line: SOC 2 Type II, SOC 3, ISO 27001, ISO 27017, ISO 27018, ISO 27701, PCI DSS, FedRAMP, HIPAA, CSA STAR, GDPR
+skill_count: 10
+skills:
+- name: confluence-attach-and-comment
+  slug: confluence-attach-and-comment
+  url: https://artifacts.apis.io/confluence/skills/confluence-attach-and-comment.md
+- name: confluence-blog-post-create-and-retrieve
+  slug: confluence-blog-post-create-and-retrieve
+  url: https://artifacts.apis.io/confluence/skills/confluence-blog-post-create-and-retrieve.md
+- name: confluence-content-attachments-upload-download
+  slug: confluence-content-attachments-upload-download
+  url: https://artifacts.apis.io/confluence/skills/confluence-content-attachments-upload-download.md
+- name: confluence-create-and-list-space
+  slug: confluence-create-and-list-space
+  url: https://artifacts.apis.io/confluence/skills/confluence-create-and-list-space.md
+- name: confluence-create-and-retrieve-blog-post
+  slug: confluence-create-and-retrieve-blog-post
+  url: https://artifacts.apis.io/confluence/skills/confluence-create-and-retrieve-blog-post.md
+- name: confluence-create-comment
+  slug: confluence-create-comment
+  url: https://artifacts.apis.io/confluence/skills/confluence-create-comment.md
+- name: confluence-publish-and-archive
+  slug: confluence-publish-and-archive
+  url: https://artifacts.apis.io/confluence/skills/confluence-publish-and-archive.md
+- name: confluence-publish-page
+  slug: confluence-publish-page
+  url: https://artifacts.apis.io/confluence/skills/confluence-publish-page.md
+- name: confluence-search-cql
+  slug: confluence-search-cql
+  url: https://artifacts.apis.io/confluence/skills/confluence-search-cql.md
+- name: confluence-update-page-safely
+  slug: confluence-update-page-safely
+  url: https://artifacts.apis.io/confluence/skills/confluence-update-page-safely.md
 slug: confluence
 tags:
 - Collaboration

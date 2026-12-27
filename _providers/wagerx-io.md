@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Remote, anonymous, stateless streamable-HTTP MCP server (protocol 2025-06-18) exposing 12 read-only tools over casino audit evidence, regulatory intelligence and the Agentic Gambling Index; tools/call
@@ -66,47 +68,105 @@ apis:
   conformant_ops: 1
   description: The A2a API from WagerX — 1 operation(s) for a2a.
   name: WagerX A2a API
+  phrasing_intents:
+  - id: getWagieA2ADiscovery
+    intent: Get Wagie A2A discovery details
+    question: What A2A versions does Wagie support?
+  - id: sendWagieA2AMessage
+    intent: Ask Wagie a question over A2A
+    question: Can I ask Wagie a question using A2A JSON-RPC?
+  phrasing_ops: 2
   slug: wagerx-io-a2a-api
 - baseURL: https://wagerx.io/mcp
   baseurl_source: declared
   conformant_ops: 1
   description: The Audit API from WagerX — 2 operation(s) for audit.
   name: WagerX Audit API
+  phrasing_intents:
+  - id: getAllCasinoAudits
+    intent: List all audited crypto casinos
+    question: Which crypto casinos have Wagie forensic audits?
+  - id: getCasinoAudit
+    intent: Get a crypto casino's forensic audit
+    question: What does Wagie's forensic audit say about a specific crypto casino?
+  phrasing_ops: 2
   slug: wagerx-io-audit-api
 - baseURL: https://wagerx.io/mcp
   baseurl_source: declared
   description: The Mcp API from WagerX — 1 operation(s) for mcp.
   name: WagerX MCP API
+  phrasing_intents:
+  - id: callWagieMCP
+    intent: Call Wagie MCP tools or list prompts
+    question: Can I list the prompts available to Wagie?
+  phrasing_ops: 1
   slug: wagerx-io-mcp-api
 - baseURL: https://wagerx.io/mcp
   baseurl_source: declared
   conformant_ops: 1
   description: The News API from WagerX — 1 operation(s) for news.
   name: WagerX News API
+  phrasing_intents:
+  - id: getLatestNews
+    intent: Get the latest gaming and regulatory news
+    question: What are the newest casino audit reports and gaming news?
+  phrasing_ops: 1
   slug: wagerx-io-news-api
 - baseURL: https://wagerx.io/mcp
   baseurl_source: declared
   conformant_ops: 0
   description: The Regulatory Intel API from WagerX — 1 operation(s) for regulatory intel.
   name: WagerX Regulatory Intel API
+  phrasing_intents:
+  - id: getRegulatoryIntel
+    intent: Get crypto gambling regulatory intelligence
+    question: Has a country banned crypto gambling recently?
+  phrasing_ops: 1
   slug: wagerx-io-regulatory-intel-api
 - baseURL: https://wagerx.io/mcp
   baseurl_source: declared
   conformant_ops: 0
   description: The Slot Index API from WagerX — 1 operation(s) for slot index.
   name: WagerX Slot Index API
+  phrasing_intents:
+  - id: getSlotHypeIndex
+    intent: Get AI-generated slot hype scores
+    question: What is the latest hype score for a new slot release?
+  phrasing_ops: 1
   slug: wagerx-io-slot-index-api
 - baseURL: https://wagerx.io/mcp
   baseurl_source: declared
   conformant_ops: 1
   description: The Trump Index API from WagerX — 1 operation(s) for trump index.
   name: WagerX Trump Index API
+  phrasing_intents:
+  - id: getTrumpCryptoIndex
+    intent: Get the Trump Crypto Index score
+    question: How bullish or bearish is Donald Trump on cryptocurrency right now?
+  phrasing_ops: 1
   slug: wagerx-io-trump-index-api
 - baseURL: https://wagerx.io/mcp
   baseurl_source: declared
   conformant_ops: 5
   description: The .well Known API from WagerX — 5 operation(s) for .well known.
   name: WagerX .well Known API
+  phrasing_intents:
+  - id: getWagieManifest
+    intent: Get the Wagie discovery contract
+    question: What does the Wagie agent card and manifest say about its focus and safety boundaries?
+  - id: getWagieAgentCard
+    intent: Get the Wagie A2A agent card
+    question: Where is the canonical Wagie agent card?
+  - id: getLegacyWagieAgentCard
+    intent: Get the legacy Wagie agent card alias
+    question: Is there a legacy agent card alias for Wagie?
+  - id: getWagieHealth
+    intent: Check bounded Wagie health
+    question: Is Wagie currently healthy?
+  - id: getWagieConformance
+    intent: Check Wagie conformance observations
+    question: Which conformance checks does Wagie run?
+  phrasing_ops: 5
   slug: wagerx-io-well-known-api
 artifact_total: 22
 common:
@@ -367,7 +427,7 @@ score:
     catalog_gap: 57.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 38.3
     contract_governance: 31.8
@@ -375,7 +435,7 @@ score:
     developer_ergonomics: 45.9
     discoverability: 86.7
     operational_transparency: 42.9
-  previous_composite: 51.0
+  previous_composite: 50.9
   provenance:
     conformance: first-party
     contracts:
@@ -391,8 +451,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -415,10 +475,13 @@ skill_count: 3
 skills:
 - name: wagerx-ask-wagie-a2a
   slug: wagerx-io-ask-wagie-a2a
+  url: https://artifacts.apis.io/wagerx-io/skills/wagerx-io-ask-wagie-a2a.md
 - name: wagerx-casino-audit-lookup
   slug: wagerx-io-casino-audit-lookup
+  url: https://artifacts.apis.io/wagerx-io/skills/wagerx-io-casino-audit-lookup.md
 - name: wagerx-regulatory-intelligence
   slug: wagerx-io-regulatory-intelligence
+  url: https://artifacts.apis.io/wagerx-io/skills/wagerx-io-regulatory-intelligence.md
 slug: wagerx-io
 tags:
 - Company

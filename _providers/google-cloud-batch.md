@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -66,6 +68,32 @@ apis:
   baseurl_source: declared
   description: The Cloud Batch Projects API from Google Cloud Batch — 11 operation(s) for cloud batch projects.
   name: Google Cloud Batch Cloud Batch Projects API
+  phrasing_intents:
+  - id: batch.projects.locations.list
+    intent: List Batch locations
+    question: Which regions and zones can I submit Batch jobs to?
+  - id: batch.projects.locations.get
+    intent: Get a Batch location
+    question: What details are available for one Batch location?
+  - id: batch.projects.locations.jobs.delete
+    intent: Delete a Batch job
+    question: How do I delete a Batch job I no longer need?
+  - id: batch.projects.locations.jobs.get
+    intent: Get a Batch job
+    question: How do I see the status of one Batch job?
+  - id: batch.projects.locations.jobs.list
+    intent: List Batch jobs in a region
+    question: Which Batch jobs are running in a particular region?
+  - id: batch.projects.locations.jobs.create
+    intent: Create a Batch job
+    question: How do I submit a new job to Batch?
+  - id: batch.projects.locations.jobs.cancel
+    intent: Cancel a Batch job
+    question: How do I cancel a Batch job that is still running?
+  - id: batch.projects.locations.jobs.taskGroups.tasks.list
+    intent: List tasks in a job's task group
+    question: Which tasks are running in a particular task group of a job?
+  phrasing_ops: 14
   slug: google-cloud-batch-projects-api
 artifact_total: 26
 collections:
@@ -443,13 +471,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 74.48
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 66.0
     contract_governance: 22.0
@@ -457,7 +485,7 @@ score:
     developer_ergonomics: 80.3
     discoverability: 83.9
     operational_transparency: 78.6
-  previous_composite: 74.3
+  previous_composite: 74.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -474,8 +502,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -498,6 +526,7 @@ skill_count: 1
 skills:
 - name: run-batch-job
   slug: google-cloud-batch-run-job
+  url: https://artifacts.apis.io/google-cloud-batch/skills/google-cloud-batch-run-job.md
 slug: google-cloud-batch
 tags:
 - Batch Processing

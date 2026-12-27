@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: Versioned /v1 REST API for the Zenoss (Virtana Service Observability) platform. Covers the data receiver (metrics, events, entity models), event query and event management, model context (entity searc
@@ -280,7 +282,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 40.4
     contract_governance: 31.8
@@ -288,7 +290,7 @@ score:
     developer_ergonomics: 55.2
     discoverability: 78.6
     operational_transparency: 52.4
-  previous_composite: 48.6
+  previous_composite: 48.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -305,8 +307,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -330,12 +332,16 @@ skill_count: 4
 skills:
 - name: zenoss-ingest-telemetry
   slug: zenoss-ingest-telemetry
+  url: https://artifacts.apis.io/zenoss/skills/zenoss-ingest-telemetry.md
 - name: zenoss-maintenance-windows
   slug: zenoss-maintenance-windows
+  url: https://artifacts.apis.io/zenoss/skills/zenoss-maintenance-windows.md
 - name: zenoss-notification-actions
   slug: zenoss-notification-actions
+  url: https://artifacts.apis.io/zenoss/skills/zenoss-notification-actions.md
 - name: zenoss-triage-events
   slug: zenoss-triage-events
+  url: https://artifacts.apis.io/zenoss/skills/zenoss-triage-events.md
 slug: zenoss
 tags:
 - AIOps

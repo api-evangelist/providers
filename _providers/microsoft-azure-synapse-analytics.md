@@ -19,7 +19,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-12-20'
+  score: 27.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 93
   human_in_the_loop: 6
@@ -1479,7 +1481,7 @@ arazzos:
 - description: Subscribe an event trigger to its events and poll until the status settles.
   name: Azure Synapse Analytics Subscribe Trigger to Events
   slug: microsoft-azure-synapse-analytics-subscribe-trigger-to-events-workflow
-artifact_total: 423
+artifact_total: 483
 collections:
 - collection_type: postman
   name: Azure Synapse Analytics - Access Control API
@@ -1767,6 +1769,16 @@ collections:
   name: Azure Synapse Analytics - Access Control AzureADOnlyAuthentications Workspaces API
   slug: open-microsoft-azure-synapse-analytics-workspaces-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/overlays/microsoft-azure-synapse-analytics-azureadonlyauthentications-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/microsoft-azure-synapse-analytics-azureadonlyauthentications-api-phrasing-overlay.yaml
 - group: auth
   href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/well-known/microsoft-azure-synapse-analytics-www-security.txt
   title: ''
@@ -1839,17 +1851,17 @@ common:
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/hosts/microsoft-azure-synapse-analytics-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/microsoft-azure-synapse-analytics-hosts.yml
 - group: build
   href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/integrations/microsoft-azure-synapse-analytics-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/microsoft-azure-synapse-analytics-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/vendors/microsoft-azure-synapse-analytics-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/microsoft-azure-synapse-analytics-vendors.yml
 - group: build
   href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/packages/microsoft-azure-synapse-analytics-packages.yml
@@ -1874,7 +1886,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/capabilities/microsoft-azure-synapse-analytics-capability-edges.yml
   title: Azure Synapse Analytics Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/microsoft-azure-synapse-analytics-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/agentic-access/microsoft-azure-synapse-analytics-agentic-access.yml
@@ -2052,8 +2064,16 @@ common:
   title: ''
   type: Blog
   url: https://techcommunity.microsoft.com/t5/azure-synapse-analytics-blog/bg-p/AzureSynapseAnalyticsBlog
+coverage:
+  checked: '2026-12-24'
+  detail: Documentation pages exist but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found.
+  evidence:
+  - status: 200
+    url: https://learn.microsoft.com/en-us/rest/api/synapse/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2024-01-01'
-description: Azure Synapse Analytics is an enterprise analytics service that accelerates time to insight across data warehouses and big data systems. It brings together the best of SQL technologies used in enterprise data warehousing, Spark technologies for big data, and Pipelines for data integration and ETL/ELT.
+description: Azure Synapse Analytics is a unified analytics service that brings together big data and data warehousing. It enables data engineers, data scientists, and business analysts to ingest, prepare, manage, and serve data for immediate insights. By integrating SQL data warehousing, Apache Spark, and data pipelines, it supports end‑to‑end analytics, from data ingestion and transformation to advanced analytics and reporting, all within a secure, scalable Azure environment.
 finops:
 - has_sources: true
   method: derived
@@ -2105,6 +2125,9 @@ json_schemas:
   slug: microsoft-azure-synapse-analytics-adddataflowtodebugsessionresponse
 - name: ArtifactRenameRequest
   property_count: 1
+  slug: microsoft-azure-synapse-analytics-artifact-rename-request
+- name: ArtifactRenameRequest
+  property_count: 1
   slug: microsoft-azure-synapse-analytics-artifactrenamerequest
 - name: AutoPauseProperties
   property_count: 2
@@ -2145,6 +2168,15 @@ json_schemas:
 - name: Check name availability response
   property_count: 4
   slug: microsoft-azure-synapse-analytics-check-name-availability-response
+- name: CreateDataFlowDebugSessionRequest
+  property_count: 4
+  slug: microsoft-azure-synapse-analytics-create-data-flow-debug-session-request
+- name: CreateDataFlowDebugSessionResponse
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-create-data-flow-debug-session-response
+- name: CreateRunResponse
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-create-run-response
 - name: CreateSqlPoolRestorePointDefinition
   property_count: 1
   slug: microsoft-azure-synapse-analytics-create-sql-pool-restore-point-definition
@@ -2160,6 +2192,12 @@ json_schemas:
 - name: CreateSqlPoolRestorePointDefinition
   property_count: 1
   slug: microsoft-azure-synapse-analytics-createsqlpoolrestorepointdefinition
+- name: CredentialListResponse
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-credential-list-response
+- name: CredentialResource
+  property_count: 5
+  slug: microsoft-azure-synapse-analytics-credential-resource
 - name: Credential
   property_count: 4
   slug: microsoft-azure-synapse-analytics-credential
@@ -2169,6 +2207,21 @@ json_schemas:
 - name: CredentialResource
   property_count: 5
   slug: microsoft-azure-synapse-analytics-credentialresource
+- name: DataFlowDebugCommandRequest
+  property_count: 3
+  slug: microsoft-azure-synapse-analytics-data-flow-debug-command-request
+- name: DataFlowDebugCommandResponse
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-data-flow-debug-command-response
+- name: DataFlowDebugPackage
+  property_count: 6
+  slug: microsoft-azure-synapse-analytics-data-flow-debug-package
+- name: DataFlowListResponse
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-data-flow-list-response
+- name: DataFlowResource
+  property_count: 5
+  slug: microsoft-azure-synapse-analytics-data-flow-resource
 - name: DataMaskingPolicy
   property_count: 4
   slug: microsoft-azure-synapse-analytics-data-masking-policy
@@ -2205,6 +2258,12 @@ json_schemas:
 - name: DataLakeStorageAccountDetails
   property_count: 4
   slug: microsoft-azure-synapse-analytics-datalakestorageaccountdetails
+- name: DatasetListResponse
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-dataset-list-response
+- name: DatasetResource
+  property_count: 5
+  slug: microsoft-azure-synapse-analytics-dataset-resource
 - name: Dataset
   property_count: 8
   slug: microsoft-azure-synapse-analytics-dataset
@@ -2258,6 +2317,12 @@ json_schemas:
   slug: microsoft-azure-synapse-analytics-geo-backup-policy
 - name: GitHubAccessTokenRequest
   property_count: 3
+  slug: microsoft-azure-synapse-analytics-git-hub-access-token-request
+- name: GitHubAccessTokenResponse
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-git-hub-access-token-response
+- name: GitHubAccessTokenRequest
+  property_count: 3
   slug: microsoft-azure-synapse-analytics-githubaccesstokenrequest
 - name: GitHubAccessTokenResponse
   property_count: 1
@@ -2271,6 +2336,9 @@ json_schemas:
 - name: IntegrationRuntimeMonitoringData
   property_count: 2
   slug: microsoft-azure-synapse-analytics-integration-runtime-monitoring-data
+- name: IntegrationRuntimeOutboundNetworkDependenciesEndpointsResponse
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-integration-runtime-outbound-network-dependencies-endpoints-response
 - name: IntegrationRuntime
   property_count: 2
   slug: microsoft-azure-synapse-analytics-integrationruntime
@@ -2292,6 +2360,12 @@ json_schemas:
 - name: KeyInfoListResult
   property_count: 2
   slug: microsoft-azure-synapse-analytics-keyinfolistresult
+- name: KqlScriptResource
+  property_count: 4
+  slug: microsoft-azure-synapse-analytics-kql-script-resource
+- name: KqlScriptsResourceCollectionResponse
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-kql-scripts-resource-collection-response
 - name: KqlScript
   property_count: 3
   slug: microsoft-azure-synapse-analytics-kqlscript
@@ -2301,6 +2375,15 @@ json_schemas:
 - name: KqlScriptsResourceCollectionResponse
   property_count: 2
   slug: microsoft-azure-synapse-analytics-kqlscriptsresourcecollectionresponse
+- name: KustoPoolListResult
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-kusto-pool-list-result
+- name: KustoPool
+  property_count: 8
+  slug: microsoft-azure-synapse-analytics-kusto-pool
+- name: KustoPoolUpdate
+  property_count: 3
+  slug: microsoft-azure-synapse-analytics-kusto-pool-update
 - name: KustoPool
   property_count: 8
   slug: microsoft-azure-synapse-analytics-kustopool
@@ -2327,6 +2410,18 @@ json_schemas:
   slug: microsoft-azure-synapse-analytics-libraryresource
 - name: LinkConnectionDetailedStatus
   property_count: 9
+  slug: microsoft-azure-synapse-analytics-link-connection-detailed-status
+- name: LinkConnectionListResponse
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-link-connection-list-response
+- name: LinkConnectionResource
+  property_count: 4
+  slug: microsoft-azure-synapse-analytics-link-connection-resource
+- name: LinkTableListResponse
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-link-table-list-response
+- name: LinkConnectionDetailedStatus
+  property_count: 9
   slug: microsoft-azure-synapse-analytics-linkconnectiondetailedstatus
 - name: LinkConnectionListResponse
   property_count: 2
@@ -2334,6 +2429,12 @@ json_schemas:
 - name: LinkConnectionResource
   property_count: 4
   slug: microsoft-azure-synapse-analytics-linkconnectionresource
+- name: LinkedServiceListResponse
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-linked-service-list-response
+- name: LinkedServiceResource
+  property_count: 5
+  slug: microsoft-azure-synapse-analytics-linked-service-resource
 - name: LinkedService
   property_count: 6
   slug: microsoft-azure-synapse-analytics-linkedservice
@@ -2361,6 +2462,12 @@ json_schemas:
 - name: Managed Identity Sql Control Settings
   property_count: 1
   slug: microsoft-azure-synapse-analytics-managed-identity-sql-control-settings-model
+- name: ManagedPrivateEndpointListResponse
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-managed-private-endpoint-list-response
+- name: ManagedPrivateEndpoint
+  property_count: 4
+  slug: microsoft-azure-synapse-analytics-managed-private-endpoint
 - name: ManagedIdentity
   property_count: 3
   slug: microsoft-azure-synapse-analytics-managedidentity
@@ -2376,6 +2483,12 @@ json_schemas:
 - name: MDEntity
   property_count: 4
   slug: microsoft-azure-synapse-analytics-mdentity
+- name: NotebookListResponse
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-notebook-list-response
+- name: NotebookResource
+  property_count: 5
+  slug: microsoft-azure-synapse-analytics-notebook-resource
 - name: Notebook
   property_count: 8
   slug: microsoft-azure-synapse-analytics-notebook
@@ -2394,6 +2507,12 @@ json_schemas:
 - name: ParameterSpecification
   property_count: 2
   slug: microsoft-azure-synapse-analytics-parameterspecification
+- name: PipelineListResponse
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-pipeline-list-response
+- name: PipelineResource
+  property_count: 5
+  slug: microsoft-azure-synapse-analytics-pipeline-resource
 - name: Pipeline
   property_count: 7
   slug: microsoft-azure-synapse-analytics-pipeline
@@ -2441,6 +2560,9 @@ json_schemas:
   slug: microsoft-azure-synapse-analytics-query-artifacts-response
 - name: QueryDataFlowDebugSessionsResponse
   property_count: 2
+  slug: microsoft-azure-synapse-analytics-query-data-flow-debug-sessions-response
+- name: QueryDataFlowDebugSessionsResponse
+  property_count: 2
   slug: microsoft-azure-synapse-analytics-querydataflowdebugsessionsresponse
 - name: RecommendedSensitivityLabelUpdateList
   property_count: 1
@@ -2481,6 +2603,9 @@ json_schemas:
 - name: RestorePointListResult
   property_count: 2
   slug: microsoft-azure-synapse-analytics-restorepointlistresult
+- name: RoleAssignmentDetails
+  property_count: 5
+  slug: microsoft-azure-synapse-analytics-role-assignment-details
 - name: RoleAssignmentDetails
   property_count: 5
   slug: microsoft-azure-synapse-analytics-roleassignmentdetails
@@ -2526,6 +2651,48 @@ json_schemas:
 - name: Sku
   property_count: 3
   slug: microsoft-azure-synapse-analytics-sku
+- name: SparkBatchJobCollection
+  property_count: 3
+  slug: microsoft-azure-synapse-analytics-spark-batch-job-collection
+- name: SparkBatchJobOptions
+  property_count: 14
+  slug: microsoft-azure-synapse-analytics-spark-batch-job-options
+- name: SparkBatchJob
+  property_count: 14
+  slug: microsoft-azure-synapse-analytics-spark-batch-job
+- name: SparkConfigurationListResponse
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-spark-configuration-list-response
+- name: SparkConfigurationResource
+  property_count: 5
+  slug: microsoft-azure-synapse-analytics-spark-configuration-resource
+- name: SparkJobDefinitionListResponse
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-spark-job-definition-list-response
+- name: SparkJobDefinitionResource
+  property_count: 5
+  slug: microsoft-azure-synapse-analytics-spark-job-definition-resource
+- name: SparkJobListViewResponse
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-spark-job-list-view-response
+- name: SparkSessionCollection
+  property_count: 3
+  slug: microsoft-azure-synapse-analytics-spark-session-collection
+- name: SparkSessionOptions
+  property_count: 7
+  slug: microsoft-azure-synapse-analytics-spark-session-options
+- name: SparkSession
+  property_count: 10
+  slug: microsoft-azure-synapse-analytics-spark-session
+- name: SparkStatementCollection
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-spark-statement-collection
+- name: SparkStatementOptions
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-spark-statement-options
+- name: SparkStatement
+  property_count: 4
+  slug: microsoft-azure-synapse-analytics-spark-statement
 - name: SparkBatchJob
   property_count: 5
   slug: microsoft-azure-synapse-analytics-sparkbatchjob
@@ -2640,6 +2807,15 @@ json_schemas:
 - name: SqlPoolVulnerabilityAssessment
   property_count: 1
   slug: microsoft-azure-synapse-analytics-sql-pool-vulnerability-assessment
+- name: SqlQueryStringDataModel
+  property_count: 1
+  slug: microsoft-azure-synapse-analytics-sql-query-string-data-model
+- name: SqlScriptListResponse
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-sql-script-list-response
+- name: SqlScriptResource
+  property_count: 5
+  slug: microsoft-azure-synapse-analytics-sql-script-resource
 - name: SqlPool
   property_count: 7
   slug: microsoft-azure-synapse-analytics-sqlpool
@@ -2676,6 +2852,9 @@ json_schemas:
 - name: SyMSAPIDDLResponses
   property_count: 1
   slug: microsoft-azure-synapse-analytics-sy-msapiddlresponses
+- name: SynapseLinkListResult
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-synapse-link-list-result
 - name: SynapseLink
   property_count: 4
   slug: microsoft-azure-synapse-analytics-synapselink
@@ -2691,9 +2870,18 @@ json_schemas:
 - name: TransparentDataEncryption
   property_count: 5
   slug: microsoft-azure-synapse-analytics-transparentdataencryption
+- name: TriggerListResponse
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-trigger-list-response
+- name: TriggerResource
+  property_count: 5
+  slug: microsoft-azure-synapse-analytics-trigger-resource
 - name: Trigger
   property_count: 5
   slug: microsoft-azure-synapse-analytics-trigger
+- name: TriggerSubscriptionOperationStatus
+  property_count: 2
+  slug: microsoft-azure-synapse-analytics-trigger-subscription-operation-status
 - name: TriggerListResponse
   property_count: 2
   slug: microsoft-azure-synapse-analytics-triggerlistresponse
@@ -2766,7 +2954,7 @@ overview: 'Azure Synapse Analytics publishes 45 API contracts, indexed on the [A
   The Azure Synapse Analytics catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Azure Synapse Analytics'' developer surface includes CLI, authentication, developer portal, documentation, getting-started guide, changelog, engineering blog, and 55 more developer resources.'
+  Azure Synapse Analytics'' developer surface includes CLI, authentication, developer portal, documentation, getting-started guide, changelog, engineering blog, and 57 more developer resources.'
 plans:
 - name: Azure Synapse Analytics Plans Pricing
   plan_count: 6
@@ -2789,16 +2977,16 @@ rules:
     warn: 4
   slug: microsoft-azure-synapse-analytics-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 95
+  effective_rule_count: 98
   extends:
   - spectral:oas
   name: Azure Synapse Analytics API Rules
-  rule_count: 54
+  rule_count: 57
   severity_counts:
-    error: 36
+    error: 40
     hint: 0
-    info: 1
-    warn: 17
+    info: 4
+    warn: 13
   slug: microsoft-azure-synapse-analytics-rules
 scopes:
 - name: Azure Synapse Analytics Scopes
@@ -2807,7 +2995,7 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 68.7
+  composite: 69.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2822,25 +3010,25 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 64.08
+    base: 64.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.69
+    uncapped: 69.03
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 44
     catalog_earned: 92.8
     catalog_earned_first_party: 24.0
     catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.4
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 65.4
-    developer_ergonomics: 66.3
+    developer_ergonomics: 68.0
     discoverability: 89.3
     operational_transparency: 71.4
-  previous_composite: 68.5
+  previous_composite: 68.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2850,14 +3038,15 @@ score:
       marker_coverage: 0.0
       total: 78
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2872,6 +3061,20 @@ security:
   name: Azure Synapse Analytics Domain Security
   slug: microsoft-azure-synapse-analytics-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: microsoft-azure-synapse-analytics-create-and-run-pipeline
+  slug: microsoft-azure-synapse-analytics-create-and-run-pipeline
+  url: https://artifacts.apis.io/microsoft-azure-synapse-analytics/skills/microsoft-azure-synapse-analytics-create-and-run-pipeline.md
+- name: microsoft-azure-synapse-analytics-create-and-start-trigger
+  slug: microsoft-azure-synapse-analytics-create-and-start-trigger
+  url: https://artifacts.apis.io/microsoft-azure-synapse-analytics/skills/microsoft-azure-synapse-analytics-create-and-start-trigger.md
+- name: microsoft-azure-synapse-analytics-create-or-update-dataset
+  slug: microsoft-azure-synapse-analytics-create-or-update-dataset
+  url: https://artifacts.apis.io/microsoft-azure-synapse-analytics/skills/microsoft-azure-synapse-analytics-create-or-update-dataset.md
+- name: microsoft-azure-synapse-analytics-create-or-update-notebook
+  slug: microsoft-azure-synapse-analytics-create-or-update-notebook
+  url: https://artifacts.apis.io/microsoft-azure-synapse-analytics/skills/microsoft-azure-synapse-analytics-create-or-update-notebook.md
 slug: microsoft-azure-synapse-analytics
 tags:
 - Analytics

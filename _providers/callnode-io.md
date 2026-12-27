@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 58.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -473,7 +475,7 @@ score:
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 85.1
     contract_governance: 35.6
@@ -487,7 +489,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 72.2
+  previous_composite: 72.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -504,8 +506,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 29.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -532,18 +534,25 @@ skill_count: 7
 skills:
 - name: place-an-outbound-call
   slug: callnode-io-place-an-outbound-call
+  url: https://artifacts.apis.io/callnode-io/skills/callnode-io-place-an-outbound-call.md
 - name: provision-a-phone-number
   slug: callnode-io-provision-a-phone-number
+  url: https://artifacts.apis.io/callnode-io/skills/callnode-io-provision-a-phone-number.md
 - name: review-call-history
   slug: callnode-io-review-call-history
+  url: https://artifacts.apis.io/callnode-io/skills/callnode-io-review-call-history.md
 - name: send-a-fax
   slug: callnode-io-send-a-fax
+  url: https://artifacts.apis.io/callnode-io/skills/callnode-io-send-a-fax.md
 - name: send-an-sms-or-mms
   slug: callnode-io-send-an-sms-or-mms
+  url: https://artifacts.apis.io/callnode-io/skills/callnode-io-send-an-sms-or-mms.md
 - name: send-email-from-a-verified-domain
   slug: callnode-io-send-email-from-a-verified-domain
+  url: https://artifacts.apis.io/callnode-io/skills/callnode-io-send-email-from-a-verified-domain.md
 - name: set-up-a-sip-trunk
   slug: callnode-io-set-up-a-sip-trunk
+  url: https://artifacts.apis.io/callnode-io/skills/callnode-io-set-up-a-sip-trunk.md
 slug: callnode-io
 tags:
 - Company

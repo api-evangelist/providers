@@ -21,7 +21,7 @@ agent_readiness:
   dimensions:
     agent_card: false
     agent_skills: verified
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     cli: quarter
@@ -44,16 +44,25 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.2
-  scored_at: '2026-12-20'
+  score: 43.8
+  scored_at: '2026-12-26'
+agentic_access:
+- acting_count: 29
+  human_in_the_loop: 0
+  name: HackMD Agentic Access
+  operation_count: 59
+  slug: hackmd-agentic-access
+  summary_line: 59 operations · 29 acting
 api_count: 1
 apis:
 - baseURL: https://api.hackmd.io/v1
@@ -311,7 +320,7 @@ apis:
     question: Can I download all deliveries from a webhook as JSON?
   phrasing_ops: 9
   slug: hackmd-webhooks-api
-artifact_total: 30
+artifact_total: 67
 collections:
 - collection_type: open
   name: HackMD Open History API
@@ -338,10 +347,67 @@ collections:
   name: HackMD Open History User Notes API
   slug: open-hackmd-user-notes-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/hackmd/agentic-access/hackmd-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/hackmd-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/hackmd/finops/hackmd-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/hackmd-finops.yml
+- group: design
+  href: https://artifacts.apis.io/hackmd/rules/hackmd-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hackmd-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hackmd/json-ld/hackmd-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/hackmd-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/hackmd/vocabulary/hackmd-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/hackmd-vocabulary.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.hackmd.io/
+- group: other
+  href: https://artifacts.apis.io/hackmd/hosts/hackmd-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/hackmd-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/hackmd/integrations/hackmd-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/hackmd-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/hackmd/vendors/hackmd-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/hackmd-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://hackmd.io/@hackmd/news
+- group: company
+  title: ''
+  type: Website
+  url: https://hackmd.io
+- group: auth
+  href: https://artifacts.apis.io/hackmd/security/hackmd-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/hackmd-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/hackmd/capabilities/hackmd-capability-edges.yml
   title: HackMD Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/hackmd-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/hackmd/plans/hackmd-plans-pricing.yml
@@ -411,16 +477,6 @@ common:
   title: ''
   type: Overlay
   url: overlays/hackmd-openapi-overlay.yaml
-- group: build
-  href: https://artifacts.apis.io/hackmd/packages/hackmd-packages.yml
-  title: ''
-  type: Packages
-  url: packages/hackmd-packages.yml
-- group: build
-  href: https://artifacts.apis.io/hackmd/packages/hackmd-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/hackmd-packages.yml
 - group: build
   href: https://artifacts.apis.io/hackmd/cli/hackmd-cli.yml
   title: ''
@@ -534,6 +590,114 @@ finops:
   slug: hackmd-finops
   template: false
 image: https://hackmd.io/favicon.png
+json_schemas:
+- name: ApiCommentDetail
+  property_count: 0
+  slug: hackmd-api-comment-detail
+- name: ApiCommentResolutionResponse
+  property_count: 2
+  slug: hackmd-api-comment-resolution-response
+- name: ApiFolderOrder
+  property_count: 0
+  slug: hackmd-api-folder-order
+- name: ApiFolder
+  property_count: 8
+  slug: hackmd-api-folder
+- name: ApiNoteFeatures
+  property_count: 2
+  slug: hackmd-api-note-features
+- name: ApiTrashNote
+  property_count: 9
+  slug: hackmd-api-trash-note
+- name: ApiWebhookDelivery
+  property_count: 11
+  slug: hackmd-api-webhook-delivery
+- name: ApiWebhook
+  property_count: 11
+  slug: hackmd-api-webhook
+- name: BatchRestoreTrashBody
+  property_count: 1
+  slug: hackmd-batch-restore-trash-body
+- name: CommentPermissionType
+  property_count: 0
+  slug: hackmd-comment-permission-type
+- name: CompareNoteVersions
+  property_count: 1
+  slug: hackmd-compare-note-versions
+- name: CreateApiWebhookBody
+  property_count: 4
+  slug: hackmd-create-api-webhook-body
+- name: CreateNoteMultiStatusResponse
+  property_count: 2
+  slug: hackmd-create-note-multi-status-response
+- name: CreateNoteVersionBody
+  property_count: 3
+  slug: hackmd-create-note-version-body
+- name: CreateTeamFolderBody
+  property_count: 5
+  slug: hackmd-create-team-folder-body
+- name: CreateUserFolderBody
+  property_count: 5
+  slug: hackmd-create-user-folder-body
+- name: GetNoteComments
+  property_count: 2
+  slug: hackmd-get-note-comments
+- name: GetNoteVersions
+  property_count: 2
+  slug: hackmd-get-note-versions
+- name: GetUserHistory
+  property_count: 0
+  slug: hackmd-get-user-history
+- name: NoteImageUploadResponse
+  property_count: 1
+  slug: hackmd-note-image-upload-response
+- name: NoteType
+  property_count: 19
+  slug: hackmd-note-type
+- name: NoteVersionMetadata
+  property_count: 8
+  slug: hackmd-note-version-metadata
+- name: NoteVersion
+  property_count: 9
+  slug: hackmd-note-version
+- name: PaginatedResponse_ApiWebhookDelivery_
+  property_count: 2
+  slug: hackmd-paginated-response-api-webhook-delivery
+- name: SingleNote
+  property_count: 20
+  slug: hackmd-single-note
+- name: SuggestEditPermissionType
+  property_count: 0
+  slug: hackmd-suggest-edit-permission-type
+- name: Team
+  property_count: 9
+  slug: hackmd-team
+- name: TrashBatchOperationResponse
+  property_count: 0
+  slug: hackmd-trash-batch-operation-response
+- name: UpdateApiWebhookBody
+  property_count: 3
+  slug: hackmd-update-api-webhook-body
+- name: UpdateFolderOrderBody
+  property_count: 1
+  slug: hackmd-update-folder-order-body
+- name: UpdateNoteVersionBody
+  property_count: 0
+  slug: hackmd-update-note-version-body
+- name: UpdateTeamFolderBody
+  property_count: 5
+  slug: hackmd-update-team-folder-body
+- name: UpdateUserFolderBody
+  property_count: 5
+  slug: hackmd-update-user-folder-body
+- name: User
+  property_count: 8
+  slug: hackmd-user
+jsonld:
+- class_count: 69
+  name: Hackmd Context
+  property_count: 114
+  slug: hackmd-context
 layout: provider
 modified: '2026-07-19'
 name: HackMD
@@ -542,10 +706,10 @@ network: true
 overview: 'HackMD publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including History API, Profile API, Team Folders API, and 9 more. Tagged areas include Company, Markdown, Collaboration, Documentation, and Note Taking.
 
 
-  The HackMD catalog on APIs.io includes 1 Spectral governance ruleset.
+  The HackMD catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  HackMD''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 33 more developer resources.'
+  HackMD''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 43 more developer resources.'
 plans:
 - name: HackMD Plans Pricing
   plan_count: 3
@@ -572,15 +736,15 @@ rules:
     warn: 8
   slug: hackmd-rules
 score:
-  band: strong
-  composite: 61.7
+  band: exemplar
+  composite: 67.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.04
+      contribution: 1.74
       facet: regulatory
       mean: 15.1
-      score: 22.0
+      score: 26.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -588,26 +752,27 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.37
+    base: 66.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.7
+    uncapped: 67.55
   coverage:
-    artifact_dirs: 41
-    catalog_earned: 64.5
+    artifact_dirs: 48
+    catalog_earned: 85.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 50.5
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 5.9
   facets:
-    access_clarity: 83.0
-    contract_governance: 18.2
-    contract_quality: 56.0
-    developer_ergonomics: 69.2
-    discoverability: 73.2
+    access_clarity: 95.7
+    contract_governance: 22.0
+    contract_quality: 69.5
+    developer_ergonomics: 62.2
+    discoverability: 75.0
     operational_transparency: 57.1
-  previous_composite: 61.2
+  previous_composite: 61.7
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
@@ -621,10 +786,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 26.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -638,14 +803,21 @@ security:
   name: HackMD Domain Security
   slug: hackmd-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
+- kind: trust-center
+  name: HackMD Trust Center
+  slug: hackmd-trust-center
+  summary_line: SOC 2
 skill_count: 3
 skills:
-- name: Create and publish a HackMD note
+- name: create-and-publish-note
   slug: hackmd-create-and-publish-note
-- name: Manage HackMD team notes
+  url: https://artifacts.apis.io/hackmd/skills/hackmd-create-and-publish-note.md
+- name: manage-hackmd-team-notes
   slug: hackmd-manage-team-notes
-- name: Organize HackMD notes with folders
+  url: https://artifacts.apis.io/hackmd/skills/hackmd-manage-team-notes.md
+- name: organize-hackmd-notes-with-folders
   slug: hackmd-organize-with-folders
+  url: https://artifacts.apis.io/hackmd/skills/hackmd-organize-with-folders.md
 slug: hackmd
 tags:
 - Company
@@ -656,5 +828,5 @@ tags:
 - Knowledge Base
 - Productivity
 - Content
-website: https://hackmd.io/
+website: https://hackmd.io
 ---

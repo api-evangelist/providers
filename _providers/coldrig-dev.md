@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 55.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 2
@@ -505,8 +507,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 44.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -532,26 +534,37 @@ skill_count: 11
 skills:
 - name: bring-your-own-domain
   slug: coldrig-dev-bring-your-own-domain
+  url: https://artifacts.apis.io/coldrig-dev/skills/coldrig-dev-bring-your-own-domain.md
 - name: coldrig-dev-go-live-and-manage-billing
   slug: coldrig-dev-go-live-and-manage-billing
+  url: https://artifacts.apis.io/coldrig-dev/skills/coldrig-dev-go-live-and-manage-billing.md
 - name: coldrig-dev-handle-messages
   slug: coldrig-dev-handle-messages
+  url: https://artifacts.apis.io/coldrig-dev/skills/coldrig-dev-handle-messages.md
 - name: launch-and-monitor-campaign
   slug: coldrig-dev-launch-and-monitor-campaign
+  url: https://artifacts.apis.io/coldrig-dev/skills/coldrig-dev-launch-and-monitor-campaign.md
 - name: coldrig-dev-manage-webhook-subscription
   slug: coldrig-dev-manage-webhook-subscription
+  url: https://artifacts.apis.io/coldrig-dev/skills/coldrig-dev-manage-webhook-subscription.md
 - name: provision-sending-infrastructure
   slug: coldrig-dev-provision-sending-infrastructure
+  url: https://artifacts.apis.io/coldrig-dev/skills/coldrig-dev-provision-sending-infrastructure.md
 - name: push-events-to-webhook
   slug: coldrig-dev-push-events-to-webhook
+  url: https://artifacts.apis.io/coldrig-dev/skills/coldrig-dev-push-events-to-webhook.md
 - name: coldrig-dev-reply-to-thread
   slug: coldrig-dev-reply-to-thread
+  url: https://artifacts.apis.io/coldrig-dev/skills/coldrig-dev-reply-to-thread.md
 - name: coldrig-dev-run-the-test-mode-demo
   slug: coldrig-dev-run-the-test-mode-demo
+  url: https://artifacts.apis.io/coldrig-dev/skills/coldrig-dev-run-the-test-mode-demo.md
 - name: triage-replies
   slug: coldrig-dev-triage-replies
+  url: https://artifacts.apis.io/coldrig-dev/skills/coldrig-dev-triage-replies.md
 - name: coldrig-dev-view-billing
   slug: coldrig-dev-view-billing
+  url: https://artifacts.apis.io/coldrig-dev/skills/coldrig-dev-view-billing.md
 slug: coldrig-dev
 tags:
 - Cold Email

@@ -15,7 +15,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -34,21 +34,23 @@ agent_readiness:
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-12-20'
+  score: 34.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 77
   human_in_the_loop: 5
@@ -56,7 +58,7 @@ agentic_access:
   operation_count: 123
   slug: amazon-medialive-agentic-access
   summary_line: 123 operations · 77 acting · 5 human-in-the-loop
-api_count: 9
+api_count: 7
 apis:
 - baseURL: http://medialive.{region}.amazonaws.com
   baseurl_source: declared
@@ -156,75 +158,25 @@ apis:
   slug: amazon-medialive-operations-api
 - baseURL: http://medialive.{region}.amazonaws.com
   baseurl_source: declared
-  description: The Medialive Programs API from Amazon MediaLive — 2 operation(s) for medialive programs.
-  name: Amazon MediaLive Medialive Programs API
-  phrasing_intents:
-  - id: CreateMultiplexProgram
-    intent: Create a program in a multiplex
-    question: How do I add a new program to a MediaLive multiplex?
-  - id: ListMultiplexPrograms
-    intent: List programs in a multiplex
-    question: Which channels are running in a MediaLive multiplex?
-  - id: DeleteMultiplexProgram
-    intent: Delete a program from a multiplex
-    question: How do I remove a program from a MediaLive multiplex?
-  - id: DescribeMultiplexProgram
-    intent: Get a multiplex program's settings
-    question: What settings does a program in my multiplex have?
-  - id: UpdateMultiplexProgram
-    intent: Update a multiplex program's settings
-    question: Can I change the settings of an existing program in a multiplex?
-  phrasing_ops: 5
-  slug: amazon-medialive-programs-api
-- baseURL: http://medialive.{region}.amazonaws.com
-  baseurl_source: declared
-  description: The Medialive Schedule API from Amazon MediaLive — 1 operation(s) for medialive schedule.
-  name: Amazon MediaLive Medialive Schedule API
-  phrasing_intents:
-  - id: BatchUpdateSchedule
-    intent: Update a channel's schedule
-    question: How do I add or remove actions on a MediaLive channel schedule?
-  - id: DeleteSchedule
-    intent: Clear a channel's schedule
-    question: How do I clear every action off a MediaLive channel schedule?
-  - id: DescribeSchedule
-    intent: Get a channel's schedule
-    question: What actions are scheduled on my MediaLive channel?
-  phrasing_ops: 3
-  slug: amazon-medialive-schedule-api
-- baseURL: http://medialive.{region}.amazonaws.com
-  baseurl_source: declared
   description: The Medialive Start API from Amazon MediaLive — 3 operation(s) for medialive start.
   name: Amazon MediaLive Medialive Start API
   phrasing_intents:
-  - id: StartChannel
-    intent: Start a MediaLive channel
-    question: How do I start a MediaLive channel so it begins ingesting and outputting?
   - id: StartInputDevice
     intent: Start an input device attached to a flow
     question: How do I start an input device that is attached to a MediaConnect flow?
-  - id: StartMultiplex
-    intent: Start a multiplex
-    question: How do I start a multiplex so it begins carrying channels?
-  phrasing_ops: 3
+  phrasing_ops: 1
   slug: amazon-medialive-start-api
 - baseURL: http://medialive.{region}.amazonaws.com
   baseurl_source: declared
   description: The Medialive Stop API from Amazon MediaLive — 3 operation(s) for medialive stop.
   name: Amazon MediaLive Medialive Stop API
   phrasing_intents:
-  - id: StopChannel
-    intent: Stop a running channel
-    question: How do I stop a channel that is currently running?
   - id: StopInputDevice
     intent: Stop an input device on a flow
     question: How do I stop an input device that is attached to a MediaConnect flow?
-  - id: StopMultiplex
-    intent: Stop a running multiplex
-    question: How do I stop a multiplex that is currently running?
-  phrasing_ops: 3
+  phrasing_ops: 1
   slug: amazon-medialive-stop-api
-artifact_total: 1953
+artifact_total: 1955
 collections:
 - collection_type: postman
   name: AWS Elemental MediaLive Prod API
@@ -233,6 +185,16 @@ collections:
   name: AWS Elemental MediaLive Prod API
   slug: open-amazon-medialive-prod-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/amazon-medialive/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-medialive/overlays/amazon-medialive-alerts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/amazon-medialive-alerts-api-phrasing-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/amazon-medialive/conventions/amazon-medialive-conventions.yml
   title: ''
@@ -325,23 +287,13 @@ common:
 - group: other
   href: https://artifacts.apis.io/amazon-medialive/hosts/amazon-medialive-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/amazon-medialive-hosts.yml
 - group: other
   href: https://artifacts.apis.io/amazon-medialive/vendors/amazon-medialive-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/amazon-medialive-vendors.yml
-- group: build
-  href: https://artifacts.apis.io/amazon-medialive/packages/amazon-medialive-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/amazon-medialive-packages.yml
-- group: build
-  href: https://artifacts.apis.io/amazon-medialive/packages/amazon-medialive-packages.yml
-  title: ''
-  type: Packages
-  url: packages/amazon-medialive-packages.yml
 - group: start
   title: ''
   type: SignUp
@@ -361,7 +313,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/amazon-medialive/capabilities/amazon-medialive-capability-edges.yml
   title: Amazon MediaLive Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/amazon-medialive-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/amazon-medialive/plans/amazon-medialive-plans-pricing.yml
@@ -485,7 +437,7 @@ common:
   type: AIPreferences
   url: ai-preferences/amazon-medialive-ai-preferences.yml
 created: '2026-03-16'
-description: AWS Elemental MediaLive is a broadcast-grade live video processing service that creates high-quality video streams for delivery to broadcast televisions and internet-connected multiscreen devices.
+description: AWS Elemental MediaLive is a cloud‑based video processing service that encodes live video for broadcast and streaming to any device. It provides automated provisioning of encoding infrastructure, high‑availability streaming across multiple Availability Zones, and pay‑as‑you‑go pricing without upfront investment. MediaLive integrates with other AWS media services to support live channels, HD/UHD inputs, and dynamic input switching for broadcasters and streaming providers.
 examples:
 - key_count: 0
   name: Medialive Api Aac Coding Mode Example
@@ -6278,7 +6230,7 @@ modified: '2026-09-16'
 name: Amazon MediaLive
 nav: Providers
 network: true
-overview: 'Amazon MediaLive is listed with 9 APIs on the [APIs.io](https://apis.io/) network, including Prod API, Medialive Alerts API, Medialive Channelplacementgroups API, and 6 more. Tagged areas include Amazon Web Services, Broadcasting, Media Processing, and Media.
+overview: 'Amazon MediaLive is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Prod API, Medialive Alerts API, Medialive Channelplacementgroups API, and 4 more. Tagged areas include Amazon Web Services, Broadcasting, Media Processing, Media, and Media Services.
 
 
   The Amazon MediaLive catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
@@ -6307,16 +6259,16 @@ rules:
     warn: 4
   slug: amazon-medialive-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 101
+  effective_rule_count: 106
   extends:
   - spectral:oas
   name: Amazon MediaLive API Rules
-  rule_count: 60
+  rule_count: 65
   severity_counts:
-    error: 56
+    error: 57
     hint: 0
-    info: 1
-    warn: 3
+    info: 2
+    warn: 6
   slug: amazon-medialive-rules
 - authorship: generated
   effective_rule_count: 67
@@ -6332,7 +6284,7 @@ rules:
   slug: amazon-medialive-spectral-rules
 score:
   band: exemplar
-  composite: 73.9
+  composite: 75.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -6347,42 +6299,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 71.39
+    base: 72.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.93
+    uncapped: 75.26
   coverage:
-    artifact_dirs: 46
-    catalog_earned: 74.0
+    artifact_dirs: 48
+    catalog_earned: 84.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 41.0
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 1.4
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 85.2
-    developer_ergonomics: 73.3
-    discoverability: 73.2
+    contract_quality: 87.6
+    developer_ergonomics: 68.0
+    discoverability: 91.1
     operational_transparency: 42.9
-  previous_composite: 73.7
+  previous_composite: 73.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 9
+      marker_coverage: 85.7
+      total: 7
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -6404,13 +6357,33 @@ security:
 - kind: trust-center
   name: Amazon MediaLive Trust Center
   slug: amazon-medialive-trust-center
-  summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+  summary_line: trust center published
+skill_count: 4
+skills:
+- name: amazon-medialive-create-channel-placement-group
+  slug: amazon-medialive-create-channel-placement-group
+  url: https://artifacts.apis.io/amazon-medialive/skills/amazon-medialive-create-channel-placement-group.md
+- name: amazon-medialive-create-channel
+  slug: amazon-medialive-create-channel
+  url: https://artifacts.apis.io/amazon-medialive/skills/amazon-medialive-create-channel.md
+- name: amazon-medialive-node-management
+  slug: amazon-medialive-node-management
+  url: https://artifacts.apis.io/amazon-medialive/skills/amazon-medialive-node-management.md
+- name: amazon-medialive-program-create-and-describe
+  slug: amazon-medialive-program-create-and-describe
+  url: https://artifacts.apis.io/amazon-medialive/skills/amazon-medialive-program-create-and-describe.md
 slug: amazon-medialive
 tags:
 - Amazon Web Services
 - Broadcasting
 - Media Processing
 - Media
+- Media Services
+- Live Video Encoding
+- Broadcast
+- Streaming
+- Cloud Computing
+- Pay-as-you-go
 use_cases:
 - description: Encode and deliver live TV channels with broadcast-grade quality.
   name: Live Television Broadcast

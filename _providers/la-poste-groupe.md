@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 36.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - description: Address validation and normalisation against the French Service National de l'Adresse reference base. Autocompletes and corrects addresses as they are typed in signup forms, checkout flows and CRM rec
@@ -635,8 +637,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -659,10 +661,13 @@ skill_count: 3
 skills:
 - name: la-poste-deposit-a-certified-document
   slug: la-poste-groupe-deposit-a-certified-document
+  url: https://artifacts.apis.io/la-poste-groupe/skills/la-poste-groupe-deposit-a-certified-document.md
 - name: la-poste-query-postal-open-data
   slug: la-poste-groupe-query-postal-open-data
+  url: https://artifacts.apis.io/la-poste-groupe/skills/la-poste-groupe-query-postal-open-data.md
 - name: la-poste-track-a-shipment
   slug: la-poste-groupe-track-a-shipment
+  url: https://artifacts.apis.io/la-poste-groupe/skills/la-poste-groupe-track-a-shipment.md
 slug: la-poste-groupe
 tags:
 - Company

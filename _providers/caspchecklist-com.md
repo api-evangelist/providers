@@ -188,8 +188,10 @@ skill_count: 2
 skills:
 - name: caspchecklist-com-enquiry-process
   slug: caspchecklist-com-enquiry-process
+  url: https://artifacts.apis.io/caspchecklist-com/skills/caspchecklist-com-enquiry-process.md
 - name: caspchecklist-com-guide-checker-flow
   slug: caspchecklist-com-guide-checker-flow
+  url: https://artifacts.apis.io/caspchecklist-com/skills/caspchecklist-com-guide-checker-flow.md
 slug: caspchecklist-com
 tags:
 - Company

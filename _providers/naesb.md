@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: The NAESB REQ.21 ESPI Model Business Practices define the data exchange protocol for transferring retail energy usage information from a utility (Data Custodian) to a Third Party with the Retail Custo
@@ -269,8 +271,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 19.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -290,8 +292,10 @@ skill_count: 2
 skills:
 - name: Download a NAESB EIR registry publication
   slug: naesb-download-eir-registry
+  url: https://artifacts.apis.io/naesb/skills/naesb-download-eir-registry.md
 - name: Authorize and retrieve Green Button energy usage under NAESB ESPI
   slug: naesb-espi-green-button-authorization
+  url: https://artifacts.apis.io/naesb/skills/naesb-espi-green-button-authorization.md
 slug: naesb
 tags:
 - Energy

@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -65,37 +67,78 @@ apis:
   baseurl_source: declared
   description: SAML SSO request endpoint.
   name: Login.gov Authentication API
+  phrasing_intents:
+  - id: samlSso
+    intent: Start a SAML SSO login
+    question: How do I send a user to Login.gov to log in with SAML?
+  phrasing_ops: 1
   slug: login-gov-authentication-api
 - baseURL: https://secure.login.gov
   baseurl_source: declared
   description: OAuth 2.0 authorization endpoint where the user authenticates.
   name: Login.gov Authorization API
+  phrasing_intents:
+  - id: authorize
+    intent: Start the OIDC authorization code flow
+    question: How does a relying party begin the OpenID Connect authorization code flow?
+  phrasing_ops: 1
   slug: login-gov-authorization-api
 - baseURL: https://secure.login.gov
   baseurl_source: declared
   conformant_ops: 2
   description: OIDC discovery and public key endpoints.
   name: Login.gov Discovery API
+  phrasing_intents:
+  - id: getOpenidConfiguration
+    intent: Get the OpenID Connect discovery document
+    question: Where are the OpenID Connect endpoints, scopes and claims supported by Login.gov?
+  - id: getJwks
+    intent: Get the public signing keys for OpenID Connect
+    question: Where do I get the public keys to verify Login.gov ID tokens?
+  phrasing_ops: 2
   slug: login-gov-discovery-api
 - baseURL: https://secure.login.gov
   baseurl_source: declared
   description: RP-initiated logout and session termination.
   name: Login.gov Logout API
+  phrasing_intents:
+  - id: logout
+    intent: End the user's Login.gov session
+    question: How do I log a user out of Login.gov from my relying party?
+  - id: samlSlo
+    intent: End the user's session from a SAML logout request
+    question: How do I send a SAML logout request to end a user's session?
+  phrasing_ops: 2
   slug: login-gov-logout-api
 - baseURL: https://secure.login.gov
   baseurl_source: declared
   description: SAML 2.0 IdP metadata.
   name: Login.gov Metadata API
+  phrasing_intents:
+  - id: getSamlMetadata
+    intent: Get the SAML 2.0 identity provider metadata
+    question: Where do I get the SAML 2.0 metadata for Login.gov?
+  phrasing_ops: 1
   slug: login-gov-metadata-api
 - baseURL: https://secure.login.gov
   baseurl_source: declared
   description: Token exchange using private_key_jwt or PKCE.
   name: Login.gov Token API
+  phrasing_intents:
+  - id: exchangeToken
+    intent: Exchange an authorization code for tokens
+    question: How does a web app turn an authorization code into an access and ID token?
+  phrasing_ops: 1
   slug: login-gov-token-api
 - baseURL: https://secure.login.gov
   baseurl_source: declared
   description: User attribute retrieval with a bearer access token.
   name: Login.gov User Info API
+  phrasing_intents:
+  - id: getUserInfo
+    intent: Get attributes of the signed-in user
+    question: What attributes did the user consent to share during login?
+  phrasing_ops: 1
   slug: login-gov-user-info-api
 artifact_total: 44
 collections:
@@ -362,13 +405,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 49.49
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 65.0
     catalog_earned_first_party: 0.0
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
     access_clarity: 27.7
     contract_governance: 27.3
@@ -376,7 +419,7 @@ score:
     developer_ergonomics: 48.8
     discoverability: 66.1
     operational_transparency: 47.6
-  previous_composite: 48.8
+  previous_composite: 49.5
   provenance:
     agentic_access: derived
     contracts:
@@ -390,8 +433,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 30.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

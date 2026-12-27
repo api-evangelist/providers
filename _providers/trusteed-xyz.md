@@ -37,22 +37,24 @@ agent_readiness:
     mcp_server: documented
     mcp_tool_quality: na
     model_metadata: na
-    onboarding_descriptor: false
-    openapi_examples: partial
-    operation_distinctiveness: mostly
+    onboarding_descriptor: true
+    openapi_examples: verified
+    operation_distinctiveness: distinct
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 79.3
-  scored_at: '2026-12-20'
+  score: 84.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 2
@@ -62,146 +64,36 @@ agentic_access:
   summary_line: 114 operations · 42 acting · 2 human-in-the-loop
 api_count: 1
 apis:
-- baseURL: https://trusteed.xyz
-  baseurl_source: declared
-  description: The Ag Ui API from Trusteed, for ag ui.
-  name: Trusteed Ag Ui API
-  slug: trusteed-xyz-ag-ui-api
-- baseURL: https://trusteed.xyz
-  baseurl_source: declared
-  description: The Agent API from Trusteed, for agent.
-  name: Trusteed Agent API
-  slug: trusteed-xyz-agent-api
-- baseURL: https://trusteed.xyz
-  baseurl_source: declared
-  description: The Agent Keys API from Trusteed, for agent keys.
-  name: Trusteed Agent Keys API
-  slug: trusteed-xyz-agent-keys-api
-- baseURL: https://trusteed.xyz
-  baseurl_source: declared
-  description: The Ask API from Trusteed, for ask.
-  name: Trusteed Ask API
-  slug: trusteed-xyz-ask-api
 - baseURL: https://api.trusteed.xyz/api/v1
   baseurl_source: declared
-  description: Agent-readiness audit of a public site
-  name: Trusteed Audit API
-  slug: trusteed-xyz-audit-api
-- baseURL: https://trusteed.xyz
-  baseurl_source: declared
-  description: The Auth API from Trusteed, for auth.
-  name: Trusteed Auth API
-  slug: trusteed-xyz-auth-api
-- baseURL: https://api.trusteed.xyz/api/v1
-  baseurl_source: declared
-  description: Cart, checkout, orders, refunds, and coupons
-  name: Trusteed Checkout API
-  slug: trusteed-xyz-checkout-api
-- baseURL: https://trusteed.xyz
-  baseurl_source: declared
-  description: The Demo API from Trusteed, for demo.
-  name: Trusteed Demo API
-  slug: trusteed-xyz-demo-api
-- baseURL: https://api.trusteed.xyz/api/v1
-  baseurl_source: declared
-  description: Public store directory, listings and search
-  name: Trusteed Discovery API
-  slug: trusteed-xyz-discovery-api
-- baseURL: https://trusteed.xyz
-  baseurl_source: declared
-  description: The Docs API from Trusteed, for docs.
-  name: Trusteed Docs API
-  slug: trusteed-xyz-docs-api
-- baseURL: https://trusteed.xyz
-  baseurl_source: declared
-  description: The Health API from Trusteed, for health.
-  name: Trusteed Health API
-  slug: trusteed-xyz-health-api
-- baseURL: https://api.trusteed.xyz/api/v1
-  baseurl_source: declared
-  description: Public signing keys and signed registries
-  name: Trusteed Keys API
-  slug: trusteed-xyz-keys-api
-- baseURL: https://trusteed.xyz
-  baseurl_source: declared
-  description: The Llms API from Trusteed, for llms.
-  name: Trusteed Llms API
-  slug: trusteed-xyz-llms-api
-- baseURL: https://trusteed.xyz
-  baseurl_source: declared
-  description: 'Trusteed remote MCP servers over streamable HTTP: an unauthenticated platform server at https://trusteed.xyz/mcp and per-store servers at https://trusteed.xyz/{storeSlug}/mcp/{bucket}, where the disco'
-  name: Trusteed MCP API
-  slug: trusteed-xyz-mcp-api
-- baseURL: https://api.trusteed.xyz/api/v1
-  baseurl_source: declared
-  description: Merchant profile, protocols, and policies
-  name: Trusteed Merchant API
-  slug: trusteed-xyz-merchant-api
-- baseURL: https://trusteed.xyz
-  baseurl_source: declared
-  description: The Oauth API from Trusteed, for oauth.
-  name: Trusteed OAuth API
-  slug: trusteed-xyz-oauth-api
-- baseURL: https://api.trusteed.xyz/api/v1
-  baseurl_source: declared
-  description: Product search, details, comparison, and discovery
-  name: Trusteed Products API
-  slug: trusteed-xyz-products-api
-- baseURL: https://api.trusteed.xyz/api/v1
-  baseurl_source: declared
-  description: Public verification of signed receipts
-  name: Trusteed Receipts API
-  slug: trusteed-xyz-receipts-api
-- baseURL: https://trusteed.xyz
-  baseurl_source: declared
-  description: The Rules API from Trusteed, for rules.
-  name: Trusteed Rules API
-  slug: trusteed-xyz-rules-api
-- baseURL: https://trusteed.xyz
-  baseurl_source: declared
-  description: The Sandbox API from Trusteed, for sandbox.
-  name: Trusteed Sandbox API
-  slug: trusteed-xyz-sandbox-api
-- baseURL: https://trusteed.xyz
-  baseurl_source: declared
-  description: The Stores API from Trusteed, for stores.
-  name: Trusteed Stores API
-  slug: trusteed-xyz-stores-api
-- baseURL: https://api.trusteed.xyz/api/v1
-  baseurl_source: declared
-  description: System health and status
-  name: Trusteed System API
-  slug: trusteed-xyz-system-api
-- baseURL: https://trusteed.xyz
-  baseurl_source: declared
-  description: The Trust API from Trusteed, for trust.
-  name: Trusteed Trust API
-  slug: trusteed-xyz-trust-api
-- baseURL: https://api.trusteed.xyz/api/v1
-  baseurl_source: declared
-  description: UCP REST binding (2026-04-08)
-  name: Trusteed UCP API
-  slug: trusteed-xyz-ucp-api
-- baseURL: https://api.trusteed.xyz/api/v1
-  baseurl_source: declared
-  description: Onchain wallet provisioning for paying over the x402 rail
-  name: Trusteed Wallet API
-  slug: trusteed-xyz-wallet-api
-- baseURL: https://trusteed.xyz
-  baseurl_source: declared
-  description: The .well Known API from Trusteed, for .well known.
-  name: Trusteed .well Known API
-  slug: trusteed-xyz-well-known-api
-artifact_total: 68
+  description: 'Trusteed''s REST API for agentic commerce: agents discover and search products across connected merchant stores, build carts and complete checkouts (including UCP checkout sessions) under merchant-defi'
+  name: Trusteed API
+  slug: trusteed-xyz-api
+artifact_total: 44
 asyncapis:
 - description: ''
   name: Trusteed Xyz Webhooks
   slug: trusteed-xyz-webhooks
 common:
+- group: build
+  href: https://artifacts.apis.io/trusteed-xyz/mcp/trusteed-xyz-tool-crosswalk.yml
+  title: ''
+  type: X-ToolCrosswalk
+  url: mcp/trusteed-xyz-tool-crosswalk.yml
+- group: operate
+  href: https://artifacts.apis.io/trusteed-xyz/changelog/trusteed-xyz-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/trusteed-xyz-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/trusteed-xyz/lifecycle/trusteed-xyz-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/trusteed-xyz-lifecycle.yml
 - group: other
   href: https://artifacts.apis.io/trusteed-xyz/capabilities/trusteed-xyz-capability-edges.yml
   title: Trusteed Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/trusteed-xyz-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/trusteed-xyz/agentic-access/trusteed-xyz-agentic-access.yml
@@ -235,7 +127,7 @@ common:
 - group: build
   href: https://artifacts.apis.io/trusteed-xyz/integrations/trusteed-xyz-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/trusteed-xyz-integration-edges.yml
 - group: auth
   href: https://artifacts.apis.io/trusteed-xyz/security/trusteed-xyz-trust-center.yml
@@ -245,7 +137,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/trusteed-xyz/vendors/trusteed-xyz-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/trusteed-xyz-vendors.yml
 - group: operate
   href: https://artifacts.apis.io/trusteed-xyz/rate-limits/trusteed-xyz-rate-limits.yml
@@ -320,7 +212,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/trusteed-xyz/hosts/trusteed-xyz-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/trusteed-xyz-hosts.yml
 - group: auth
   title: ''
@@ -358,10 +250,6 @@ common:
   title: ''
   type: GettingStarted
   url: https://trusteed.xyz/en/for-agents/quickstart
-- group: operate
-  title: ''
-  type: ChangeLog
-  url: https://github.com/Trusteedxyz/agentic-commerce-prestashop/releases/latest
 - group: company
   title: ''
   type: Blog
@@ -392,6 +280,38 @@ common:
   title: ''
   type: X-APIsJSON
   url: https://trusteed.xyz/apis.json
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://trusteed.xyz/en/developers
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://trusteed.xyz/en/developers
+- group: operate
+  title: ''
+  type: Support
+  url: mailto:hello@trusteed.xyz
+- group: other
+  title: ''
+  type: Playground
+  url: https://trusteed.xyz/en/demo-store/playground
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://trusteed.xyz/en/status
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://trusteed.xyz/.well-known/changelog.json
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://trusteed.xyz/en/developers/deprecation-policy
+- group: start
+  title: ''
+  type: APIOnboarding
+  url: https://trusteed.xyz/.well-known/api-onboarding
 created: '2026-11-27'
 description: Trusteed delivers a trust layer for agentic commerce, enabling merchants to control, audit, and record delegated operations across online stores. It offers free store audits, rule‑based purchase approvals, and signed TrustReceipts verifiable via public keys. Integrations include Shopify, WooCommerce, PrestaShop, and Magento, while the platform does not act as a payment processor or merchant of record, focusing solely on trust and compliance for AI‑driven shopping experiences.
 image: https://trusteed.xyz/og-trusteed-v2.png
@@ -414,6 +334,9 @@ json_schemas:
 - name: InitiateCheckoutRequest
   property_count: 4
   slug: trusteed-xyz-initiate-checkout-request
+- name: JsonRpcResponse
+  property_count: 4
+  slug: trusteed-xyz-json-rpc-response
 - name: NegotiateRequest
   property_count: 4
   slug: trusteed-xyz-negotiate-request
@@ -475,26 +398,26 @@ json_schemas:
   property_count: 0
   slug: trusteed-xyz-x402-verify-request
 jsonld:
-- class_count: 13
+- class_count: 28
   name: Trusteed Xyz Context
-  property_count: 32
+  property_count: 78
   slug: trusteed-xyz-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at trusteed.xyz.
   name: Trusteed MCP servers
   slug: trusteed-mcp-servers
-modified: '2026-12-06'
+modified: '2026-12-19'
 name: Trusteed
 nav: Providers
 network: true
-overview: 'Trusteed publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Ag Ui API, Agent API, Agent Keys API, and 23 more. Tagged areas include Agentic Commerce, Store Audit, Purchase Control, E‑commerce Integration, and AI‑assisted Shopping.
+overview: 'Trusteed publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Agentic Commerce, Store Audit, Purchase Control, E‑commerce Integration, and AI‑assisted Shopping.
 
 
   The Trusteed catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Trusteed''s developer surface includes authentication, pricing, getting-started guide, changelog, engineering blog, API reference, and 36 more developer resources.'
+  Trusteed''s developer surface includes changelog, authentication, pricing, getting-started guide, engineering blog, API reference, documentation, and 45 more developer resources.'
 plans:
 - name: Trusteed Plans Pricing
   plan_count: 2
@@ -506,20 +429,20 @@ rate_limits:
   slug: trusteed-xyz-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 103
+  effective_rule_count: 110
   extends:
   - spectral:oas
   name: Trusteed API Rules
-  rule_count: 62
+  rule_count: 69
   severity_counts:
-    error: 43
+    error: 54
     hint: 0
-    info: 6
-    warn: 13
+    info: 3
+    warn: 12
   slug: trusteed-xyz-rules
 score:
   band: strong
-  composite: 55.3
+  composite: 65.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -534,25 +457,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.89
+    base: 62.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.26
+    uncapped: 65.08
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 30
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 9.8
   facets:
     access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 50.0
-    developer_ergonomics: 34.3
+    contract_quality: 54.0
+    developer_ergonomics: 64.5
     discoverability: 93.3
-    operational_transparency: 64.3
-  previous_composite: 54.6
+    operational_transparency: 85.7
+  previous_composite: 55.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -560,7 +483,7 @@ score:
       callable: 100.0
       derived: 17
       marker_coverage: 100.0
-      total: 27
+      total: 28
     mcp: first-party
     skills: derived
   regulatory:
@@ -569,9 +492,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -596,14 +519,19 @@ skill_count: 5
 skills:
 - name: trusteed-xyz-checkout-flow
   slug: trusteed-xyz-checkout-flow
+  url: https://artifacts.apis.io/trusteed-xyz/skills/trusteed-xyz-checkout-flow.md
 - name: trusteed-xyz-mcp-purchase-flow
   slug: trusteed-xyz-mcp-purchase-flow
+  url: https://artifacts.apis.io/trusteed-xyz/skills/trusteed-xyz-mcp-purchase-flow.md
 - name: trusteed-xyz-product-discovery
   slug: trusteed-xyz-product-discovery
+  url: https://artifacts.apis.io/trusteed-xyz/skills/trusteed-xyz-product-discovery.md
 - name: trusteed-xyz-provision-and-get-wallet
   slug: trusteed-xyz-provision-and-get-wallet
+  url: https://artifacts.apis.io/trusteed-xyz/skills/trusteed-xyz-provision-and-get-wallet.md
 - name: trusteed-xyz-ucp-create-and-complete-checkout
   slug: trusteed-xyz-ucp-create-and-complete-checkout
+  url: https://artifacts.apis.io/trusteed-xyz/skills/trusteed-xyz-ucp-create-and-complete-checkout.md
 slug: trusteed-xyz
 tags:
 - Agentic Commerce

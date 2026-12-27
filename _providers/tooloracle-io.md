@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 65.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: 'The hosted MCP mesh: ninety-two endpoints under tooloracle.io (plus five on feedoracle.io / mcp.feedoracle.io) answered an anonymous tools/list on 2026-09-19/20 with 1,178 tool entries and 919 unique '
@@ -2165,8 +2167,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 56.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2189,10 +2191,13 @@ skill_count: 3
 skills:
 - name: Route an intent through OracleNet and call the tool (free-first)
   slug: tooloracle-io-free-first-route-and-call
+  url: https://artifacts.apis.io/tooloracle-io/skills/tooloracle-io-free-first-route-and-call.md
 - name: oraclenet-mesh
   slug: tooloracle-io-oraclenet-mesh-SKILL
+  url: https://artifacts.apis.io/tooloracle-io/skills/tooloracle-io-oraclenet-mesh-SKILL.md
 - name: Buy one compliance or safety verdict with x402 v2
   slug: tooloracle-io-pay-per-call-x402-v2
+  url: https://artifacts.apis.io/tooloracle-io/skills/tooloracle-io-pay-per-call-x402-v2.md
 slug: tooloracle-io
 tags:
 - Company

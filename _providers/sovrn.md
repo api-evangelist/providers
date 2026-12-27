@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 26
 apis:
 - description: Hosted, beta Model Context Protocol server exposing Sovrn Commerce affiliate data, campaigns and products to AI clients — twelve tools covering price search, link checking, product recommendations and
@@ -520,8 +522,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -544,18 +546,25 @@ skill_count: 7
 skills:
 - name: Build shoppable content with Sovrn product data
   slug: sovrn-build-shoppable-content
+  url: https://artifacts.apis.io/sovrn/skills/sovrn-build-shoppable-content.md
 - name: Monetize a destination URL with Sovrn Commerce
   slug: sovrn-monetize-a-destination-url
+  url: https://artifacts.apis.io/sovrn/skills/sovrn-monetize-a-destination-url.md
 - name: Price a click with Sovrn Commerce Bid Check
   slug: sovrn-price-a-click-with-bid-check
+  url: https://artifacts.apis.io/sovrn/skills/sovrn-price-a-click-with-bid-check.md
 - name: Pull Sovrn Ad Exchange performance data
   slug: sovrn-pull-advertising-performance
+  url: https://artifacts.apis.io/sovrn/skills/sovrn-pull-advertising-performance.md
 - name: Pull Sovrn Commerce performance data
   slug: sovrn-pull-commerce-performance
+  url: https://artifacts.apis.io/sovrn/skills/sovrn-pull-commerce-performance.md
 - name: read-the-docs
   slug: sovrn-read-the-docs
+  url: https://artifacts.apis.io/sovrn/skills/sovrn-read-the-docs.md
 - name: Sync your approved Sovrn merchants and rates
   slug: sovrn-sync-approved-merchants
+  url: https://artifacts.apis.io/sovrn/skills/sovrn-sync-approved-merchants.md
 slug: sovrn
 tags:
 - Company

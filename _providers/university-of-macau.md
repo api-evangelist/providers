@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: UMPASS, the university's single sign-on, is served by UM's own AD FS farm. It publishes federation metadata as application/samlmetadata+xml — 71 KB, signed, carrying both an IDPSSODescriptor and an SP
@@ -77,81 +79,170 @@ apis:
   baseurl_source: declared
   description: This data set includes online door access records.
   name: University of Macau Access Control Records API
+  phrasing_intents:
+  - id: access_control_records_get_all
+    intent: List door access control records
+    question: Who entered or exited a campus door on a given day?
+  phrasing_ops: 1
   slug: university-of-macau-access-control-records-api
 - baseURL: https://api.data.um.edu.mo
   baseurl_source: declared
   description: This data set includes the total number of available parking spaces for the car park according to the vehicle type or parking type.
   name: University of Macau Car Park Availability API
+  phrasing_intents:
+  - id: car_park_availability_get_all
+    intent: Get car park availability by vehicle type
+    question: How many parking spaces are available for cars versus motorcycles?
+  phrasing_ops: 1
   slug: university-of-macau-car-park-availability-api
 - baseURL: https://api.data.um.edu.mo
   baseurl_source: declared
   description: This data set includes the locations and availability status of computer room PCs at the University of Macau. It details the PC name, locations and availability.
   name: University of Macau Computer Room PC Status API
+  phrasing_intents:
+  - id: computer_room_pc_status_get_all
+    intent: Get computer room PC availability
+    question: Which computer lab PCs are currently free?
+  phrasing_ops: 1
   slug: university-of-macau-computer-room-pc-status-api
 - baseURL: https://api.data.um.edu.mo
   baseurl_source: declared
   description: This data set includes latest information of computer room locations and reservations records.
   name: University of Macau Computer Room Reservations API
+  phrasing_intents:
+  - id: computer_room_reservations_get_all
+    intent: List computer room reservations
+    question: Which computer rooms are reserved today?
+  phrasing_ops: 1
   slug: university-of-macau-computer-room-reservations-api
 - baseURL: https://api.data.um.edu.mo
   baseurl_source: declared
   description: This data set includes all course information of current academic year.
   name: University of Macau Course Catalog API
+  phrasing_intents:
+  - id: course_catalog_get_all
+    intent: Search the course catalog
+    question: What courses are offered this academic year?
+  phrasing_ops: 1
   slug: university-of-macau-course-catalog-api
 - baseURL: https://api.data.um.edu.mo
   baseurl_source: declared
   description: This data set includes courses and their corresponding sections. For each section, two JSON Array of objects detail the schedule and instructor arrangements.
   name: University of Macau Courses API
+  phrasing_intents:
+  - id: courses_get_all
+    intent: List all courses
+    question: What courses does UM offer across all years and semesters?
+  - id: courses_get_course_year_sem
+    intent: Get a course offering
+    question: How do I look up one course offering by course code, year and semester?
+  - id: courses_get_coursecode_year_sem_sectioncode
+    intent: Get a course section
+    question: How do I fetch one section of a course offering?
+  phrasing_ops: 3
   slug: university-of-macau-courses-api
 - baseURL: https://api.data.um.edu.mo
   baseurl_source: declared
   description: This data set includes events data of the University of Macau.
   name: University of Macau Events API
+  phrasing_intents:
+  - id: events_get_all
+    intent: List university events
+    question: What events are happening on campus this week?
+  phrasing_ops: 1
   slug: university-of-macau-events-api
 - baseURL: https://api.data.um.edu.mo
   baseurl_source: declared
   description: This data set includes news data published by the University of Macau.
   name: University of Macau News API
+  phrasing_intents:
+  - id: news_get_all
+    intent: List university news articles
+    question: What news has the university published recently?
+  phrasing_ops: 1
   slug: university-of-macau-news-api
 - baseURL: https://api.data.um.edu.mo
   baseurl_source: declared
   description: 'This data set includes current units and sub-units information of the University of Macau in three languages: Chinese, English and Portuguese.'
   name: University of Macau Organizational Units API
+  phrasing_intents:
+  - id: organizational_units_get_all
+    intent: List all organizational units
+    question: Which departments and sub-units make up the University of Macau?
+  - id: organizational_units_unitcode
+    intent: Get an organizational unit
+    question: What is the name and code of a specific department?
+  phrasing_ops: 2
   slug: university-of-macau-organizational-units-api
 - baseURL: https://api.data.um.edu.mo
   baseurl_source: declared
   description: This data set includes the date of the public holidays of the University of Macau.
   name: University of Macau Public Holidays API
+  phrasing_intents:
+  - id: public_holidays_get_all
+    intent: List public holidays
+    question: When are the public holidays at the University of Macau?
+  phrasing_ops: 1
   slug: university-of-macau-public-holidays-api
 - baseURL: https://api.data.um.edu.mo
   baseurl_source: declared
   description: This data set includes current information of bed spaces in residential college excluded PGH. No historical records, and bed name is pre-generated for the whole year ahead.
   name: University of Macau RC Hostel Bed Spaces API
+  phrasing_intents:
+  - id: rc_hostel_bed_spaces_get_all
+    intent: List residential college bed spaces
+    question: Which residential college rooms have beds available?
+  phrasing_ops: 1
   slug: university-of-macau-rc-hostel-bed-spaces-api
 - baseURL: https://api.data.um.edu.mo
   baseurl_source: declared
   description: This data set includes the bus arrival time records and station information.
   name: University of Macau Shuttle Bus Arrival Time API
+  phrasing_intents:
+  - id: shuttle_bus_arrival_time_get_all
+    intent: Get shuttle bus arrival times
+    question: When does the shuttle bus arrive at a specific station?
+  phrasing_ops: 1
   slug: university-of-macau-shuttle-bus-arrival-time-api
 - baseURL: https://api.data.um.edu.mo
   baseurl_source: declared
   description: This data set includes current sports facilities on the University of Macau campus.
   name: University of Macau Sports Facilities API
+  phrasing_intents:
+  - id: sport_complex_facilities_get_all
+    intent: List sports facilities on campus
+    question: Which indoor and outdoor sports facilities are available on campus?
+  phrasing_ops: 1
   slug: university-of-macau-sports-facilities-api
 - baseURL: https://api.data.um.edu.mo
   baseurl_source: declared
   description: This data set includes booking information about current sports facilities on the University of Macau campus.
   name: University of Macau Sports Facilities Booking API
+  phrasing_intents:
+  - id: sport_complex_facilities_booking_get_all
+    intent: List sports facility bookings
+    question: Which sports facilities on campus are booked for a given day?
+  phrasing_ops: 1
   slug: university-of-macau-sports-facilities-booking-api
 - baseURL: https://api.data.um.edu.mo
   baseurl_source: declared
   description: This data set includes information of job vacancy advertisement posted in Job Vacancy E-system for student.
   name: University of Macau Student Job Vacancies API
+  phrasing_intents:
+  - id: student_job_vacancies_get_all
+    intent: List student job vacancies
+    question: What student job vacancies are posted on campus?
+  phrasing_ops: 1
   slug: university-of-macau-student-job-vacancies-api
 - baseURL: https://api.data.um.edu.mo
   baseurl_source: declared
   description: This data set includes WiFi access logs from outdoor wireless access points.
   name: University of Macau Wifi Access Log API
+  phrasing_intents:
+  - id: wifi_access_log_get_all
+    intent: List outdoor WiFi access logs
+    question: Which devices connected to outdoor WiFi access points on campus?
+  phrasing_ops: 1
   slug: university-of-macau-wifi-access-log-api
 artifact_total: 32
 common:
@@ -419,7 +510,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 50.89
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 65.2
     catalog_earned_first_party: 16.0
     catalog_gap: 49.9
@@ -454,8 +545,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 24.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

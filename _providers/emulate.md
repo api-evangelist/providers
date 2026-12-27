@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Emulate website at emulatebio.com: the route index of the site''s content management system, catalogued as one site surface rather than as separate APIs.'
@@ -236,7 +238,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 31.9
     contract_governance: 4.5
@@ -244,7 +246,7 @@ score:
     developer_ergonomics: 29.7
     discoverability: 58.9
     operational_transparency: 4.8
-  previous_composite: 20.3
+  previous_composite: 20.6
   provenance:
     conformance: derived
     contracts:
@@ -260,8 +262,8 @@ score:
     regime: Health
     regime_id: health
     score: 16.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -281,8 +283,10 @@ skill_count: 2
 skills:
 - name: Find an Emulate Organ-Chip protocol or user guide
   slug: emulate-find-organ-chip-protocol
+  url: https://artifacts.apis.io/emulate/skills/emulate-find-organ-chip-protocol.md
 - name: Search the Emulate resource library and newsroom
   slug: emulate-search-resource-library
+  url: https://artifacts.apis.io/emulate/skills/emulate-search-resource-library.md
 slug: emulate
 tags:
 - Company

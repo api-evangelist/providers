@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -33,23 +33,89 @@ agent_readiness:
     model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-12-20'
-api_count: 0
-artifact_total: 2
+  score: 14.5
+  scored_at: '2026-12-26'
+api_count: 1
+apis:
+- description: mod_perl API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-21); not the provider's own document.
+  name: mod_perl API
+  slug: mod_perl-api
+artifact_total: 4
 common:
+- group: auth
+  href: https://artifacts.apis.io/mod_perl/well-known/mod_perl-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/mod_perl-www-security.txt
+- group: design
+  href: https://artifacts.apis.io/mod_perl/rules/mod_perl-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mod_perl-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mod_perl/vocabulary/mod_perl-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/mod_perl-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/mod_perl/conformance/mod_perl-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/mod_perl-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/mod_perl/well-known/mod_perl-apache-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/mod_perl-apache-security.txt
+- group: agent
+  href: https://artifacts.apis.io/mod_perl/well-known/mod_perl-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/mod_perl-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/mod_perl/hosts/mod_perl-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/mod_perl-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/mod_perl/vendors/mod_perl-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/mod_perl-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://perl.apache.org/help/index.html
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.apache.org/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.apache.org/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://privacy.apache.org/policies/privacy-policy-public.html
+- group: company
+  title: ''
+  type: Blog
+  url: https://security.apache.org/blog
 - group: auth
   href: https://artifacts.apis.io/mod_perl/security/mod_perl-vulnerability-disclosure.yml
   title: ''
@@ -72,59 +138,90 @@ common:
   title: ''
   type: Source Code
   url: https://github.com/Apache/mod_perl
+coverage:
+  checked: '2026-12-21'
+  detail: Documentation is public HTML but provides no machine‑readable OpenAPI, AsyncAPI, GraphQL, or other contract.
+  evidence:
+  - status: 200
+    url: https://perl.apache.org/docs/index.html
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2025-01-01'
-description: mod_perl is an Apache HTTP Server module that embeds a Perl interpreter into the Apache web server, enabling high-performance Perl-based web applications and CGI scripting.
+description: mod_perl is an Apache HTTP Server module that embeds a Perl interpreter directly into the Apache web server, allowing developers to write high‑performance Perl‑based web applications and CGI scripts. It provides a persistent Perl environment within the server process, reducing the overhead of starting a separate interpreter for each request and enabling tighter integration with Apache’s request handling. The project is maintained by the Apache Software Foundation and is released under the Apache License, offering an open‑source solution for extending Apache with Perl functionality.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/mod_perl.png
 layout: provider
 modified: '2026-04-28'
 name: mod_perl
 nav: Providers
 network: true
-overview: 'mod_perl is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Apache, Mod Perl, Perl, Web Server, and CGI.
+overview: 'mod_perl is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Apache, Mod Perl, Perl, Web Server, and CGI.
 
 
-  mod_perl''s developer surface includes documentation and 4 more developer resources.'
+  The mod_perl catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  mod_perl''s developer surface includes support, engineering blog, documentation, and 15 more developer resources.'
 random_paper: 10
+rules:
+- authorship: generated
+  effective_rule_count: 64
+  extends:
+  - spectral:oas
+  name: mod_perl API Rules
+  rule_count: 23
+  severity_counts:
+    error: 21
+    hint: 0
+    info: 1
+    warn: 1
+  slug: mod_perl-rules
 score:
-  band: minimal
-  composite: 7.7
+  band: emerging
+  composite: 22.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.08
+      contribution: 1.32
       facet: regulatory
       mean: 15.1
-      score: 15.6
+      score: 23.9
       weight: 0.15
-    base: 7.65
+    base: 20.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.72
+    uncapped: 22.1
   coverage:
-    artifact_dirs: 3
-    catalog_earned: 22.0
+    artifact_dirs: 14
+    catalog_earned: 37.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 93.0
+    catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 14.4
   facets:
-    access_clarity: 0.0
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 9.3
-    discoverability: 39.3
-    operational_transparency: 14.3
-  previous_composite: 7.2
-  provenance: null
+    access_clarity: 8.5
+    contract_governance: 22.0
+    contract_quality: 10.7
+    developer_ergonomics: 16.3
+    discoverability: 67.9
+    operational_transparency: 28.6
+  previous_composite: 7.7
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 23.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

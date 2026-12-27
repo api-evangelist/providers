@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -576,18 +578,18 @@ rules:
   slug: new-york-times-rules
 score:
   band: developing
-  composite: 41.9
+  composite: 42.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.43
+      contribution: 1.56
       facet: regulatory
       mean: 15.1
-      score: 24.6
+      score: 25.5
       weight: 0.15
     base: 40.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.93
+    uncapped: 42.06
   coverage:
     artifact_dirs: 33
     catalog_earned: 74.0
@@ -595,7 +597,7 @@ score:
     catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.2
   facets:
     access_clarity: 25.5
     contract_governance: 31.8
@@ -609,7 +611,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 41.6
+  previous_composite: 41.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -624,9 +626,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 25.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

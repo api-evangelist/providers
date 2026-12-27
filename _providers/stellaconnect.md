@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -64,31 +66,85 @@ apis:
   baseurl_source: declared
   description: The Coaching API from Stella Connect (Medallia Agent Connect) — 1 operation(s) for coaching.
   name: Stella Connect (Medallia Agent Connect) Coaching API
+  phrasing_intents:
+  - id: getV2CoachingSessions
+    intent: List 1:1 coaching sessions
+    question: Which 1:1 coaching sessions have I had?
+  phrasing_ops: 1
   slug: stellaconnect-coaching-api
 - baseURL: https://api.stellaconnect.net
   baseurl_source: declared
   description: The Data API from Stella Connect (Medallia Agent Connect) — 1 operation(s) for data.
   name: Stella Connect (Medallia Agent Connect) Data API
+  phrasing_intents:
+  - id: getV2Data
+    intent: List feedback interactions
+    question: How do I get feedback interactions from the v2 data endpoint?
+  phrasing_ops: 1
   slug: stellaconnect-data-api
 - baseURL: https://api.stellaconnect.net
   baseurl_source: declared
   description: The Employees API from Stella Connect (Medallia Agent Connect) — 5 operation(s) for employees.
   name: Stella Connect (Medallia Agent Connect) Employees API
+  phrasing_intents:
+  - id: putV2EmployeesByIdActivate
+    intent: Activate an employee
+    question: How do I activate an employee who was deactivated?
+  - id: getV2EmployeesById
+    intent: Get an employee
+    question: What role and team leader does a particular employee have?
+  - id: putV2EmployeesById
+    intent: Update an employee
+    question: How do I change an employee's role or team leader?
+  - id: getV2Employees
+    intent: List employees
+    question: Which employees are on a particular team leader?
+  - id: postV2Employees
+    intent: Create an employee
+    question: How do I add a new employee to the team?
+  - id: putV2EmployeesByIdDeactivate
+    intent: Deactivate an employee
+    question: How do I deactivate an employee?
+  - id: postV2EmployeesInvite
+    intent: Invite an employee
+    question: How do I invite a new employee by email?
+  phrasing_ops: 7
   slug: stellaconnect-employees-api
 - baseURL: https://api.stellaconnect.net
   baseurl_source: declared
   description: The Qa API from Stella Connect (Medallia Agent Connect) — 3 operation(s) for qa.
   name: Stella Connect (Medallia Agent Connect) Qa API
+  phrasing_intents:
+  - id: getV2Qa
+    intent: List QA reviews
+    question: What QA reviews have been completed this week?
+  - id: getV2QaAudits
+    intent: List QA audits
+    question: Which QA audits were completed last month?
+  - id: getV2QaCalibrations
+    intent: List QA calibrations
+    question: What QA calibrations have been completed?
+  phrasing_ops: 3
   slug: stellaconnect-qa-api
 - baseURL: https://api.stellaconnect.net
   baseurl_source: declared
   description: The Recoveries API from Stella Connect (Medallia Agent Connect) — 1 operation(s) for recoveries.
   name: Stella Connect (Medallia Agent Connect) Recoveries API
+  phrasing_intents:
+  - id: postV1Recoveries
+    intent: Request a service recovery for a customer interaction
+    question: How do I open a service recovery request for a customer interaction?
+  phrasing_ops: 1
   slug: stellaconnect-recoveries-api
 - baseURL: https://api.stellaconnect.net
   baseurl_source: declared
   description: The Requests API from Stella Connect (Medallia Agent Connect) — 1 operation(s) for requests.
   name: Stella Connect (Medallia Agent Connect) Requests API
+  phrasing_intents:
+  - id: createRequest
+    intent: Request feedback after an interaction
+    question: How do I ask a customer for feedback after a support call?
+  phrasing_ops: 1
   slug: stellaconnect-requests-api
 artifact_total: 19
 collections:
@@ -346,8 +402,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -366,8 +422,10 @@ skill_count: 2
 skills:
 - name: Incrementally export feedback, coaching, and QA data
   slug: stellaconnect-export-feedback-and-qa-data
+  url: https://artifacts.apis.io/stellaconnect/skills/stellaconnect-export-feedback-and-qa-data.md
 - name: Trigger a customer feedback survey from any system
   slug: stellaconnect-trigger-feedback-survey
+  url: https://artifacts.apis.io/stellaconnect/skills/stellaconnect-trigger-feedback-survey.md
 slug: stellaconnect
 tags:
 - Customer Service

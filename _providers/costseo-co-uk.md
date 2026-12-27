@@ -229,6 +229,7 @@ skill_count: 1
 skills:
 - name: submit-seo-enquiry
   slug: costseo-co-uk-submit-seo-enquiry
+  url: https://artifacts.apis.io/costseo-co-uk/skills/costseo-co-uk-submit-seo-enquiry.md
 slug: costseo-co-uk
 tags:
 - Company

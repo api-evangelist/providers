@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 5
 apis:
 - description: Read-only REST API for fetching reporting data across dimensions and metrics to analyze campaign performance. Write operations are deprecated; use the GraphQL API for write operations.
@@ -353,7 +355,7 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 91.5
     contract_governance: 18.2
@@ -361,7 +363,7 @@ score:
     developer_ergonomics: 71.5
     discoverability: 80.0
     operational_transparency: 33.3
-  previous_composite: 64.4
+  previous_composite: 64.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -372,8 +374,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 47.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -401,12 +403,16 @@ skill_count: 4
 skills:
 - name: Build StackAdapt audiences, pixels and event subscriptions
   slug: stackadapt-audiences-pixels-and-webhooks
+  url: https://artifacts.apis.io/stackadapt/skills/stackadapt-audiences-pixels-and-webhooks.md
 - name: Connect an agent to StackAdapt over MCP
   slug: stackadapt-connect-agent-via-mcp
+  url: https://artifacts.apis.io/stackadapt/skills/stackadapt-connect-agent-via-mcp.md
 - name: Launch and control a StackAdapt campaign
   slug: stackadapt-launch-and-control-a-campaign
+  url: https://artifacts.apis.io/stackadapt/skills/stackadapt-launch-and-control-a-campaign.md
 - name: Pull campaign performance from StackAdapt
   slug: stackadapt-pull-campaign-performance
+  url: https://artifacts.apis.io/stackadapt/skills/stackadapt-pull-campaign-performance.md
 slug: stackadapt
 tags:
 - Programmatic Advertising

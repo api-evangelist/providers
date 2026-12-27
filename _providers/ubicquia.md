@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://config.api.ubicquia.com/api/
@@ -307,7 +309,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
@@ -315,7 +317,7 @@ score:
     developer_ergonomics: 15.7
     discoverability: 73.2
     operational_transparency: 9.5
-  previous_composite: 42.6
+  previous_composite: 42.0
   provenance:
     conformance: first-party
     contracts:
@@ -331,8 +333,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 30.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -355,14 +357,19 @@ skill_count: 5
 skills:
 - name: Bulk-load device serial numbers from a production file
   slug: ubicquia-bulk-upload-serial-numbers
+  url: https://artifacts.apis.io/ubicquia/skills/ubicquia-bulk-upload-serial-numbers.md
 - name: Create a Ubicquia sales order and confirm it landed
   slug: ubicquia-create-sales-order
+  url: https://artifacts.apis.io/ubicquia/skills/ubicquia-create-sales-order.md
 - name: Manage the Ubicquia ICCID (cellular SIM) master inventory
   slug: ubicquia-manage-iccid-inventory
+  url: https://artifacts.apis.io/ubicquia/skills/ubicquia-manage-iccid-inventory.md
 - name: Load distribution transformer and coil files
   slug: ubicquia-upload-transformer-files
+  url: https://artifacts.apis.io/ubicquia/skills/ubicquia-upload-transformer-files.md
 - name: Verify a Ubicquia API key and discover the surface
   slug: ubicquia-verify-api-key
+  url: https://artifacts.apis.io/ubicquia/skills/ubicquia-verify-api-key.md
 slug: ubicquia
 tags:
 - Company

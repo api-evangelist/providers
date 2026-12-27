@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -65,16 +67,64 @@ apis:
   baseurl_source: declared
   description: CRUD operations on NoSQL collection documents
   name: Codehooks Documents API
+  phrasing_intents:
+  - id: listDocuments
+    intent: List documents in a collection
+    question: How do I find documents in a collection that match a query?
+  - id: createDocument
+    intent: Create a document in a collection
+    question: How do I add a new document to a collection?
+  - id: getDocument
+    intent: Get a document by ID
+    question: How do I fetch one document by its ID?
+  - id: replaceDocument
+    intent: Replace a document by ID
+    question: How do I overwrite an entire document with new data?
+  - id: updateDocument
+    intent: Patch a single record
+    question: How do I update one record by its id in a Codehooks collection?
+  - id: deleteDocument
+    intent: Delete a document by ID
+    question: How do I delete one document from a collection?
+  - id: updateDocumentsByQuery
+    intent: Patch several records matching a query
+    question: How do I update every record in a collection matching a query?
+  - id: deleteDocumentsByQuery
+    intent: Delete many documents matching a query
+    question: How do I delete all documents in a collection that match a condition?
+  phrasing_ops: 9
   slug: codehooks-documents-api
 - baseURL: https://{projectId}.api.codehooks.io/{space}
   baseurl_source: declared
   description: Fast key-value storage with optional TTL for caching and lookups
   name: Codehooks Key-Value Store API
+  phrasing_intents:
+  - id: getKeyValue
+    intent: Get a value by key
+    question: How do I read a value back from the key-value store by its key?
+  - id: setKeyValue
+    intent: Store a value under a key
+    question: How do I store a value in the key-value store with a time-to-live?
+  - id: deleteKeyValue
+    intent: Delete a key-value pair
+    question: How do I remove a key-value pair from the store?
+  - id: incrementKeyValue
+    intent: Increment a numeric value
+    question: How do I atomically increase a numeric value stored in the key-value store?
+  - id: decrementKeyValue
+    intent: Decrement a numeric value
+    question: How do I atomically reduce a numeric value in the key-value store?
+  phrasing_ops: 5
   slug: codehooks-key-value-store-api
 - baseURL: https://{projectId}.api.codehooks.io/{space}
   baseurl_source: declared
   description: Asynchronous job queue for worker processing
   name: Codehooks Queue API
+  phrasing_intents:
+  - id: enqueueJob
+    intent: Add a job to a queue topic
+    question: How do I push a job onto a queue topic for async processing?
+  phrasing_ops: 1
   slug: codehooks-queue-api
 artifact_total: 23
 asyncapis:
@@ -330,7 +380,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 46.24
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 62.5
     catalog_earned_first_party: 12.0
     catalog_gap: 52.5
@@ -358,8 +408,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -8,8 +8,8 @@
    "label": "Exemplar",
    "range": "66.6+",
    "blurb": "Reference-quality API operations across every facet.",
-   "count": 48,
-   "shown": 48,
+   "count": 49,
+   "shown": 49,
    "providers": [
     {
      "name": "Customer.io",
@@ -27,8 +27,8 @@
       "developer_ergonomics": 80.8,
       "access_clarity": 87.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Telecommunications",
@@ -70,7 +70,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 1
     },
@@ -90,8 +92,8 @@
       "developer_ergonomics": 93.0,
       "access_clarity": 85.1
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -133,9 +135,76 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "hosted",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 2
+    },
+    {
+     "name": "VOYGR",
+     "slug": "voygr",
+     "description": "VOYGR sells place data and phone calls to businesses as APIs for applications and AI agents. The Places API checks whether a business exists at an address and whether it is open or closed, and fills in details such as phone, website, opening hours, owners and custom research fields, one place at a time or as bulk jobs. VOYGR Prospecting, available as a web app and a remote MCP server, searches and counts US local businesses by city and category, saves them as lists and exports them to CSV. PlaceCall places phone calls to businesses with an AI voice agent and returns a structured outcome with a transcript. The REST APIs share one self-serve API key and one prepaid credit balance. VOYGR Tech, Inc. is a Y Combinator (Winter 2026) company based in San Francisco.",
+     "screenshot": "https://artifacts.apis.io/voygr/screenshots/voygr-2026-08-17T082827.png",
+     "score": 81.8,
+     "band": "exemplar",
+     "band_label": "Exemplar",
+     "facets": {
+      "discoverability": 75.0,
+      "contract_quality": 75.8,
+      "contract_governance": 22.0,
+      "operational_transparency": 71.4,
+      "developer_ergonomics": 79.1,
+      "access_clarity": 95.7
+     },
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "AI & Biometrics",
+      "regime_id": "ai_biometrics",
+      "score": 53.3,
+      "matched_via": "residual_tags"
+     },
+     "agent_score": 75.9,
+     "agent_band": "agent-native",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "documented",
+      "mcp_server": "verified",
+      "auth_clarity": "served",
+      "idempotency": "verified",
+      "error_semantics": "documented",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "verified",
+      "event_surface_described": "verified",
+      "agent_skills": "verified",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": true,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "paginated",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "served",
+      "oss_agent_tooling": "na",
+      "cli": "full",
+      "oss_license_coverage": "na",
+      "usage_api": true,
+      "mcp_registry_listing": "na",
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
+     },
+     "rank": 3
     },
     {
      "name": "RudderStack",
@@ -153,8 +222,8 @@
       "developer_ergonomics": 100.0,
       "access_clarity": 100.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -207,9 +276,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "hosted",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 3
+     "rank": 4
     },
     {
      "name": "OpenMercantil",
@@ -227,8 +298,8 @@
       "developer_ergonomics": 55.2,
       "access_clarity": 93.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
@@ -277,9 +348,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 4
+     "rank": 5
     },
     {
      "name": "Act-On",
@@ -297,8 +370,8 @@
       "developer_ergonomics": 64.5,
       "access_clarity": 70.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -347,9 +420,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 5
+     "rank": 6
     },
     {
      "name": "Boom Ai",
@@ -367,8 +442,8 @@
       "developer_ergonomics": 69.8,
       "access_clarity": 87.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Telecommunications",
@@ -410,9 +485,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 6
+     "rank": 7
     },
     {
      "name": "Hunter",
@@ -430,8 +507,8 @@
       "developer_ergonomics": 59.3,
       "access_clarity": 91.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -480,9 +557,11 @@
       "oss_license_coverage": "na",
       "usage_api": true,
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 7
+     "rank": 8
     },
     {
      "name": "lemlist",
@@ -500,8 +579,8 @@
       "developer_ergonomics": 79.1,
       "access_clarity": 89.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -550,9 +629,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "hosted",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 8
+     "rank": 9
     },
     {
      "name": "Wistia",
@@ -570,8 +651,8 @@
       "developer_ergonomics": 73.8,
       "access_clarity": 100.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -624,9 +705,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "hosted",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 9
+     "rank": 10
     },
     {
      "name": "Improvado",
@@ -644,8 +727,8 @@
       "developer_ergonomics": 69.8,
       "access_clarity": 93.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -702,9 +785,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "hosted",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 10
+     "rank": 11
     },
     {
      "name": "Zendesk Sell",
@@ -722,8 +807,8 @@
       "developer_ergonomics": 75.0,
       "access_clarity": 97.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -765,9 +850,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 11
+     "rank": 12
     },
     {
      "name": "Surfe",
@@ -785,8 +872,8 @@
       "developer_ergonomics": 62.2,
       "access_clarity": 100.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -835,9 +922,11 @@
       "oss_license_coverage": "na",
       "usage_api": true,
       "mcp_registry_listing": "listed",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 12
+     "rank": 13
     },
     {
      "name": "AlphaLoops FMCSA Carrier Data API",
@@ -855,8 +944,8 @@
       "developer_ergonomics": 73.8,
       "access_clarity": 100.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -898,9 +987,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 13
+     "rank": 14
     },
     {
      "name": "Lusha",
@@ -918,8 +1009,8 @@
       "developer_ergonomics": 62.2,
       "access_clarity": 85.1
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -934,7 +1025,7 @@
        }
       ]
      },
-     "agent_score": 61.1,
+     "agent_score": 61.0,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -968,9 +1059,11 @@
       "oss_license_coverage": "na",
       "usage_api": true,
       "mcp_registry_listing": "listed",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "partial"
      },
-     "rank": 14
+     "rank": 15
     },
     {
      "name": "LiveRamp",
@@ -988,8 +1081,8 @@
       "developer_ergonomics": 63.4,
       "access_clarity": 93.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1031,9 +1124,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 15
+     "rank": 16
     },
     {
      "name": "Treasure Data",
@@ -1051,8 +1146,8 @@
       "developer_ergonomics": 81.4,
       "access_clarity": 78.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1094,9 +1189,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 16
+     "rank": 17
     },
     {
      "name": "Unbounce",
@@ -1114,8 +1211,8 @@
       "developer_ergonomics": 69.8,
       "access_clarity": 97.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1157,9 +1254,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 17
+     "rank": 18
     },
     {
      "name": "Context.dev",
@@ -1177,8 +1276,8 @@
       "developer_ergonomics": 79.1,
       "access_clarity": 80.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1186,7 +1285,7 @@
       "score": 28.9,
       "matched_via": "fallback"
      },
-     "agent_score": 67.0,
+     "agent_score": 66.8,
      "agent_band": "agent-native",
      "agent_dims": {
       "spec_presence": true,
@@ -1219,10 +1318,12 @@
       "cli": "three_quarters",
       "oss_license_coverage": "na",
       "usage_api": true,
-      "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "mcp_registry_listing": "listed",
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 18
+     "rank": 19
     },
     {
      "name": "Unify",
@@ -1240,8 +1341,8 @@
       "developer_ergonomics": 69.8,
       "access_clarity": 89.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1283,9 +1384,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 19
+     "rank": 20
     },
     {
      "name": "Semrush",
@@ -1303,8 +1406,8 @@
       "developer_ergonomics": 58.7,
       "access_clarity": 100.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1353,9 +1456,11 @@
       "oss_license_coverage": "full",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 20
+     "rank": 21
     },
     {
      "name": "Snov.io",
@@ -1373,8 +1478,8 @@
       "developer_ergonomics": 64.5,
       "access_clarity": 97.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1423,9 +1528,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "hosted",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 21
+     "rank": 22
     },
     {
      "name": "RocketReach",
@@ -1443,8 +1550,8 @@
       "developer_ergonomics": 69.8,
       "access_clarity": 89.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1486,9 +1593,11 @@
       "oss_license_coverage": "most",
       "usage_api": "na",
       "mcp_registry_listing": "hosted",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 22
+     "rank": 23
     },
     {
      "name": "Poptin",
@@ -1506,8 +1615,8 @@
       "developer_ergonomics": 55.1,
       "access_clarity": 80.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1556,9 +1665,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 23
+     "rank": 24
     },
     {
      "name": "UserGems",
@@ -1576,8 +1687,8 @@
       "developer_ergonomics": 58.7,
       "access_clarity": 89.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1619,9 +1730,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 24
+     "rank": 25
     },
     {
      "name": "Lucidya",
@@ -1639,8 +1752,8 @@
       "developer_ergonomics": 64.5,
       "access_clarity": 89.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1689,9 +1802,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 25
+     "rank": 26
     },
     {
      "name": "Coresignal",
@@ -1709,8 +1824,8 @@
       "developer_ergonomics": 54.1,
       "access_clarity": 93.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1718,7 +1833,7 @@
       "score": 34.8,
       "matched_via": "fallback"
      },
-     "agent_score": 52.7,
+     "agent_score": 53.7,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -1733,7 +1848,7 @@
       "event_surface_described": "verified",
       "agent_skills": "documented",
       "well_known_catalog": false,
-      "consent_identity": false,
+      "consent_identity": "signal",
       "agent_card": false,
       "dry_run_mode": false,
       "delegated_identity": "served",
@@ -1752,9 +1867,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "hosted",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 26
+     "rank": 27
     },
     {
      "name": "Apollo.io",
@@ -1772,8 +1889,8 @@
       "developer_ergonomics": 69.8,
       "access_clarity": 87.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1815,9 +1932,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "hosted",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 27
+     "rank": 28
     },
     {
      "name": "Common Room",
@@ -1835,8 +1954,8 @@
       "developer_ergonomics": 66.9,
       "access_clarity": 97.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1878,9 +1997,11 @@
       "oss_license_coverage": "full",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 28
+     "rank": 29
     },
     {
      "name": "Wappalyzer",
@@ -1898,8 +2019,8 @@
       "developer_ergonomics": 57.6,
       "access_clarity": 80.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1941,9 +2062,11 @@
       "oss_license_coverage": "na",
       "usage_api": true,
       "mcp_registry_listing": "listed",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 29
+     "rank": 30
     },
     {
      "name": "6sense",
@@ -1961,8 +2084,8 @@
       "developer_ergonomics": 57.6,
       "access_clarity": 85.1
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2004,9 +2127,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 30
+     "rank": 31
     },
     {
      "name": "Hightouch",
@@ -2024,8 +2149,8 @@
       "developer_ergonomics": 76.2,
       "access_clarity": 78.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2082,9 +2207,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 31
+     "rank": 32
     },
     {
      "name": "Brand API (Brandfetch)",
@@ -2102,8 +2229,8 @@
       "developer_ergonomics": 69.8,
       "access_clarity": 87.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -2111,7 +2238,7 @@
       "score": 28.5,
       "matched_via": "tags"
      },
-     "agent_score": 56.2,
+     "agent_score": 56.8,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -2145,9 +2272,11 @@
       "oss_license_coverage": "full",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "full",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 32
+     "rank": 33
     },
     {
      "name": "Spade",
@@ -2165,8 +2294,8 @@
       "developer_ergonomics": 67.4,
       "access_clarity": 72.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -2215,9 +2344,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 33
+     "rank": 34
     },
     {
      "name": "Leadspace",
@@ -2235,8 +2366,8 @@
       "developer_ergonomics": 57.6,
       "access_clarity": 83.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2278,9 +2409,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 34
+     "rank": 35
     },
     {
      "name": "Instantly",
@@ -2298,8 +2431,8 @@
       "developer_ergonomics": 79.1,
       "access_clarity": 83.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2341,9 +2474,11 @@
       "oss_license_coverage": "full",
       "usage_api": "na",
       "mcp_registry_listing": "hosted",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 35
+     "rank": 36
     },
     {
      "name": "DeBounce",
@@ -2361,8 +2496,8 @@
       "developer_ergonomics": 67.0,
       "access_clarity": 78.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2404,9 +2539,11 @@
       "oss_license_coverage": "na",
       "usage_api": true,
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 36
+     "rank": 37
     },
     {
      "name": "Simon Data",
@@ -2424,8 +2561,8 @@
       "developer_ergonomics": 64.5,
       "access_clarity": 70.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2478,9 +2615,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 37
+     "rank": 38
     },
     {
      "name": "BlueConic",
@@ -2498,8 +2637,8 @@
       "developer_ergonomics": 76.7,
       "access_clarity": 48.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2541,9 +2680,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 38
+     "rank": 39
     },
     {
      "name": "People Data Labs",
@@ -2561,8 +2702,8 @@
       "developer_ergonomics": 79.1,
       "access_clarity": 75.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2604,9 +2745,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 39
+     "rank": 40
     },
     {
      "name": "SugarCRM",
@@ -2624,8 +2767,8 @@
       "developer_ergonomics": 79.1,
       "access_clarity": 100.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2678,9 +2821,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 40
+     "rank": 41
     },
     {
      "name": "The Companies API",
@@ -2698,8 +2843,8 @@
       "developer_ergonomics": 62.2,
       "access_clarity": 83.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2741,9 +2886,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 41
+     "rank": 42
     },
     {
      "name": "Clay",
@@ -2761,8 +2908,8 @@
       "developer_ergonomics": 72.1,
       "access_clarity": 70.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2804,9 +2951,11 @@
       "oss_license_coverage": "na",
       "usage_api": true,
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 42
+     "rank": 43
     },
     {
      "name": "Demandbase",
@@ -2824,8 +2973,8 @@
       "developer_ergonomics": 65.7,
       "access_clarity": 63.8
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2867,9 +3016,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 43
+     "rank": 44
     },
     {
      "name": "Bloomreach",
@@ -2887,8 +3038,8 @@
       "developer_ergonomics": 74.4,
       "access_clarity": 80.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2930,9 +3081,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 44
+     "rank": 45
     },
     {
      "name": "Ortto",
@@ -2950,8 +3103,8 @@
       "developer_ergonomics": 65.7,
       "access_clarity": 83.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Telecommunications",
@@ -3004,9 +3157,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 45
+     "rank": 46
     },
     {
      "name": "Heron",
@@ -3024,8 +3179,8 @@
       "developer_ergonomics": 76.7,
       "access_clarity": 55.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Insurance",
@@ -3078,9 +3233,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 46
+     "rank": 47
     },
     {
      "name": "MoEngage",
@@ -3098,8 +3255,8 @@
       "developer_ergonomics": 73.8,
       "access_clarity": 80.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Telecommunications",
@@ -3152,9 +3309,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 47
+     "rank": 48
     },
     {
      "name": "LinkedIn Marketing API",
@@ -3172,8 +3331,8 @@
       "developer_ergonomics": 69.2,
       "access_clarity": 51.1
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -3215,9 +3374,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 48
+     "rank": 49
     }
    ],
    "open": true
@@ -3246,8 +3407,8 @@
       "developer_ergonomics": 71.5,
       "access_clarity": 93.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -3304,9 +3465,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 49
+     "rank": 50
     },
     {
      "name": "FullEnrich",
@@ -3324,8 +3487,8 @@
       "developer_ergonomics": 43.0,
       "access_clarity": 87.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -3367,9 +3530,11 @@
       "oss_license_coverage": "na",
       "usage_api": true,
       "mcp_registry_listing": "hosted",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 50
+     "rank": 51
     },
     {
      "name": "Explorium",
@@ -3387,8 +3552,8 @@
       "developer_ergonomics": 69.8,
       "access_clarity": 85.1
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -3441,9 +3606,11 @@
       "oss_license_coverage": "full",
       "usage_api": true,
       "mcp_registry_listing": "listed",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 51
+     "rank": 52
     },
     {
      "name": "Blueshift",
@@ -3461,8 +3628,8 @@
       "developer_ergonomics": 68.0,
       "access_clarity": 80.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Telecommunications",
@@ -3519,9 +3686,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 52
+     "rank": 53
     },
     {
      "name": "CrossEngage",
@@ -3539,8 +3708,8 @@
       "developer_ergonomics": 69.2,
       "access_clarity": 89.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -3589,9 +3758,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 53
+     "rank": 54
     },
     {
      "name": "Seamless.AI",
@@ -3609,8 +3780,8 @@
       "developer_ergonomics": 64.0,
       "access_clarity": 93.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -3652,9 +3823,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 54
+     "rank": 55
     },
     {
      "name": "SAP Emarsys",
@@ -3672,8 +3845,8 @@
       "developer_ergonomics": 69.2,
       "access_clarity": 44.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Telecommunications",
@@ -3722,9 +3895,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 55
+     "rank": 56
     },
     {
      "name": "Koala",
@@ -3742,8 +3917,8 @@
       "developer_ergonomics": 54.1,
       "access_clarity": 86.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -3796,9 +3971,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 56
+     "rank": 57
     },
     {
      "name": "BuiltWith",
@@ -3816,8 +3993,8 @@
       "developer_ergonomics": 66.9,
       "access_clarity": 83.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -3859,9 +4036,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "hosted",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 57
+     "rank": 58
     },
     {
      "name": "Syft Data",
@@ -3879,8 +4058,8 @@
       "developer_ergonomics": 65.7,
       "access_clarity": 87.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -3933,9 +4112,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 58
+     "rank": 59
     },
     {
      "name": "Bluecore",
@@ -3953,8 +4134,8 @@
       "developer_ergonomics": 57.6,
       "access_clarity": 55.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Telecommunications",
@@ -3996,9 +4177,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 59
+     "rank": 60
     },
     {
      "name": "Playable",
@@ -4016,8 +4199,8 @@
       "developer_ergonomics": 71.5,
       "access_clarity": 80.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -4066,9 +4249,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 60
+     "rank": 61
     },
     {
      "name": "Enrich",
@@ -4086,8 +4271,8 @@
       "developer_ergonomics": 61.0,
       "access_clarity": 63.8
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -4129,9 +4314,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 61
+     "rank": 62
     },
     {
      "name": "Fundz",
@@ -4149,8 +4336,8 @@
       "developer_ergonomics": 71.5,
       "access_clarity": 76.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Securities & Market Data",
@@ -4192,9 +4379,11 @@
       "oss_license_coverage": "full",
       "usage_api": "na",
       "mcp_registry_listing": "listed",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 62
+     "rank": 63
     },
     {
      "name": "Salesforce Marketing Cloud Account Engagement (Pardot)",
@@ -4212,8 +4401,8 @@
       "developer_ergonomics": 76.2,
       "access_clarity": 93.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -4262,9 +4451,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 63
+     "rank": 64
     },
     {
      "name": "CB Insights",
@@ -4282,8 +4473,8 @@
       "developer_ergonomics": 57.6,
       "access_clarity": 74.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -4332,9 +4523,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 64
+     "rank": 65
     },
     {
      "name": "Sumble",
@@ -4352,8 +4545,8 @@
       "developer_ergonomics": 62.8,
       "access_clarity": 83.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -4402,9 +4595,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 65
+     "rank": 66
     },
     {
      "name": "RB2B",
@@ -4422,8 +4617,8 @@
       "developer_ergonomics": 66.9,
       "access_clarity": 100.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -4476,9 +4671,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 66
+     "rank": 67
     },
     {
      "name": "Facebook Lead Ads",
@@ -4496,8 +4693,8 @@
       "developer_ergonomics": 80.8,
       "access_clarity": 40.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -4539,9 +4736,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "listed",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 67
+     "rank": 68
     },
     {
      "name": "Crunchbase",
@@ -4559,8 +4758,8 @@
       "developer_ergonomics": 57.6,
       "access_clarity": 76.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -4602,9 +4801,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 68
+     "rank": 69
     },
     {
      "name": "Refuel",
@@ -4622,8 +4823,8 @@
       "developer_ergonomics": 69.2,
       "access_clarity": 74.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -4665,9 +4866,11 @@
       "oss_license_coverage": "na",
       "usage_api": true,
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 69
+     "rank": 70
     },
     {
      "name": "Dun & Bradstreet",
@@ -4685,8 +4888,8 @@
       "developer_ergonomics": 23.8,
       "access_clarity": 83.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -4728,9 +4931,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 70
+     "rank": 71
     },
     {
      "name": "Ntropy",
@@ -4748,8 +4953,8 @@
       "developer_ergonomics": 69.2,
       "access_clarity": 51.1
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Insurance",
@@ -4791,9 +4996,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 71
+     "rank": 72
     },
     {
      "name": "Warmly",
@@ -4811,8 +5018,8 @@
       "developer_ergonomics": 57.6,
       "access_clarity": 83.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -4865,9 +5072,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 72
+     "rank": 73
     },
     {
      "name": "Cordial",
@@ -4885,8 +5094,8 @@
       "developer_ergonomics": 76.7,
       "access_clarity": 59.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Telecommunications",
@@ -4939,9 +5148,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 73
+     "rank": 74
     },
     {
      "name": "RevenueBase",
@@ -4959,8 +5170,8 @@
       "developer_ergonomics": 69.8,
       "access_clarity": 75.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -5002,9 +5213,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "listed",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 74
+     "rank": 75
     },
     {
      "name": "Crossbeam",
@@ -5022,8 +5235,8 @@
       "developer_ergonomics": 74.4,
       "access_clarity": 74.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -5076,9 +5289,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 75
+     "rank": 76
     },
     {
      "name": "FullContact",
@@ -5096,8 +5311,8 @@
       "developer_ergonomics": 68.0,
       "access_clarity": 53.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -5150,9 +5365,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 76
+     "rank": 77
     },
     {
      "name": "LeadIQ",
@@ -5170,8 +5387,8 @@
       "developer_ergonomics": 57.6,
       "access_clarity": 83.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -5213,9 +5430,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 77
+     "rank": 78
     },
     {
      "name": "Wunderkind",
@@ -5233,8 +5452,8 @@
       "developer_ergonomics": 64.5,
       "access_clarity": 59.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Telecommunications",
@@ -5276,9 +5495,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 78
+     "rank": 79
     },
     {
      "name": "Clearbit (HubSpot Breeze Intelligence)",
@@ -5296,8 +5517,8 @@
       "developer_ergonomics": 51.2,
       "access_clarity": 83.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -5339,9 +5560,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 79
+     "rank": 80
     },
     {
      "name": "1lookup.dev",
@@ -5359,8 +5582,8 @@
       "developer_ergonomics": 43.6,
       "access_clarity": 68.1
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -5368,7 +5591,7 @@
       "score": 40.2,
       "matched_via": "fallback"
      },
-     "agent_score": 67.6,
+     "agent_score": 69.1,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -5383,7 +5606,7 @@
       "event_surface_described": "verified",
       "agent_skills": "verified",
       "well_known_catalog": true,
-      "consent_identity": false,
+      "consent_identity": "signal",
       "agent_card": "conformant",
       "dry_run_mode": false,
       "delegated_identity": "served",
@@ -5402,9 +5625,87 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "full",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 80
+     "rank": 81
+    },
+    {
+     "name": "MixRank",
+     "slug": "mixrank",
+     "description": "MixRank collects company, people, job posting, web technographic, mobile app and SDK, and developer data from public web sources and ships it to enterprise data teams with hourly updates. Its datasets cover 120M+ company profiles, 1.2B people profiles, 25M mobile apps with SDK install and uninstall history, and web technographics across 160M+ domains. The MixRank API is a JSON interface for company matching and enrichment, audience segments, email prospecting and validation, App Store and Google Play app, ranking, privacy label and SDK intelligence, and website technology lookups. Data is also delivered as flat files or directly into a warehouse such as Snowflake, BigQuery, Amazon Redshift or PostgreSQL. Customers use it for B2B data enrichment, investment intelligence, fraud prevention and identity resolution, mobile and SDK competitive intelligence, and candidate enrichment.",
+     "screenshot": "https://artifacts.apis.io/mixrank/screenshots/mixrank-2026-08-07T183827.png",
+     "score": 59.1,
+     "band": "strong",
+     "band_label": "Strong",
+     "facets": {
+      "discoverability": 83.9,
+      "contract_quality": 64.4,
+      "contract_governance": 35.6,
+      "operational_transparency": 35.7,
+      "developer_ergonomics": 57.6,
+      "access_clarity": 61.7
+     },
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 31.9,
+      "matched_via": "fallback",
+      "jurisdictions_satisfied": 2,
+      "jurisdictions": [
+       {
+        "standard": "gdpr",
+        "jurisdiction": "EU"
+       },
+       {
+        "standard": "ccpa",
+        "jurisdiction": "US"
+       }
+      ]
+     },
+     "agent_score": 37.5,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": "documented",
+      "error_semantics": "documented",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": true,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": false,
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": true,
+      "mcp_registry_listing": "na",
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
+     },
+     "rank": 82
     },
     {
      "name": "Zaius",
@@ -5422,8 +5723,8 @@
       "developer_ergonomics": 50.0,
       "access_clarity": 57.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -5484,9 +5785,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 81
+     "rank": 83
     },
     {
      "name": "Evercontact",
@@ -5504,8 +5807,8 @@
       "developer_ergonomics": 51.2,
       "access_clarity": 89.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -5554,9 +5857,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 82
+     "rank": 84
     },
     {
      "name": "Leadpages",
@@ -5574,8 +5879,8 @@
       "developer_ergonomics": 55.8,
       "access_clarity": 100.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -5617,9 +5922,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "hosted",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 83
+     "rank": 85
     },
     {
      "name": "Stotles",
@@ -5637,8 +5944,8 @@
       "developer_ergonomics": 48.3,
       "access_clarity": 85.1
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
@@ -5687,9 +5994,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 84
+     "rank": 86
     },
     {
      "name": "Crowd.dev",
@@ -5707,8 +6016,8 @@
       "developer_ergonomics": 71.5,
       "access_clarity": 48.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -5750,9 +6059,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 85
+     "rank": 87
     },
     {
      "name": "CustomerOS",
@@ -5770,8 +6081,8 @@
       "developer_ergonomics": 50.6,
       "access_clarity": 87.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -5813,9 +6124,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 86
+     "rank": 88
     },
     {
      "name": "Salesflare",
@@ -5833,8 +6146,8 @@
       "developer_ergonomics": 48.3,
       "access_clarity": 74.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -5876,9 +6189,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 87
+     "rank": 89
     },
     {
      "name": "Funnel",
@@ -5896,8 +6211,8 @@
       "developer_ergonomics": 48.3,
       "access_clarity": 92.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -5939,9 +6254,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 88
+     "rank": 90
     },
     {
      "name": "Clozd",
@@ -5959,8 +6276,8 @@
       "developer_ergonomics": 57.6,
       "access_clarity": 59.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -6009,72 +6326,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 89
-    },
-    {
-     "name": "VOYGR",
-     "slug": "voygr",
-     "description": "VOYGR provides real-world place intelligence for AI apps and agents, delivering continuous location and point-of-interest (POI) data validation and enrichment. Its Location Freshness Validation confirms historical existence and current operating status, detecting relocations, rebrands, and closures across multiple attributes with up to 99.62% validation precision and configurable decision thresholds. Its Location Data Enrichment populates and continuously enriches place records from web, social, authoritative, and other sources, spanning foundational attributes (address, contacts, web presence), operating data (hours, menus, prices), and fresh context (articles, reviews, news, events). Two APIs are public and self-serve. The Voygr Calls API (api.voygr.tech) places real outbound phone calls with an AI voice agent — submit a task, the agent dials, conducts the conversation, and returns a structured outcome with a full transcript — which is how VOYGR reaches the businesses that have a phone but no API. The Voygr Business Validation API (dev.voygr.tech) returns existence and open/closed status for a business name and address. Both authenticate with an X-API-Key header, share one prepaid credit balance, and issue keys self-serve by email. VOYGR is a Y Combinator (Winter 2026) and SNR.VC backed seed-stage company based in San Francisco, founded by Vlad Baskakov (CEO, ex-Google Maps) and Yarik Markov (CTO, ex-Google/Meta/Apple ML). Its maps API goes beyond the 10-15 standard attributes of existing mapping providers. The location-data products themselves remain demo-gated on voygr.tech, but the calling and validation APIs are documented, priced, and reachable without a sales conversation.",
-     "screenshot": "https://artifacts.apis.io/voygr/screenshots/voygr-2026-08-17T082827.png",
-     "score": 57.0,
-     "band": "strong",
-     "band_label": "Strong",
-     "facets": {
-      "discoverability": 75.0,
-      "contract_quality": 48.3,
-      "contract_governance": 18.2,
-      "operational_transparency": 33.3,
-      "developer_ergonomics": 79.1,
-      "access_clarity": 76.6
-     },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
-     "regulatory": {
-      "applies": true,
-      "regime": "AI & Biometrics",
-      "regime_id": "ai_biometrics",
-      "score": 20.9,
-      "matched_via": "residual_tags"
-     },
-     "agent_score": 60.1,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": false,
-      "reversibility_documented": "documented",
-      "mcp_server": "verified",
-      "auth_clarity": "served",
-      "idempotency": false,
-      "error_semantics": "verified",
-      "openapi_examples": "verified",
-      "rate_limit_signal": "documented",
-      "event_surface_described": false,
-      "agent_skills": "verified",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": "served",
-      "protected_resource_metadata": "verified",
-      "dynamic_client_registration": true,
-      "agentic_commerce": false,
-      "pagination_ratio": "partial",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "served",
-      "oss_agent_tooling": "na",
-      "cli": "three_quarters",
-      "oss_license_coverage": "na",
-      "usage_api": true,
-      "mcp_registry_listing": "na",
-      "model_metadata": "na"
-     },
-     "rank": 90
+     "rank": 91
     },
     {
      "name": "AutoLeadStar",
@@ -6092,8 +6348,8 @@
       "developer_ergonomics": 54.1,
       "access_clarity": 55.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -6142,9 +6398,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 91
+     "rank": 92
     },
     {
      "name": "Gojiberry AI",
@@ -6162,8 +6420,8 @@
       "developer_ergonomics": 45.9,
       "access_clarity": 55.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -6205,9 +6463,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "hosted",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 92
+     "rank": 93
     },
     {
      "name": "Starbridge",
@@ -6225,8 +6485,8 @@
       "developer_ergonomics": 53.5,
       "access_clarity": 55.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
@@ -6268,9 +6528,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 93
+     "rank": 94
     },
     {
      "name": "Windfall",
@@ -6288,8 +6550,8 @@
       "developer_ergonomics": 64.5,
       "access_clarity": 57.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -6338,9 +6600,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 94
+     "rank": 95
     },
     {
      "name": "Podium",
@@ -6358,8 +6622,8 @@
       "developer_ergonomics": 64.5,
       "access_clarity": 61.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Telecommunications",
@@ -6401,9 +6665,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 95
+     "rank": 96
     },
     {
      "name": "WebinarJam",
@@ -6421,8 +6687,8 @@
       "developer_ergonomics": 57.6,
       "access_clarity": 93.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -6464,9 +6730,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 96
+     "rank": 97
     },
     {
      "name": "The Hog",
@@ -6484,8 +6752,8 @@
       "developer_ergonomics": 69.8,
       "access_clarity": 68.1
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -6527,9 +6795,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 97
+     "rank": 98
     },
     {
      "name": "UpLead",
@@ -6547,8 +6817,8 @@
       "developer_ergonomics": 57.6,
       "access_clarity": 72.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -6590,9 +6860,11 @@
       "oss_license_coverage": "na",
       "usage_api": true,
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 98
+     "rank": 99
     },
     {
      "name": "Golden Recursion",
@@ -6610,8 +6882,8 @@
       "developer_ergonomics": 45.9,
       "access_clarity": 83.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -6653,9 +6925,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 99
+     "rank": 100
     },
     {
      "name": "FinGoal",
@@ -6673,8 +6947,8 @@
       "developer_ergonomics": 41.3,
       "access_clarity": 55.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -6723,9 +6997,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 100
+     "rank": 101
     },
     {
      "name": "Xiaoman (OKKI)",
@@ -6743,8 +7019,8 @@
       "developer_ergonomics": 79.5,
       "access_clarity": 76.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -6786,9 +7062,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 101
+     "rank": 102
     },
     {
      "name": "Clari",
@@ -6806,8 +7084,8 @@
       "developer_ergonomics": 47.1,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -6856,9 +7134,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 102
+     "rank": 103
     },
     {
      "name": "Enigma Analytics",
@@ -6876,8 +7156,8 @@
       "developer_ergonomics": 62.8,
       "access_clarity": 100.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -6919,9 +7199,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "listed",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 103
+     "rank": 104
     },
     {
      "name": "Harmonic.ai",
@@ -6939,8 +7221,8 @@
       "developer_ergonomics": 32.0,
       "access_clarity": 72.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -6982,9 +7264,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 104
+     "rank": 105
     },
     {
      "name": "Adverity",
@@ -7002,8 +7286,8 @@
       "developer_ergonomics": 60.5,
       "access_clarity": 51.1
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -7064,9 +7348,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 105
+     "rank": 106
     },
     {
      "name": "Digioh",
@@ -7084,8 +7370,8 @@
       "developer_ergonomics": 60.5,
       "access_clarity": 80.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -7138,9 +7424,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 106
+     "rank": 107
     }
    ],
    "open": true
@@ -7150,8 +7438,8 @@
    "label": "Developing",
    "range": "39.4 – 54.3",
    "blurb": "Real signal across most facets with visible, nameable gaps.",
-   "count": 60,
-   "shown": 60,
+   "count": 59,
+   "shown": 59,
    "providers": [
     {
      "name": "DinMo",
@@ -7169,8 +7457,8 @@
       "developer_ergonomics": 55.8,
       "access_clarity": 85.1
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -7212,9 +7500,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 107
+     "rank": 108
     },
     {
      "name": "Insider",
@@ -7232,8 +7522,8 @@
       "developer_ergonomics": 69.2,
       "access_clarity": 57.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Telecommunications",
@@ -7282,9 +7572,11 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
-     "rank": 108
+     "rank": 109
     },
     {
      "name": "TrustRadius",
@@ -7302,8 +7594,8 @@
       "developer_ergonomics": 65.7,
       "access_clarity": 53.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -7345,81 +7637,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
-     },
-     "rank": 109
-    },
-    {
-     "name": "MixRank",
-     "slug": "mixrank",
-     "description": "MixRank curates ultra-high-frequency technographic, firmographic, and people data for enterprise data teams, refreshed as often as hourly. Its datasets cover 45M+ company profiles, 800M+ employee/people profiles, 20M+ iOS and Android mobile apps with granular SDK-install intelligence, in-app purchases, app rankings and privacy labels, and web technographics across 80M+ websites. MixRank exposes these datasets through a JSON REST Data API (Enrich, Match, segment queries, email verification, mobile app & SDK intelligence, and web tags) as well as flat-file feeds and native cloud deliveries (PostgreSQL, Snowflake, Amazon Redshift, BigQuery). Customers use it for B2B data enrichment, investment intelligence, fraud prevention and identity resolution, mobile/SDK competitive intelligence, and candidate enrichment.",
-     "screenshot": "https://artifacts.apis.io/mixrank/screenshots/mixrank-2026-08-07T183827.png",
-     "score": 53.8,
-     "band": "developing",
-     "band_label": "Developing",
-     "facets": {
-      "discoverability": 73.2,
-      "contract_quality": 56.0,
-      "contract_governance": 31.8,
-      "operational_transparency": 35.7,
-      "developer_ergonomics": 55.2,
-      "access_clarity": 61.7
-     },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 24.4,
-      "matched_via": "fallback",
-      "jurisdictions_satisfied": 2,
-      "jurisdictions": [
-       {
-        "standard": "gdpr",
-        "jurisdiction": "EU"
-       },
-       {
-        "standard": "ccpa",
-        "jurisdiction": "US"
-       }
-      ]
-     },
-     "agent_score": 34.2,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": "verified",
-      "openapi_examples": "documented",
-      "rate_limit_signal": "documented",
-      "event_surface_described": "verified",
-      "agent_skills": "documented",
-      "well_known_catalog": false,
-      "consent_identity": "signal",
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na",
-      "oss_license_coverage": "na",
-      "usage_api": true,
-      "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 110
     },
@@ -7439,8 +7659,8 @@
       "developer_ergonomics": 69.2,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -7482,7 +7702,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 111
     },
@@ -7502,8 +7724,8 @@
       "developer_ergonomics": 62.2,
       "access_clarity": 87.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -7552,7 +7774,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 112
     },
@@ -7572,8 +7796,8 @@
       "developer_ergonomics": 27.9,
       "access_clarity": 89.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -7622,7 +7846,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "listed",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 113
     },
@@ -7642,8 +7868,8 @@
       "developer_ergonomics": 32.0,
       "access_clarity": 87.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -7685,7 +7911,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 114
     },
@@ -7705,8 +7933,8 @@
       "developer_ergonomics": 32.6,
       "access_clarity": 48.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -7763,7 +7991,9 @@
       "oss_license_coverage": "na",
       "usage_api": true,
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 115
     },
@@ -7783,8 +8013,8 @@
       "developer_ergonomics": 59.9,
       "access_clarity": 72.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -7826,7 +8056,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 116
     },
@@ -7846,8 +8078,8 @@
       "developer_ergonomics": 55.8,
       "access_clarity": 83.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -7889,7 +8121,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 117
     },
@@ -7909,8 +8143,8 @@
       "developer_ergonomics": 27.3,
       "access_clarity": 76.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Health",
@@ -7959,7 +8193,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 118
     },
@@ -7979,8 +8215,8 @@
       "developer_ergonomics": 64.5,
       "access_clarity": 76.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "AI & Biometrics",
@@ -8022,7 +8258,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 119
     },
@@ -8042,8 +8280,8 @@
       "developer_ergonomics": 55.8,
       "access_clarity": 83.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "AI & Biometrics",
@@ -8096,7 +8334,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 120
     },
@@ -8116,8 +8356,8 @@
       "developer_ergonomics": 64.5,
       "access_clarity": 78.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "AI & Biometrics",
@@ -8159,7 +8399,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 121
     },
@@ -8179,8 +8421,8 @@
       "developer_ergonomics": 69.2,
       "access_clarity": 48.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -8222,7 +8464,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 122
     },
@@ -8242,8 +8486,8 @@
       "developer_ergonomics": 50.6,
       "access_clarity": 53.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -8285,7 +8529,9 @@
       "oss_license_coverage": "na",
       "usage_api": true,
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 123
     },
@@ -8305,8 +8551,8 @@
       "developer_ergonomics": 62.2,
       "access_clarity": 80.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -8359,7 +8605,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 124
     },
@@ -8379,8 +8627,8 @@
       "developer_ergonomics": 53.5,
       "access_clarity": 38.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -8433,7 +8681,9 @@
       "oss_license_coverage": "full",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 125
     },
@@ -8453,8 +8703,8 @@
       "developer_ergonomics": 66.9,
       "access_clarity": 68.1
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -8496,7 +8746,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 126
     },
@@ -8516,8 +8768,8 @@
       "developer_ergonomics": 61.7,
       "access_clarity": 78.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -8559,7 +8811,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 127
     },
@@ -8579,8 +8833,8 @@
       "developer_ergonomics": 43.6,
       "access_clarity": 25.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -8622,7 +8876,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 128
     },
@@ -8642,8 +8898,8 @@
       "developer_ergonomics": 53.5,
       "access_clarity": 78.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -8685,7 +8941,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 129
     },
@@ -8705,8 +8963,8 @@
       "developer_ergonomics": 58.7,
       "access_clarity": 80.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -8755,7 +9013,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 130
     },
@@ -8775,8 +9035,8 @@
       "developer_ergonomics": 76.7,
       "access_clarity": 80.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -8818,7 +9078,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 131
     },
@@ -8838,8 +9100,8 @@
       "developer_ergonomics": 51.2,
       "access_clarity": 68.1
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -8847,7 +9109,7 @@
       "score": 37.8,
       "matched_via": "tags"
      },
-     "agent_score": 50.1,
+     "agent_score": 50.8,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -8881,7 +9143,9 @@
       "oss_license_coverage": "na",
       "usage_api": true,
       "mcp_registry_listing": "listed",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "full",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 132
     },
@@ -8901,8 +9165,8 @@
       "developer_ergonomics": 36.6,
       "access_clarity": 68.1
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Insurance",
@@ -8951,7 +9215,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 133
     },
@@ -8971,8 +9237,8 @@
       "developer_ergonomics": 72.1,
       "access_clarity": 41.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Telecommunications",
@@ -9029,7 +9295,9 @@
       "oss_license_coverage": "most",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 134
     },
@@ -9049,8 +9317,8 @@
       "developer_ergonomics": 20.3,
       "access_clarity": 93.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -9092,7 +9360,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 135
     },
@@ -9112,8 +9382,8 @@
       "developer_ergonomics": 36.6,
       "access_clarity": 80.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -9155,7 +9425,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 136
     },
@@ -9175,8 +9447,8 @@
       "developer_ergonomics": 47.7,
       "access_clarity": 50.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -9218,7 +9490,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 137
     },
@@ -9238,8 +9512,8 @@
       "developer_ergonomics": 62.8,
       "access_clarity": 48.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "AI & Biometrics",
@@ -9296,7 +9570,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 138
     },
@@ -9316,8 +9592,8 @@
       "developer_ergonomics": 57.6,
       "access_clarity": 38.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -9370,7 +9646,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 139
     },
@@ -9390,8 +9668,8 @@
       "developer_ergonomics": 37.2,
       "access_clarity": 87.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -9440,7 +9718,9 @@
       "oss_license_coverage": "full",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 140
     },
@@ -9460,8 +9740,8 @@
       "developer_ergonomics": 51.2,
       "access_clarity": 83.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -9503,7 +9783,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 141
     },
@@ -9523,8 +9805,8 @@
       "developer_ergonomics": 27.9,
       "access_clarity": 93.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -9573,7 +9855,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 142
     },
@@ -9593,8 +9877,8 @@
       "developer_ergonomics": 39.5,
       "access_clarity": 78.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -9636,7 +9920,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 143
     },
@@ -9656,8 +9942,8 @@
       "developer_ergonomics": 55.2,
       "access_clarity": 74.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -9699,7 +9985,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "listed",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 144
     },
@@ -9719,8 +10007,8 @@
       "developer_ergonomics": 29.7,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -9762,7 +10050,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 145
     },
@@ -9782,8 +10072,8 @@
       "developer_ergonomics": 29.7,
       "access_clarity": 48.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
@@ -9825,7 +10115,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 146
     },
@@ -9845,8 +10137,8 @@
       "developer_ergonomics": 21.5,
       "access_clarity": 83.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -9888,7 +10180,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 147
     },
@@ -9908,8 +10202,8 @@
       "developer_ergonomics": 52.9,
       "access_clarity": 46.8
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -9951,7 +10245,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 148
     },
@@ -9971,8 +10267,8 @@
       "developer_ergonomics": 39.5,
       "access_clarity": 76.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -10021,7 +10317,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 149
     },
@@ -10041,8 +10339,8 @@
       "developer_ergonomics": 48.8,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -10084,7 +10382,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 150
     },
@@ -10104,8 +10404,8 @@
       "developer_ergonomics": 64.5,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -10147,7 +10447,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 151
     },
@@ -10167,8 +10469,8 @@
       "developer_ergonomics": 55.8,
       "access_clarity": 36.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -10210,7 +10512,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 152
     },
@@ -10230,8 +10534,8 @@
       "developer_ergonomics": 48.3,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -10273,7 +10577,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 153
     },
@@ -10293,8 +10599,8 @@
       "developer_ergonomics": 57.6,
       "access_clarity": 89.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -10336,7 +10642,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 154
     },
@@ -10356,8 +10664,8 @@
       "developer_ergonomics": 63.4,
       "access_clarity": 76.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -10399,7 +10707,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 155
     },
@@ -10419,8 +10729,8 @@
       "developer_ergonomics": 39.5,
       "access_clarity": 53.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -10462,7 +10772,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 156
     },
@@ -10482,8 +10794,8 @@
       "developer_ergonomics": 58.7,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -10525,7 +10837,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 157
     },
@@ -10545,8 +10859,8 @@
       "developer_ergonomics": 49.4,
       "access_clarity": 61.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -10588,7 +10902,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 158
     },
@@ -10608,8 +10924,8 @@
       "developer_ergonomics": 45.9,
       "access_clarity": 40.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -10651,7 +10967,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 159
     },
@@ -10671,8 +10989,8 @@
       "developer_ergonomics": 48.8,
       "access_clarity": 80.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -10714,7 +11032,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 160
     },
@@ -10734,8 +11054,8 @@
       "developer_ergonomics": 39.0,
       "access_clarity": 36.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -10777,7 +11097,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 161
     },
@@ -10797,8 +11119,8 @@
       "developer_ergonomics": 58.1,
       "access_clarity": 57.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Health",
@@ -10851,7 +11173,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 162
     },
@@ -10871,8 +11195,8 @@
       "developer_ergonomics": 48.3,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "AI & Biometrics",
@@ -10914,7 +11238,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 163
     },
@@ -10934,8 +11260,8 @@
       "developer_ergonomics": 44.2,
       "access_clarity": 68.1
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "AI & Biometrics",
@@ -10988,7 +11314,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 164
     },
@@ -11008,8 +11336,8 @@
       "developer_ergonomics": 55.2,
       "access_clarity": 38.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Telecommunications",
@@ -11051,7 +11379,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 165
     },
@@ -11071,8 +11401,8 @@
       "developer_ergonomics": 55.8,
       "access_clarity": 36.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -11114,7 +11444,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 166
     }
@@ -11144,8 +11476,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 81.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -11187,7 +11519,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 167
     },
@@ -11207,8 +11541,8 @@
       "developer_ergonomics": 69.2,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -11250,7 +11584,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 168
     },
@@ -11270,8 +11606,8 @@
       "developer_ergonomics": 8.7,
       "access_clarity": 34.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -11324,7 +11660,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 169
     },
@@ -11344,8 +11682,8 @@
       "developer_ergonomics": 27.3,
       "access_clarity": 17.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
@@ -11387,7 +11725,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 170
     },
@@ -11407,8 +11747,8 @@
       "developer_ergonomics": 18.6,
       "access_clarity": 74.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "AI & Biometrics",
@@ -11450,7 +11790,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 171
     },
@@ -11459,7 +11801,7 @@
      "slug": "evertune",
      "description": "Evertune is a Generative Engine Optimization (GEO) and AI brand-intelligence platform that helps brands, marketers, and agencies understand, measure, and influence how they appear in AI-driven recommendations. As discovery shifts from traditional search engines to conversational answer engines like ChatGPT, Claude, Gemini, and Perplexity, Evertune tracks brand visibility and sentiment across 10+ AI models, analyzes how large language models describe a brand versus its competitors, and delivers prescriptive message and content briefs to improve that positioning. The platform combines large-scale prompt testing (100,000+ prompt responses per report via direct base-model API access), the EverPanel consumer panel, daily consumer-app data, an AI Brand Index and AI Brand Score, content activation, and AI advertising. Founded in 2024 by operators who helped scale The Trade Desk, Evertune is backed by Felicis and serves customers including Roku, WPP, athenahealth, and HexClad. Evertune is a data consumer of the major model APIs; it does not currently publish a first-party developer API, SDK, or OpenAPI.",
      "screenshot": "https://artifacts.apis.io/evertune/screenshots/evertune-2026-07-25T213740.png",
-     "score": 36.8,
+     "score": 36.9,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -11470,13 +11812,13 @@
       "developer_ergonomics": 55.8,
       "access_clarity": 76.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 28.1,
+      "score": 28.9,
       "matched_via": "fallback"
      },
      "agent_score": 4.9,
@@ -11513,7 +11855,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 172
     },
@@ -11533,8 +11877,8 @@
       "developer_ergonomics": 29.7,
       "access_clarity": 55.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -11576,7 +11920,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 173
     },
@@ -11596,8 +11942,8 @@
       "developer_ergonomics": 39.5,
       "access_clarity": 72.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -11646,7 +11992,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 174
     },
@@ -11666,8 +12014,8 @@
       "developer_ergonomics": 62.8,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -11709,7 +12057,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 175
     },
@@ -11729,8 +12079,8 @@
       "developer_ergonomics": 40.1,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
@@ -11738,7 +12088,7 @@
       "score": 14.6,
       "matched_via": "tags"
      },
-     "agent_score": 40.5,
+     "agent_score": 41.4,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -11772,7 +12122,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "full",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 176
     },
@@ -11792,8 +12144,8 @@
       "developer_ergonomics": 34.3,
       "access_clarity": 40.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -11846,7 +12198,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 177
     },
@@ -11866,8 +12220,8 @@
       "developer_ergonomics": 36.6,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "AI & Biometrics",
@@ -11909,7 +12263,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 178
     },
@@ -11929,8 +12285,8 @@
       "developer_ergonomics": 48.8,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -11972,7 +12328,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 179
     },
@@ -11992,8 +12350,8 @@
       "developer_ergonomics": 18.6,
       "access_clarity": 48.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -12035,7 +12393,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 180
     },
@@ -12055,8 +12415,8 @@
       "developer_ergonomics": 29.7,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -12098,7 +12458,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 181
     },
@@ -12118,8 +12480,8 @@
       "developer_ergonomics": 25.0,
       "access_clarity": 10.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
@@ -12161,7 +12523,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 182
     },
@@ -12181,8 +12545,8 @@
       "developer_ergonomics": 14.0,
       "access_clarity": 57.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -12239,7 +12603,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 183
     },
@@ -12259,8 +12625,8 @@
       "developer_ergonomics": 30.2,
       "access_clarity": 63.8
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -12309,7 +12675,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 184
     },
@@ -12329,8 +12697,8 @@
       "developer_ergonomics": 27.3,
       "access_clarity": 40.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Telecommunications",
@@ -12372,7 +12740,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 185
     },
@@ -12392,8 +12762,8 @@
       "developer_ergonomics": 30.2,
       "access_clarity": 44.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
@@ -12435,7 +12805,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 186
     },
@@ -12455,8 +12827,8 @@
       "developer_ergonomics": 16.3,
       "access_clarity": 78.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -12498,7 +12870,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 187
     },
@@ -12518,8 +12892,8 @@
       "developer_ergonomics": 10.5,
       "access_clarity": 46.8
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -12576,7 +12950,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 188
     },
@@ -12596,8 +12972,8 @@
       "developer_ergonomics": 25.6,
       "access_clarity": 40.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -12639,7 +13015,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 189
     }
@@ -12669,8 +13047,8 @@
       "developer_ergonomics": 27.9,
       "access_clarity": 53.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -12712,7 +13090,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 190
     },
@@ -12732,8 +13112,8 @@
       "developer_ergonomics": 53.5,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Telecommunications",
@@ -12775,7 +13155,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 191
     },
@@ -12795,8 +13177,8 @@
       "developer_ergonomics": 34.9,
       "access_clarity": 48.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -12838,7 +13220,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 192
     },
@@ -12858,8 +13242,8 @@
       "developer_ergonomics": 16.3,
       "access_clarity": 57.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -12901,7 +13285,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 193
     },
@@ -12921,8 +13307,8 @@
       "developer_ergonomics": 25.6,
       "access_clarity": 40.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -12971,7 +13357,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 194
     },
@@ -12991,8 +13379,8 @@
       "developer_ergonomics": 16.3,
       "access_clarity": 68.1
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -13034,7 +13422,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 195
     },
@@ -13053,8 +13443,8 @@
       "developer_ergonomics": 32.6,
       "access_clarity": 17.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -13096,7 +13486,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 196
     },
@@ -13116,8 +13508,8 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 74.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -13159,7 +13551,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 197
     },
@@ -13179,8 +13573,8 @@
       "developer_ergonomics": 16.3,
       "access_clarity": 72.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -13222,7 +13616,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 198
     },
@@ -13242,8 +13638,8 @@
       "developer_ergonomics": 14.0,
       "access_clarity": 80.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -13285,7 +13681,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 199
     },
@@ -13305,8 +13703,8 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 74.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -13348,7 +13746,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 200
     },
@@ -13368,8 +13768,8 @@
       "developer_ergonomics": 2.3,
       "access_clarity": 74.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -13411,7 +13811,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 201
     },
@@ -13431,8 +13833,8 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 44.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -13485,7 +13887,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 202
     },
@@ -13505,13 +13909,13 @@
       "developer_ergonomics": 2.3,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 18.4,
+      "score": 19.0,
       "matched_via": "fallback"
      },
      "agent_score": 3.1,
@@ -13548,7 +13952,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 203
     },
@@ -13568,8 +13974,8 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 34.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Health",
@@ -13611,7 +14017,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 204
     },
@@ -13631,8 +14039,8 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 44.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -13674,7 +14082,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 205
     },
@@ -13694,8 +14104,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 40.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -13744,7 +14154,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 206
     },
@@ -13764,8 +14176,8 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
@@ -13807,7 +14219,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 207
     },
@@ -13827,8 +14241,8 @@
       "developer_ergonomics": 44.2,
       "access_clarity": 5.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -13870,7 +14284,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 208
     },
@@ -13890,8 +14306,8 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Employment & Payroll",
@@ -13944,7 +14360,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 209
     },
@@ -13964,8 +14382,8 @@
       "developer_ergonomics": 16.3,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -14007,7 +14425,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 210
     },
@@ -14027,8 +14447,8 @@
       "developer_ergonomics": 18.6,
       "access_clarity": 19.1
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -14070,7 +14490,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 211
     },
@@ -14090,8 +14512,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 51.1
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -14133,7 +14555,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 212
     },
@@ -14153,8 +14577,8 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -14196,7 +14620,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 213
     },
@@ -14216,8 +14642,8 @@
       "developer_ergonomics": 14.0,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -14259,7 +14685,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 214
     },
@@ -14279,8 +14707,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "AI & Biometrics",
@@ -14322,7 +14750,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 215
     },
@@ -14342,8 +14772,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -14385,7 +14815,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 216
     },
@@ -14405,8 +14837,8 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -14448,7 +14880,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 217
     }
@@ -14478,8 +14912,8 @@
       "developer_ergonomics": 2.3,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "AI & Biometrics",
@@ -14487,7 +14921,7 @@
       "score": 9.6,
       "matched_via": "residual_tags"
      },
-     "agent_score": 25.7,
+     "agent_score": 26.8,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": false,
@@ -14502,7 +14936,7 @@
       "event_surface_described": false,
       "agent_skills": false,
       "well_known_catalog": true,
-      "consent_identity": false,
+      "consent_identity": "signal",
       "agent_card": false,
       "dry_run_mode": false,
       "delegated_identity": "served",
@@ -14521,7 +14955,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 218
     },
@@ -14541,8 +14977,8 @@
       "developer_ergonomics": 2.3,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -14584,7 +15020,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 219
     },
@@ -14604,8 +15042,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 25.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -14647,7 +15085,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 220
     },
@@ -14667,8 +15107,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -14710,7 +15150,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 221
     },
@@ -14730,8 +15172,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -14773,7 +15215,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 222
     },
@@ -14793,8 +15237,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -14836,7 +15280,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 223
     },
@@ -14855,8 +15301,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Health",
@@ -14898,7 +15344,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "rank": 224
     }

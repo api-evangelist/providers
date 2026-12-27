@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,20 +48,32 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: agent
+  href: https://artifacts.apis.io/loksuvidhafinance/llms/loksuvidhafinance-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/loksuvidhafinance-llms.txt
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://loksuvidha.com/terms-and-conditions
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://loksuvidha.com/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://loksuvidha.com/category/news/
 - group: other
   href: https://artifacts.apis.io/loksuvidhafinance/hosts/loksuvidhafinance-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/loksuvidhafinance-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/loksuvidhafinance/vendors/loksuvidhafinance-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/loksuvidhafinance-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/loksuvidhafinance/security/loksuvidhafinance-domain-security.yml
   title: ''
@@ -78,41 +92,42 @@ coverage:
   state: none
 created: '2026-12-06'
 description: Loksuvidhafinance is a financial services company identified in the API Evangelist secondary‑market harvest. The stub entry provides a placeholder for future enrichment as more public information about the company, its products, and its APIs becomes available.
+image: https://loksuvidha.com/wp-content/uploads/2022/12/E-riksha-Finance.png
 layout: provider
 modified: '2026-12-06'
 name: Loksuvidhafinance
 nav: Providers
 network: true
-overview: Loksuvidhafinance is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Lending, Financial Services, and Company.
+overview: Loksuvidhafinance is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Lending, Financial Services, Company, and E‑Rickshaw Finance.
 random_paper: 6
 score:
   band: minimal
-  composite: 1.6
+  composite: 8.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.93
+      contribution: -0.99
       facet: regulatory
       mean: 15.1
-      score: 2.2
+      score: 8.5
       weight: 0.15
-    base: 3.57
+    base: 9.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 1.64
+    uncapped: 8.12
   coverage:
-    artifact_dirs: 5
-    catalog_earned: 20.0
+    artifact_dirs: 8
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 95.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 5.9
   facets:
-    access_clarity: 0.0
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 35.7
+    discoverability: 57.1
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -120,17 +135,17 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 1.3
+  previous_composite: 2.2
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 2.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 8.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -147,5 +162,9 @@ tags:
 - Lending
 - Financial Services
 - Company
+- E‑Rickshaw Finance
+- Vehicle Financing
+- Fintech
+- Loans
 website: https://loksuvidha.com
 ---

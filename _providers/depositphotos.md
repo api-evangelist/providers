@@ -15,19 +15,19 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: signal
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.5
-  scored_at: '2026-12-20'
+  score: 35.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -72,12 +74,70 @@ apis:
   description: The Authentication API from Depositphotos — 1 operation(s) for authentication.
   name: Depositphotos Authentication API
   slug: depositphotos-authentication-api
-artifact_total: 18
+artifact_total: 21
 collections:
 - collection_type: open
   name: Depositphotos Enterprise Authentication API
   slug: open-depositphotos-authentication-api
 common:
+- group: design
+  href: https://artifacts.apis.io/depositphotos/rules/depositphotos-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/depositphotos-rules.yml
+- group: design
+  href: https://artifacts.apis.io/depositphotos/rules/depositphotos-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/depositphotos-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/depositphotos/json-ld/depositphotos-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/depositphotos-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/depositphotos/vocabulary/depositphotos-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/depositphotos-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/depositphotos/data-model/depositphotos-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/depositphotos-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/depositphotos/conformance/depositphotos-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/depositphotos-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/depositphotos/llms/depositphotos-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/depositphotos-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/depositphotos/well-known/depositphotos-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/depositphotos-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/depositphotos/hosts/depositphotos-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/depositphotos-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/depositphotos/integrations/depositphotos-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/depositphotos-integration-edges.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://depositphotos.com/signup.html?backURL=%2F
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://depositphotos.com/privacy-policy.html
 - group: agent
   href: https://artifacts.apis.io/depositphotos/agentic-access/depositphotos-agentic-access.yml
   title: ''
@@ -140,6 +200,14 @@ common:
   title: ''
   type: FinOps
   url: finops/depositphotos-finops.yml
+coverage:
+  checked: '2026-12-22'
+  detail: No OpenAPI or other machine-readable contract found at standard endpoints.
+  evidence:
+  - status: 404
+    url: https://api.depositphotos.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-06-13'
 description: Depositphotos is a stock photo, vector, and video marketplace offering a REST API for searching and downloading images, managing subscriptions, lightboxes, and contributor portfolios. The API supports Partner and Reseller programs, an Enterprise solution with advanced licensing and invoicing, and an AI Suite for generative image creation and graphic editing. All API calls use HTTP GET/POST requests with JSON responses and session-based authentication.
 examples:
@@ -165,6 +233,9 @@ json_schemas:
 - name: APIResponse
   property_count: 6
   slug: api-response
+- name: BaseResponse
+  property_count: 3
+  slug: depositphotos-base-response
 - name: MediaItem
   property_count: 22
   slug: media-item
@@ -172,6 +243,10 @@ json_schemas:
   property_count: 25
   slug: search-request
 jsonld:
+- class_count: 1
+  name: Depositphotos Context
+  property_count: 3
+  slug: depositphotos-context
 - class_count: 0
   name: Depositphotos Context
   property_count: 0
@@ -184,10 +259,10 @@ network: true
 overview: 'Depositphotos publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Authentication API, and 2 more. Tagged areas include Stock Photos, Image, Video, Vectors, and Media.
 
 
-  The Depositphotos catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Depositphotos catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Depositphotos'' developer surface includes authentication, documentation, engineering blog, pricing, and 10 more developer resources.'
+  Depositphotos'' developer surface includes signup flow, authentication, documentation, engineering blog, pricing, and 21 more developer resources.'
 plans:
 - name: Depositphotos Plans Pricing
   plan_count: 6
@@ -209,16 +284,28 @@ rules:
     info: 1
     warn: 4
   slug: depositphotos-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 90
+  extends:
+  - spectral:oas
+  name: Depositphotos API Rules
+  rule_count: 49
+  severity_counts:
+    error: 47
+    hint: 0
+    info: 1
+    warn: 1
+  slug: depositphotos-rules
 score:
   band: thin
-  composite: 32.3
+  composite: 39.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.94
+      contribution: -0.43
       facet: regulatory
       mean: 17.9
-      score: 11.6
+      score: 15.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -226,41 +313,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.97
+    base: 40.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.32
+    uncapped: 39.11
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 51.3
+    artifact_dirs: 29
+    catalog_earned: 59.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 63.8
+    catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 6.8
   facets:
-    access_clarity: 14.9
-    contract_governance: 9.8
-    contract_quality: 57.7
+    access_clarity: 34.0
+    contract_governance: 22.0
+    contract_quality: 61.7
     developer_ergonomics: 23.3
     discoverability: 73.2
     operational_transparency: 26.2
-  previous_composite: 31.4
+  previous_composite: 32.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 11.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 15.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

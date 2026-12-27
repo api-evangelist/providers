@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,31 +48,41 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/bibnmltd/hosts/bibnmltd-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/bibnmltd-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bibnmltd/vendors/bibnmltd-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/bibnmltd-vendors.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://equityzen.com/company/bibnmltd
 - group: auth
   href: https://artifacts.apis.io/bibnmltd/security/bibnmltd-domain-security.yml
   title: ''
   type: DomainSecurity
   url: security/bibnmltd-domain-security.yml
-- group: company
-  title: ''
-  type: Website
-  url: https://equityzen.com/company/bibnmltd
 created: '2026-09-28'
-description: Bibnmltd is a stub entry in the API Evangelist catalog, initially added from a secondary‑market harvest. The company currently lacks publicly available API documentation or a dedicated website, and its profile serves as a placeholder for future enrichment when more information becomes available. This entry records basic metadata and maintains contact information for the maintainers, awaiting further discovery of APIs, documentation, or official online presence.
+description: Bibnmltd is a company that appears in secondary‑market data sources but currently has no publicly available website, API documentation, or identifiable online presence. The existing catalog entry serves as a placeholder pending future discovery of official resources. No concrete information about products, services, or technical interfaces is available at this time, and the entry maintains basic metadata and maintainer contacts for potential updates when reliable sources emerge.
 layout: provider
 modified: '2026-09-28'
 name: Bibnmltd
 nav: Providers
 network: true
-overview: Bibnmltd is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Finance, Investment, and Marketplace.
+overview: Bibnmltd is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Finance, Investment, Marketplace, and Data.
 random_paper: 4
 score:
   band: minimal
-  composite: 1.6
+  composite: 2.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -79,23 +91,23 @@ score:
       mean: 15.1
       score: 2.2
       weight: 0.15
-    base: 3.57
+    base: 4.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 1.64
+    uncapped: 2.53
   coverage:
-    artifact_dirs: 2
-    catalog_earned: 20.0
+    artifact_dirs: 5
+    catalog_earned: 25.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 95.0
+    catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.9
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 35.7
+    discoverability: 44.6
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -103,7 +115,7 @@ score:
     reasons:
     - owner: catalog
       reason: venue_as_website
-  previous_composite: 1.3
+  previous_composite: 1.6
   provenance: null
   regulatory:
     applies: true
@@ -111,8 +123,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 2.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -130,5 +142,6 @@ tags:
 - Finance
 - Investment
 - Marketplace
+- Data
 website: https://equityzen.com/company/bibnmltd
 ---

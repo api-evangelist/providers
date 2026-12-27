@@ -44,16 +44,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 68.8
-  scored_at: '2026-12-20'
+  score: 69.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 1
@@ -516,8 +518,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

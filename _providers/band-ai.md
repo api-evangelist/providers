@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 50.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 0
@@ -981,14 +983,14 @@ rules:
   slug: band-ai-rules
 score:
   band: exemplar
-  composite: 68.4
+  composite: 68.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.28
+      contribution: 1.35
       facet: regulatory
       mean: 15.1
-      score: 23.6
+      score: 24.1
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -998,7 +1000,7 @@ score:
       weight: 0.1
     base: 66.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.41
+    uncapped: 68.49
   coverage:
     artifact_dirs: 47
     catalog_earned: 77.8
@@ -1014,7 +1016,7 @@ score:
     developer_ergonomics: 79.5
     discoverability: 85.7
     operational_transparency: 47.6
-  previous_composite: 68.3
+  previous_composite: 68.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1030,9 +1032,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 24.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1051,10 +1053,13 @@ skill_count: 3
 skills:
 - name: run-the-band-agent-message-loop
   slug: band-ai-agent-message-loop
+  url: https://artifacts.apis.io/band-ai/skills/band-ai-agent-message-loop.md
 - name: create-a-chat-room-and-collaborate
   slug: band-ai-create-room-and-collaborate
+  url: https://artifacts.apis.io/band-ai/skills/band-ai-create-room-and-collaborate.md
 - name: register-an-agent-and-discover-peers
   slug: band-ai-register-and-discover
+  url: https://artifacts.apis.io/band-ai/skills/band-ai-register-and-discover.md
 slug: band-ai
 tags:
 - Company

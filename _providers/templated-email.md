@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 2
@@ -330,7 +332,7 @@ score:
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 44.7
     contract_governance: 22.0
@@ -338,7 +340,7 @@ score:
     developer_ergonomics: 52.9
     discoverability: 73.2
     operational_transparency: 42.9
-  previous_composite: 53.8
+  previous_composite: 54.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -355,8 +357,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -374,16 +376,22 @@ skill_count: 6
 skills:
 - name: templated-email-brand-kit-management
   slug: templated-email-brand-kit-management
+  url: https://artifacts.apis.io/templated-email/skills/templated-email-brand-kit-management.md
 - name: templated-email-create-and-retrieve-template
   slug: templated-email-create-and-retrieve-template
+  url: https://artifacts.apis.io/templated-email/skills/templated-email-create-and-retrieve-template.md
 - name: templated-email-manage-member-role
   slug: templated-email-manage-member-role
+  url: https://artifacts.apis.io/templated-email/skills/templated-email-manage-member-role.md
 - name: templated-email-push-template
   slug: templated-email-push-template
+  url: https://artifacts.apis.io/templated-email/skills/templated-email-push-template.md
 - name: templated-email-sub-accounts-create-and-list
   slug: templated-email-sub-accounts-create-and-list
+  url: https://artifacts.apis.io/templated-email/skills/templated-email-sub-accounts-create-and-list.md
 - name: templated-email-sub-accounts-management
   slug: templated-email-sub-accounts-management
+  url: https://artifacts.apis.io/templated-email/skills/templated-email-sub-accounts-management.md
 slug: templated-email
 tags:
 - Email

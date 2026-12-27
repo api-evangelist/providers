@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The Klutch Public API is a GraphQL API for the Klutch programmable credit card. It exposes enriched transaction history with filtering, cursor pagination and group-by aggregation; user-defined transac
@@ -284,7 +286,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 36.2
     contract_governance: 4.5
@@ -292,7 +294,7 @@ score:
     developer_ergonomics: 77.3
     discoverability: 75.0
     operational_transparency: 11.9
-  previous_composite: 43.0
+  previous_composite: 43.3
   provenance:
     conformance: derived
     mcp: first-party
@@ -303,8 +305,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -324,14 +326,19 @@ skill_count: 5
 skills:
 - name: Klutch Mini App webhook handler
   slug: klutch-miniapp-webhook-handler
+  url: https://artifacts.apis.io/klutch/skills/klutch-miniapp-webhook-handler.md
 - name: Klutch pay card balance
   slug: klutch-pay-card-balance
+  url: https://artifacts.apis.io/klutch/skills/klutch-pay-card-balance.md
 - name: Klutch spend analysis
   slug: klutch-spend-analysis
+  url: https://artifacts.apis.io/klutch/skills/klutch-spend-analysis.md
 - name: Klutch spending controls
   slug: klutch-spending-controls
+  url: https://artifacts.apis.io/klutch/skills/klutch-spending-controls.md
 - name: Klutch virtual card issuing and control
   slug: klutch-virtual-card-issuing
+  url: https://artifacts.apis.io/klutch/skills/klutch-virtual-card-issuing.md
 slug: klutch
 tags:
 - Company

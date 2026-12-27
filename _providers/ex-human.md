@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 1
@@ -65,31 +67,109 @@ apis:
   baseurl_source: declared
   description: The animations API from Ex-Human — 6 operation(s) for animations.
   name: Ex-Human Animations API
+  phrasing_intents:
+  - id: create_bot_v3_animations_v3_create_bot_post
+    intent: Create an idle animation from a photo
+    question: How do I turn a still photo of a person into an idle animation?
+  - id: generate_lipsync_v3_animations_v3_generate_lipsync_post
+    intent: Generate a talking-head video from text
+    question: How do I make my avatar speak a given text?
+  - id: generate_lipsync_from_audio_v3_animations_v3_generate_lipsync_from_audio_post
+    intent: Generate a talking-head video from an audio file
+    question: How do I lip-sync an avatar to an existing audio recording?
+  - id: create_animation_job_animations_v3_jobs_post
+    intent: Animate a base64 image with a prompt
+    question: How do I animate a still image into a short video?
+  - id: create_prolong_animation_job_animations_v3_prolong_jobs_post
+    intent: Prolong an existing video with a prompt
+    question: How do I extend a video by adding more animation?
+  - id: get_animation_job_animations_v3_jobs__task_id__get
+    intent: Check an animation job's status
+    question: Has my animation finished processing?
+  phrasing_ops: 6
   slug: ex-human-animations-api
 - baseURL: https://api.exh.ai
   baseurl_source: declared
   description: The chatbot API from Ex-Human — 3 operation(s) for chatbot.
   name: Ex-Human Chatbot API
+  phrasing_intents:
+  - id: get_smart_replies_chatbot_v2_get_smart_replies_post
+    intent: Suggest smart replies for a chat
+    question: What smart replies can I show a user to keep the conversation going?
+  - id: get_response_chatbot_v3_response_post
+    intent: Get a chat response with text and images
+    question: Can my chatbot reply with both text and an image?
+  - id: delete_memory_chatbot_v3_memory_delete
+    intent: Clear a chat's long-term memory
+    question: Can I wipe everything my chatbot remembers about a user?
+  - id: get_memory_chatbot_v3_memory_get
+    intent: Read a chat's long-term memory
+    question: What has my chatbot remembered about a user over time?
+  phrasing_ops: 4
   slug: ex-human-chatbot-api
 - baseURL: https://api.exh.ai
   baseurl_source: declared
   description: The Image Generation API from Ex-Human — 2 operation(s) for image generation.
   name: Ex-Human Image Generation API
+  phrasing_intents:
+  - id: generate_gallery_image_image_v1_generate_gallery_image_post
+    intent: Generate a gallery-style image from a person and a prompt
+    question: Can I generate a full-body gallery image of a person in a specific scene?
+  - id: generate_avatar_image_v1_generate_avatar_post
+    intent: Generate a profile avatar from a text description
+    question: Can I create a unique avatar from a character description?
+  phrasing_ops: 2
   slug: ex-human-image-generation-api
 - baseURL: https://api.exh.ai
   baseurl_source: declared
   description: The Text to Speech API from Ex-Human — 1 operation(s) for text to speech.
   name: Ex-Human Text to Speech API
+  phrasing_intents:
+  - id: generate_speech_tts_v1_generate_speech_post
+    intent: Convert text to spoken audio
+    question: How do I turn a chat message into spoken audio?
+  phrasing_ops: 1
   slug: ex-human-text-to-speech-api
 - baseURL: https://api.exh.ai
   baseurl_source: declared
   description: The admin API from Ex-Human — 6 operation(s) for admin.
   name: Ex-Human Admin API
+  phrasing_intents:
+  - id: get_api_key_for_username_user_admin_v2_api_key__username__get
+    intent: Get a B2B client's API key
+    question: How do I get the API key for a B2B client?
+  - id: get_statistics_user_admin_v2_statistics__username__get
+    intent: Get a B2B client's usage statistics
+    question: How many requests has a B2B client made?
+  - id: reset_statistics_user_admin_v2_statistics__username__delete
+    intent: Reset a B2B client's statistics
+    question: How do I reset a client's usage stats?
+  - id: get_user_status_user_admin_v2_status__username__get
+    intent: Check a B2B client's account status
+    question: Is a B2B client's account active?
+  - id: activate_username_user_admin_v2_activate__username__post
+    intent: Activate a B2B client's account
+    question: How do I activate a B2B client's account?
+  - id: deactivate_username_user_admin_v2_deactivate__username__post
+    intent: Deactivate a B2B client's account
+    question: How do I deactivate a B2B client?
+  - id: set_limits_user_admin_v2_limits__username__put
+    intent: Set usage limits for a B2B client
+    question: How do I cap a B2B client's chatbot requests?
+  - id: get_limits_user_admin_v2_limits__username__get
+    intent: Get a B2B client's usage limits
+    question: What are the usage limits for a B2B client?
+  phrasing_ops: 9
   slug: ex-human-admin-api
 - baseURL: https://api.exh.ai
   baseurl_source: declared
   description: The Metrics API from Ex-Human — 1 operation(s) for metrics.
   name: Ex-Human Metrics API
+  phrasing_intents:
+  - id: metrics_metrics_get
+    intent: Get Prometheus metrics
+    question: Where can I scrape Prometheus metrics from?
+  phrasing_ops: 1
   slug: ex-human-metrics-api
 artifact_total: 19
 collections:
@@ -341,8 +421,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 17.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -361,10 +441,13 @@ skill_count: 3
 skills:
 - name: Build a multimodal AI companion chat
   slug: ex-human-companion-chat
+  url: https://artifacts.apis.io/ex-human/skills/ex-human-companion-chat.md
 - name: Animate an image into video (create-then-poll)
   slug: ex-human-image-to-video
+  url: https://artifacts.apis.io/ex-human/skills/ex-human-image-to-video.md
 - name: Generate a talking-head avatar video
   slug: ex-human-talking-head-avatar
+  url: https://artifacts.apis.io/ex-human/skills/ex-human-talking-head-avatar.md
 slug: ex-human
 tags:
 - Company

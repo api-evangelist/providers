@@ -225,8 +225,10 @@ skill_count: 2
 skills:
 - name: lookup-lead-prices
   slug: contractorleadquotes-com-lookup-lead-prices
+  url: https://artifacts.apis.io/contractorleadquotes-com/skills/contractorleadquotes-com-lookup-lead-prices.md
 - name: submit-enquiry
   slug: contractorleadquotes-com-submit-enquiry
+  url: https://artifacts.apis.io/contractorleadquotes-com/skills/contractorleadquotes-com-submit-enquiry.md
 slug: contractorleadquotes-com
 tags:
 - Company

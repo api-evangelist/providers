@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -62,26 +64,69 @@ apis:
   baseurl_source: declared
   description: Operations relating to absences
   name: Wagestream Absences API
+  phrasing_intents:
+  - id: post_absences
+    intent: Record or update absences
+    question: How do I record an employee's absence so they stop earning a balance?
+  - id: get_absences
+    intent: Check the status of an absence transaction
+    question: Has my absence transaction been processed yet?
+  phrasing_ops: 2
   slug: wagestream-absences-api
 - baseURL: https://publicapi.wagestream.io/pushapi-prod
   baseurl_source: declared
   description: Operations relating to employees
   name: Wagestream Employees API
+  phrasing_intents:
+  - id: getEmployees
+    intent: Check the status of an employee upsert
+    question: Has my batch of employee records been processed yet?
+  - id: postEmployees
+    intent: Insert or update employees
+    question: How do I load my employees into Wagestream?
+  phrasing_ops: 2
   slug: wagestream-employees-api
 - baseURL: https://publicapi.wagestream.io/pushapi-prod
   baseurl_source: declared
   description: Operations relating to enrolling employees in Wagestream
   name: Wagestream Enrollment API
+  phrasing_intents:
+  - id: getEnrollments
+    intent: Check which employees have enrolled
+    question: Which of my employees have enrolled with Wagestream?
+  - id: post_enrollments
+    intent: Complete an employee's enrollment
+    question: How do I finish an employee's enrollment once they're approved?
+  - id: postTestenrollments
+    intent: Simulate enrollment for testing
+    question: How do I test the enrollment flow without going live?
+  phrasing_ops: 3
   slug: wagestream-enrollment-api
 - baseURL: https://publicapi.wagestream.io/pushapi-prod
   baseurl_source: declared
   description: Operations relating to off-cycle payments
   name: Wagestream Off Cycle Payment API
+  phrasing_intents:
+  - id: post_offcycle_payment
+    intent: Notify Wagestream of an off-cycle payment
+    question: How do I tell Wagestream about an off-cycle payment for an employee?
+  - id: get_expenses
+    intent: Check an off-cycle payment submission
+    question: Has Wagestream processed the off-cycle payment I submitted?
+  phrasing_ops: 2
   slug: wagestream-off-cycle-payment-api
 - baseURL: https://publicapi.wagestream.io/pushapi-prod
   baseurl_source: declared
   description: Operations relating to Shifts
   name: Wagestream Shifts API
+  phrasing_intents:
+  - id: get_shifts
+    intent: Check the status of a shift insert
+    question: Has my shift insert transaction finished?
+  - id: post_shifts
+    intent: Insert or update shifts
+    question: How do I record shifts for variable-paid employees?
+  phrasing_ops: 2
   slug: wagestream-shifts-api
 artifact_total: 19
 collections:
@@ -326,7 +371,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 31.8
@@ -342,7 +387,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 52.9
+  previous_composite: 53.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -359,8 +404,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 24.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -383,12 +428,16 @@ skill_count: 4
 skills:
 - name: Send absences and off-cycle payments to Stream
   slug: wagestream-absences-and-off-cycle-payments
+  url: https://artifacts.apis.io/wagestream/skills/wagestream-absences-and-off-cycle-payments.md
 - name: Reconcile Stream enrolments back into payroll
   slug: wagestream-reconcile-enrolments
+  url: https://artifacts.apis.io/wagestream/skills/wagestream-reconcile-enrolments.md
 - name: Exercise the Stream enrolment flow in the sandbox
   slug: wagestream-sandbox-enrolment-test
+  url: https://artifacts.apis.io/wagestream/skills/wagestream-sandbox-enrolment-test.md
 - name: Sync employees and shifts into Stream (Wagestream)
   slug: wagestream-sync-employees-and-shifts
+  url: https://artifacts.apis.io/wagestream/skills/wagestream-sync-employees-and-shifts.md
 slug: wagestream
 tags:
 - Financial Wellbeing

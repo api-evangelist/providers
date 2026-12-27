@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -514,8 +516,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 34.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -534,12 +536,16 @@ skill_count: 4
 skills:
 - name: dsg-health-check
   slug: australian-taxation-office-dsg-health-check
+  url: https://artifacts.apis.io/australian-taxation-office/skills/australian-taxation-office-dsg-health-check.md
 - name: global-domestic-minimum-tax-return
   slug: australian-taxation-office-global-domestic-minimum-tax-return
+  url: https://artifacts.apis.io/australian-taxation-office/skills/australian-taxation-office-global-domestic-minimum-tax-return.md
 - name: payment-reference-number
   slug: australian-taxation-office-payment-reference-number
+  url: https://artifacts.apis.io/australian-taxation-office/skills/australian-taxation-office-payment-reference-number.md
 - name: stapled-super-fund-lookup
   slug: australian-taxation-office-stapled-super-fund-lookup
+  url: https://artifacts.apis.io/australian-taxation-office/skills/australian-taxation-office-stapled-super-fund-lookup.md
 slug: australian-taxation-office
 tags:
 - Company

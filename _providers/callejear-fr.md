@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Free, anonymous, read-only remote MCP server (Streamable HTTP) over Callejear's French street catalog (2,192,808 streets, 34,935 communes). The docs page lists five tools - callejear_get_coverage, cal
@@ -214,8 +216,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 19.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

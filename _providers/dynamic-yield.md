@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -65,26 +67,105 @@ apis:
   baseurl_source: declared
   description: API-only mode endpoints, for users who want to use the Experience APIs without using the full Experience OS features. In API-only mode, you are responsible for generating user and session IDs, and for
   name: Dynamic Yield API only API
+  phrasing_intents:
+  - id: reporting-engagement-2
+    intent: Report a click on a variation
+    question: How do I record a user clicking on a variation in API-only mode?
+  - id: reporting-events-api-only
+    intent: Report a user event
+    question: How do I report a custom event for a user in API-only mode?
+  - id: reporting-pageviews-api-only
+    intent: Report a pageview without choosing variations
+    question: How do I report a pageview without picking variations for campaigns?
+  - id: choosing-variations-api-only
+    intent: Choose variations for campaigns
+    question: How do I get the variation a user should see for a campaign?
+  phrasing_ops: 4
   slug: dynamic-yield-api-only-api
 - baseURL: https://dy-api.com
   baseurl_source: declared
   description: Serve user experience and track user interactions.
   name: Dynamic Yield Experience APIs API
+  phrasing_intents:
+  - id: trackEngagement
+    intent: Report a user click on a variation
+    question: How do I record that a shopper clicked on a variation?
+  - id: trackEvents
+    intent: Report a user event
+    question: How do I send a custom event for a shopper?
+  - id: trackPageviews
+    intent: Report a pageview without choosing variations
+    question: How do I send a pageview without picking any campaign variations?
+  - id: shoppingMuse
+    intent: Get Shopping Muse variations
+    question: How do I get a contextual Shopping Muse response for a shopper?
+  - id: browse
+    intent: Get variations for category pages
+    question: How do I get personalized variations for a category page?
+  - id: chooseVariations
+    intent: Get chosen variations for campaigns
+    question: How do I get the variation a shopper actually saw for a campaign?
+  - id: search
+    intent: Get search variations for Semantic or Visual Search
+    question: How do I get Semantic Search variations for a shopper's query?
+  - id: suggest
+    intent: Get autosuggest variations
+    question: How do I get autosuggest results for a shopper's search term?
+  phrasing_ops: 8
   slug: dynamic-yield-experience-apis-api
 - baseURL: https://dy-api.com
   baseurl_source: declared
   description: Update and monitor product data.
   name: Dynamic Yield Product Data API
+  phrasing_intents:
+  - id: updateAddOnsFeed
+    intent: Update product add-ons for a restaurant section
+    question: How do I update the add-ons feed for my restaurant section?
+  - id: reportOutages
+    intent: Report product outages in restaurant stores
+    question: How do I report that products are unavailable in some of my restaurant stores?
+  - id: updateBranchFeed
+    intent: Update a branch's product feed
+    question: How do I push a branch-level inventory update?
+  - id: updateProductFeed
+    intent: Update a product feed with changes
+    question: How do I sync only the changed items in a large product feed?
+  - id: trackTransactionStatusWholeTransaction
+    intent: Track a product feed transaction
+    question: Has my product feed update transaction finished?
+  - id: trackTransactionStatusSpecificItem
+    intent: Track one item in a product feed transaction
+    question: Did a specific product in my feed update succeed?
+  phrasing_ops: 6
   slug: dynamic-yield-product-data-api
 - baseURL: https://dy-api.com
   baseurl_source: declared
   description: Retrieve user affinity data.
   name: Dynamic Yield Profile Anywhere API
+  phrasing_intents:
+  - id: profileAnywhere
+    intent: Get a user's affinity profile
+    question: How do I get a user's affinity data for personalization across touchpoints?
+  phrasing_ops: 1
   slug: dynamic-yield-profile-anywhere-api
 - baseURL: https://dy-api.com
   baseurl_source: declared
   description: Update user data.
   name: Dynamic Yield User Data API
+  phrasing_intents:
+  - id: updateReconnectOptIn
+    intent: Opt a user in to a channel
+    question: How do I opt a user back in to a channel for push notifications?
+  - id: updateReconnectOptOut
+    intent: Opt a user out of a channel
+    question: How do I stop a user from receiving push on a channel?
+  - id: externalEvents
+    intent: Track user events by user ID
+    question: How do I track a user's offline activity when I don't have their dyid?
+  - id: userDataApi
+    intent: Update user data on demand
+    question: Can I update user data on demand instead of waiting for a feed?
+  phrasing_ops: 4
   slug: dynamic-yield-user-data-api-api
 artifact_total: 12
 common:
@@ -286,13 +367,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 43.04
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 56.8
     catalog_earned_first_party: 0.0
     catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 10.6
     contract_governance: 35.6
@@ -300,7 +381,7 @@ score:
     developer_ergonomics: 60.5
     discoverability: 73.3
     operational_transparency: 4.8
-  previous_composite: 42.8
+  previous_composite: 43.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -316,8 +397,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

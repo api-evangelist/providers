@@ -17,7 +17,7 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
@@ -41,16 +41,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-12-20'
+  score: 45.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
@@ -65,12 +67,12 @@ apis:
   description: The Spaces API from Google Chat — 1 operation(s) for spaces.
   name: Google Chat Spaces API
   phrasing_intents:
-  - id: chat.spaces.create
-    intent: Create a space
-    question: How do I create a new Google Chat space?
-  - id: chat.spaces.list
+  - id: listSpaces
     intent: List spaces I'm a member of
     question: Which Google Chat spaces am I a member of?
+  - id: createSpace
+    intent: Create a space
+    question: How do I create a new Google Chat space?
   - id: chat.spaces.patch
     intent: Update a space's details
     question: How do I rename a space or change its settings?
@@ -89,7 +91,7 @@ apis:
   - id: chat.spaces.search
     intent: Search a Workspace for spaces
     question: How do I search all spaces in my Google Workspace organization?
-  phrasing_ops: 32
+  phrasing_ops: 31
   slug: google-chat-spaces-api
 - baseURL: https://chat.googleapis.com
   baseurl_source: declared
@@ -137,7 +139,32 @@ apis:
   slug: google-chat-users-api
 - baseURL: https://chat.googleapis.com
   baseurl_source: declared
-  description: The Custom Emojis API from Google Chat — 2 operation(s) for custom emojis.
+  description: The Google Chat API API from Google Chat, for google chat api.
+  name: Google Chat Google Chat API
+  slug: google-chat-google-chat-api-api
+- baseURL: https://chat.googleapis.com
+  baseurl_source: declared
+  description: The Members API from Google Chat, for members.
+  name: Google Chat Members API
+  slug: google-chat-members-api
+- baseURL: https://chat.googleapis.com
+  baseurl_source: declared
+  description: The Messages API from Google Chat, for messages.
+  name: Google Chat Messages API
+  slug: google-chat-messages-api
+- baseURL: https://chat.googleapis.com
+  baseurl_source: declared
+  description: The Reactions API from Google Chat, for reactions.
+  name: Google Chat Reactions API
+  slug: google-chat-reactions-api
+- baseURL: https://chat.googleapis.com
+  baseurl_source: declared
+  description: The Spaces:setup API from Google Chat, for spaces:setup.
+  name: Google Chat Spaces:setup API
+  slug: google-chat-spaces-setup-api
+- baseURL: https://chat.googleapis.com
+  baseurl_source: declared
+  description: The Custom Emojis API from Google Chat, for custom emojis.
   name: Google Chat Custom Emojis API
   phrasing_intents:
   - id: chat.customEmojis.create
@@ -154,7 +181,7 @@ apis:
     question: How do I look up the details of one custom emoji?
   phrasing_ops: 4
   slug: google-chat-custom-emojis-api
-artifact_total: 33
+artifact_total: 43
 collections:
 - collection_type: postman
   name: Google Chat customEmojis API
@@ -202,6 +229,16 @@ collections:
   name: Google Chat API
   slug: open-openapi
 common:
+- group: agent
+  href: https://artifacts.apis.io/google-chat/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  href: https://artifacts.apis.io/google-chat/well-known/google-chat-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-chat-www-security.txt
 - group: design
   href: https://artifacts.apis.io/google-chat/rules/google-chat-rules.yml
   title: ''
@@ -270,7 +307,7 @@ common:
 - group: build
   href: https://artifacts.apis.io/google-chat/mcp/google-chat-tool-crosswalk.yml
   title: ''
-  type: ToolCrosswalk
+  type: X-ToolCrosswalk
   url: mcp/google-chat-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/google-chat/mcp/google-chat-mcp.yml
@@ -290,12 +327,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/google-chat/hosts/google-chat-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/google-chat-hosts.yml
 - group: build
   href: https://artifacts.apis.io/google-chat/integrations/google-chat-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/google-chat-integration-edges.yml
 - group: build
   href: https://artifacts.apis.io/google-chat/packages/google-chat-packages.yml
@@ -336,7 +373,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/google-chat/capabilities/google-chat-capability-edges.yml
   title: Google Chat Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/google-chat-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/google-chat/plans/google-chat-plans-pricing.yml
@@ -356,7 +393,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.google.com/
+  url: https://workspace.google.com/products/chat/
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -465,13 +502,13 @@ modified: '2026-09-16'
 name: Google Chat
 nav: Providers
 network: true
-overview: 'Google Chat publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Spaces API, Chat Media API, Chat Users API, and 1 more. Tagged areas include Chat, Collaboration, Google, Google Workspace, and Messaging.
+overview: 'Google Chat publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Spaces API, Chat Media API, Chat Users API, and 6 more. Tagged areas include Chat, Collaboration, Google, Google Workspace, and Messaging.
 
 
   The Google Chat catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Google Chat''s developer surface includes changelog, sandbox, documentation, authentication, developer portal, getting-started guide, pricing, and 43 more developer resources.'
+  Google Chat''s developer surface includes changelog, sandbox, documentation, authentication, developer portal, getting-started guide, pricing, and 45 more developer resources.'
 plans:
 - name: Google Chat Plans Pricing
   plan_count: 4
@@ -497,16 +534,16 @@ rules:
     warn: 4
   slug: google-chat-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 105
+  effective_rule_count: 107
   extends:
   - spectral:oas
   name: Google Chat API Rules
-  rule_count: 64
+  rule_count: 66
   severity_counts:
-    error: 57
+    error: 50
     hint: 0
-    info: 1
-    warn: 6
+    info: 4
+    warn: 12
   slug: google-chat-rules
 scopes:
 - name: Google Chat Scopes
@@ -515,7 +552,7 @@ scopes:
   summary_line: 41 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 71.8
+  composite: 71.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -530,22 +567,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 68.62
+    base: 67.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.84
+    uncapped: 71.11
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 45
     catalog_earned: 86.2
     catalog_earned_first_party: 24.0
     catalog_gap: 28.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -0.6
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 80.3
-    developer_ergonomics: 64.0
+    contract_quality: 76.0
+    developer_ergonomics: 65.7
     discoverability: 85.0
     operational_transparency: 71.4
   previous_composite: 71.7
@@ -555,17 +592,18 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 4
+      marker_coverage: 44.4
+      total: 9
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -584,6 +622,23 @@ security:
   name: Google Chat Vulnerability Disclosure
   slug: google-chat-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 5
+skills:
+- name: google-chat-add-member
+  slug: google-chat-add-member
+  url: https://artifacts.apis.io/google-chat/skills/google-chat-add-member.md
+- name: google-chat-create-space-and-post-message
+  slug: google-chat-create-space-and-post-message
+  url: https://artifacts.apis.io/google-chat/skills/google-chat-create-space-and-post-message.md
+- name: google-chat-media-upload-download
+  slug: google-chat-media-upload-download
+  url: https://artifacts.apis.io/google-chat/skills/google-chat-media-upload-download.md
+- name: google-chat-messages-list-and-create
+  slug: google-chat-messages-list-and-create
+  url: https://artifacts.apis.io/google-chat/skills/google-chat-messages-list-and-create.md
+- name: google-chat-set-user-away
+  slug: google-chat-set-user-away
+  url: https://artifacts.apis.io/google-chat/skills/google-chat-set-user-away.md
 slug: google-chat
 tags:
 - Chat
@@ -592,5 +647,5 @@ tags:
 - Google Workspace
 - Messaging
 - Spaces
-website: https://www.google.com/
+website: https://workspace.google.com/products/chat/
 ---

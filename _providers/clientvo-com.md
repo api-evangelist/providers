@@ -241,6 +241,7 @@ skill_count: 1
 skills:
 - name: dataset-search
   slug: dataset-search
+  url: https://artifacts.apis.io/clientvo-com/skills/dataset-search.md
 slug: clientvo-com
 tags:
 - Company

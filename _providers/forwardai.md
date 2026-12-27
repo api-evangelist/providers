@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
@@ -62,101 +64,384 @@ apis:
   baseurl_source: declared
   description: The Account API from Forwardly — 3 operation(s) for account.
   name: Forwardly Account API
+  phrasing_intents:
+  - id: putV2BusinessByBusinessIdAccountingAccounts
+    intent: Update a business accounting account
+    question: How do I change the number or base currency of an existing accounting account?
+  - id: postV2BusinessByBusinessIdAccountingAccounts
+    intent: Create an accounting account for a business
+    question: How do I add a new bank or expense account to a business?
+  - id: getV2BusinessByBusinessIdAccountingAccounts
+    intent: List a business's accounting accounts
+    question: What accounts exist in a business's accounting system?
+  - id: getV2BusinessByBusinessIdAccountingAccountsById
+    intent: Get one accounting account
+    question: How do I look up a single accounting account by its ID?
+  phrasing_ops: 4
   slug: forwardai-account-api
 - baseURL: https://api.forwardai.com
   baseurl_source: declared
   description: The Bill API from Forwardly — 5 operation(s) for bill.
   name: Forwardly Bill API
+  phrasing_intents:
+  - id: putV2BusinessByBusinessIdAccountingBills
+    intent: Update a bill
+    question: How do I change the line items or due date on a bill?
+  - id: postV2BusinessByBusinessIdAccountingBills
+    intent: Create a bill
+    question: How do I create a new bill for a vendor?
+  - id: getV2BusinessByBusinessIdAccountingBills
+    intent: List a business's bills
+    question: Which bills were issued to a vendor between two dates?
+  - id: getV2BusinessByBusinessIdAccountingBillsById
+    intent: Get a bill
+    question: What are the details of one bill?
+  - id: postV2BusinessByBusinessIdAccountingBillsByIdAttachment
+    intent: Attach a file to a bill
+    question: How do I attach an invoice image to a bill?
+  - id: getV2BusinessByBusinessIdAccountingBillsByIdAttachmentDownload
+    intent: Download a bill's attachment
+    question: How do I download the file attached to a bill?
+  phrasing_ops: 6
   slug: forwardai-bill-api
 - baseURL: https://api.forwardai.com
   baseurl_source: declared
   description: The Bill Payment API from Forwardly — 3 operation(s) for bill payment.
   name: Forwardly Bill Payment API
+  phrasing_intents:
+  - id: putV2BusinessByBusinessIdAccountingBillPayments
+    intent: Record a payment against a bill
+    question: How do I record a payment against a specific bill?
+  - id: postV2BusinessByBusinessIdAccountingBillPayments
+    intent: Pay a bill
+    question: How do I pay a bill from a business bank account?
+  - id: getV2BusinessByBusinessIdAccountingBillPayments
+    intent: List a business's bill payments
+    question: What bill payments has a business made?
+  - id: getV2BusinessByBusinessIdAccountingBillPaymentsById
+    intent: Get a bill payment
+    question: How do I look up one bill payment by its ID?
+  phrasing_ops: 4
   slug: forwardai-bill-payment-api
 - baseURL: https://api.forwardai.com
   baseurl_source: declared
   description: The Business API from Forwardly — 6 operation(s) for business.
   name: Forwardly Business API
+  phrasing_intents:
+  - id: postV2Business
+    intent: Start onboarding a new business
+    question: How do I onboard a new business?
+  - id: getV2Business
+    intent: List connected businesses
+    question: Which businesses have connected to ForwardAI?
+  - id: getV2BusinessByBusinessId
+    intent: Get a business's details
+    question: What are the details of a connected business?
+  - id: getV2BusinessByBusinessIdConnections
+    intent: List a business's connections
+    question: Which connections does a business have?
+  - id: getV2BusinessByBusinessIdConnectionsAccountingVerify
+    intent: Check a business's accounting connection
+    question: Is a business's accounting connection still active?
+  - id: postV2BusinessByBusinessIdDisconnect
+    intent: Disconnect a business
+    question: How do I disconnect a business?
+  - id: postV2BusinessByBusinessIdSync
+    intent: Resync a business's data
+    question: How do I force a business to resync its data?
+  phrasing_ops: 7
   slug: forwardai-business-api
 - baseURL: https://api.forwardai.com
   baseurl_source: declared
   description: The Credit Note API from Forwardly — 3 operation(s) for credit note.
   name: Forwardly Credit Note API
+  phrasing_intents:
+  - id: putV2BusinessByBusinessIdAccountingCreditNotes
+    intent: Update a credit note
+    question: Can I change the line items on a credit note I already issued?
+  - id: postV2BusinessByBusinessIdAccountingCreditNotes
+    intent: Create a credit note
+    question: How do I issue a credit note to a customer?
+  - id: getV2BusinessByBusinessIdAccountingCreditNotes
+    intent: List a business's credit notes
+    question: Which credit notes has a customer received?
+  - id: getV2BusinessByBusinessIdAccountingCreditNotesById
+    intent: Get a credit note
+    question: What are the details of a specific credit note?
+  phrasing_ops: 4
   slug: forwardai-credit-note-api
 - baseURL: https://api.forwardai.com
   baseurl_source: declared
   description: The Customer Analysis API from Forwardly — 2 operation(s) for customer analysis.
   name: Forwardly Customer Analysis API
+  phrasing_intents:
+  - id: getV2BusinessByBusinessIdAccountingCustomerAnalysisByIdDueOverdueTrend
+    intent: Get a customer's due and overdue trend
+    question: How much of a customer's invoices are overdue versus past due?
+  - id: getV2BusinessByBusinessIdAccountingCustomerAnalysisByIdInsights
+    intent: Get insights about a customer
+    question: What does the customer analysis reveal about a customer's behavior?
+  phrasing_ops: 2
   slug: forwardai-customer-analysis-api
 - baseURL: https://api.forwardai.com
   baseurl_source: declared
   description: The Customer API from Forwardly — 3 operation(s) for customer.
   name: Forwardly Customer API
+  phrasing_intents:
+  - id: putV2BusinessByBusinessIdAccountingCustomers
+    intent: Update a customer's details
+    question: How do I change a customer's name or phone numbers in a business's accounting?
+  - id: postV2BusinessByBusinessIdAccountingCustomers
+    intent: Create a customer for a business
+    question: How do I add a new customer to a business's accounting system?
+  - id: getV2BusinessByBusinessIdAccountingCustomers
+    intent: List a business's customers
+    question: Which customers belong to a business?
+  - id: getV2BusinessByBusinessIdAccountingCustomersById
+    intent: Get a customer's details
+    question: What are the details of one customer at a business?
+  phrasing_ops: 4
   slug: forwardai-customer-api
 - baseURL: https://api.forwardai.com
   baseurl_source: declared
   description: The Debit Note API from Forwardly — 3 operation(s) for debit note.
   name: Forwardly Debit Note API
+  phrasing_intents:
+  - id: putV2BusinessByBusinessIdAccountingDebitNotes
+    intent: Update a debit note
+    question: How do I change the date or line items on an existing debit note?
+  - id: postV2BusinessByBusinessIdAccountingDebitNotes
+    intent: Create a debit note
+    question: How do I send a customer a debit note for extra charges?
+  - id: getV2BusinessByBusinessIdAccountingDebitNotes
+    intent: List a business's debit notes
+    question: Which debit notes has my business issued?
+  - id: getV2BusinessByBusinessIdAccountingDebitNotesById
+    intent: Get one debit note
+    question: What are the details of a specific debit note?
+  phrasing_ops: 4
   slug: forwardai-debit-note-api
 - baseURL: https://api.forwardai.com
   baseurl_source: declared
   description: The Derived Data API from Forwardly — 3 operation(s) for derived data.
   name: Forwardly Derived Data API
+  phrasing_intents:
+  - id: getV2BusinessByBusinessIdAccountingExpensesRecurringExpenses
+    intent: List recurring expenses
+    question: What recurring expenses has my business incurred over a period?
+  - id: getV2BusinessByBusinessIdAccountingIncomeRecurringIncome
+    intent: List recurring income
+    question: What recurring income has my business generated?
+  - id: getV2BusinessByBusinessIdAccountingKpiEBITDA
+    intent: Calculate EBITDA
+    question: What is my EBITDA for a period?
+  phrasing_ops: 3
   slug: forwardai-derived-data-api
 - baseURL: https://api.forwardai.com
   baseurl_source: declared
   description: The Employee API from Forwardly — 2 operation(s) for employee.
   name: Forwardly Employee API
+  phrasing_intents:
+  - id: getV2BusinessByBusinessIdAccountingEmployees
+    intent: List employees of a business
+    question: Who are the employees of a business?
+  - id: getV2BusinessByBusinessIdAccountingEmployeesById
+    intent: Get an employee's details
+    question: What are the details of a specific employee?
+  phrasing_ops: 2
   slug: forwardai-employee-api
 - baseURL: https://api.forwardai.com
   baseurl_source: declared
   description: The Invoice API from Forwardly — 6 operation(s) for invoice.
   name: Forwardly Invoice API
+  phrasing_intents:
+  - id: getV2BusinessByBusinessIdAccountingInvoicePdfById
+    intent: Download an invoice as a PDF
+    question: How do I download an invoice as a PDF for a business?
+  - id: putV2BusinessByBusinessIdAccountingInvoices
+    intent: Update an existing invoice
+    question: How do I change the due date or line items on an invoice I already sent?
+  - id: postV2BusinessByBusinessIdAccountingInvoices
+    intent: Create an invoice for a business
+    question: How do I create an invoice for a customer?
+  - id: getV2BusinessByBusinessIdAccountingInvoices
+    intent: List invoices for a date range
+    question: Which invoices were issued between two dates?
+  - id: getV2BusinessByBusinessIdAccountingInvoicesById
+    intent: Get an invoice's details
+    question: What are the line items and totals on a specific invoice?
+  - id: postV2BusinessByBusinessIdAccountingInvoicesByIdAttachment
+    intent: Upload an attachment to an invoice
+    question: How do I attach a file to an invoice?
+  - id: getV2BusinessByBusinessIdAccountingInvoicesByIdAttachmentDownload
+    intent: Download an invoice's attachments
+    question: How do I download the files attached to an invoice?
+  phrasing_ops: 7
   slug: forwardai-invoice-api
 - baseURL: https://api.forwardai.com
   baseurl_source: declared
   description: The Invoice Payment API from Forwardly — 3 operation(s) for invoice payment.
   name: Forwardly Invoice Payment API
+  phrasing_intents:
+  - id: putV2BusinessByBusinessIdAccountingInvoicePayments
+    intent: Record an invoice payment against an invoice
+    question: How do I record a payment against an invoice?
+  - id: postV2BusinessByBusinessIdAccountingInvoicePayments
+    intent: Create a new invoice payment for a business
+    question: How do I create a new payment on an invoice and choose which account it goes against?
+  - id: getV2BusinessByBusinessIdAccountingInvoicePayments
+    intent: List a business's invoice payments
+    question: What payments have been recorded against invoices for a business?
+  - id: getV2BusinessByBusinessIdAccountingInvoicePaymentsById
+    intent: Get an invoice payment
+    question: How do I look up one invoice payment by its id?
+  phrasing_ops: 4
   slug: forwardai-invoice-payment-api
 - baseURL: https://api.forwardai.com
   baseurl_source: declared
   description: The Item API from Forwardly — 3 operation(s) for item.
   name: Forwardly Item API
+  phrasing_intents:
+  - id: putV2BusinessByBusinessIdAccountingItems
+    intent: Update an item's details
+    question: How do I change the sale price of an item?
+  - id: postV2BusinessByBusinessIdAccountingItems
+    intent: Create an item
+    question: How do I add a new product or service item?
+  - id: getV2BusinessByBusinessIdAccountingItems
+    intent: List a business's items
+    question: Which items has a business created?
+  - id: getV2BusinessByBusinessIdAccountingItemsById
+    intent: Get an item
+    question: What are the details of a single item?
+  phrasing_ops: 4
   slug: forwardai-item-api
 - baseURL: https://api.forwardai.com
   baseurl_source: declared
   description: The Journal Entries API from Forwardly — 3 operation(s) for journal entries.
   name: Forwardly Journal Entries API
+  phrasing_intents:
+  - id: postV2BusinessByBusinessIdAccountingJournals
+    intent: Create a journal entry
+    question: How do I post a journal entry for a business?
+  - id: putV2BusinessByBusinessIdAccountingJournals
+    intent: Update a journal entry
+    question: How do I change the lines on a journal entry I already posted?
+  - id: getV2BusinessByBusinessIdAccountingJournals
+    intent: List journal entries for a date range
+    question: What journal entries were posted between two dates?
+  - id: getV2BusinessByBusinessIdAccountingJournalsById
+    intent: Get a journal entry
+    question: How do I look up one journal entry by its id?
+  phrasing_ops: 4
   slug: forwardai-journal-entries-api
 - baseURL: https://api.forwardai.com
   baseurl_source: declared
   description: The Purchase Order API from Forwardly — 3 operation(s) for purchase order.
   name: Forwardly Purchase Order API
+  phrasing_intents:
+  - id: putV2BusinessByBusinessIdAccountingPurchaseOrders
+    intent: Update a purchase order
+    question: Can I change the line items or tax lines on a purchase order after it's created?
+  - id: postV2BusinessByBusinessIdAccountingPurchaseOrders
+    intent: Create a purchase order
+    question: How do I create a purchase order for a vendor?
+  - id: getV2BusinessByBusinessIdAccountingPurchaseOrders
+    intent: List purchase orders for a date range
+    question: Which purchase orders were created between two dates?
+  - id: getV2BusinessByBusinessIdAccountingPurchaseOrdersById
+    intent: Get a purchase order
+    question: What line items and tax lines are on a specific purchase order?
+  phrasing_ops: 4
   slug: forwardai-purchase-order-api
 - baseURL: https://api.forwardai.com
   baseurl_source: declared
   description: The Ratios API from Forwardly — 1 operation(s) for ratios.
   name: Forwardly Ratios API
+  phrasing_intents:
+  - id: getV2BusinessByBusinessIdAccountingAttributesRatios
+    intent: Get a business's ratios
+    question: What is the negative days proportion for a business?
+  phrasing_ops: 1
   slug: forwardai-ratios-api
 - baseURL: https://api.forwardai.com
   baseurl_source: declared
   description: The Reports API from Forwardly — 7 operation(s) for reports.
   name: Forwardly Reports API
+  phrasing_intents:
+  - id: getV2BusinessByBusinessIdAccountingReportsApAging
+    intent: Get a payable aging report
+    question: How much does each vendor owe my business right now?
+  - id: getV2BusinessByBusinessIdAccountingReportsArAging
+    intent: Get a receivable aging report
+    question: Which customers owe my business money, and how old are the invoices?
+  - id: getV2BusinessByBusinessIdAccountingReportsBalanceSheet
+    intent: Get a balance sheet
+    question: What is my business's net worth at a point in time?
+  - id: getV2BusinessByBusinessIdAccountingReportsCashflowStatement
+    intent: Get a cashflow statement
+    question: Where did my business's cash come from and go during a period?
+  - id: getV2BusinessByBusinessIdAccountingReportsGeneralLedgerById
+    intent: Get a general ledger report
+    question: Can I pull the detailed ledger entries for one general ledger report?
+  - id: getV2BusinessByBusinessIdAccountingReportsProfitAndLoss
+    intent: Get a profit and loss report
+    question: Did my business make a profit or lose money over a period?
+  - id: getV2BusinessByBusinessIdAccountingReportsTrialBalance
+    intent: Get a trial balance
+    question: What are my ledger accounts' balances before closing?
+  phrasing_ops: 7
   slug: forwardai-reports-api
 - baseURL: https://api.forwardai.com
   baseurl_source: declared
   description: The Short-Term Cash Flow API from Forwardly — 4 operation(s) for short-term cash flow.
   name: Forwardly Short-Term Cash Flow API
+  phrasing_intents:
+  - id: getV2BusinessByBusinessIdAccountingShortTermCashflowDetails
+    intent: Get a business's short-term cash flow overview
+    question: What is a business's short-term cash flow overview?
+  - id: getV2BusinessByBusinessIdAccountingShortTermCashflowSummary
+    intent: Get a business's short-term cash flow report
+    question: How much cash came in and went out for a business over a period?
+  - id: getV2BusinessByBusinessIdAccountingShortTermCashflowTopInflowHeads
+    intent: List a business's top cash inflow heads
+    question: Which categories bring in the most cash for a business?
+  - id: getV2BusinessByBusinessIdAccountingShortTermCashflowTopOutflowHeads
+    intent: List a business's top cash outflow heads
+    question: Which categories cost the most for a business?
+  phrasing_ops: 4
   slug: forwardai-short-term-cash-flow-api
 - baseURL: https://api.forwardai.com
   baseurl_source: declared
   description: The Tax Rates API from Forwardly — 2 operation(s) for tax rates.
   name: Forwardly Tax Rates API
+  phrasing_intents:
+  - id: getV2BusinessByBusinessIdAccountingTaxRates
+    intent: List a business's tax rates
+    question: What tax rates does a business have?
+  - id: getV2BusinessByBusinessIdAccountingTaxRatesById
+    intent: Get a tax rate
+    question: How do I look up one tax rate by its ID?
+  phrasing_ops: 2
   slug: forwardai-tax-rates-api
 - baseURL: https://api.forwardai.com
   baseurl_source: declared
   description: The Vendor API from Forwardly — 3 operation(s) for vendor.
   name: Forwardly Vendor API
+  phrasing_intents:
+  - id: putV2BusinessByBusinessIdAccountingVendors
+    intent: Update a business's vendor details
+    question: How do I change a vendor's email or phone number for my business?
+  - id: postV2BusinessByBusinessIdAccountingVendors
+    intent: Add a vendor to a business
+    question: How do I add a new vendor to my business?
+  - id: getV2BusinessByBusinessIdAccountingVendors
+    intent: List a business's vendors
+    question: Which vendors are set up for my business?
+  - id: getV2BusinessByBusinessIdAccountingVendorsById
+    intent: Get one vendor's details
+    question: What are the details of a specific vendor?
+  phrasing_ops: 4
   slug: forwardai-vendor-api
 artifact_total: 93
 common:
@@ -547,13 +832,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 46.13
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -561,7 +846,7 @@ score:
     developer_ergonomics: 30.2
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 45.8
+  previous_composite: 46.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -577,8 +862,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

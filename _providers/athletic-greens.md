@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - description: The Shopify Storefront GraphQL API as served from AG1's own storefront host, shop.drinkag1.com. Anonymous schema introspection succeeds, exposing 35 query fields, 41 mutations and 416 types covering p
@@ -241,7 +243,7 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.8
+  delta: 0.0
   facets:
     access_clarity: 28.7
     contract_governance: 18.2
@@ -254,7 +256,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 26.3
+  previous_composite: 25.5
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -265,8 +267,8 @@ score:
     regime: Health
     regime_id: health
     score: 19.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -286,10 +288,13 @@ skill_count: 3
 skills:
 - name: Build an AG1 cart and hand off for buyer approval
   slug: athletic-greens-build-cart-and-hand-off
+  url: https://artifacts.apis.io/athletic-greens/skills/athletic-greens-build-cart-and-hand-off.md
 - name: Find and price AG1 products
   slug: athletic-greens-find-and-price-products
+  url: https://artifacts.apis.io/athletic-greens/skills/athletic-greens-find-and-price-products.md
 - name: Check an AG1 order and request a return
   slug: athletic-greens-order-status-and-returns
+  url: https://artifacts.apis.io/athletic-greens/skills/athletic-greens-order-status-and-returns.md
 slug: athletic-greens
 tags:
 - Company

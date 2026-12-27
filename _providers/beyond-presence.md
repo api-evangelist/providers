@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.bey.dev
@@ -534,8 +536,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 21.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -558,8 +560,10 @@ skill_count: 2
 skills:
 - name: Ground an agent with a knowledge file
   slug: beyond-presence-ground-agent-with-knowledge
+  url: https://artifacts.apis.io/beyond-presence/skills/beyond-presence-ground-agent-with-knowledge.md
 - name: Create an agent and launch a call
   slug: beyond-presence-launch-agent-call
+  url: https://artifacts.apis.io/beyond-presence/skills/beyond-presence-launch-agent-call.md
 slug: beyond-presence
 tags:
 - Company

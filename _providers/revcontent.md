@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -562,8 +564,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -582,14 +584,19 @@ skill_count: 5
 skills:
 - name: Handle a RevContent CCPA data request
   slug: revcontent-ccpa-data-request
+  url: https://artifacts.apis.io/revcontent/skills/revcontent-ccpa-data-request.md
 - name: Set up RevContent CPA conversion tracking
   slug: revcontent-conversion-tracking
+  url: https://artifacts.apis.io/revcontent/skills/revcontent-conversion-tracking.md
 - name: Launch a RevContent campaign
   slug: revcontent-launch-campaign
+  url: https://artifacts.apis.io/revcontent/skills/revcontent-launch-campaign.md
 - name: Optimize RevContent campaign spend by widget
   slug: revcontent-optimize-widget-spend
+  url: https://artifacts.apis.io/revcontent/skills/revcontent-optimize-widget-spend.md
 - name: Pull RevContent publisher widget reporting
   slug: revcontent-publisher-reporting
+  url: https://artifacts.apis.io/revcontent/skills/revcontent-publisher-reporting.md
 slug: revcontent
 tags:
 - Native Advertising

@@ -25,7 +25,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
@@ -44,16 +44,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.3
-  scored_at: '2026-12-20'
+  score: 57.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 64
   human_in_the_loop: 1
@@ -436,8 +438,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -63,31 +65,82 @@ apis:
   baseurl_source: declared
   description: The Event API API from Acall — 2 operation(s) for event api.
   name: Acall Event API
+  phrasing_intents:
+  - id: getEvents
+    intent: List events
+    question: What events are scheduled in the upcoming week?
+  - id: getEvent
+    intent: Get an event
+    question: What are the details of a specific event?
+  phrasing_ops: 2
   slug: acall-event-api-api
 - baseURL: https://api.workstyleos.com/v1/
   baseurl_source: declared
   description: The Facility API API from Acall — 2 operation(s) for facility api.
   name: Acall Facility API
+  phrasing_intents:
+  - id: getFacilities
+    intent: List equipment facilities
+    question: Which equipment facilities are available?
+  - id: getFacility
+    intent: Get an equipment facility
+    question: What details are stored for one equipment facility?
+  phrasing_ops: 2
   slug: acall-facility-api-api
 - baseURL: https://api.workstyleos.com/v1/
   baseurl_source: declared
   description: The Gate API API from Acall — 1 operation(s) for gate api.
   name: Acall Gate API
+  phrasing_intents:
+  - id: getGateLogs
+    intent: List gate access logs
+    question: Who unlocked the gate and when?
+  phrasing_ops: 1
   slug: acall-gate-api-api
 - baseURL: https://api.workstyleos.com/v1/
   baseurl_source: declared
   description: The Spot API API from Acall — 1 operation(s) for spot api.
   name: Acall Spot API
+  phrasing_intents:
+  - id: getSpots
+    intent: List spots
+    question: Which spots are available for booking?
+  phrasing_ops: 1
   slug: acall-spot-api-api
 - baseURL: https://api.workstyleos.com/v1/
   baseurl_source: declared
   description: The Spot Reservation API API from Acall — 2 operation(s) for spot reservation api.
   name: Acall Spot Reservation API
+  phrasing_intents:
+  - id: getSpotReservations
+    intent: List spot reservations
+    question: Which spots are reserved for a given time period?
+  - id: postSpotReservation
+    intent: Reserve a spot
+    question: How do I book a spot for a meeting?
+  - id: deleteSpotReservation
+    intent: Delete a spot reservation
+    question: How do I cancel a spot reservation?
+  - id: getSpotReservation
+    intent: Get a spot reservation
+    question: What are the details of one spot reservation?
+  - id: putSpotReservation
+    intent: Update a spot reservation
+    question: Can I change the time of an existing spot reservation?
+  phrasing_ops: 5
   slug: acall-spot-reservation-api-api
 - baseURL: https://api.workstyleos.com/v1/
   baseurl_source: declared
   description: The User API API from Acall — 2 operation(s) for user api.
   name: Acall User API
+  phrasing_intents:
+  - id: getUsers
+    intent: List users
+    question: How do I find a user by name, email or department?
+  - id: getUser
+    intent: Get a user
+    question: What are the details of one user?
+  phrasing_ops: 2
   slug: acall-user-api-api
 artifact_total: 17
 asyncapis:
@@ -361,8 +414,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -385,8 +438,10 @@ skill_count: 2
 skills:
 - name: Book a workspace for a worker in Acall
   slug: acall-book-a-workspace
+  url: https://artifacts.apis.io/acall/skills/acall-book-a-workspace.md
 - name: Reconcile Acall appointments against entry-gate access logs
   slug: acall-reconcile-visits-and-access
+  url: https://artifacts.apis.io/acall/skills/acall-reconcile-visits-and-access.md
 slug: acall
 tags:
 - Workplace Management

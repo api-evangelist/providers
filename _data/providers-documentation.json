@@ -27,8 +27,8 @@
       "developer_ergonomics": 79.1,
       "access_clarity": 95.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -77,7 +77,9 @@
       "oss_license_coverage": "most",
       "usage_api": "na",
       "mcp_registry_listing": "hosted",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 1
@@ -98,8 +100,8 @@
       "developer_ergonomics": 73.8,
       "access_clarity": 100.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -148,7 +150,9 @@
       "oss_license_coverage": "most",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "API Reference Renderers",
      "rank": 2
@@ -169,8 +173,8 @@
       "developer_ergonomics": 80.8,
       "access_clarity": 89.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -219,7 +223,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 3
@@ -240,8 +246,8 @@
       "developer_ergonomics": 64.5,
       "access_clarity": 77.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -290,7 +296,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 4
@@ -311,8 +319,8 @@
       "developer_ergonomics": 78.0,
       "access_clarity": 100.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -361,7 +369,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 5
@@ -382,8 +392,8 @@
       "developer_ergonomics": 75.0,
       "access_clarity": 91.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -425,7 +435,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 6
@@ -446,8 +458,8 @@
       "developer_ergonomics": 69.1,
       "access_clarity": 72.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -496,7 +508,9 @@
       "oss_license_coverage": "full",
       "usage_api": "na",
       "mcp_registry_listing": "hosted",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 7
@@ -506,7 +520,7 @@
      "slug": "bump-sh",
      "description": "Bump.sh is \"the modern API doc platform\" — automatic, diff-aware documentation for OpenAPI and AsyncAPI specifications, plus a managed Model Context Protocol (MCP) platform that compiles Flower or Arazzo workflow documents into deterministic, observable MCP servers for AI agents. Customers include Aviobook, MongoDB, Elastic, Lightspeed, and BigID.",
      "screenshot": "https://artifacts.apis.io/bump-sh/screenshots/bump-sh-2026-06-20T173758.png",
-     "score": 67.8,
+     "score": 67.7,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
@@ -517,8 +531,8 @@
       "developer_ergonomics": 63.4,
       "access_clarity": 80.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -560,7 +574,9 @@
       "oss_license_coverage": "full",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 8
@@ -592,8 +608,8 @@
       "developer_ergonomics": 58.7,
       "access_clarity": 89.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "AI & Biometrics",
@@ -635,7 +651,9 @@
       "oss_license_coverage": "full",
       "usage_api": "na",
       "mcp_registry_listing": "hosted",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 9
@@ -656,8 +674,8 @@
       "developer_ergonomics": 61.0,
       "access_clarity": 80.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -699,7 +717,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 10
@@ -720,8 +740,8 @@
       "developer_ergonomics": 60.9,
       "access_clarity": 55.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -763,7 +783,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 11
@@ -784,8 +806,8 @@
       "developer_ergonomics": 76.2,
       "access_clarity": 93.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -827,7 +849,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "hosted",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 12
@@ -848,7 +872,7 @@
      "slug": "swaggerhub",
      "description": "SwaggerHub is SmartBear's enterprise collaborative API design and documentation platform built around the OpenAPI specification. It provides tools for designing, building, documenting, and consuming RESTful APIs with support for OpenAPI 2.0, OpenAPI 3.0, OpenAPI 3.1, and AsyncAPI specifications. The platform offers automated validation, team collaboration, lifecycle management, integrations with CI/CD pipelines, and an organizational API registry.",
      "screenshot": "https://artifacts.apis.io/swaggerhub/screenshots/swaggerhub-2026-06-20T194753.png",
-     "score": 52.7,
+     "score": 52.8,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -859,13 +883,13 @@
       "developer_ergonomics": 83.0,
       "access_clarity": 14.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 11.3,
+      "score": 11.6,
       "matched_via": "fallback"
      },
      "agent_score": 39.5,
@@ -902,7 +926,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 13
@@ -923,8 +949,8 @@
       "developer_ergonomics": 71.5,
       "access_clarity": 70.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -966,7 +992,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 14
@@ -997,8 +1025,8 @@
       "developer_ergonomics": 20.9,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1040,7 +1068,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "API Reference Renderers",
      "rank": 15
@@ -1061,8 +1091,8 @@
       "developer_ergonomics": 27.9,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1104,7 +1134,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "API Reference Renderers",
      "rank": 16
@@ -1125,8 +1157,8 @@
       "developer_ergonomics": 23.3,
       "access_clarity": 14.9
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1168,7 +1200,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 17
@@ -1189,8 +1223,8 @@
       "developer_ergonomics": 18.6,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1232,7 +1266,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "API Reference Renderers",
      "rank": 18
@@ -1263,8 +1299,8 @@
       "developer_ergonomics": 44.2,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1306,7 +1342,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "API Reference Renderers",
      "rank": 19
@@ -1327,8 +1365,8 @@
       "developer_ergonomics": 11.6,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1370,7 +1408,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Docs-as-Code Static Site Generators",
      "rank": 20
@@ -1391,8 +1431,8 @@
       "developer_ergonomics": 32.6,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1434,7 +1474,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "API Reference Renderers",
      "rank": 21
@@ -1455,8 +1497,8 @@
       "developer_ergonomics": 23.3,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1498,7 +1540,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Docs-as-Code Static Site Generators",
      "rank": 22
@@ -1519,8 +1563,8 @@
       "developer_ergonomics": 37.2,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1562,7 +1606,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Docs-as-Code Static Site Generators",
      "rank": 23
@@ -1583,8 +1629,8 @@
       "developer_ergonomics": 23.3,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1626,7 +1672,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Hosted Documentation Platforms",
      "rank": 24
@@ -1647,8 +1695,8 @@
       "developer_ergonomics": 16.3,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1690,7 +1738,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Docs-as-Code Static Site Generators",
      "rank": 25
@@ -1711,8 +1761,8 @@
       "developer_ergonomics": 10.5,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1754,7 +1804,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "API Reference Renderers",
      "rank": 26
@@ -1775,8 +1827,8 @@
       "developer_ergonomics": 20.9,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1818,7 +1870,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Docs-as-Code Static Site Generators",
      "rank": 27
@@ -1849,8 +1903,8 @@
       "developer_ergonomics": 16.7,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1892,7 +1946,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Docs-as-Code Static Site Generators",
      "rank": 28

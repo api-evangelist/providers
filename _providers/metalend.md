@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -62,51 +64,122 @@ apis:
   baseurl_source: declared
   description: Machine-readable flow guide for AI agents — signing formats, wizard flows, and integration gotchas
   name: MetaLend AI Agent Guide API
+  phrasing_intents:
+  - id: getSkillMd
+    intent: Read the AI agent flow guide
+    question: What authentication flow and signing formats does MetaLend expect for AI agents?
+  phrasing_ops: 1
   slug: metalend-ai-agent-guide-api
 - baseURL: https://api.metalend.tech
   baseurl_source: declared
   description: Get challenge / verify challenge authentication
   name: MetaLend Auth API
+  phrasing_intents:
+  - id: createAuthChallenge
+    intent: Issue a wallet challenge for SIWE signing
+    question: How does a user sign in to MetaLend by signing a SIWE challenge?
+  - id: verifyAuthChallenge
+    intent: Verify a signed wallet challenge and issue a JWT
+    question: How do I turn a signed SIWE challenge into a JWT?
+  phrasing_ops: 2
   slug: metalend-auth-api
 - baseURL: https://api.metalend.tech
   baseurl_source: declared
   description: Balance queries across pools and protocols
   name: MetaLend Balances API
+  phrasing_intents:
+  - id: getRebalancerBalances
+    intent: Get rebalancer balances across protocols
+    question: How much does my MetaLend rebalancer wallet hold across all protocols?
+  - id: getBridgeBalances
+    intent: Get bridge balances for a wallet
+    question: What balances are sitting in the bridge for my wallet?
+  phrasing_ops: 2
   slug: metalend-balances-api
 - baseURL: https://api.metalend.tech
   baseurl_source: declared
   description: Deposit operations for rebalancing
   name: MetaLend Deposits API
+  phrasing_intents:
+  - id: createDeposit
+    intent: Deposit funds into a DeFi protocol
+    question: How do I move my funds into the best DeFi protocol on a given chain?
+  - id: getDepositStatus
+    intent: Check a deposit's status
+    question: Has my deposit been processed yet?
+  phrasing_ops: 2
   slug: metalend-deposits-api
 - baseURL: https://api.metalend.tech
   baseurl_source: declared
   description: Protocol and pool information
   name: MetaLend Pools API
+  phrasing_intents:
+  - id: getPools
+    intent: List DeFi rebalancing pools and yields
+    question: Which DeFi protocols and tokens does MetaLend support for rebalancing?
+  phrasing_ops: 1
   slug: metalend-pools-api
 - baseURL: https://api.metalend.tech
   baseurl_source: declared
   description: Reward aggregation and claim data
   name: MetaLend Rewards API
+  phrasing_intents:
+  - id: getRewards
+    intent: Get cross-protocol rewards for a wallet
+    question: How much rebalancing reward is owed to my wallet?
+  phrasing_ops: 1
   slug: metalend-rewards-api
 - baseURL: https://api.metalend.tech
   baseurl_source: declared
   description: The Services API from MetaLend — 1 operation(s) for services.
   name: MetaLend Services API
+  phrasing_intents:
+  - id: getV1Services
+    intent: List MetaLend API services
+    question: Which MetaLend API services are available and where are their docs?
+  phrasing_ops: 1
   slug: metalend-services-api
 - baseURL: https://api.metalend.tech
   baseurl_source: declared
   description: Transaction cost queries
   name: MetaLend Transaction Costs API
+  phrasing_intents:
+  - id: getTransactionCosts
+    intent: Get gas and deposit costs per chain
+    question: What is the gas fee and minimum deposit for a token on each chain?
+  phrasing_ops: 1
   slug: metalend-transaction-costs-api
 - baseURL: https://api.metalend.tech
   baseurl_source: declared
   description: User rebalancer configuration management
   name: MetaLend User Configuration API
+  phrasing_intents:
+  - id: updateConfig
+    intent: Configure rebalancing for a token
+    question: How do I set up rebalancing for a token across Aave, Morpho and Euler?
+  - id: getConfig
+    intent: Get rebalancing config for a wallet
+    question: What rebalancing configuration is set for my wallet?
+  - id: getDefaultConfig
+    intent: Get default pool config for a token
+    question: What pools does the rebalancer default to for a token?
+  phrasing_ops: 3
   slug: metalend-user-configuration-api
 - baseURL: https://api.metalend.tech
   baseurl_source: declared
   description: Withdrawal operations from pools
   name: MetaLend Withdrawals API
+  phrasing_intents:
+  - id: createWithdrawal
+    intent: Withdraw rebalancer-held funds to my wallet
+    question: How do I pull tokens back from my rebalancer contract to my wallet?
+  - id: getV1WithdrawalsByTrackingId
+    intent: Check a withdrawal's status
+    question: Has my rebalancer withdrawal gone through yet?
+  - id: getWithdrawalVersion
+    intent: Get the rebalancing withdrawal contract version
+    question: Which version of the rebalancer contract do I need to sign withdrawals against?
+  phrasing_ops: 3
   slug: metalend-withdrawals-api
 artifact_total: 24
 collections:
@@ -323,7 +396,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 36.2
     contract_governance: 31.8
@@ -331,7 +404,7 @@ score:
     developer_ergonomics: 41.9
     discoverability: 73.2
     operational_transparency: 4.8
-  previous_composite: 43.2
+  previous_composite: 43.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -348,8 +421,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 22.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

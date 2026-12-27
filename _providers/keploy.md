@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Hosted, remote Model Context Protocol server (streamable HTTP, bearer kep_ PAT auth) at https://api.keploy.io/client/v1/mcp. Probed live 2026-09-03: anonymous tools/list returns 7 gateway tools (searc'
@@ -558,8 +560,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -578,10 +580,13 @@ skill_count: 3
 skills:
 - name: keploy-generate-and-run-api-tests
   slug: keploy-generate-and-run-api-tests
+  url: https://artifacts.apis.io/keploy/skills/keploy-generate-and-run-api-tests.md
 - name: keploy-manage-recordings-and-mocks
   slug: keploy-manage-recordings-and-mocks
+  url: https://artifacts.apis.io/keploy/skills/keploy-manage-recordings-and-mocks.md
 - name: keploy-run-load-tests
   slug: keploy-run-load-tests
+  url: https://artifacts.apis.io/keploy/skills/keploy-run-load-tests.md
 slug: keploy
 tags:
 - Testing & QA

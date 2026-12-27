@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 47.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -71,27 +73,82 @@ apis:
   conformant_ops: 0
   description: The About API from songbrain-ai, for about.
   name: songbrain-ai About API
+  phrasing_intents:
+  - id: index__get
+    intent: Get the API's overview and links
+    question: What does the Songbrain API do and where are its links?
+  - id: pricing_pricing_get
+    intent: See pricing and usage limits
+    question: What does the Songbrain API cost and what limits apply?
+  - id: status_status_get
+    intent: Check the service status
+    question: Is the Songbrain service up right now?
+  phrasing_ops: 3
   slug: songbrain-ai-about-api
 - baseURL: https://api.songbrain.ai/v1
   baseurl_source: declared
   description: The Account API from songbrain-ai, for account.
   name: songbrain-ai Account API
+  phrasing_intents:
+  - id: account_account_get
+    intent: Check my free songs and credits
+    question: How many free songs do I have left?
+  phrasing_ops: 1
   slug: songbrain-ai-account-api
 - baseURL: https://api.songbrain.ai/v1
   baseurl_source: declared
   conformant_ops: 0
   description: The Examples (no key) API from songbrain-ai, for examples (no key).
   name: songbrain-ai Examples (no key) API
+  phrasing_intents:
+  - id: list_examples_examples_get
+    intent: List example analyses
+    question: What example analyses are available for music video planning?
+  - id: get_example_examples__example_id__get
+    intent: Get a full example analysis
+    question: How do I get the full analysis of one example?
+  - id: get_example_shot_plan_examples__example_id__shot_plan_get
+    intent: Get an example shot plan
+    question: What shot plan does a Songbrain example analysis suggest?
+  phrasing_ops: 3
   slug: songbrain-ai-examples-no-key-api
 - baseURL: https://api.songbrain.ai/v1
   baseurl_source: declared
   description: The Songs API from songbrain-ai, for songs.
   name: songbrain-ai Songs API
+  phrasing_intents:
+  - id: create_song_songs_post
+    intent: Analyze a song for a music video
+    question: How do I get a music video story and shot plan for a song?
+  - id: list_songs_songs_get
+    intent: List my songs
+    question: Which songs have I uploaded to Songbrain?
+  - id: get_song_songs__song_id__get
+    intent: Get a song's analysis
+    question: What does Songbrain think of a particular song?
+  - id: delete_song_songs__song_id__delete
+    intent: Delete a song and its analysis
+    question: How do I permanently remove a song I uploaded?
+  - id: get_song_shot_plan_songs__song_id__shot_plan_get
+    intent: Get a song's shot plan
+    question: What shot plan does Songbrain suggest for a song?
+  - id: add_direction_songs__song_id__direction_post
+    intent: Add a video direction to a Song DNA song
+    question: How do I turn a Song DNA song into a full video direction song?
+  phrasing_ops: 6
   slug: songbrain-ai-songs-api
 - baseURL: https://api.songbrain.ai/v1
   baseurl_source: declared
   description: The Webhooks API from songbrain-ai, for webhooks.
   name: songbrain-ai Webhooks API
+  phrasing_intents:
+  - id: webhook_test_webhooks_test_post
+    intent: Test a webhook URL
+    question: How do I check that my endpoint receives Songbrain webhooks?
+  - id: webhook_deliveries_webhooks_deliveries_get
+    intent: List recent webhook deliveries
+    question: Which webhook deliveries failed in the last 30 days?
+  phrasing_ops: 2
   slug: songbrain-ai-webhooks-api
 artifact_total: 18
 common:
@@ -337,13 +394,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 58.48
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 62.8
     catalog_earned_first_party: 20.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
     access_clarity: 89.4
     contract_governance: 22.0
@@ -357,7 +414,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 57.9
+  previous_composite: 58.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -374,8 +431,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -402,8 +459,10 @@ skill_count: 2
 skills:
 - name: analyze-song
   slug: songbrain-ai-analyze-song
+  url: https://artifacts.apis.io/songbrain-ai/skills/songbrain-ai-analyze-song.md
 - name: get-example-shot-plan
   slug: songbrain-ai-get-example-shot-plan
+  url: https://artifacts.apis.io/songbrain-ai/skills/songbrain-ai-get-example-shot-plan.md
 slug: songbrain-ai
 tags:
 - Company

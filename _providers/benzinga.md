@@ -19,7 +19,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: bearer
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
@@ -38,16 +38,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-12-20'
+  score: 34.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -61,11 +63,27 @@ apis:
   baseurl_source: declared
   description: 'Structured real-time and historical financial news from the Benzinga newsroom, with channel filters, removed-news deltas, and Why Is It Moving (WIIM) one-line explanations of price action, queried by '
   name: Benzinga Newsfeed & Why Is It Moving API
+  phrasing_intents:
+  - id: get-news
+    intent: Get analyst reports and news
+    question: Can I pull analyst reports for a stock published since a date?
+  - id: get-removed-news
+    intent: Get news items removed from the feed
+    question: Which news items were removed from the feed recently?
+  phrasing_ops: 2
   slug: benzinga-newsfeed-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: Trending-ticker rankings and per-ticker trend scores aggregated across time intervals from Benzinga audience activity.
   name: Benzinga Ticker Trends API
+  phrasing_intents:
+  - id: get-ticker-trend-data
+    intent: Get trending data for stock tickers
+    question: What are the NASDAQ tickers trending most right now?
+  - id: get-ticker-trend-list-data
+    intent: List trending tickers by score
+    question: What securities are trending most right now?
+  phrasing_ops: 2
   slug: benzinga-ticker-trends-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
@@ -76,6 +94,11 @@ apis:
   baseurl_source: declared
   description: Push delivery of Benzinga calendar, signal, and sentiment data to customer endpoints with filterable, resilient webhooks and a test-delivery endpoint.
   name: Benzinga Data Webhook Engine
+  phrasing_intents:
+  - id: get-webhook-test
+    intent: Test a webhook endpoint
+    question: How do I check that my webhook endpoint receives analyst report data?
+  phrasing_ops: 1
   slug: benzinga-webhook-api
 - baseURL: wss://api.benzinga.com
   baseurl_source: declared
@@ -89,187 +112,441 @@ apis:
   baseurl_source: declared
   description: The Analyst Insights API from Benzinga — 1 operation(s) for analyst insights.
   name: Benzinga Analyst Insights API
+  phrasing_intents:
+  - id: get-analyst-insights-v1
+    intent: Get analyst research on securities
+    question: What analyst research and recommendations exist on a stock?
+  phrasing_ops: 1
   slug: benzinga-analyst-insights-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The Analyst Reports API from Benzinga — 1 operation(s) for analyst reports.
   name: Benzinga Analyst Reports API
+  phrasing_intents:
+  - id: get-analyst-reports-raw-text-data
+    intent: Get full-text analyst research reports
+    question: Can I read the full text of analyst research reports?
+  phrasing_ops: 1
   slug: benzinga-analyst-reports-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The Block Trade API from Benzinga — 1 operation(s) for block trade.
   name: Benzinga Block Trade API
+  phrasing_intents:
+  - id: get-block-trade-v1
+    intent: Get block trade data
+    question: What unusually large trades have institutions been doing?
+  phrasing_ops: 1
   slug: benzinga-block-trade-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The Bulls Say Bears Say API from Benzinga — 1 operation(s) for bulls say bears say.
   name: Benzinga Bulls Say Bears Say API
+  phrasing_intents:
+  - id: get-bulls-say-bears-say-v1
+    intent: Get bull and bear cases for a stock
+    question: What are the latest bullish and bearish arguments for a stock?
+  phrasing_ops: 1
   slug: benzinga-bulls-say-bears-say-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The calls API from Benzinga — 2 operation(s) for calls.
   name: Benzinga Calls API
+  phrasing_intents:
+  - id: get-conference-calls
+    intent: List conference calls
+    question: Which conference calls have been completed for a stock?
+  - id: delete-conference-call-by-id
+    intent: Delete a conference call
+    question: Can I delete a conference call?
+  - id: get-conference-call-by-id
+    intent: Get a conference call transcript
+    question: Can I get the transcript of a specific call?
+  - id: update-conference-call-by-id
+    intent: Update a conference call
+    question: Can I change the title or status of a call?
+  phrasing_ops: 4
   slug: benzinga-calls-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Channels API from Benzinga — 1 operation(s) for channels.
   name: Benzinga Channels API
+  phrasing_intents:
+  - id: get-channels
+    intent: List news channels
+    question: Which news channels can I filter news items by?
+  phrasing_ops: 1
   slug: benzinga-channels-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The conference_calls API from Benzinga — 1 operation(s) for conference_calls.
   name: Benzinga Conference Calls API
+  phrasing_intents:
+  - id: get-conference-calls
+    intent: Get scheduled conference calls
+    question: When is a company's next earnings call scheduled?
+  phrasing_ops: 1
   slug: benzinga-conference-calls-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The consensus_ratings API from Benzinga — 1 operation(s) for consensus_ratings.
   name: Benzinga Consensus Ratings API
+  phrasing_intents:
+  - id: get-consensus-ratings-v1
+    intent: Get analyst consensus ratings for a stock
+    question: What is the analyst consensus price target and rating distribution for a stock?
+  phrasing_ops: 1
   slug: benzinga-consensus-ratings-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The Dividends API from Benzinga — 2 operation(s) for dividends.
   name: Benzinga Dividends API
+  phrasing_intents:
+  - id: get-dividends
+    intent: List dividend events (v2.1)
+    question: What dividends are scheduled for a given date?
+  - id: get-dividends-v22
+    intent: List dividend events with confirmed dates (v2.2)
+    question: Which dividend dates are confirmed versus unconfirmed?
+  phrasing_ops: 2
   slug: benzinga-dividends-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The earnings API from Benzinga — 1 operation(s) for earnings.
   name: Benzinga Earnings API
+  phrasing_intents:
+  - id: get-earnings
+    intent: Get the earnings calendar
+    question: When are the next earnings calls for a stock?
+  phrasing_ops: 1
   slug: benzinga-earnings-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The economics API from Benzinga — 1 operation(s) for economics.
   name: Benzinga Economics API
+  phrasing_intents:
+  - id: get-economics
+    intent: Get economic calendar data
+    question: What was the latest US CPI number and how did it compare to consensus?
+  phrasing_ops: 1
   slug: benzinga-economics-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The ERx Gaps API from Benzinga — 1 operation(s) for erx gaps.
   name: Benzinga ERx Gaps API
+  phrasing_intents:
+  - id: get-erx-gaps
+    intent: Get earnings reaction gaps
+    question: What price gaps happened after earnings announcements?
+  phrasing_ops: 1
   slug: benzinga-erx-gaps-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The events API from Benzinga — 1 operation(s) for events.
   name: Benzinga Events API
+  phrasing_intents:
+  - id: get-events
+    intent: Get corporate calendar events
+    question: What investor meetings, conferences and special announcements are on the corporate calendar?
+  phrasing_ops: 1
   slug: benzinga-events-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The fda API from Benzinga — 1 operation(s) for fda.
   name: Benzinga Fda API
+  phrasing_intents:
+  - id: get-fda
+    intent: Get FDA approvals, trials and PDUFA dates
+    question: Has the FDA approved any new drugs this week?
+  phrasing_ops: 1
   slug: benzinga-fda-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The Fundamentals API from Benzinga — 20 operation(s) for fundamentals.
   name: Benzinga Fundamentals API
+  phrasing_intents:
+  - id: get-fundamentals-v21
+    intent: Get enhanced financial fundamentals for securities
+    question: Can I get the latest enhanced fundamentals for a stock, including ratios and company info, from the v2.1 endpoint?
+  - id: get-alpha-beta-v21
+    intent: Get a stock's alpha and beta
+    question: How volatile is a stock compared with the market, and what is its alpha and beta?
+  - id: get-asset-classification-v21
+    intent: Get sector and industry classification for stocks
+    question: What sector and industry is a stock in, according to the v2.1 classification?
+  - id: get-company-v21
+    intent: Get detailed company financial data
+    question: Can I pull a company's key metrics and operational statistics from the v2.1 endpoint?
+  - id: get-company-profile-v21
+    intent: Get a company's profile and executives
+    question: Who are the key executives of a company and where is it headquartered?
+  - id: get-earning-ratios-v21
+    intent: Get earnings ratios like P/E and EPS
+    question: What is the P/E ratio and EPS for a stock, and can I get them from the v2.1 endpoint?
+  - id: get-earnings-reports-v21
+    intent: Get quarterly and annual earnings reports
+    question: Can I pull a company's quarterly and annual earnings reports, including revenue and net income?
+  - id: getApiV21FundamentalsFinancials
+    intent: Get balance sheets, income and cash flow from v2.1
+    question: Can I pull the balance sheet, income statement and cash flow data for a stock from the v2.1 endpoint?
+  phrasing_ops: 20
   slug: benzinga-fundamentals-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The Government Trade Reports API from Benzinga — 1 operation(s) for government trade reports.
   name: Benzinga Government Trade Reports API
+  phrasing_intents:
+  - id: get-government-trade-reports
+    intent: Get congressional trade disclosure reports
+    question: What did members of Congress trade on a given day?
+  phrasing_ops: 1
   slug: benzinga-government-trade-reports-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The Government Trades API from Benzinga — 1 operation(s) for government trades.
   name: Benzinga Government Trades API
+  phrasing_intents:
+  - id: get-government-trades
+    intent: List members' stock trades
+    question: Which members of Congress traded stocks on a given day?
+  phrasing_ops: 1
   slug: benzinga-government-trades-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The guidance API from Benzinga — 1 operation(s) for guidance.
   name: Benzinga Guidance API
+  phrasing_intents:
+  - id: get-guidance
+    intent: Get management guidance for a date range
+    question: What EPS and revenue guidance did companies give for next quarter?
+  phrasing_ops: 1
   slug: benzinga-guidance-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The Halt Resume API from Benzinga — 1 operation(s) for halt resume.
   name: Benzinga Halt Resume API
+  phrasing_intents:
+  - id: get-halt-resume-v1
+    intent: Get trading halt and resume data
+    question: Which stocks were halted or resumed trading today?
+  phrasing_ops: 1
   slug: benzinga-halt-resume-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The Insider Transaction API from Benzinga — 2 operation(s) for insider transaction.
   name: Benzinga Insider Transaction API
+  phrasing_intents:
+  - id: get-insider-transaction
+    intent: List insider transactions from SEC filings
+    question: How do I list insider purchases and sales from SEC Form 4 filings?
+  - id: get-insider-transaction-owner
+    intent: Get information about insider owners
+    question: Who are the officers and directors that file insider transactions?
+  phrasing_ops: 2
   slug: benzinga-insider-transaction-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The ipos API from Benzinga — 2 operation(s) for ipos.
   name: Benzinga Ipos API
+  phrasing_intents:
+  - id: get-ipos-v21
+    intent: List IPOs by date (v2.1)
+    question: Which IPOs priced on a given date?
+  - id: get-ipos-v2
+    intent: List IPOs by date (v2)
+    question: What IPOs are scheduled for a specific day?
+  phrasing_ops: 2
   slug: benzinga-ipos-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The logos API from Benzinga — 2 operation(s) for logos.
   name: Benzinga Logos API
+  phrasing_intents:
+  - id: logo-bulk-sync
+    intent: Sync the full logo dataset
+    question: How do I download every company logo at once?
+  - id: get-search-logos
+    intent: Get logos for specific securities
+    question: How do I get the light and dark logos for a list of tickers?
+  phrasing_ops: 2
   slug: benzinga-logos-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The ma API from Benzinga — 1 operation(s) for ma.
   name: Benzinga Ma API
+  phrasing_intents:
+  - id: get-ma
+    intent: List mergers and acquisitions
+    question: Has a company announced a merger or acquisition?
+  phrasing_ops: 1
   slug: benzinga-ma-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The Market Data API from Benzinga — 3 operation(s) for market data.
   name: Benzinga Market Data API
+  phrasing_intents:
+  - id: get-movers
+    intent: Get stocks that moved most in a session
+    question: Which stocks moved the most in the regular session today?
+  - id: get-short-interest
+    intent: Get short interest data for stocks
+    question: How short is a stock right now, and how many days to cover?
+  - id: get-bars-v2
+    intent: Get historical price bars for stocks
+    question: What were the daily highs and lows for a stock last month?
+  phrasing_ops: 3
   slug: benzinga-market-data-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The News Analytics API from Benzinga — 1 operation(s) for news analytics.
   name: Benzinga News Analytics API
+  phrasing_intents:
+  - id: get-newsquantified-data
+    intent: Get quantitative news analytics
+    question: How do I get sentiment scores and market impact for news about a stock?
+  phrasing_ops: 1
   slug: benzinga-news-analytics-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The offerings API from Benzinga — 1 operation(s) for offerings.
   name: Benzinga Offerings API
+  phrasing_intents:
+  - id: get-offerings
+    intent: Get secondary offering data
+    question: What secondary offerings have companies announced recently?
+  phrasing_ops: 1
   slug: benzinga-offerings-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The Option Activity API from Benzinga — 1 operation(s) for option activity.
   name: Benzinga Option Activity API
+  phrasing_intents:
+  - id: get-option-activity-v1
+    intent: Get unusual options activity
+    question: What unusual options trades have been reported today?
+  phrasing_ops: 1
   slug: benzinga-option-activity-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The participants API from Benzinga — 1 operation(s) for participants.
   name: Benzinga Participants API
+  phrasing_intents:
+  - id: delete-participant-by-id
+    intent: Delete a conference call participant
+    question: Can I remove a speaker from a transcript participant list?
+  - id: update-participant-by-id
+    intent: Update a conference call participant
+    question: Can I change a speaker's name or role in a transcript participant list?
+  phrasing_ops: 2
   slug: benzinga-participants-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The QuoteDelayed API from Benzinga — 2 operation(s) for quotedelayed.
   name: Benzinga QuoteDelayed API
+  phrasing_intents:
+  - id: get-quote-delayed-v1
+    intent: Get delayed quotes (v1)
+    question: Can I get delayed quotes for a list of symbols using the v1 endpoint?
+  - id: get-quote-delayed-v2
+    intent: Get delayed quotes (v2)
+    question: Which symbols can I request delayed quotes for on the v2 endpoint?
+  phrasing_ops: 2
   slug: benzinga-quotedelayed-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The ratings_analysts API from Benzinga — 1 operation(s) for ratings_analysts.
   name: Benzinga Ratings Analysts API
+  phrasing_intents:
+  - id: get-ratings-analysts
+    intent: List ratings analysts
+    question: Which analysts provide ratings on the ratings calendar?
+  phrasing_ops: 1
   slug: benzinga-ratings-analysts-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The ratings API from Benzinga — 1 operation(s) for ratings.
   name: Benzinga Ratings API
+  phrasing_intents:
+  - id: get-ratings
+    intent: Get analyst ratings and price targets
+    question: What upgrades, downgrades and price target changes have Wall Street analysts made?
+  phrasing_ops: 1
   slug: benzinga-ratings-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The ratings_firms API from Benzinga — 1 operation(s) for ratings_firms.
   name: Benzinga Ratings Firms API
+  phrasing_intents:
+  - id: get-ratings-firms
+    intent: List firms that issue analyst ratings
+    question: Which brokerage firms issue analyst ratings?
+  phrasing_ops: 1
   slug: benzinga-ratings-firms-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The removed API from Benzinga — 1 operation(s) for removed.
   name: Benzinga Removed API
+  phrasing_intents:
+  - id: get-removed
+    intent: List removed calendar events
+    question: Which earnings or conference calls were removed from the calendar?
+  phrasing_ops: 1
   slug: benzinga-removed-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The splits API from Benzinga — 1 operation(s) for splits.
   name: Benzinga Splits API
+  phrasing_intents:
+  - id: get-splits
+    intent: Get the stock splits calendar
+    question: When will a company split its stock, and what's the ratio?
+  phrasing_ops: 1
   slug: benzinga-splits-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The status API from Benzinga — 1 operation(s) for status.
   name: Benzinga Status API
+  phrasing_intents:
+  - id: query-status-view
+    intent: Query the conference call status view
+    question: What is the status of the conference call transcripts?
+  - id: postApiV1TranscriptsStatus
+    intent: Query the conference call status view (POST)
+    question: Can I POST a JSON body to the transcripts status view?
+  phrasing_ops: 2
   slug: benzinga-status-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The summaries API from Benzinga — 2 operation(s) for summaries.
   name: Benzinga Summaries API
+  phrasing_intents:
+  - id: get-summaries
+    intent: List conference call summaries
+    question: Can I get summaries of conference calls for a stock?
+  - id: get-summary-by-call-id
+    intent: Get a conference call summary
+    question: What does a specific call summary say?
+  - id: update-summary-by-call-id
+    intent: Update a conference call summary
+    question: Can I change the language or summary text of a call?
+  phrasing_ops: 3
   slug: benzinga-summaries-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
   description: The transcripts API from Benzinga — 2 operation(s) for transcripts.
   name: Benzinga Transcripts API
+  phrasing_intents:
+  - id: delete-transcript-segments-by-id
+    intent: Delete a segment from a conference call transcript
+    question: How do I remove a single segment from a call transcript?
+  - id: update-transcript-segments-by-id
+    intent: Edit a segment of a conference call transcript
+    question: How do I fix the speaker or text in one segment of a call transcript?
+  - id: update-transcript-speaker
+    intent: Rename a speaker across a transcript
+    question: How do I rename a speaker so their name shows up everywhere in a transcript?
+  phrasing_ops: 3
   slug: benzinga-transcripts-api
 artifact_total: 143
 asyncapis:
@@ -828,7 +1105,7 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
@@ -843,7 +1120,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 58.4
+  previous_composite: 58.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -860,8 +1137,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 35.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -884,10 +1161,13 @@ skill_count: 3
 skills:
 - name: build-an-analyst-ratings-brief-for-a-ticker
   slug: benzinga-analyst-ratings-brief
+  url: https://artifacts.apis.io/benzinga/skills/benzinga-analyst-ratings-brief.md
 - name: research-earnings-with-calendar-transcripts-and-summaries
   slug: benzinga-earnings-research
+  url: https://artifacts.apis.io/benzinga/skills/benzinga-earnings-research.md
 - name: monitor-benzinga-news-and-sentiment-for-a-watchlist
   slug: benzinga-monitor-news-sentiment
+  url: https://artifacts.apis.io/benzinga/skills/benzinga-monitor-news-sentiment.md
 slug: benzinga
 tags:
 - Finance

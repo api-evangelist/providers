@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 44.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 2
@@ -546,14 +548,14 @@ rules:
   slug: yapily-rules
 score:
   band: developing
-  composite: 52.3
+  composite: 52.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.51
+      contribution: -0.4
       facet: regulatory
       mean: 20.4
-      score: 17.0
+      score: 17.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -563,7 +565,7 @@ score:
       weight: 0.1
     base: 53.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.3
+    uncapped: 52.41
   coverage:
     artifact_dirs: 43
     catalog_earned: 69.0
@@ -571,7 +573,7 @@ score:
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.5
+  delta: 0.1
   facets:
     access_clarity: 17.0
     contract_governance: 31.8
@@ -587,7 +589,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 41.8
+  previous_composite: 52.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -603,10 +605,10 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 17.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+    score: 17.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -624,14 +626,19 @@ skill_count: 5
 skills:
 - name: yapily-create-and-approve-beneficiary
   slug: yapily-create-and-approve-beneficiary
+  url: https://artifacts.apis.io/yapily/skills/yapily-create-and-approve-beneficiary.md
 - name: yapily-create-and-list-application-beneficiaries
   slug: yapily-create-and-list-application-beneficiaries
+  url: https://artifacts.apis.io/yapily/skills/yapily-create-and-list-application-beneficiaries.md
 - name: yapily-create-and-retrieve-user
   slug: yapily-create-and-retrieve-user
+  url: https://artifacts.apis.io/yapily/skills/yapily-create-and-retrieve-user.md
 - name: yapily-payments-create-and-retrieve
   slug: yapily-payments-create-and-retrieve
+  url: https://artifacts.apis.io/yapily/skills/yapily-payments-create-and-retrieve.md
 - name: yapily-webhook-management
   slug: yapily-webhook-management
+  url: https://artifacts.apis.io/yapily/skills/yapily-webhook-management.md
 slug: yapily
 tags:
 - Open Banking

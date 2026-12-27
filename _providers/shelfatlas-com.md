@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -61,53 +63,148 @@ apis:
   baseurl_source: declared
   description: The Chains API from shelfatlas-com — 1 operation(s) for chains.
   name: shelfatlas-com Chains API
+  phrasing_intents:
+  - id: listChains
+    intent: List retail chains in the catalog
+    question: Which Danish retail chains are in the catalog?
+  phrasing_ops: 1
   slug: shelfatlas-com-chains-api
 - baseURL: https://api.shelfatlas.com
   baseurl_source: declared
   description: The MCP API from shelfatlas-com — 1 operation(s) for mcp.
   name: shelfatlas-com MCP API
+  phrasing_intents:
+  - id: mcpJsonRpc
+    intent: Send JSON-RPC requests to the MCP server
+    question: How do I call the MCP server with a JSON-RPC request?
+  phrasing_ops: 1
   slug: shelfatlas-com-mcp-api
 - baseURL: https://api.shelfatlas.com
   baseurl_source: declared
   description: The Observations API from shelfatlas-com — 3 operation(s) for observations.
   name: shelfatlas-com Observations API
+  phrasing_intents:
+  - id: readShelfLabel
+    intent: Read a product name, price and EAN from a shelf label photo
+    question: How do I read the price and EAN off a shelf label from a photo?
+  - id: createObservation
+    intent: Report stock status or price seen on a shelf
+    question: How do I report that a product is out of stock on a shelf?
+  - id: recordSteeringEvent
+    intent: Record a best-choice card render for a product
+    question: How does a partner surface report which store a best-choice card picked?
+  phrasing_ops: 3
   slug: shelfatlas-com-observations-api
 - baseURL: https://api.shelfatlas.com
   baseurl_source: declared
   description: The ObservedPrices API from shelfatlas-com — 1 operation(s) for observedprices.
   name: shelfatlas-com Observed Prices API
+  phrasing_intents:
+  - id: listObservedPrices
+    intent: List latest shelf prices observed per store
+    question: What is the latest price a product is actually selling for in a store?
+  phrasing_ops: 1
   slug: shelfatlas-com-observedprices-api
 - baseURL: https://api.shelfatlas.com
   baseurl_source: declared
   description: The Offers API from shelfatlas-com — 8 operation(s) for offers.
   name: shelfatlas-com Offers API
+  phrasing_intents:
+  - id: listProductOffers
+    intent: List offers matched to a product
+    question: Which offers are matched to a product in the curated catalog?
+  - id: listOffers
+    intent: List offers by product, brand or chain
+    question: What offers exist for a particular brand or chain?
+  - id: getOffer
+    intent: Get an offer by id
+    question: How do I look up one offer by its id?
+  - id: searchOffers
+    intent: Search offers by title
+    question: How do I search offers by title and see the nearest store?
+  - id: sampleOffers
+    intent: Sample offers for items across chains
+    question: What are the top offers for my items across my chains?
+  - id: getOfferHistory
+    intent: Get price history for an item key
+    question: How has the price of an item changed over time across chains?
+  - id: listPriceDrops
+    intent: List this week's biggest price drops
+    question: Which items dropped most in price this week?
+  - id: getOfferTermHistory
+    intent: Get weekly price history for a search term
+    question: How has a search term's price trended over time across chains?
+  phrasing_ops: 8
   slug: shelfatlas-com-offers-api
 - baseURL: https://api.shelfatlas.com
   baseurl_source: declared
   description: The Price history API from shelfatlas-com — 1 operation(s) for price history.
   name: shelfatlas-com Price history API
+  phrasing_intents:
+  - id: getPriceHistory
+    intent: Get daily minimum price history for products
+    question: What was the lowest price each day for a set of products?
+  phrasing_ops: 1
   slug: shelfatlas-com-price-history-api
 - baseURL: https://api.shelfatlas.com
   baseurl_source: declared
   description: The Products API from shelfatlas-com — 3 operation(s) for products.
   name: shelfatlas-com Products API
+  phrasing_intents:
+  - id: listProducts
+    intent: Search the curated product catalog
+    question: Which products are in the curated Danish catalog?
+  - id: getProduct
+    intent: Look up a product by id or EAN
+    question: How do I look up a product when I only have its EAN?
+  - id: listProductOffers
+    intent: List offers matched to a product
+    question: Which offers are matched to a product in the catalog?
+  phrasing_ops: 3
   slug: shelfatlas-com-products-api
 - baseURL: https://api.shelfatlas.com
   baseurl_source: declared
   conformant_ops: 1
   description: The SeoTerms API from shelfatlas-com — 1 operation(s) for seoterms.
   name: shelfatlas-com Seo Terms API
+  phrasing_intents:
+  - id: listSeoTerms
+    intent: List SEO terms from active offers
+    question: Which Danish SEO terms are driving the most campaign offers?
+  phrasing_ops: 1
   slug: shelfatlas-com-seoterms-api
 - baseURL: https://api.shelfatlas.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Stats API from shelfatlas-com — 1 operation(s) for stats.
   name: shelfatlas-com Stats API
+  phrasing_intents:
+  - id: getStats
+    intent: Get public catalog aggregates
+    question: How many offers and chains does ShelfAtlas cover?
+  phrasing_ops: 1
   slug: shelfatlas-com-stats-api
 - baseURL: https://api.shelfatlas.com
   baseurl_source: declared
   description: The Stores API from shelfatlas-com — 5 operation(s) for stores.
   name: shelfatlas-com Stores API
+  phrasing_intents:
+  - id: listStores
+    intent: List stores or find the nearest
+    question: Which stores carry a product I'm looking at?
+  - id: getStore
+    intent: Get a store by id
+    question: What are the details of one store?
+  - id: getStoreStock
+    intent: Get a store's shelf stock signals
+    question: Is a product in stock at a store right now?
+  - id: getStoreLocalPrices
+    intent: Get a store's crowd-observed shelf prices
+    question: What did people actually pay for a product at a store?
+  - id: listNearbyLocalPrices
+    intent: Get local shelf prices near a point
+    question: What is the latest shelf price for a product near a location?
+  phrasing_ops: 5
   slug: shelfatlas-com-stores-api
 artifact_total: 32
 common:
@@ -339,7 +436,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 42.9
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
@@ -383,8 +480,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

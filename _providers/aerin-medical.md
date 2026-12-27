@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Aerin Medical website at aerinmedical.com: the route index of the site''s content management system, catalogued as one site surface rather than as separat'
@@ -259,8 +261,8 @@ score:
     regime: Health
     regime_id: health
     score: 27.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -283,8 +285,10 @@ skill_count: 2
 skills:
 - name: Find an ENT trained on Aerin procedures
   slug: aerin-medical-find-treating-ent
+  url: https://artifacts.apis.io/aerin-medical/skills/aerin-medical-find-treating-ent.md
 - name: Search Aerin Medical site content
   slug: aerin-medical-search-site-content
+  url: https://artifacts.apis.io/aerin-medical/skills/aerin-medical-search-site-content.md
 slug: aerin-medical
 tags:
 - Company

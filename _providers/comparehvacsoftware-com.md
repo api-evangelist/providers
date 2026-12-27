@@ -249,8 +249,10 @@ skill_count: 2
 skills:
 - name: compare-hvac-software
   slug: comparehvacsoftware-com-compare-hvac-software
+  url: https://artifacts.apis.io/comparehvacsoftware-com/skills/comparehvacsoftware-com-compare-hvac-software.md
 - name: submit-enquiry
   slug: comparehvacsoftware-com-submit-enquiry
+  url: https://artifacts.apis.io/comparehvacsoftware-com/skills/comparehvacsoftware-com-submit-enquiry.md
 slug: comparehvacsoftware-com
 tags:
 - Company

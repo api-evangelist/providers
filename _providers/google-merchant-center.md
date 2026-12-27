@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 73
   human_in_the_loop: 1
@@ -70,11 +72,33 @@ apis:
   baseurl_source: declared
   description: The Issueresolution API from Google Merchant Center — 3 operation(s) for issueresolution.
   name: Google Merchant Center Issueresolution API
+  phrasing_intents:
+  - id: merchantapi.issueresolution.renderaccountissues
+    intent: Render account issues for a merchant
+    question: What issues are holding up my merchant account and what can I do about them?
+  - id: merchantapi.issueresolution.renderproductissues
+    intent: Render product issues for a merchant
+    question: What issues are flagged on a specific product and how can I fix them?
+  - id: merchantapi.issueresolution.triggeraction
+    intent: Start an action on a merchant account
+    question: How do I start an action on a merchant account from a third-party app?
+  phrasing_ops: 3
   slug: google-merchant-center-issueresolution-api
 - baseURL: https://merchantapi.googleapis.com
   baseurl_source: declared
   description: The TermsOfService API from Google Merchant Center — 3 operation(s) for termsofservice.
   name: Google Merchant Center Terms Of Service API
+  phrasing_intents:
+  - id: merchantapi.termsOfService.get
+    intent: Get a Merchant Center terms of service version
+    question: What does a specific version of the Merchant Center terms of service say?
+  - id: merchantapi.termsOfService.retrieveLatest
+    intent: Get the latest Merchant Center ToS for a region
+    question: What is the most recent version of the Merchant Center terms of service for a region?
+  - id: merchantapi.termsOfService.accept
+    intent: Accept Merchant Center terms of service
+    question: How do I accept the Merchant Center terms of service?
+  phrasing_ops: 3
   slug: google-merchant-center-termsofservice-api
 artifact_total: 27
 asyncapis:
@@ -431,13 +455,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 66.61
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 73.2
     catalog_earned_first_party: 8.0
     catalog_gap: 41.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -445,7 +469,7 @@ score:
     developer_ergonomics: 45.3
     discoverability: 89.3
     operational_transparency: 64.3
-  previous_composite: 66.4
+  previous_composite: 66.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -460,8 +484,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 37.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

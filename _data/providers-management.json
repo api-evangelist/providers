@@ -16,34 +16,34 @@
      "slug": "wso2",
      "description": "Choreo Labs (formerly WSO2; wso2.com now redirects to choreolabs.com, observed 2026-12-05) makes WSO2 API Manager, an open-source API management platform supporting REST, SOAP, and GraphQL with flexible hybrid deployment. It provides a unified control plane for managing APIs, AI models, and agents across on-premises, hybrid, and cloud environments. WSO2 is recognized as a Leader in the Forrester Wave API Management Q3 2024 report.",
      "screenshot": "https://artifacts.apis.io/wso2/screenshots/wso2-2026-06-20T201634.png",
-     "score": 86.6,
+     "score": 90.4,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
-      "discoverability": 83.3,
-      "contract_quality": 70.6,
+      "discoverability": 82.1,
+      "contract_quality": 74.7,
       "contract_governance": 62.9,
-      "operational_transparency": 78.6,
-      "developer_ergonomics": 68.0,
+      "operational_transparency": 85.7,
+      "developer_ergonomics": 82.0,
       "access_clarity": 100.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 48.1,
+      "score": 47.0,
       "matched_via": "fallback"
      },
-     "agent_score": 35.3,
+     "agent_score": 39.8,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
       "agentic_access": "derived",
       "reversibility_documented": "documented",
-      "mcp_server": "documented",
-      "auth_clarity": "bearer",
+      "mcp_server": false,
+      "auth_clarity": "negotiable",
       "idempotency": false,
       "error_semantics": "verified",
       "openapi_examples": "verified",
@@ -58,7 +58,7 @@
       "protected_resource_metadata": false,
       "dynamic_client_registration": false,
       "agentic_commerce": false,
-      "pagination_ratio": false,
+      "pagination_ratio": "partial",
       "operation_distinctiveness": "mostly",
       "mcp_tool_quality": "na",
       "onboarding_descriptor": false,
@@ -66,11 +66,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": true,
-      "cli": "half",
+      "cli": "three_quarters",
       "oss_license_coverage": "most",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 1
@@ -91,8 +93,8 @@
       "developer_ergonomics": 91.3,
       "access_clarity": 78.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -141,10 +143,78 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "listed",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 2
+    },
+    {
+     "name": "Boomi",
+     "slug": "boomi",
+     "description": "Boomi is a leading integration platform that allows organizations to connect applications, data, and people across cloud and on-premise environments. By leveraging Boomi's intuitive visual interface and pre-built connectors, businesses can quickly and easily create integrations that streamline processes, improve productivity, and enhance the overall customer experience.",
+     "screenshot": "https://artifacts.apis.io/boomi/screenshots/boomi-2026-06-20T173607.png",
+     "score": 78.6,
+     "band": "exemplar",
+     "band_label": "Exemplar",
+     "facets": {
+      "discoverability": 81.7,
+      "contract_quality": 77.5,
+      "contract_governance": 31.8,
+      "operational_transparency": 71.4,
+      "developer_ergonomics": 62.2,
+      "access_clarity": 95.7
+     },
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 40.4,
+      "matched_via": "fallback"
+     },
+     "agent_score": 57.4,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "verified",
+      "mcp_server": "platform",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "verified",
+      "event_surface_described": "verified",
+      "agent_skills": "verified",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": true,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "mostly",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "partial"
+     },
+     "tier": "Full-Stack API Management Platforms",
+     "rank": 3
     },
     {
      "name": "Amazon API Gateway",
@@ -162,8 +232,8 @@
       "developer_ergonomics": 79.7,
       "access_clarity": 91.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -205,10 +275,12 @@
       "oss_license_coverage": "full",
       "usage_api": "na",
       "mcp_registry_listing": "listed",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Gateways, Ingress and the Data Plane",
-     "rank": 3
+     "rank": 4
     },
     {
      "name": "Google Cloud API Gateway",
@@ -226,8 +298,8 @@
       "developer_ergonomics": 73.3,
       "access_clarity": 83.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -269,10 +341,12 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Gateways, Ingress and the Data Plane",
-     "rank": 4
+     "rank": 5
     },
     {
      "name": "Zuplo",
@@ -290,8 +364,8 @@
       "developer_ergonomics": 56.4,
       "access_clarity": 91.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -333,10 +407,12 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Full-Stack API Management Platforms",
-     "rank": 5
+     "rank": 6
     },
     {
      "name": "Kong",
@@ -354,8 +430,8 @@
       "developer_ergonomics": 63.4,
       "access_clarity": 91.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -363,7 +439,7 @@
       "score": 29.0,
       "matched_via": "fallback"
      },
-     "agent_score": 46.8,
+     "agent_score": 47.7,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -378,7 +454,7 @@
       "event_surface_described": "verified",
       "agent_skills": "partial",
       "well_known_catalog": false,
-      "consent_identity": false,
+      "consent_identity": "signal",
       "agent_card": false,
       "dry_run_mode": false,
       "delegated_identity": "served",
@@ -397,10 +473,12 @@
       "oss_license_coverage": "most",
       "usage_api": "na",
       "mcp_registry_listing": "listed",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Full-Stack API Management Platforms",
-     "rank": 6
+     "rank": 7
     },
     {
      "name": "Apigee",
@@ -418,8 +496,8 @@
       "developer_ergonomics": 75.0,
       "access_clarity": 76.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "AI & Biometrics",
@@ -461,71 +539,9 @@
       "oss_license_coverage": "full",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
-     },
-     "tier": "Full-Stack API Management Platforms",
-     "rank": 7
-    },
-    {
-     "name": "Boomi",
-     "slug": "boomi",
-     "description": "Boomi is a leading integration platform that allows organizations to connect applications, data, and people across cloud and on-premise environments. By leveraging Boomi's intuitive visual interface and pre-built connectors, businesses can quickly and easily create integrations that streamline processes, improve productivity, and enhance the overall customer experience.",
-     "screenshot": "https://artifacts.apis.io/boomi/screenshots/boomi-2026-06-20T173607.png",
-     "score": 69.3,
-     "band": "exemplar",
-     "band_label": "Exemplar",
-     "facets": {
-      "discoverability": 81.7,
-      "contract_quality": 70.3,
-      "contract_governance": 31.8,
-      "operational_transparency": 50.0,
-      "developer_ergonomics": 62.2,
-      "access_clarity": 95.7
-     },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 31.1,
-      "matched_via": "fallback"
-     },
-     "agent_score": 47.1,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": "platform",
-      "auth_clarity": "served",
-      "idempotency": false,
-      "error_semantics": "verified",
-      "openapi_examples": "partial",
-      "rate_limit_signal": "derived",
-      "event_surface_described": "verified",
-      "agent_skills": "verified",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": "served",
-      "protected_resource_metadata": "verified",
-      "dynamic_client_registration": true,
-      "agentic_commerce": false,
-      "pagination_ratio": "partial",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": true,
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na",
-      "oss_license_coverage": "na",
-      "usage_api": "na",
-      "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 8
@@ -535,7 +551,7 @@
      "slug": "gravitee",
      "description": "Gravitee.io is an open-source API management platform from GraviteeSource, combining a high-performance API Gateway, full-lifecycle API Management, Access Management (IAM), Cockpit (multi-environment control plane), an Alert Engine, a Kubernetes Operator, and a new AI Agent Management suite with native MCP and LLM-proxy capabilities. The core projects are Apache 2.0 OSS, with an Enterprise commercial offering and a managed Gravitee Cloud SaaS. The platform supports synchronous and asynchronous APIs across REST, GraphQL, WebSocket, gRPC, SSE, Webhooks, Kafka, MQTT, AMQP, and Model Context Protocol (MCP).",
      "screenshot": "https://artifacts.apis.io/gravitee/screenshots/gravitee-2026-06-20T182344.png",
-     "score": 67.6,
+     "score": 67.4,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
@@ -546,8 +562,8 @@
       "developer_ergonomics": 75.0,
       "access_clarity": 83.0
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -589,7 +605,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 9
@@ -606,75 +624,11 @@
    "shown": 9,
    "providers": [
     {
-     "name": "Bifrost",
-     "slug": "bifrost",
-     "description": "Bifrost is a high-performance open-source AI gateway that unifies access to 20+ AI providers through a single OpenAI-compatible API. It supports 1,000+ models with adaptive load balancing, automatic failover, semantic caching, and enterprise observability features. Bifrost is open-source under Apache 2.0.",
-     "screenshot": "https://artifacts.apis.io/bifrost/screenshots/bifrost-2026-06-20T173231.png",
-     "score": 65.7,
-     "band": "strong",
-     "band_label": "Strong",
-     "facets": {
-      "discoverability": 71.7,
-      "contract_quality": 66.7,
-      "contract_governance": 18.2,
-      "operational_transparency": 50.0,
-      "developer_ergonomics": 66.9,
-      "access_clarity": 80.9
-     },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 27.9,
-      "matched_via": "fallback"
-     },
-     "agent_score": 47.1,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": "documented",
-      "mcp_server": "verified",
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": "verified",
-      "openapi_examples": "partial",
-      "rate_limit_signal": "verified",
-      "event_surface_described": "documented",
-      "agent_skills": "documented",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": true,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "partial",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "full",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "quarter",
-      "oss_license_coverage": "na",
-      "usage_api": "na",
-      "mcp_registry_listing": "na",
-      "model_metadata": "full"
-     },
-     "tier": "Gateways, Ingress and the Data Plane",
-     "rank": 10
-    },
-    {
      "name": "Tyk",
      "slug": "tyk",
      "description": "Tyk is an open-source API gateway and management platform supporting REST, GraphQL, gRPC, and Async APIs with a developer portal, analytics, and flexible deployment across cloud, on-premise, and hybrid environments.",
      "screenshot": "https://artifacts.apis.io/tyk/screenshots/tyk-2026-06-20T195900.png",
-     "score": 65.4,
+     "score": 65.9,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -685,8 +639,8 @@
       "developer_ergonomics": 66.3,
       "access_clarity": 68.1
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -728,9 +682,77 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Full-Stack API Management Platforms",
+     "rank": 10
+    },
+    {
+     "name": "Bifrost",
+     "slug": "bifrost",
+     "description": "Bifrost is a high-performance open-source AI gateway that unifies access to 20+ AI providers through a single OpenAI-compatible API. It supports 1,000+ models with adaptive load balancing, automatic failover, semantic caching, and enterprise observability features. Bifrost is open-source under Apache 2.0.",
+     "screenshot": "https://artifacts.apis.io/bifrost/screenshots/bifrost-2026-06-20T173231.png",
+     "score": 65.7,
+     "band": "strong",
+     "band_label": "Strong",
+     "facets": {
+      "discoverability": 71.7,
+      "contract_quality": 66.7,
+      "contract_governance": 18.2,
+      "operational_transparency": 50.0,
+      "developer_ergonomics": 66.9,
+      "access_clarity": 80.9
+     },
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 27.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 47.1,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "documented",
+      "mcp_server": "verified",
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "partial",
+      "rate_limit_signal": "verified",
+      "event_surface_described": "documented",
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": true,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "partial",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "full",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "quarter",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "full",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
+     },
+     "tier": "Gateways, Ingress and the Data Plane",
      "rank": 11
     },
     {
@@ -749,8 +771,8 @@
       "developer_ergonomics": 51.2,
       "access_clarity": 63.8
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -792,7 +814,9 @@
       "oss_license_coverage": "full",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Gateways, Ingress and the Data Plane",
      "rank": 12
@@ -813,8 +837,8 @@
       "developer_ergonomics": 79.1,
       "access_clarity": 59.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -856,10 +880,78 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Gateways, Ingress and the Data Plane",
      "rank": 13
+    },
+    {
+     "name": "Red Hat 3scale",
+     "slug": "red-hat-3scale",
+     "description": "Red Hat 3scale API Management is an enterprise-grade API management platform that enables organizations to share, secure, distribute, control, and monetize APIs across internal and external teams. It provides a developer portal, analytics, access control, policy enforcement, and billing for REST, SOAP, GraphQL, and other API types. 3scale runs on-premises via OpenShift or as a hosted managed service, and is fully Kubernetes-native.",
+     "screenshot": "https://artifacts.apis.io/red-hat-3scale/screenshots/red-hat-3scale-2026-06-20T192716.png",
+     "score": 62.2,
+     "band": "strong",
+     "band_label": "Strong",
+     "facets": {
+      "discoverability": 83.9,
+      "contract_quality": 64.0,
+      "contract_governance": 22.0,
+      "operational_transparency": 61.9,
+      "developer_ergonomics": 75.0,
+      "access_clarity": 53.2
+     },
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 36.7,
+      "matched_via": "fallback"
+     },
+     "agent_score": 26.8,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": "partial",
+      "rate_limit_signal": "derived",
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "half",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
+     },
+     "tier": "Full-Stack API Management Platforms",
+     "rank": 14
     },
     {
      "name": "IBM API Connect",
@@ -877,8 +969,8 @@
       "developer_ergonomics": 64.5,
       "access_clarity": 61.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -920,71 +1012,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
-     },
-     "tier": "Full-Stack API Management Platforms",
-     "rank": 14
-    },
-    {
-     "name": "Red Hat 3scale",
-     "slug": "red-hat-3scale",
-     "description": "Red Hat 3scale API Management is an enterprise-grade API management platform that enables organizations to share, secure, distribute, control, and monetize APIs across internal and external teams. It provides a developer portal, analytics, access control, policy enforcement, and billing for REST, SOAP, GraphQL, and other API types. 3scale runs on-premises via OpenShift or as a hosted managed service, and is fully Kubernetes-native.",
-     "screenshot": "https://artifacts.apis.io/red-hat-3scale/screenshots/red-hat-3scale-2026-06-20T192716.png",
-     "score": 61.9,
-     "band": "strong",
-     "band_label": "Strong",
-     "facets": {
-      "discoverability": 83.9,
-      "contract_quality": 64.3,
-      "contract_governance": 22.0,
-      "operational_transparency": 61.9,
-      "developer_ergonomics": 73.3,
-      "access_clarity": 53.2
-     },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 36.7,
-      "matched_via": "fallback"
-     },
-     "agent_score": 30.9,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": "verified",
-      "openapi_examples": "partial",
-      "rate_limit_signal": "derived",
-      "event_surface_described": "verified",
-      "agent_skills": false,
-      "well_known_catalog": true,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": false,
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "half",
-      "oss_license_coverage": "na",
-      "usage_api": "na",
-      "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 15
@@ -1005,8 +1035,8 @@
       "developer_ergonomics": 47.1,
       "access_clarity": 61.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1048,7 +1078,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 16
@@ -1069,8 +1101,8 @@
       "developer_ergonomics": 73.3,
       "access_clarity": 44.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1112,7 +1144,9 @@
       "oss_license_coverage": "most",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 17
@@ -1133,8 +1167,8 @@
       "developer_ergonomics": 62.2,
       "access_clarity": 51.1
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1176,7 +1210,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 18
@@ -1208,8 +1244,8 @@
       "developer_ergonomics": 57.4,
       "access_clarity": 53.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1251,7 +1287,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Gateways, Ingress and the Data Plane",
      "rank": 19
@@ -1272,8 +1310,8 @@
       "developer_ergonomics": 40.7,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1315,7 +1353,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Gateways, Ingress and the Data Plane",
      "rank": 20
@@ -1336,8 +1376,8 @@
       "developer_ergonomics": 64.5,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1379,7 +1419,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 21
@@ -1400,8 +1442,8 @@
       "developer_ergonomics": 61.6,
       "access_clarity": 19.1
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1443,7 +1485,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Gateways, Ingress and the Data Plane",
      "rank": 22
@@ -1464,8 +1508,8 @@
       "developer_ergonomics": 41.3,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1507,7 +1551,9 @@
       "oss_license_coverage": "na",
       "usage_api": true,
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 23
@@ -1528,8 +1574,8 @@
       "developer_ergonomics": 76.7,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1571,7 +1617,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Gateways, Ingress and the Data Plane",
      "rank": 24
@@ -1592,8 +1640,8 @@
       "developer_ergonomics": 43.5,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1635,7 +1683,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 25
@@ -1656,8 +1706,8 @@
       "developer_ergonomics": 24.4,
       "access_clarity": 25.5
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1699,7 +1749,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 26
@@ -1720,8 +1772,8 @@
       "developer_ergonomics": 32.6,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1763,7 +1815,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 27
@@ -1784,8 +1838,8 @@
       "developer_ergonomics": 19.2,
       "access_clarity": 36.2
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1827,7 +1881,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Gateways, Ingress and the Data Plane",
      "rank": 28
@@ -1848,8 +1904,8 @@
       "developer_ergonomics": 41.2,
       "access_clarity": 10.6
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1891,7 +1947,9 @@
       "oss_license_coverage": "most",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Gateways, Ingress and the Data Plane",
      "rank": 29
@@ -1922,8 +1980,8 @@
       "developer_ergonomics": 25.0,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1965,7 +2023,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 30
@@ -1986,8 +2046,8 @@
       "developer_ergonomics": 34.9,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2029,7 +2089,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 31
@@ -2050,8 +2112,8 @@
       "developer_ergonomics": 27.9,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2093,7 +2155,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Gateways, Ingress and the Data Plane",
      "rank": 32
@@ -2114,8 +2178,8 @@
       "developer_ergonomics": 32.6,
       "access_clarity": 57.4
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2172,7 +2236,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 33
@@ -2203,8 +2269,8 @@
       "developer_ergonomics": 17.9,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2246,7 +2312,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Gateways, Ingress and the Data Plane",
      "rank": 34
@@ -2267,8 +2335,8 @@
       "developer_ergonomics": 30.2,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-20",
-     "schema_version": "0.42.1",
+     "scored_at": "2026-12-26",
+     "schema_version": "0.43.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2310,7 +2378,9 @@
       "oss_license_coverage": "na",
       "usage_api": "na",
       "mcp_registry_listing": "na",
-      "model_metadata": "na"
+      "model_metadata": "na",
+      "per_operation_cost_declared": "na",
+      "ratelimit_headers_declared": "na"
      },
      "tier": "Gateways, Ingress and the Data Plane",
      "rank": 35

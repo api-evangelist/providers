@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 47.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -326,8 +328,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -347,12 +349,16 @@ skill_count: 4
 skills:
 - name: Answer a MAKEUP BY MARIO policy, shipping or returns question
   slug: makeup-by-mario-answer-policy
+  url: https://artifacts.apis.io/makeup-by-mario/skills/makeup-by-mario-answer-policy.md
 - name: Build a MAKEUP BY MARIO cart
   slug: makeup-by-mario-build-cart
+  url: https://artifacts.apis.io/makeup-by-mario/skills/makeup-by-mario-build-cart.md
 - name: Hand off a MAKEUP BY MARIO checkout to a human
   slug: makeup-by-mario-complete-checkout
+  url: https://artifacts.apis.io/makeup-by-mario/skills/makeup-by-mario-complete-checkout.md
 - name: Find a MAKEUP BY MARIO product and pin the right shade
   slug: makeup-by-mario-find-shade
+  url: https://artifacts.apis.io/makeup-by-mario/skills/makeup-by-mario-find-shade.md
 slug: makeup-by-mario
 tags:
 - Company

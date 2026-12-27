@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,68 +50,182 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://public-api.workstream.us
   baseurl_source: declared
   description: Applicants represent people who have applied for positions within your company.
   name: Workstream Applicants API
+  phrasing_intents:
+  - id: GetApplicant
+    intent: Get one applicant's application
+    question: How do I look up a single applicant's application by UUID?
+  - id: GetApplicantForm
+    intent: Get an applicant's custom forms
+    question: What questions and answers did an applicant fill in on their custom forms?
+  - id: GetApplicants
+    intent: List applicants to a position
+    question: Which applicants have been hired for a position?
+  phrasing_ops: 3
   slug: workstream-applicants-api
 - baseURL: https://public-api.workstream.us
   baseurl_source: declared
   description: The Workstream API uses OAuth 2.0 Bearer access tokens to authenticate requests. You can view and manage your access tokens in the [Workstream Dashboard](https://hr.workstream.us/#/company?currentPane
   name: Workstream Authorization API
+  phrasing_intents:
+  - id: CreateAnAccessToken
+    intent: Create an access token
+    question: How do I get an access token for my application?
+  - id: RefreshAnAccessToken
+    intent: Refresh an access token
+    question: How do I renew an expiring access token?
+  - id: RevokeAnAccessToken
+    intent: Revoke an access token
+    question: How do I invalidate an access token?
+  phrasing_ops: 3
   slug: workstream-authorization-api
 - baseURL: https://public-api.workstream.us
   baseurl_source: declared
   description: Company Roles represent roles within your company.
   name: Workstream Company Roles API
+  phrasing_intents:
+  - id: GetCompanyRoles
+    intent: List company roles
+    question: What company roles exist in Workstream?
+  phrasing_ops: 1
   slug: workstream-company-roles-api
 - baseURL: https://public-api.workstream.us
   baseurl_source: declared
   description: Company Users represent people who are system users within your company.
   name: Workstream Company Users API
+  phrasing_intents:
+  - id: GetCompanyUsers
+    intent: List company users
+    question: Which company users are active?
+  - id: CreateCompanyStaff
+    intent: Add a company user
+    question: How do I add a new company user?
+  - id: updateCompanyStaff
+    intent: Change a company user's role or permissions
+    question: Can I change an existing company user's role?
+  - id: disableCompanyStaff
+    intent: Deactivate a company user
+    question: How do I deactivate an active company user?
+  phrasing_ops: 4
   slug: workstream-company-users-api
 - baseURL: https://public-api.workstream.us
   baseurl_source: declared
   description: Custom field config for location, department, job posting and employee within your company.
   name: Workstream Custom Field API
+  phrasing_intents:
+  - id: ListCustomFields
+    intent: List custom fields
+    question: What custom fields exist in Workstream?
+  - id: CreateCustomField
+    intent: Create a custom field
+    question: How do I add a new custom field to a record type?
+  - id: UpdateCustomField
+    intent: Update a custom field
+    question: How do I change an existing custom field?
+  - id: CreateOrUpdateCustomFieldValues
+    intent: Set custom field values on an entity
+    question: How do I set custom field values on a record?
+  phrasing_ops: 4
   slug: workstream-custom-field-api
 - baseURL: https://public-api.workstream.us
   baseurl_source: declared
   description: Departments represent departments within your company.
   name: Workstream Departments API
+  phrasing_intents:
+  - id: GetDepartment
+    intent: Get a department
+    question: How do I look up one department by its ID?
+  - id: GetDepartments
+    intent: List departments
+    question: Which departments exist in our Workstream account?
+  phrasing_ops: 2
   slug: workstream-departments-api
 - baseURL: https://public-api.workstream.us
   baseurl_source: declared
   description: Employee Documents represent documents that are associated with employees within your company.
   name: Workstream Employee Documents API
+  phrasing_intents:
+  - id: GetEmployeeDocument
+    intent: Download an employee document
+    question: How do I download a single employee document by its ID?
+  - id: GetEmployeeDocuments
+    intent: List employee documents
+    question: Which documents have been submitted by an employee with a given first and last name?
+  phrasing_ops: 2
   slug: workstream-employee-documents-api
 - baseURL: https://public-api.workstream.us
   baseurl_source: declared
   description: Employees represent applicants who have been accepted into a new position, or people who are already working for your company.
   name: Workstream Employees API
+  phrasing_intents:
+  - id: GetEmployee
+    intent: Get an employee record
+    question: How do I look up one employee's record by UUID?
+  - id: GetEmployees
+    intent: List employees
+    question: Which employees started in a given date range?
+  phrasing_ops: 2
   slug: workstream-employees-api
 - baseURL: https://public-api.workstream.us
   baseurl_source: declared
   description: Imported Employee Infos represent imported employee information that is associated with employees within your company.
   name: Workstream Imported Employee Infos API
+  phrasing_intents:
+  - id: ListImportedEmployeeInfos
+    intent: List imported employee information records
+    question: Which imported employee info records have been uploaded?
+  phrasing_ops: 1
   slug: workstream-imported-employee-infos-api
 - baseURL: https://public-api.workstream.us
   baseurl_source: declared
   description: Locations represent store locations within your company.
   name: Workstream Locations API
+  phrasing_intents:
+  - id: GetLocation
+    intent: Look up a location
+    question: How do I get the details of one location?
+  - id: GetLocations
+    intent: List locations
+    question: Which locations exist in Workstream?
+  phrasing_ops: 2
   slug: workstream-locations-api
 - baseURL: https://public-api.workstream.us
   baseurl_source: declared
   description: Positions represent open job requisitions within your company that are looking to be filled.
   name: Workstream Positions API
+  phrasing_intents:
+  - id: GetPosition
+    intent: Get a position
+    question: How do I look up a single job position by its ID?
+  - id: GetPositions
+    intent: List job positions
+    question: Which open positions are available in a given location?
+  phrasing_ops: 2
   slug: workstream-positions-api
 - baseURL: https://public-api.workstream.us
   baseurl_source: declared
   description: Team Members represent team members that are managed within your company.
   name: Workstream Team Members API
+  phrasing_intents:
+  - id: GetTeamMember
+    intent: Look up a team member
+    question: How do I see one person's profile and status in Workstream?
+  - id: UpdateTeamMemberStatus
+    intent: Change a team member's status
+    question: How do I mark someone as offboarded?
+  - id: GetTeamMembers
+    intent: List team members
+    question: Who works in a particular location?
+  - id: CreateTeamMember
+    intent: Add a new team member
+    question: How do I add a new person to the team?
+  phrasing_ops: 4
   slug: workstream-team-members-api
 artifact_total: 30
 collections:
@@ -329,7 +445,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 76.6
     contract_governance: 13.6
@@ -337,7 +453,7 @@ score:
     developer_ergonomics: 55.8
     discoverability: 73.2
     operational_transparency: 23.8
-  previous_composite: 54.3
+  previous_composite: 54.5
   provenance:
     contracts:
       callable: 100.0
@@ -350,8 +466,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 24.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

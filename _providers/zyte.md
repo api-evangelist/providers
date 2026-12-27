@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: full
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: The HTTP API for Scrapy Cloud, Zyte's hosted platform for running Scrapy spiders. Schedule, stop, update and delete jobs; list and count queued work; read job metadata, logs, requests and scraped item
@@ -383,7 +385,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 89.4
     contract_governance: 18.2
@@ -397,7 +399,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 68.1
+  previous_composite: 68.5
   provenance:
     conformance: derived
     contracts:
@@ -413,8 +415,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -441,34 +443,49 @@ skill_count: 15
 skills:
 - name: scrape-add-page-object
   slug: zyte-scrape-add-page-object
+  url: https://artifacts.apis.io/zyte/skills/zyte-scrape-add-page-object.md
 - name: scrape-analyze-page
   slug: zyte-scrape-analyze-page
+  url: https://artifacts.apis.io/zyte/skills/zyte-scrape-analyze-page.md
 - name: scrape-codegen-analyze
   slug: zyte-scrape-codegen-analyze
+  url: https://artifacts.apis.io/zyte/skills/zyte-scrape-codegen-analyze.md
 - name: scrape-codegen-generate
   slug: zyte-scrape-codegen-generate
+  url: https://artifacts.apis.io/zyte/skills/zyte-scrape-codegen-generate.md
 - name: scrape-codegen
   slug: zyte-scrape-codegen
+  url: https://artifacts.apis.io/zyte/skills/zyte-scrape-codegen.md
 - name: scrape-create-spider
   slug: zyte-scrape-create-spider
+  url: https://artifacts.apis.io/zyte/skills/zyte-scrape-create-spider.md
 - name: scrape-define
   slug: zyte-scrape-define
+  url: https://artifacts.apis.io/zyte/skills/zyte-scrape-define.md
 - name: scrape-ensure-project
   slug: zyte-scrape-ensure-project
+  url: https://artifacts.apis.io/zyte/skills/zyte-scrape-ensure-project.md
 - name: scrape-explore-site
   slug: zyte-scrape-explore-site
+  url: https://artifacts.apis.io/zyte/skills/zyte-scrape-explore-site.md
 - name: scrape-review-schema
   slug: zyte-scrape-review-schema
+  url: https://artifacts.apis.io/zyte/skills/zyte-scrape-review-schema.md
 - name: scrape-scrapy-cloud
   slug: zyte-scrape-scrapy-cloud
+  url: https://artifacts.apis.io/zyte/skills/zyte-scrape-scrapy-cloud.md
 - name: scrape-spec
   slug: zyte-scrape-spec
+  url: https://artifacts.apis.io/zyte/skills/zyte-scrape-spec.md
 - name: scrape-zyte-api-stats
   slug: zyte-scrape-zyte-api-stats
+  url: https://artifacts.apis.io/zyte/skills/zyte-scrape-zyte-api-stats.md
 - name: scrape-zyte-login
   slug: zyte-scrape-zyte-login
+  url: https://artifacts.apis.io/zyte/skills/zyte-scrape-zyte-login.md
 - name: scrape
   slug: zyte-scrape
+  url: https://artifacts.apis.io/zyte/skills/zyte-scrape.md
 slug: zyte
 tags:
 - Crawling

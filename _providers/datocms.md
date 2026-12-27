@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -68,38 +70,97 @@ apis:
   baseurl_source: declared
   description: The Environments API from DatoCMS — 1 operation(s) for environments.
   name: DatoCMS Environments API
+  phrasing_intents:
+  - id: listEnvironments
+    intent: List environments
+    question: What environments exist in my DatoCMS project?
+  phrasing_ops: 1
   slug: datocms-environments-api
 - baseURL: https://site-api.datocms.com
   baseurl_source: declared
   description: The Fields API from DatoCMS — 1 operation(s) for fields.
   name: DatoCMS Fields API
+  phrasing_intents:
+  - id: listFields
+    intent: List all fields in the project
+    question: Which fields are defined across all item types?
+  phrasing_ops: 1
   slug: datocms-fields-api
 - baseURL: https://site-api.datocms.com
   baseurl_source: declared
   description: The Item Types API from DatoCMS — 1 operation(s) for item types.
   name: DatoCMS Item Types API
+  phrasing_intents:
+  - id: listItemTypes
+    intent: List item types (models)
+    question: What item types are defined in my DatoCMS project?
+  - id: createItemType
+    intent: Create an item type
+    question: How do I define a new model for content?
+  phrasing_ops: 2
   slug: datocms-item-types-api
 - baseURL: https://site-api.datocms.com
   baseurl_source: declared
   description: The Items API from DatoCMS — 3 operation(s) for items.
   name: DatoCMS Items API
+  phrasing_intents:
+  - id: listItems
+    intent: List content items
+    question: How do I list all the content items in a DatoCMS project?
+  - id: createItem
+    intent: Create a content item
+    question: How do I add a new content item to my DatoCMS project?
+  - id: getItem
+    intent: Retrieve a content item
+    question: How do I fetch one content item by its ID?
+  - id: updateItem
+    intent: Update a content item
+    question: How do I change the title or body of an existing content item?
+  - id: deleteItem
+    intent: Delete a content item
+    question: How do I remove a content item from my project?
+  - id: publishItem
+    intent: Publish a content item
+    question: How do I publish a content item so it goes live?
+  phrasing_ops: 6
   slug: datocms-items-api
 - baseURL: https://site-api.datocms.com
   baseurl_source: declared
   description: The Site API from DatoCMS — 1 operation(s) for site.
   name: DatoCMS Site API
+  phrasing_intents:
+  - id: getSite
+    intent: Get the site's details
+    question: What is the name and handle of my DatoCMS site?
+  phrasing_ops: 1
   slug: datocms-site-api
 - baseURL: https://site-api.datocms.com
   baseurl_source: declared
   description: The Uploads API from DatoCMS — 1 operation(s) for uploads.
   name: DatoCMS Uploads API
+  phrasing_intents:
+  - id: listUploads
+    intent: List uploaded files
+    question: Which files have I uploaded to DatoCMS?
+  - id: createUpload
+    intent: Upload a file
+    question: How do I upload an image or document to DatoCMS?
+  phrasing_ops: 2
   slug: datocms-uploads-api
 - baseURL: https://site-api.datocms.com
   baseurl_source: declared
   description: The Webhooks API from DatoCMS — 1 operation(s) for webhooks.
   name: DatoCMS Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhooks
+    question: Which webhooks are registered on my DatoCMS project?
+  - id: createWebhook
+    intent: Register a webhook
+    question: How do I register a webhook to get notified when content is published?
+  phrasing_ops: 2
   slug: datocms-webhooks-api
-artifact_total: 48
+artifact_total: 56
 collections:
 - collection_type: postman
   name: DatoCMS Content Management Environments API
@@ -359,13 +420,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 48.69
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 74.4
     catalog_earned_first_party: 12.0
     catalog_gap: 40.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 27.3
@@ -373,7 +434,7 @@ score:
     developer_ergonomics: 35.3
     discoverability: 73.2
     operational_transparency: 35.7
-  previous_composite: 48.4
+  previous_composite: 48.7
   provenance:
     agentic_access: derived
     contracts:
@@ -387,8 +448,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -407,22 +468,38 @@ security:
   name: DatoCMS Vulnerability Disclosure
   slug: datocms-vulnerability-disclosure
   summary_line: security.txt · contact published
-skill_count: 12
+skill_count: 20
 skills:
+- name: datocms-cda
+  slug: datocms-cda-2
 - name: datocms-cda
   slug: datocms-cda
 - name: datocms-cli
+  slug: datocms-cli-2
+- name: datocms-cli
   slug: datocms-cli
+- name: datocms-cma
+  slug: datocms-cma-2
 - name: datocms-cma
   slug: datocms-cma
 - name: datocms-content-modeling
+  slug: datocms-content-modeling-2
+- name: datocms-content-modeling
   slug: datocms-content-modeling
+- name: datocms-feedback
+  slug: datocms-feedback-2
 - name: datocms-feedback
   slug: datocms-feedback
 - name: datocms-frontend-integrations
+  slug: datocms-frontend-integrations-2
+- name: datocms-frontend-integrations
   slug: datocms-frontend-integrations
 - name: datocms-plugin
+  slug: datocms-plugin-2
+- name: datocms-plugin
   slug: datocms-plugin
+- name: datocms-setup
+  slug: datocms-setup-2
 - name: datocms-setup
   slug: datocms-setup
 - name: eval-triggers

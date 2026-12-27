@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 44.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 40
   human_in_the_loop: 0
@@ -853,7 +855,7 @@ score:
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
@@ -867,7 +869,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.6
+  previous_composite: 59.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -884,8 +886,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -904,24 +906,34 @@ skill_count: 10
 skills:
 - name: bulk-send
   slug: namirial-bulk-send
+  url: https://artifacts.apis.io/namirial/skills/namirial-bulk-send.md
 - name: download-signed-documents
   slug: namirial-download-signed-documents
+  url: https://artifacts.apis.io/namirial/skills/namirial-download-signed-documents.md
 - name: namirial-draft-lifecycle
   slug: namirial-draft-lifecycle
+  url: https://artifacts.apis.io/namirial/skills/namirial-draft-lifecycle.md
 - name: manage-active-envelope
   slug: namirial-manage-active-envelope
+  url: https://artifacts.apis.io/namirial/skills/namirial-manage-active-envelope.md
 - name: namirial-process-file-workflow
   slug: namirial-process-file-workflow
+  url: https://artifacts.apis.io/namirial/skills/namirial-process-file-workflow.md
 - name: namirial-retrieve-envelope-details
   slug: namirial-retrieve-envelope-details
+  url: https://artifacts.apis.io/namirial/skills/namirial-retrieve-envelope-details.md
 - name: namirial-retrieve-template-information
   slug: namirial-retrieve-template-information
+  url: https://artifacts.apis.io/namirial/skills/namirial-retrieve-template-information.md
 - name: send-document-for-signature
   slug: namirial-send-document-for-signature
+  url: https://artifacts.apis.io/namirial/skills/namirial-send-document-for-signature.md
 - name: namirial-send-envelope-bulk
   slug: namirial-send-envelope-bulk
+  url: https://artifacts.apis.io/namirial/skills/namirial-send-envelope-bulk.md
 - name: send-from-template
   slug: namirial-send-from-template
+  url: https://artifacts.apis.io/namirial/skills/namirial-send-from-template.md
 slug: namirial
 tags:
 - Company

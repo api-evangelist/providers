@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,33 +51,70 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 32.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://wdk-api.tether.io
   baseurl_source: declared
   description: The API Keys API from Tether — 2 operation(s) for api keys.
   name: Tether API Keys API
+  phrasing_intents:
+  - id: getApiV1Keys
+    intent: List my API keys
+    question: Which API keys have I created?
+  - id: postApiV1Keys
+    intent: Create an API key
+    question: How do I generate a new API key?
+  - id: deleteApiV1KeysByHashedKey
+    intent: Revoke an API key
+    question: How do I revoke an API key I no longer use?
+  phrasing_ops: 3
   slug: tether-api-keys-api
 - baseURL: https://wdk-api.tether.io
   baseurl_source: declared
   description: Supported blockchains and token discovery
   name: Tether Chains API
+  phrasing_intents:
+  - id: getApiV1Chains
+    intent: List supported blockchains and tokens
+    question: Which blockchains and tokens does the indexer support?
+  phrasing_ops: 1
   slug: tether-chains-api
 - baseURL: https://wdk-api.tether.io
   baseurl_source: declared
   description: Server health and status checks
   name: Tether Health API
+  phrasing_intents:
+  - id: getApiV1Health
+    intent: Check indexer health
+    question: Is the blockchain indexer up and synced?
+  phrasing_ops: 1
   slug: tether-health-api
 - baseURL: https://wdk-api.tether.io
   baseurl_source: declared
   description: Query current token balances for addresses
   name: Tether Token Balances API
+  phrasing_intents:
+  - id: getApiV1ByBlockchainByTokenByAddressTokenBalances
+    intent: Get one address's balance of a token
+    question: How many tokens does a wallet hold on a given chain?
+  - id: postApiV1BatchTokenBalances
+    intent: Get balances for many addresses at once
+    question: Can I check balances for a whole list of addresses in one request?
+  phrasing_ops: 2
   slug: tether-token-balances-api
 - baseURL: https://wdk-api.tether.io
   baseurl_source: declared
   description: Query token transfer history for addresses
   name: Tether Token Transfers API
+  phrasing_intents:
+  - id: getApiV1ByBlockchainByTokenByAddressTokenTransfers
+    intent: Get token transfers for a wallet
+    question: How do I see incoming and outgoing token transfers for a wallet on a blockchain?
+  - id: postApiV1BatchTokenTransfers
+    intent: Get token transfers for many wallets
+    question: Can I fetch token transfers for several addresses in one request?
+  phrasing_ops: 2
   slug: tether-token-transfers-api
 artifact_total: 19
 collections:
@@ -354,7 +393,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 18.2
@@ -362,7 +401,7 @@ score:
     developer_ergonomics: 86.0
     discoverability: 71.7
     operational_transparency: 57.1
-  previous_composite: 54.3
+  previous_composite: 54.4
   provenance:
     conformance: derived
     contracts:
@@ -378,8 +417,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 28.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -402,10 +441,13 @@ skill_count: 3
 skills:
 - name: tether-indexer-api-keys
   slug: tether-indexer-api-keys
+  url: https://artifacts.apis.io/tether/skills/tether-indexer-api-keys.md
 - name: tether-indexer-balances-and-history
   slug: tether-indexer-balances-and-history
+  url: https://artifacts.apis.io/tether/skills/tether-indexer-balances-and-history.md
 - name: wdk
   slug: tether-wdk-SKILL
+  url: https://artifacts.apis.io/tether/skills/tether-wdk-SKILL.md
 slug: tether
 tags:
 - Company

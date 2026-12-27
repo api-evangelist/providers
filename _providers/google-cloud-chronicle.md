@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -68,21 +70,56 @@ apis:
   baseurl_source: declared
   description: Operations for managing security alerts
   name: Google Cloud Chronicle Alerts API
+  phrasing_intents:
+  - id: listAlerts
+    intent: List security alerts in Chronicle
+    question: What security alerts have been raised in my Chronicle instance?
+  phrasing_ops: 1
   slug: google-cloud-chronicle-alerts-api
 - baseURL: https://chronicle.googleapis.com
   baseurl_source: declared
   description: Operations for managing data ingestion feeds
   name: Google Cloud Chronicle Feeds API
+  phrasing_intents:
+  - id: listFeeds
+    intent: List Chronicle data ingestion feeds
+    question: Which data ingestion feeds exist in my Chronicle instance?
+  - id: createFeed
+    intent: Create a Chronicle data ingestion feed
+    question: How do I start ingesting data into Chronicle from a new source?
+  phrasing_ops: 2
   slug: google-cloud-chronicle-feeds-api
 - baseURL: https://chronicle.googleapis.com
   baseurl_source: declared
   description: Operations for managing reference lists
   name: Google Cloud Chronicle ReferenceLists API
+  phrasing_intents:
+  - id: listReferenceLists
+    intent: List reference lists in a Chronicle instance
+    question: Which reference lists are available in my Chronicle instance?
+  phrasing_ops: 1
   slug: google-cloud-chronicle-referencelists-api
 - baseURL: https://chronicle.googleapis.com
   baseurl_source: declared
   description: Operations for managing detection rules
   name: Google Cloud Chronicle Rules API
+  phrasing_intents:
+  - id: listRules
+    intent: List detection rules in a Chronicle instance
+    question: Which detection rules are configured in my Chronicle instance?
+  - id: createRule
+    intent: Create a detection rule
+    question: How do I add a new YARA-L 2.0 detection rule to Chronicle?
+  - id: getRule
+    intent: Get a detection rule
+    question: How do I read the text of one detection rule?
+  - id: updateRule
+    intent: Update a detection rule
+    question: How do I change the text of an existing detection rule?
+  - id: deleteRule
+    intent: Delete a detection rule
+    question: How do I remove a detection rule I no longer need?
+  phrasing_ops: 5
   slug: google-cloud-chronicle-rules-api
 artifact_total: 27
 collections:
@@ -407,13 +444,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 57.45
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 59.2
     catalog_earned_first_party: 0.0
     catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
@@ -421,7 +458,7 @@ score:
     developer_ergonomics: 61.6
     discoverability: 85.0
     operational_transparency: 50.0
-  previous_composite: 57.3
+  previous_composite: 57.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -437,8 +474,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

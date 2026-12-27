@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 49.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 10
 apis:
 - description: Remote Model Context Protocol server operated by IRONSCALES at mcp.ironscales.com, served over streamable HTTP at /mcp/. Access is OAuth 2.0 protected — an unauthenticated tools/list returns an RFC 67
@@ -571,8 +573,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 34.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -599,16 +601,22 @@ skill_count: 6
 skills:
 - name: Authenticate and pull the IRONSCALES incident queue
   slug: ironscales-authenticate-and-pull-incidents
+  url: https://artifacts.apis.io/ironscales/skills/ironscales-authenticate-and-pull-incidents.md
 - name: Manage IRONSCALES tenant security settings
   slug: ironscales-manage-tenant-security-settings
+  url: https://artifacts.apis.io/ironscales/skills/ironscales-manage-tenant-security-settings.md
 - name: Report IRONSCALES email security posture
   slug: ironscales-report-email-security-posture
+  url: https://artifacts.apis.io/ironscales/skills/ironscales-report-email-security-posture.md
 - name: Respond to an IRONSCALES account takeover incident
   slug: ironscales-respond-to-account-takeover
+  url: https://artifacts.apis.io/ironscales/skills/ironscales-respond-to-account-takeover.md
 - name: Run an IRONSCALES phishing simulation and training campaign
   slug: ironscales-run-phishing-simulation-campaign
+  url: https://artifacts.apis.io/ironscales/skills/ironscales-run-phishing-simulation-campaign.md
 - name: Triage and classify an IRONSCALES phishing incident
   slug: ironscales-triage-and-classify-incident
+  url: https://artifacts.apis.io/ironscales/skills/ironscales-triage-and-classify-incident.md
 slug: ironscales
 tags:
 - Email Security

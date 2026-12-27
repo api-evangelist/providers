@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -62,61 +64,229 @@ apis:
   baseurl_source: declared
   description: The Assets API from Mesh Connect — 2 operation(s) for assets.
   name: Mesh Connect Assets API
+  phrasing_intents:
+  - id: getApiV1AssetsByAssetType
+    intent: List assets of a type
+    question: Which assets are available for a given asset type?
+  - id: getApiV1AssetsEquityBySymbolPrice
+    intent: Get the price of an equity
+    question: What is the current price of a stock symbol?
+  phrasing_ops: 2
   slug: mesh-connect-assets-api
 - baseURL: https://admin-api.meshconnect.com
   baseurl_source: contract
   description: The Auth token API from Mesh Connect — 1 operation(s) for auth token.
   name: Mesh Connect Auth token API
+  phrasing_intents:
+  - id: postAdminApiV1Token
+    intent: Generate an admin auth token
+    question: How do I get a short-lived token to call the Registered client API?
+  phrasing_ops: 1
   slug: mesh-connect-auth-token-api
 - baseURL: https://integration-api.meshconnect.com
   baseurl_source: declared
   description: '### Supported integrations: ```Robinhood``` ```ETrade``` ```Alpaca``` ```WeBull``` ```Stash``` ```InteractiveBrokers``` ```Public``` ```Coinbase``` ```Kraken``` ```CoinbasePro``` ```CryptoCom``` ```Bi'
   name: Mesh Connect Balance API
+  phrasing_intents:
+  - id: postApiV1BalanceGet
+    intent: Get real-time fiat balances
+    question: What is my current cash balance across all connected brokerage accounts?
+  - id: getApiV1BalancePortfolio
+    intent: Get cached aggregated fiat portfolio
+    question: What is my total fiat value across all connected accounts?
+  phrasing_ops: 2
   slug: mesh-connect-balance-api
 - baseURL: https://integration-api.meshconnect.com
   baseurl_source: declared
   description: The BrokerAccountDetail API from Mesh Connect — 1 operation(s) for brokeraccountdetail.
   name: Mesh Connect BrokerAccountDetail API
+  phrasing_intents:
+  - id: postApiV1AccountVerify
+    intent: Verify a connected account's identity
+    question: How do I confirm the KYC details of a user's connected account?
+  phrasing_ops: 1
   slug: mesh-connect-brokeraccountdetail-api
 - baseURL: https://admin-api.meshconnect.com
   baseurl_source: contract
   description: The Main Clients API from Mesh Connect — 1 operation(s) for main clients.
   name: Mesh Connect Main Clients API
+  phrasing_intents:
+  - id: getAdminApiV1ClientCallbackUrls
+    intent: List a main client's allowed callback URLs
+    question: Which callback URLs are allowed for a main client?
+  - id: postAdminApiV1ClientCallbackUrls
+    intent: Update a main client's allowed callback URLs
+    question: How do I change the callback URLs a main client is allowed to use?
+  phrasing_ops: 2
   slug: mesh-connect-main-clients-api
 - baseURL: https://integration-api.meshconnect.com
   baseurl_source: declared
   description: The recommended approach for account authentication. Front manages multiple authentication flows and handles all authentication steps such as MFA codes and OAuth redirect through our web and mobile SD
   name: Mesh Connect Managed Account Authentication API
+  phrasing_intents:
+  - id: getApiV1Cataloglink
+    intent: Get a personalized link to the account catalog
+    question: How do I send a user a link that opens the account catalog for them?
+  - id: postApiV1Cataloglink
+    intent: Get a catalog link with transfer parameters
+    question: Can I pre-fill the amount and destination when a user opens the catalog link?
+  - id: postApiV1Linktoken
+    intent: Get a short-lived Link token
+    question: How do I start a Link session from my client app?
+  - id: postApiV1TokenRefresh
+    intent: Refresh an institution auth token
+    question: How do I refresh the access token for a connected brokerage?
+  - id: deleteApiV1Account
+    intent: Disconnect and erase an institution connection
+    question: How do I disconnect a user's brokerage account and delete all its data?
+  - id: getApiV1Status
+    intent: Check supported institutions and their health
+    question: Which institutions are currently supported and healthy?
+  - id: getApiV1Integrations
+    intent: List all available integrations
+    question: What integrations are available for my users to connect?
+  phrasing_ops: 7
   slug: mesh-connect-managed-account-authentication-api
 - baseURL: https://integration-api.meshconnect.com
   baseurl_source: declared
   description: The Managed Transfers API from Mesh Connect — 10 operation(s) for managed transfers.
   name: Mesh Connect Managed Transfers API
+  phrasing_intents:
+  - id: getApiV1TransfersManagedNetworks
+    intent: List networks supported for transfers
+    question: Which blockchains and networks can I send crypto to through Mesh?
+  - id: getApiV1TransfersManagedIntegrations
+    intent: List integrations supported for transfers
+    question: Which exchanges and wallets can I send crypto to?
+  - id: getApiV1TransfersManagedTokens
+    intent: List tokens supported for transfers
+    question: Which tokens can I send to a given network?
+  - id: getApiV1TransfersManagedVerify
+    intent: Check a transfer before authenticating accounts
+    question: Can I check that a network and token combination is valid before logging in?
+  - id: postApiV1TransfersManagedConfigure
+    intent: See which networks and tokens a transfer can use
+    question: Which networks and tokens can I send from my connected account?
+  - id: postApiV1TransfersManagedPreview
+    intent: Preview and validate a managed transfer
+    question: What fee and network will a transfer actually use?
+  - id: postApiV1TransfersManagedExecute
+    intent: Commit a previously previewed transfer
+    question: How do I commit a transfer I previewed earlier?
+  - id: postApiV1TransfersManagedAddressGet
+    intent: Get a deposit address for an institution
+    question: How do I get a deposit address for a bank or exchange?
+  phrasing_ops: 10
   slug: mesh-connect-managed-transfers-api
 - baseURL: https://integration-api.meshconnect.com
   baseurl_source: declared
   description: '### Supported integrations: ```Robinhood``` ```ETrade``` ```Alpaca``` ```WeBull``` ```Stash``` ```InteractiveBrokers``` ```Public``` ```Coinbase``` ```Kraken``` ```CoinbasePro``` ```CryptoCom``` ```Op'
   name: Mesh Connect Portfolio API
+  phrasing_intents:
+  - id: postApiV1HoldingsGet
+    intent: Get holdings from a connected account
+    question: How do I pull the current holdings from a connected investment account?
+  - id: postApiV1HoldingsValue
+    intent: Get holdings values and performance
+    question: What is the total value and performance of my connected holdings?
+  - id: getApiV1HoldingsPortfolio
+    intent: Get the user's aggregated portfolio
+    question: What is my overall portfolio value across all connected accounts?
+  phrasing_ops: 3
   slug: mesh-connect-portfolio-api
 - baseURL: https://admin-api.meshconnect.com
   baseurl_source: contract
   description: The Registered Clients API from Mesh Connect — 3 operation(s) for registered clients.
   name: Mesh Connect Registered Clients API
+  phrasing_intents:
+  - id: getAdminApiV1SubClient
+    intent: List registered clients
+    question: Which registered clients have been added to the platform?
+  - id: postAdminApiV1SubClient
+    intent: Create a registered client
+    question: How do I register a new client with its legal name and display name?
+  - id: getAdminApiV1SubClientById
+    intent: Get a registered client
+    question: What details are stored for one registered client?
+  - id: putAdminApiV1SubClientById
+    intent: Update a registered client
+    question: How do I rename an existing registered client?
+  - id: deleteAdminApiV1SubClientById
+    intent: Delete a registered client
+    question: How do I remove a registered client?
+  - id: postAdminApiV1SubClientByIdLogo
+    intent: Upload a registered client logo
+    question: How do I upload a logo for a registered client?
+  - id: deleteAdminApiV1SubClientByIdLogo
+    intent: Remove a registered client logo
+    question: How do I remove the logo from a registered client?
+  phrasing_ops: 7
   slug: mesh-connect-registered-clients-api
 - baseURL: https://integration-api.meshconnect.com
   baseurl_source: declared
   description: Not recommended approach. Using this approach, the API client is responsible for handling multiple authentication flows and supporting future updates and changes.
   name: Mesh Connect Self Managed Account Authentication API
+  phrasing_intents:
+  - id: getApiV1AuthenticationSchemes
+    intent: List authentication schemes for integrations
+    question: Which authentication schemes are available for programmatically connecting a brokerage account?
+  - id: postApiV1Authenticate
+    intent: Authenticate a user's brokerage account
+    question: How do I authenticate a user's brokerage or exchange account programmatically?
+  - id: getApiV1AuthenticateByBrokerType
+    intent: Get an OAuth link for an integration
+    question: How do I get an OAuth link for a brokerage integration?
+  phrasing_ops: 3
   slug: mesh-connect-self-managed-account-authentication-api
 - baseURL: https://integration-api.meshconnect.com
   baseurl_source: declared
   description: '### Supported integrations: ```Robinhood``` ```ETrade``` ```Alpaca``` ```WeBull``` ```Stash``` ```InteractiveBrokers``` ```Public``` ```Coinbase``` ```Kraken``` ```CoinbasePro``` ```CryptoCom``` ```Bi'
   name: Mesh Connect Transactions API
+  phrasing_intents:
+  - id: postApiV1TransactionsList
+    intent: List account transactions
+    question: What trades have gone through on my brokerage account?
+  - id: postApiV1TransactionsDetails
+    intent: Get an executed order's details
+    question: Has my trade executed yet?
+  - id: postApiV1TransactionsFeatureList
+    intent: List supported order features
+    question: What order types and time in force values does my brokerage support?
+  - id: postApiV1TransactionsPreviewBySide
+    intent: Preview a buy or sell order
+    question: Will I have enough balance before placing a buy order?
+  - id: postApiV1TransactionsBySide
+    intent: Execute a buy or sell order
+    question: How do I actually place a buy or sell order through the API?
+  - id: postApiV1TransactionsCancel
+    intent: Cancel a pending order
+    question: How do I cancel an order that is still pending?
+  - id: postApiV1TransactionsSymbolinfo
+    intent: Check trading allowance for a symbol
+    question: Can I trade a given symbol fractionally on this brokerage?
+  phrasing_ops: 7
   slug: mesh-connect-transactions-api
 - baseURL: https://integration-api.meshconnect.com
   baseurl_source: declared
   description: '### Supported integrations: ```Robinhood``` ```Coinbase``` ```Kraken``` ```CoinbasePro``` ```CryptoCom``` ```Binance``` ```Gemini``` ```OkCoin``` ```KuCoin``` ```BinanceInternational``` ```Bitstamp```'
   name: Mesh Connect Transfers API
+  phrasing_intents:
+  - id: postApiV1TransfersList
+    intent: List crypto transfers from an exchange
+    question: What withdrawals and deposits have I made from my exchange account?
+  - id: postApiV1TransfersDetails
+    intent: Get details of one exchange transfer
+    question: How do I look up a single withdrawal or deposit by its hash?
+  - id: postApiV1Transfers
+    intent: Send a crypto transfer (legacy)
+    question: Can I still send a crypto transfer through the older transfers endpoint?
+  - id: postApiV1TransfersAddressGet
+    intent: Get a deposit address for an exchange
+    question: How do I get a deposit address for a token on an exchange?
+  - id: postApiV1TransfersSymbolDetails
+    intent: Get deposit or withdrawal details for an asset
+    question: What address type and chain should I use for a specific token on a given exchange?
+  phrasing_ops: 5
   slug: mesh-connect-transfers-api
 artifact_total: 32
 asyncapis:
@@ -426,8 +596,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 21.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -450,8 +620,10 @@ skill_count: 2
 skills:
 - name: Connect an account and read its portfolio
   slug: mesh-connect-connect-and-read-portfolio
+  url: https://artifacts.apis.io/mesh-connect/skills/mesh-connect-connect-and-read-portfolio.md
 - name: Quote, preview, and execute a managed crypto transfer
   slug: mesh-connect-execute-managed-transfer
+  url: https://artifacts.apis.io/mesh-connect/skills/mesh-connect-execute-managed-transfer.md
 slug: mesh-connect
 tags:
 - Company

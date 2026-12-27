@@ -169,10 +169,13 @@ skill_count: 3
 skills:
 - name: foodhygienealerts-co-uk-enquiry
   slug: foodhygienealerts-co-uk-enquiry
+  url: https://artifacts.apis.io/foodhygienealerts-co-uk/skills/foodhygienealerts-co-uk-enquiry.md
 - name: foodhygienealerts-co-uk-guide-decision-tree
   slug: foodhygienealerts-co-uk-guide-decision-tree
+  url: https://artifacts.apis.io/foodhygienealerts-co-uk/skills/foodhygienealerts-co-uk-guide-decision-tree.md
 - name: foodhygienealerts-co-uk-mcp-interaction
   slug: foodhygienealerts-co-uk-mcp-interaction
+  url: https://artifacts.apis.io/foodhygienealerts-co-uk/skills/foodhygienealerts-co-uk-mcp-interaction.md
 slug: foodhygienealerts-co-uk
 tags:
 - Food Hygiene

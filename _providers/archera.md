@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 51.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 3
@@ -70,46 +72,148 @@ apis:
   baseurl_source: declared
   description: API for managing commitment plans
   name: Archera Commitment Plans API
+  phrasing_intents:
+  - id: getV1OrgByOrgIdCommitmentPlansByPlanId
+    intent: Get a commitment plan
+    question: What does a specific commitment plan cover and how much will it save?
+  - id: postV1OrgByOrgIdCommitmentPlansByPlanIdApply
+    intent: Buy a commitment plan
+    question: How do I actually purchase a commitment plan?
+  - id: getV1OrgByOrgIdCommitmentPlansDefault
+    intent: List default commitment plans
+    question: What are the three default commitment plans for my cloud provider?
+  - id: getV1OrgByOrgIdCommitmentPlansRecommended
+    intent: Get the recommended commitment plan
+    question: Which commitment plan does Archera recommend for my usage?
+  - id: getV1OrgByOrgIdCommitmentPlansByPlanIdLineItems
+    intent: List a commitment plan's line items
+    question: Which commitment purchases are in a given plan?
+  - id: getV1OrgByOrgIdCommitmentPlansByPlanIdResourceMatches
+    intent: Map resources to commitment purchases
+    question: How do my resources map to commitment purchases in a plan?
+  - id: getV1OrgByOrgIdCommitmentPlansByPlanIdComparison
+    intent: Compare a plan at different terms
+    question: What would my plan look like at a 3-year term?
+  phrasing_ops: 7
   slug: archera-commitment-plans-api
 - baseURL: https://api.archera.ai
   baseurl_source: declared
   description: API for retrieving and analyzing cloud commitment inventory, including Reserved Instances, Savings Plans, and Azure Reserved VM Instances. Provides access to detailed commitment data, utilization metr
   name: Archera Commitments API
+  phrasing_intents:
+  - id: getV1OrgByOrgIdCommitments
+    intent: List cloud commitments for a period
+    question: How much of my cloud spend is locked in commitments for a given period?
+  - id: getV1OrgByOrgIdCommitmentsIds
+    intent: Get commitment IDs for a period
+    question: Can I get just the IDs of commitments for a time period?
+  - id: getV1OrgByOrgIdCommitmentsChart
+    intent: Chart commitment spend and utilization over time
+    question: How has my commitment utilization trended day by day?
+  phrasing_ops: 3
   slug: archera-commitments-api
 - baseURL: https://api.archera.ai
   baseurl_source: declared
   description: API for commitment exchange recommendations
   name: Archera Exchanges API
+  phrasing_intents:
+  - id: getV1OrgByOrgIdExchangesRecommendations
+    intent: Get Azure reservation exchange recommendations
+    question: Which Azure Reserved Instances can I exchange for a better price?
+  - id: postV1OrgByOrgIdExchangesRecommendationsApply
+    intent: Apply an Azure reservation exchange
+    question: How do I exchange one Azure Reserved Instance for another?
+  phrasing_ops: 2
   slug: archera-exchanges-api
 - baseURL: https://api.archera.ai
   baseurl_source: declared
   description: High level metrics to track commitment performance.
   name: Archera Metrics API
+  phrasing_intents:
+  - id: getV1OrgByOrgIdMetrics
+    intent: Get cloud commitment metrics for a provider
+    question: How much have I saved on cloud commitments with a given provider?
+  phrasing_ops: 1
   slug: archera-metrics-api
 - baseURL: https://api.archera.ai
   baseurl_source: declared
   description: Endpoints for organizations accessible to the authenticated user
   name: Archera Orgs API
+  phrasing_intents:
+  - id: getV1Orgs
+    intent: List organizations I can access
+    question: Which organizations can I see as a user?
+  phrasing_ops: 1
   slug: archera-orgs-api
 - baseURL: https://api.archera.ai
   baseurl_source: declared
   description: API for retrieving and analyzing infrastructure resources
   name: Archera Resources API
+  phrasing_intents:
+  - id: getV1OrgByOrgIdResources
+    intent: List an organization's infrastructure resources
+    question: Which compute instances and databases does my organization have, and what are they costing?
+  - id: getV1OrgByOrgIdResourcesByResourceIdDailyUsage
+    intent: Get daily usage of a resource
+    question: How much has a specific resource used each day over a date range?
+  phrasing_ops: 2
   slug: archera-resources-api
 - baseURL: https://api.archera.ai
   baseurl_source: declared
   description: API for uploading billing files for savings analysis
   name: Archera Uploads API
+  phrasing_intents:
+  - id: postV1OrgByOrgIdUploads
+    intent: Upload a billing file for savings analysis
+    question: How do I upload a PDF or CSV billing file for savings analysis?
+  - id: getV1OrgByOrgIdUploadsByUploadId
+    intent: Check a billing file upload status
+    question: Has my uploaded billing file finished processing?
+  phrasing_ops: 2
   slug: archera-uploads-api
 - baseURL: https://api.archera.ai
   baseurl_source: declared
   description: OAuth 2.0 discovery endpoints (JWKS and Authorization Server Metadata)
   name: Archera Well-Known API
+  phrasing_intents:
+  - id: getWellKnownJwksJson
+    intent: Get the JWKS for JWT verification
+    question: Where do I get the public keys to verify Archera JWTs?
+  - id: getWellKnownOauthAuthorizationServer
+    intent: Get OAuth 2.0 authorization server metadata
+    question: What OAuth endpoints and scopes does the authorization server support?
+  phrasing_ops: 2
   slug: archera-well-known-api
 - baseURL: https://api.archera.ai
   baseurl_source: declared
   description: OAuth 2.0 authorization endpoints for third-party integrations
   name: Archera O Auth API
+  phrasing_intents:
+  - id: getOauthAuthorize
+    intent: Start the OAuth consent flow
+    question: How do I send a user to the React consent page for OAuth?
+  - id: postOauthAuthorize
+    intent: Record the user's consent decision
+    question: How does the React consent page send the user's approval back to the client?
+  - id: postOauthToken
+    intent: Exchange an authorization code for tokens
+    question: How do I turn an OAuth authorization code into access and refresh tokens?
+  - id: getOauthSessions
+    intent: List my active OAuth sessions
+    question: Which OAuth clients have I authorized and still have active sessions?
+  - id: deleteOauthSessionsByTokenId
+    intent: Revoke one OAuth session
+    question: How do I revoke a single OAuth session by its token ID?
+  - id: postOauthRevokeAll
+    intent: Revoke all OAuth sessions at once
+    question: How do I sign out of every OAuth client in one call?
+  - id: postOauthRevoke
+    intent: Revoke an access or refresh token
+    question: How do I invalidate a leaked access token?
+  - id: postOauthRegister
+    intent: Register an OAuth client
+    question: How do I register a new OAuth client with Archera?
+  phrasing_ops: 8
   slug: archera-oauth-api
 artifact_total: 31
 collections:
@@ -384,7 +488,7 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 78.7
     contract_governance: 31.8
@@ -392,7 +496,7 @@ score:
     developer_ergonomics: 52.9
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 52.2
+  previous_composite: 52.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -409,8 +513,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -433,10 +537,13 @@ skill_count: 3
 skills:
 - name: Review and apply a recommended commitment plan
   slug: archera-apply-recommended-plan
+  url: https://artifacts.apis.io/archera/skills/archera-apply-recommended-plan.md
 - name: Optimize commitments via exchange recommendations
   slug: archera-optimize-exchanges
+  url: https://artifacts.apis.io/archera/skills/archera-optimize-exchanges.md
 - name: Review cloud commitment coverage and savings
   slug: archera-review-commitment-coverage
+  url: https://artifacts.apis.io/archera/skills/archera-review-commitment-coverage.md
 slug: archera
 tags:
 - Company

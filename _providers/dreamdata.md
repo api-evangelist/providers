@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: full
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Segment-compatible event tracking API for capturing B2B customer journey events. Server-side events are POSTed as a batch to the HTTP endpoint with HTTP Basic auth (source API key as username, empty p
@@ -302,7 +304,7 @@ score:
     catalog_gap: 67.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 85.1
     contract_governance: 18.2
@@ -310,7 +312,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 75.0
     operational_transparency: 33.3
-  previous_composite: 58.2
+  previous_composite: 58.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -325,8 +327,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -354,12 +356,16 @@ skill_count: 4
 skills:
 - name: Build a Dreamdata report from scratch and save it
   slug: dreamdata-build-and-save-report
+  url: https://artifacts.apis.io/dreamdata/skills/dreamdata-build-and-save-report.md
 - name: Find in-market accounts and read their Dreamdata journey
   slug: dreamdata-find-accounts-and-journeys
+  url: https://artifacts.apis.io/dreamdata/skills/dreamdata-find-accounts-and-journeys.md
 - name: Run and drill into Dreamdata Analytics Hub reports
   slug: dreamdata-run-and-drill-reports
+  url: https://artifacts.apis.io/dreamdata/skills/dreamdata-run-and-drill-reports.md
 - name: Send server-side events to Dreamdata
   slug: dreamdata-track-server-side-events
+  url: https://artifacts.apis.io/dreamdata/skills/dreamdata-track-server-side-events.md
 slug: dreamdata
 tags:
 - Company

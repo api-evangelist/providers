@@ -46,8 +46,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -55,7 +57,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 57.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -604,8 +606,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -632,50 +634,73 @@ skill_count: 23
 skills:
 - name: rudder-cli-setup
   slug: rudderstack-rudder-cli-setup
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-cli-setup.md
 - name: rudder-cli-workflow
   slug: rudderstack-rudder-cli-workflow
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-cli-workflow.md
 - name: rudder-code-first-instrumentation
   slug: rudderstack-rudder-code-first-instrumentation
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-code-first-instrumentation.md
 - name: rudder-data-catalog
   slug: rudderstack-rudder-data-catalog
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-data-catalog.md
 - name: rudder-data-graphs
   slug: rudderstack-rudder-data-graphs
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-data-graphs.md
 - name: rudder-design-first-instrumentation
   slug: rudderstack-rudder-design-first-instrumentation
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-design-first-instrumentation.md
 - name: rudder-destination-debugging
   slug: rudderstack-rudder-destination-debugging
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-destination-debugging.md
 - name: rudder-environment-check
   slug: rudderstack-rudder-environment-check
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-environment-check.md
 - name: rudder-import-and-evolve
   slug: rudderstack-rudder-import-and-evolve
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-import-and-evolve.md
 - name: rudder-instrumentation-debugging
   slug: rudderstack-rudder-instrumentation-debugging
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-instrumentation-debugging.md
 - name: rudder-instrumentation-planning
   slug: rudderstack-rudder-instrumentation-planning
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-instrumentation-planning.md
 - name: rudder-mcp-setup
   slug: rudderstack-rudder-mcp-setup
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-mcp-setup.md
 - name: rudder-mcp-workflow
   slug: rudderstack-rudder-mcp-workflow
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-mcp-workflow.md
 - name: rudder-profiles-debug
   slug: rudderstack-rudder-profiles-debug
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-profiles-debug.md
 - name: rudder-profiles-project
   slug: rudderstack-rudder-profiles-project
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-profiles-project.md
 - name: rudder-profiles-setup
   slug: rudderstack-rudder-profiles-setup
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-profiles-setup.md
 - name: rudder-profiles-understand
   slug: rudderstack-rudder-profiles-understand
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-profiles-understand.md
 - name: rudder-profiles-update
   slug: rudderstack-rudder-profiles-update
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-profiles-update.md
 - name: rudder-terraform-setup
   slug: rudderstack-rudder-terraform-setup
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-terraform-setup.md
 - name: rudder-terraform-workflow
   slug: rudderstack-rudder-terraform-workflow
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-terraform-workflow.md
 - name: rudder-tracking-plans
   slug: rudderstack-rudder-tracking-plans
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-tracking-plans.md
 - name: rudder-transformations
   slug: rudderstack-rudder-transformations
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-transformations.md
 - name: rudder-typer-workflow
   slug: rudderstack-rudder-typer-workflow
+  url: https://artifacts.apis.io/rudderstack/skills/rudderstack-rudder-typer-workflow.md
 slug: rudderstack
 tags:
 - Customer Data Platform

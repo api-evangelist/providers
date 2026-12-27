@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 0
@@ -69,81 +71,281 @@ apis:
   baseurl_source: declared
   description: The agents API from Mem0 — 1 operation(s) for agents.
   name: Mem0 Agents API
+  phrasing_intents:
+  - id: agents_create
+    intent: Create an agent
+    question: How do I create a new agent?
+  phrasing_ops: 1
   slug: mem0-agents-api
 - baseURL: https://api.mem0.ai
   baseurl_source: declared
   description: The apps API from Mem0 — 1 operation(s) for apps.
   name: Mem0 Apps API
+  phrasing_intents:
+  - id: apps_create
+    intent: Create a new app
+    question: How do I create a new app in Mem0?
+  phrasing_ops: 1
   slug: mem0-apps-api
 - baseURL: https://api.mem0.ai
   baseurl_source: declared
   description: The entities API from Mem0 — 3 operation(s) for entities.
   name: Mem0 Entities API
+  phrasing_intents:
+  - id: entities_list
+    intent: List knowledge entities
+    question: What knowledge entities do I have in a project?
+  - id: entities_filters_list
+    intent: List entity filters
+    question: What filters can I apply to entity lists?
+  - id: entities_read
+    intent: Get an entity
+    question: How do I look up a single agent or app by ID?
+  - id: entities_delete
+    intent: Delete an entity
+    question: Can I delete an agent or app?
+  phrasing_ops: 4
   slug: mem0-entities-api
 - baseURL: https://api.mem0.ai
   baseurl_source: declared
   description: The events API from Mem0 — 2 operation(s) for events.
   name: Mem0 Events API
+  phrasing_intents:
+  - id: events_list
+    intent: List events for my organization and project
+    question: What events have happened in my organization and project?
+  - id: event_read
+    intent: Get a single event by ID
+    question: How do I look up one event by its ID?
+  phrasing_ops: 2
   slug: mem0-events-api
 - baseURL: https://api.mem0.ai
   baseurl_source: declared
   description: The exports API from Mem0 — 2 operation(s) for exports.
   name: Mem0 Exports API
+  phrasing_intents:
+  - id: exports_create
+    intent: Export memories to a structured file
+    question: How do I export my memories as a CSV or JSON file?
+  - id: exports_list
+    intent: Get the latest memory export
+    question: Where do I download the memory export I just created?
+  phrasing_ops: 2
   slug: mem0-exports-api
 - baseURL: https://api.mem0.ai
   baseurl_source: declared
   description: The feedback API from Mem0 — 1 operation(s) for feedback.
   name: Mem0 Feedback API
+  phrasing_intents:
+  - id: submit_feedback
+    intent: Give feedback on a memory
+    question: Can I tell Mem0 whether a memory was helpful?
+  phrasing_ops: 1
   slug: mem0-feedback-api
 - baseURL: https://api.mem0.ai
   baseurl_source: declared
   description: The memories API from Mem0 — 12 operation(s) for memories.
   name: Mem0 Memories API
+  phrasing_intents:
+  - id: memories_list
+    intent: List memories (v1)
+    question: How do I list all memories stored for a user or agent?
+  - id: memories_create
+    intent: Add memories to a user or agent
+    question: How do I store a conversation as memories for an agent?
+  - id: memories_delete_all
+    intent: Delete memories by filter
+    question: How do I clear all memories for a user?
+  - id: memories_list_v2
+    intent: List memories with a v2 search body
+    question: How do I list memories using the v2 search body format?
+  - id: memories_events_list
+    intent: List memory events
+    question: Where can I see the event history of memory changes?
+  - id: memories_search_create
+    intent: Search memories with a v1 search body
+    question: How do I semantically search memories with the v1 search body?
+  - id: memories_search_v2
+    intent: Search memories with a v2 search body
+    question: How do I search memories with the v2 search body?
+  - id: memories_list_v3
+    intent: List memories
+    question: How do I list memories stored by an agent or app?
+  phrasing_ops: 17
   slug: mem0-memories-api
 - baseURL: https://api.mem0.ai
   baseurl_source: declared
   description: The organizations API from Mem0 — 3 operation(s) for organizations.
   name: Mem0 Organizations API
+  phrasing_intents:
+  - id: organizations_read
+    intent: List organizations
+    question: Which organizations do I have access to?
+  - id: create_organization
+    intent: Create an organization
+    question: How do I create a new organization?
+  - id: get_organization
+    intent: Get an organization
+    question: What details are stored for one organization?
+  - id: delete_organization
+    intent: Delete an organization
+    question: How do I delete an organization?
+  - id: get_organization_members
+    intent: List an organization's members
+    question: Who are the members of an organization?
+  - id: update_organization_member_role
+    intent: Change a member's role in an organization
+    question: How do I promote or demote an existing member?
+  - id: add_organization_member
+    intent: Add a member to an organization
+    question: How do I invite a new member to an organization?
+  - id: remove_organization_member
+    intent: Remove a member from an organization
+    question: How do I remove a member from an organization?
+  phrasing_ops: 8
   slug: mem0-organizations-api
 - baseURL: https://api.mem0.ai
   baseurl_source: declared
   description: The Project API from Mem0 — 1 operation(s) for project.
   name: Mem0 Project API
+  phrasing_intents:
+  - id: deleteProjectMember
+    intent: Remove a member from a project
+    question: How do I remove a member from a project?
+  phrasing_ops: 1
   slug: mem0-project-api
 - baseURL: https://api.mem0.ai
   baseurl_source: declared
   description: The projects API from Mem0 — 3 operation(s) for projects.
   name: Mem0 Projects API
+  phrasing_intents:
+  - id: get_projects
+    intent: List projects in an organization
+    question: What projects exist under my organization?
+  - id: create_project
+    intent: Create a project in an organization
+    question: How do I create a new project under my organization?
+  - id: get_project
+    intent: Get a project's details
+    question: What are the settings of a specific project?
+  - id: update_project
+    intent: Update a project's settings
+    question: Can I rename a project or change its description?
+  - id: delete_project
+    intent: Delete a project and its data
+    question: How do I delete a project and all its related data?
+  - id: get_project_members
+    intent: List members of a project
+    question: Who are the members of a project?
+  - id: add_project_member
+    intent: Add a member to a project
+    question: How do I invite a teammate to a project?
+  - id: update_project_member
+    intent: Change a member's role in a project
+    question: Can I promote or demote someone on a project team?
+  phrasing_ops: 8
   slug: mem0-projects-api
 - baseURL: https://api.mem0.ai
   baseurl_source: declared
   description: The runs API from Mem0 — 1 operation(s) for runs.
   name: Mem0 Runs API
+  phrasing_intents:
+  - id: runs_create
+    intent: Create an agent run
+    question: How do I start a new agent run?
+  phrasing_ops: 1
   slug: mem0-runs-api
 - baseURL: https://api.mem0.ai
   baseurl_source: declared
   description: The stats API from Mem0 — 1 operation(s) for stats.
   name: Mem0 Stats API
+  phrasing_intents:
+  - id: stats_list
+    intent: Get my memory usage statistics
+    question: How many memories have I created?
+  phrasing_ops: 1
   slug: mem0-stats-api
 - baseURL: https://api.mem0.ai
   baseurl_source: declared
   description: The users API from Mem0 — 1 operation(s) for users.
   name: Mem0 Users API
+  phrasing_intents:
+  - id: users_create
+    intent: Create a user
+    question: How do I create a new user account?
+  phrasing_ops: 1
   slug: mem0-users-api
 - baseURL: https://api.mem0.ai
   baseurl_source: declared
   description: The webhooks API from Mem0 — 2 operation(s) for webhooks.
   name: Mem0 Webhooks API
+  phrasing_intents:
+  - id: get_project_webhooks
+    intent: List a project's webhooks
+    question: Which webhooks are configured for my project?
+  - id: create_webhook
+    intent: Create a webhook for a project
+    question: How do I send project events to my own URL with a webhook?
+  - id: update_webhook
+    intent: Update an existing webhook
+    question: How do I change the URL of a webhook I already have?
+  - id: delete_webhook
+    intent: Delete a webhook
+    question: How do I stop a webhook from firing by deleting it?
+  phrasing_ops: 4
   slug: mem0-webhooks-api
 - baseURL: https://api.mem0.ai/
   baseurl_source: declared
   description: The dream API from Mem0 — 7 operation(s) for dream.
   name: Mem0 Dream API
+  phrasing_intents:
+  - id: get_dream_config
+    intent: Get a project's Dream configuration
+    question: Is background synthesis on for my project's Dream?
+  - id: update_dream_config
+    intent: Turn Dream synthesis on or off
+    question: How do I turn background synthesis on for a project?
+  - id: get_dream_stats
+    intent: Get Dream lifecycle and synthesis counts
+    question: How many memories has Dream synthesized for my project?
+  - id: get_dream_activity
+    intent: List Dream's add and merge activity
+    question: What memories has Dream added or merged recently?
+  - id: get_dream_runs
+    intent: List Dream synthesis runs
+    question: When did Dream last synthesize memories for my project?
+  - id: get_dream_run_memories
+    intent: Page the memories in a Dream run
+    question: What memories did a particular Dream run synthesize?
+  - id: get_dream_memory_sources
+    intent: Show a synthesized memory's source memories
+    question: Which memories did a synthesized memory come from?
+  - id: dream_preview
+    intent: Preview what Dream would synthesize
+    question: What scope would Dream analyze for my project without running anything?
+  phrasing_ops: 8
   slug: mem0-dream-api
 - baseURL: https://api.mem0.ai/
   baseurl_source: declared
   description: The Profiles API from Mem0 — 4 operation(s) for profiles.
   name: Mem0 Profiles API
+  phrasing_intents:
+  - id: profiles_read
+    intent: Get a user's memory profile
+    question: How do I read a user's memory profile?
+  - id: profiles_settings_read
+    intent: Get project profile settings
+    question: What profile settings are enabled for my project?
+  - id: profiles_settings_update
+    intent: Update project profile settings
+    question: How do I turn user profile generation on or off for my project?
+  - id: profiles_create_job
+    intent: Generate user profiles
+    question: How do I generate profiles for a batch of users?
+  - id: profiles_get_job
+    intent: Check a profile generation job
+    question: Has my profile generation job finished?
+  phrasing_ops: 5
   slug: mem0-profiles-api
 artifact_total: 40
 collections:
@@ -396,7 +598,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 57.65
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 51.5
     catalog_earned_first_party: 8.0
     catalog_gap: 63.5
@@ -434,8 +636,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -64,26 +66,84 @@ apis:
   baseurl_source: declared
   description: Operations for managing accounts.
   name: Zencoder Accounts API
+  phrasing_intents:
+  - id: createAccount
+    intent: Create a new account
+    question: How do I sign up for a Zencoder account?
+  - id: getAccountDetails
+    intent: Get my account and billing status
+    question: Is my account active or has it been suspended?
+  - id: turnOnIntegration
+    intent: Turn on integration (test) mode
+    question: How do I put my account into test mode for integration testing?
+  - id: turnOffIntegration
+    intent: Turn off integration mode
+    question: How do I switch my account out of test mode back to live?
+  phrasing_ops: 4
   slug: zencoder-accounts-api
 - baseURL: https://app.zencoder.com/api/v2
   baseurl_source: declared
   description: Operations for getting input details and progress.
   name: Zencoder Inputs API
+  phrasing_intents:
+  - id: getInputDetails
+    intent: Get details of an input file
+    question: What details are stored for a file I uploaded as a job input?
+  - id: getInputProgress
+    intent: Check progress of an input file
+    question: How far along is my uploaded file in the processing pipeline?
+  phrasing_ops: 2
   slug: zencoder-inputs-api
 - baseURL: https://app.zencoder.com/api/v2
   baseurl_source: declared
   description: Operations for managing Zencoder encoding jobs.
   name: Zencoder Jobs API
+  phrasing_intents:
+  - id: createJob
+    intent: Start an encoding job
+    question: How do I start transcoding a video file?
+  - id: getJobs
+    intent: List encoding jobs
+    question: What encoding jobs have I submitted?
+  - id: getJob
+    intent: Get an encoding job's details
+    question: What are the details of one encoding job?
+  - id: resubmitJob
+    intent: Retry a failed encoding job
+    question: How do I retry a job that failed with a transient error?
+  - id: getJobProgress
+    intent: Check an encoding job's progress
+    question: How far along is a particular encoding job?
+  - id: cancelJob
+    intent: Cancel an encoding job
+    question: How do I cancel a job that hasn't finished yet?
+  phrasing_ops: 6
   slug: zencoder-jobs-api
 - baseURL: https://app.zencoder.com/api/v2
   baseurl_source: declared
   description: Operations for getting output details and progress.
   name: Zencoder Outputs API
+  phrasing_intents:
+  - id: getOutputDetails
+    intent: Get details of a job output
+    question: What are the details of a specific output from my encoding job?
+  - id: getOutputProgress
+    intent: Get progress of an output file
+    question: How far along is a particular output file in processing?
+  phrasing_ops: 2
   slug: zencoder-outputs-api
 - baseURL: https://app.zencoder.com/api/v2
   baseurl_source: declared
   description: Operations for getting reports.
   name: Zencoder Reports API
+  phrasing_intents:
+  - id: getUsageReport
+    intent: Get video on-demand usage by day
+    question: How many video on-demand minutes did I use each day?
+  - id: getMinutesUsed
+    intent: Get video minutes used (v2 endpoint)
+    question: Does the v2 minutes-used report return the same data as the vod report?
+  phrasing_ops: 2
   slug: zencoder-reports-api
 artifact_total: 18
 asyncapis:
@@ -305,7 +365,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 27.7
     contract_governance: 18.2
@@ -313,7 +373,7 @@ score:
     developer_ergonomics: 69.2
     discoverability: 73.2
     operational_transparency: 40.5
-  previous_composite: 48.3
+  previous_composite: 48.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -330,8 +390,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -350,10 +410,13 @@ skill_count: 3
 skills:
 - name: Cancel or resubmit an encoding job
   slug: zencoder-cancel-and-resubmit
+  url: https://artifacts.apis.io/zencoder/skills/zencoder-cancel-and-resubmit.md
 - name: Encode a video and monitor it to completion
   slug: zencoder-encode-and-monitor
+  url: https://artifacts.apis.io/zencoder/skills/zencoder-encode-and-monitor.md
 - name: Pull Zencoder usage and minutes reports
   slug: zencoder-usage-reporting
+  url: https://artifacts.apis.io/zencoder/skills/zencoder-usage-reporting.md
 slug: zencoder
 tags:
 - Company

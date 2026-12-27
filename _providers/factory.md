@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -61,11 +63,39 @@ apis:
   baseurl_source: declared
   description: The Automations API from Factory — 6 operation(s) for automations.
   name: Factory Automations API
+  phrasing_intents:
+  - id: PostOpenACiWorkflowPrCreateEditDelete
+    intent: Create, edit or delete a CI workflow and open a PR
+    question: How do I add a new GitHub Actions workflow to my repositories?
+  - id: GetListCiAutomationJobs
+    intent: List CI automation jobs
+    question: What CI automation jobs are available to my organization?
+  - id: GetListCiEligibleRepositories
+    intent: List repositories eligible for CI automation
+    question: Which repositories can I enable Factory CI on?
+  - id: GetListCiRepositoryOwners
+    intent: List repository owners for CI automation
+    question: Who are the repository owners I can choose when setting up CI?
+  - id: GetListGithubActionsRunsForCiAutomationWorkflows
+    intent: List GitHub Actions runs for CI workflows
+    question: What GitHub Actions runs have Factory CI workflows triggered?
+  - id: GetScanRepositoriesForCiWorkflows
+    intent: Scan repositories for CI workflow configuration
+    question: How do I check which repositories already have Factory CI workflows?
+  phrasing_ops: 6
   slug: factory-automations-api
 - baseURL: https://docs.factory.com
   baseurl_source: declared
   description: The Computers API from Factory — 1 operation(s) for computers.
   name: Factory Computers API
+  phrasing_intents:
+  - id: listComputers
+    intent: List my owned computers
+    question: Which computers do I own?
+  - id: createComputer
+    intent: Create a computer
+    question: How do I add a new computer to my account?
+  phrasing_ops: 2
   slug: factory-computers-api
 artifact_total: 14
 common:
@@ -306,13 +336,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 54.15
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 66.8
     catalog_earned_first_party: 12.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 87.2
     contract_governance: 22.0
@@ -326,7 +356,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.0
+  previous_composite: 54.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -342,8 +372,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 0
@@ -562,8 +564,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 33.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -590,10 +592,13 @@ skill_count: 3
 skills:
 - name: Answer a customer question with a Fini agent
   slug: fini-answer-customer-question
+  url: https://artifacts.apis.io/fini/skills/fini-answer-customer-question.md
 - name: Export Fini conversations for QA and analytics
   slug: fini-export-conversations
+  url: https://artifacts.apis.io/fini/skills/fini-export-conversations.md
 - name: Ingest sources and publish knowledge to a Fini agent
   slug: fini-ingest-and-publish-knowledge
+  url: https://artifacts.apis.io/fini/skills/fini-ingest-and-publish-knowledge.md
 slug: fini
 tags:
 - Company

@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 1
@@ -326,7 +328,7 @@ score:
     catalog_gap: 61.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 25.5
     contract_governance: 22.0
@@ -340,7 +342,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.0
+  previous_composite: 47.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -357,8 +359,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -380,10 +382,13 @@ skill_count: 3
 skills:
 - name: slides-com-create-and-retrieve-slide
   slug: slides-com-create-and-retrieve-slide
+  url: https://artifacts.apis.io/slides-com/skills/slides-com-create-and-retrieve-slide.md
 - name: slides-com-export-deck
   slug: slides-com-export-deck
+  url: https://artifacts.apis.io/slides-com/skills/slides-com-export-deck.md
 - name: slides-com-manage-deck-sharing
   slug: slides-com-manage-deck-sharing
+  url: https://artifacts.apis.io/slides-com/skills/slides-com-manage-deck-sharing.md
 slug: slides-com
 tags:
 - Presentation

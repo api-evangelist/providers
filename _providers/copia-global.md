@@ -12,7 +12,7 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
@@ -36,8 +36,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -45,9 +47,23 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 0
+common:
+- group: agent
+  href: https://artifacts.apis.io/copia-global/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+coverage:
+  checked: '2026-12-23'
+  detail: 'Marked dead 2026-12-23: Copia Global no longer operates (its own record describes it in the past tense); copia.co.ke does not respond.'
+  evidence:
+  - status: no response
+    url: https://copia.co.ke
+  reason: defunct
+  state: none
 created: '2026-07-17'
 description: Copia Global was a Kenyan B2C e-commerce and last-mile distribution company founded by Tracey Turner and Jonathan Lewis to serve middle- and low-income consumers across rural and peri-urban Africa. Rather than a consumer website, it ran an agent-network model in which customers placed catalog orders through local agents using mobile and USSD technology, and Copia processed, aggregated, and delivered goods within days. Backed by investors including DCVC and Goodwell, the company raised a $50M Series C in 2022 to expand, but suspended Uganda operations in 2023, entered administration in May 2024, and was subsequently placed into liquidation. It exposes no public API, developer portal, or specification; its primary domain now resolves to a parked page. This profile is retained as a portfolio lead for network coverage.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/copia-global.png
@@ -62,7 +78,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 1
+    artifact_dirs: 5
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,18 +106,18 @@ score:
     reasons:
     - owner: catalog
       reason: no_resolvable_host
-    - owner: catalog
-      reason: never_enriched
   previous_composite: 0.0
-  provenance: null
+  provenance:
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

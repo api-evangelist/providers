@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 52.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: REST API (v2.0) to programmatically create static and dynamic QR Codes across 20+ campaign types, apply design templates, generate codes in bulk from CSV/XLSX, manage Digital Business Cards, leads and
@@ -302,7 +304,7 @@ score:
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 70.2
     contract_governance: 18.2
@@ -310,7 +312,7 @@ score:
     developer_ergonomics: 62.2
     discoverability: 75.0
     operational_transparency: 69.0
-  previous_composite: 57.6
+  previous_composite: 57.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -327,8 +329,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -352,12 +354,16 @@ skill_count: 4
 skills:
 - name: Generate QR Codes in bulk from a CSV
   slug: beaconstac-bulk-qr-generation
+  url: https://artifacts.apis.io/beaconstac/skills/beaconstac-bulk-qr-generation.md
 - name: Create a dynamic QR Code and read its scan analytics
   slug: beaconstac-create-and-track-dynamic-qr
+  url: https://artifacts.apis.io/beaconstac/skills/beaconstac-create-and-track-dynamic-qr.md
 - name: Issue Digital Business Cards for a team and collect leads
   slug: beaconstac-issue-cards-and-collect-leads
+  url: https://artifacts.apis.io/beaconstac/skills/beaconstac-issue-cards-and-collect-leads.md
 - name: Subscribe to Uniqode events with a webhook
   slug: beaconstac-subscribe-to-webhooks
+  url: https://artifacts.apis.io/beaconstac/skills/beaconstac-subscribe-to-webhooks.md
 slug: beaconstac
 tags:
 - Company

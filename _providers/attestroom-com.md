@@ -226,6 +226,7 @@ skill_count: 1
 skills:
 - name: dataset-tools
   slug: attestroom-com-dataset
+  url: https://artifacts.apis.io/attestroom-com/skills/attestroom-com-dataset.md
 slug: attestroom-com
 tags:
 - Policy Management

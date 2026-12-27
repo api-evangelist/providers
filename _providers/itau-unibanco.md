@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -66,41 +68,114 @@ apis:
   baseurl_source: declared
   description: Operações para listagem de contas.
   name: Itaú Unibanco Accounts API
+  phrasing_intents:
+  - id: getPersonalAccounts
+    intent: List a natural person's accounts
+    question: What accounts does a natural person have?
+  - id: getBusinessAccounts
+    intent: List a legal entity's accounts
+    question: What accounts does a business have?
+  phrasing_ops: 2
   slug: itau-unibanco-accounts-api
 - baseURL: https://api.itau/open-banking/channels/v2
   baseurl_source: declared
   description: Operações para listagem de canais de atendimento
   name: Itaú Unibanco Channels API
+  phrasing_intents:
+  - id: getBankingAgents
+    intent: List the bank's correspondents
+    question: Which correspondents does the bank have?
+  - id: getBranches
+    intent: List the bank's branches
+    question: Where are the bank's branches located?
+  - id: getElectronicChannels
+    intent: List the bank's electronic channels
+    question: What electronic channels does the bank offer?
+  - id: getPhoneChannels
+    intent: List the bank's phone channels
+    question: Which phone lines can customers call?
+  - id: getSharedAutomatedTellerMachines
+    intent: List shared ATMs
+    question: Where are the shared ATMs located?
+  phrasing_ops: 5
   slug: itau-unibanco-channels-api
 - baseURL: https://api.itau/open-banking/channels/v2
   baseurl_source: declared
   description: Operações para listagem de cartões de crédito.
   name: Itaú Unibanco Credit Cards API
+  phrasing_intents:
+  - id: getPersonalCreditCards
+    intent: List personal credit cards
+    question: Which credit cards are issued to me as an individual?
+  - id: getBusinessCreditCards
+    intent: List business credit cards
+    question: Which credit cards are issued to my company?
+  phrasing_ops: 2
   slug: itau-unibanco-credit-cards-api
 - baseURL: https://api.itau/open-banking/channels/v2
   baseurl_source: declared
   description: The Discovery API from Itaú Unibanco — 2 operation(s) for discovery.
   name: Itaú Unibanco Discovery API
+  phrasing_intents:
+  - id: getStatus
+    intent: Check the status of the Open Finance APIs
+    question: Is the Open Finance API up and running?
+  - id: getOutage
+    intent: List outages affecting the Open Finance APIs
+    question: Which Open Finance APIs are currently down?
+  phrasing_ops: 2
   slug: itau-unibanco-discovery-api
 - baseURL: https://api.itau/open-banking/channels/v2
   baseurl_source: declared
   description: Operações para listagem financiamentos
   name: Itaú Unibanco Financings API
+  phrasing_intents:
+  - id: getPersonalFinancings
+    intent: List personal loans
+    question: Which personal financing products are available to individuals?
+  - id: getBusinessFinancings
+    intent: List business loans
+    question: What business financing products exist?
+  phrasing_ops: 2
   slug: itau-unibanco-financings-api
 - baseURL: https://api.itau/open-banking/channels/v2
   baseurl_source: declared
   description: Operações para listagem de Direitos Creditórios Descontados.
   name: Itaú Unibanco Invoice Financings API
+  phrasing_intents:
+  - id: getPersonalInvoiceFinancings
+    intent: List a natural person's discounted receivables
+    question: Which discounted receivables does a natural person have?
+  - id: getBusinessInvoiceFinancings
+    intent: List a legal entity's discounted receivables
+    question: What discounted receivables does a company hold?
+  phrasing_ops: 2
   slug: itau-unibanco-invoice-financings-api
 - baseURL: https://api.itau/open-banking/channels/v2
   baseurl_source: declared
   description: Operações para listagem empréstimos
   name: Itaú Unibanco Loans API
+  phrasing_intents:
+  - id: getPersonalLoans
+    intent: List personal loans
+    question: Which personal loans does a natural person have?
+  - id: getBusinessLoans
+    intent: List business loans
+    question: Which business loans does a legal entity have?
+  phrasing_ops: 2
   slug: itau-unibanco-loans-api
 - baseURL: https://api.itau/open-banking/channels/v2
   baseurl_source: declared
   description: The Unarranged Account Overdraft API from Itaú Unibanco — 2 operation(s) for unarranged account overdraft.
   name: Itaú Unibanco Unarranged Account Overdraft API
+  phrasing_intents:
+  - id: getPersonalUnarrangedAccountOverdraft
+    intent: List personal unarranged overdrafts
+    question: Which unarranged overdrafts has a natural person had?
+  - id: getBusinessUnarrangedAccountOverdraft
+    intent: List business unarranged overdrafts
+    question: What unarranged overdrafts has a legal entity had?
+  phrasing_ops: 2
   slug: itau-unibanco-unarranged-account-overdraft-api
 artifact_total: 38
 common:
@@ -399,7 +474,7 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 0.0
   facets:
     access_clarity: 34.0
     contract_governance: 22.0
@@ -420,7 +495,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 42.2
+  previous_composite: 43.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -437,8 +512,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 17.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -458,12 +533,16 @@ skill_count: 4
 skills:
 - name: itau-unibanco-check-api-status
   slug: itau-unibanco-check-api-status
+  url: https://artifacts.apis.io/itau-unibanco/skills/itau-unibanco-check-api-status.md
 - name: itau-unibanco-compare-account-products
   slug: itau-unibanco-compare-account-products
+  url: https://artifacts.apis.io/itau-unibanco/skills/itau-unibanco-compare-account-products.md
 - name: itau-unibanco-compare-credit-products
   slug: itau-unibanco-compare-credit-products
+  url: https://artifacts.apis.io/itau-unibanco/skills/itau-unibanco-compare-credit-products.md
 - name: itau-unibanco-find-service-channels
   slug: itau-unibanco-find-service-channels
+  url: https://artifacts.apis.io/itau-unibanco/skills/itau-unibanco-find-service-channels.md
 slug: itau-unibanco
 tags:
 - Company

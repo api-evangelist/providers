@@ -224,6 +224,7 @@ skill_count: 1
 skills:
 - name: damagerestorehq-com-skill
   slug: damagerestorehq-com-skill
+  url: https://artifacts.apis.io/damagerestorehq-com/skills/damagerestorehq-com-skill.md
 slug: damagerestorehq-com
 tags:
 - Water Damage

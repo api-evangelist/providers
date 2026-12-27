@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 127
   human_in_the_loop: 4
@@ -331,7 +333,7 @@ modified: '2026-11-11'
 name: hyreflow-ai
 nav: Providers
 network: true
-overview: 'hyreflow-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Admin API, Auth API, Billing API, and 38 more. Tagged areas include AI Recruiting, Data Enrichment, Outreach sequences, Skill plays, and CRM Integration.
+overview: 'hyreflow-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Admin API, Auth API, Billing API, and 38 more. Tagged areas include AI Recruiting, Data Enrichment, Outreach Sequences, Skill plays, and CRM Integration.
 
 
   The hyreflow-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -418,8 +420,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -438,11 +440,12 @@ skill_count: 1
 skills:
 - name: get-admin-cost
   slug: hyreflow-ai-get-admin-cost
+  url: https://artifacts.apis.io/hyreflow-ai/skills/hyreflow-ai-get-admin-cost.md
 slug: hyreflow-ai
 tags:
 - AI Recruiting
 - Data Enrichment
-- Outreach sequences
+- Outreach Sequences
 - Skill plays
 - CRM Integration
 - Business Development

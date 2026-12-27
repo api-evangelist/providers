@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -303,14 +305,14 @@ rules:
   slug: patreon-rules
 score:
   band: developing
-  composite: 42.2
+  composite: 42.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.98
+      contribution: 2.11
       facet: regulatory
       mean: 15.1
-      score: 28.3
+      score: 29.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -320,7 +322,7 @@ score:
       weight: 0.1
     base: 40.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.24
+    uncapped: 42.37
   coverage:
     artifact_dirs: 25
     catalog_earned: 47.8
@@ -336,7 +338,7 @@ score:
     developer_ergonomics: 36.0
     discoverability: 78.6
     operational_transparency: 39.3
-  previous_composite: 42.0
+  previous_composite: 42.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -351,9 +353,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 29.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

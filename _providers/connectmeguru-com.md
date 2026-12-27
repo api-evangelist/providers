@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -331,7 +333,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 44.7
     contract_governance: 18.2
@@ -345,7 +347,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 42.7
+  previous_composite: 42.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -362,8 +364,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 17.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -381,8 +383,10 @@ skill_count: 2
 skills:
 - name: agentic-esim-purchase
   slug: connectmeguru-com-agentic-esim-purchase
+  url: https://artifacts.apis.io/connectmeguru-com/skills/connectmeguru-com-agentic-esim-purchase.md
 - name: esim-catalog-and-coupons
   slug: connectmeguru-com-esim-catalog-and-coupons
+  url: https://artifacts.apis.io/connectmeguru-com/skills/connectmeguru-com-esim-catalog-and-coupons.md
 slug: connectmeguru-com
 tags:
 - Company

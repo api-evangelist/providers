@@ -14,7 +14,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
@@ -38,16 +38,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-12-20'
+  score: 23.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -68,11 +70,6 @@ apis:
   slug: rcsb-pdb-alignment-api
 - baseURL: https://data.rcsb.org/rest/v1/core
   baseurl_source: declared
-  description: The General API from RCSB PDB — 12 operation(s) for general.
-  name: RCSB PDB General API
-  slug: pdb-general-api
-- baseURL: https://data.rcsb.org/rest/v1/core
-  baseurl_source: declared
   description: The Metadata Service API from RCSB PDB — 3 operation(s) for metadata service.
   name: RCSB PDB Metadata Service API
   slug: pdb-metadata-service-api
@@ -86,7 +83,12 @@ apis:
   description: The Suggest Service API from RCSB PDB — 1 operation(s) for suggest service.
   name: RCSB PDB Suggest Service API
   slug: pdb-suggest-service-api
-artifact_total: 18
+- baseURL: https://data.rcsb.org/rest/v1/core
+  baseurl_source: declared
+  description: The General API from RCSB PDB, for general.
+  name: RCSB PDB General API
+  slug: pdb-general-api
+artifact_total: 21
 collections:
 - collection_type: open
   name: ModelServer General API
@@ -101,6 +103,67 @@ collections:
   name: ModelServer General Suggest Service API
   slug: open-pdb-suggest-service-api
 common:
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/rcsb
+- group: design
+  href: https://artifacts.apis.io/pdb/rules/pdb-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/pdb-rules.yml
+- group: design
+  href: https://artifacts.apis.io/pdb/json-ld/pdb-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/pdb-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/pdb/vocabulary/pdb-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/pdb-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/pdb/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/pdb/data-model/pdb-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/pdb-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/pdb/errors/pdb-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/pdb-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/pdb/conformance/pdb-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/pdb-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/pdb/hosts/pdb-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/pdb-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/pdb/integrations/pdb-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/pdb-integration-edges.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.rcsb.org/help
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.rcsb.org/pages/news
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.rcsb.org/pages/team
 - group: company
   title: ''
   type: Blog
@@ -138,10 +201,6 @@ common:
   url: https://files.wwpdb.org
 - group: build
   title: ''
-  type: GitHub
-  url: https://github.com/rcsb
-- group: build
-  title: ''
   type: PythonSDK
   url: https://github.com/rcsb/py-rcsb-api
 - group: build
@@ -175,6 +234,14 @@ common:
   title: ''
   type: MailingList
   url: https://groups.google.com/g/rcsb-pdb-api-announcements
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.rcsb.org/pages/policies
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.rcsb.org/pages/policies
 created: '2026-06-13'
 description: RCSB Protein Data Bank (RCSB PDB) is a scientific data resource providing free, open access to the 3D structural data of biological macromolecules including proteins, nucleic acids, and complex assemblies. It serves researchers worldwide through a suite of programmatic APIs covering data retrieval, full-text and attribute search, sequence and structure similarity search, molecular model data access, volumetric electron density maps, sequence coordinate alignments, and structure alignment calculations.
 finops:
@@ -190,18 +257,27 @@ graphqls:
   name: RCSB Protein Data Bank GraphQL API
   slug: pdb-graphql
 image: https://www.rcsb.org/img/rcsb_logo.png
+json_schemas:
+- name: info
+  property_count: 9
+  slug: pdb-info
+jsonld:
+- class_count: 1
+  name: Pdb Context
+  property_count: 9
+  slug: pdb-context
 layout: provider
 modified: '2026-10-06'
 name: RCSB PDB
 nav: Providers
 network: true
-overview: 'RCSB PDB publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including General API, Metadata Service API, Search Service API, and 4 more. Tagged areas include Structural Biology, Proteomics, Bioinformatics, Genomics, and Life Sciences.
+overview: 'RCSB PDB publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Metadata Service API, Search Service API, Suggest Service API, and 4 more. Tagged areas include Structural Biology, Proteomics, Bioinformatics, Genomics, and Life Sciences.
 
 
-  The RCSB PDB catalog on APIs.io includes 1 Spectral governance ruleset.
+  The RCSB PDB catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  RCSB PDB''s developer surface includes engineering blog, documentation, getting-started guide, GitHub presence, and 13 more developer resources.'
+  RCSB PDB''s developer surface includes support, engineering blog, documentation, getting-started guide, and 27 more developer resources.'
 plans:
 - name: RCSB PDB Plans Pricing
   plan_count: 1
@@ -226,14 +302,14 @@ rules:
   slug: pdb-rules
 score:
   band: thin
-  composite: 27.6
+  composite: 36.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.54
+      contribution: 0.05
       facet: regulatory
       mean: 12.1
-      score: 1.8
+      score: 12.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -241,41 +317,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 29.83
+    base: 37.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.58
+    uncapped: 36.92
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 52.5
+    artifact_dirs: 28
+    catalog_earned: 64.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 62.5
+    catalog_gap: 50.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 9.3
   facets:
-    access_clarity: 10.6
-    contract_governance: 13.6
-    contract_quality: 43.5
-    developer_ergonomics: 23.3
-    discoverability: 71.4
+    access_clarity: 27.7
+    contract_governance: 22.0
+    contract_quality: 50.2
+    developer_ergonomics: 29.7
+    discoverability: 75.0
     operational_transparency: 26.2
-  previous_composite: 27.3
+  previous_composite: 27.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 1.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -285,6 +364,11 @@ security:
   name: RCSB PDB Domain Security
   slug: pdb-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: pdb-get-full-structure
+  slug: pdb-get-full-structure
+  url: https://artifacts.apis.io/pdb/skills/pdb-get-full-structure.md
 slug: pdb
 tags:
 - Structural Biology

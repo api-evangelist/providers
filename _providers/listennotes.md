@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 58.9
-  scored_at: '2026-12-20'
+  score: 58.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -487,7 +489,7 @@ score:
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 70.2
     contract_governance: 22.0
@@ -501,7 +503,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 57.2
+  previous_composite: 57.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -518,8 +520,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -538,10 +540,13 @@ skill_count: 3
 skills:
 - name: listennotes-fetch-podcast-details
   slug: listennotes-fetch-podcast-details
+  url: https://artifacts.apis.io/listennotes/skills/listennotes-fetch-podcast-details.md
 - name: listennotes-manage-podcast
   slug: listennotes-manage-podcast
+  url: https://artifacts.apis.io/listennotes/skills/listennotes-manage-podcast.md
 - name: search
   slug: listennotes-search
+  url: https://artifacts.apis.io/listennotes/skills/listennotes-search.md
 slug: listennotes
 tags:
 - Podcasts

@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 38.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://api.agentpaid.io/api/v1
@@ -527,7 +529,7 @@ apis:
     question: How do I rotate the HMAC signing secret used by all my webhooks?
   phrasing_ops: 4
   slug: paid-webhooks-api
-artifact_total: 52
+artifact_total: 53
 asyncapis:
 - description: ''
   name: Paid Webhooks
@@ -879,8 +881,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 16.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -895,10 +897,15 @@ security:
   name: Paid Domain Security
   slug: paid-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: trust-center
+  name: Paid Trust Center
+  slug: paid-trust-center
+  summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 skill_count: 1
 skills:
 - name: paid-cli
   slug: paid-cli-SKILL
+  url: https://artifacts.apis.io/paid/skills/paid-cli-SKILL.md
 slug: paid
 tags:
 - Company

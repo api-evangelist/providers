@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -70,11 +72,21 @@ apis:
   baseurl_source: declared
   description: The Authentication API from Dimensions — 1 operation(s) for authentication.
   name: Dimensions Authentication API
+  phrasing_intents:
+  - id: authenticate
+    intent: Get a JWT query token
+    question: How do I get a JWT token to query Dimensions data?
+  phrasing_ops: 1
   slug: dimensions-authentication-api
 - baseURL: https://app.dimensions.ai/api
   baseurl_source: declared
   description: The Query API from Dimensions — 1 operation(s) for query.
   name: Dimensions Query API
+  phrasing_intents:
+  - id: dslQuery
+    intent: Run a Dimensions search query
+    question: How do I search Dimensions publications with a Dimensions Search Language query?
+  phrasing_ops: 1
   slug: dimensions-query-api
 artifact_total: 18
 collections:
@@ -374,7 +386,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.7
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 31.8
@@ -385,7 +397,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 51.0
+  previous_composite: 50.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -402,8 +414,8 @@ score:
     regime: Health
     regime_id: health
     score: 23.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -422,10 +434,13 @@ skill_count: 3
 skills:
 - name: dimensions-authenticate-and-query
   slug: dimensions-authenticate-and-query
+  url: https://artifacts.apis.io/dimensions/skills/dimensions-authenticate-and-query.md
 - name: dimensions-funding-and-impact-analytics
   slug: dimensions-funding-and-impact-analytics
+  url: https://artifacts.apis.io/dimensions/skills/dimensions-funding-and-impact-analytics.md
 - name: dimensions-literature-search
   slug: dimensions-literature-search
+  url: https://artifacts.apis.io/dimensions/skills/dimensions-literature-search.md
 slug: dimensions
 tags:
 - Analytics

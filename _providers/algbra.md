@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 1
@@ -75,66 +77,263 @@ apis:
   baseurl_source: declared
   description: The Accounts API from Algbra — 2 operation(s) for accounts.
   name: Algbra Accounts API
+  phrasing_intents:
+  - id: AccountController_createPrimaryAccount
+    intent: Create a primary account
+    question: How do I open a primary account for a customer?
+  - id: AccountController_createVirtualAccount
+    intent: Create a virtual account
+    question: Can I create a virtual account under a parent account?
+  - id: AccountController_getAllAccounts
+    intent: List accounts
+    question: Which accounts exist under my partner?
+  - id: AccountController_getAccountById
+    intent: Get an account
+    question: What are the details of a specific account?
+  - id: AccountController_getAccountBalance
+    intent: Get an account's balance
+    question: What is the current balance of an account?
+  - id: AccountController_closeVirtualAccount
+    intent: Close a virtual account
+    question: How do I close a virtual account?
+  phrasing_ops: 6
   slug: algbra-accounts-api
 - baseURL: https://secure.tell.systems/algbra/open-banking/v3.1/aisp
   baseurl_source: declared
   description: The Transactions API from Algbra — 1 operation(s) for transactions.
   name: Algbra Transactions API
+  phrasing_intents:
+  - id: TransactionController_getTransactions
+    intent: List partner transactions
+    question: Which transactions have been processed on my partner accounts?
+  - id: TransactionController_getTransaction
+    intent: Get a partner transaction
+    question: What are the details of one partner transaction?
+  phrasing_ops: 2
   slug: algbra-transactions-api
 - baseURL: https://secure.tell.systems/algbra/open-banking/v3.1/pisp
   baseurl_source: declared
   description: The Automated Payments API from Algbra — 4 operation(s) for automated payments.
   name: Algbra Automated Payments API
+  phrasing_intents:
+  - id: AutomatedPaymentController_getCustomerAutomatedPayments
+    intent: List a customer's automated payments
+    question: Which automated payments are set up for a customer?
+  - id: AutomatedPaymentController_getCustomerAutomatedPaymentById
+    intent: Get one automated payment
+    question: What are the details of a single automated payment?
+  - id: AutomatedPaymentController_revokeCustomerAutomatedPayment
+    intent: Revoke an automated payment
+    question: How do I cancel a customer's recurring automated payment?
+  - id: AutomatedPaymentController_getCustomerAutomatedPaymentStates
+    intent: List an automated payment's states
+    question: What state history has an automated payment gone through?
+  - id: AutomatedPaymentController_getAccountAutomatedPayments
+    intent: List an account's automated payments
+    question: Which automated payments are set up at the account level?
+  phrasing_ops: 5
   slug: algbra-automated-payments-api
 - baseURL: https://secure.tell.systems/algbra/open-banking/v3.1/pisp
   baseurl_source: declared
   description: The Cards API from Algbra — 1 operation(s) for cards.
   name: Algbra Cards API
+  phrasing_intents:
+  - id: CardFundingController_initiateCardFunding
+    intent: Initiate funding for a customer's card
+    question: How do I push money onto a card for a specific customer?
+  phrasing_ops: 1
   slug: algbra-cards-api
 - baseURL: https://secure.tell.systems/algbra/open-banking/v3.1/pisp
   baseurl_source: declared
   description: The Compliance API from Algbra — 4 operation(s) for compliance.
   name: Algbra Compliance API
+  phrasing_intents:
+  - id: DueDiligenceController_getQuestionnaire
+    intent: Get a prospect's compliance questionnaire
+    question: What compliance questions does a new prospect need to answer?
+  - id: DueDiligenceController_submitQuestionnaire
+    intent: Submit a prospect's compliance questionnaire answers
+    question: How do I submit a prospect's answers to the compliance questionnaire?
+  - id: DueDiligenceController_uploadEvidence
+    intent: Upload evidence for a prospect's compliance file
+    question: How do I upload a supporting document for a prospect's compliance file?
+  - id: DueDiligenceController_getOnboardingChecks
+    intent: Get compliance checks for a personal prospect
+    question: What compliance checks are still pending for a personal prospect?
+  - id: DueDiligenceController_startComplianceChecks
+    intent: Start compliance checks for a personal prospect
+    question: How do I kick off compliance checks for a personal prospect?
+  phrasing_ops: 5
   slug: algbra-compliance-api
 - baseURL: https://secure.tell.systems/algbra/open-banking/v3.1/pisp
   baseurl_source: declared
   description: The Customers API from Algbra — 4 operation(s) for customers.
   name: Algbra Customers API
+  phrasing_intents:
+  - id: CustomerController_getCustomerAccounts
+    intent: List a customer's accounts
+    question: Which accounts belong to a customer?
+  - id: CustomerController_getCustomerAccountById
+    intent: Get one customer account
+    question: What are the details of a specific customer account?
+  - id: CustomerController_getCustomerAccountBalance
+    intent: Get a customer account balance
+    question: What is the current balance of a customer account?
+  - id: CustomerController_getCustomerTransactions
+    intent: List a customer's transactions
+    question: What transactions has a customer made?
+  phrasing_ops: 4
   slug: algbra-customers-api
 - baseURL: https://secure.tell.systems/algbra/open-banking/v3.1/pisp
   baseurl_source: declared
   description: The Investments API from Algbra — 5 operation(s) for investments.
   name: Algbra Investments API
+  phrasing_intents:
+  - id: InvestmentController_getProductVariants
+    intent: List investment product variants
+    question: Which investment products are available to offer?
+  - id: InvestmentController_getProductVariant
+    intent: Get one investment product variant
+    question: What are the details of a specific investment product?
+  - id: InvestmentController_getSubscriptions
+    intent: List a customer's investment subscriptions
+    question: Which customers have invested in a product?
+  - id: InvestmentController_subscribeToProduct
+    intent: Subscribe a customer to an investment product
+    question: How do I set up a recurring investment for a customer?
+  - id: InvestmentController_getSubscription
+    intent: Get one investment subscription
+    question: What are the details of a single investment subscription?
+  - id: InvestmentController_getProductVariantReturns
+    intent: Calculate returns for an investment product
+    question: How much would a customer earn on an investment product?
+  phrasing_ops: 6
   slug: algbra-investments-api
 - baseURL: https://secure.tell.systems/algbra/open-banking/v3.1/pisp
   baseurl_source: declared
   description: The Onboarding Prospects - Business API from Algbra — 3 operation(s) for onboarding prospects - business.
   name: Algbra Onboarding Prospects - Business API
+  phrasing_intents:
+  - id: BusinessProspectController_getBusinessProspects
+    intent: List business prospects
+    question: Which business prospects have I added through my partner account?
+  - id: BusinessProspectController_createBusinessProspect
+    intent: Create a business prospect
+    question: How do I add a new company prospect to my partner account?
+  - id: BusinessProspectController_getBusinessProspectByExternalId
+    intent: Get a business prospect by external reference
+    question: Can I look up a business prospect using the reference I assigned?
+  - id: BusinessProspectController_updateBusinessProspect
+    intent: Update a business prospect
+    question: Can I change a prospect's phone number or address?
+  - id: BusinessProspectController_getBusinessProspectById
+    intent: Get a business prospect
+    question: How do I see the details of one business prospect by its internal ID?
+  phrasing_ops: 5
   slug: algbra-onboarding-prospects-business-api
 - baseURL: https://secure.tell.systems/algbra/open-banking/v3.1/pisp
   baseurl_source: declared
   description: The Onboarding Prospects - Personal API from Algbra — 3 operation(s) for onboarding prospects - personal.
   name: Algbra Onboarding Prospects - Personal API
+  phrasing_intents:
+  - id: PersonalProspectController_getPersonalProspects
+    intent: List personal prospects
+    question: Which personal prospects have I added for onboarding?
+  - id: PersonalProspectController_createPersonalProspect
+    intent: Add a personal prospect
+    question: How do I add a new personal prospect for onboarding?
+  - id: PersonalProspectController_getPersonalProspectByExternalId
+    intent: Get a personal prospect by external ID
+    question: Can I look up a personal prospect using the reference I gave it?
+  - id: PersonalProspectController_updatePersonalProspect
+    intent: Update a personal prospect
+    question: Can I change a personal prospect's phone number or address?
+  - id: PersonalProspectController_getPersonalProspectById
+    intent: Retrieve a personal prospect by its prospect ID
+    question: How do I pull up one personal prospect using the prospect ID Algbra assigned?
+  phrasing_ops: 5
   slug: algbra-onboarding-prospects-personal-api
 - baseURL: https://secure.tell.systems/algbra/open-banking/v3.1/pisp
   baseurl_source: declared
   description: The Partner API from Algbra — 2 operation(s) for partner.
   name: Algbra Partner API
+  phrasing_intents:
+  - id: PersonalProspectControllerDeprecated_getQuestionnaire
+    intent: Get a personal prospect's questionnaire
+    question: How do I fetch the questionnaire for a personal prospect?
+  - id: PersonalProspectControllerDeprecated_submitQuestionnaire
+    intent: Submit a personal prospect's questionnaire
+    question: How do I submit a personal prospect's answers?
+  - id: PersonalProspectControllerDeprecated_startComplianceChecks
+    intent: Start compliance checks on a personal prospect
+    question: How do I kick off compliance checks for a personal prospect?
+  phrasing_ops: 3
   slug: algbra-partner-api
 - baseURL: https://secure.tell.systems/algbra/open-banking/v3.1/pisp
   baseurl_source: declared
   description: The Partners API from Algbra — 2 operation(s) for partners.
   name: Algbra Partners API
+  phrasing_intents:
+  - id: PartnerController_postTest
+    intent: Test a partner connection
+    question: How do I test that my partner connection works?
+  - id: PartnerController_webhookTest
+    intent: Test a partner webhook
+    question: How do I test that my partner webhook is receiving events?
+  phrasing_ops: 2
   slug: algbra-partners-api
 - baseURL: https://secure.tell.systems/algbra/open-banking/v3.1/pisp
   baseurl_source: declared
   description: The Payment Simulations API from Algbra — 5 operation(s) for payment simulations.
   name: Algbra Payment Simulations API
+  phrasing_intents:
+  - id: PaymentSimulationController_simulateInboundPayment
+    intent: Simulate a payment into a customer's account
+    question: How do I simulate a Faster Payments credit into a customer's account?
+  - id: PaymentSimulationController_simulateInboundPaymentForAccount
+    intent: Simulate a payment into an account
+    question: Can I simulate a payment into a specific account without a customer?
+  - id: PaymentSimulationController_simulateDirectDebitMandate
+    intent: Simulate setting up a direct debit mandate
+    question: How do I simulate a direct debit mandate setup for a customer?
+  - id: PaymentSimulationController_simulateDirectDebitPayment
+    intent: Simulate a direct debit collection
+    question: How can I test a direct debit payment before it hits the customer's bank?
+  - id: PaymentSimulationController_simulateDirectCreditPayment
+    intent: Simulate a direct credit payment
+    question: How do I simulate a direct credit into a customer's account?
+  phrasing_ops: 5
   slug: algbra-payment-simulations-api
 - baseURL: https://secure.tell.systems/algbra/open-banking/v3.1/pisp
   baseurl_source: declared
   description: The Payments API from Algbra — 12 operation(s) for payments.
   name: Algbra Payments API
+  phrasing_intents:
+  - id: PaymentController_createInternalPayment
+    intent: Pay a customer from a partner account
+    question: How do I pay a customer from my own partner account?
+  - id: PaymentController_createOutboundPaymentForCustomer
+    intent: Pay a customer over a payment rail
+    question: How do I pay a customer using a specific payment rail like Faster Payments?
+  - id: PaymentController_createOutboundPaymentByAccount
+    intent: Pay an external counterparty from an account
+    question: How do I pay an external recipient from my own account?
+  - id: PaymentController_getPayment
+    intent: Get a payment
+    question: What is the status of a payment I sent?
+  - id: PaymentController_getPaymentByExternalReference
+    intent: Find a payment by external reference
+    question: Can I find a payment using the reference I gave it?
+  - id: PaymentController_validateExternalCounterparty
+    intent: Validate a customer's external counterparty
+    question: Can I check a customer's bank details before paying them?
+  - id: PaymentController_validateExternalCounterpartyV2
+    intent: Validate a counterparty with v2
+    question: Can I validate a counterparty using the v2 endpoint with name details?
+  - id: PaymentController_simulateInboundPayment
+    intent: Simulate a payment to a customer
+    question: Can I simulate a payment coming in to a customer?
+  phrasing_ops: 12
   slug: algbra-payments-api
 arazzos:
 - description: Create an OBIE account-access consent, confirm it is authorised, then read the customer's accounts, balances and transactions through Algbra's UK Open Banking (AIS) dedicated interface. All operationI
@@ -522,7 +721,7 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
     access_clarity: 44.7
     contract_governance: 22.0
@@ -538,7 +737,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 54.1
+  previous_composite: 53.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -561,8 +760,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 44.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -585,6 +784,7 @@ skill_count: 1
 skills:
 - name: access-algbra-account-transaction-data-obie-ais
   slug: algbra-account-access
+  url: https://artifacts.apis.io/algbra/skills/algbra-account-access.md
 slug: algbra
 tags:
 - Financial Services

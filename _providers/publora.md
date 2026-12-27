@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: full
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 70.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -500,8 +502,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -520,10 +522,13 @@ skill_count: 3
 skills:
 - name: Subscribe to post-lifecycle webhooks
   slug: publora-manage-webhooks
+  url: https://artifacts.apis.io/publora/skills/publora-manage-webhooks.md
 - name: Schedule a post across multiple platforms
   slug: publora-schedule-cross-platform-post
+  url: https://artifacts.apis.io/publora/skills/publora-schedule-cross-platform-post.md
 - name: Upload media and publish a post
   slug: publora-upload-media-and-publish
+  url: https://artifacts.apis.io/publora/skills/publora-upload-media-and-publish.md
 slug: publora
 tags:
 - Social Media

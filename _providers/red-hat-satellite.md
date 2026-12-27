@@ -15,7 +15,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -39,16 +39,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 30.0
-  scored_at: '2026-12-20'
+  score: 32.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -74,28 +76,104 @@ apis:
   baseurl_source: declared
   description: Manage content views which define curated sets of repositories and packages available to hosts.
   name: Red Hat Satellite Content Views API
+  phrasing_intents:
+  - id: listContentViews
+    intent: List content views
+    question: Which content views exist in my Satellite organization?
+  - id: createContentView
+    intent: Create a content view
+    question: How do I create a new content view to group repositories?
+  - id: showContentView
+    intent: Show a content view
+    question: What repositories and settings does a content view have?
+  - id: updateContentView
+    intent: Update a content view
+    question: Can I change the repositories in an existing content view?
+  - id: deleteContentView
+    intent: Delete a content view
+    question: How do I remove a content view I no longer use?
+  - id: publishContentView
+    intent: Publish a new version of a content view
+    question: How do I publish a new version of a content view?
+  - id: promoteContentViewVersion
+    intent: Promote a content view version to environments
+    question: How do I promote a published content view version to a lifecycle environment?
+  phrasing_ops: 7
   slug: red-hat-satellite-content-views-api
 - baseURL: https://satellite.example.com/api/v2
   baseurl_source: declared
   description: Manage hosts registered with Red Hat Satellite including physical, virtual, and cloud instances.
   name: Red Hat Satellite Hosts API
+  phrasing_intents:
+  - id: listHosts
+    intent: List hosts registered with Satellite
+    question: Which hosts are registered with my Satellite server?
+  - id: createHost
+    intent: Register a new host with Satellite
+    question: How do I register a new host with Satellite?
+  - id: showHost
+    intent: Show a host's details
+    question: What are the details of a specific host?
+  - id: updateHost
+    intent: Update an existing host
+    question: How do I change an existing host's attributes?
+  - id: deleteHost
+    intent: Remove a host from Satellite
+    question: How do I remove a host from Satellite?
+  - id: hostPowerAction
+    intent: Power a host on or off
+    question: How do I power off a managed host?
+  phrasing_ops: 6
   slug: red-hat-satellite-hosts-api
 - baseURL: https://satellite.example.com/api/v2
   baseurl_source: declared
   description: Manage lifecycle environments that define promotion paths for content views from development through production.
   name: Red Hat Satellite Lifecycle Environments API
+  phrasing_intents:
+  - id: listLifecycleEnvironments
+    intent: List lifecycle environments
+    question: What lifecycle environments exist in my Satellite organization?
+  - id: createLifecycleEnvironment
+    intent: Create a lifecycle environment
+    question: How do I add a new lifecycle environment to promote content through?
+  - id: listLifecycleEnvironmentPaths
+    intent: List lifecycle environment promotion paths
+    question: What promotion paths connect my lifecycle environments?
+  phrasing_ops: 3
   slug: red-hat-satellite-lifecycle-environments-api
 - baseURL: https://satellite.example.com/api/v2
   baseurl_source: declared
   description: Manage organizations which provide multi-tenancy isolation for hosts, content, and subscriptions.
   name: Red Hat Satellite Organizations API
+  phrasing_intents:
+  - id: listOrganizations
+    intent: List organizations
+    question: Which organizations exist in Satellite?
+  - id: showOrganization
+    intent: Show an organization
+    question: What are the details of one organization?
+  phrasing_ops: 2
   slug: red-hat-satellite-organizations-api
 - baseURL: https://satellite.example.com/api/v2
   baseurl_source: declared
   description: Manage Red Hat subscriptions and entitlements for organizations and hosts.
   name: Red Hat Satellite Subscriptions API
+  phrasing_intents:
+  - id: listSubscriptions
+    intent: List subscriptions imported into an organization
+    question: Which Red Hat subscriptions have been imported into my Satellite organization?
+  - id: uploadSubscriptionManifest
+    intent: Import subscriptions from a manifest file
+    question: How do I import my Red Hat subscriptions into Satellite from a manifest file?
+  - id: deleteSubscriptionManifest
+    intent: Delete the subscription manifest from an organization
+    question: How do I remove all imported subscriptions by deleting the manifest?
+  - id: refreshSubscriptionManifest
+    intent: Sync the subscription manifest from the Customer Portal
+    question: How do I pull the latest subscription changes from the Red Hat Customer Portal?
+  phrasing_ops: 4
   slug: red-hat-satellite-subscriptions-api
-artifact_total: 118
+artifact_total: 122
 collections:
 - collection_type: postman
   name: Red Hat Satellite REST Content Views API
@@ -131,6 +209,108 @@ collections:
   name: Red Hat Satellite REST Content Views Subscriptions API
   slug: open-red-hat-satellite-subscriptions-api
 common:
+- group: design
+  href: https://artifacts.apis.io/red-hat-satellite/rules/red-hat-satellite-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/red-hat-satellite-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/red-hat-satellite/rules/red-hat-satellite-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/red-hat-satellite-rules.yml
+- group: design
+  href: https://artifacts.apis.io/red-hat-satellite/rules/red-hat-satellite-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/red-hat-satellite-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/red-hat-satellite/vocabulary/red-hat-satellite-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/red-hat-satellite-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/red-hat-satellite/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/red-hat-satellite/data-model/red-hat-satellite-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/red-hat-satellite-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://access.redhat.com/compliance
+- group: design
+  href: https://artifacts.apis.io/red-hat-satellite/errors/red-hat-satellite-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/red-hat-satellite-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/red-hat-satellite/conformance/red-hat-satellite-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/red-hat-satellite-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/red-hat-satellite/overlays/red-hat-satellite-content-views-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/red-hat-satellite-content-views-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/red-hat-satellite/llms/red-hat-satellite-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/red-hat-satellite-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/red-hat-satellite/well-known/red-hat-satellite-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/red-hat-satellite-security.txt
+- group: agent
+  href: https://artifacts.apis.io/red-hat-satellite/well-known/red-hat-satellite-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/red-hat-satellite-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/red-hat-satellite/hosts/red-hat-satellite-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/red-hat-satellite-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/red-hat-satellite/vendors/red-hat-satellite-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/red-hat-satellite-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.redhat.com/en/about/terms-use
+- group: auth
+  title: ''
+  type: Security
+  url: https://access.redhat.com/security/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.redhat.com/en/about/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.redhat.com/zh-cn/technologies/management/ansible/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.redhat.com/en/about/newsroom
+- group: other
+  title: ''
+  type: Leadership
+  url: https://access.redhat.com/management
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.redhat.com/zh-cn/technologies/cloud-computing/openshift/get-started
 - group: commercial
   href: https://artifacts.apis.io/red-hat-satellite/plans/red-hat-satellite-plans-pricing.yml
   title: ''
@@ -153,7 +333,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/red-hat-satellite/capabilities/red-hat-satellite-capability-edges.yml
   title: Red Hat Satellite Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/red-hat-satellite-capability-edges.yml
 - group: operate
   title: ''
@@ -196,11 +376,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/red-hat-satellite-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/red-hat-satellite/scopes/red-hat-satellite-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/red-hat-satellite-scopes.yml
 - group: start
   title: ''
   type: Portal
@@ -225,10 +400,6 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/theforeman
-- group: other
-  title: ''
-  type: KnowledgeCenter
-  url: https://access.redhat.com/solutions/
 - group: operate
   title: Community
   type: Support
@@ -285,7 +456,7 @@ common:
   type: Attestations
   url: compliance/red-hat-satellite-compliance.yml
 created: '2024-01-01'
-description: Red Hat Satellite is a systems management product that helps deploy, configure, and maintain systems across physical, virtual, and cloud environments.
+description: Red Hat provides open source enterprise technology solutions, including operating systems, cloud platforms, automation tools, and artificial intelligence products. It sells these solutions to organizations that need hybrid cloud infrastructure, application development, and IT automation. The company’s portfolio targets enterprise customers across industries such as automotive, financial services, healthcare, and the public sector.
 examples:
 - key_count: 12
   name: Red Hat Satellite Content View Create Example
@@ -541,10 +712,10 @@ network: true
 overview: 'Red Hat Satellite publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Content Views API, Hosts API, Lifecycle Environments API, and 6 more. Tagged areas include Configuration Management, Lifecycle Management, Patch Management, Subscription Management, and Systems Management.
 
 
-  The Red Hat Satellite catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Red Hat Satellite catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Red Hat Satellite''s developer surface includes authentication, developer portal, documentation, support, engineering blog, release notes, API reference, and 28 more developer resources.'
+  Red Hat Satellite''s developer surface includes pricing, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 48 more developer resources.'
 plans:
 - name: Red Hat Satellite Plans Pricing
   plan_count: 1
@@ -567,6 +738,18 @@ rules:
     warn: 4
   slug: red-hat-satellite-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 118
+  extends:
+  - spectral:oas
+  name: Red Hat Satellite API Rules
+  rule_count: 77
+  severity_counts:
+    error: 70
+    hint: 0
+    info: 3
+    warn: 4
+  slug: red-hat-satellite-rules
+- authorship: generated
   effective_rule_count: 57
   extends:
   - spectral:oas
@@ -584,18 +767,18 @@ scopes:
   slug: red-hat-satellite-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 49.0
+  band: strong
+  composite: 58.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.51
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 38.5
+      score: 45.9
       weight: 0.15
     - against: base
-      contribution: -2.36
+      contribution: -3.32
       facet: open_source
       score: 25.0
       weight: 0.1
@@ -605,44 +788,47 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.59
+    base: 58.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.04
+    uncapped: 58.77
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 54.0
+    artifact_dirs: 40
+    catalog_earned: 59.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 61.0
+    catalog_gap: 56.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 9.8
   facets:
-    access_clarity: 14.9
-    contract_governance: 27.3
+    access_clarity: 46.8
+    contract_governance: 31.8
     contract_quality: 69.4
-    developer_ergonomics: 66.3
-    discoverability: 55.4
+    developer_ergonomics: 68.0
+    discoverability: 78.6
     operational_transparency: 47.6
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 48.8
+  previous_composite: 49.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 38.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 45.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -664,6 +850,17 @@ security:
   name: Red Hat Satellite Trust Center
   slug: red-hat-satellite-trust-center
   summary_line: ISO 27001, ISO 27018, HIPAA
+skill_count: 3
+skills:
+- name: red-hat-satellite-host-create-and-list
+  slug: red-hat-satellite-host-create-and-list
+  url: https://artifacts.apis.io/red-hat-satellite/skills/red-hat-satellite-host-create-and-list.md
+- name: red-hat-satellite-lifecycle-environments-setup
+  slug: red-hat-satellite-lifecycle-environments-setup
+  url: https://artifacts.apis.io/red-hat-satellite/skills/red-hat-satellite-lifecycle-environments-setup.md
+- name: red-hat-satellite-manage-subscription-manifest
+  slug: red-hat-satellite-manage-subscription-manifest
+  url: https://artifacts.apis.io/red-hat-satellite/skills/red-hat-satellite-manage-subscription-manifest.md
 slug: red-hat-satellite
 tags:
 - Configuration Management

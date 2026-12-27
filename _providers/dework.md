@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: Dework runs a public GraphQL API (Apollo Server) at api.dework.xyz/graphql that powers the Dework web app, plus a NestJS health endpoint at api.dework.xyz/health. The endpoint is live but undocumented
@@ -229,14 +231,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.57
+      contribution: -0.53
       facet: regulatory
       mean: 15.1
-      score: 11.3
+      score: 11.6
       weight: 0.15
     base: 31.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.96
+    uncapped: 31.0
   coverage:
     artifact_dirs: 27
     catalog_earned: 60.8
@@ -244,7 +246,7 @@ score:
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
     access_clarity: 10.6
     contract_governance: 22.0
@@ -252,7 +254,7 @@ score:
     developer_ergonomics: 59.8
     discoverability: 69.6
     operational_transparency: 4.8
-  previous_composite: 29.6
+  previous_composite: 31.0
   provenance:
     conformance: derived
     contracts:
@@ -267,9 +269,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 11.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -289,12 +291,16 @@ skill_count: 4
 skills:
 - name: dework-chat-interaction
   slug: dework-chat-interaction
+  url: https://artifacts.apis.io/dework/skills/dework-chat-interaction.md
 - name: dework-launch-agent-run
   slug: dework-launch-agent-run
+  url: https://artifacts.apis.io/dework/skills/dework-launch-agent-run.md
 - name: dework-posts-create-and-retrieve
   slug: dework-posts-create-and-retrieve
+  url: https://artifacts.apis.io/dework/skills/dework-posts-create-and-retrieve.md
 - name: dework-schedule-approve-string
   slug: dework-schedule-approve-string
+  url: https://artifacts.apis.io/dework/skills/dework-schedule-approve-string.md
 slug: dework
 tags:
 - Company

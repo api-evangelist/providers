@@ -208,6 +208,7 @@ skill_count: 1
 skills:
 - name: accountancyvaluation-com-enquiry-process
   slug: accountancyvaluation-com-enquiry-process
+  url: https://artifacts.apis.io/accountancyvaluation-com/skills/accountancyvaluation-com-enquiry-process.md
 slug: accountancyvaluation-com
 tags:
 - Accounting

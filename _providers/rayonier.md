@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Rayonier''s self-managed ArcGIS Enterprise 11.5 server (portalDeploymentType ArcGISEnterprise, single tenant) on gis.rayonier.com. The Public folder (29 services) and Hosted folder (16 services) — 102 '
@@ -208,8 +210,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -229,6 +231,7 @@ skill_count: 1
 skills:
 - name: rayonier-query-public-gis-services
   slug: rayonier-query-public-gis-services
+  url: https://artifacts.apis.io/rayonier/skills/rayonier-query-public-gis-services.md
 slug: rayonier
 tags:
 - Timber

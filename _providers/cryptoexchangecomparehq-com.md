@@ -195,8 +195,10 @@ skill_count: 2
 skills:
 - name: dataset
   slug: cryptoexchangecomparehq-com-dataset
+  url: https://artifacts.apis.io/cryptoexchangecomparehq-com/skills/cryptoexchangecomparehq-com-dataset.md
 - name: enquiry
   slug: cryptoexchangecomparehq-com-enquiry
+  url: https://artifacts.apis.io/cryptoexchangecomparehq-com/skills/cryptoexchangecomparehq-com-enquiry.md
 slug: cryptoexchangecomparehq-com
 tags:
 - Company

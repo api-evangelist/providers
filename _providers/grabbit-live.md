@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 51.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -62,11 +64,30 @@ apis:
   conformant_ops: 1
   description: Credits, usage, and pricing.
   name: grabbit-live Account API
+  phrasing_intents:
+  - id: getUsage
+    intent: Check my credit balance and grab usage
+    question: How many credits do I have left and how many grabs have I used this month?
+  - id: getPricing
+    intent: Compare grab pricing against competitors
+    question: What does each grab cost, and how do your prepaid packages compare?
+  phrasing_ops: 2
   slug: grabbit-live-account-api
 - baseURL: https://api.grabbit.live/v1
   baseurl_source: declared
   description: Capture and retrieve screenshots.
   name: grabbit-live Grabs API
+  phrasing_intents:
+  - id: createGrab
+    intent: Capture a screenshot of a URL
+    question: How do I take a screenshot of a web page?
+  - id: listGrabs
+    intent: List recent screenshots
+    question: What screenshots have I captured recently?
+  - id: getGrab
+    intent: Check a screenshot grab
+    question: Has my screenshot finished processing?
+  phrasing_ops: 3
   slug: grabbit-live-grabs-api
 artifact_total: 13
 common:
@@ -282,7 +303,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 47.38
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
@@ -318,8 +339,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

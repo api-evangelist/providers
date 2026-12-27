@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: full
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 72.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -59,7 +61,7 @@ agentic_access:
   operation_count: 45
   slug: compabase-agentic-access
   summary_line: 45 operations · 2 acting
-api_count: 2
+api_count: 1
 apis:
 - baseURL: https://compabase.com/api/v1/
   baseurl_source: declared
@@ -490,7 +492,7 @@ modified: '2026-12-02'
 name: Compabase
 nav: Providers
 network: true
-overview: 'Compabase publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Companies API, Health API, Persons API, and 6 more. Tagged areas include Company, Data, Polish, Business, and Finance.
+overview: 'Compabase publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Companies API, Health API, Persons API, and 6 more. Tagged areas include Company, Data, Polish, Business, and Finance.
 
 
   The Compabase catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -574,8 +576,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

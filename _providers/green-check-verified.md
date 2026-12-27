@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 48.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -65,91 +67,274 @@ apis:
   baseurl_source: declared
   description: The Authentication API from Green Check Verified — 1 operation(s) for authentication.
   name: Green Check Verified Authentication API
+  phrasing_intents:
+  - id: get-token
+    intent: Get a bearer token for the API
+    question: How do I get a bearer token to call the Green Check API?
+  phrasing_ops: 1
   slug: green-check-verified-authentication-api
 - baseURL: https://prod-api.greencheckverified.com
   baseurl_source: declared
   description: The CRB API from Green Check Verified — 1 operation(s) for crb.
   name: Green Check Verified CRB API
+  phrasing_intents:
+  - id: get-crb
+    intent: Get a criminal record check
+    question: How do I look up a criminal record check by its ID?
+  phrasing_ops: 1
   slug: green-check-verified-crb-api
 - baseURL: https://prod-api.greencheckverified.com
   baseurl_source: declared
   description: The CRB Customers API from Green Check Verified — 3 operation(s) for crb customers.
   name: Green Check Verified CRB Customers API
+  phrasing_intents:
+  - id: get-crb-customers
+    intent: List customers on a CRB
+    question: Which customers are on a particular CRB?
+  - id: get-crb-customer-by-id
+    intent: Get a CRB customer
+    question: How do I look up one customer on a CRB by ID?
+  - id: get-crb-customers-search
+    intent: Search customers on a CRB
+    question: Can I find a CRB customer by phone number?
+  phrasing_ops: 3
   slug: green-check-verified-crb-customers-api
 - baseURL: https://prod-api.greencheckverified.com
   baseurl_source: declared
   description: The CRB Documents API from Green Check Verified — 1 operation(s) for crb documents.
   name: Green Check Verified CRB Documents API
+  phrasing_intents:
+  - id: get-crb-document-download-link
+    intent: Get a download link for a CRB document
+    question: How do I download a document attached to a CRB check?
+  phrasing_ops: 1
   slug: green-check-verified-crb-documents-api
 - baseURL: https://prod-api.greencheckverified.com
   baseurl_source: declared
   description: The CRB Info API from Green Check Verified — 2 operation(s) for crb info.
   name: Green Check Verified CRB Info API
+  phrasing_intents:
+  - id: get-crb-info
+    intent: Get a service provider's CRB
+    question: What are the business details of a service provider's CRB?
+  - id: update-crb-info
+    intent: Update a CRB's business details
+    question: How do I change the address or phone number on a CRB?
+  - id: generate-crb-access-creds
+    intent: Generate access credentials for a CRB
+    question: How do I get API access credentials for a CRB?
+  phrasing_ops: 3
   slug: green-check-verified-crb-info-api
 - baseURL: https://prod-api.greencheckverified.com
   baseurl_source: declared
   description: The CRB Inventory API from Green Check Verified — 3 operation(s) for crb inventory.
   name: Green Check Verified CRB Inventory API
+  phrasing_intents:
+  - id: get-crb-inventory
+    intent: List inventory for a CRB
+    question: What stock does a CRB hold?
+  - id: get-crb-inventory-by-id
+    intent: Get one CRB inventory record
+    question: How do I look up a single inventory record for a CRB?
+  - id: get-crb-inventory-by-location
+    intent: List inventory for a location
+    question: What stock is held at a particular location of a CRB?
+  phrasing_ops: 3
   slug: green-check-verified-crb-inventory-api
 - baseURL: https://prod-api.greencheckverified.com
   baseurl_source: declared
   description: The CRB Inventory Locations API from Green Check Verified — 2 operation(s) for crb inventory locations.
   name: Green Check Verified CRB Inventory Locations API
+  phrasing_intents:
+  - id: get-crb-inventory-locations
+    intent: List inventory locations for a CRB
+    question: Which inventory locations does a CRB have?
+  - id: get-crb-inventory-location-by-id
+    intent: Get one CRB inventory location
+    question: What are the details of a single inventory location?
+  phrasing_ops: 2
   slug: green-check-verified-crb-inventory-locations-api
 - baseURL: https://prod-api.greencheckverified.com
   baseurl_source: declared
   description: The CRB Products API from Green Check Verified — 3 operation(s) for crb products.
   name: Green Check Verified CRB Products API
+  phrasing_intents:
+  - id: get-crb-products
+    intent: List a CRB's products
+    question: What products are available in a CRB?
+  - id: get-crb-products-by-barcode
+    intent: Look up a CRB product by barcode
+    question: Which product has a given barcode in a CRB?
+  - id: get-crb-product-by-id
+    intent: Get a CRB product by ID
+    question: How do I fetch one product record from a CRB?
+  phrasing_ops: 3
   slug: green-check-verified-crb-products-api
 - baseURL: https://prod-api.greencheckverified.com
   baseurl_source: declared
   description: The CRB Sales API from Green Check Verified — 1 operation(s) for crb sales.
   name: Green Check Verified CRB Sales API
+  phrasing_intents:
+  - id: get-crb-sales
+    intent: Get CRB sales for a service provider
+    question: How do I see the sales for a service provider's CRB?
+  phrasing_ops: 1
   slug: green-check-verified-crb-sales-api
 - baseURL: https://prod-api.greencheckverified.com
   baseurl_source: declared
   description: The CRB Templates API from Green Check Verified — 3 operation(s) for crb templates.
   name: Green Check Verified CRB Templates API
+  phrasing_intents:
+  - id: get-crb-onboarding-template
+    intent: Get a CRB's onboarding template
+    question: What documents does a CRB require for a service provider's onboarding?
+  - id: put-crb-onboarding-document
+    intent: Add a document to an onboarding requirement
+    question: How do I upload a signed form to an onboarding requirement?
+  - id: update-crb-onboarding-document
+    intent: Update an onboarding document's status
+    question: How do I mark an uploaded document as reviewed?
+  - id: delete-crb-onboarding-document
+    intent: Delete an onboarding document
+    question: How do I remove a document from an onboarding requirement?
+  phrasing_ops: 4
   slug: green-check-verified-crb-templates-api
 - baseURL: https://prod-api.greencheckverified.com
   baseurl_source: declared
   description: The Customers API from Green Check Verified — 2 operation(s) for customers.
   name: Green Check Verified Customers API
+  phrasing_intents:
+  - id: get-customers
+    intent: List customers of a credit reference bureau
+    question: Which customers are registered with a particular credit reference bureau?
+  - id: get-customer-by-id
+    intent: Get one customer of a credit reference bureau
+    question: How do I look up a single customer record by ID?
+  phrasing_ops: 2
   slug: green-check-verified-customers-api
 - baseURL: https://prod-api.greencheckverified.com
   baseurl_source: declared
   description: The Documents API from Green Check Verified — 2 operation(s) for documents.
   name: Green Check Verified Documents API
+  phrasing_intents:
+  - id: get-documents
+    intent: List documents for a CRB
+    question: What documents are on file for a CRB?
+  - id: get-document-by-id
+    intent: Get one document on a CRB
+    question: Can I fetch a single document from a CRB by its id?
+  phrasing_ops: 2
   slug: green-check-verified-documents-api
 - baseURL: https://prod-api.greencheckverified.com
   baseurl_source: declared
   description: The Inventory API from Green Check Verified — 3 operation(s) for inventory.
   name: Green Check Verified Inventory API
+  phrasing_intents:
+  - id: get-inventory
+    intent: List inventory for a CRB
+    question: What stock does a CRB have across all its locations?
+  - id: get-inventory-by-id
+    intent: Get one inventory record for a CRB
+    question: How do I look up a single item in a CRB's inventory by its ID?
+  - id: get-inventory-by-location
+    intent: List inventory at a CRB location
+    question: What stock is held at a specific location of a CRB?
+  phrasing_ops: 3
   slug: green-check-verified-inventory-api
 - baseURL: https://prod-api.greencheckverified.com
   baseurl_source: declared
   description: The Inventory Locations API from Green Check Verified — 2 operation(s) for inventory locations.
   name: Green Check Verified Inventory Locations API
+  phrasing_intents:
+  - id: get-inventory-locations
+    intent: List inventory locations for a CRB
+    question: Which inventory locations are set up for a CRB?
+  - id: get-inventory-location-by-id
+    intent: Get one inventory location
+    question: How do I look up a single inventory location by ID?
+  phrasing_ops: 2
   slug: green-check-verified-inventory-locations-api
 - baseURL: https://prod-api.greencheckverified.com
   baseurl_source: declared
   description: The Products API from Green Check Verified — 3 operation(s) for products.
   name: Green Check Verified Products API
+  phrasing_intents:
+  - id: get-products
+    intent: List products for a CRB
+    question: Which products are available for a CRB?
+  - id: get-products-by-barcode
+    intent: Look up a product by barcode
+    question: How do I find a product using its barcode?
+  - id: get-product-by-id
+    intent: Get a product record by ID
+    question: What does a specific product record contain?
+  phrasing_ops: 3
   slug: green-check-verified-products-api
 - baseURL: https://prod-api.greencheckverified.com
   baseurl_source: declared
   description: The Sales API from Green Check Verified — 1 operation(s) for sales.
   name: Green Check Verified Sales API
+  phrasing_intents:
+  - id: get-sales
+    intent: Get CRB sales for a date range
+    question: Can I pull sales for a CRB between two dates?
+  phrasing_ops: 1
   slug: green-check-verified-sales-api
 - baseURL: https://prod-api.greencheckverified.com
   baseurl_source: declared
   description: The Service Provider API from Green Check Verified — 7 operation(s) for service provider.
   name: Green Check Verified Service Provider API
+  phrasing_intents:
+  - id: get-service-provider
+    intent: Get a service provider
+    question: What details are stored for a cannabis service provider?
+  - id: get-service-provider-crbs
+    intent: List a service provider's CRBs
+    question: Which cannabis retail businesses are connected to my service provider?
+  - id: create-crb-for-service-provider
+    intent: Onboard a cannabis retail business
+    question: How do I add a new cannabis retail business to my service provider?
+  - id: get-service-provider-pos-credentials-schema
+    intent: Get the POS credentials schema
+    question: What POS credentials does a cannabis retail business need to provide?
+  - id: get-service-provider-licenses-search
+    intent: Search a service provider's cannabis licenses
+    question: Can I find a cannabis license by license number for my service provider?
+  - id: get-service-provider-onboarding-templates
+    intent: List a service provider's onboarding templates
+    question: What onboarding templates does a service provider have?
+  - id: get-crbs-by-ein
+    intent: Find a cannabis retail business by EIN
+    question: Does a cannabis retail business with a given EIN already exist in the system?
+  - id: connect-crb-by-id
+    intent: Connect a CRB to a service provider by ID
+    question: How do I connect an existing cannabis retail business to my service provider?
+  phrasing_ops: 8
   slug: green-check-verified-service-provider-api
 - baseURL: https://prod-api.greencheckverified.com
   baseurl_source: declared
   description: The Trace API from Green Check Verified — 1 operation(s) for trace.
   name: Green Check Verified Trace API
+  phrasing_intents:
+  - id: ProxyOptions
+    intent: Proxy trace requests over OPTIONS
+    question: Does the trace proxy support OPTIONS requests?
+  - id: ProxyGet
+    intent: Proxy trace requests to the trace endpoint
+    question: How do I proxy trace requests to the trace endpoint?
+  - id: ProxyPatch
+    intent: Proxy trace requests over PATCH
+    question: Which method does the trace PATCH proxy use?
+  - id: ProxyPost
+    intent: Proxy trace requests over POST
+    question: How does a proxy handle trace requests sent by POST?
+  - id: ProxyPut
+    intent: Proxy trace requests over PUT
+    question: Can my proxy pass through PUT trace requests to the Green Check service?
+  - id: ProxyDelete
+    intent: Proxy trace requests over DELETE
+    question: Can a proxy delete trace requests?
+  phrasing_ops: 6
   slug: green-check-verified-trace-api
 artifact_total: 59
 common:
@@ -515,7 +700,7 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
@@ -523,7 +708,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 75.0
     operational_transparency: 11.9
-  previous_composite: 51.2
+  previous_composite: 50.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -540,8 +725,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 24.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -560,8 +745,10 @@ skill_count: 2
 skills:
 - name: green-check-verified-onboard-crb
   slug: green-check-verified-onboard-crb
+  url: https://artifacts.apis.io/green-check-verified/skills/green-check-verified-onboard-crb.md
 - name: green-check-verified-pull-sales-data
   slug: green-check-verified-pull-sales-data
+  url: https://artifacts.apis.io/green-check-verified/skills/green-check-verified-pull-sales-data.md
 slug: green-check-verified
 tags:
 - Company

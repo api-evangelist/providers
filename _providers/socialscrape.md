@@ -39,16 +39,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
     usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.6
-  scored_at: '2026-12-20'
+  score: 56.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -485,8 +487,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -504,10 +506,13 @@ skill_count: 3
 skills:
 - name: socialscrape-account-usage-report
   slug: socialscrape-account-usage-report
+  url: https://artifacts.apis.io/socialscrape/skills/socialscrape-account-usage-report.md
 - name: socialscrape-facebook-ad-research
   slug: socialscrape-facebook-ad-research
+  url: https://artifacts.apis.io/socialscrape/skills/socialscrape-facebook-ad-research.md
 - name: socialscrape-reddit-get-subreddit-posts
   slug: socialscrape-reddit-get-subreddit-posts
+  url: https://artifacts.apis.io/socialscrape/skills/socialscrape-reddit-get-subreddit-posts.md
 slug: socialscrape
 tags:
 - Social Media

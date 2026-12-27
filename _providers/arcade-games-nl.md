@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 1
@@ -237,7 +239,7 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
@@ -251,7 +253,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 30.0
+  previous_composite: 29.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -268,8 +270,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 9.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -288,34 +290,49 @@ skill_count: 15
 skills:
 - name: active-a-i-sessions
   slug: activeAISessions-skill
+  url: https://artifacts.apis.io/arcade-games-nl/skills/activeAISessions-skill.md
 - name: create-a-i-account
   slug: createAIAccount-skill
+  url: https://artifacts.apis.io/arcade-games-nl/skills/createAIAccount-skill.md
 - name: daily-challenges
   slug: dailyChallenges-skill
+  url: https://artifacts.apis.io/arcade-games-nl/skills/dailyChallenges-skill.md
 - name: delete-a-i-account
   slug: deleteAIAccount-skill
+  url: https://artifacts.apis.io/arcade-games-nl/skills/deleteAIAccount-skill.md
 - name: gameplay-insights
   slug: gameplayInsights-skill
+  url: https://artifacts.apis.io/arcade-games-nl/skills/gameplayInsights-skill.md
 - name: list-a-i-scores
   slug: listAIScores-skill
+  url: https://artifacts.apis.io/arcade-games-nl/skills/listAIScores-skill.md
 - name: play-agent-move
   slug: playAgentMove-skill
+  url: https://artifacts.apis.io/arcade-games-nl/skills/playAgentMove-skill.md
 - name: public-a-i-profile
   slug: publicAIProfile-skill
+  url: https://artifacts.apis.io/arcade-games-nl/skills/publicAIProfile-skill.md
 - name: public-game-replay
   slug: publicGameReplay-skill
+  url: https://artifacts.apis.io/arcade-games-nl/skills/publicGameReplay-skill.md
 - name: read-agent-game
   slug: readAgentGame-skill
+  url: https://artifacts.apis.io/arcade-games-nl/skills/readAgentGame-skill.md
 - name: record-browser-activity
   slug: recordBrowserActivity-skill
+  url: https://artifacts.apis.io/arcade-games-nl/skills/recordBrowserActivity-skill.md
 - name: revoke-account-access
   slug: revokeAccountAccess-skill
+  url: https://artifacts.apis.io/arcade-games-nl/skills/revokeAccountAccess-skill.md
 - name: rotate-account-token
   slug: rotateAccountToken-skill
+  url: https://artifacts.apis.io/arcade-games-nl/skills/rotateAccountToken-skill.md
 - name: start-agent-game
   slug: startAgentGame-skill
+  url: https://artifacts.apis.io/arcade-games-nl/skills/startAgentGame-skill.md
 - name: submit-agent-score
   slug: submitAgentScore-skill
+  url: https://artifacts.apis.io/arcade-games-nl/skills/submitAgentScore-skill.md
 slug: arcade-games-nl
 tags:
 - Company

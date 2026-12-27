@@ -6,29 +6,29 @@ access_model:
   pricing: unknown
   public: true
   source:
-  - https://api.voygr.tech/checkout
+  - https://api.voygr.tech/account
   - https://api.voygr.tech/checkout/packs
-  - https://api.voygr.tech/docs
+  - https://api.voygr.tech/v1/pricing
+  - https://api.voygr.tech/docs/authentication/
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: verified
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    cli: three_quarters
+    cli: full
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
-    dry_run_mode: false
+    dry_run_mode: true
     dynamic_client_registration: true
-    error_semantics: verified
-    event_surface_described: false
-    idempotency: false
+    error_semantics: documented
+    event_surface_described: verified
+    idempotency: verified
     markdown_negotiation: na
     mcp_registry_listing: na
     mcp_server: verified
@@ -39,68 +39,177 @@ agent_readiness:
     operation_distinctiveness: distinct
     oss_agent_tooling: na
     oss_license_coverage: na
-    pagination_ratio: partial
+    pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
-    rate_limit_signal: documented
+    rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
     usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.1
-  scored_at: '2026-12-20'
+  score: 75.9
+  scored_at: '2026-12-26'
+agentic_access:
+- acting_count: 15
+  human_in_the_loop: 0
+  name: VOYGR Agentic Access
+  operation_count: 29
+  slug: voygr-agentic-access
+  summary_line: 29 operations · 15 acting
 api_count: 1
 apis:
 - baseURL: https://api.voygr.tech
   baseurl_source: declared
-  description: Programmatic outbound phone calls executed by an AI voice agent. Submit a task either as a plain-language brief or as a structured intent plus slots (inquiry, info_gathering, issue_resolution, booking
-  name: Voygr Calls API
+  description: Checks and enriches business records. Validation takes a business name and address and reports whether the place exists there and whether it is open or closed. Enrichment returns the attributes you as
+  name: VOYGR Places API
   phrasing_intents:
-  - id: create_call
-    intent: Place an outbound AI phone call
-    question: How do I get an AI agent to call a customer?
+  - id: get_usage_v1_usage_get
+    intent: Check API usage and quota
+    question: How much of my API quota have I used?
+  phrasing_ops: 1
+  slug: voygr-core-api
+- baseURL: https://api.voygr.tech
+  baseurl_source: declared
+  description: Outbound phone calls to businesses made by an AI voice agent. Send a phone number and a plain-language brief; the agent places the call, works through menus and hold, and returns a structured outcome,
+  name: VOYGR PlaceCall API
+  phrasing_intents:
   - id: list_calls
     intent: List my outbound calls
     question: What outbound calls have I placed recently?
   - id: get_call
     intent: Get a call's full details
     question: What happened during a specific call, including the full transcript?
-  - id: answer_call
-    intent: Answer a mid-call question
-    question: How do I answer a question the agent asked during a call?
   - id: get_call_events
     intent: Poll a call's event log
     question: Can I read the event log of a call as server-sent events?
-  - id: get_transcript_merged
-    intent: Get a call's merged post-call transcript
-    question: What does the post-call merged transcript contain that the live transcript doesn't?
-  - id: rebuild_transcript_merged
-    intent: Rebuild a call's merged transcript
-    question: Why would a call's merged transcript be missing or stale?
+  - id: get_me
+    intent: Check my identity and quota
+    question: Who am I authenticated as, and what quota do I have?
+  - id: answer_call
+    intent: Answer a mid-call question
+    question: How do I answer a question the agent asked during a call?
   - id: cancel_call
     intent: Cancel a queued or active call
     question: Can I cancel a call that is still queued or in progress?
-  phrasing_ops: 11
+  phrasing_ops: 6
   slug: voygr-calls-api
-- description: Business existence and operating-status validation. POST /v1/business-status takes a business name and a full street address and returns existence_status (exists, not_exists, uncertain) and open_close
-  name: Voygr Business Validation API
-  slug: voygr-business-validation-api
 - baseURL: https://api.voygr.tech
   baseurl_source: declared
-  description: The core API from VOYGR — 2 operation(s) for core.
-  name: VOYGR Core API
-  phrasing_intents:
-  - id: health_check_health_get
-    intent: Check the API server health
-    question: Is the Voygr API server up and running?
-  - id: get_usage_v1_usage_get
-    intent: Check API usage and quota
-    question: How much of my API quota have I used?
-  phrasing_ops: 2
-  slug: voygr-core-api
-artifact_total: 10
+  description: Lets one VOYGR API key serve many of your own users. Create a sub-account per user, name it on that user's requests with the X-Sub-Account header, cap it separately and read its usage. Requests draw o
+  name: VOYGR Sub-Accounts API
+  slug: voygr-sub-accounts-api
+artifact_total: 39
+asyncapis:
+- description: ''
+  name: Voygr Webhooks
+  slug: voygr-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/voygr/agentic-access/voygr-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/voygr-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/voygr/finops/voygr-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/voygr-finops.yml
+- group: design
+  href: https://artifacts.apis.io/voygr/rules/voygr-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/voygr-rules.yml
+- group: design
+  href: https://artifacts.apis.io/voygr/json-ld/voygr-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/voygr-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/voygr/vocabulary/voygr-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/voygr-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/voygr/data-model/voygr-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/voygr-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/voygr/changelog/voygr-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/voygr-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/voygr/conventions/voygr-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/voygr-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/voygr/conventions/voygr-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/voygr-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.oneleet.com/voygr
+- group: auth
+  href: https://artifacts.apis.io/voygr/security/voygr-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/voygr-trust-center.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://github.com/voygr-tech/placecall/blob/main/SECURITY.md
+- group: auth
+  href: https://artifacts.apis.io/voygr/security/voygr-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/voygr-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/voygr/authentication/voygr-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/voygr-authentication.yml
+- group: auth
+  href: https://artifacts.apis.io/voygr/scopes/voygr-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/voygr-scopes.yml
+- group: design
+  href: https://artifacts.apis.io/voygr/errors/voygr-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/voygr-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/voygr/errors/voygr-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/voygr-problem-types.yml
+- group: build
+  href: https://artifacts.apis.io/voygr/mcp/voygr-tool-crosswalk.yml
+  title: ''
+  type: X-ToolCrosswalk
+  url: mcp/voygr-tool-crosswalk.yml
+- group: other
+  href: https://artifacts.apis.io/voygr/hosts/voygr-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/voygr-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/voygr/integrations/voygr-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/voygr-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/voygr/vendors/voygr-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/voygr-vendors.yml
 - group: agent
   href: https://artifacts.apis.io/voygr/mcp/voygr-hosted-mcp.yml
   title: ''
@@ -121,27 +230,27 @@ common:
 - group: start
   title: ''
   type: DeveloperPortal
-  url: https://api.voygr.tech/docs
+  url: https://api.voygr.tech/docs/
 - group: docs
   title: ''
   type: Documentation
-  url: https://api.voygr.tech/docs
+  url: https://api.voygr.tech/docs/
 - group: docs
   title: ''
   type: APIReference
-  url: https://api.voygr.tech/docs
+  url: https://api.voygr.tech/docs/reference/
 - group: start
   title: ''
   type: GettingStarted
-  url: https://github.com/voygr-tech/callwright-skill#readme
+  url: https://api.voygr.tech/docs/
 - group: start
   title: ''
   type: SignUp
-  url: https://api.voygr.tech/checkout
+  url: https://api.voygr.tech/account
 - group: commercial
   title: ''
   type: Pricing
-  url: https://api.voygr.tech/checkout
+  url: https://api.voygr.tech/account
 - group: commercial
   href: https://artifacts.apis.io/voygr/plans/voygr-plans-pricing.yml
   title: ''
@@ -203,7 +312,7 @@ common:
 - group: commercial
   title: ''
   type: PrivacyPolicy
-  url: https://voygr.tech/privacy-policy
+  url: https://voygr.tech/privacy-policy/
 - group: commercial
   title: ''
   type: TermsOfService
@@ -241,87 +350,186 @@ common:
   title: Agent Skills
   type: AgentSkills
   url: https://github.com/voygr-tech/placecall
+- group: auth
+  title: ''
+  type: Authentication
+  url: https://api.voygr.tech/docs/authentication/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://voygr.tech/placecall/changelog/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://api.voygr.tech/docs/placecall/deprecations/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/voygr-tech/prospecting
+- group: commercial
+  title: ''
+  type: GlobalPrivacyControl
+  url: https://voygr.tech/privacy-policy/
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://voygr.tech/privacy-policy/
+- group: start
+  title: ''
+  type: Login
+  url: https://app.voygr.tech/
 created: '2026-07-17'
-description: VOYGR provides real-world place intelligence for AI apps and agents, delivering continuous location and point-of-interest (POI) data validation and enrichment. Its Location Freshness Validation confirms historical existence and current operating status, detecting relocations, rebrands, and closures across multiple attributes with up to 99.62% validation precision and configurable decision thresholds. Its Location Data Enrichment populates and continuously enriches place records from web, social, authoritative, and other sources, spanning foundational attributes (address, contacts, web presence), operating data (hours, menus, prices), and fresh context (articles, reviews, news, events). Two APIs are public and self-serve. The Voygr Calls API (api.voygr.tech) places real outbound phone calls with an AI voice agent — submit a task, the agent dials, conducts the conversation, and returns a structured outcome with a full transcript — which is how VOYGR reaches the businesses that
-  have a phone but no API. The Voygr Business Validation API (dev.voygr.tech) returns existence and open/closed status for a business name and address. Both authenticate with an X-API-Key header, share one prepaid credit balance, and issue keys self-serve by email. VOYGR is a Y Combinator (Winter 2026) and SNR.VC backed seed-stage company based in San Francisco, founded by Vlad Baskakov (CEO, ex-Google Maps) and Yarik Markov (CTO, ex-Google/Meta/Apple ML). Its maps API goes beyond the 10-15 standard attributes of existing mapping providers. The location-data products themselves remain demo-gated on voygr.tech, but the calling and validation APIs are documented, priced, and reachable without a sales conversation.
+description: VOYGR sells place data and phone calls to businesses as APIs for applications and AI agents. The Places API checks whether a business exists at an address and whether it is open or closed, and fills in details such as phone, website, opening hours, owners and custom research fields, one place at a time or as bulk jobs. VOYGR Prospecting, available as a web app and a remote MCP server, searches and counts US local businesses by city and category, saves them as lists and exports them to CSV. PlaceCall places phone calls to businesses with an AI voice agent and returns a structured outcome with a transcript. The REST APIs share one self-serve API key and one prepaid credit balance. VOYGR Tech, Inc. is a Y Combinator (Winter 2026) company based in San Francisco.
 finops:
 - has_sources: true
   method: derived
   name: VOYGR Finops
-  primary_unit: ''
+  primary_unit: call that gets an answer, a refusal or a booking
   service_category: ''
   slug: voygr-finops
-  template: true
+  template: false
 image: https://framerusercontent.com/images/AwhsRnVKsS6stDyzf60Vzj7jew.png
+json_schemas:
+- name: CallCreateRequest
+  property_count: 10
+  slug: voygr-call-create-request
+- name: CallDetailDTO
+  property_count: 41
+  slug: voygr-call-detail-dto
+- name: CallDTO
+  property_count: 35
+  slug: voygr-call-dto
+- name: CreateSubAccountRequest
+  property_count: 2
+  slug: voygr-create-sub-account-request
+- name: MeDTO
+  property_count: 20
+  slug: voygr-me-dto
+- name: PartnerUsage
+  property_count: 4
+  slug: voygr-partner-usage
+- name: POIEnrichResponse
+  property_count: 12
+  slug: voygr-poienrich-response
+- name: POIValidateResponse
+  property_count: 10
+  slug: voygr-poivalidate-response
+- name: PricingCard
+  property_count: 7
+  slug: voygr-pricing-card
+- name: QueuedCallResponse
+  property_count: 8
+  slug: voygr-queued-call-response
+- name: SetWebhookRequest
+  property_count: 3
+  slug: voygr-set-webhook-request
+- name: SignupRequest
+  property_count: 18
+  slug: voygr-signup-request
+- name: SubAccountList
+  property_count: 2
+  slug: voygr-sub-account-list
+- name: SubAccount
+  property_count: 5
+  slug: voygr-sub-account
+- name: SubAccountUsage
+  property_count: 7
+  slug: voygr-sub-account-usage
+- name: UnifiedEnrichRequest
+  property_count: 25
+  slug: voygr-unified-enrich-request
+- name: UpdateSubAccountRequest
+  property_count: 2
+  slug: voygr-update-sub-account-request
+- name: UsageResponse
+  property_count: 31
+  slug: voygr-usage-response
+jsonld:
+- class_count: 92
+  name: Voygr Context
+  property_count: 335
+  slug: voygr-context
 layout: provider
-modified: '2026-10-06'
+mcp_servers:
+- description: Remote MCP server at api.voygr.tech over streamable HTTP requiring OAuth; 13 tools listed.
+  name: VOYGR MCP Server
+  slug: io-github-voygr-tech-prospecting
+- description: Remote MCP server at api.voygr.tech over streamable HTTP requiring OAuth; 6 tools listed.
+  name: VOYGR MCP Server
+  slug: io-github-voygr-tech-placecall
+modified: '2026-12-25'
 name: VOYGR
 nav: Providers
 network: true
-overview: 'VOYGR publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Calls API, Core API, and 1 more. Tagged areas include Company, Location Intelligence, POI, Data Enrichment, and Data Validation.
+overview: 'VOYGR publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Places API, PlaceCall API, and Sub-Accounts API. Tagged areas include Company, Location Intelligence, POI, Data Enrichment, and Data Validation.
 
 
-  The VOYGR catalog on APIs.io includes 1 Spectral governance ruleset.
+  The VOYGR catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  VOYGR''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, pricing, support, and 24 more developer resources.'
+  VOYGR''s developer surface includes changelog, authentication, engineering blog, documentation, API reference, getting-started guide, signup flow, and 52 more developer resources.'
 plans:
 - name: VOYGR Plans Pricing
-  plan_count: 4
+  plan_count: 6
   slug: voygr-plans-pricing
 random_paper: 7
 rate_limits:
-- limit_count: 5
+- limit_count: 9
   name: VOYGR Rate Limits
   slug: voygr-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 86
+  effective_rule_count: 102
   extends:
   - spectral:oas
   name: VOYGR API Rules
-  rule_count: 45
+  rule_count: 61
   severity_counts:
-    error: 40
+    error: 47
     hint: 0
-    info: 1
-    warn: 4
+    info: 4
+    warn: 10
   slug: voygr-rules
+scopes:
+- name: VOYGR Scopes
+  scope_count: 3
+  slug: voygr-scopes
+  summary_line: 3 scopes
 score:
-  band: strong
-  composite: 57.0
+  band: exemplar
+  composite: 81.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.45
+      contribution: 5.31
       facet: regulatory
       mean: 17.9
-      score: 20.9
+      score: 53.3
       weight: 0.15
     - against: peer mean
-      contribution: -0.71
+      contribution: 3.18
       facet: upsert
       mean: 7.06
-      score: 0.0
+      score: 38.9
       weight: 0.1
-    base: 57.23
+    base: 73.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.97
+    uncapped: 81.83
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 65.5
+    artifact_dirs: 45
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 49.5
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 24.8
   facets:
-    access_clarity: 76.6
-    contract_governance: 18.2
-    contract_quality: 48.3
+    access_clarity: 95.7
+    contract_governance: 22.0
+    contract_quality: 75.8
     developer_ergonomics: 79.1
     discoverability: 75.0
-    operational_transparency: 33.3
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -329,14 +537,15 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 56.6
+  previous_composite: 57.0
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 2
+      total: 3
     mcp: first-party
     skills: first-party
   regulatory:
@@ -344,27 +553,45 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 20.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 53.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
-    score: 0.0
+    score: 38.9
 screenshot: https://apis.io/screenshots/voygr/voygr-2026-08-17T082827.png
 security:
 - kind: authentication
   name: VOYGR Authentication
   slug: voygr-authentication
-  summary_line: 1 scheme
+  summary_line: 2 schemes
 - kind: domain-security
   name: VOYGR Domain Security
   slug: voygr-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
-skill_count: 1
+- kind: vulnerability-disclosure
+  name: VOYGR Vulnerability Disclosure
+  slug: voygr-vulnerability-disclosure
+  summary_line: contact published
+- kind: trust-center
+  name: VOYGR Trust Center
+  slug: voygr-trust-center
+  summary_line: SOC 2 Type 1
+skill_count: 4
 skills:
 - name: callwright
   slug: voygr-callwright
+  url: https://artifacts.apis.io/voygr/skills/voygr-callwright.md
+- name: voygr-placecall-agents
+  slug: voygr-placecall-AGENTS
+  url: https://artifacts.apis.io/voygr/skills/voygr-placecall-AGENTS.md
+- name: placecall
+  slug: voygr-placecall
+  url: https://artifacts.apis.io/voygr/skills/voygr-placecall.md
+- name: prospecting
+  slug: voygr-prospecting
+  url: https://artifacts.apis.io/voygr/skills/voygr-prospecting.md
 slug: voygr
 tags:
 - Company
@@ -381,5 +608,7 @@ tags:
 - Outbound Calls
 - Business Validation
 - Y Combinator
+- Lead Generation
+- MCP
 website: https://voygr.tech/
 ---

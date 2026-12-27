@@ -19,12 +19,12 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.6
-  scored_at: '2026-12-20'
+  score: 50.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -112,7 +114,7 @@ apis:
   description: Catalog of AI voices and accents.
   name: Creatify Voices API
   slug: creatify-voices-api
-artifact_total: 29
+artifact_total: 38
 collections:
 - collection_type: open
   name: Creatify AI Avatar API
@@ -148,10 +150,118 @@ collections:
   name: Creatify API
   slug: open-creatify
 common:
+- group: design
+  href: https://artifacts.apis.io/creatify/rules/creatify-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/creatify-rules.yml
+- group: design
+  href: https://artifacts.apis.io/creatify/json-ld/creatify-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/creatify-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/creatify/vocabulary/creatify-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/creatify-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/creatify/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/creatify/data-model/creatify-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/creatify-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/creatify/changelog/creatify-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/creatify-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/creatify/conventions/creatify-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/creatify-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/creatify/errors/creatify-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/creatify-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/creatify/conformance/creatify-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/creatify-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/creatify/llms/creatify-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/creatify-llms.txt
+- group: other
+  href: https://artifacts.apis.io/creatify/a2a/creatify-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/creatify-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/creatify/mcp/creatify-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/creatify-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/creatify/well-known/creatify-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/creatify-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/creatify/hosts/creatify-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/creatify-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/creatify/integrations/creatify-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/creatify-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/creatify/vendors/creatify-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/creatify-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://creatify.ai/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.creatify.ai/en/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.creatify.ai/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://creatify.ai/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://creatify.ai/pricing
+- group: start
+  title: ''
+  type: Login
+  url: https://creatify.ai/auth/login
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.creatify.ai/api-reference/tool
 - group: other
   href: https://artifacts.apis.io/creatify/capabilities/creatify-capability-edges.yml
   title: Creatify Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/creatify-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/creatify/agentic-access/creatify-agentic-access.yml
@@ -199,6 +309,14 @@ common:
   title: ''
   type: Blog
   url: https://creatify.ai/blog
+coverage:
+  checked: '2026-12-21'
+  detail: OpenAPI spec URLs on the API host returned 404, and docs are rendered as markdown without a machine-readable spec.
+  evidence:
+  - status: 404
+    url: https://api.creatify.ai/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-11'
 description: Creatify is an AI avatar and marketing-video generation platform that turns product URLs, scripts, images, and text into short-form video ads narrated by ultra-realistic AI avatars. The Creatify API (base https://api.creatify.ai/api, authenticated with X-API-ID / X-API-KEY headers) exposes AI Avatar (Lipsync v1/v2 and Aurora image-to-avatar), Link-to-Video, AI Shorts and Custom Template video generation, Text-to-Speech and voice cloning, a 1500+ Persona/avatar catalog, a voice catalog, and a music library. Generation is asynchronous - create a job, then poll the job by id or receive a webhook - with billing metered in credits.
 finops:
@@ -210,6 +328,27 @@ finops:
   slug: creatify-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/creatify.png
+json_schemas:
+- name: AudioJob
+  property_count: 8
+  slug: creatify-audio-job
+- name: Link
+  property_count: 6
+  slug: creatify-link
+- name: Persona
+  property_count: 8
+  slug: creatify-persona
+- name: VideoJob
+  property_count: 12
+  slug: creatify-video-job
+- name: Voice
+  property_count: 6
+  slug: creatify-voice
+jsonld:
+- class_count: 6
+  name: Creatify Context
+  property_count: 30
+  slug: creatify-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at api.creatify.ai over HTTP.
@@ -222,10 +361,10 @@ network: true
 overview: 'Creatify publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including AI Avatar API, AI Editing API, AI Shorts API, and 7 more. Tagged areas include AI Avatars, Video Generation, AI Video, Generative AI, and Marketing Video.
 
 
-  The Creatify catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Creatify catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Creatify''s developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
+  Creatify''s developer surface includes changelog, support, pricing, API reference, authentication, documentation, engineering blog, and 27 more developer resources.'
 plans:
 - name: Creatify Plans Pricing
   plan_count: 6
@@ -237,27 +376,27 @@ rate_limits:
   slug: creatify-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 100
+  effective_rule_count: 101
   extends:
   - spectral:oas
   name: Creatify API Rules
-  rule_count: 59
+  rule_count: 60
   severity_counts:
-    error: 56
+    error: 57
     hint: 0
     info: 1
     warn: 2
   slug: creatify-rules
 score:
-  band: thin
-  composite: 27.6
+  band: developing
+  composite: 46.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.6
+      contribution: 0.08
       facet: regulatory
       mean: 17.9
-      score: 7.2
+      score: 18.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -265,42 +404,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 29.87
+    base: 47.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.56
+    uncapped: 46.86
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 47.5
+    artifact_dirs: 33
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 19.3
   facets:
-    access_clarity: 6.4
-    contract_governance: 13.6
-    contract_quality: 51.7
-    developer_ergonomics: 31.4
-    discoverability: 68.3
-    operational_transparency: 7.1
-  previous_composite: 27.3
+    access_clarity: 42.6
+    contract_governance: 22.0
+    contract_quality: 66.5
+    developer_ergonomics: 37.8
+    discoverability: 75.0
+    operational_transparency: 35.7
+  previous_composite: 27.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 10
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 7.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 18.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -314,6 +455,17 @@ security:
   name: Creatify Domain Security
   slug: creatify-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: creatify-create-and-manage-ai-short
+  slug: creatify-create-and-manage-ai-short
+  url: https://artifacts.apis.io/creatify/skills/creatify-create-and-manage-ai-short.md
+- name: creatify-link-to-video-render
+  slug: creatify-link-to-video-render
+  url: https://artifacts.apis.io/creatify/skills/creatify-link-to-video-render.md
+- name: creatify-text-to-speech-generate
+  slug: creatify-text-to-speech-generate
+  url: https://artifacts.apis.io/creatify/skills/creatify-text-to-speech-generate.md
 slug: creatify
 tags:
 - AI Avatars

@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 58.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 125
   human_in_the_loop: 3
@@ -483,8 +485,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -507,10 +509,13 @@ skill_count: 3
 skills:
 - name: kanera-app-create-card-with-details
   slug: kanera-app-create-card-with-details
+  url: https://artifacts.apis.io/kanera-app/skills/kanera-app-create-card-with-details.md
 - name: kanera-app-create-move-archive-list
   slug: kanera-app-create-move-archive-list
+  url: https://artifacts.apis.io/kanera-app/skills/kanera-app-create-move-archive-list.md
 - name: kanera-app-manage-webhook-endpoint
   slug: kanera-app-manage-webhook-endpoint
+  url: https://artifacts.apis.io/kanera-app/skills/kanera-app-manage-webhook-endpoint.md
 slug: kanera-app
 tags:
 - Company

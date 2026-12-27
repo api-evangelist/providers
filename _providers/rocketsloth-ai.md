@@ -11,14 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    cli: na
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -29,7 +29,7 @@ agent_readiness:
     idempotency: false
     markdown_negotiation: na
     mcp_registry_listing: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
@@ -38,19 +38,50 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-12-20'
-api_count: 0
-artifact_total: 2
+  score: 7.2
+  scored_at: '2026-12-26'
+api_count: 1
+apis:
+- description: Remote Streamable HTTP MCP server a coding agent uses to apply as a publisher, get the script tag and ad-unit markup, check application status, read revenue reporting, adjust ad settings and view payo
+  name: Rocket Sloth MCP Server
+  slug: rocketsloth-ai-mcp
+artifact_total: 5
 common:
+- group: design
+  href: https://artifacts.apis.io/rocketsloth-ai/conformance/rocketsloth-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/rocketsloth-ai-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/rocketsloth-ai/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: build
+  href: https://artifacts.apis.io/rocketsloth-ai/cli/rocketsloth-ai-cli.yml
+  title: ''
+  type: CLI
+  url: cli/rocketsloth-ai-cli.yml
+- group: build
+  href: https://artifacts.apis.io/rocketsloth-ai/mcp/rocketsloth-ai-tool-crosswalk.yml
+  title: ''
+  type: X-ToolCrosswalk
+  url: mcp/rocketsloth-ai-tool-crosswalk.yml
+- group: build
+  href: https://artifacts.apis.io/rocketsloth-ai/integrations/rocketsloth-ai-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/rocketsloth-ai-integration-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/rocketsloth-ai/plans/rocketsloth-ai-plans-pricing.yml
   title: ''
@@ -59,12 +90,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/rocketsloth-ai/hosts/rocketsloth-ai-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/rocketsloth-ai-hosts.yml
 - group: other
   href: https://artifacts.apis.io/rocketsloth-ai/vendors/rocketsloth-ai-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/rocketsloth-ai-vendors.yml
 - group: commercial
   title: ''
@@ -91,25 +122,45 @@ common:
   title: ''
   type: Website
   url: https://rocketsloth.ai/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://rocketsloth.ai/signup
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://rocketsloth.ai/how-it-works
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://rocketsloth.ai/connect
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://rocketsloth.ai/guides/web-game-ads
 coverage:
-  checked: '2026-11-23'
-  detail: The provider's site offers no public developer documentation or machine‑readable API specification.
+  checked: '2026-12-20'
+  detail: Documentation pages are reachable but no machine‑readable OpenAPI or other contract was found.
   evidence:
   - status: 200
-    url: https://rocketsloth.ai/
-  reason: no-developer-program
-  state: none
+    url: https://rocketsloth.ai/how-it-works
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-11-23'
-description: Rocket Sloth provides a turnkey ad monetization platform for websites, enabling AI agents to instantly integrate advertising with a single tag. Publishers can sign up for free, receive a tag, and let the service handle demand, bidding, and payments. The platform offers flat-rate CPM pricing, a 14‑day fee‑free trial, and Google Certified Publishing Partner status, ensuring high‑quality demand and compliance. It supports MCP integration for automated ad placement and revenue reporting, targeting AI‑driven content monetization.
+description: Rocket Sloth helps builders add display ads to AI-built web apps, tools, games and data sites. A coding agent can use MCP to apply, check setup and read earnings. Previews are unpaid. Paid ads depend on site approval and buyer demand.
 layout: provider
-modified: '2026-11-23'
+mcp_servers:
+- description: Remote MCP server at rocketsloth.ai over streamable HTTP requiring an API key; 14 tools listed.
+  name: Rocket Sloth MCP server
+  slug: rocket-sloth-mcp-server
+modified: '2026-12-20'
 name: Rocket Sloth
 nav: Providers
 network: true
-overview: 'Rocket Sloth is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Advertising, Artificial Intelligence, Monetization, Platform, and Publishers.
+overview: 'Rocket Sloth is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Advertising, Artificial Intelligence, Monetization, Platform, and Publishers.
 
 
-  Rocket Sloth''s developer surface includes pricing and 8 more developer resources.'
+  Rocket Sloth''s developer surface includes CLI, pricing, signup flow, documentation, getting-started guide, and 13 more developer resources.'
 plans:
 - name: Rocket Sloth Plans Pricing
   plan_count: 1
@@ -117,45 +168,51 @@ plans:
 random_paper: 9
 score:
   band: emerging
-  composite: 14.0
+  composite: 26.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.08
+      contribution: -0.44
       facet: regulatory
       mean: 15.1
-      score: 7.9
+      score: 12.2
       weight: 0.15
-    base: 15.1
+    base: 26.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.02
+    uncapped: 26.33
   coverage:
-    artifact_dirs: 8
-    catalog_earned: 33.0
+    artifact_dirs: 11
+    catalog_earned: 43.0
     catalog_earned_first_party: 8.0
-    catalog_gap: 82.0
+    catalog_gap: 72.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 12.3
   facets:
     access_clarity: 53.2
-    contract_governance: 0.0
+    contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 44.6
+    developer_ergonomics: 37.2
+    discoverability: 65.0
     operational_transparency: 0.0
-  previous_composite: 13.9
+  previous_composite: 14.0
   provenance:
-    mcp: derived
+    conformance: first-party
+    mcp: first-party
+    skills: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 12.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -165,6 +222,11 @@ security:
   name: Rocket Sloth Domain Security
   slug: rocketsloth-ai-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 1
+skills:
+- name: rocketsloth-monetization
+  slug: rocketsloth-ai-skill
+  url: https://artifacts.apis.io/rocketsloth-ai/skills/rocketsloth-ai-skill.md
 slug: rocketsloth-ai
 tags:
 - Advertising

@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 261
   human_in_the_loop: 4
@@ -2649,7 +2651,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 53.2
     contract_governance: 18.2
@@ -2671,7 +2673,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 68.9
+  previous_composite: 69.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2688,8 +2690,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2716,52 +2718,76 @@ skill_count: 30
 skills:
 - name: cli-api-commander
   slug: tricentis-cli-api-commander
+  url: https://artifacts.apis.io/tricentis/skills/tricentis-cli-api-commander.md
 - name: commander-mcp
   slug: tricentis-commander-mcp
+  url: https://artifacts.apis.io/tricentis/skills/tricentis-commander-mcp.md
 - name: qtest-register-webhook
   slug: tricentis-qtest-register-webhook
+  url: https://artifacts.apis.io/tricentis/skills/tricentis-qtest-register-webhook.md
 - name: qtest-submit-automation-results
   slug: tricentis-qtest-submit-automation-results
+  url: https://artifacts.apis.io/tricentis/skills/tricentis-qtest-submit-automation-results.md
 - name: tosca-agents
   slug: tricentis-tosca-agents
+  url: https://artifacts.apis.io/tricentis/skills/tricentis-tosca-agents.md
 - name: tosca-analyzing-execution-history
   slug: tricentis-tosca-analyzing-execution-history
+  url: https://artifacts.apis.io/tricentis/skills/tricentis-tosca-analyzing-execution-history.md
 - name: tosca-analyzing-execution-results
   slug: tricentis-tosca-analyzing-execution-results
+  url: https://artifacts.apis.io/tricentis/skills/tricentis-tosca-analyzing-execution-results.md
 - name: tosca-authoring-automated-testcase
   slug: tricentis-tosca-authoring-automated-testcase
+  url: https://artifacts.apis.io/tricentis/skills/tricentis-tosca-authoring-automated-testcase.md
 - name: tosca-authoring-manual-testcase
   slug: tricentis-tosca-authoring-manual-testcase
+  url: https://artifacts.apis.io/tricentis/skills/tricentis-tosca-authoring-manual-testcase.md
 - name: tosca-cloud-basics
   slug: tricentis-tosca-cloud-basics
+  url: https://artifacts.apis.io/tricentis/skills/tricentis-tosca-cloud-basics.md
 - name: tosca-cloud-connect
   slug: tricentis-tosca-cloud-connect
+  url: https://artifacts.apis.io/tricentis/skills/tricentis-tosca-cloud-connect.md
 - name: tosca-cloud-mcp
   slug: tricentis-tosca-cloud-mcp
+  url: https://artifacts.apis.io/tricentis/skills/tricentis-tosca-cloud-mcp.md
 - name: tosca-cloud
   slug: tricentis-tosca-cloud
+  url: https://artifacts.apis.io/tricentis/skills/tricentis-tosca-cloud.md
 - name: tosca-create-playlist
   slug: tricentis-tosca-create-playlist
+  url: https://artifacts.apis.io/tricentis/skills/tricentis-tosca-create-playlist.md
 - name: tosca-create-workspace
   slug: tricentis-tosca-create-workspace
+  url: https://artifacts.apis.io/tricentis/skills/tricentis-tosca-create-workspace.md
 - name: tosca-datasets
   slug: tricentis-tosca-datasets
+  url: https://artifacts.apis.io/tricentis/skills/tricentis-tosca-datasets.md
 - name: tosca-delete-playlist
   slug: tricentis-tosca-delete-playlist
+  url: https://artifacts.apis.io/tricentis/skills/tricentis-tosca-delete-playlist.md
 - name: tosca-delete-workspace
   slug: tricentis-tosca-delete-workspace
+  url: https://artifacts.apis.io/tricentis/skills/tricentis-tosca-delete-workspace.md
 - name: tosca-execution
   slug: tricentis-tosca-execution
+  url: https://artifacts.apis.io/tricentis/skills/tricentis-tosca-execution.md
 - name: tosca-explaining-testcase
   slug: tricentis-tosca-explaining-testcase
+  url: https://artifacts.apis.io/tricentis/skills/tricentis-tosca-explaining-testcase.md
 - name: tosca-export-dataset
   slug: tricentis-tosca-export-dataset
+  url: https://artifacts.apis.io/tricentis/skills/tricentis-tosca-export-dataset.md
 - name: tosca-find
   slug: tricentis-tosca-find
+  url: https://artifacts.apis.io/tricentis/skills/tricentis-tosca-find.md
 - name: tosca-import-dataset
   slug: tricentis-tosca-import-dataset
+  url: https://artifacts.apis.io/tricentis/skills/tricentis-tosca-import-dataset.md
 - name: tosca-login
   slug: tricentis-tosca-login
+  url: https://artifacts.apis.io/tricentis/skills/tricentis-tosca-login.md
 slug: tricentis
 tags:
 - Company

@@ -208,6 +208,7 @@ skill_count: 1
 skills:
 - name: dataset
   slug: drawscheduleworks-com-dataset
+  url: https://artifacts.apis.io/drawscheduleworks-com/skills/drawscheduleworks-com-dataset.md
 slug: drawscheduleworks-com
 tags:
 - Construction

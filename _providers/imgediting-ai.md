@@ -1,17 +1,19 @@
 ---
 access_model:
-  confidence: low
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
   public: false
   source:
   - plans
+  - authentication
+  - scopes
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -29,7 +31,7 @@ agent_readiness:
     idempotency: false
     markdown_negotiation: na
     mcp_registry_listing: na
-    mcp_server: documented
+    mcp_server: verified
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
@@ -38,19 +40,35 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 24.5
-  scored_at: '2026-12-20'
-api_count: 0
-artifact_total: 3
+  score: 29.6
+  scored_at: '2026-12-26'
+api_count: 1
+apis:
+- description: Remote Streamable HTTP MCP server that lets an AI assistant list the product photos a user uploaded to the Img Editing studio, edit up to ten of them with one instruction or recipe, upscale finished p
+  name: Img Editing MCP Server
+  slug: img-editing-mcp-server
+artifact_total: 6
 common:
+- group: auth
+  href: https://artifacts.apis.io/imgediting-ai/authentication/imgediting-ai-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/imgediting-ai-authentication.yml
+- group: auth
+  href: https://artifacts.apis.io/imgediting-ai/scopes/imgediting-ai-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/imgediting-ai-scopes.yml
 - group: commercial
   href: https://artifacts.apis.io/imgediting-ai/plans/imgediting-ai-plans-pricing.yml
   title: ''
@@ -79,12 +97,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/imgediting-ai/hosts/imgediting-ai-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/imgediting-ai-hosts.yml
 - group: other
   href: https://artifacts.apis.io/imgediting-ai/vendors/imgediting-ai-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/imgediting-ai-vendors.yml
 - group: commercial
   title: ''
@@ -115,66 +133,68 @@ common:
   title: ''
   type: Website
   url: https://imgediting.ai
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://imgediting.ai/guides
 - group: docs
   title: ''
   type: Documentation
   url: https://imgediting.ai/mcp-server
-coverage:
-  checked: '2026-12-13'
-  detail: Documentation is provided as HTML pages without a machine‑readable OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL spec.
-  evidence:
-  - status: 200
-    url: https://imgediting.ai/guides
-  reason: no-machine-readable-spec
-  state: unreadable
 created: '2026-12-13'
 description: Img Editing provides AI-powered product photo editing via a Multi-Channel Processor (MCP) server. Users can submit a single instruction to edit sets of product images across a catalogue, applying consistent lighting, background, and style, then export the results in marketplace‑ready sizes. The service targets online sellers and brands looking to automate visual content creation at scale.
 image: https://imgediting.ai/og.jpg
 layout: provider
 mcp_servers:
-- description: Remote MCP server at imgediting.ai.
-  name: Img Editing MCP Server
-  slug: imgediting-ai-mcp-yml
-modified: '2026-12-13'
+- description: Remote MCP server at imgediting.ai requiring OAuth; 7 tools listed.
+  name: Img Editing MCP server
+  slug: img-editing-mcp-server
+modified: '2026-12-21'
 name: Img Editing
 nav: Providers
 network: true
-overview: 'Img Editing is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Image Editing, Product Photos, Automation, and E-Commerce.
+overview: 'Img Editing is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Image Editing, Product Photos, Automation, and E-Commerce.
 
 
-  Img Editing''s developer surface includes support, pricing, engineering blog, documentation, and 11 more developer resources.'
+  Img Editing''s developer surface includes authentication, support, pricing, engineering blog, getting-started guide, documentation, and 12 more developer resources.'
 plans:
 - name: Img Editing Plans Pricing
   plan_count: 13
   slug: imgediting-ai-plans-pricing
 random_paper: 24
+scopes:
+- name: Img Editing Scopes
+  scope_count: 4
+  slug: imgediting-ai-scopes
+  summary_line: 4 scopes
 score:
-  band: emerging
-  composite: 22.1
+  band: thin
+  composite: 29.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.59
+      contribution: 1.8
       facet: regulatory
       mean: 15.1
-      score: 19.0
+      score: 27.1
       weight: 0.15
-    base: 21.49
+    base: 27.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.08
+    uncapped: 29.6
   coverage:
-    artifact_dirs: 10
-    catalog_earned: 39.0
+    artifact_dirs: 12
+    catalog_earned: 49.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 76.0
+    catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 7.5
   facets:
     access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 16.3
-    discoverability: 58.3
+    developer_ergonomics: 39.5
+    discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -182,6 +202,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 22.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -194,14 +215,19 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 27.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
+- kind: authentication
+  name: Img Editing Authentication
+  slug: imgediting-ai-authentication
+  summary_line: 2 schemes
 - kind: domain-security
   name: Img Editing Domain Security
   slug: imgediting-ai-domain-security

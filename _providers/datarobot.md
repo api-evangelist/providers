@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 53.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 824
   human_in_the_loop: 31
@@ -2931,7 +2933,7 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 35.6
@@ -2939,7 +2941,7 @@ score:
     developer_ergonomics: 69.2
     discoverability: 70.0
     operational_transparency: 40.5
-  previous_composite: 64.9
+  previous_composite: 62.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2956,8 +2958,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 32.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2980,10 +2982,13 @@ skill_count: 3
 skills:
 - name: datarobot-create-and-start-autopilot
   slug: datarobot-create-and-start-autopilot
+  url: https://artifacts.apis.io/datarobot/skills/datarobot-create-and-start-autopilot.md
 - name: datarobot-create-notification-channel-and-policy
   slug: datarobot-create-notification-channel-and-policy
+  url: https://artifacts.apis.io/datarobot/skills/datarobot-create-notification-channel-and-policy.md
 - name: datarobot-deployment-create-and-retrieve
   slug: datarobot-deployment-create-and-retrieve
+  url: https://artifacts.apis.io/datarobot/skills/datarobot-deployment-create-and-retrieve.md
 slug: datarobot
 tags:
 - Company

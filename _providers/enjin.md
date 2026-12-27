@@ -6,11 +6,12 @@ access_model:
   pricing: unknown
   public: false
   source:
+  - authentication
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,10 +20,10 @@ agent_readiness:
     auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
@@ -37,16 +38,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    per_operation_cost_declared: na
+    protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-12-20'
+  score: 21.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -64,8 +67,13 @@ apis:
   description: REST API for Enjin and Canary Relaychain and Matrixchain. Forked from Parity Technologies' Polkadot REST API.
   name: Enjin Openapi API
   slug: enjin-openapi-api
-artifact_total: 13
+artifact_total: 14
 common:
+- group: auth
+  href: https://artifacts.apis.io/enjin/authentication/enjin-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/enjin-authentication.yml
 - group: design
   href: https://artifacts.apis.io/enjin/data-model/enjin-data-model.yml
   title: ''
@@ -133,12 +141,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/enjin/hosts/enjin-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/enjin-hosts.yml
 - group: other
   href: https://artifacts.apis.io/enjin/vendors/enjin-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/enjin-vendors.yml
 - group: build
   href: https://artifacts.apis.io/enjin/packages/enjin-packages.yml
@@ -204,8 +212,16 @@ common:
   title: ''
   type: Website
   url: https://enjin.io/
+coverage:
+  checked: '2026-12-21'
+  detail: Documentation site renders via JavaScript, preventing machine-readable spec extraction.
+  evidence:
+  - status: 200
+    url: https://docs.enjin.io/api-reference
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-12-01'
-description: Enjin provides a unified blockchain platform that enables developers to create, manage, and integrate NFTs, tokens, and in‑game assets across multiple ecosystems. Their API suite offers wallet services, marketplace functionality, and tools for tokenomics, allowing seamless interaction with on‑chain data, smart contracts, and community features. Enjin’s solutions target gaming, metaverse, and decentralized applications, emphasizing scalability, security, and developer-friendly documentation.
+description: Enjin provides a unified blockchain platform that enables developers to create, manage, and integrate NFTs, tokens, and in‑game assets across multiple ecosystems. Their API suite offers wallet services, marketplace functionality, and tools for tokenomics, allowing seamless interaction with on‑chain data, smart contracts, and community features. Enjin’s solutions target gaming, metaverse, and decentralized applications, emphasizing scalability, security, and developer‑friendly documentation. The platform supports cross‑chain interoperability, robust analytics, and customizable user experiences, making it suitable for game developers, creators, and enterprises seeking to leverage blockchain technology for digital ownership and community engagement.
 image: https://uploads-ssl.webflow.com/60f57c496975b84c29335fb7/614b6f6afbb59b64b3a4a207_Untitled%20design%20(1).png
 json_schemas:
 - name: AccountConvertResponse
@@ -242,7 +258,7 @@ overview: 'Enjin publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Enjin catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Enjin''s developer surface includes support, changelog, engineering blog, API reference, getting-started guide, documentation, and 24 more developer resources.'
+  Enjin''s developer surface includes authentication, support, changelog, engineering blog, API reference, getting-started guide, documentation, and 24 more developer resources.'
 random_paper: 12
 rules:
 - authorship: generated
@@ -259,7 +275,7 @@ rules:
   slug: enjin-rules
 score:
   band: developing
-  composite: 41.3
+  composite: 43.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -274,42 +290,46 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.28
+    base: 41.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.28
+    uncapped: 43.6
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 52.8
     catalog_earned_first_party: 0.0
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 2.3
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 60.3
-    developer_ergonomics: 41.9
+    developer_ergonomics: 53.5
     discoverability: 60.7
     operational_transparency: 28.6
-  previous_composite: 40.9
+  previous_composite: 41.3
   provenance:
     agentic_access: derived
     conformance: derived
-    mcp: unknown
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 security:
+- kind: authentication
+  name: Enjin Authentication
+  slug: enjin-authentication
+  summary_line: 1 scheme
 - kind: domain-security
   name: Enjin Domain Security
   slug: enjin-domain-security

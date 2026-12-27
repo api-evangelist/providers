@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 53.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -66,26 +68,102 @@ apis:
   baseurl_source: declared
   description: The Autocomplete API from Crunchbase — 1 operation(s) for autocomplete.
   name: Crunchbase Autocomplete API
+  phrasing_intents:
+  - id: autocompletes
+    intent: Autocomplete company or person identifiers
+    question: How do I suggest company or person identifiers as a user types?
+  phrasing_ops: 1
   slug: crunchbase-data-autocomplete-api
 - baseURL: https://api.crunchbase.com/v4/data
   baseurl_source: declared
   description: The Deleted Entities API from Crunchbase — 2 operation(s) for deleted entities.
   name: Crunchbase Deleted Entities API
+  phrasing_intents:
+  - id: getDeletedEntities
+    intent: List entities deleted from the data
+    question: Which companies or people were deleted from Crunchbase data?
+  - id: getDeletedEntitiesForCollection
+    intent: List deleted entities in one collection
+    question: What was deleted from the acquisitions collection?
+  phrasing_ops: 2
   slug: crunchbase-data-deleted-entities-api
 - baseURL: https://api.crunchbase.com/v4/data
   baseurl_source: declared
   description: The Entity API from Crunchbase — 60 operation(s) for entity.
   name: Crunchbase Entity API
+  phrasing_intents:
+  - id: getOrganization
+    intent: Look up an organization
+    question: How do I get the Crunchbase profile of a company?
+  - id: getOrganizationCard
+    intent: Get one card of an organization
+    question: How do I see the investors in a company?
+  - id: getPerson
+    intent: Look up a person
+    question: How do I get a person's Crunchbase profile?
+  - id: getPersonCard
+    intent: Get a card on a person
+    question: What degrees did a founder earn, by person?
+  - id: getFundingRound
+    intent: Look up a funding round
+    question: How do I get the details of a funding round?
+  - id: getFundingRoundCard
+    intent: Get a card on a funding round
+    question: Who invested in a particular funding round?
+  - id: getAcquisition
+    intent: Look up an acquisition
+    question: How do I get the details of an acquisition?
+  - id: getAcquisitionCard
+    intent: Get a card on an acquisition
+    question: Which acquirer bought an organization?
+  phrasing_ops: 60
   slug: crunchbase-data-entity-api
 - baseURL: https://api.crunchbase.com/v4/data
   baseurl_source: declared
   description: The Metadata API from Crunchbase — 3 operation(s) for metadata.
   name: Crunchbase Metadata API
+  phrasing_intents:
+  - id: getOpenApiSpecYaml
+    intent: Download the OpenAPI spec as YAML
+    question: Where can I get the OpenAPI spec for the Crunchbase data catalog in YAML?
+  - id: getOpenApiSpecJson
+    intent: Download the OpenAPI spec as JSON
+    question: Where can I get the OpenAPI spec for the Crunchbase data catalog in JSON?
+  - id: getFieldsMetadata
+    intent: List field metadata for collections
+    question: What fields exist in the Crunchbase data collections?
+  phrasing_ops: 3
   slug: crunchbase-data-metadata-api
 - baseURL: https://api.crunchbase.com/v4/data
   baseurl_source: declared
   description: The Search API from Crunchbase — 43 operation(s) for search.
   name: Crunchbase Search API
+  phrasing_intents:
+  - id: searchOrganizations
+    intent: Search organizations
+    question: How do I find companies in a particular industry or location?
+  - id: searchPeople
+    intent: Search people
+    question: How do I find executives or employees at a company?
+  - id: searchFundingRounds
+    intent: Search funding rounds
+    question: How do I find funding rounds for a company?
+  - id: searchAcquisitions
+    intent: Search acquisitions
+    question: How do I find companies that were acquired?
+  - id: searchInvestments
+    intent: Search investments
+    question: How do I find venture investments in a company?
+  - id: searchEvents
+    intent: Search events
+    question: How do I find press events or conferences a company attended?
+  - id: searchPressReferences
+    intent: Search press references
+    question: How do I find news articles about a company?
+  - id: searchFunds
+    intent: Search venture funds
+    question: How do I find venture capital funds that invest in a sector?
+  phrasing_ops: 43
   slug: crunchbase-data-search-api
 artifact_total: 25
 collections:
@@ -421,7 +499,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 76.6
     contract_governance: 18.2
@@ -429,7 +507,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 80.0
     operational_transparency: 57.1
-  previous_composite: 60.7
+  previous_composite: 60.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -446,8 +524,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -470,12 +548,16 @@ skill_count: 4
 skills:
 - name: Read Crunchbase predictions and insights safely
   slug: crunchbase-data-read-predictions-and-insights
+  url: https://artifacts.apis.io/crunchbase-data/skills/crunchbase-data-read-predictions-and-insights.md
 - name: Resolve and enrich a company with Crunchbase
   slug: crunchbase-data-resolve-and-enrich-a-company
+  url: https://artifacts.apis.io/crunchbase-data/skills/crunchbase-data-resolve-and-enrich-a-company.md
 - name: Screen recent funding rounds with Crunchbase Search
   slug: crunchbase-data-screen-funding-rounds
+  url: https://artifacts.apis.io/crunchbase-data/skills/crunchbase-data-screen-funding-rounds.md
 - name: Keep a local Crunchbase mirror reconciled
   slug: crunchbase-data-sync-and-reconcile-deletions
+  url: https://artifacts.apis.io/crunchbase-data/skills/crunchbase-data-sync-and-reconcile-deletions.md
 slug: crunchbase-data
 tags:
 - Company Data

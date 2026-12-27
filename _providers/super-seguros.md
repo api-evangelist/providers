@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://app.super.mx
@@ -238,8 +240,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 10.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -258,6 +260,7 @@ skill_count: 1
 skills:
 - name: Get insurance quotes for a customer
   slug: super-seguros-get-insurance-quotes
+  url: https://artifacts.apis.io/super-seguros/skills/super-seguros-get-insurance-quotes.md
 slug: super-seguros
 tags:
 - Company

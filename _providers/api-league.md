@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -584,8 +586,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -605,18 +607,25 @@ skill_count: 7
 skills:
 - name: Call an API League endpoint correctly
   slug: api-league-getting-started
+  url: https://artifacts.apis.io/api-league/skills/api-league-getting-started.md
 - name: Use the API League key-value store safely
   slug: api-league-key-value-store
+  url: https://artifacts.apis.io/api-league/skills/api-league-key-value-store.md
 - name: Search, screenshot and process images
   slug: api-league-media-and-images
+  url: https://artifacts.apis.io/api-league/skills/api-league-media-and-images.md
 - name: Research a news topic and extract the article
   slug: api-league-news-and-content
+  url: https://artifacts.apis.io/api-league/skills/api-league-news-and-content.md
 - name: Find a recipe and compute its nutrition
   slug: api-league-recipes-and-nutrition
+  url: https://artifacts.apis.io/api-league/skills/api-league-recipes-and-nutrition.md
 - name: Analyze a body of text
   slug: api-league-text-analysis
+  url: https://artifacts.apis.io/api-league/skills/api-league-text-analysis.md
 - name: Search the web and extract a page
   slug: api-league-web-extraction
+  url: https://artifacts.apis.io/api-league/skills/api-league-web-extraction.md
 slug: api-league
 tags:
 - API Marketplace

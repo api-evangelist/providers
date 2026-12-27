@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -47,53 +49,200 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://www.leaseaccelerator.com/lease_accelerator/api/LeaseAccelerator
   baseurl_source: declared
   description: The Documents API from LeaseAccelerator — 4 operation(s) for documents.
   name: LeaseAccelerator Documents API
+  phrasing_intents:
+  - id: AddUpdateArtifact
+    intent: Add or update a document in a deal
+    question: How do I upload a new lease document into an existing deal?
+  - id: AttachFile
+    intent: Attach a file to a deal
+    question: How do I attach a PDF to a deal?
+  - id: CaptureDocumentId
+    intent: Record an ERP journal entry in LeaseAccelerator
+    question: How do I tell LeaseAccelerator that a journal entry was posted from the ERP?
+  - id: GetDocumentsforDeal
+    intent: List documents in a deal
+    question: What documents are attached to a deal?
+  phrasing_ops: 4
   slug: leaseaccelerator-documents-api
 - baseURL: https://www.leaseaccelerator.com/lease_accelerator/api/LeaseAccelerator
   baseurl_source: declared
   description: The Events API from LeaseAccelerator — 5 operation(s) for events.
   name: LeaseAccelerator Events API
+  phrasing_intents:
+  - id: GetEventsforDeal
+    intent: Get events for a lease deal
+    question: What events have happened on a lease deal?
+  - id: GetParticipantsForDealArtifacts
+    intent: Get participants on a deal's artifacts
+    question: Who are the participants on a lease deal's artifacts?
+  - id: RecordAssetEvent
+    intent: Record an event on an asset
+    question: How do I record an event on an asset in a lease?
+  - id: RecordEvent
+    intent: Record an event on a lease
+    question: How do I record a lease event like a payment adjustment?
+  - id: RollbackEvent
+    intent: Undo a recorded lease event
+    question: Can I undo an event I already recorded on a lease?
+  phrasing_ops: 5
   slug: leaseaccelerator-events-api
 - baseURL: https://www.leaseaccelerator.com/lease_accelerator/api/LeaseAccelerator
   baseurl_source: declared
   description: The Financials API from LeaseAccelerator — 6 operation(s) for financials.
   name: LeaseAccelerator Financials API
+  phrasing_intents:
+  - id: ImportDisbursements
+    intent: Import a batch of disbursements
+    question: How do I load a batch of disbursement payments into LeaseAccelerator?
+  - id: ImportExchangeRates
+    intent: Import foreign exchange rates
+    question: How do I load FX rates for lease accounting?
+  - id: ImportInvoicedExpenses
+    intent: Import invoiced amounts for paid expenses
+    question: How do I import the actual paid amounts for other related expenses?
+  - id: ImportLesseeRates
+    intent: Import lessee rates
+    question: How do I load lessee rates such as IBR, equity or debt into LeaseAccelerator?
+  - id: ImportPaidExpenses
+    intent: Import paid amounts for other related expenses
+    question: How do I record paid amounts for approved Other Related Expenses?
+  - id: ImportPaymentAdjustments
+    intent: Import payment schedule adjustments
+    question: How do I import new payment schedules during a lease term?
+  phrasing_ops: 6
   slug: leaseaccelerator-financials-api
 - baseURL: https://www.leaseaccelerator.com/lease_accelerator/api/LeaseAccelerator
   baseurl_source: declared
   description: The Portfolio API from LeaseAccelerator — 6 operation(s) for portfolio.
   name: LeaseAccelerator Portfolio API
+  phrasing_intents:
+  - id: BulkParticipantUpdate
+    intent: Update participants on active leases
+    question: How do I change the participant on several active leases at once?
+  - id: ImportAssets
+    intent: Refresh asset details for one deal
+    question: How do I refresh the asset-level details for a single deal?
+  - id: ImportDeals
+    intent: Import lease schedules and assets
+    question: How do I import lease schedules and asset details into LeaseAccelerator in one go?
+  - id: ImportantClassifyDeals
+    intent: Import leases and classify them
+    question: How do I import leases and have them classified automatically?
+  - id: ModifyDealImport
+    intent: Modify a lease schedule
+    question: How do I modify a lease schedule without re-importing everything?
+  - id: UpdateAssets
+    intent: Update asset details
+    question: How do I update asset details for a deal?
+  phrasing_ops: 6
   slug: leaseaccelerator-portfolio-api
 - baseURL: https://www.leaseaccelerator.com/lease_accelerator/api/LeaseAccelerator
   baseurl_source: declared
   description: The Process Status API from LeaseAccelerator — 4 operation(s) for process status.
   name: LeaseAccelerator Process Status API
+  phrasing_intents:
+  - id: GetBookingStatus
+    intent: Check the status of booking tasks
+    question: Are the lease booking tasks finished?
+  - id: GetLatestClose
+    intent: Get the most recent month-end close date
+    question: When was the last month-end close?
+  - id: GetReportableStatus
+    intent: Check if it is safe to run a report
+    question: Is sweeping finished so I can run a report?
+  - id: GetSweepingStatus
+    intent: Check the status of sweeping tasks
+    question: Are the lease sweeping tasks done?
+  phrasing_ops: 4
   slug: leaseaccelerator-process-status-api
 - baseURL: https://www.leaseaccelerator.com/lease_accelerator/api/LeaseAccelerator
   baseurl_source: declared
   description: The Reference Data API from LeaseAccelerator — 8 operation(s) for reference data.
   name: LeaseAccelerator Reference Data API
+  phrasing_intents:
+  - id: AddUpdateAddress
+    intent: Add or update an address
+    question: How do I add a new workplace address or update an existing one?
+  - id: AddUpdateCompany
+    intent: Add or update a company
+    question: How do I add a new company to the leasing program?
+  - id: AddUpdateCostCenters
+    intent: Add or update cost centers
+    question: How do I add a new cost center or update an existing one?
+  - id: AddUpdatePerson
+    intent: Add or update a person
+    question: How do I add a new person to the leasing program?
+  - id: DefineReferenceData
+    intent: Define reference data
+    question: How do I define reference data for the leasing program?
+  - id: ImportAddresses
+    intent: Import addresses
+    question: How do I bulk import addresses from a file?
+  - id: ImportCompanies
+    intent: Import companies
+    question: How do I bulk import companies?
+  - id: ImportPeople
+    intent: Import people
+    question: How do I bulk import people?
+  phrasing_ops: 8
   slug: leaseaccelerator-reference-data-api
 - baseURL: https://www.leaseaccelerator.com/lease_accelerator/api/LeaseAccelerator
   baseurl_source: declared
   description: The Reporting API from LeaseAccelerator — 4 operation(s) for reporting.
   name: LeaseAccelerator Reporting API
+  phrasing_intents:
+  - id: Generate
+    intent: Generate a report or document synchronously
+    question: How do I generate a report and get it back right away?
+  - id: GenerateAsynch
+    intent: Start report generation and return a request id
+    question: Can I kick off a report generation and get a request id back right away?
+  - id: GetReportStatus
+    intent: Check the status of an asynchronous report
+    question: Has my report finished generating yet?
+  - id: GetReportFile
+    intent: Download a generated report file
+    question: How do I download the file of a report that finished generating?
+  phrasing_ops: 4
   slug: leaseaccelerator-reporting-api
 - baseURL: https://www.leaseaccelerator.com/lease_accelerator/api/LeaseAccelerator
   baseurl_source: declared
   description: The Search API from LeaseAccelerator — 3 operation(s) for search.
   name: LeaseAccelerator Search API
+  phrasing_intents:
+  - id: FindAssets
+    intent: Find lease assets
+    question: How do I find lease assets matching certain criteria?
+  - id: FindContacts
+    intent: Find contact information
+    question: How do I look up a contact's details by criteria?
+  - id: FindDeals
+    intent: Find lease deals
+    question: How do I find lease deals that match certain criteria?
+  phrasing_ops: 3
   slug: leaseaccelerator-search-api
 - baseURL: https://www.leaseaccelerator.com/lease_accelerator/api/LeaseAccelerator
   baseurl_source: declared
   description: The User Provisioning API from LeaseAccelerator — 3 operation(s) for user provisioning.
   name: LeaseAccelerator User Provisioning API
+  phrasing_intents:
+  - id: FederateUser
+    intent: Provision a user with SSO credentials
+    question: How do I provision a new user in LeaseAccelerator through SSO?
+  - id: RevokeUser
+    intent: Revoke a user's SSO credentials
+    question: How do I revoke a user's SSO credentials in LeaseAccelerator?
+  - id: UpdateUser
+    intent: Update a user's SSO credentials
+    question: How do I change a user's privileges in LeaseAccelerator through SSO?
+  phrasing_ops: 3
   slug: leaseaccelerator-user-provisioning-api
 artifact_total: 28
 collections:
@@ -353,7 +502,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 46.8
     contract_governance: 31.8
@@ -361,7 +510,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 35.7
-  previous_composite: 50.5
+  previous_composite: 51.0
   provenance:
     conformance: first-party
     contracts:
@@ -383,8 +532,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -407,12 +556,16 @@ skill_count: 4
 skills:
 - name: leaseaccelerator-generate-and-retrieve-reports
   slug: leaseaccelerator-generate-and-retrieve-reports
+  url: https://artifacts.apis.io/leaseaccelerator/skills/leaseaccelerator-generate-and-retrieve-reports.md
 - name: leaseaccelerator-import-lease-portfolio
   slug: leaseaccelerator-import-lease-portfolio
+  url: https://artifacts.apis.io/leaseaccelerator/skills/leaseaccelerator-import-lease-portfolio.md
 - name: leaseaccelerator-record-lease-events
   slug: leaseaccelerator-record-lease-events
+  url: https://artifacts.apis.io/leaseaccelerator/skills/leaseaccelerator-record-lease-events.md
 - name: leaseaccelerator-sync-reference-data
   slug: leaseaccelerator-sync-reference-data
+  url: https://artifacts.apis.io/leaseaccelerator/skills/leaseaccelerator-sync-reference-data.md
 slug: leaseaccelerator
 tags:
 - Company

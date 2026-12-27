@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Management API for an Edgee organization: export AI Gateway usage and cost data as CSV or JSON, create/list/update/delete AI Gateway API keys, and configure custom BYOK provider keys. Bearer-token aut'
@@ -389,7 +391,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 97.9
     contract_governance: 18.2
@@ -402,7 +404,7 @@ score:
     countries:
     - france
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 63.9
+  previous_composite: 64.0
   provenance:
     conformance: derived
     contracts:
@@ -418,8 +420,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -442,10 +444,13 @@ skill_count: 3
 skills:
 - name: Estimate and compress a payload before you spend on it
   slug: edgee-estimate-and-compress-a-payload
+  url: https://artifacts.apis.io/edgee/skills/edgee-estimate-and-compress-a-payload.md
 - name: Move existing Anthropic Messages traffic onto Edgee
   slug: edgee-migrate-anthropic-traffic
+  url: https://artifacts.apis.io/edgee/skills/edgee-migrate-anthropic-traffic.md
 - name: Route a chat completion through the Edgee AI Gateway
   slug: edgee-route-a-chat-completion
+  url: https://artifacts.apis.io/edgee/skills/edgee-route-a-chat-completion.md
 slug: edgee
 tags:
 - Company

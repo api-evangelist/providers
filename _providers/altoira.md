@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -62,26 +64,87 @@ apis:
   baseurl_source: declared
   description: These are the endpoints you will redirect your investors to (these are NOT api endpoints so you cannot use the Try it out tool)
   name: AltoIRA Handoffs API
+  phrasing_intents:
+  - id: getOauthAuthorize
+    intent: Start investor account access approval
+    question: How does an investor approve access to their account?
+  - id: getOfferingPlatformByPlatformCodeByExternalId
+    intent: Complete the funding process for an offering
+    question: How does an investor finish funding a deal?
+  phrasing_ops: 2
   slug: altoira-handoffs-api
 - baseURL: https://altoira.sandbox.altoira.com
   baseurl_source: declared
   description: The actions are performed as the manager of an offering, not as a specific user. Authentication uses the `Basic Auth` header (same as the Offering endpoints)
   name: AltoIRA Investment API
+  phrasing_intents:
+  - id: getInvestment
+    intent: View an investor's investment details
+    question: What does a specific investor's investment look like in my offering?
+  - id: investmentRefund
+    intent: Refund an investor's capital
+    question: How do I refund some or all of an investor's capital after the deal closes?
+  - id: investmentCancel
+    intent: Cancel an investor's investment before funding
+    question: Can I cancel an investor's investment before Alto wires the funds?
+  - id: investmentDistribution
+    intent: Pay out a distribution to an investor
+    question: How do I pay a distribution to an investor?
+  - id: issueNewCapitalCall
+    intent: Issue a new capital call
+    question: How do I issue a new capital call to an investor?
+  phrasing_ops: 5
   slug: altoira-investment-api
 - baseURL: https://altoira.sandbox.altoira.com
   baseurl_source: declared
   description: The actions are performed as the manager of an offering, not as a specific user. Authentication uses the `Basic Auth` header
   name: AltoIRA Offering API
+  phrasing_intents:
+  - id: getOfferings
+    intent: List all offerings
+    question: Which offerings have I set up in Alto?
+  - id: getOffering
+    intent: Get an offering's details
+    question: What are the details of one of my offerings?
+  - id: createOffering
+    intent: Create an offering
+    question: How do I create an offering for investors?
+  - id: updateOffering
+    intent: Update an offering
+    question: Can I add a tax ID to an offering after it's created?
+  - id: createDocument
+    intent: Upload an offering document
+    question: How do I upload a document to an offering?
+  - id: createDocumentViaZip
+    intent: Upload offering documents as a zip
+    question: Can I upload all offering documents in one zip file?
+  - id: enableOffering
+    intent: Allow a user to invest in an offering
+    question: How do I let a specific investor participate in an offering?
+  phrasing_ops: 7
   slug: altoira-offering-api
 - baseURL: https://altoira.sandbox.altoira.com
   baseurl_source: declared
   description: 'These actions are performed within the context of a specific user (uses OAuth2 with an `Authorization: Bearer` header)'
   name: AltoIRA User API
+  phrasing_intents:
+  - id: getUser
+    intent: Get my user account information
+    question: What are my user account details?
+  - id: updateUser
+    intent: Update my user account information
+    question: How do I update my address or phone number?
+  phrasing_ops: 2
   slug: altoira-user-api
 - baseURL: https://altoira.sandbox.altoira.com
   baseurl_source: declared
   description: Provides access to an investor's account. Generates a token to be used with the "user" endpoints below
   name: AltoIRA OAUTH API
+  phrasing_intents:
+  - id: postOauthToken
+    intent: Get an access token for an investor account
+    question: How do I get an access token to call the investor endpoints?
+  phrasing_ops: 1
   slug: altoira-oauth-api
 artifact_total: 21
 asyncapis:
@@ -344,7 +407,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 45.7
     contract_governance: 18.2
@@ -359,7 +422,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 52.6
+  previous_composite: 52.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -376,8 +439,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -400,10 +463,13 @@ skill_count: 3
 skills:
 - name: Launch an Alto offering
   slug: altoira-launch-offering
+  url: https://artifacts.apis.io/altoira/skills/altoira-launch-offering.md
 - name: Onboard an investor into an Alto offering
   slug: altoira-onboard-investor
+  url: https://artifacts.apis.io/altoira/skills/altoira-onboard-investor.md
 - name: Return capital to an Alto IRA
   slug: altoira-return-capital
+  url: https://artifacts.apis.io/altoira/skills/altoira-return-capital.md
 slug: altoira
 tags:
 - Company

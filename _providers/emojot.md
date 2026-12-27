@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Emojot provides a suite of customer experience solutions; the developer portal lists API documentation but no machine‑readable spec was found.
@@ -54,15 +56,33 @@ apis:
   slug: emojot-api
 artifact_total: 2
 common:
+- group: design
+  href: https://artifacts.apis.io/emojot/conformance/emojot-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/emojot-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/emojot/llms/emojot-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/emojot-llms.txt
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://emojot.com/terms-of-service/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://apidocs.emojot.com/
 - group: other
   href: https://artifacts.apis.io/emojot/hosts/emojot-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/emojot-hosts.yml
 - group: other
   href: https://artifacts.apis.io/emojot/vendors/emojot-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/emojot-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/emojot/security/emojot-domain-security.yml
@@ -72,54 +92,60 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/emojot
+  url: https://emojot.com/
 coverage:
-  checked: '2026-12-01'
-  detail: Docs are served as HTML shells; no machine‑readable OpenAPI or other contract was discovered despite probing common spec paths.
+  checked: '2026-12-21'
+  detail: Docs are served as HTML shells; no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL found despite probing common spec URLs.
   evidence:
-  - status: 200
-    url: https://emojot.com/api-docs
-  - status: 200
-    url: https://emojot.com/docs
-  reason: js-rendered-docs
+  - status: 403
+    url: https://api.emojot.com/openapi.json
+  - status: 404
+    url: https://emojot.com/openapi.json
+  - status: 404
+    url: https://ws.emojot.com/openapi.json
+  reason: no-machine-readable-spec
   state: unreadable
 created: '2026-12-01'
-description: 'Emojot is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Emojist is an AI‑powered customer experience platform that helps businesses capture feedback, analyze sentiment, and drive real‑time engagement across all touchpoints. The company offers smart solutions to reimagine customer interactions, providing tools for surveys, chat, and analytics, all accessible via a developer portal. While the portal lists API documentation, no machine‑readable spec was found during probing.
+image: https://emojot.com/wp-content/uploads/2025/03/Home-_-Cover-1024x569.webp
 layout: provider
 modified: '2026-12-01'
 name: Emojot
 nav: Providers
 network: true
-overview: Emojot is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: 'Emojot is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Customer Experience, Feedback, and Analytics.
+
+
+  Emojot''s developer surface includes documentation and 7 more developer resources.'
 random_paper: 14
 score:
-  band: minimal
-  composite: 1.6
+  band: emerging
+  composite: 11.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.93
+      contribution: -0.63
       facet: regulatory
       mean: 15.1
-      score: 2.2
+      score: 10.9
       weight: 0.15
-    base: 3.57
+    base: 12.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 1.64
+    uncapped: 11.54
   coverage:
-    artifact_dirs: 7
-    catalog_earned: 20.0
+    artifact_dirs: 10
+    catalog_earned: 32.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 95.0
+    catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 9.9
   facets:
-    access_clarity: 0.0
-    contract_governance: 0.0
+    access_clarity: 8.5
+    contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 35.7
+    developer_ergonomics: 9.3
+    discoverability: 64.3
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -127,20 +153,27 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 1.3
+  previous_composite: 1.6
   provenance:
+    conformance: first-party
     mcp: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 2.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 10.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -153,5 +186,9 @@ security:
 slug: emojot
 tags:
 - Company
-website: https://equityzen.com/company/emojot
+- Artificial Intelligence
+- Customer Experience
+- Feedback
+- Analytics
+website: https://emojot.com/
 ---

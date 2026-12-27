@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   label: Enterprise
   onboarding: unknown
   pricing: enterprise
@@ -8,6 +8,7 @@ access_model:
   source:
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
@@ -24,7 +25,7 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -38,16 +39,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-12-20'
+  score: 31.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 0
@@ -137,7 +140,7 @@ apis:
   description: The verification API from Glean — 3 operation(s) for verification.
   name: Glean Verification API
   slug: glean-verification-api
-artifact_total: 44
+artifact_total: 48
 collections:
 - collection_type: open
   name: Glean Client REST activity API
@@ -191,6 +194,103 @@ collections:
   name: Glean Client REST API
   slug: open-glean
 common:
+- group: build
+  href: https://artifacts.apis.io/glean/packages/glean-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/glean-packages.yml
+- group: design
+  href: https://artifacts.apis.io/glean/rules/glean-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/glean-rules.yml
+- group: design
+  href: https://artifacts.apis.io/glean/vocabulary/glean-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/glean-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/glean/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/glean/changelog/glean-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/glean-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/glean/conventions/glean-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/glean-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/glean/sandbox/glean-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/glean-sandbox.yml
+- group: design
+  href: https://artifacts.apis.io/glean/errors/glean-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/glean-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/glean/conformance/glean-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/glean-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/glean/llms/glean-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/glean-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/glean/mcp/glean-developer-docs-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/glean-developer-docs-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/glean/well-known/glean-community-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/glean-community-security.txt
+- group: agent
+  href: https://artifacts.apis.io/glean/well-known/glean-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/glean-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/glean/hosts/glean-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/glean-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/glean/integrations/glean-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/glean-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/glean/vendors/glean-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/glean-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/glean/packages/glean-packages.yml
+  title: ''
+  type: Packages
+  url: packages/glean-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.glean.com/platform/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.glean.com/press
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.glean.com/api-info/client/getting-started/basic-usage
 - group: operate
   href: https://artifacts.apis.io/glean/rate-limits/glean-rate-limits.yml
   title: ''
@@ -209,7 +309,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/glean/capabilities/glean-capability-edges.yml
   title: Glean Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/glean-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/glean/agentic-access/glean-agentic-access.yml
@@ -244,14 +344,6 @@ common:
   title: ''
   type: Developer
   url: https://developers.glean.com/
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://developers.glean.com/api-info/client/getting-started
-- group: build
-  title: ''
-  type: SDKs
-  url: https://developers.glean.com/sdks
 - group: build
   title: ''
   type: GitHub
@@ -272,18 +364,6 @@ common:
   title: ''
   type: Support
   url: https://help.glean.com/
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.glean.com/legal/privacy-policy
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.glean.com/legal/customer-terms-of-service
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/glean-technologies/
 - group: operate
   title: ''
   type: ChangeLog
@@ -346,7 +426,7 @@ common:
   type: AgentSkills
   url: https://github.com/gleanwork/glean-mdm
 created: '2026-05-23'
-description: Glean is an AI-powered work assistant and enterprise search platform that connects to a company's apps and data sources to provide unified search, generative answers, and autonomous agents grounded in enterprise knowledge. Glean exposes a Client API for end-user features (search, chat, agents, answers), an Indexing API for ingesting custom data sources, and Admin and Activity APIs for governance and observability.
+description: Glean is an enterprise AI platform that connects company knowledge, powers search, answers, and AI agents, and helps every team work faster. It integrates with a wide range of apps and data sources, providing unified search, generative answers, and autonomous agents grounded in enterprise knowledge. The platform offers Client, Indexing, Admin, and Activity APIs for developers and administrators.
 finops:
 - has_sources: false
   method: generated
@@ -374,7 +454,7 @@ overview: 'Glean publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Glean catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Glean''s developer surface includes authentication, documentation, GitHub presence, engineering blog, pricing, support, changelog, and 29 more developer resources.'
+  Glean''s developer surface includes changelog, sandbox, getting-started guide, authentication, GitHub presence, engineering blog, pricing, and 44 more developer resources.'
 plans:
 - name: Glean Plans Pricing
   plan_count: 0
@@ -399,14 +479,14 @@ rules:
   slug: glean-rules
 score:
   band: thin
-  composite: 26.4
+  composite: 32.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.92
+      contribution: 1.56
       facet: regulatory
       mean: 17.9
-      score: 24.0
+      score: 28.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -414,42 +494,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 26.14
+    base: 31.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.35
+    uncapped: 31.98
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 43.5
+    artifact_dirs: 32
+    catalog_earned: 44.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 71.5
+    catalog_gap: 70.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 5.6
   facets:
     access_clarity: 19.1
-    contract_governance: 13.6
+    contract_governance: 22.0
     contract_quality: 0.0
-    developer_ergonomics: 31.9
-    discoverability: 75.0
+    developer_ergonomics: 45.9
+    discoverability: 86.7
     operational_transparency: 52.4
-  previous_composite: 25.9
+  previous_composite: 26.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 16
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 24.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 28.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -470,7 +552,21 @@ security:
 - kind: trust-center
   name: Glean Trust Center
   slug: glean-trust-center
-  summary_line: SOC 2, HIPAA, GDPR
+  summary_line: trust center published
+skill_count: 4
+skills:
+- name: glean-create-collection-with-items
+  slug: glean-create-collection-with-items
+  url: https://artifacts.apis.io/glean/skills/glean-create-collection-with-items.md
+- name: glean-list-and-call-tool
+  slug: glean-list-and-call-tool
+  url: https://artifacts.apis.io/glean/skills/glean-list-and-call-tool.md
+- name: glean-lookup-person-photo
+  slug: glean-lookup-person-photo
+  url: https://artifacts.apis.io/glean/skills/glean-lookup-person-photo.md
+- name: glean-run-agent
+  slug: glean-run-agent
+  url: https://artifacts.apis.io/glean/skills/glean-run-agent.md
 slug: glean
 tags:
 - Agents

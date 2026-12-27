@@ -24,13 +24,13 @@ agent_readiness:
     agent_skills: platform
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: na
@@ -45,16 +45,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-12-20'
+  score: 56.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -244,22 +246,22 @@ common:
 - group: other
   href: https://artifacts.apis.io/culture-amp/hosts/culture-amp-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/culture-amp-hosts.yml
 - group: build
   href: https://artifacts.apis.io/culture-amp/integrations/culture-amp-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/culture-amp-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/culture-amp/vendors/culture-amp-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/culture-amp-vendors.yml
 - group: other
   href: https://artifacts.apis.io/culture-amp/capabilities/culture-amp-capability-edges.yml
   title: Culture Amp Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/culture-amp-capability-edges.yml
 - group: build
   title: ''
@@ -507,16 +509,16 @@ rules:
     warn: 3
   slug: culture-amp-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 59
+  effective_rule_count: 107
   extends:
   - spectral:oas
   name: Culture Amp API Rules
-  rule_count: 18
+  rule_count: 66
   severity_counts:
-    error: 17
+    error: 60
     hint: 0
-    info: 1
-    warn: 0
+    info: 2
+    warn: 4
   slug: culture-amp-rules
 scopes:
 - name: Culture Amp Scopes
@@ -538,13 +540,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 67.47
   coverage:
-    artifact_dirs: 47
+    artifact_dirs: 48
     catalog_earned: 82.0
     catalog_earned_first_party: 16.0
     catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 72.3
     contract_governance: 45.5
@@ -559,7 +561,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 67.2
+  previous_composite: 67.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -576,8 +578,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 47.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -601,10 +603,13 @@ skill_count: 3
 skills:
 - name: culture-amp-collect-performance-cycle-reviews
   slug: culture-amp-collect-performance-cycle-reviews
+  url: https://artifacts.apis.io/culture-amp/skills/culture-amp-collect-performance-cycle-reviews.md
 - name: culture-amp-export-survey-results
   slug: culture-amp-export-survey-results
+  url: https://artifacts.apis.io/culture-amp/skills/culture-amp-export-survey-results.md
 - name: culture-amp-look-up-an-employee
   slug: culture-amp-look-up-an-employee
+  url: https://artifacts.apis.io/culture-amp/skills/culture-amp-look-up-an-employee.md
 slug: culture-amp
 tags:
 - Human Resources

@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - description: 'Zilla is a stateless, cloud-native multi-protocol edge and service proxy that enables seamless access to Apache Kafka through HTTP REST, gRPC, SSE, MQTT, and WebSocket protocols. Zilla eliminates the '
@@ -385,7 +387,7 @@ score:
     catalog_gap: 46.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 68.1
     contract_governance: 41.7
@@ -393,7 +395,7 @@ score:
     developer_ergonomics: 71.4
     discoverability: 62.5
     operational_transparency: 35.7
-  previous_composite: 50.2
+  previous_composite: 50.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -404,8 +406,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -429,8 +431,10 @@ skill_count: 2
 skills:
 - name: Expose a Kafka topic as a REST API with Zilla
   slug: aklivity-expose-kafka-as-rest
+  url: https://artifacts.apis.io/aklivity/skills/aklivity-expose-kafka-as-rest.md
 - name: Turn an OpenAPI spec into MCP tools with Zilla
   slug: aklivity-openapi-as-mcp-tools
+  url: https://artifacts.apis.io/aklivity/skills/aklivity-openapi-as-mcp-tools.md
 slug: aklivity
 tags:
 - AI Gateway

@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -66,6 +68,32 @@ apis:
   baseurl_source: declared
   description: The Projects API from Google Cloud Workflows — 16 operation(s) for projects.
   name: Google Cloud Workflows Projects API
+  phrasing_intents:
+  - id: workflowexecutions.projects.locations.workflows.triggerPubsubExecution
+    intent: Trigger a Pub/Sub push execution of a workflow
+    question: How do I start a workflow execution by pushing a Pub/Sub message to it?
+  - id: workflowexecutions.projects.locations.workflows.executions.exportData
+    intent: Export all execution metadata
+    question: Can I get the full execution record without the large step history?
+  - id: workflowexecutions.projects.locations.workflows.executions.list
+    intent: List a workflow's executions
+    question: Which executions have run on a particular workflow?
+  - id: workflowexecutions.projects.locations.workflows.executions.create
+    intent: Start a new execution of a workflow
+    question: How do I kick off a workflow with an input argument?
+  - id: workflowexecutions.projects.locations.workflows.executions.get
+    intent: Get a workflow execution
+    question: What state is a particular execution in right now?
+  - id: workflowexecutions.projects.locations.workflows.executions.cancel
+    intent: Cancel a running workflow execution
+    question: Can I stop a workflow execution that is still running?
+  - id: workflowexecutions.projects.locations.workflows.executions.deleteExecutionHistory
+    intent: Delete all step history of an execution
+    question: Can I clear the step history from an old workflow execution?
+  - id: workflowexecutions.projects.locations.workflows.executions.callbacks.list
+    intent: List a running execution's callbacks
+    question: Which callbacks are still active on a running workflow execution?
+  phrasing_ops: 21
   slug: google-cloud-workflows-projects-api
 artifact_total: 15
 collections:
@@ -364,13 +392,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 68.08
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 82.2
     catalog_earned_first_party: 20.0
     catalog_gap: 32.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
@@ -378,7 +406,7 @@ score:
     developer_ergonomics: 64.0
     discoverability: 73.2
     operational_transparency: 61.9
-  previous_composite: 67.9
+  previous_composite: 68.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -394,8 +422,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

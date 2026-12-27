@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 1
@@ -113,31 +115,142 @@ apis:
   baseurl_source: declared
   description: Manage blackout windows for maintenance activities. Blackouts suppress monitoring and alerting during scheduled maintenance periods, preventing false alerts.
   name: Oracle Enterprise Manager Blackouts API
+  phrasing_intents:
+  - id: listBlackouts
+    intent: List maintenance blackout windows
+    question: Which maintenance windows are scheduled in Enterprise Manager?
+  - id: createBlackout
+    intent: Create a maintenance blackout
+    question: How do I schedule a maintenance window so alerts are suppressed?
+  - id: getBlackout
+    intent: Get a blackout's details
+    question: What targets and schedule does a specific blackout cover?
+  - id: editBlackout
+    intent: Edit an existing blackout
+    question: Can I extend the end time of a maintenance window?
+  - id: deleteBlackout
+    intent: Delete a scheduled blackout
+    question: Can I cancel a maintenance window before it starts?
+  - id: stopBlackout
+    intent: End an active blackout early
+    question: How do I resume alerts for a maintenance window that's still running?
+  - id: getBlackoutTargets
+    intent: List targets in a blackout
+    question: Which targets are included in a maintenance window?
+  - id: getBlackoutDashboard
+    intent: Get blackout statistics
+    question: How many blackouts are scheduled, active or ended?
+  phrasing_ops: 11
   slug: oracle-enterprise-manager-blackouts-api
 - baseURL: https://<em-host>:<port>/em/api
   baseurl_source: declared
   description: Access individual event details. Events are the underlying occurrences that are correlated into incidents.
   name: Oracle Enterprise Manager Events API
+  phrasing_intents:
+  - id: getEvent
+    intent: Get details of one event
+    question: What type, severity and message does a particular event carry?
+  phrasing_ops: 1
   slug: oracle-enterprise-manager-events-api
 - baseURL: https://<em-host>:<port>/em/api
   baseurl_source: declared
   description: Manage global properties that can be applied across targets for classification, grouping, and reporting purposes.
   name: Oracle Enterprise Manager Global Target Properties API
+  phrasing_intents:
+  - id: listGlobalTargetProperties
+    intent: List global target properties
+    question: What global target properties are defined for tagging targets?
+  - id: createGlobalTargetProperty
+    intent: Create a global target property
+    question: How do I define a new custom property to classify targets?
+  - id: getGlobalTargetProperty
+    intent: Get a global target property
+    question: What type and valid values does a given target property have?
+  - id: modifyGlobalTargetProperty
+    intent: Update a global target property
+    question: How do I change the display name of an existing target property?
+  - id: deleteGlobalTargetProperty
+    intent: Delete a global target property
+    question: How do I remove a custom target property I no longer use?
+  - id: getGlobalTargetPropertyValidValues
+    intent: List valid values of a target property
+    question: Which values are allowed for a given target property?
+  phrasing_ops: 6
   slug: oracle-enterprise-manager-global-target-properties-api
 - baseURL: https://<em-host>:<port>/em/api
   baseurl_source: declared
   description: Search, view, and manage incidents and events. Incidents represent actionable issues detected by Enterprise Manager monitoring, with operations for clearing, suppressing, and annotating.
   name: Oracle Enterprise Manager Incidents API
+  phrasing_intents:
+  - id: listIncidents
+    intent: List incidents
+    question: What incidents are open in Enterprise Manager right now?
+  - id: getIncident
+    intent: Get an incident's details
+    question: What is the severity, priority and status of a specific incident?
+  - id: clearIncident
+    intent: Clear an incident
+    question: How do I close an incident once the issue is resolved?
+  - id: suppressIncident
+    intent: Suppress an incident
+    question: Can I hide an incident so it stops triggering notifications?
+  - id: unsuppressIncident
+    intent: Unsuppress an incident
+    question: How do I bring a suppressed incident back into active view?
+  - id: getIncidentEvents
+    intent: List events that formed an incident
+    question: What monitoring events were correlated to form a given incident?
+  - id: getIncidentAnnotations
+    intent: List an incident's annotations
+    question: What notes have been added to an incident during troubleshooting?
+  phrasing_ops: 7
   slug: oracle-enterprise-manager-incidents-api
 - baseURL: https://<em-host>:<port>/em/api
   baseurl_source: declared
   description: Query metric data and metadata for monitored targets. Access time-series performance data, latest metric values, and metric group definitions.
   name: Oracle Enterprise Manager Metrics API
+  phrasing_intents:
+  - id: listMetricGroups
+    intent: List metric groups available for a target
+    question: Which metric groups are available for a target and how often are they collected?
+  - id: getMetricGroup
+    intent: Get details of one metric group
+    question: What collection frequency and thresholds does a specific metric group have?
+  - id: getLatestMetricData
+    intent: Get the latest metric values for a group
+    question: What are the most recently collected values for a metric group?
+  - id: getMetricTimeSeries
+    intent: Get metric values over a time range
+    question: How has a metric trended over a time range?
+  phrasing_ops: 4
   slug: oracle-enterprise-manager-metrics-api
 - baseURL: https://<em-host>:<port>/em/api
   baseurl_source: declared
   description: Manage monitored targets in Enterprise Manager including discovery, configuration, lifecycle operations, and property management. Targets represent any managed entity such as databases, hosts, middlew
   name: Oracle Enterprise Manager Targets API
+  phrasing_intents:
+  - id: listTargets
+    intent: List monitored targets
+    question: Which hosts and databases are being monitored in Enterprise Manager?
+  - id: createTarget
+    intent: Add a monitored target
+    question: How do I start monitoring a new database or host?
+  - id: getTarget
+    intent: Get a target's details
+    question: What is the current configuration of a specific target?
+  - id: updateTarget
+    intent: Update a target's properties
+    question: Can I change a target's properties without recreating it?
+  - id: deleteTarget
+    intent: Remove a monitored target
+    question: How do I stop monitoring a target and remove it?
+  - id: getTargetProperties
+    intent: Get a target's properties
+    question: What properties are configured on a target, including custom ones?
+  - id: bulkUpdateTargetProperties
+    intent: Update many target properties at once
+    question: Can I change several properties of a target in one request?
+  phrasing_ops: 7
   slug: oracle-enterprise-manager-targets-api
 arazzos:
 - description: Confirm a target, read its current properties, then bulk-apply property updates.
@@ -1066,7 +1179,7 @@ score:
     catalog_gap: 51.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 34.0
     contract_governance: 18.2
@@ -1074,7 +1187,7 @@ score:
     developer_ergonomics: 66.3
     discoverability: 73.2
     operational_transparency: 35.7
-  previous_composite: 53.6
+  previous_composite: 53.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1090,8 +1203,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

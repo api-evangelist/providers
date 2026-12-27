@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 50.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 2
@@ -67,6 +69,32 @@ apis:
   conformant_ops: 0
   description: The Agent API from itsnum-com — 15 operation(s) for agent.
   name: itsnum-com Agent API
+  phrasing_intents:
+  - id: postApiAgentSignup
+    intent: Register an agent and get an API key
+    question: How do I sign up as an agent and get an API key?
+  - id: postApiAgentBusiness
+    intent: Submit a business for review
+    question: How do I submit a business for review after registering as an agent?
+  - id: postApiAgentPromo
+    intent: Post a promotion for a submitted business
+    question: How do I post a special offer or promotion for a business I already submitted?
+  - id: getApiAgentSubmissions
+    intent: List my submissions and review status
+    question: Which of my submissions are still under review?
+  - id: getApiAgentSearch
+    intent: Search the directory of businesses
+    question: How do I find businesses in a city or country?
+  - id: getApiAgentDestinations
+    intent: List every destination NUM covers
+    question: Which destinations does NUM cover?
+  - id: getApiAgentBusinessByPlaceId
+    intent: Get one business listing with booking details
+    question: How do I see how to book a specific venue?
+  - id: getApiAgentPhotosSearch
+    intent: Search traveler photos of places
+    question: How do I find photos of a place for licensing?
+  phrasing_ops: 15
   slug: itsnum-com-agent-api
 artifact_total: 12
 common:
@@ -266,13 +294,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 47.86
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 76.6
     contract_governance: 31.8
@@ -286,7 +314,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.7
+  previous_composite: 47.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -303,8 +331,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 17.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -323,10 +351,13 @@ skill_count: 3
 skills:
 - name: get-place
   slug: itsnum-com-get-place
+  url: https://artifacts.apis.io/itsnum-com/skills/itsnum-com-get-place.md
 - name: search-places
   slug: itsnum-com-search-places
+  url: https://artifacts.apis.io/itsnum-com/skills/itsnum-com-search-places.md
 - name: submit-business
   slug: itsnum-com-submit-business
+  url: https://artifacts.apis.io/itsnum-com/skills/itsnum-com-submit-business.md
 slug: itsnum-com
 tags:
 - Travel

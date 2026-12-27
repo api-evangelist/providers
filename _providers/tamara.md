@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -65,31 +67,70 @@ apis:
   baseurl_source: declared
   description: The Captures API from Tamara — 1 operation(s) for captures.
   name: Tamara Captures API
+  phrasing_intents:
+  - id: captureOrder
+    intent: Capture an authorized order
+    question: How do I capture an authorized order after shipping the items?
+  phrasing_ops: 1
   slug: tamara-captures-api
 - baseURL: https://partner-api.tamara.co
   baseurl_source: contract
   description: The Channel Partner Webhooks API from Tamara — 2 operation(s) for channel partner webhooks.
   name: Tamara Channel Partner Webhooks API
+  phrasing_intents:
+  - id: registerChannelPartnerWebhook
+    intent: Register a webhook for onboarding status
+    question: How do I get notified when a merchant's onboarding status changes?
+  - id: listChannelPartnerWebhooks
+    intent: List registered onboarding webhooks
+    question: Which webhook URLs are registered for onboarding status?
+  phrasing_ops: 2
   slug: tamara-channel-partner-webhooks-api
 - baseURL: https://api.tamara.co
   baseurl_source: declared
   description: Create and manage hosted-checkout sessions.
   name: Tamara Checkout Sessions API
+  phrasing_intents:
+  - id: createCheckoutSession
+    intent: Start a BNPL or Pay-Now checkout session
+    question: How do I send a shopper's order to Tamara to get a hosted Buy Now Pay Later checkout URL?
+  phrasing_ops: 1
   slug: tamara-checkout-sessions-api
 - baseURL: https://partner-api.tamara.co
   baseurl_source: contract
   description: The Merchant API Keys API from Tamara — 1 operation(s) for merchant api keys.
   name: Tamara Merchant API Keys API
+  phrasing_intents:
+  - id: retrieveMerchantApiKeys
+    intent: Get a merchant's API keys
+    question: How do I get the API, public and notification keys for a merchant I onboarded?
+  phrasing_ops: 1
   slug: tamara-merchant-api-keys-api
 - baseURL: https://partner-api.tamara.co
   baseurl_source: contract
   description: The Merchant Onboarding API from Tamara — 2 operation(s) for merchant onboarding.
   name: Tamara Merchant Onboarding API
+  phrasing_intents:
+  - id: createMerchantOnboarding
+    intent: Onboard a merchant for automated verification
+    question: How do I submit a merchant's KYB details to start automated onboarding?
+  - id: retrieveMerchantOnboarding
+    intent: Check a merchant's onboarding status
+    question: Has a merchant's onboarding been approved yet?
+  phrasing_ops: 2
   slug: tamara-merchant-onboarding-api
 - baseURL: https://api.tamara.co
   baseurl_source: declared
   description: The Refunds API from Tamara — 2 operation(s) for refunds.
   name: Tamara Refunds API
+  phrasing_intents:
+  - id: simplifiedRefund
+    intent: Refund an order in one call
+    question: Can I refund an entire order without listing each capture?
+  - id: refund
+    intent: Refund captures on an order
+    question: How do I refund specific captures on an order?
+  phrasing_ops: 2
   slug: tamara-refunds-api
 arazzos:
 - description: Inspect an order, authorise it when approved, then capture funds on fulfilment.
@@ -551,13 +592,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 40.69
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 68.0
     catalog_earned_first_party: 0.0
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 14.9
     contract_governance: 27.3
@@ -580,7 +621,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.5
+  previous_composite: 40.7
   provenance:
     agentic_access: derived
     contracts:
@@ -594,8 +635,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 11.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

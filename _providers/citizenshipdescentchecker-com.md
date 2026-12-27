@@ -213,8 +213,10 @@ skill_count: 2
 skills:
 - name: citizenshipdescentchecker-com-enquiry-process
   slug: citizenshipdescentchecker-com-enquiry-process
+  url: https://artifacts.apis.io/citizenshipdescentchecker-com/skills/citizenshipdescentchecker-com-enquiry-process.md
 - name: citizenshipdescentchecker-com-guide-checker-flow
   slug: citizenshipdescentchecker-com-guide-checker-flow
+  url: https://artifacts.apis.io/citizenshipdescentchecker-com/skills/citizenshipdescentchecker-com-guide-checker-flow.md
 slug: citizenshipdescentchecker-com
 tags:
 - Citizenship

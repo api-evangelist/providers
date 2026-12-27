@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 17
 apis:
 - baseURL: https://api.moogsoft.ai
@@ -1856,7 +1858,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.9
+  delta: 0.0
   facets:
     access_clarity: 57.4
     contract_governance: 31.8
@@ -1864,7 +1866,7 @@ score:
     developer_ergonomics: 71.5
     discoverability: 71.4
     operational_transparency: 57.1
-  previous_composite: 65.6
+  previous_composite: 62.7
   provenance:
     conformance: first-party
     contracts:
@@ -1880,8 +1882,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1908,16 +1910,22 @@ skill_count: 6
 skills:
 - name: moogsoft-configure-outbound-webhooks
   slug: moogsoft-configure-outbound-webhooks
+  url: https://artifacts.apis.io/moogsoft/skills/moogsoft-configure-outbound-webhooks.md
 - name: moogsoft-ingest-events
   slug: moogsoft-ingest-events
+  url: https://artifacts.apis.io/moogsoft/skills/moogsoft-ingest-events.md
 - name: moogsoft-manage-api-keys
   slug: moogsoft-manage-api-keys
+  url: https://artifacts.apis.io/moogsoft/skills/moogsoft-manage-api-keys.md
 - name: moogsoft-manage-maintenance-windows
   slug: moogsoft-manage-maintenance-windows
+  url: https://artifacts.apis.io/moogsoft/skills/moogsoft-manage-maintenance-windows.md
 - name: moogsoft-triage-incident
   slug: moogsoft-triage-incident
+  url: https://artifacts.apis.io/moogsoft/skills/moogsoft-triage-incident.md
 - name: moogsoft-tune-correlation
   slug: moogsoft-tune-correlation
+  url: https://artifacts.apis.io/moogsoft/skills/moogsoft-tune-correlation.md
 slug: moogsoft
 tags:
 - AIOps

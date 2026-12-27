@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.qrcodly.de/api/v1
@@ -238,7 +240,7 @@ score:
     catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
@@ -257,7 +259,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.3
+  previous_composite: 43.4
   provenance:
     conformance: derived
     contracts:
@@ -273,8 +275,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -292,12 +294,16 @@ skill_count: 4
 skills:
 - name: qrcodly-de-create-and-retrieve-qr-code
   slug: qrcodly-de-create-and-retrieve-qr-code
+  url: https://artifacts.apis.io/qrcodly-de/skills/qrcodly-de-create-and-retrieve-qr-code.md
 - name: qrcodly-de-create-and-retrieve-short-url
   slug: qrcodly-de-create-and-retrieve-short-url
+  url: https://artifacts.apis.io/qrcodly-de/skills/qrcodly-de-create-and-retrieve-short-url.md
 - name: qrcodly-de-create-template
   slug: qrcodly-de-create-template
+  url: https://artifacts.apis.io/qrcodly-de/skills/qrcodly-de-create-template.md
 - name: qrcodly-de-qr-code-share
   slug: qrcodly-de-qr-code-share
+  url: https://artifacts.apis.io/qrcodly-de/skills/qrcodly-de-qr-code-share.md
 slug: qrcodly-de
 tags:
 - QR Codes

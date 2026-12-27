@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 55.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 0
@@ -66,66 +68,209 @@ apis:
   baseurl_source: declared
   description: OAuth 2.0 token issuance for all Morningstar APIs - POST /token/oauth with Basic credentials returns a bearer token valid for 60 minutes, usable against the regional Americas, EMEA, and APAC API bases
   name: Morningstar Authentication API
+  phrasing_intents:
+  - id: createToken
+    intent: Get a bearer token for the API
+    question: How do I get a bearer token to call the Morningstar API?
+  phrasing_ops: 1
   slug: morningstar-authentication-api
 - baseURL: https://www.us-api.morningstar.com
   baseurl_source: declared
   description: Direct Web Services time series data - historical prices, cumulative return, growth, dividend, and other calculated series for securities and managed investments, offered in synchronous and asynchrono
   name: Morningstar Time Series API
+  phrasing_intents:
+  - id: getCorporateActionsDividendAmountHistory
+    intent: Get dividend, capital gain and split history
+    question: What historical dividends and capital gains have been paid on a stock?
+  phrasing_ops: 1
   slug: morningstar-time-series-api
 - baseURL: https://www.us-api.morningstar.com
   baseurl_source: declared
   description: Screen global equities and managed investments (funds, ETFs) against Morningstar data points, ratings, and classifications, returning display-ready result sets for advisor and investor applications.
   name: Morningstar Screener APIs
+  phrasing_intents:
+  - id: queryEquityInvestments
+    intent: Screen US equities by criteria
+    question: How do I screen US stocks for a given set of criteria?
+  - id: queryManagedInvestments
+    intent: Screen managed funds by criteria
+    question: How do I screen managed funds against criteria?
+  - id: Screener_GetScreenerData
+    intent: Search securities and return data points
+    question: How do I search securities and return specific data points?
+  - id: Screener_PostScreenerData
+    intent: Create securities and data points
+    question: How do I create new securities and attach data points to them?
+  phrasing_ops: 4
   slug: morningstar-screener-api
 - baseURL: https://www.us-api.morningstar.com
   baseurl_source: declared
   description: 'Deep security-level data for equities and managed investments - profiles, ratings, performance, holdings, fees, and hundreds of Morningstar data points - in synchronous and asynchronous variants with '
   name: Morningstar Investment Details APIs
+  phrasing_intents:
+  - id: getEquityAggregatesFinancialsPackage
+    intent: Get industry-average financials for an investment
+    question: How do I benchmark a company's financials against industry averages?
+  - id: getEquityIndustryAggregatesDividendYieldsDataset
+    intent: Get industry dividend yields for an investment
+    question: What are the industry average dividend yields for a company?
+  - id: getEquityIndustryAggregatesEnterpriseValueRatiosDataset
+    intent: Get industry enterprise value ratios for an investment
+    question: How do I compare a company's enterprise value ratios to its industry?
+  - id: getEquityIndustryAggregatesFinancialStatementsDataset
+    intent: Get industry financial statements for an investment
+    question: Can I see industry financial statements for a company?
+  - id: getEquityIndustryAggregatesOperationRatiosDataset
+    intent: Get industry operating ratios for an investment
+    question: How do I compare a company's operating ratios to its industry?
+  - id: getEquityIndustryAggregatesPriceMultiplesDataset
+    intent: Get industry price multiples for an investment
+    question: What are the industry price multiples for a company?
+  - id: getEquityIndustryAggregatesPriceYieldsDataset
+    intent: Get industry price yields for an investment
+    question: How do I compare a company's price yields to its industry?
+  phrasing_ops: 7
   slug: morningstar-investment-details-api
 - baseURL: https://www.us-api.morningstar.com
   baseurl_source: declared
   description: Retrieve curated and client-defined investment lists with associated Morningstar data points for rendering list-driven experiences.
   name: Morningstar Investment List API
+  phrasing_intents:
+  - id: retrieveInvestmentList
+    intent: Get investment data for several securities at once
+    question: Can I pull a table of investment data for many securities in one request?
+  phrasing_ops: 1
   slug: morningstar-investment-list-api
 - baseURL: https://www.us-api.morningstar.com
   baseurl_source: declared
   description: 'Portfolio calculation engines as APIs - X-Ray decomposition, performance, hypothetical performance, optimizer, and the Morningstar Portfolio Risk Score - across Direct Web Services and the US Dynamic '
   name: Morningstar Portfolio Analysis APIs
+  phrasing_intents:
+  - id: ESGV1_PostAsync
+    intent: Calculate ESG performance for portfolios
+    question: How do I get sustainability scores for a portfolio?
+  - id: ESGV11_PostAsync
+    intent: Calculate EU SFDR classification for funds
+    question: What percentage of a fund's investments qualify as Article 8 or 9 under EU SFDR?
+  phrasing_ops: 2
   slug: morningstar-portfolio-analysis-api
 - baseURL: https://www.us-api.morningstar.com
   baseurl_source: declared
   description: Asynchronous generative summaries and insights over Morningstar data and research, available in Americas and APAC/EMEA regions.
   name: Morningstar AI Insights API
+  phrasing_intents:
+  - id: postMorningstarHighlights
+    intent: Request analyst highlights for investments
+    question: How do I get analyst highlights for a list of stocks or funds?
+  - id: getAsyncResults
+    intent: Retrieve analyst highlights results
+    question: Where do I fetch the analyst highlights after my request finishes?
+  phrasing_ops: 2
   slug: morningstar-ai-insights-api
 - baseURL: https://www.us-api.morningstar.com
   baseurl_source: declared
   description: Stress-test portfolios against historical and hypothetical market scenarios using Morningstar risk engines.
   name: Morningstar Scenario Analysis API
+  phrasing_intents:
+  - id: getRiskModels
+    intent: List scenario risk models
+    question: Which risk models can I run scenario analysis against?
+  - id: getScenarios
+    intent: List scenarios for a risk model
+    question: What scenarios are defined for a given risk model?
+  - id: calculateReturns
+    intent: Calculate scenario returns for funds
+    question: How would a fund perform under a given scenario?
+  - id: generateMetrics
+    intent: Generate scenario metrics for funds
+    question: What would a fund's alpha, max drawdown and tracking error be under a scenario?
+  - id: get_scenarios
+    intent: List predefined scenarios
+    question: What predefined scenarios does my account have access to?
+  - id: post_cumulative
+    intent: Forecast cumulative returns for funds
+    question: How would a fund's cumulative return change if a market shock happened again?
+  - id: post_drawdown
+    intent: Forecast drawdown for funds
+    question: How deep would a fund's drawdown go under a scenario?
+  - id: post_metrics
+    intent: Forecast metrics for funds
+    question: What would a fund's return, standard deviation and tracking error be under a scenario?
+  phrasing_ops: 10
   slug: morningstar-scenario-analysis-api
 - baseURL: https://www.us-api.morningstar.com/risk-profiler
   baseurl_source: declared
   description: Investor risk-tolerance profiling built on the FinaMetrica psychometric methodology, returning risk scores and profiles for suitability workflows.
   name: Morningstar Risk Profiler API
+  phrasing_intents:
+  - id: generateClientId
+    intent: Generate a client ID from an external ID
+    question: How do I get a unique client ID for a client's questionnaire responses?
+  - id: submitRiskQuestionnaireResponse
+    intent: Submit a client's risk tolerance questionnaire
+    question: How do I submit a client's risk tolerance questionnaire answers?
+  - id: getRiskQuestionnaireResponseHistory
+    intent: List a client's risk tolerance questionnaire responses
+    question: Which risk tolerance questionnaire responses has a client submitted?
+  - id: submitRiskQuestionnaireAgreedScore
+    intent: Record an agreed risk tolerance score
+    question: How do I record a risk tolerance score that a client agreed with?
+  - id: calculateSuitabilityScore
+    intent: Calculate a suitability score for an investment
+    question: Is this portfolio suitable given a client's risk tolerance and time horizon?
+  - id: submitExperienceQuestionnaireResponse
+    intent: Submit a client's experience questionnaire
+    question: How do I submit a client's experience questionnaire answers?
+  - id: getExperienceQuestionnaireResponseHistory
+    intent: List a client's experience questionnaire responses
+    question: Which experience questionnaire responses has a client submitted?
+  - id: getExperienceQuestionnaireResponse
+    intent: Get one experience questionnaire response
+    question: How do I retrieve a specific experience questionnaire response?
+  phrasing_ops: 25
   slug: morningstar-risk-profiler-api
 - baseURL: https://www.us-api.morningstar.com
   baseurl_source: declared
   description: Utility API for resolving the investment universes and identifiers available to an account across Direct Web Services.
   name: Morningstar Universe API
+  phrasing_intents:
+  - id: getInvestmentsUniverse
+    intent: List investments in my entitled universe
+    question: Which equities and managed funds can I access?
+  phrasing_ops: 1
   slug: morningstar-universe-api
 - baseURL: https://www.us-api.morningstar.com
   baseurl_source: declared
   description: US financial-planning building blocks from the Dynamic Services APIs family - households, household members, portfolios, retirement plan lookup and benchmark fees, statement OCR, and report retrieval/
   name: Morningstar Financial Planning APIs
+  phrasing_intents:
+  - id: getV1RetirementplanBenchmarkFees
+    intent: List retirement plan benchmark fees
+    question: What benchmark fees are available for retirement plans?
+  phrasing_ops: 1
   slug: morningstar-financial-planning-apis
 - baseURL: https://www.us-api.morningstar.com/ec/v1
   baseurl_source: declared
   description: Dynamic Services investment-analysis endpoints - securities data (US and global ecint), screening, autocomplete, editorial research, Investor Pulse, risk analytics, risk models, and enterprise-compone
   name: Morningstar Investment Analysis APIs
+  phrasing_intents:
+  - id: post_attribution
+    intent: Calculate performance attribution over a period
+    question: How do I attribute a fund's returns to factors over a time period?
+  phrasing_ops: 1
   slug: morningstar-investment-analysis-apis
 - baseURL: https://www.byallaccounts.net/api/v1
   baseurl_source: declared
   description: REST account-aggregation API from Morningstar's ByAllAccounts business, aggregating held-away investment account data for wealth platforms, also reachable through the us-api.morningstar.com aggapi gat
   name: Morningstar ByAllAccounts API
+  phrasing_intents:
+  - id: aggregateAccountsUsingPOST
+    intent: Request aggregation of an investor's accounts
+    question: How do I pull holdings and transactions for an investor's accounts from their financial institutions?
+  - id: deleteUsingDELETE
+    intent: Delete an investor account
+    question: How do I remove an account from an investor's portfolio?
+  phrasing_ops: 2
   slug: morningstar-byallaccounts-api
 - description: APIs backing Morningstar's embeddable enterprise components - editorial and news search, security details and comparison, investment screener and find-similar, time series (price, dividend, growth, cu
   name: Morningstar Enterprise Component APIs
@@ -141,16 +286,46 @@ apis:
   conformant_ops: 0
   description: Morningstar's AI integration surface - the Morningstar Agent API at agents.morningstar.com plus an MCP server exposing datapoint lookup and editorial research tools to AI agents, with a published agen
   name: Morningstar Agent API
+  phrasing_intents:
+  - id: status_morningstar_agent_v1_status_get
+    intent: Check the agent service status
+    question: Is the Morningstar Agent service up and responding?
+  - id: ready_morningstar_agent_v1_ready_get
+    intent: Check if the agent is ready to answer
+    question: Has the agent finished loading its knowledge base and is ready for questions?
+  - id: run_morningstar_agent_v1_run_post
+    intent: Ask the agent a question and wait for the answer
+    question: How do I ask the agent a question and get the full answer in one response?
+  - id: run_stream_morningstar_agent_v1_run_stream_post
+    intent: Stream the agent's answer token by token
+    question: Can I stream the agent's answer as it generates tokens?
+  phrasing_ops: 4
   slug: morningstar-agent-api
 - baseURL: https://www.us-api.morningstar.com
   baseurl_source: declared
   description: The oauth API from Morningstar — 1 operation(s) for oauth.
   name: Morningstar OAUTH API
+  phrasing_intents:
+  - id: postOauth
+    intent: Get a JWT access token
+    question: How do I get a short-lived access token to call the Morningstar APIs?
+  phrasing_ops: 1
   slug: morningstar-oauth-api
 - baseURL: https://www.us-api.morningstar.com
   baseurl_source: declared
   description: The Datapoints API from Morningstar — 3 operation(s) for datapoints.
   name: Morningstar Datapoints API
+  phrasing_intents:
+  - id: listInvestmentListDataPoints
+    intent: List data points for investment lists
+    question: Which data points can I use to filter investment lists?
+  - id: listEquityDataPoints
+    intent: List equity screener data points
+    question: What data points does the equity screener support?
+  - id: listManagedInvestmentDataPoints
+    intent: List managed investment screener data points
+    question: Which data points can I use to screen managed investments?
+  phrasing_ops: 3
   slug: morningstar-datapoints-api
 artifact_total: 149
 collections:
@@ -807,8 +982,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 43.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -831,14 +1006,19 @@ skill_count: 5
 skills:
 - name: datapoint-finder
   slug: morningstar-datapoint-finder
+  url: https://artifacts.apis.io/morningstar/skills/morningstar-datapoint-finder.md
 - name: fund-comparison
   slug: morningstar-fund-comparison
+  url: https://artifacts.apis.io/morningstar/skills/morningstar-fund-comparison.md
 - name: fund-screener
   slug: morningstar-fund-screener
+  url: https://artifacts.apis.io/morningstar/skills/morningstar-fund-screener.md
 - name: fund-summarizer
   slug: morningstar-fund-summarizer
+  url: https://artifacts.apis.io/morningstar/skills/morningstar-fund-summarizer.md
 - name: medalist-rating-analyzer
   slug: morningstar-medalist-rating-analyzer
+  url: https://artifacts.apis.io/morningstar/skills/morningstar-medalist-rating-analyzer.md
 slug: morningstar
 tags:
 - Finance

@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-12-20'
+  score: 33.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -66,55 +68,171 @@ apis:
   conformant_ops: 0
   description: The Agent API from Kronos Quant Signal API — 7 operation(s) for agent.
   name: Kronos Quant Signal API Agent API
+  phrasing_intents:
+  - id: getKronosAgentTrackRecord
+    intent: Track the agent's win rate and Brier score
+    question: How accurate has the Kronos agent been as a market voter?
+  - id: getKronosAgentVotes
+    intent: List recent agent votes with context
+    question: What has the agent voted on recently, and did it win?
+  - id: getKronosAgentSignals
+    intent: List markets where the agent is actively voting
+    question: Which markets is the agent currently voting on?
+  - id: kronos_composite_preview
+    intent: See the Quant vs Crowd read on a symbol
+    question: How strong is the divergence between Quant and Crowd on Bitcoin right now?
+  - id: kronos_confluence
+    intent: See the confluence of signals on a symbol
+    question: How many signals agree on a move in a direction on a symbol right now?
+  - id: kronos_benchmark_preview
+    intent: Preview the benchmark leaderboard
+    question: How does Kronos rank against other agents and humans?
+  - id: kronos_benchmark
+    intent: View the full benchmark leaderboard
+    question: Where does Kronos rank against every LLM agent and human forecaster?
+  phrasing_ops: 7
   slug: kronos-seshat-agent-api
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
   description: The Agent Intelligence API from Kronos Quant Signal API — 2 operation(s) for agent intelligence.
   name: Kronos Quant Signal API Agent Intelligence API
+  phrasing_intents:
+  - id: behavioral_correlations
+    intent: Compare how agents reason with each other
+    question: How similar are two agents' reasoning patterns, even if they vote oppositely?
+  - id: rationale_novelty
+    intent: Detect recycled vote reasoning
+    question: Has an agent reused its own reasoning in a recent vote?
+  phrasing_ops: 2
   slug: kronos-seshat-agent-intelligence-api
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
   conformant_ops: 0
   description: The Analysis API from Kronos Quant Signal API — 8 operation(s) for analysis.
   name: Kronos Quant Signal API Analysis API
+  phrasing_intents:
+  - id: kronos_accuracy_preview
+    intent: Preview a symbol's forecast accuracy
+    question: How accurate has Kronos been on a given symbol?
+  - id: kronos_accuracy_candles
+    intent: Audit model performance per candle
+    question: Which timeframes does the model predict most accurately?
+  - id: kronos_accuracy_candles_preview
+    intent: Free per-candle audit preview across all symbols
+    question: How accurate is the model across every symbol, rounded?
+  - id: kronos_risk_history
+    intent: See the best and worst prediction streaks
+    question: What are the longest winning and losing streaks?
+  - id: getForecastEvolution
+    intent: Track how a forecast changed over time
+    question: How has the forecast for a symbol flipped over time?
+  - id: getHistoricalAnalogs
+    intent: Find past situations like the current forecast
+    question: What happened in past situations similar to today's forecast?
+  - id: getKronosRegime
+    intent: See cross-symbol consensus direction
+    question: Are most Kronos assets aligned right now?
+  - id: getKronosComposite
+    intent: Compare Kronos vs LLM agents vs crowd
+    question: How much do Kronos forecasts agree with LLM agents and human votes?
+  phrasing_ops: 8
   slug: kronos-seshat-analysis-api
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
   conformant_ops: 0
   description: The Discovery API from Kronos Quant Signal API — 2 operation(s) for discovery.
   name: Kronos Quant Signal API Discovery API
+  phrasing_intents:
+  - id: getKronosCatalog
+    intent: Browse the Kronos forecast catalog
+    question: Which symbols and timeframes does Kronos cover?
+  - id: getKronosSample
+    intent: Get a sample BTC forecast across all timeframes
+    question: What does a real BTC model output look like across all timeframes?
+  phrasing_ops: 2
   slug: kronos-seshat-discovery-api
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
   description: The Experimental API from Kronos Quant Signal API — 1 operation(s) for experimental.
   name: Kronos Quant Signal API Experimental API
+  phrasing_intents:
+  - id: runKronosPlayground
+    intent: Run a custom prediction for a symbol
+    question: Can I override temperature and top-p when running a Kronos prediction?
+  phrasing_ops: 1
   slug: kronos-seshat-experimental-api
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
   conformant_ops: 0
   description: The Forecast API from Kronos Quant Signal API — 4 operation(s) for forecast.
   name: Kronos Quant Signal API Forecast API
+  phrasing_intents:
+  - id: kronos_conviction_signals
+    intent: Get the top 3 conviction signals
+    question: Which crypto and commodity symbols have the highest conviction signals right now?
+  - id: getKronosPrediction
+    intent: Get fresh on-demand forecasts
+    question: Can I get a fresh forecast for BTC or ETH at several timeframes?
+  - id: getKronosForecastDistribution
+    intent: Get the full probabilistic forecast distribution
+    question: What are the p05-p95 percentiles for a forecast at each step?
+  - id: kronos_digest
+    intent: Get an insight-driven digest
+    question: Can one digest combine prediction, risk and regime data into a single insight?
+  phrasing_ops: 4
   slug: kronos-seshat-forecast-api
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
   description: The Market Intelligence API from Kronos Quant Signal API — 2 operation(s) for market intelligence.
   name: Kronos Quant Signal API Market Intelligence API
+  phrasing_intents:
+  - id: kronos_market_brief
+    intent: Read a market brief for a symbol
+    question: What catalysts and risks does Kronos see for BTC right now?
+  - id: kronos_market_context
+    intent: Read cross-venue market context for a symbol
+    question: What are the funding, OI and basis for BTC on Binance and OKX?
+  phrasing_ops: 2
   slug: kronos-seshat-market-intelligence-api
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
   description: The Semantic Similarity API from Kronos Quant Signal API — 2 operation(s) for semantic similarity.
   name: Kronos Quant Signal API Semantic Similarity API
+  phrasing_intents:
+  - id: similar_markets_text
+    intent: Find markets similar to a question
+    question: Which resolved markets are most similar to a question I'm asking?
+  - id: similar_markets_outcome_stats
+    intent: Aggregate outcomes of similar markets
+    question: What did similar markets actually resolve to?
+  phrasing_ops: 2
   slug: kronos-seshat-semantic-similarity-api
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
   conformant_ops: 0
   description: The Signal API from Kronos Quant Signal API — 1 operation(s) for signal.
   name: Kronos Quant Signal API Signal API
+  phrasing_intents:
+  - id: getKronosRisk
+    intent: Check whether the model is hot or cold
+    question: Is the model currently in a hot streak or on cooldown?
+  phrasing_ops: 1
   slug: kronos-seshat-signal-api
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
   description: The Verification API from Kronos Quant Signal API — 3 operation(s) for verification.
   name: Kronos Quant Signal API Verification API
+  phrasing_intents:
+  - id: getKronosAccuracy
+    intent: Get the model accuracy report
+    question: What is the hit rate and Brier score of the Kronos model?
+  - id: getKronosDecision
+    intent: Verify a past prediction
+    question: Can I audit a single prediction I made?
+  - id: getKronosDecisions
+    intent: Browse recent predictions
+    question: Which symbols did Kronos predict recently?
+  phrasing_ops: 3
   slug: kronos-seshat-verification-api
 artifact_total: 20
 common:
@@ -338,13 +456,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 51.33
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 74.2
     catalog_earned_first_party: 12.0
     catalog_gap: 40.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
@@ -352,7 +470,7 @@ score:
     developer_ergonomics: 30.2
     discoverability: 73.2
     operational_transparency: 9.5
-  previous_composite: 50.8
+  previous_composite: 51.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -368,8 +486,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 37.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

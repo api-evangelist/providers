@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -63,16 +65,46 @@ apis:
   baseurl_source: declared
   description: The Applications API from Findigs — 2 operation(s) for applications.
   name: Findigs Applications API
+  phrasing_intents:
+  - id: get_applications_applications__get
+    intent: List applications
+    question: Which applications belong to a given group?
+  - id: get_application_applications__application_id__get
+    intent: Get an application
+    question: How do I look up one application by id?
+  phrasing_ops: 2
   slug: findigs-applications-api
 - baseURL: https://api.client.findigs.com
   baseurl_source: declared
   description: The Groups API from Findigs — 2 operation(s) for groups.
   name: Findigs Groups API
+  phrasing_intents:
+  - id: get_groups_groups__get
+    intent: List client groups
+    question: Which client groups have applications with a particular status?
+  - id: get_group_groups__group_id__get
+    intent: Get a client group
+    question: What applications are in a specific client group?
+  phrasing_ops: 2
   slug: findigs-groups-api
 - baseURL: https://api.client.findigs.com
   baseurl_source: declared
   description: The Listings API from Findigs — 2 operation(s) for listings.
   name: Findigs Listings API
+  phrasing_intents:
+  - id: get_listings_listings__get
+    intent: List all listings
+    question: Which listings have been created or updated recently?
+  - id: post_listing_listings__post
+    intent: Create a listing
+    question: How do I add a new rental listing with its rent and move-in date?
+  - id: get_listing_listings__listing_id__get
+    intent: Get a listing
+    question: What rent and move-in date does a specific listing have?
+  - id: patch_listing_listings__listing_id__patch
+    intent: Update a listing
+    question: Can I raise the rent on an existing listing?
+  phrasing_ops: 4
   slug: findigs-listings-api
 artifact_total: 16
 asyncapis:
@@ -337,7 +369,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 18.2
@@ -345,7 +377,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 21.4
-  previous_composite: 51.3
+  previous_composite: 51.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -362,8 +394,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 29.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -386,8 +418,10 @@ skill_count: 2
 skills:
 - name: Consume Findigs decision webhooks and reconcile state
   slug: findigs-consume-decision-webhooks
+  url: https://artifacts.apis.io/findigs/skills/findigs-consume-decision-webhooks.md
 - name: Publish a Findigs listing and track its applications
   slug: findigs-publish-and-track-listing
+  url: https://artifacts.apis.io/findigs/skills/findigs-publish-and-track-listing.md
 slug: findigs
 tags:
 - Rental Screening

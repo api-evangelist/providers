@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: documented
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 44.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -69,64 +71,178 @@ apis:
   baseurl_source: spec
   description: Upload and reference blobs for inputs and outputs.
   name: Civitai Blobs API
+  phrasing_intents:
+  - id: uploadBlob
+    intent: Upload an image, video or audio blob with moderation
+    question: How do I upload a picture or video for moderation before using it in a workflow?
+  - id: getBlobUploadUrl
+    intent: Get a presigned upload URL for a blob
+    question: How do I get a presigned URL to upload a file to a blob?
+  - id: getBlob
+    intent: Get a blob's details
+    question: What are the details of a blob I uploaded?
+  - id: headBlob
+    intent: Check a blob exists and is moderated
+    question: Has my uploaded blob passed moderation yet?
+  - id: refreshBlob
+    intent: Refresh a blob's download URL
+    question: How do I get a fresh download URL for a blob I already uploaded?
+  phrasing_ops: 5
   slug: civitai-blobs-api
 - baseURL: https://civitai.com/api/v1
   baseurl_source: spec
   conformant_ops: 1
   description: Users who publish models.
   name: Civitai Creators API
+  phrasing_intents:
+  - id: listCreators
+    intent: Search creators
+    question: How do I find the artists behind the models on Civitai?
+  phrasing_ops: 1
   slug: civitai-creators-api
 - baseURL: https://civitai.com/api/v1
   baseurl_source: spec
   conformant_ops: 0
   description: Enumerations used throughout the API.
   name: Civitai Enums API
+  phrasing_intents:
+  - id: getEnums
+    intent: List the site's enumeration values
+    question: What enum values does the Civitai site use for model types, licenses and tags?
+  phrasing_ops: 1
   slug: civitai-enums-api
 - baseURL: https://civitai.com/api/v1
   baseurl_source: spec
   conformant_ops: 0
   description: Community-shared generation outputs.
   name: Civitai Images API
+  phrasing_intents:
+  - id: listImages
+    intent: List images from the public catalog
+    question: Can I browse the public images on Civitai?
+  phrasing_ops: 1
   slug: civitai-images-api
 - baseURL: https://civitai.com/api/v1
   baseurl_source: spec
   description: Catalog of model checkpoints, LoRAs, embeddings, and VAEs.
   name: Civitai Models API
+  phrasing_intents:
+  - id: listModels
+    intent: Search and browse models
+    question: How do I find Stable Diffusion models by a particular creator?
+  - id: getModel
+    intent: Get a model
+    question: How do I look up one model by its ID?
+  phrasing_ops: 2
   slug: civitai-models-api
 - baseURL: https://civitai.com/api/v1
   baseurl_source: spec
   description: Permission checks for the current bearer.
   name: Civitai Permissions API
+  phrasing_intents:
+  - id: checkPermissions
+    intent: Check my permissions on an entity
+    question: Can I see what permissions I have on a model or user?
+  phrasing_ops: 1
   slug: civitai-permissions-api
 - baseURL: https://civitai.com/api/v1
   baseurl_source: spec
   conformant_ops: 1
   description: Catalog tag taxonomy.
   name: Civitai Tags API
+  phrasing_intents:
+  - id: listTags
+    intent: Search tags in the model catalog
+    question: How do I search the tags used to tag models on Civitai?
+  phrasing_ops: 1
   slug: civitai-tags-api
 - baseURL: https://civitai.com/api/v1
   baseurl_source: spec
   conformant_ops: 0
   description: User accounts.
   name: Civitai Users API
+  phrasing_intents:
+  - id: getCurrentUser
+    intent: Get the user I'm signed in as
+    question: Which user account am I authenticated against?
+  - id: listUsers
+    intent: Find a user by username
+    question: How do I look up a user by username?
+  phrasing_ops: 2
   slug: civitai-users-api
 - baseURL: https://civitai.com/api/v1
   baseurl_source: spec
   description: A user's saved-model vault (membership tiers).
   name: Civitai Vault API
+  phrasing_intents:
+  - id: getVaultItem
+    intent: Get one model version from the vault
+    question: Can I fetch a single model version from my vault?
+  - id: getAllVaultItems
+    intent: List all items in the vault
+    question: Which model versions are in my vault?
+  - id: checkVault
+    intent: Check vault status
+    question: Is my vault currently enabled?
+  - id: toggleVaultVersion
+    intent: Add or remove a model version from the vault
+    question: Can I add a model version to my vault?
+  phrasing_ops: 4
   slug: civitai-vault-api
 - baseURL: https://orchestration.civitai.com
   baseurl_source: spec
   description: Submit and manage generation workflows.
   name: Civitai Workflows API
+  phrasing_intents:
+  - id: submitWorkflow
+    intent: Submit an image, video, audio or training workflow
+    question: How do I submit a multi-step image generation workflow?
+  - id: queryWorkflows
+    intent: List submitted workflows
+    question: Which image, video or training workflows have I submitted?
+  - id: getWorkflow
+    intent: Get a submitted workflow
+    question: What steps and status does one of my submitted workflows have?
+  - id: updateWorkflow
+    intent: Update a generation workflow
+    question: How do I change the tags on a workflow I already submitted?
+  - id: patchWorkflow
+    intent: Partially update a workflow
+    question: Can I change just the tags on a workflow without resending the rest?
+  - id: deleteWorkflow
+    intent: Delete a submitted workflow
+    question: Can I delete a workflow I submitted by mistake?
+  phrasing_ops: 6
   slug: civitai-workflows-api
 - description: The Recipes API from Civitai — 1 operation(s) for recipes.
   name: Civitai Recipes API
+  phrasing_intents:
+  - id: InvokePromptEnhancementStepTemplate
+    intent: Analyze and improve a prompt for an AI ecosystem
+    question: Can I get a better version of my text prompt for Stable Diffusion?
+  phrasing_ops: 1
   slug: civitai-recipes-api
 - baseURL: https://civitai.com/api/v1
   baseurl_source: declared
   description: Specific versions of a model with files, hashes, and AIR identifiers.
   name: Civitai Model Versions API
+  phrasing_intents:
+  - id: getModelVersion
+    intent: Get a model version
+    question: How do I fetch the full details of one model version by ID?
+  - id: getModelVersionMini
+    intent: Get a lightweight model version
+    question: Is there a lighter version of a model version record for client tools?
+  - id: getModelVersionByHash
+    intent: Get a model version by hash
+    question: How do I find a model version using its file hash?
+  - id: getModelVersionsByHashes
+    intent: Get several model versions by hash
+    question: Can I fetch the full records of several model versions from their hashes at once?
+  - id: getModelVersionIdsByHashes
+    intent: Get model version IDs by hash
+    question: Can I get only the IDs of model versions from their hashes?
+  phrasing_ops: 5
   slug: civitai-model-versions-api
 arazzos:
 - description: Resolve many file hashes to version ids in bulk, then enrich the first match with model detail.
@@ -714,13 +830,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 59.28
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 73.0
     catalog_earned_first_party: 0.0
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 55.3
     contract_governance: 31.8
@@ -728,7 +844,7 @@ score:
     developer_ergonomics: 65.7
     discoverability: 80.4
     operational_transparency: 28.6
-  previous_composite: 59.2
+  previous_composite: 59.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -745,8 +861,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 28.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -769,10 +885,13 @@ skill_count: 3
 skills:
 - name: civitai-submit-and-retrieve-workflow
   slug: civitai-submit-and-retrieve-workflow
+  url: https://artifacts.apis.io/civitai/skills/civitai-submit-and-retrieve-workflow.md
 - name: civitai-upload-blob
   slug: civitai-upload-blob
+  url: https://artifacts.apis.io/civitai/skills/civitai-upload-blob.md
 - name: civitai-vault-manage
   slug: civitai-vault-manage
+  url: https://artifacts.apis.io/civitai/skills/civitai-vault-manage.md
 slug: civitai
 tags:
 - Artificial Intelligence

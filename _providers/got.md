@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Got is a human-friendly and powerful HTTP request library for Node.js with support for streams, retries, and pagination.
@@ -54,6 +56,26 @@ apis:
   slug: got
 artifact_total: 4
 common:
+- group: other
+  href: https://artifacts.apis.io/got/hosts/got-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/got-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/got/vendors/got-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/got-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/got/packages/got-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/got-packages.yml
+- group: build
+  href: https://artifacts.apis.io/got/packages/got-packages.yml
+  title: ''
+  type: Packages
+  url: packages/got-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/got/plans/got-plans-pricing.yml
   title: ''
@@ -102,8 +124,16 @@ common:
   title: ''
   type: DataLicense
   url: data-license/got-data-license.yml
+coverage:
+  checked: '2026-12-22'
+  detail: Got is a client library, not a software service offering an API.
+  evidence:
+  - status: 200
+    url: https://github.com/sindresorhus/got
+  reason: not-a-software-company
+  state: none
 created: '2026-03-27'
-description: Got is a human-friendly and powerful HTTP request library for Node.js with support for streams, retries, and pagination.
+description: Got is a human‑friendly and powerful HTTP request library for Node.js, offering features such as streaming support, automatic retries, pagination handling, cookie management, and advanced timeout control. It simplifies making HTTP calls with a clean API, works in both CommonJS and ESM environments, and includes built‑in support for proxies, redirects, and request/response hooks, making it suitable for a wide range of applications from simple scripts to complex services.
 finops:
 - has_sources: false
   method: generated
@@ -118,10 +148,10 @@ modified: '2026-04-28'
 name: Got
 nav: Providers
 network: true
-overview: 'Got is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Clients, HTTP Client, and Node.js.
+overview: 'Got is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Clients, HTTP Client, Node.js, HTTP, and Request.
 
 
-  Got''s developer surface includes documentation, GitHub presence, getting-started guide, support, and 7 more developer resources.'
+  Got''s developer surface includes documentation, GitHub presence, getting-started guide, support, and 11 more developer resources.'
 plans:
 - name: Got Plans Pricing
   plan_count: 3
@@ -132,44 +162,46 @@ rate_limits:
   name: Got Rate Limits
   slug: got-rate-limits
 score:
-  band: minimal
-  composite: 10.7
+  band: emerging
+  composite: 13.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -2.76
       facet: regulatory
-      mean: 15.1
+      mean: 18.4
       score: 0.0
       weight: 0.15
-    base: 13.01
+    base: 16.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.74
+    uncapped: 13.44
   coverage:
-    artifact_dirs: 7
-    catalog_earned: 28.0
+    artifact_dirs: 13
+    catalog_earned: 38.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 87.0
+    catalog_gap: 77.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.7
   facets:
     access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 25.6
-    discoverability: 46.4
+    developer_ergonomics: 32.6
+    discoverability: 64.3
     operational_transparency: 11.9
   previous_composite: 10.7
-  provenance: null
+  provenance:
+    conformance: unknown
+    mcp: unknown
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
+    matched_via: tags
+    regime: Education & Research
+    regime_id: education
     score: 0.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -181,4 +213,7 @@ tags:
 - Clients
 - HTTP Client
 - Node.js
+- HTTP
+- Request
+- Library
 ---

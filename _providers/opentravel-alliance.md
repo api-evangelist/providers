@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -66,31 +68,70 @@ apis:
   baseurl_source: spec
   description: The Facilities API from OpenTravel Alliance — 2 operation(s) for facilities.
   name: OpenTravel Alliance Facilities API
+  phrasing_intents:
+  - id: HospitalityFacilitySearch
+    intent: Search hotel and conference facilities
+    question: Which hotels and conference facilities match my search criteria?
+  - id: Get
+    intent: Get a facility by identifier
+    question: How do I look up one facility by its identifier?
+  phrasing_ops: 2
   slug: opentravel-alliance-facilities-api
 - baseURL: http://127.0.0.1/
   baseurl_source: spec
   description: The HospitalityFindHospitalityAvailability API from OpenTravel Alliance — 1 operation(s) for hospitalityfindhospitalityavailability.
   name: OpenTravel Alliance Hospitality Find Hospitality Availability API
+  phrasing_intents:
+  - id: FindHospitalityAvailability
+    intent: Find hotel room availability
+    question: What rooms are available at a hotel for my dates?
+  phrasing_ops: 1
   slug: opentravel-alliance-hospitalityfindhospitalityavailability-api
 - baseURL: http://127.0.0.1/
   baseurl_source: spec
   description: The HospitalityOffers API from OpenTravel Alliance — 1 operation(s) for hospitalityoffers.
   name: OpenTravel Alliance Hospitality Offers API
+  phrasing_intents:
+  - id: FindMultiPropertyOffers
+    intent: Find hotel offers across properties
+    question: How do I find hotel offers across several properties at once?
+  phrasing_ops: 1
   slug: opentravel-alliance-hospitalityoffers-api
 - baseURL: http://127.0.0.1/
   baseurl_source: spec
   description: The HospitalityPropertyOffers API from OpenTravel Alliance — 1 operation(s) for hospitalitypropertyoffers.
   name: OpenTravel Alliance Hospitality Property Offers API
+  phrasing_intents:
+  - id: FindSinglePropertyOffers
+    intent: Find offers for a hotel property
+    question: What room offers are available for a hotel property?
+  phrasing_ops: 1
   slug: opentravel-alliance-hospitalitypropertyoffers-api
 - baseURL: http://127.0.0.1/
   baseurl_source: spec
   description: The HospitalityRetrieveFacilityAvailability API from OpenTravel Alliance — 1 operation(s) for hospitalityretrievefacilityavailability.
   name: OpenTravel Alliance Hospitality Retrieve Facility Availability API
+  phrasing_intents:
+  - id: RetrieveHospitalityAvailability
+    intent: Check hotel facility availability
+    question: Is the hotel facility available for my dates?
+  phrasing_ops: 1
   slug: opentravel-alliance-hospitalityretrievefacilityavailability-api
 - baseURL: http://127.0.0.1/v1_0
   baseurl_source: spec
   description: The HotelDescriptiveContents API from OpenTravel Alliance — 3 operation(s) for hoteldescriptivecontents.
   name: OpenTravel Alliance Hotel Descriptive Contents API
+  phrasing_intents:
+  - id: Get
+    intent: Get hotel descriptive content
+    question: Can I get descriptive content for a single hotel by hotel code?
+  - id: Notification
+    intent: Send a hotel descriptive content notification
+    question: How do I send a descriptive content notification for a hotel?
+  - id: Query
+    intent: Query hotel descriptive content
+    question: Can I query hotel descriptive content with a request body?
+  phrasing_ops: 3
   slug: opentravel-alliance-hoteldescriptivecontents-api
 artifact_total: 42
 asyncapis:
@@ -522,7 +563,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 33.3
@@ -537,7 +578,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 37.4
+  previous_composite: 37.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -554,8 +595,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -574,12 +615,16 @@ skill_count: 4
 skills:
 - name: OpenTravel 2020A facility resource
   slug: opentravel-alliance-facility-resource
+  url: https://artifacts.apis.io/opentravel-alliance/skills/opentravel-alliance-facility-resource.md
 - name: OpenTravel 2018A hospitality facility availability
   slug: opentravel-alliance-hospitality-facility-availability
+  url: https://artifacts.apis.io/opentravel-alliance/skills/opentravel-alliance-hospitality-facility-availability.md
 - name: OpenTravel 2018A hospitality offers
   slug: opentravel-alliance-hospitality-offers
+  url: https://artifacts.apis.io/opentravel-alliance/skills/opentravel-alliance-hospitality-offers.md
 - name: OpenTravel 2020A hotel descriptive content
   slug: opentravel-alliance-hotel-descriptive-content
+  url: https://artifacts.apis.io/opentravel-alliance/skills/opentravel-alliance-hotel-descriptive-content.md
 slug: opentravel-alliance
 tags:
 - Travel

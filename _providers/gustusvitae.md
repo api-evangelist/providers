@@ -15,7 +15,7 @@ agent_readiness:
     agent_card: false
     agent_skills: false
     agentic_access: false
-    agentic_commerce: false
+    agentic_commerce: platform
     auth_clarity: false
     cli: na
     consent_identity: false
@@ -37,28 +37,48 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-12-20'
+  score: 4.4
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: agent
+  href: https://artifacts.apis.io/gustusvitae/llms/gustusvitae-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/gustusvitae-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/gustusvitae/well-known/gustusvitae-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/gustusvitae-well-known.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.gustusvitae.com/blogs/news
+- group: start
+  title: ''
+  type: Login
+  url: https://www.gustusvitae.com/account/login
 - group: other
   href: https://artifacts.apis.io/gustusvitae/hosts/gustusvitae-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/gustusvitae-hosts.yml
 - group: other
   href: https://artifacts.apis.io/gustusvitae/vendors/gustusvitae-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/gustusvitae-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/gustusvitae/security/gustusvitae-domain-security.yml
@@ -68,27 +88,28 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/gustusvitae
+  url: https://www.gustusvitae.com
 coverage:
-  checked: '2026-12-03'
-  detail: The provider is an e‑commerce retailer of seasonings with no public API surface.
+  checked: '2026-12-23'
+  detail: Gustusvitae runs on Shopify and only exposes Shopify‑hosted GraphQL, not a provider‑owned API
   evidence:
   - status: 200
-    url: https://www.gustusvitae.com
+    url: https://gustusvitae.com/api/graphql
   reason: not-a-software-company
   state: none
 created: '2026-12-02'
-description: 'Gustusvitae is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Gustus Vitae is a California‑based gourmet seasonings company offering small‑batch infused sea salts, flavored cane sugars, and spice blends. Their products are hand‑packed, featured on Oprah’s Favorite Things 2024, and ship free across the US. The brand focuses on high‑quality, natural ingredients and provides a range of culinary enhancements for home cooks and chefs alike.
+image: https://cdn.shopify.com/s/files/1/0251/1224/8368/files/Final_No_Layers.jpg?height=628&pad_color=fff&v=1613732074&width=1200
 layout: provider
 modified: '2026-12-02'
-name: Gustusvitae
+name: Gustus Vitae
 nav: Providers
 network: true
-overview: Gustusvitae is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: Gustus Vitae is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Gourmet, Seasonings, E-Commerce, and Food.
 random_paper: 20
 score:
   band: minimal
-  composite: 0.7
+  composite: 5.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -97,23 +118,23 @@ score:
       mean: 15.1
       score: 2.2
       weight: 0.15
-    base: 2.68
+    base: 7.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.75
+    uncapped: 5.9
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 15.0
+    artifact_dirs: 9
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 5.2
   facets:
-    access_clarity: 0.0
+    access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
+    discoverability: 57.1
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -121,19 +142,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 0.4
-  provenance: null
+  previous_composite: 0.7
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 2.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -141,11 +161,15 @@ score:
 screenshot: https://apis.io/screenshots/gustusvitae/gustusvitae-2026-12-08T213624.png
 security:
 - kind: domain-security
-  name: Gustusvitae Domain Security
+  name: Gustus Vitae Domain Security
   slug: gustusvitae-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: gustusvitae
 tags:
 - Company
-website: https://equityzen.com/company/gustusvitae
+- Gourmet
+- Seasonings
+- E-Commerce
+- Food
+website: https://www.gustusvitae.com
 ---

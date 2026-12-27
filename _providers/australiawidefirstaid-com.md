@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 40.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Read‑only JSON API for AI agents to find first aid courses, venues, sessions and FAQs. No authentication required.
@@ -266,8 +268,8 @@ score:
     regime: Health
     regime_id: health
     score: 10.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -287,16 +289,22 @@ skill_count: 6
 skills:
 - name: get-course-details
   slug: australiawidefirstaid-com-get-course-details
+  url: https://artifacts.apis.io/australiawidefirstaid-com/skills/australiawidefirstaid-com-get-course-details.md
 - name: get-faqs
   slug: australiawidefirstaid-com-get-faqs
+  url: https://artifacts.apis.io/australiawidefirstaid-com/skills/australiawidefirstaid-com-get-faqs.md
 - name: list-courses
   slug: australiawidefirstaid-com-list-courses
+  url: https://artifacts.apis.io/australiawidefirstaid-com/skills/australiawidefirstaid-com-list-courses.md
 - name: list-locations
   slug: australiawidefirstaid-com-list-locations
+  url: https://artifacts.apis.io/australiawidefirstaid-com/skills/australiawidefirstaid-com-list-locations.md
 - name: search-nearby-sessions
   slug: australiawidefirstaid-com-search-nearby-sessions
+  url: https://artifacts.apis.io/australiawidefirstaid-com/skills/australiawidefirstaid-com-search-nearby-sessions.md
 - name: search-sessions
   slug: australiawidefirstaid-com-search-sessions
+  url: https://artifacts.apis.io/australiawidefirstaid-com/skills/australiawidefirstaid-com-search-sessions.md
 slug: australiawidefirstaid-com
 tags:
 - Company

@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: served
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 123
   human_in_the_loop: 1
@@ -75,26 +77,69 @@ apis:
   baseurl_source: declared
   description: The AvailableProjects API from Google Firebase — 1 operation(s) for availableprojects.
   name: Google Firebase Available Projects API
+  phrasing_intents:
+  - id: firebase.availableProjects.list
+    intent: List projects eligible for Firebase
+    question: Which Google Cloud projects can I add Firebase resources to?
+  phrasing_ops: 1
   slug: google-firebase-availableprojects-api
 - baseURL: https://firebaseappcheck.googleapis.com
   baseurl_source: declared
   description: The Jwks API from Google Firebase — 1 operation(s) for jwks.
   name: Google Firebase Jwks API
+  phrasing_intents:
+  - id: firebaseappcheck.jwks.get
+    intent: Get the public keys for App Check tokens
+    question: Where do I get the public keys to verify App Check tokens?
+  phrasing_ops: 1
   slug: google-firebase-jwks-api
 - baseURL: https://firebaseappdistribution.googleapis.com
   baseurl_source: declared
   description: The Media API from Google Firebase — 1 operation(s) for media.
   name: Google Firebase Media API
+  phrasing_intents:
+  - id: firebaseappdistribution.media.upload
+    intent: Upload an app binary for distribution
+    question: How do I upload a new app binary to Firebase App Distribution?
+  phrasing_ops: 1
   slug: google-firebase-media-api
 - baseURL: https://firebaseappcheck.googleapis.com
   baseurl_source: declared
   description: The OauthClients API from Google Firebase — 4 operation(s) for oauthclients.
   name: Google Firebase OAUTH Clients API
+  phrasing_intents:
+  - id: firebaseappcheck.oauthClients.generateAppAttestChallenge
+    intent: Generate an App Attest challenge
+    question: How do I get a one-time challenge for an App Attest attestation?
+  - id: firebaseappcheck.oauthClients.exchangeAppAttestAssertion
+    intent: Exchange an App Attest assertion for a token
+    question: How does a client exchange an App Attest assertion for an AppCheckToken?
+  - id: firebaseappcheck.oauthClients.exchangeDebugToken
+    intent: Exchange a debug token for a token
+    question: How do I validate a debug token secret to get an AppCheckToken?
+  - id: firebaseappcheck.oauthClients.exchangeAppAttestAttestation
+    intent: Exchange an App Attest attestation for a token
+    question: How does a client exchange an App Attest attestation for an AppCheckToken?
+  phrasing_ops: 4
   slug: google-firebase-oauthclients-api
 - baseURL: https://firebase.googleapis.com
   baseurl_source: declared
   description: The Operations API from Google Firebase — 4 operation(s) for operations.
   name: Google Firebase Operations API
+  phrasing_intents:
+  - id: firebase.operations.get
+    intent: Get a long-running operation
+    question: How do I check the result of a long-running Firebase operation?
+  - id: firebasehosting.operations.cancel
+    intent: Cancel a long-running Hosting operation
+    question: Can I cancel a long-running Firebase Hosting operation?
+  - id: firebasehosting.operations.list
+    intent: List long-running operations
+    question: Which long-running operations have I started?
+  - id: firebasehosting.operations.delete
+    intent: Delete a long-running operation
+    question: Can I delete a long-running operation I'm no longer interested in?
+  phrasing_ops: 4
   slug: google-firebase-operations-api
 - baseURL: https://fcm.googleapis.com
   baseurl_source: declared
@@ -653,13 +698,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 66.85
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
@@ -667,7 +712,7 @@ score:
     developer_ergonomics: 67.0
     discoverability: 76.7
     operational_transparency: 57.1
-  previous_composite: 66.7
+  previous_composite: 66.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -683,8 +728,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

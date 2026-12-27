@@ -1,14 +1,15 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   gated: none
   gated_source:
   - onboarding
-  label: Open access
+  label: Paid · Open access
   onboarding: open
-  pricing: unknown
+  pricing: paid
   public: true
   source:
+  - plans
   - authentication
   - security
   trial: false
@@ -18,9 +19,9 @@ agent_readiness:
   dimensions:
     agent_card: false
     agent_skills: documented
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: false
     cli: na
     consent_identity: false
     delegated_identity: false
@@ -41,16 +42,25 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-12-20'
+  score: 25.6
+  scored_at: '2026-12-26'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: Ontario Energy Board Agentic Access
+  operation_count: 38
+  slug: ontario-energy-board-agentic-access
+  summary_line: 38 operations
 api_count: 2
 apis:
 - baseURL: https://www.oeb.ca
@@ -114,7 +124,7 @@ apis:
   description: The machine-readable query vocabulary the RDS search form itself loads.
   name: Ontario Energy Board Search Metadata API
   slug: ontario-energy-board-search-metadata-api
-artifact_total: 24
+artifact_total: 27
 collections:
 - collection_type: open
   name: OEB Open Data
@@ -124,9 +134,48 @@ collections:
   slug: open-ontario-energy-board-rds
 common:
 - group: other
+  href: https://artifacts.apis.io/ontario-energy-board/vendors/ontario-energy-board-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/ontario-energy-board-vendors.yml
+- group: agent
+  href: https://artifacts.apis.io/ontario-energy-board/agentic-access/ontario-energy-board-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/ontario-energy-board-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/ontario-energy-board/plans/ontario-energy-board-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/ontario-energy-board-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/ontario-energy-board/rules/ontario-energy-board-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ontario-energy-board-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ontario-energy-board/json-ld/ontario-energy-board-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ontario-energy-board-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ontario-energy-board/vocabulary/ontario-energy-board-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ontario-energy-board-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/ontario-energy-board/hosts/ontario-energy-board-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/ontario-energy-board-hosts.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.ontario.ca/frontend/overview/quick-start-guide
+- group: other
   href: https://artifacts.apis.io/ontario-energy-board/capabilities/ontario-energy-board-capability-edges.yml
   title: Ontario Energy Board Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/ontario-energy-board-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/ontario-energy-board/overlays/ontario-energy-board-open-data-overlay.yaml
@@ -215,11 +264,6 @@ common:
   title: ''
   type: Reference
   url: https://www.oeb.ca/about-oeb/mission-and-mandate
-- group: auth
-  href: https://artifacts.apis.io/ontario-energy-board/authentication/ontario-energy-board-authentication.yml
-  title: ''
-  type: Authentication
-  url: authentication/ontario-energy-board-authentication.yml
 - group: design
   href: https://artifacts.apis.io/ontario-energy-board/conventions/ontario-energy-board-conventions.yml
   title: ''
@@ -260,11 +304,6 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
-- group: agent
-  href: https://artifacts.apis.io/ontario-energy-board/llms/ontario-energy-board-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/ontario-energy-board-llms.txt
 - group: commercial
   title: ''
   type: PrivacyPolicy
@@ -282,6 +321,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/ontario-energy-board-privacy-policy.yml
+coverage:
+  checked: '2026-12-23'
+  detail: Provider offers open data pages but no machine‑readable API contract was found.
+  evidence:
+  - status: 200
+    url: https://www.oeb.ca/open-data
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-27'
 description: The Ontario Energy Board (OEB) is the independent regulator of Ontario's electricity and natural gas sectors, licensing and rate-regulating roughly 60 electricity distributors, the province's transmitters, storage and generation licensees, unit sub-meter providers, energy retailers and gas marketers, and Enbridge Gas. It sits above the wires-and-pipes layer of Canada's largest provincial energy market — it does not own assets, does not run the wholesale market (that is IESO) and holds no customer meter data — so everything it publishes is regulatory, rate and utility-performance data rather than consumption data. Its API posture is the sharpest consumer-versus-market split this series has recorded in Canada. On market data it is genuinely open — an Open Data programme launched September 2022 under Ontario's Digital and Data Directive publishes 40 datasets - 198 individual files, verified by crawl on 2026-07-27; the programme's own earlier count was 18 - as anonymous, key-free
   XML, XLSX and GIS files under the Open Government Licence – Ontario, covering every open application before the Board (updated daily), current electricity and natural gas rates, distributor service-territory boundaries, the distributor performance scorecard, consumer complaints, and thirteen Reporting and Record-keeping Requirements (RRR) filings series going back to 2015. On consumer data it publishes nothing at all, because it holds nothing — it is instead the supervisor of the consumer-data mandate. Ontario is the only Canadian jurisdiction with a compulsory energy-data-sharing rule — O. Reg. 633/21 (Energy Data) under the Electricity Act, 1998 required rate-regulated electricity and natural gas utilities to implement Green Button Download My Data and Connect My Data to NAESB REQ.21 ESPI v3.3 by 1 November 2023 — and the OEB is the body that ran the consultation (EB-2021-0183), amended the Retail Settlement Code, collected quarterly progress reports and publishes the implementation
@@ -301,6 +348,11 @@ json_schemas:
 - name: OEB RDS record search response
   property_count: 11
   slug: ontario-energy-board-rds-record-search-response
+jsonld:
+- class_count: 6
+  name: Ontario Energy Board Context
+  property_count: 30
+  slug: ontario-energy-board-context
 layout: provider
 modified: '2026-07-27'
 name: Ontario Energy Board
@@ -309,51 +361,55 @@ network: true
 overview: 'Ontario Energy Board publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Applications before the OEB API, Current Electricity Rates (General Service < 50 kW Rate Class) API, Current Electricity Rates (Residential Rate Class) API, and 9 more. Tagged areas include Energy, Canada, Ontario, Utilities, and Electricity.
 
 
-  The Ontario Energy Board catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Ontario Energy Board catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Ontario Energy Board''s developer surface includes documentation, developer portal, support, engineering blog, authentication, changelog, and 29 more developer resources.'
+  Ontario Energy Board''s developer surface includes getting-started guide, documentation, developer portal, support, engineering blog, changelog, and 35 more developer resources.'
+plans:
+- name: Ontario Energy Board Plans Pricing
+  plan_count: 1
+  slug: ontario-energy-board-plans-pricing
 random_paper: 24
 rules:
 - authorship: generated
-  effective_rule_count: 99
+  effective_rule_count: 100
   extends:
   - spectral:oas
   name: Ontario Energy Board API Rules
-  rule_count: 58
+  rule_count: 59
   severity_counts:
-    error: 50
+    error: 51
     hint: 0
     info: 4
     warn: 4
   slug: ontario-energy-board-rules
 score:
   band: developing
-  composite: 44.7
+  composite: 44.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.2
+      contribution: -0.51
       facet: regulatory
       mean: 13.2
-      score: 14.5
+      score: 9.8
       weight: 0.15
-    base: 44.5
+    base: 44.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.69
+    uncapped: 44.41
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 46.9
-    catalog_earned_first_party: 5.0
-    catalog_gap: 53.1
-    catalog_max: 100.0
+    artifact_dirs: 38
+    catalog_earned: 65.9
+    catalog_earned_first_party: 13.0
+    catalog_gap: 49.1
+    catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.7
+  delta: -0.3
   facets:
-    access_clarity: 26.1
+    access_clarity: 29.8
     contract_governance: 47.0
-    contract_quality: 58.2
-    developer_ergonomics: 57.6
+    contract_quality: 66.3
+    developer_ergonomics: 45.9
     discoverability: 57.1
     operational_transparency: 14.3
   jurisdiction:
@@ -363,8 +419,9 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 45.4
+  previous_composite: 44.7
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
@@ -378,9 +435,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 14.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 9.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -400,10 +457,13 @@ skill_count: 3
 skills:
 - name: ontario-energy-board-pull-open-data
   slug: ontario-energy-board-pull-open-data
+  url: https://artifacts.apis.io/ontario-energy-board/skills/ontario-energy-board-pull-open-data.md
 - name: ontario-energy-board-track-case-filings
   slug: ontario-energy-board-track-case-filings
+  url: https://artifacts.apis.io/ontario-energy-board/skills/ontario-energy-board-track-case-filings.md
 - name: ontario-energy-board-verify-green-button-mandate
   slug: ontario-energy-board-verify-green-button-mandate
+  url: https://artifacts.apis.io/ontario-energy-board/skills/ontario-energy-board-verify-green-button-mandate.md
 slug: ontario-energy-board
 tags:
 - Energy

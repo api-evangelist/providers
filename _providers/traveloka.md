@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: OpenTravel (OTA) 2017B XML connectivity API for channel managers, property-management systems and hotel technology partners. Traveloka hosts the ARI (availability, rates, inventory) and content push e
@@ -59,71 +61,162 @@ apis:
   baseurl_source: declared
   description: The 1.1 Content - Hotel & Room API from Traveloka — 2 operation(s) for 1.1 content - hotel & room.
   name: Traveloka 1.1 Content - Hotel & Room API
+  phrasing_intents:
+  - id: hotelOperation
+    intent: Import hotel and room data (v1)
+    question: How do I push hotel and room data into Traveloka using the older v1 endpoint?
+  - id: hotelOperationV2
+    intent: Import hotel and room data (v1.1)
+    question: How do I import hotel and room data with the v1.1 Content API?
+  phrasing_ops: 2
   slug: traveloka-1-1-content-hotel-room-api
 - baseURL: https://api.travelokapartnersnetwork.com/v2/
   baseurl_source: declared
   description: The 2.1 Search - HotelList API from Traveloka — 1 operation(s) for 2.1 search - hotellist.
   name: Traveloka 2.1 Search - HotelList API
+  phrasing_intents:
+  - id: hotelList
+    intent: Search hotels by provider hotel IDs
+    question: How do I search for a batch of hotels by their provider IDs?
+  phrasing_ops: 1
   slug: traveloka-2-1-search-hotellist-api
 - baseURL: https://api.travelokapartnersnetwork.com/v2/
   baseurl_source: declared
   description: The 2.2 Search - RoomList API from Traveloka — 1 operation(s) for 2.2 search - roomlist.
   name: Traveloka 2.2 Search - RoomList API
+  phrasing_intents:
+  - id: roomList
+    intent: Search a hotel's rooms
+    question: What rooms are available at a hotel for my dates?
+  phrasing_ops: 1
   slug: traveloka-2-2-search-roomlist-api
 - baseURL: https://api.travelokapartnersnetwork.com/v2/
   baseurl_source: declared
   description: The 2.3 Search - BulkRoomList API from Traveloka — 1 operation(s) for 2.3 search - bulkroomlist.
   name: Traveloka 2.3 Search - BulkRoomList API
+  phrasing_intents:
+  - id: bulkRoomList
+    intent: Bulk search rooms across hotels
+    question: How do I search for the cheapest room across several hotels at once?
+  phrasing_ops: 1
   slug: traveloka-2-3-search-bulkroomlist-api
 - baseURL: https://api.travelokapartnersnetwork.com/v2/
   baseurl_source: declared
   description: The 3.1 Booking - Book API from Traveloka — 1 operation(s) for 3.1 booking - book.
   name: Traveloka 3.1 Booking - Book API
+  phrasing_intents:
+  - id: book
+    intent: Book a hotel room for a guest
+    question: How do I book a hotel room for a group of guests?
+  phrasing_ops: 1
   slug: traveloka-3-1-booking-book-api
 - baseURL: https://api.travelokapartnersnetwork.com/v2/
   baseurl_source: declared
   description: The 3.2 Booking - IssueCheck API from Traveloka — 1 operation(s) for 3.2 booking - issuecheck.
   name: Traveloka 3.2 Booking - IssueCheck API
+  phrasing_intents:
+  - id: issueCheck
+    intent: Check the status of an issued booking
+    question: Has my booking been issued yet?
+  phrasing_ops: 1
   slug: traveloka-3-2-booking-issuecheck-api
 - baseURL: https://api.travelokapartnersnetwork.com/v2/
   baseurl_source: declared
   description: The 3.3 Booking - Issue API from Traveloka — 1 operation(s) for 3.3 booking - issue.
   name: Traveloka 3.3 Booking - Issue API
+  phrasing_intents:
+  - id: issue
+    intent: Issue a hotel booking
+    question: How do I issue a hotel booking from a request?
+  phrasing_ops: 1
   slug: traveloka-3-3-booking-issue-api
 - baseURL: https://api.travelokapartnersnetwork.com/v2/
   baseurl_source: declared
   description: The 3.4 Booking - BookingSummary API from Traveloka — 1 operation(s) for 3.4 booking - bookingsummary.
   name: Traveloka 3.4 Booking - BookingSummary API
+  phrasing_intents:
+  - id: bookingSummary
+    intent: Get a booking summary
+    question: Can I get a summary of a booking by its issuance ID?
+  phrasing_ops: 1
   slug: traveloka-3-4-booking-bookingsummary-api
 - baseURL: https://api.travelokapartnersnetwork.com/v2/
   baseurl_source: declared
   description: The 3.5 Booking - Cancel API from Traveloka — 1 operation(s) for 3.5 booking - cancel.
   name: Traveloka 3.5 Booking - Cancel API
+  phrasing_intents:
+  - id: cancel
+    intent: Cancel a hotel booking
+    question: How do I cancel a hotel booking through the API?
+  phrasing_ops: 1
   slug: traveloka-3-5-booking-cancel-api
 - baseURL: https://api.travelokapartnersnetwork.com/v2/
   baseurl_source: declared
   description: The Authorization API from Traveloka — 1 operation(s) for authorization.
   name: Traveloka Authorization API
+  phrasing_intents:
+  - id: GenerateToken
+    intent: Get an access token for the API
+    question: How do I get an access token to call the Traveloka API?
+  phrasing_ops: 1
   slug: traveloka-authorization-api
 - baseURL: https://api.travelokapartnersnetwork.com/v2/
   baseurl_source: declared
   description: The Booking API from Traveloka — 4 operation(s) for booking.
   name: Traveloka Booking API
+  phrasing_intents:
+  - id: postBookingsBookingCreate
+    intent: Create a booking
+    question: How do I book a room at a partner property?
+  - id: getBookings
+    intent: List bookings
+    question: Which bookings were made in a date range?
+  - id: getBookingsDetail
+    intent: Get a booking
+    question: What are the details of a booking?
+  - id: postBookingsCancellationSubmit
+    intent: Submit a booking cancellation
+    question: How do I cancel a booking?
+  phrasing_ops: 4
   slug: traveloka-booking-api
 - baseURL: https://api.travelokapartnersnetwork.com/v2/
   baseurl_source: declared
   description: The Content API from Traveloka — 2 operation(s) for content.
   name: Traveloka Content API
+  phrasing_intents:
+  - id: getPropertiesContentHotel
+    intent: Get hotel content
+    question: How do I get the content of a set of hotels in a country?
+  - id: getPropertiesContentRoom
+    intent: Get room content
+    question: How do I get room details for a property?
+  phrasing_ops: 2
   slug: traveloka-content-api
 - baseURL: https://api.travelokapartnersnetwork.com/v2/
   baseurl_source: declared
   description: This API is optional and intended for partners who do not have their own master data.
   name: Traveloka Discovery (Optional) API
+  phrasing_intents:
+  - id: getDiscoveryGetGeo
+    intent: Discover a place by coordinates or name
+    question: What city or country is at a given latitude and longitude?
+  - id: postDiscoveryGetRates
+    intent: Find hotels in a place
+    question: Which hotels are available in a city for a given check-in and check-out?
+  phrasing_ops: 2
   slug: traveloka-discovery-optional-api
 - baseURL: https://api.travelokapartnersnetwork.com/v2/
   baseurl_source: declared
   description: The Rate API from Traveloka — 2 operation(s) for rate.
   name: Traveloka Rate API
+  phrasing_intents:
+  - id: getProperties:getRates
+    intent: Get cached rates for several properties
+    question: Can I get cached rates for a batch of properties for a date range?
+  - id: postPropertiesCheckRate
+    intent: Get a dynamic price quote for a room
+    question: Can I get an instant quote for a specific room before booking?
+  phrasing_ops: 2
   slug: traveloka-rate-api
 artifact_total: 37
 asyncapis:
@@ -402,7 +495,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 18.2
@@ -417,7 +510,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 51.8
+  previous_composite: 52.0
   provenance:
     conformance: derived
     contracts:
@@ -433,8 +526,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -457,8 +550,10 @@ skill_count: 2
 skills:
 - name: traveloka-booking-cancellation
   slug: traveloka-booking-cancellation
+  url: https://artifacts.apis.io/traveloka/skills/traveloka-booking-cancellation.md
 - name: traveloka-search-to-booking
   slug: traveloka-search-to-booking
+  url: https://artifacts.apis.io/traveloka/skills/traveloka-search-to-booking.md
 slug: traveloka
 tags:
 - Travel

@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -62,106 +64,307 @@ apis:
   baseurl_source: contract
   description: To view and maintain Agent Definitions with the Agent System of Record.
   name: Workday Payroll Agent Definition API
+  phrasing_intents:
+  - id: getAgentDefinition
+    intent: Get an agent definition with its skills and tools
+    question: What skills and tools does my Workday agent definition include?
+  - id: postAgentDefinition
+    intent: Create or update an agent definition
+    question: How do I register an agent with Workday that can call specific APIs?
+  phrasing_ops: 2
   slug: workday-payroll-agentdefinition-api
 - baseURL: https://api.workday.com/payroll/v1
   baseurl_source: declared
   description: Manage deduction codes and worker deductions
   name: Workday Payroll Deductions API
+  phrasing_intents:
+  - id: listWorkerDeductions
+    intent: List a worker's payroll deductions
+    question: What benefits, retirement and garnishment deductions does a worker have?
+  - id: listDeductionCodes
+    intent: List payroll deduction codes
+    question: Which deduction codes are configured for payroll deductions?
+  phrasing_ops: 2
   slug: workday-payroll-deductions-api
 - baseURL: https://api.workday.com/payroll/v1
   baseurl_source: declared
   description: Manage earning codes and worker earnings
   name: Workday Payroll Earnings API
+  phrasing_intents:
+  - id: listWorkerEarnings
+    intent: List a worker's earnings
+    question: What regular pay, overtime and bonuses has a worker earned?
+  - id: listEarningCodes
+    intent: List earning codes
+    question: Which earning codes define regular pay, overtime and bonuses?
+  phrasing_ops: 2
   slug: workday-payroll-earnings-api
 - baseURL: https://api.workday.com/payroll-input/v1
   baseurl_source: contract
   description: Manage batch submissions of payroll input data
   name: Workday Payroll Input Batches API
+  phrasing_intents:
+  - id: listInputBatches
+    intent: List payroll input batches
+    question: Which payroll input batches have been submitted and what is their status?
+  - id: createInputBatch
+    intent: Submit a payroll input batch
+    question: How do I submit a batch of earnings and deductions for payroll processing?
+  - id: getInputBatch
+    intent: Check a payroll input batch
+    question: Has my payroll input batch been processed yet?
+  phrasing_ops: 3
   slug: workday-payroll-input-batches-api
 - baseURL: https://api.workday.com/payroll-input/v1
   baseurl_source: contract
   description: Submit and manage one-time payment requests
   name: Workday Payroll One-Time Payments API
+  phrasing_intents:
+  - id: listOneTimePayments
+    intent: List one-time payments
+    question: Which one-time payments have I submitted?
+  - id: createOneTimePayment
+    intent: Submit a one-time payment
+    question: How do I pay a worker a bonus or relocation allowance?
+  - id: getOneTimePayment
+    intent: Get a one-time payment
+    question: What are the details of a one-time payment I submitted?
+  - id: updateOneTimePayment
+    intent: Update a pending one-time payment
+    question: Can I change the amount of a one-time payment I already submitted?
+  - id: deleteOneTimePayment
+    intent: Delete a pending one-time payment
+    question: Can I cancel a one-time payment before it's processed?
+  phrasing_ops: 5
   slug: workday-payroll-one-time-payments-api
 - baseURL: https://api.workday.com/payroll/v1
   baseurl_source: declared
   description: Configure and manage pay groups for organizing payroll
   name: Workday Payroll Pay Groups API
+  phrasing_intents:
+  - id: listPayGroups
+    intent: List payroll pay groups
+    question: Which pay groups are configured for payroll processing?
+  - id: getPayGroup
+    intent: Get a payroll pay group
+    question: What are the settings of one pay group?
+  - id: listPayGroupWorkers
+    intent: List workers in a pay group
+    question: Which employees are assigned to a pay group?
+  phrasing_ops: 3
   slug: workday-payroll-pay-groups-api
 - baseURL: https://api.workday.com/payroll/v1
   baseurl_source: declared
   description: Manage payroll processing runs and their lifecycle
   name: Workday Payroll Pay Runs API
+  phrasing_intents:
+  - id: listPayRuns
+    intent: List payroll runs
+    question: Which payroll runs have been processed for a pay group?
+  - id: createPayRun
+    intent: Start a payroll run
+    question: How do I kick off a new payroll run for a pay group?
+  - id: getPayRun
+    intent: Get a payroll run
+    question: What are the details of a specific payroll run?
+  - id: updatePayRun
+    intent: Update a payroll run
+    question: Can I change the payment date of a payroll run?
+  - id: completePayRun
+    intent: Complete a payroll run
+    question: How do I finalize a payroll run so payments go out?
+  phrasing_ops: 5
   slug: workday-payroll-pay-runs-api
 - baseURL: https://api.workday.com/payroll-results/v1
   baseurl_source: contract
   description: Manage worker payment election and distribution details
   name: Workday Payroll Payment Elections API
+  phrasing_intents:
+  - id: listWorkerPaymentElections
+    intent: List a worker's payment elections
+    question: Which direct deposit accounts and distribution amounts has a worker elected?
+  phrasing_ops: 1
   slug: workday-payroll-payment-elections-api
 - baseURL: https://api.workday.com/payroll-results/v1
   baseurl_source: contract
   description: Retrieve payment processing results and details
   name: Workday Payroll Payment Results API
+  phrasing_intents:
+  - id: listPayRunPayments
+    intent: List payments from a pay run
+    question: Which direct deposits and checks did a completed pay run generate?
+  - id: getPayment
+    intent: Get a payment transaction
+    question: What amount and settlement status does a specific payment have?
+  phrasing_ops: 2
   slug: workday-payroll-payment-results-api
 - baseURL: https://api.workday.com/payroll-input/v1
   baseurl_source: contract
   description: Create and manage payroll adjustments and corrections
   name: Workday Payroll Adjustments API
+  phrasing_intents:
+  - id: listPayrollAdjustments
+    intent: List payroll adjustments
+    question: Which corrections have been made to our payroll data?
+  - id: createPayrollAdjustment
+    intent: Correct or reverse payroll data
+    question: How do I correct a mistake in a worker's pay run?
+  - id: getPayrollAdjustment
+    intent: Get a payroll adjustment
+    question: What are the details of a specific payroll adjustment?
+  phrasing_ops: 3
   slug: workday-payroll-payroll-adjustments-api
 - baseURL: https://api.workday.com/payroll/v1
   baseurl_source: declared
   description: Trigger and monitor payroll calculation processes
   name: Workday Payroll Calculations API
+  phrasing_intents:
+  - id: calculatePayRun
+    intent: Calculate a pay run
+    question: How do I process earnings, deductions and taxes for a pay run?
+  phrasing_ops: 1
   slug: workday-payroll-payroll-calculations-api
 - baseURL: https://api.workday.com/payroll-results/v1
   baseurl_source: contract
   description: Access aggregated payroll result summaries
   name: Workday Payroll Summaries API
+  phrasing_intents:
+  - id: getPayRunResults
+    intent: Get totals for a completed pay run
+    question: What were the total earnings, deductions and taxes for a completed pay run?
+  - id: listPayRunWorkerResults
+    intent: List each worker's pay results for a pay run
+    question: How do I see gross, deductions and net pay for every worker in a completed pay run?
+  - id: getPayRunWorkerResult
+    intent: Get one worker's pay results for a pay run
+    question: What were the gross, deductions and net pay for a specific worker in a completed pay run?
+  phrasing_ops: 3
   slug: workday-payroll-payroll-summaries-api
 - baseURL: https://api.workday.com/payroll-results/v1
   baseurl_source: contract
   description: Access worker payslip and pay statement data
   name: Workday Payroll Payslips API
+  phrasing_intents:
+  - id: listWorkerPayslips
+    intent: List a worker's payslips
+    question: What earnings and deductions are on a worker's payslips?
+  - id: getWorkerPayslip
+    intent: Get a worker's payslip
+    question: How do I see the net pay and taxes on one payslip?
+  phrasing_ops: 2
   slug: workday-payroll-payslips-api
 - baseURL: https://api.workday.com/payroll-input/v1
   baseurl_source: contract
   description: Submit supplemental earnings such as bonuses and commissions
   name: Workday Payroll Supplemental Earnings API
+  phrasing_intents:
+  - id: listSupplementalEarnings
+    intent: List supplemental earnings
+    question: Which bonuses and commissions have been submitted as supplemental earnings?
+  - id: createSupplementalEarning
+    intent: Submit a supplemental earning
+    question: How do I add a bonus to a worker's next payroll run?
+  - id: getSupplementalEarning
+    intent: Get a supplemental earning
+    question: What are the details of a specific supplemental earning?
+  - id: deleteSupplementalEarning
+    intent: Delete a pending supplemental earning
+    question: Can I remove a supplemental earning before it's processed?
+  phrasing_ops: 4
   slug: workday-payroll-supplemental-earnings-api
 - baseURL: https://api.workday.com/tax/v1
   baseurl_source: contract
   description: View and manage tax calculation results
   name: Workday Payroll Tax Calculations API
+  phrasing_intents:
+  - id: listPayRunTaxResults
+    intent: List tax results for a pay run
+    question: What taxes were calculated for a completed pay run?
+  - id: getWorkerTaxSummary
+    intent: Get a worker's year-to-date tax summary
+    question: How much has a worker had withheld in taxes so far this year?
+  phrasing_ops: 2
   slug: workday-payroll-tax-calculations-api
 - baseURL: https://api.workday.com/tax/v1
   baseurl_source: contract
   description: Access and manage worker tax elections (W-4, state forms)
   name: Workday Payroll Tax Elections API
+  phrasing_intents:
+  - id: listWorkerTaxElections
+    intent: List a worker's tax elections
+    question: What federal and state W-4 elections does a worker have on file?
+  - id: createWorkerTaxElection
+    intent: Submit a worker's tax election
+    question: How do I submit a new W-4 or state withholding form for an employee?
+  - id: getWorkerTaxElection
+    intent: Get one worker tax election
+    question: What does a specific tax election for an employee contain?
+  phrasing_ops: 3
   slug: workday-payroll-tax-elections-api
 - baseURL: https://api.workday.com/tax/v1
   baseurl_source: contract
   description: Access tax filing data and compliance reports
   name: Workday Payroll Tax Filing API
+  phrasing_intents:
+  - id: listTaxFilings
+    intent: List tax filings
+    question: Which quarterly and annual tax filings exist for a year?
+  - id: getTaxFiling
+    intent: Get a tax filing
+    question: What are the details of a specific tax filing?
+  phrasing_ops: 2
   slug: workday-payroll-tax-filing-api
 - baseURL: https://api.workday.com/tax/v1
   baseurl_source: contract
   description: Retrieve tax jurisdiction and authority information
   name: Workday Payroll Tax Jurisdictions API
+  phrasing_intents:
+  - id: listTaxJurisdictions
+    intent: List payroll tax jurisdictions
+    question: Which federal, state and local tax jurisdictions are configured for payroll?
+  - id: getTaxJurisdiction
+    intent: Get a payroll tax jurisdiction
+    question: What tax types and rates apply in a specific jurisdiction?
+  phrasing_ops: 2
   slug: workday-payroll-tax-jurisdictions-api
 - baseURL: https://api.workday.com/tax/v1
   baseurl_source: contract
   description: Manage worker tax withholding configurations
   name: Workday Payroll Tax Withholdings API
+  phrasing_intents:
+  - id: listWorkerTaxWithholdings
+    intent: List a worker's tax withholdings
+    question: What federal, state and local tax withholdings are configured for a worker?
+  - id: getWorkerTaxWithholding
+    intent: Get one worker's tax withholding
+    question: What does a specific withholding rule look like for one worker?
+  - id: updateWorkerTaxWithholding
+    intent: Update a worker tax withholding
+    question: How do I change an employee's filing status or allowances?
+  phrasing_ops: 3
   slug: workday-payroll-tax-withholdings-api
 - baseURL: https://api.workday.com/payroll-input/v1
   baseurl_source: contract
   description: Submit time off and leave inputs for payroll processing
   name: Workday Payroll Time Off Inputs API
+  phrasing_intents:
+  - id: listWorkerTimeOffInputs
+    intent: List a worker's time off inputs
+    question: Which time off inputs have been recorded for a worker?
+  - id: createWorkerTimeOffInput
+    intent: Submit a time off input for payroll
+    question: How do I record a vacation day for a worker so it shows up in payroll?
+  phrasing_ops: 2
   slug: workday-payroll-time-off-inputs-api
 - baseURL: https://api.workday.com/payroll/v1
   baseurl_source: declared
   description: Access worker payroll data and compensation details
   name: Workday Payroll Workers API
+  phrasing_intents:
+  - id: getWorkerPayrollDetails
+    intent: Get a worker's payroll details
+    question: Which pay group and payment method is assigned to a worker?
+  phrasing_ops: 1
   slug: workday-payroll-workers-api
 artifact_total: 324
 collections:
@@ -1241,7 +1444,7 @@ score:
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 36.2
     contract_governance: 27.3
@@ -1255,7 +1458,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.9
+  previous_composite: 44.0
   provenance:
     agentic_access: derived
     contracts:
@@ -1269,8 +1472,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 30.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

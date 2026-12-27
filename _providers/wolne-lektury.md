@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: API for obtaining information about e-books available on the WolneLektury.pl website
@@ -54,6 +56,21 @@ apis:
   slug: wolne-lektury
 artifact_total: 2
 common:
+- group: other
+  href: https://artifacts.apis.io/wolne-lektury/hosts/wolne-lektury-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/wolne-lektury-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/wolne-lektury/packages/wolne-lektury-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/wolne-lektury-packages.yml
+- group: build
+  href: https://artifacts.apis.io/wolne-lektury/packages/wolne-lektury-packages.yml
+  title: ''
+  type: Packages
+  url: packages/wolne-lektury-packages.yml
 - group: company
   title: ''
   type: Blog
@@ -75,22 +92,30 @@ common:
   title: ''
   type: PublicAPIsListing
   url: https://github.com/public-apis/public-apis
+coverage:
+  checked: '2026-12-23'
+  detail: The API documentation at https://wolnelektury.pl/api/ provides HTML but no machine‑readable OpenAPI, AsyncAPI, GraphQL, or other contract.
+  evidence:
+  - status: 200
+    url: https://wolnelektury.pl/api/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-28'
-description: API for obtaining information about e-books available on the WolneLektury.pl website
+description: The Wolne Lektury API provides programmatic access to a vast collection of free Polish literary works, offering metadata, full‑text content, and categorisation for each e‑book. It enables developers to integrate classic literature into educational platforms, reading apps, and cultural projects, supporting open access to public domain texts and fostering literary education.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/wolne-lektury.png
 layout: provider
 modified: '2026-10-06'
 name: Wolne Lektury
 nav: Providers
 network: true
-overview: 'Wolne Lektury is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Books and Public APIs.
+overview: 'Wolne Lektury is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Books, Public APIs, API, and Audiobooks - Books - Public APIs.
 
 
-  Wolne Lektury''s developer surface includes engineering blog and 4 more developer resources.'
+  Wolne Lektury''s developer surface includes engineering blog and 7 more developer resources.'
 random_paper: 18
 score:
   band: minimal
-  composite: 4.6
+  composite: 6.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -99,34 +124,35 @@ score:
       mean: 15.1
       score: 4.4
       weight: 0.15
-    base: 6.25
+    base: 8.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 4.65
+    uncapped: 6.94
   coverage:
-    artifact_dirs: 5
-    catalog_earned: 22.0
+    artifact_dirs: 12
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 93.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 2.3
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.6
-    discoverability: 39.3
+    developer_ergonomics: 18.6
+    discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 4.0
-  provenance: null
+  previous_composite: 4.6
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -142,5 +168,7 @@ slug: wolne-lektury
 tags:
 - Books
 - Public APIs
+- API
+- Audiobooks - Books - Public APIs
 website: https://wolnelektury.pl/api/
 ---

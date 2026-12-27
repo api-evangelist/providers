@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The FOX storefront's Universal Commerce Protocol service, transported over the Model Context Protocol at https://ridefox.com/api/ucp/mcp. Anonymous JSON-RPC; every tool call carries a UCP agent profil
@@ -251,7 +253,7 @@ score:
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
     access_clarity: 27.7
     contract_governance: 18.2
@@ -259,7 +261,7 @@ score:
     developer_ergonomics: 29.7
     discoverability: 75.0
     operational_transparency: 23.8
-  previous_composite: 26.7
+  previous_composite: 26.1
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -270,8 +272,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 25.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -291,10 +293,13 @@ skill_count: 3
 skills:
 - name: Build and revise a FOX cart
   slug: fox-factory-holding-build-a-cart
+  url: https://artifacts.apis.io/fox-factory-holding/skills/fox-factory-holding-build-a-cart.md
 - name: Check out on FOX with buyer approval
   slug: fox-factory-holding-checkout-with-buyer-approval
+  url: https://artifacts.apis.io/fox-factory-holding/skills/fox-factory-holding-checkout-with-buyer-approval.md
 - name: Find a FOX product
   slug: fox-factory-holding-find-a-product
+  url: https://artifacts.apis.io/fox-factory-holding/skills/fox-factory-holding-find-a-product.md
 slug: fox-factory-holding
 tags:
 - Suspension

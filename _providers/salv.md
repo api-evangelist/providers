@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -67,76 +69,199 @@ apis:
   baseurl_source: declared
   description: The alert API from Salv — 1 operation(s) for alert.
   name: Salv Alert API
+  phrasing_intents:
+  - id: getAlert
+    intent: Get a transaction monitoring alert
+    question: How do I look up a transaction monitoring alert by ID?
+  phrasing_ops: 1
   slug: salv-alert-api
 - baseURL: https://app.salv.com/api
   baseurl_source: declared
   description: Salv has multiple properties that are associated with individual alerts and influence alert management process based on their assignment. Using the initial alert ID and TYPE that are generated after d
   name: Salv Alerts API
+  phrasing_intents:
+  - id: publicUpdateAlertStatus
+    intent: Update an alert's status
+    question: How do I mark an alert as reviewed or dismissed?
+  phrasing_ops: 1
   slug: salv-alerts-api
 - baseURL: https://app.salv.com/api
   baseurl_source: declared
   description: 'This section contains all operations managing the state of persons and transactions. There are three endpoints for creating or modifying a person, make sure to choose the right one for your task: * [C'
   name: Salv Aml API
+  phrasing_intents:
+  - id: addPersonV2
+    intent: Create a person (v2)
+    question: How do I create a person record with the v2 API?
+  - id: findAllPersons
+    intent: Search all persons (v2)
+    question: How do I search every person in the v2 database?
+  - id: patchPersonV2
+    intent: Partially update a person (v2)
+    question: How do I change just a company name on a person with the v2 API?
+  - id: updatePersonV2
+    intent: Replace a person's attributes (v2)
+    question: How do I overwrite a person's attributes with the v2 API?
+  - id: findAllPersonsDeprecated
+    intent: List persons (v1, deprecated)
+    question: How do I list persons with the older v1 API?
+  - id: addPerson
+    intent: Create a person (v1, deprecated)
+    question: How do I create a person with the older v1 API?
+  - id: findPersonById
+    intent: Fetch a person (v1)
+    question: How do I look up a single person by ID with the v1 API?
+  - id: updatePerson
+    intent: Patch a person (v1, deprecated)
+    question: How do I partially update a person with the older v1 API?
+  phrasing_ops: 13
   slug: salv-aml-api
 - baseURL: https://app.salv.com/api
   baseurl_source: declared
   description: 'Endpoints to add, update, delete and get custom list records. Custom Lists can be used in two ways: - Custom Lists can be used to screen persons and transactions against them in the same way it works '
   name: Salv Custom List Record API
+  phrasing_intents:
+  - id: getRecords
+    intent: List records on a custom list
+    question: What records are on a custom list?
+  - id: addRecord
+    intent: Add a record to a custom list
+    question: How do I add a name to a custom list?
+  - id: getRecord
+    intent: Get one record on a custom list
+    question: What are the details of a single record on a custom list?
+  - id: updateRecord
+    intent: Update a record on a custom list
+    question: How do I edit an existing record on a custom list?
+  - id: deleteRecord
+    intent: Archive a record on a custom list
+    question: How do I archive a record from a custom list?
+  phrasing_ops: 5
   slug: salv-custom-list-record-api
 - baseURL: https://app.salv.com/api
   baseurl_source: declared
   description: Custom list usable fields can be used in [Screening search](#tag/screening-searches/operation/search)
   name: Salv Custom List Usable Field Public API
+  phrasing_intents:
+  - id: getListScreeningFields
+    intent: List screening fields of a custom list
+    question: Which screening fields can I use on a custom list?
+  phrasing_ops: 1
   slug: salv-custom-list-usable-field-public-api
 - baseURL: https://app.salv.com/api
   baseurl_source: declared
   description: '## Steps to upload data using CSV 1. Format the csv file and add all the mandatory data fields indicated in the [User Manual](https://help.salv.com/en/articles/154650-data-overview) 2. Upload the [csv'
   name: Salv Data Upload API
+  phrasing_intents:
+  - id: uploadData
+    intent: Upload a CSV of people, relations or transactions
+    question: How do I upload a CSV of people or transaction data to Salv?
+  - id: getDataUploadStatus
+    intent: Check the status of a data upload
+    question: Has my CSV upload finished processing?
+  phrasing_ops: 2
   slug: salv-data-upload-api
 - baseURL: https://app.salv.com/api
   baseurl_source: declared
   description: Manual alerts allow compliance officers to create alerts manually for persons or transactions that require investigation outside of automated monitoring and screening processes. These alerts can be us
   name: Salv Manual Alerts API
+  phrasing_intents:
+  - id: createManualAlert
+    intent: Create a manual alert
+    question: How do I raise a manual alert on a person or transaction?
+  - id: updateManualAlert
+    intent: Update a manual alert
+    question: Can I change the status of a manual alert?
+  phrasing_ops: 2
   slug: salv-manual-alerts-api
 - baseURL: https://app.salv.com/api
   baseurl_source: declared
   description: 'Person & Transaction monitoring. Real-time (ONLINE) scenarios should be used when an alert created by the scenario should block the transaction. [Example: Real-time (pre-processing) transaction monito'
   name: Salv Monitoring Checks API
+  phrasing_intents:
+  - id: runPersonMonitoringChecks
+    intent: Run real-time monitoring checks on a person
+    question: How do I run real-time monitoring checks on a person?
+  - id: runTransactionMonitoringChecks
+    intent: Run real-time monitoring checks on a transaction
+    question: How do I run real-time monitoring checks on a transaction?
+  phrasing_ops: 2
   slug: salv-monitoring-checks-api
 - baseURL: https://app.salv.com/api
   baseurl_source: declared
   description: The note API from Salv — 1 operation(s) for note.
   name: Salv Note API
+  phrasing_intents:
+  - id: addPersonNote
+    intent: Add a note to a person
+    question: How do I add a note to a person's profile?
+  phrasing_ops: 1
   slug: salv-note-api
 - baseURL: https://app.salv.com/api
   baseurl_source: declared
   description: Risks levels are assigned to persons according to configured risk rules. It is up to client how to interpret each particular level. Risk rules are configured in Salv UI. Person risk is scored every ti
   name: Salv Risk API
+  phrasing_intents:
+  - id: getPersonRisks
+    intent: Get a person's risk factors
+    question: What risk factors are on file for a person?
+  phrasing_ops: 1
   slug: salv-risk-api
 - baseURL: https://app.salv.com/api
   baseurl_source: declared
   description: Screening alert is created when a particular field of a particular person matches against one of the screening lists. Screening alert has a list of hits, each of which represent one matched record fro
   name: Salv Screening Alerts API
+  phrasing_intents:
+  - id: getScreeningAlertHits
+    intent: List hits for a screening alert
+    question: Which watchlist hits triggered a particular screening alert?
+  phrasing_ops: 1
   slug: salv-screening-alerts-api
 - baseURL: https://app.salv.com/api
   baseurl_source: declared
   description: Screening checks for transaction and person.
   name: Salv Screening Checks API
+  phrasing_intents:
+  - id: checkTransaction
+    intent: Screen a transaction for sanctions
+    question: Can I screen a transaction for sanctions and PEP matches?
+  - id: checkPerson
+    intent: Screen a person for sanctions
+    question: Can I screen a person against sanctions and PEP lists?
+  phrasing_ops: 2
   slug: salv-screening-checks-api
 - baseURL: https://app.salv.com/api
   baseurl_source: declared
   description: Screening selectors can be used in screening search. These can be used in [Screening search](#tag/screening-searches/operation/search)
   name: Salv Screening List Groups API
+  phrasing_intents:
+  - id: findCustomListSelectorGroups
+    intent: List screening list groups
+    question: Which screening list groups are active for my organisation?
+  phrasing_ops: 1
   slug: salv-screening-list-groups-api
 - baseURL: https://app.salv.com/api
   baseurl_source: declared
   description: Screening search can be used to check any name against screening lists without first uploading a person or a transaction.
   name: Salv Screening Searches API
+  phrasing_intents:
+  - id: search
+    intent: Screen a name against sanctions lists
+    question: Does this person match anyone on sanctions lists?
+  phrasing_ops: 1
   slug: salv-screening-searches-api
 - baseURL: https://app.salv.com/api
   baseurl_source: declared
   description: Endpoints to check if given entity has anything unresolved
   name: Salv Unresolved Alerts API
+  phrasing_intents:
+  - id: hasUnresolvedPersonAlerts
+    intent: Check a person for unresolved alerts
+    question: Does this person have any unresolved monitoring or screening alerts?
+  - id: hasUnresolvedTransactionAlerts
+    intent: Check a transaction for unresolved alerts
+    question: Does this transaction have any unresolved monitoring or screening alerts?
+  phrasing_ops: 2
   slug: salv-unresolved-alerts-api
 artifact_total: 41
 asyncapis:
@@ -414,7 +539,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 23.4
     contract_governance: 31.8
@@ -427,7 +552,7 @@ score:
     countries:
     - estonia
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 44.1
+  previous_composite: 44.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -448,8 +573,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 42.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -472,10 +597,13 @@ skill_count: 3
 skills:
 - name: Manage a custom screening list
   slug: salv-manage-custom-list
+  url: https://artifacts.apis.io/salv/skills/salv-manage-custom-list.md
 - name: Monitor a transaction and handle the alert
   slug: salv-monitor-transaction
+  url: https://artifacts.apis.io/salv/skills/salv-monitor-transaction.md
 - name: Screen a person against sanctions, PEP and adverse-media lists
   slug: salv-screen-person
+  url: https://artifacts.apis.io/salv/skills/salv-screen-person.md
 slug: salv
 tags:
 - Company

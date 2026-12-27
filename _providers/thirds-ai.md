@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Hosted MCP server exposing thirds.ai tools (create_brand_kit, create_template, edit_template, publish_template, render, create_batch, get_status, and more) over Streamable HTTP with bearer-token auth.
@@ -621,8 +623,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -645,12 +647,16 @@ skill_count: 4
 skills:
 - name: thirds-ai-ai-template-build
   slug: thirds-ai-ai-template-build
+  url: https://artifacts.apis.io/thirds-ai/skills/thirds-ai-ai-template-build.md
 - name: thirds-ai-csv-batch
   slug: thirds-ai-csv-batch
+  url: https://artifacts.apis.io/thirds-ai/skills/thirds-ai-csv-batch.md
 - name: thirds-ai-html-to-pdf
   slug: thirds-ai-html-to-pdf
+  url: https://artifacts.apis.io/thirds-ai/skills/thirds-ai-html-to-pdf.md
 - name: thirds-ai-template-with-data
   slug: thirds-ai-template-with-data
+  url: https://artifacts.apis.io/thirds-ai/skills/thirds-ai-template-with-data.md
 slug: thirds-ai
 tags:
 - PDF Automation

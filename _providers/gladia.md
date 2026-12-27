@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -66,42 +68,124 @@ apis:
   baseurl_source: declared
   description: The AudioToText API from Gladia — 1 operation(s) for audiototext.
   name: Gladia AudioToText API
+  phrasing_intents:
+  - id: AudioToTextController_audioTranscription
+    intent: Transcribe an audio file to text
+    question: How do I turn an audio recording into text?
+  phrasing_ops: 1
   slug: gladia-audiototext-api
 - baseURL: https://api.gladia.io/v2/
   baseurl_source: declared
   description: The File Management API from Gladia — 1 operation(s) for file management.
   name: Gladia File Management API
+  phrasing_intents:
+  - id: FileController_upload_v2
+    intent: Upload an audio file or URL for processing
+    question: How do I upload an audio file for transcription?
+  phrasing_ops: 1
   slug: gladia-file-management-api
 - baseURL: https://api.gladia.io/v2/
   baseurl_source: declared
   description: The Job History API from Gladia — 1 operation(s) for job history.
   name: Gladia Job History API
+  phrasing_intents:
+  - id: HistoryController_getList_v1
+    intent: List my transcription job history
+    question: What jobs have I sent to Gladia recently?
+  phrasing_ops: 1
   slug: gladia-job-history-api
 - baseURL: https://api.gladia.io/v2/
   baseurl_source: declared
   description: The Live V2 API from Gladia — 3 operation(s) for live v2.
   name: Gladia Live V2 API
+  phrasing_intents:
+  - id: StreamingController_initStreamingSession_v2
+    intent: Start a live transcription job
+    question: How do I start a live transcription session?
+  - id: StreamingController_getStreamingJobs_v2
+    intent: List live transcription jobs
+    question: Which live transcription jobs ran today?
+  - id: StreamingController_getStreamingJob_v2
+    intent: Get a live job's metadata
+    question: What are the details of a live transcription job?
+  - id: StreamingController_deleteStreamingJob_v2
+    intent: Delete a live job
+    question: How do I cancel and delete a live transcription job?
+  - id: StreamingController_patchRequestParams_v2
+    intent: Send post-session metadata for a live job
+    question: Can I send post-session metadata for a live job after it ends?
+  - id: StreamingController_getAudio_v2
+    intent: Download the audio used for a live job
+    question: Can I download the audio file behind a live transcription job?
+  phrasing_ops: 6
   slug: gladia-live-v2-api
 - baseURL: https://api.gladia.io/v2/
   baseurl_source: declared
   description: The Pre-recorded V2 API from Gladia — 3 operation(s) for pre-recorded v2.
   name: Gladia Pre-recorded V2 API
+  phrasing_intents:
+  - id: PreRecordedController_initPreRecordedJob_v2
+    intent: Transcribe a pre-recorded audio file
+    question: How do I transcribe a long audio file I already have?
+  - id: PreRecordedController_getPreRecordedJobs_v2
+    intent: List pre-recorded transcription jobs
+    question: Which pre-recorded jobs have I submitted?
+  - id: PreRecordedController_getPreRecordedJob_v2
+    intent: Get a pre-recorded job's metadata
+    question: What status is a pre-recorded job in?
+  - id: PreRecordedController_deletePreRecordedJob_v2
+    intent: Delete a pre-recorded job
+    question: Can I delete a pre-recorded job I no longer need?
+  - id: PreRecordedController_getAudio_v2
+    intent: Download the audio used in a pre-recorded job
+    question: Can I download the original audio file from a pre-recorded job?
+  phrasing_ops: 5
   slug: gladia-pre-recorded-v2-api
 - baseURL: https://api.gladia.io/v2/
   baseurl_source: declared
   description: The Transcription V1 API from Gladia — 2 operation(s) for transcription v1.
   name: Gladia Transcription V1 API
+  phrasing_intents:
+  - id: AudioToTextController_audioTranscription
+    intent: Transcribe an audio file to text
+    question: How do I turn an audio recording into text?
+  - id: VideoToTextController_videoTranscription
+    intent: Transcribe a video to text
+    question: How do I get a transcript of a video?
+  phrasing_ops: 2
   slug: gladia-transcription-v1-api
 - baseURL: https://api.gladia.io/v2/
   baseurl_source: declared
   description: The Transcription V2 API from Gladia — 3 operation(s) for transcription v2.
   name: Gladia Transcription V2 API
+  phrasing_intents:
+  - id: TranscriptionController_initPreRecordedJob_v2
+    intent: Transcribe a pre-recorded audio file
+    question: How do I transcribe a podcast episode I already recorded?
+  - id: TranscriptionController_list_v2
+    intent: List transcription jobs
+    question: Which transcription jobs have I run?
+  - id: TranscriptionController_getTranscript_v2
+    intent: Get a transcription job's metadata
+    question: What is the status of a transcription job I started?
+  - id: TranscriptionController_deleteTranscript_v2
+    intent: Delete a transcription job
+    question: How do I delete a transcription job I no longer need?
+  - id: TranscriptionController_getAudio_v2
+    intent: Download the audio used for a transcription
+    question: Can I download the original audio file behind a transcription?
+  phrasing_ops: 5
   slug: gladia-transcription-v2-api
 - baseURL: https://api.gladia.io/
   baseurl_source: declared
   conformant_ops: 0
   description: The Open Router API from Gladia — 1 operation(s) for open router.
   name: Gladia Open Router API
+  phrasing_intents:
+  - id: ModelsController_list_v1
+    intent: List Gladia's OpenRouter transcription models
+    question: Which Gladia transcription models can I use through OpenRouter?
+  phrasing_ops: 1
   slug: gladia-open-router-api
 - baseURL: https://api.gladia.io/
   baseurl_source: declared
@@ -390,13 +474,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 51.54
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 70.8
     catalog_earned_first_party: 12.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 23.5
@@ -410,7 +494,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.1
+  previous_composite: 51.5
   provenance:
     agentic_access: derived
     contracts:
@@ -424,8 +508,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

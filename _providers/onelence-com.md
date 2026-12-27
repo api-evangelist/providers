@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Programmatic access to OneLence workspace including decisions, signals, evidence, analytics, sites and tracking.
@@ -262,8 +264,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -281,14 +283,19 @@ skill_count: 5
 skills:
 - name: onelence-com-affiliates-retrieve
   slug: onelence-com-affiliates-retrieve
+  url: https://artifacts.apis.io/onelence-com/skills/onelence-com-affiliates-retrieve.md
 - name: onelence-com-create-checkout-from-plans
   slug: onelence-com-create-checkout-from-plans
+  url: https://artifacts.apis.io/onelence-com/skills/onelence-com-create-checkout-from-plans.md
 - name: onelence-com-manage-business-context
   slug: onelence-com-manage-business-context
+  url: https://artifacts.apis.io/onelence-com/skills/onelence-com-manage-business-context.md
 - name: onelence-com-sites-register-and-retrieve
   slug: onelence-com-sites-register-and-retrieve
+  url: https://artifacts.apis.io/onelence-com/skills/onelence-com-sites-register-and-retrieve.md
 - name: onelence-com-tracking-setup
   slug: onelence-com-tracking-setup
+  url: https://artifacts.apis.io/onelence-com/skills/onelence-com-tracking-setup.md
 slug: onelence-com
 tags:
 - Marketing Intelligence

@@ -151,6 +151,7 @@ skill_count: 1
 skills:
 - name: dresserhouse-co-uk-browse-add-checkout
   slug: dresserhouse-co-uk-browse-add-checkout
+  url: https://artifacts.apis.io/dresserhouse-co-uk/skills/dresserhouse-co-uk-browse-add-checkout.md
 slug: dresserhouse-co-uk
 tags:
 - Company

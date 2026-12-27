@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - baseURL: https://agents.privatedao.org
@@ -466,8 +468,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 23.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -490,12 +492,16 @@ skill_count: 4
 skills:
 - name: Prove and verify a Blind Policy decision
   slug: privatedao-org-blind-policy-prove-and-verify
+  url: https://artifacts.apis.io/privatedao-org/skills/privatedao-org-blind-policy-prove-and-verify.md
 - name: Create and pay for a paid Agent Exchange job in USDC
   slug: privatedao-org-pay-for-a-job
+  url: https://artifacts.apis.io/privatedao-org/skills/privatedao-org-pay-for-a-job.md
 - name: Register an agent and search the Agent Exchange registry
   slug: privatedao-org-register-and-discover-agents
+  url: https://artifacts.apis.io/privatedao-org/skills/privatedao-org-register-and-discover-agents.md
 - name: Run a free verification job on the PrivateDAO Agent Exchange
   slug: privatedao-org-run-free-verification
+  url: https://artifacts.apis.io/privatedao-org/skills/privatedao-org-run-free-verification.md
 slug: privatedao-org
 tags:
 - Company

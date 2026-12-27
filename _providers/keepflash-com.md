@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 1
@@ -296,8 +298,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 17.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -316,8 +318,10 @@ skill_count: 2
 skills:
 - name: keepflash-com-agent-authorization
   slug: keepflash-com-agent-authorization
+  url: https://artifacts.apis.io/keepflash-com/skills/keepflash-com-agent-authorization.md
 - name: keepflash-com-mcp-message-flow
   slug: keepflash-com-mcp-message-flow
+  url: https://artifacts.apis.io/keepflash-com/skills/keepflash-com-mcp-message-flow.md
 slug: keepflash-com
 tags:
 - Artificial Intelligence

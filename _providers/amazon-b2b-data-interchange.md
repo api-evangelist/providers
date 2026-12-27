@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -63,21 +65,83 @@ apis:
   baseurl_source: declared
   description: Manage EDI transformation capabilities
   name: Amazon B2B Data Interchange Capabilities API
+  phrasing_intents:
+  - id: CreateCapability
+    intent: Create an EDI trading capability
+    question: How do I create a capability that turns incoming EDI documents into JSON or XML?
+  - id: GetCapability
+    intent: Get a trading capability
+    question: What configuration does a particular capability use?
+  - id: UpdateCapability
+    intent: Update a trading capability
+    question: Can I rename an existing capability?
+  - id: DeleteCapability
+    intent: Delete a trading capability
+    question: How do I delete a capability I no longer need?
+  - id: ListCapabilities
+    intent: List trading capabilities
+    question: Which EDI capabilities exist on my account?
+  phrasing_ops: 5
   slug: amazon-b2b-data-interchange-capabilities-api
 - baseURL: https://b2bi.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Manage partnerships between customers and trading partners
   name: Amazon B2B Data Interchange Partnerships API
+  phrasing_intents:
+  - id: CreatePartnership
+    intent: Create a B2B data interchange partnership
+    question: How do I connect my profile to a trading partner for B2B data interchange?
+  - id: GetPartnership
+    intent: Get a B2B data interchange partnership
+    question: What profile and capabilities are linked to a partnership?
+  - id: UpdatePartnership
+    intent: Update a B2B data interchange partnership
+    question: Can I change the capabilities on an existing partnership?
+  - id: DeletePartnership
+    intent: Delete a B2B data interchange partnership
+    question: How do I remove a partnership with a trading partner?
+  - id: ListPartnerships
+    intent: List B2B data interchange partnerships
+    question: Which partnerships exist on my account?
+  phrasing_ops: 5
   slug: amazon-b2b-data-interchange-partnerships-api
 - baseURL: https://b2bi.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Manage customer profiles representing private networks
   name: Amazon B2B Data Interchange Profiles API
+  phrasing_intents:
+  - id: CreateProfile
+    intent: Create a B2B data interchange profile
+    question: How do I create a private network profile for B2B data interchange?
+  - id: GetProfile
+    intent: Get a B2B data interchange profile
+    question: What are the details of a B2B data interchange profile?
+  - id: UpdateProfile
+    intent: Update a B2B data interchange profile
+    question: Can I change the email on an existing B2B profile?
+  - id: DeleteProfile
+    intent: Delete a B2B data interchange profile
+    question: How do I delete a B2B profile?
+  - id: ListProfiles
+    intent: List B2B data interchange profiles
+    question: Which B2B profiles exist on my account?
+  phrasing_ops: 5
   slug: amazon-b2b-data-interchange-profiles-api
 - baseURL: https://b2bi.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Manage resource tags
   name: Amazon B2B Data Interchange Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a B2B Data Interchange resource
+    question: Which tags are attached to a capability, partnership or profile ARN?
+  - id: TagResource
+    intent: Tag a B2B Data Interchange resource
+    question: How do I attach a key-value tag to a capability or profile?
+  - id: UntagResource
+    intent: Remove tags from a B2B Data Interchange resource
+    question: How do I remove a tag from a capability or profile?
+  phrasing_ops: 3
   slug: amazon-b2b-data-interchange-tags-api
 - baseURL: https://b2bi.us-east-1.amazonaws.com
   baseurl_source: declared
@@ -88,6 +152,29 @@ apis:
   baseurl_source: declared
   description: Manage EDI transformers for document conversion
   name: Amazon B2B Data Interchange Transformers API
+  phrasing_intents:
+  - id: CreateTransformer
+    intent: Create an EDI transformer
+    question: How do I create a transformer that turns EDI files into JSON or XML?
+  - id: GetTransformer
+    intent: Get an EDI transformer
+    question: What mapping template and sample document does a given transformer use?
+  - id: UpdateTransformer
+    intent: Update an EDI transformer
+    question: Can I rename an existing transformer or change its status?
+  - id: DeleteTransformer
+    intent: Delete an EDI transformer
+    question: How do I delete a transformer I no longer use?
+  - id: ListTransformers
+    intent: List EDI transformers
+    question: Which transformers are available for parsing EDI files?
+  - id: GetTransformerJob
+    intent: Get an EDI transformer run
+    question: Did my EDI transformer job succeed, and where are the output files?
+  - id: StartTransformerJob
+    intent: Run an EDI transformer job
+    question: How do I parse an EDI file into JSON or XML with a transformer?
+  phrasing_ops: 7
   slug: amazon-b2b-data-interchange-transformers-api
 artifact_total: 35
 collections:
@@ -456,7 +543,7 @@ score:
     catalog_gap: 27.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
@@ -464,7 +551,7 @@ score:
     developer_ergonomics: 71.5
     discoverability: 80.4
     operational_transparency: 78.6
-  previous_composite: 74.5
+  previous_composite: 74.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -485,8 +572,8 @@ score:
     regime: Health
     regime_id: health
     score: 28.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -513,8 +600,10 @@ skill_count: 2
 skills:
 - name: onboard-trading-partner
   slug: amazon-b2b-data-interchange-onboard-trading-partner
+  url: https://artifacts.apis.io/amazon-b2b-data-interchange/skills/amazon-b2b-data-interchange-onboard-trading-partner.md
 - name: transform-edi
   slug: amazon-b2b-data-interchange-transform-edi
+  url: https://artifacts.apis.io/amazon-b2b-data-interchange/skills/amazon-b2b-data-interchange-transform-edi.md
 slug: amazon-b2b-data-interchange
 tags:
 - EDI

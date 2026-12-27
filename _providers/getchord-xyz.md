@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 38.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 3
@@ -440,7 +442,7 @@ score:
     catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
@@ -448,7 +450,7 @@ score:
     developer_ergonomics: 41.3
     discoverability: 75.0
     operational_transparency: 57.1
-  previous_composite: 53.9
+  previous_composite: 54.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -465,8 +467,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 22.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -485,14 +487,19 @@ skill_count: 5
 skills:
 - name: getchord-xyz-bridge2-relay
   slug: getchord-xyz-bridge2-relay
+  url: https://artifacts.apis.io/getchord-xyz/skills/getchord-xyz-bridge2-relay.md
 - name: getchord-xyz-meta-trade
   slug: getchord-xyz-meta-trade
+  url: https://artifacts.apis.io/getchord-xyz/skills/getchord-xyz-meta-trade.md
 - name: getchord-xyz-quote-and-swap
   slug: getchord-xyz-quote-and-swap
+  url: https://artifacts.apis.io/getchord-xyz/skills/getchord-xyz-quote-and-swap.md
 - name: getchord-xyz-solana-swaps
   slug: getchord-xyz-solana-swaps
+  url: https://artifacts.apis.io/getchord-xyz/skills/getchord-xyz-solana-swaps.md
 - name: getchord-xyz-watch-wallet-positions
   slug: getchord-xyz-watch-wallet-positions
+  url: https://artifacts.apis.io/getchord-xyz/skills/getchord-xyz-watch-wallet-positions.md
 slug: getchord-xyz
 tags:
 - Finance

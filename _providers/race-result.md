@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: REST API for retrieving uploaded timing data and sending remote control commands to RACE RESULT decoders and Track Boxes.
@@ -55,6 +57,23 @@ apis:
   slug: race-result
 artifact_total: 5
 common:
+- group: other
+  href: https://artifacts.apis.io/race-result/hosts/race-result-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/race-result-hosts.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.raceresult.com/en-us/newshop/register
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.raceresult.com/en-us/company/news
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.raceresult.com/en-us/support/index
 - group: commercial
   href: https://artifacts.apis.io/race-result/plans/race-result-plans-pricing.yml
   title: ''
@@ -92,7 +111,7 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/race-result-ag
 created: '2025-02-06'
-description: The RACE RESULT REST interface allows retrieval of data from systems uploading to RACE RESULT servers, including RACE RESULT decoders that upload via TCP and Track Boxes, and supports remote control commands sent to decoders. Communication with the REST API requires API keys for the Customer ID being accessed.
+description: RACE RESULT provides a comprehensive timing and scoring solution for sports events, offering hardware such as transponders and race numbers, as well as software for online registration, results processing, and live tracking. The REST API enables retrieval of uploaded timing data, remote control of decoders and track boxes, and integration with third‑party systems. Access requires API keys tied to a customer account, and the service supports multi‑language documentation and global deployment across more than 120 countries.
 finops:
 - has_sources: false
   method: generated
@@ -110,7 +129,7 @@ network: true
 overview: 'RACE RESULT is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Race Timing, Decoder, Sports, Hardware, and Race Results.
 
 
-  RACE RESULT''s developer surface includes engineering blog and 7 more developer resources.'
+  RACE RESULT''s developer surface includes signup flow, getting-started guide, engineering blog, and 9 more developer resources.'
 plans:
 - name: RACE RESULT Plans Pricing
   plan_count: 3
@@ -121,8 +140,8 @@ rate_limits:
   name: RACE RESULT Rate Limits
   slug: race-result-rate-limits
 score:
-  band: minimal
-  composite: 8.9
+  band: emerging
+  composite: 13.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -131,25 +150,25 @@ score:
       mean: 15.1
       score: 2.2
       weight: 0.15
-    base: 10.86
+    base: 15.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.92
+    uncapped: 13.56
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 38.0
     catalog_earned_first_party: 0.0
     catalog_gap: 77.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 4.7
   facets:
-    access_clarity: 6.4
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.6
-    discoverability: 57.1
+    developer_ergonomics: 23.3
+    discoverability: 58.9
     operational_transparency: 11.9
-  previous_composite: 8.6
+  previous_composite: 8.9
   provenance: null
   regulatory:
     applies: true
@@ -157,8 +176,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 2.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

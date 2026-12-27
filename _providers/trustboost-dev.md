@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Remote Model Context Protocol server at https://api.trustboost.dev/mcp (HTTP JSON-RPC 2.0, protocol version 2024-11-05, serverInfo trustboost 2.6.0). initialize and tools/list answer anonymously with '
@@ -66,37 +68,78 @@ apis:
   baseurl_source: declared
   description: The Budget API from TrustBoost PII Sanitizer — 1 operation(s) for budget.
   name: TrustBoost PII Sanitizer Budget API
+  phrasing_intents:
+  - id: get_budget_status
+    intent: Check a privacy operator's budget
+    question: How much privacy budget is left for an operator?
+  phrasing_ops: 1
   slug: trustboost-dev-budget-api
 - baseURL: https://api.trustboost.dev/mcp
   baseurl_source: declared
   conformant_ops: 0
   description: The Health API from TrustBoost PII Sanitizer — 1 operation(s) for health.
   name: TrustBoost PII Sanitizer Health API
+  phrasing_intents:
+  - id: health_check
+    intent: Check the PII sanitizer service health
+    question: Is the PII sanitizer service up?
+  phrasing_ops: 1
   slug: trustboost-dev-health-api
 - baseURL: https://api.trustboost.dev/mcp
   baseurl_source: declared
   description: The Mcp API from TrustBoost PII Sanitizer — 1 operation(s) for mcp.
   name: TrustBoost PII Sanitizer MCP API
+  phrasing_intents:
+  - id: mcp_execute
+    intent: Call the Model Context Protocol server
+    question: How do I initialize a Model Context Protocol session?
+  phrasing_ops: 1
   slug: trustboost-dev-mcp-api
 - baseURL: https://api.trustboost.dev/mcp
   baseurl_source: declared
   description: The Message API from TrustBoost PII Sanitizer — 1 operation(s) for message.
   name: TrustBoost PII Sanitizer Message API
+  phrasing_intents:
+  - id: a2a_message_send
+    intent: Send a message through the A2A Protocol
+    question: How do I send a message between agents over A2A?
+  phrasing_ops: 1
   slug: trustboost-dev-message-api
 - baseURL: https://api.trustboost.dev/mcp
   baseurl_source: declared
   description: The Sanitize API from TrustBoost PII Sanitizer — 2 operation(s) for sanitize.
   name: TrustBoost PII Sanitizer Sanitize API
+  phrasing_intents:
+  - id: sanitize_pii
+    intent: Redact PII from text before an LLM
+    question: How do I redact personal data from text before it goes into an LLM?
+  - id: sanitize_discovery
+    intent: Check the x402 payment discovery
+    question: What does the x402 discovery endpoint return?
+  - id: sanitize_preview
+    intent: Try PII redaction for free
+    question: Can I try PII sanitization without a wallet?
+  phrasing_ops: 3
   slug: trustboost-dev-sanitize-api
 - baseURL: https://api.trustboost.dev/mcp
   baseurl_source: declared
   description: The Score API from TrustBoost PII Sanitizer — 1 operation(s) for score.
   name: TrustBoost PII Sanitizer Score API
+  phrasing_intents:
+  - id: get_trustboost_score
+    intent: Get a wallet's TrustBoost score
+    question: What is the TrustBoost score for a given wallet?
+  phrasing_ops: 1
   slug: trustboost-dev-score-api
 - baseURL: https://api.trustboost.dev/mcp
   baseurl_source: declared
   description: The Verify API from TrustBoost PII Sanitizer — 1 operation(s) for verify.
   name: TrustBoost PII Sanitizer Verify API
+  phrasing_intents:
+  - id: verify_proof
+    intent: Verify a proof of PII sanitization
+    question: How do I check that a piece of PII was actually sanitized on-chain?
+  phrasing_ops: 1
   slug: trustboost-dev-verify-api
 artifact_total: 18
 common:
@@ -334,7 +377,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 68.1
     contract_governance: 31.8
@@ -342,7 +385,7 @@ score:
     developer_ergonomics: 58.1
     discoverability: 75.0
     operational_transparency: 23.8
-  previous_composite: 53.9
+  previous_composite: 53.8
   provenance:
     conformance: first-party
     contracts:
@@ -358,8 +401,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -378,8 +421,10 @@ skill_count: 2
 skills:
 - name: trustboost-pii-sanitizer
   slug: trustboost-dev-pii-sanitizer-SKILL
+  url: https://artifacts.apis.io/trustboost-dev/skills/trustboost-dev-pii-sanitizer-SKILL.md
 - name: trustboost-dev-verify-and-score
   slug: trustboost-dev-verify-and-score
+  url: https://artifacts.apis.io/trustboost-dev/skills/trustboost-dev-verify-and-score.md
 slug: trustboost-dev
 tags:
 - Privacy

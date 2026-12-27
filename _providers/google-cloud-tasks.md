@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -66,6 +68,32 @@ apis:
   baseurl_source: declared
   description: The Projects API from Google Cloud Tasks — 5 operation(s) for projects.
   name: Google Cloud Tasks Projects API
+  phrasing_intents:
+  - id: cloudtasks.projects.locations.list
+    intent: List Cloud Tasks locations
+    question: Which regions and zones support Cloud Tasks?
+  - id: cloudtasks.projects.locations.updateCmekConfig
+    intent: Set a location's CMEK config
+    question: How do I encrypt tasks in a location with my own KMS key?
+  - id: cloudtasks.projects.locations.getCmekConfig
+    intent: Get a location's CMEK config
+    question: Which customer-managed key encrypts tasks in a location?
+  - id: cloudtasks.projects.locations.get
+    intent: Get a location's details
+    question: What information is returned for a single Cloud Tasks location?
+  - id: cloudtasks.projects.locations.operations.get
+    intent: Get a long-running operation
+    question: Has my long-running Cloud Tasks operation finished yet?
+  - id: cloudtasks.projects.locations.queues.purge
+    intent: Purge all tasks from a queue
+    question: How do I delete every task in a queue at once?
+  - id: cloudtasks.projects.locations.queues.setIamPolicy
+    intent: Set the IAM policy on a queue
+    question: How do I grant a service account permission to a Cloud Tasks queue?
+  - id: cloudtasks.projects.locations.queues.get
+    intent: Get a queue's configuration
+    question: What retry settings and rate limits does a queue have?
+  phrasing_ops: 24
   slug: google-cloud-tasks-projects-api
 artifact_total: 17
 collections:
@@ -384,13 +412,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 72.92
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 82.2
     catalog_earned_first_party: 20.0
     catalog_gap: 32.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 66.0
     contract_governance: 22.0
@@ -398,7 +426,7 @@ score:
     developer_ergonomics: 75.0
     discoverability: 83.9
     operational_transparency: 71.4
-  previous_composite: 72.8
+  previous_composite: 72.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -415,8 +443,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -439,8 +467,10 @@ skill_count: 2
 skills:
 - name: drain-queue
   slug: google-cloud-tasks-drain-queue
+  url: https://artifacts.apis.io/google-cloud-tasks/skills/google-cloud-tasks-drain-queue.md
 - name: enqueue-http-task
   slug: google-cloud-tasks-enqueue-http-task
+  url: https://artifacts.apis.io/google-cloud-tasks/skills/google-cloud-tasks-enqueue-http-task.md
 slug: google-cloud-tasks
 tags:
 - Asynchronous

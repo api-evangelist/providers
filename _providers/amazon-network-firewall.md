@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -34,21 +34,23 @@ agent_readiness:
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-12-20'
+  score: 30.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 71
   human_in_the_loop: 0
@@ -63,28 +65,28 @@ apis:
   description: The AWS Network Firewall API from Amazon Network Firewall — 36 operation(s) for aws network firewall.
   name: Amazon Network Firewall AWS Network Firewall API
   phrasing_intents:
-  - id: AssociateFirewallPolicy
+  - id: post#AssociateFirewallPolicy
     intent: Attach a firewall policy to a firewall
     question: How do I attach a firewall policy to an existing firewall?
-  - id: CreateFirewallPolicy
+  - id: post#CreateFirewallPolicy
     intent: Create a firewall policy
     question: How do I define the inspection behavior of a firewall with a firewall policy?
-  - id: DeleteFirewallPolicy
+  - id: post#DeleteFirewallPolicy
     intent: Delete a firewall policy
     question: How do I delete a firewall policy I no longer use?
-  - id: DescribeFirewallPolicy
+  - id: post#DescribeFirewallPolicy
     intent: Get a firewall policy's settings
     question: What rule groups and settings make up a firewall policy?
-  - id: ListFirewallPolicies
+  - id: post#ListFirewallPolicies
     intent: List firewall policies
     question: Which firewall policies have I defined in Network Firewall?
-  - id: UpdateFirewallPolicy
+  - id: post#UpdateFirewallPolicy
     intent: Update a firewall policy
     question: How do I change the rule groups in an existing firewall policy?
-  - id: AssociateSubnets
+  - id: post#AssociateSubnets
     intent: Add subnets to a firewall
     question: How do I enable a firewall by associating it with VPC subnets?
-  - id: DisassociateSubnets
+  - id: post#DisassociateSubnets
     intent: Remove subnets from a firewall
     question: How do I stop a firewall from protecting a subnet?
   phrasing_ops: 36
@@ -500,6 +502,11 @@ collections:
   name: AWS Network Firewall
   slug: open-amazon-network-firewall
 common:
+- group: other
+  href: https://artifacts.apis.io/amazon-network-firewall/overlays/amazon-network-firewall-aws-network-firewall-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/amazon-network-firewall-aws-network-firewall-api-phrasing-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/amazon-network-firewall/rules/amazon-network-firewall-spectral-rules.yml
   title: ''
@@ -582,12 +589,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/amazon-network-firewall/hosts/amazon-network-firewall-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/amazon-network-firewall-hosts.yml
 - group: other
   href: https://artifacts.apis.io/amazon-network-firewall/vendors/amazon-network-firewall-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/amazon-network-firewall-vendors.yml
 - group: build
   href: https://artifacts.apis.io/amazon-network-firewall/packages/amazon-network-firewall-packages.yml
@@ -629,7 +636,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/amazon-network-firewall/capabilities/amazon-network-firewall-capability-edges.yml
   title: Amazon Network Firewall Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/amazon-network-firewall-capability-edges.yml
 - group: build
   title: ''
@@ -3059,7 +3066,7 @@ overview: 'Amazon Network Firewall is listed with 10 APIs on the [APIs.io](https
   The Amazon Network Firewall catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon Network Firewall''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 53 more developer resources.'
+  Amazon Network Firewall''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 54 more developer resources.'
 plans:
 - name: Amazon Network Firewall Plans Pricing
   plan_count: 6
@@ -3107,7 +3114,7 @@ rules:
   slug: amazon-network-firewall-spectral-rules
 score:
   band: exemplar
-  composite: 75.1
+  composite: 75.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -3122,9 +3129,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 72.52
+    base: 73.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.06
+    uncapped: 75.76
   coverage:
     artifact_dirs: 48
     catalog_earned: 87.0
@@ -3132,22 +3139,22 @@ score:
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.7
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
-    contract_quality: 81.5
+    contract_quality: 84.3
     developer_ergonomics: 75.0
     discoverability: 91.1
     operational_transparency: 35.7
-  previous_composite: 74.8
+  previous_composite: 75.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 90.0
       total: 10
     mcp: derived
     skills: derived
@@ -3157,8 +3164,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -3180,13 +3187,15 @@ security:
 - kind: trust-center
   name: Amazon Network Firewall Trust Center
   slug: amazon-network-firewall-trust-center
-  summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+  summary_line: trust center published
 skill_count: 2
 skills:
 - name: inspect-network-firewall
   slug: amazon-network-firewall-inspect-firewall
+  url: https://artifacts.apis.io/amazon-network-firewall/skills/amazon-network-firewall-inspect-firewall.md
 - name: update-network-firewall-rule-group
   slug: amazon-network-firewall-update-rule-group
+  url: https://artifacts.apis.io/amazon-network-firewall/skills/amazon-network-firewall-update-rule-group.md
 slug: amazon-network-firewall
 tags:
 - Amazon Web Services

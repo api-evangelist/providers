@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: documented
     rate_limit_signal: verified
+    ratelimit_headers_declared: partial
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 65.4
-  scored_at: '2026-12-20'
+  score: 65.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 154
   human_in_the_loop: 9
@@ -465,8 +467,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -488,14 +490,19 @@ skill_count: 5
 skills:
 - name: writavo-com-create-import
   slug: writavo-com-create-import
+  url: https://artifacts.apis.io/writavo-com/skills/writavo-com-create-import.md
 - name: writavo-com-manage-webhooks
   slug: writavo-com-manage-webhooks
+  url: https://artifacts.apis.io/writavo-com/skills/writavo-com-manage-webhooks.md
 - name: writavo-com-publish-hosted-blog
   slug: writavo-com-publish-hosted-blog
+  url: https://artifacts.apis.io/writavo-com/skills/writavo-com-publish-hosted-blog.md
 - name: writavo-com-review-billing
   slug: writavo-com-review-billing
+  url: https://artifacts.apis.io/writavo-com/skills/writavo-com-review-billing.md
 - name: writavo-com-setup-and-report-analytics
   slug: writavo-com-setup-and-report-analytics
+  url: https://artifacts.apis.io/writavo-com/skills/writavo-com-setup-and-report-analytics.md
 slug: writavo-com
 tags:
 - Company

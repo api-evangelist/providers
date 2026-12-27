@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: full
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 51.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Company profiles, funding rounds, SEC filings and fund formations, keyed to real-time business events.
@@ -432,8 +434,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -453,10 +455,13 @@ skill_count: 3
 skills:
 - name: Reach Fundz data from an agent without a paid API key
   slug: fundz-agent-access-via-mcp
+  url: https://artifacts.apis.io/fundz/skills/fundz-agent-access-via-mcp.md
 - name: Sweep every Fundz signal type for a target account list
   slug: fundz-sweep-account-signals
+  url: https://artifacts.apis.io/fundz/skills/fundz-sweep-account-signals.md
 - name: Track new funding rounds with Fundz
   slug: fundz-track-funding-rounds
+  url: https://artifacts.apis.io/fundz/skills/fundz-track-funding-rounds.md
 slug: fundz
 tags:
 - Business Intelligence

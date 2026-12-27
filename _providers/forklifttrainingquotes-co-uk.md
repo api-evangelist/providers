@@ -178,6 +178,7 @@ skill_count: 1
 skills:
 - name: enquiry
   slug: forklifttrainingquotes-co-uk-enquiry
+  url: https://artifacts.apis.io/forklifttrainingquotes-co-uk/skills/forklifttrainingquotes-co-uk-enquiry.md
 slug: forklifttrainingquotes-co-uk
 tags:
 - Company

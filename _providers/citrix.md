@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 97
   human_in_the_loop: 0
@@ -77,116 +79,381 @@ apis:
   baseurl_source: declared
   description: Manage zero trust access policies
   name: Citrix Access Policies API
+  phrasing_intents:
+  - id: listAccessPolicies
+    intent: List zero trust access policies
+    question: Which zero trust access policies are configured for my private access?
+  - id: createAccessPolicy
+    intent: Create a zero trust access policy
+    question: How do I create a new zero trust policy for private access?
+  phrasing_ops: 2
   slug: citrix-access-policies-api
 - baseURL: https://{customer-id}.xendesktop.net
   baseurl_source: declared
   description: Manage application domain configurations
   name: Citrix Application Domains API
+  phrasing_intents:
+  - id: getApplicationDomainCertificate
+    intent: Get the certificate for an application domain
+    question: Which SSL certificate is attached to a domain of my application?
+  - id: associateDomainCertificate
+    intent: Associate a certificate with an application domain
+    question: How do I bind an SSL certificate to a domain of my application?
+  phrasing_ops: 2
   slug: citrix-application-domains-api
 - baseURL: https://{customer-id}.xendesktop.net
   baseurl_source: declared
   description: Manage published applications
   name: Citrix Applications API
+  phrasing_intents:
+  - id: listApplications
+    intent: List published DaaS applications
+    question: Which published applications are available in my DaaS site?
+  - id: getApplication
+    intent: Get a published DaaS application
+    question: What are the details of one published application in DaaS?
+  - id: filterApplications
+    intent: Search and filter managed applications
+    question: How do I search the list of managed applications in Endpoint Management?
+  - id: getApplications
+    intent: List Secure Private Access apps
+    question: Which applications are configured in Secure Private Access?
+  - id: createApplication
+    intent: Create a Secure Private Access app
+    question: How do I add a new application to Secure Private Access?
+  - id: getApplicationsByApplicationId
+    intent: Get a Secure Private Access app
+    question: What are the details of one application in Secure Private Access?
+  - id: updateApplication
+    intent: Update a Secure Private Access app
+    question: How do I change the URL or name of an SPA application?
+  - id: deleteApplication
+    intent: Delete a Secure Private Access app
+    question: How do I remove an application from Secure Private Access?
+  phrasing_ops: 8
   slug: citrix-applications-api
 - baseURL: https://{customer-id}.xendesktop.net
   baseurl_source: declared
   description: Login and session management
   name: Citrix Authentication API
+  phrasing_intents:
+  - id: login
+    intent: Log in to the NITRO API and get a session cookie
+    question: How do I authenticate to the NITRO API and get a session cookie for later requests?
+  - id: getAccessToken
+    intent: Get a bearer token for Citrix Cloud APIs
+    question: How do I get a bearer token for the Citrix Cloud APIs using client credentials?
+  - id: postAuthenticationLogin
+    intent: Log in to the API and get an authentication token
+    question: How do I log in to the API with administrator credentials and get an authentication token?
+  - id: logout
+    intent: Log out and invalidate the current token
+    question: How do I invalidate my current authentication token?
+  - id: getAuthMethods
+    intent: List authentication methods for a StoreFront store
+    question: Which authentication methods are available for my StoreFront store?
+  - id: explicitLogin
+    intent: Log in with explicit username and password
+    question: How do I log in to StoreFront with a username and password?
+  - id: explicitLogout
+    intent: Log out of the explicit authentication session
+    question: How do I log out of an explicit StoreFront session?
+  phrasing_ops: 7
   slug: citrix-authentication-api
 - baseURL: https://{customer-id}.xendesktop.net
   baseurl_source: declared
   description: Manage application certificates
   name: Citrix Certificates API
+  phrasing_intents:
+  - id: createCertificate
+    intent: Upload an SSL certificate for an application
+    question: How do I upload a new SSL certificate to use with an application?
+  phrasing_ops: 1
   slug: citrix-certificates-api
 - baseURL: https://{customer-id}.xendesktop.net
   baseurl_source: declared
   description: Content switching virtual servers and policies
   name: Citrix Content Switching API
+  phrasing_intents:
+  - id: listCsVservers
+    intent: List content switching virtual servers
+    question: Which content switching virtual servers are configured on my NetScaler?
+  phrasing_ops: 1
   slug: citrix-content-switching-api
 - baseURL: https://{customer-id}.xendesktop.net
   baseurl_source: declared
   description: Manage delivery groups for resource assignment
   name: Citrix Delivery Groups API
+  phrasing_intents:
+  - id: listDeliveryGroups
+    intent: List delivery groups
+    question: Which delivery groups exist in my DaaS site?
+  - id: createDeliveryGroup
+    intent: Create a delivery group
+    question: How do I create a new delivery group for users?
+  - id: getDeliveryGroup
+    intent: Get a delivery group
+    question: What are the settings of one delivery group?
+  - id: updateDeliveryGroup
+    intent: Update a delivery group
+    question: How do I rename an existing delivery group?
+  - id: deleteDeliveryGroup
+    intent: Delete a delivery group
+    question: How do I delete a desktop group?
+  - id: filterDeliveryGroups
+    intent: Search and filter delivery groups
+    question: How do I search Delivery Groups in Citrix Cloud?
+  phrasing_ops: 6
   slug: citrix-delivery-groups-api
 - baseURL: https://{customer-id}.xendesktop.net
   baseurl_source: declared
   description: Device enrollment and lifecycle management
   name: Citrix Devices API
+  phrasing_intents:
+  - id: filterDevices
+    intent: Search enrolled devices
+    question: Which devices are enrolled in Endpoint Management?
+  - id: getDevice
+    intent: Get a device's details
+    question: What is the model and OS of a specific device?
+  - id: wipeDevice
+    intent: Wipe a device completely
+    question: How do I wipe a lost device so its data is gone?
+  - id: selectiveWipeDevice
+    intent: Remove only corporate data from a device
+    question: Can I wipe only the work data off a device without touching personal data?
+  phrasing_ops: 4
   slug: citrix-devices-api
 - baseURL: https://{customer-id}.xendesktop.net
   baseurl_source: declared
   description: Manage hypervisor connections
   name: Citrix Hypervisors API
+  phrasing_intents:
+  - id: listHypervisors
+    intent: List hypervisor connections
+    question: Which hypervisors are connected to my DaaS site?
+  phrasing_ops: 1
   slug: citrix-hypervisors-api
 - baseURL: https://{customer-id}.xendesktop.net
   baseurl_source: declared
   description: Launch applications and desktops
   name: Citrix Launch API
+  phrasing_intents:
+  - id: getLaunchStatus
+    intent: Check whether a resource is ready to launch
+    question: Is a published application or desktop ready to launch yet?
+  - id: launchResource
+    intent: Get an ICA file to launch a resource
+    question: How do I get an ICA file to launch an application or desktop?
+  phrasing_ops: 2
   slug: citrix-launch-api
 - baseURL: https://{customer-id}.xendesktop.net
   baseurl_source: declared
   description: Load balancing virtual servers and services
   name: Citrix Load Balancing API
+  phrasing_intents:
+  - id: listLbVservers
+    intent: List load balancing virtual servers
+    question: Which load balancing virtual servers are configured on my NetScaler?
+  - id: createLbVserver
+    intent: Create a load balancing virtual server
+    question: How do I add a new load balancing virtual server?
+  - id: getLbVserver
+    intent: Get a load balancing virtual server
+    question: What is configured on one load balancing virtual server?
+  - id: updateLbVserver
+    intent: Update a load balancing virtual server
+    question: How do I change the settings of an existing load balancing virtual server?
+  - id: deleteLbVserver
+    intent: Delete a load balancing virtual server
+    question: How do I remove a load balancing virtual server?
+  - id: listServices
+    intent: List services bound to virtual servers
+    question: Which services are bound to my load balancing virtual servers?
+  - id: listServiceGroups
+    intent: List service groups
+    question: What service groups are defined on my NetScaler?
+  - id: getLbVserverStats
+    intent: Get load balancing virtual server statistics
+    question: How are my load balancing virtual servers performing right now?
+  phrasing_ops: 8
   slug: citrix-load-balancing-api
 - baseURL: https://{customer-id}.xendesktop.net
   baseurl_source: declared
   description: Manage machine catalogs and provisioning
   name: Citrix Machine Catalogs API
+  phrasing_intents:
+  - id: listMachineCatalogs
+    intent: List machine catalogs
+    question: Which machine catalogs are configured in my DaaS site?
+  - id: createMachineCatalog
+    intent: Create a machine catalog
+    question: How do I create a catalog for provisioning virtual machines?
+  - id: getMachineCatalog
+    intent: Get a machine catalog
+    question: What are the details of one machine catalog?
+  - id: updateMachineCatalog
+    intent: Update a machine catalog
+    question: Can I rename an existing machine catalog?
+  - id: deleteMachineCatalog
+    intent: Delete a machine catalog
+    question: How do I delete a machine catalog I no longer use?
+  phrasing_ops: 5
   slug: citrix-machine-catalogs-api
 - baseURL: https://{customer-id}.xendesktop.net
   baseurl_source: declared
   description: Manage individual machines in catalogs
   name: Citrix Machines API
+  phrasing_intents:
+  - id: listMachines
+    intent: List machines in a DaaS site
+    question: Which machines are registered in my DaaS site?
+  - id: getMachine
+    intent: Get a machine's details
+    question: What are the details of one machine in my DaaS site?
+  phrasing_ops: 2
   slug: citrix-machines-api
 - baseURL: https://{customer-id}.xendesktop.net
   baseurl_source: declared
   description: Manage platform notifications
   name: Citrix Notifications API
+  phrasing_intents:
+  - id: listNotifications
+    intent: List platform notifications
+    question: What platform notifications does Citrix Cloud have for my customer?
+  phrasing_ops: 1
   slug: citrix-notifications-api
 - baseURL: https://{customer-id}.xendesktop.net
   baseurl_source: declared
   description: Device and app policy management
   name: Citrix Policies API
+  phrasing_intents:
+  - id: deployPolicy
+    intent: Deploy a policy to devices
+    question: How do I push a device policy out to a list of devices?
+  phrasing_ops: 1
   slug: citrix-policies-api
 - baseURL: https://{customer-id}.xendesktop.net
   baseurl_source: declared
   description: Manage resource locations within a customer
   name: Citrix Resource Locations API
+  phrasing_intents:
+  - id: listResourceLocations
+    intent: List resource locations
+    question: Which resource locations are configured for my customer?
+  - id: getResourceLocation
+    intent: Get a resource location
+    question: What are the details of one resource location?
+  phrasing_ops: 2
   slug: citrix-resource-locations-api
 - baseURL: https://{customer-id}.xendesktop.net
   baseurl_source: declared
   description: Enumerate available applications and desktops
   name: Citrix Resources API
+  phrasing_intents:
+  - id: listResources
+    intent: List available applications and desktops
+    question: Which applications and desktops can I launch from StoreFront?
+  phrasing_ops: 1
   slug: citrix-resources-api
 - baseURL: https://{customer-id}.xendesktop.net
   baseurl_source: declared
   description: Manage service principals for API automation
   name: Citrix Service Principals API
+  phrasing_intents:
+  - id: listServicePrincipals
+    intent: List service principals
+    question: Which service principals exist for my customer?
+  - id: createServicePrincipal
+    intent: Create a service principal
+    question: How do I create a service principal for API automation?
+  - id: getServicePrincipal
+    intent: Get a service principal
+    question: What are the details of one service principal?
+  - id: deleteServicePrincipal
+    intent: Delete a service principal
+    question: How do I remove a service principal?
+  phrasing_ops: 4
   slug: citrix-service-principals-api
 - baseURL: https://{customer-id}.xendesktop.net
   baseurl_source: declared
   description: Manage and monitor active sessions
   name: Citrix Sessions API
+  phrasing_intents:
+  - id: listSessions
+    intent: List active sessions in a DaaS site
+    question: Which active sessions are running on my DaaS site right now?
+  - id: getSession
+    intent: Get details of one session
+    question: What are the details of a specific active session?
+  - id: logoffSession
+    intent: Log off an active session
+    question: How do I log off a user from their session?
+  - id: disconnectSession
+    intent: Disconnect an active session without logging off
+    question: Can I disconnect a session without logging the user out?
+  - id: postSessionsList
+    intent: List active HDX sessions for the logged-in user
+    question: Which HDX sessions am I currently connected to?
+  - id: postSessionsDisconnect
+    intent: Disconnect an HDX session without logging off
+    question: Can I disconnect my HDX session without logging out?
+  - id: postSessionsLogoff
+    intent: Log off an HDX session
+    question: How do I log out of an HDX session I'm connected to?
+  phrasing_ops: 7
   slug: citrix-sessions-api
 - baseURL: https://{customer-id}.xendesktop.net
   baseurl_source: declared
   description: SSL certificates and configuration
   name: Citrix SSL API
+  phrasing_intents:
+  - id: listSslCertKeys
+    intent: List SSL certificate-key pairs
+    question: Which SSL certificate-key pairs are configured on my NetScaler?
+  phrasing_ops: 1
   slug: citrix-ssl-api
 - baseURL: https://{customer-id}.xendesktop.net
   baseurl_source: declared
   description: System configuration and statistics
   name: Citrix System API
+  phrasing_intents:
+  - id: getSystemStats
+    intent: Get system CPU, memory and throughput
+    question: How much CPU and memory is my NetScaler using?
+  - id: getNsConfig
+    intent: Get the current NetScaler configuration
+    question: What is the current system configuration of my NetScaler?
+  phrasing_ops: 2
   slug: citrix-system-api
 - baseURL: https://{customer-id}.xendesktop.net
   baseurl_source: declared
   description: User and group management
   name: Citrix Users API
+  phrasing_intents:
+  - id: filterUsers
+    intent: Search users and groups
+    question: How do I find a user or group by name?
+  phrasing_ops: 1
   slug: citrix-users-api
 - baseURL: https://api.analytics.cloud.com
   baseurl_source: contract
   description: The casvc API from Citrix — 1 operation(s) for casvc.
   name: Citrix Casvc API
+  phrasing_intents:
+  - id: postCasvcCustomeridMainpath
+    intent: Create a CASVC resource for a customer at a path
+    question: How do I create a new CASVC resource for a customer at a given path?
+  - id: getCasvcCustomeridMainpath
+    intent: Read a customer's CASVC resource by path
+    question: What does the CASVC service return for a customer at a given path?
+  - id: putCasvcCustomeridMainpath
+    intent: Replace a customer's CASVC resource at a path
+    question: How do I overwrite the CASVC resource at a path for a customer?
+  - id: deleteCasvcCustomeridMainpath
+    intent: Delete a customer's CASVC resource at a path
+    question: How can I remove a customer's CASVC resource at a specific path?
+  phrasing_ops: 4
   slug: citrix-casvc-api
 - baseURL: https://api.analytics.cloud.com
   baseurl_source: contract
@@ -197,11 +464,39 @@ apis:
   baseurl_source: contract
   description: The internal API from Citrix — 1 operation(s) for internal.
   name: Citrix Internal API
+  phrasing_intents:
+  - id: postInternalPath
+    intent: Create an internal path
+    question: How do I create a new internal path?
+  - id: getInternalPath
+    intent: Read an internal path
+    question: How do I read an internal configuration path?
+  - id: putInternalPath
+    intent: Write an internal path
+    question: How do I write a value to an internal path?
+  - id: deleteInternalPath
+    intent: Delete an internal path
+    question: How do I delete an internal path?
+  phrasing_ops: 4
   slug: citrix-internal-api
 - baseURL: https://api.analytics.cloud.com
   baseurl_source: contract
   description: The intra API from Citrix — 1 operation(s) for intra.
   name: Citrix Intra API
+  phrasing_intents:
+  - id: postIntraMainpath
+    intent: Submit data to an Intra path
+    question: How do I send a new submission to an Intra path?
+  - id: getIntraMainpath
+    intent: Read content at an Intra path
+    question: How do I fetch the content at a path in the Citrix Intra API?
+  - id: putIntraMainpath
+    intent: Replace content at an Intra path
+    question: How do I overwrite what is stored at an Intra path?
+  - id: deleteIntraMainpath
+    intent: Delete content at an Intra path
+    question: How do I remove what lives at an Intra path?
+  phrasing_ops: 4
   slug: citrix-intra-api
 artifact_total: 136
 collections:
@@ -719,7 +1014,7 @@ score:
     catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 17.0
     contract_governance: 13.6
@@ -733,7 +1028,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.4
+  previous_composite: 40.8
   provenance:
     agentic_access: derived
     contracts:
@@ -747,8 +1042,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

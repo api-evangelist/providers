@@ -6,54 +6,58 @@ access_model:
   pricing: unknown
   public: false
   source:
+  - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: verified
-    agentic_access: derived
+    agentic_access: true
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: open
     cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: true
-    dry_run_mode: false
+    dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
-    markdown_negotiation: na
+    idempotency: na
+    markdown_negotiation: true
     mcp_registry_listing: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     model_metadata: na
-    onboarding_descriptor: false
-    openapi_examples: partial
+    onboarding_descriptor: true
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
+    rate_limit_signal: verified
+    ratelimit_headers_declared: partial
+    reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 26.5
-  scored_at: '2026-12-20'
+  score: 64.7
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 1
+- acting_count: 0
   human_in_the_loop: 0
   name: LivaGlow Agentic Access
-  operation_count: 14
+  operation_count: 23
   slug: livaglow-de-agentic-access
-  summary_line: 14 operations · 1 acting
+  summary_line: 23 operations
 api_count: 1
 apis:
 - baseURL: https://livaglow.de
@@ -71,9 +75,9 @@ apis:
   description: Product data for Google Merchant Center and OpenAI/ChatGPT Shopping
   name: LivaGlow Feeds API
   slug: livaglow-de-feeds-api
-- baseURL: https://livaglow.de
+- baseURL: https://livaglow.de/api/mcp
   baseurl_source: declared
-  description: Model Context Protocol server (Streamable HTTP, JSON-RPC 2.0)
+  description: Read-only remote Model Context Protocol server (Streamable HTTP, JSON-RPC 2.0, no authentication) at https://livaglow.de/api/mcp, registered in the MCP Registry as de.livaglow/livaglow-shop
   name: LivaGlow MCP API
   slug: livaglow-de-mcp-api
 - baseURL: https://livaglow.de
@@ -81,12 +85,76 @@ apis:
   description: Health
   name: LivaGlow Status API
   slug: livaglow-de-status-api
-artifact_total: 9
+artifact_total: 17
 common:
+- group: operate
+  href: https://artifacts.apis.io/livaglow-de/rate-limits/livaglow-de-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/livaglow-de-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/livaglow-de/json-ld/livaglow-de-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/livaglow-de-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/livaglow-de/data-model/livaglow-de-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/livaglow-de-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/livaglow-de/changelog/livaglow-de-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/livaglow-de-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/livaglow-de/conventions/livaglow-de-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/livaglow-de-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/livaglow-de/authentication/livaglow-de-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/livaglow-de-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/livaglow-de/lifecycle/livaglow-de-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/livaglow-de-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/livaglow-de/errors/livaglow-de-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/livaglow-de-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/livaglow-de/errors/livaglow-de-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/livaglow-de-problem-types.yml
+- group: build
+  href: https://artifacts.apis.io/livaglow-de/mcp/livaglow-de-tool-crosswalk.yml
+  title: ''
+  type: X-ToolCrosswalk
+  url: mcp/livaglow-de-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/livaglow-de/mcp/livaglow-de-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/livaglow-de-mcp.yml
+- group: build
+  href: https://artifacts.apis.io/livaglow-de/integrations/livaglow-de-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/livaglow-de-integration-edges.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://livaglow.de/llms.txt
 - group: other
   href: https://artifacts.apis.io/livaglow-de/capabilities/livaglow-de-capability-edges.yml
   title: LivaGlow Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/livaglow-de-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/livaglow-de/agentic-access/livaglow-de-agentic-access.yml
@@ -131,12 +199,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/livaglow-de/hosts/livaglow-de-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/livaglow-de-hosts.yml
 - group: other
   href: https://artifacts.apis.io/livaglow-de/vendors/livaglow-de-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/livaglow-de-vendors.yml
 - group: commercial
   title: ''
@@ -159,7 +227,15 @@ common:
 - group: docs
   title: ''
   type: Documentation
-  url: https://livaglow.de/faq
+  url: https://livaglow.de/docs/api
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://livaglow.de/agb
+- group: other
+  title: ''
+  type: APIsJSON
+  url: https://livaglow.de/apis.json
 - group: operate
   title: ''
   type: StatusPage
@@ -173,99 +249,124 @@ common:
   type: AgentSkills
   url: https://livaglow.de/.well-known/agent-skills/index.json
 created: '2026-11-17'
-description: LivaGlow offers a custom printed mug service, allowing customers to design and personalize mugs with photos, text, and graphics using a 3D web interface. They provide a range of templates, AI‑assisted design tools, and detailed product information such as dimensions, resolution, and material. The site includes ordering, shipping, FAQs, and contact details, emphasizing small‑batch production, German‑based fulfillment, and compliance with consumer protection laws.
+description: LivaGlow is a German shop for personalised ceramic mugs (with T-shirts and hoodies designed on the website), offering a 3D web designer with templates and AI-assisted design. For agents it publishes a public, read-only, unauthenticated surface - product feeds, Markdown versions of every page, discovery files and a remote MCP server at https://livaglow.de/api/mcp that prices mugs, estimates delivery, searches the FAQ and builds design links. There is no order API; purchases are completed by the customer in the browser.
 image: https://livaglow.de/opengraph-image?824d7bc75bc20adf
+json_schemas:
+- name: HealthStatus
+  property_count: 2
+  slug: livaglow-de-health-status
+- name: JsonRpcErrorResponse
+  property_count: 3
+  slug: livaglow-de-json-rpc-error-response
+- name: JsonRpcRequest
+  property_count: 4
+  slug: livaglow-de-json-rpc-request
+- name: JsonRpcResult
+  property_count: 3
+  slug: livaglow-de-json-rpc-result
+jsonld:
+- class_count: 5
+  name: Livaglow De Context
+  property_count: 11
+  slug: livaglow-de-context
 layout: provider
-modified: '2026-11-17'
+mcp_servers:
+- description: Remote MCP server at livaglow.de; 11 tools listed.
+  name: LivaGlow MCP server
+  slug: livaglow-mcp-server
+modified: '2026-12-21'
 name: LivaGlow
 nav: Providers
 network: true
 overview: 'LivaGlow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Content API, Discovery API, Feeds API, and 2 more. Tagged areas include E-Commerce, Custom Print, German, Small Business, and Mug Design.
 
 
-  The LivaGlow catalog on APIs.io includes 1 Spectral governance ruleset.
+  The LivaGlow catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  LivaGlow''s developer surface includes documentation, support, and 17 more developer resources.'
+  LivaGlow''s developer surface includes changelog, authentication, API reference, documentation, support, and 29 more developer resources.'
 random_paper: 35
+rate_limits:
+- limit_count: 2
+  name: LivaGlow Rate Limits
+  slug: livaglow-de-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 91
+  effective_rule_count: 101
   extends:
   - spectral:oas
   name: LivaGlow API Rules
-  rule_count: 50
+  rule_count: 60
   severity_counts:
-    error: 48
+    error: 50
     hint: 0
-    info: 1
-    warn: 1
+    info: 4
+    warn: 6
   slug: livaglow-de-rules
 score:
-  band: thin
-  composite: 33.2
+  band: developing
+  composite: 39.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.32
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 23.9
+      score: 33.1
       weight: 0.15
-    - against: peer mean
-      contribution: -0.71
-      facet: upsert
-      mean: 7.06
-      score: 0.0
-      weight: 0.1
-    base: 32.59
+    base: 37.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.2
+    uncapped: 39.92
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 42.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 72.3
+    artifact_dirs: 25
+    catalog_earned: 70.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 6.7
   facets:
-    access_clarity: 8.5
+    access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 50.9
-    developer_ergonomics: 20.2
-    discoverability: 83.9
-    operational_transparency: 23.8
+    contract_quality: 30.0
+    developer_ergonomics: 38.8
+    discoverability: 85.0
+    operational_transparency: 57.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 32.7
+  previous_composite: 33.2
   provenance:
-    agentic_access: derived
+    agentic_access: first-party
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
+      derived: 5
+      marker_coverage: 100.0
       total: 5
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 33.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/livaglow-de/livaglow-de-2026-12-08T224947.png
 security:
+- kind: authentication
+  name: LivaGlow Authentication
+  slug: livaglow-de-authentication
+  summary_line: 1 scheme
 - kind: domain-security
   name: LivaGlow Domain Security
   slug: livaglow-de-domain-security

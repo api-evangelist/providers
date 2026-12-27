@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 36.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Hosted MCP server over streamable-HTTP with 5 discovery-first tools (search_engines, get_catalog, get_engine_schema, get_action_schema, call_engine). Auth via Authorization: Bearer ak_live_ key. Compa'
@@ -585,8 +587,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -605,10 +607,13 @@ skill_count: 3
 skills:
 - name: reefapi-engine-discovery
   slug: reefapi-engine-discovery
+  url: https://artifacts.apis.io/reefapi/skills/reefapi-engine-discovery.md
 - name: reefapi-market-research-sweep
   slug: reefapi-market-research-sweep
+  url: https://artifacts.apis.io/reefapi/skills/reefapi-market-research-sweep.md
 - name: reefapi-product-intelligence
   slug: reefapi-product-intelligence
+  url: https://artifacts.apis.io/reefapi/skills/reefapi-product-intelligence.md
 slug: reefapi
 tags:
 - Web Data

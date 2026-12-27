@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 228
   human_in_the_loop: 2
@@ -2368,7 +2370,7 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 95.7
     contract_governance: 31.8
@@ -2376,7 +2378,7 @@ score:
     developer_ergonomics: 36.6
     discoverability: 73.2
     operational_transparency: 45.2
-  previous_composite: 65.3
+  previous_composite: 65.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2393,8 +2395,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 30.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2421,12 +2423,16 @@ skill_count: 4
 skills:
 - name: Drive the 1Fort agent runtime to resolve a business and autofill a draft quote
   slug: 1fort-agent-runtime-autofill
+  url: https://artifacts.apis.io/1fort/skills/1fort-agent-runtime-autofill.md
 - name: Reconcile billing and renew a policy
   slug: 1fort-billing-and-renewal
+  url: https://artifacts.apis.io/1fort/skills/1fort-billing-and-renewal.md
 - name: Compare quotes, build the proposal, and bind
   slug: 1fort-quote-to-bind-and-proposal
+  url: https://artifacts.apis.io/1fort/skills/1fort-quote-to-bind-and-proposal.md
 - name: Submit a commercial insurance application for quotes
   slug: 1fort-submit-application-for-quotes
+  url: https://artifacts.apis.io/1fort/skills/1fort-submit-application-for-quotes.md
 slug: 1fort
 tags:
 - Insurance

@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -63,21 +65,50 @@ apis:
   baseurl_source: declared
   description: The Voices API from Google Cloud Text-To-Speech — 1 operation(s) for voices.
   name: Google Cloud Text-To-Speech Voices API
+  phrasing_intents:
+  - id: texttospeech.voices.list
+    intent: List voices available for text-to-speech
+    question: Which voices can I use to synthesize speech?
+  phrasing_ops: 1
   slug: google-cloud-text-to-speech-voices-api
 - baseURL: https://texttospeech.googleapis.com
   baseurl_source: declared
   description: The Cloud Text To Speech Operations API from Google Cloud Text-To-Speech — 2 operation(s) for cloud text to speech operations.
   name: Google Cloud Text-To-Speech Cloud Text To Speech Operations API
+  phrasing_intents:
+  - id: texttospeech.operations.cancel
+    intent: Cancel a long-running Text-to-Speech operation
+    question: How do I cancel a long-running Text-to-Speech operation?
+  - id: texttospeech.operations.delete
+    intent: Delete a long-running Text-to-Speech operation
+    question: How do I delete a long-running Text-to-Speech operation?
+  phrasing_ops: 2
   slug: google-cloud-text-to-speech-operations-api
 - baseURL: https://texttospeech.googleapis.com
   baseurl_source: declared
   description: The Cloud Text To Speech Projects API from Google Cloud Text-To-Speech — 3 operation(s) for cloud text to speech projects.
   name: Google Cloud Text-To-Speech Cloud Text To Speech Projects API
+  phrasing_intents:
+  - id: texttospeech.projects.locations.synthesizeLongAudio
+    intent: Synthesize long audio asynchronously
+    question: How do I turn a long script into speech without waiting for it to finish?
+  - id: texttospeech.projects.locations.operations.list
+    intent: List long-running operations
+    question: Which long-running speech operations are still in progress?
+  - id: texttospeech.projects.locations.operations.get
+    intent: Get a long-running operation
+    question: Has my long audio synthesis finished yet?
+  phrasing_ops: 3
   slug: google-cloud-text-to-speech-projects-api
 - baseURL: https://texttospeech.googleapis.com
   baseurl_source: declared
   description: The Cloud Text To Speech Text API from Google Cloud Text-To-Speech — 1 operation(s) for cloud text to speech text.
   name: Google Cloud Text-To-Speech Cloud Text To Speech Text API
+  phrasing_intents:
+  - id: texttospeech.text.synthesize
+    intent: Synthesize speech from text
+    question: How do I turn a sentence into spoken audio?
+  phrasing_ops: 1
   slug: google-cloud-text-to-speech-text-api
 artifact_total: 31
 collections:
@@ -446,7 +477,7 @@ score:
     catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
@@ -454,7 +485,7 @@ score:
     developer_ergonomics: 65.7
     discoverability: 89.3
     operational_transparency: 78.6
-  previous_composite: 72.5
+  previous_composite: 72.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -471,8 +502,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 38.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -495,8 +526,10 @@ skill_count: 2
 skills:
 - name: long-audio-synthesis
   slug: google-cloud-text-to-speech-long-audio
+  url: https://artifacts.apis.io/google-cloud-text-to-speech/skills/google-cloud-text-to-speech-long-audio.md
 - name: synthesize-speech
   slug: google-cloud-text-to-speech-synthesize-speech
+  url: https://artifacts.apis.io/google-cloud-text-to-speech/skills/google-cloud-text-to-speech-synthesize-speech.md
 slug: google-cloud-text-to-speech
 tags:
 - Audio

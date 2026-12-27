@@ -195,6 +195,7 @@ skill_count: 1
 skills:
 - name: calculator
   slug: employercostcalculator-co-uk-calculator
+  url: https://artifacts.apis.io/employercostcalculator-co-uk/skills/employercostcalculator-co-uk-calculator.md
 slug: employercostcalculator-co-uk
 tags:
 - Finance

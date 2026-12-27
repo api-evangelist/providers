@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,19 +48,39 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.maxex.com/contact/support/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.maxex.com/privacy-policy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.maxex.com/company/news/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.maxex.com/company/leadership/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.maxex.com/
 - group: other
   href: https://artifacts.apis.io/maxexchange/hosts/maxexchange-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/maxexchange-hosts.yml
 - group: other
   href: https://artifacts.apis.io/maxexchange/vendors/maxexchange-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/maxexchange-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/maxexchange/security/maxexchange-domain-security.yml
@@ -78,41 +100,46 @@ coverage:
   reason: auth-required
   state: gated
 created: '2026-12-15'
-description: 'Maxexchange is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: MAXEX operates a digital mortgage exchange that connects mortgage originators, banks and financial institutions with institutional buyers, portfolio buyers and securitizers. It offers a suite of non‑agency loan programs—including jumbo, conforming, non‑QM and DSCR—through delegated, non‑delegated and bulk channels, aiming to increase liquidity, efficiency and transparency in the secondary mortgage market.
+image: https://www.maxex.com/wp-content/uploads/2021/07/homepage-featured-e1635279449109.png
 layout: provider
 modified: '2026-12-15'
 name: Maxexchange
 nav: Providers
 network: true
-overview: Maxexchange is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: 'Maxexchange is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Mortgage Exchange, Secondary Market, Mortgage Buyers, Mortgage Sellers, and Financial Institutions.
+
+
+  Maxexchange''s developer surface includes support, documentation, and 7 more developer resources.'
 random_paper: 1
 score:
   band: minimal
-  composite: 0.8
+  composite: 8.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.85
+      contribution: -1.38
       facet: regulatory
       mean: 15.1
-      score: 2.8
+      score: 5.9
       weight: 0.15
-    base: 2.68
+    base: 9.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.84
+    uncapped: 8.3
   coverage:
-    artifact_dirs: 4
-    catalog_earned: 15.0
+    artifact_dirs: 7
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 7.6
   facets:
-    access_clarity: 0.0
+    access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 26.8
+    developer_ergonomics: 14.0
+    discoverability: 51.8
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -120,15 +147,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  provenance: null
+  previous_composite: 0.7
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 2.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 5.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -137,9 +167,15 @@ security:
 - kind: domain-security
   name: Maxexchange Domain Security
   slug: maxexchange-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: maxexchange
 tags:
-- Company
+- Mortgage Exchange
+- Secondary Market
+- Mortgage Buyers
+- Mortgage Sellers
+- Financial Institutions
+- Non‑Agency Programs
+- Digital Marketplace
 website: https://www.maxex.com/
 ---

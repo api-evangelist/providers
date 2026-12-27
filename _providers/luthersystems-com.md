@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: 'Model Context Protocol surface for AgentSearch in two deployments. Hosted: POST https://agentsearch.luthersystems.com/api/mcp, Streamable HTTP, protocol version 2025-06-18, serverInfo agentsearch 0.1.'
@@ -75,34 +77,64 @@ apis:
   conformant_ops: 0
   description: The Agent API from Luther Systems — 1 operation(s) for agent.
   name: Luther Systems Agent API
+  phrasing_intents:
+  - id: getApiAgentByName
+    intent: Get one agent profile
+    question: How do I look up a single agent's profile by name?
+  phrasing_ops: 1
   slug: luthersystems-com-agent-api
 - baseURL: https://agentsearch.luthersystems.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Browse API from Luther Systems — 1 operation(s) for browse.
   name: Luther Systems Browse API
+  phrasing_intents:
+  - id: getApiBrowse
+    intent: Browse the AgentSearch index
+    question: Which AI agents and MCP servers are in the AgentSearch index?
+  phrasing_ops: 1
   slug: luthersystems-com-browse-api
 - baseURL: https://agentsearch.luthersystems.com
   baseurl_source: declared
   description: The Found Agent API from Luther Systems — 1 operation(s) for found agent.
   name: Luther Systems Found Agent API
+  phrasing_intents:
+  - id: postApiFoundAgent
+    intent: Live-score an agent URL
+    question: Can I get a live score for an agent URL that isn't in the index yet?
+  phrasing_ops: 1
   slug: luthersystems-com-found-agent-api
 - baseURL: https://agentsearch.luthersystems.com
   baseurl_source: declared
   description: The Search API from Luther Systems — 1 operation(s) for search.
   name: Luther Systems Search API
+  phrasing_intents:
+  - id: postApiSearch
+    intent: Search the AI agent index
+    question: Which AI agents best match my natural-language query?
+  phrasing_ops: 1
   slug: luthersystems-com-search-api
 - baseURL: https://agentsearch.luthersystems.com
   baseurl_source: declared
   conformant_ops: 1
   description: The Stats API from Luther Systems — 1 operation(s) for stats.
   name: Luther Systems Stats API
+  phrasing_intents:
+  - id: getApiStats
+    intent: Get index summary stats
+    question: What are the overall stats for the AgentSearch index?
+  phrasing_ops: 1
   slug: luthersystems-com-stats-api
 - baseURL: https://agentsearch.luthersystems.com
   baseurl_source: declared
   conformant_ops: 0
   description: The .well Known API from Luther Systems — 1 operation(s) for .well known.
   name: Luther Systems .well Known API
+  phrasing_intents:
+  - id: getWellKnownAgentJson
+    intent: Get the A2A agent card for AgentSearch
+    question: What skills does AgentSearch advertise for its agents?
+  phrasing_ops: 1
   slug: luthersystems-com-well-known-api
 artifact_total: 23
 common:
@@ -419,8 +451,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 26.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -443,10 +475,13 @@ skill_count: 3
 skills:
 - name: agentsearch-find-agent
   slug: luthersystems-com-agentsearch-find-agent
+  url: https://artifacts.apis.io/luthersystems-com/skills/luthersystems-com-agentsearch-find-agent.md
 - name: insideout
   slug: luthersystems-com-insideout-SKILL
+  url: https://artifacts.apis.io/luthersystems-com/skills/luthersystems-com-insideout-SKILL.md
 - name: substrate
   slug: luthersystems-com-substrate-SKILL
+  url: https://artifacts.apis.io/luthersystems-com/skills/luthersystems-com-substrate-SKILL.md
 slug: luthersystems-com
 tags:
 - Agents

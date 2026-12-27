@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -62,47 +64,161 @@ apis:
   baseurl_source: declared
   description: The CAD Operations API from bitbybit-dev — 3 operation(s) for cad operations.
   name: bitbybit-dev CAD Operations API
+  phrasing_intents:
+  - id: postApiV1CadExecute
+    intent: Run one CAD operation
+    question: How do I create a box with a single operation?
+  - id: postApiV1CadPipeline
+    intent: Run a sequence of CAD operations
+    question: How do I create a model by chaining several CAD operations?
+  - id: postApiV1CadCompound
+    intent: Run independent CAD operations in parallel
+    question: How do I generate several models at once without dependencies?
+  phrasing_ops: 3
   slug: bitbybit-dev-cad-operations-api
 - baseURL: https://api.bitbybit.dev
   baseurl_source: declared
   description: The Convert API from bitbybit-dev — 4 operation(s) for convert.
   name: bitbybit-dev Convert API
+  phrasing_intents:
+  - id: postApiV1ConvertStepToGltf
+    intent: Convert a STEP file to glTF
+    question: How do I turn a STEP file into a glTF model?
+  - id: postApiV1ConvertStepToGltfAdvanced
+    intent: Convert STEP to glTF with advanced options
+    question: Can I choose the coordinate system when converting STEP to glTF?
+  - id: postApiV1ConvertStepToGltfWithDraco
+    intent: Convert STEP to compressed Draco glTF
+    question: Can I get a Draco-compressed glTF file from a STEP model?
+  - id: postApiV1ConvertStepToGltfAdvancedWithDraco
+    intent: Convert STEP to Draco glTF with advanced options
+    question: Can I combine Draco compression with advanced STEP to glTF options?
+  phrasing_ops: 4
   slug: bitbybit-dev-convert-api
 - baseURL: https://api.bitbybit.dev
   baseurl_source: declared
   description: The Files API from bitbybit-dev — 4 operation(s) for files.
   name: bitbybit-dev Files API
+  phrasing_intents:
+  - id: postApiV1FilesUpload
+    intent: Request a pre-signed upload URL
+    question: How do I upload a CAD file to Bitbybit for conversion?
+  - id: getApiV1Files
+    intent: List uploaded files
+    question: Which CAD files have I uploaded?
+  - id: getApiV1FilesByFileId
+    intent: Get a file's details and download URL
+    question: Where do I download a file I uploaded?
+  - id: deleteApiV1FilesByFileId
+    intent: Delete an uploaded file
+    question: How do I permanently delete a CAD file I uploaded?
+  - id: postApiV1FilesByFileIdConfirm
+    intent: Confirm an upload to a pre-signed URL
+    question: How do I mark an upload as confirmed after PUTting to the pre-signed URL?
+  phrasing_ops: 5
   slug: bitbybit-dev-files-api
 - baseURL: https://api.bitbybit.dev
   baseurl_source: declared
   conformant_ops: 0
   description: The Health API from bitbybit-dev — 1 operation(s) for health.
   name: bitbybit-dev Health API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check the CAD Cloud API health
+    question: Is the Bitbybit CAD Cloud API up and ready?
+  phrasing_ops: 1
   slug: bitbybit-dev-health-api
 - baseURL: https://api.bitbybit.dev
   baseurl_source: declared
   description: The Models API from bitbybit-dev — 5 operation(s) for models.
   name: bitbybit-dev Models API
+  phrasing_intents:
+  - id: getApiV1Models
+    intent: List available parametric models
+    question: Which parametric models can I generate?
+  - id: postApiV1ModelsDefinitions
+    intent: Get parameter schemas for models
+    question: What parameters and defaults does a model need?
+  - id: postApiV1ModelsByModelName
+    intent: Generate a parametric model
+    question: How do I generate a dragon cup model?
+  - id: postApiV1ModelsByModelNameBatch
+    intent: Generate a batch of a model
+    question: Can I generate several dragon cups with different parameters in one request?
+  - id: getApiV1ModelsByModelNameParams
+    intent: Get a model's parameter schema
+    question: What parameters does a dragon cup model take?
+  phrasing_ops: 5
   slug: bitbybit-dev-models-api
 - baseURL: https://api.bitbybit.dev
   baseurl_source: declared
   description: The Models - Dragon Cup API from bitbybit-dev — 1 operation(s) for models - dragon cup.
   name: bitbybit-dev Models - Dragon Cup API
+  phrasing_intents:
+  - id: postApiV1ModelsDragonCup
+    intent: Build a dragon-scale cup model
+    question: How do I generate a parametric dragon-scale cup with a twisted body?
+  phrasing_ops: 1
   slug: bitbybit-dev-models-dragon-cup-api
 - baseURL: https://api.bitbybit.dev
   baseurl_source: declared
   description: The Models - Phone Nest API from bitbybit-dev — 1 operation(s) for models - phone nest.
   name: bitbybit-dev Models - Phone Nest API
+  phrasing_intents:
+  - id: postApiV1ModelsPhoneNest
+    intent: Build a parametric phone nest model
+    question: How do I generate a 3D-printable phone stand with a cradle?
+  phrasing_ops: 1
   slug: bitbybit-dev-models-phone-nest-api
 - baseURL: https://api.bitbybit.dev
   baseurl_source: declared
   description: The Sheet Metal API from bitbybit-dev — 5 operation(s) for sheet metal.
   name: bitbybit-dev Sheet Metal API
+  phrasing_intents:
+  - id: postApiV1CadProUnfoldFaceToFlat
+    intent: Flatten one face of a sheet metal part
+    question: How do I flatten a single developable face of a sheet metal part to flat geometry?
+  - id: postApiV1CadProUnfoldFaceReport
+    intent: Report unfold metrics for one face
+    question: Can I get developability and area metrics for a single face before unfolding it?
+  - id: postApiV1CadProUnfoldSolidToFlat
+    intent: Flatten all solids of a sheet metal part
+    question: How do I unfold every solid in a sheet metal part into one flat pattern?
+  - id: postApiV1CadProUnfoldSolidReport
+    intent: Report unfold metrics for all solids
+    question: Can I get per-solid unfold metrics for every solid in a sheet metal part?
+  - id: postApiV1CadProUnfoldSolid
+    intent: Flatten all solids and report metrics
+    question: Can I unfold every solid in a sheet metal part and get per-solid metrics in one call?
+  phrasing_ops: 5
   slug: bitbybit-dev-sheet-metal-api
 - baseURL: https://api.bitbybit.dev
   baseurl_source: declared
   description: The Tasks API from bitbybit-dev — 6 operation(s) for tasks.
   name: bitbybit-dev Tasks API
+  phrasing_intents:
+  - id: getApiV1Tasks
+    intent: List my CAD generation tasks
+    question: Which CAD generation tasks are still running?
+  - id: getApiV1TasksByTaskId
+    intent: Check a CAD task's status
+    question: Has my CAD model finished processing?
+  - id: deleteApiV1TasksByTaskId
+    intent: Cancel a CAD task
+    question: Can I cancel a CAD task that is still queued?
+  - id: getApiV1TasksByTaskIdResult
+    intent: Download a CAD task's primary result
+    question: Where do I download the main output of a finished CAD task?
+  - id: getApiV1TasksByTaskIdResultByFormat
+    intent: Download a CAD task result in a format
+    question: Can I download a CAD task's output as a GLTF file?
+  - id: getApiV1TasksByTaskIdResults
+    intent: Download all results of a CAD task
+    question: Can I get every output format of a CAD task in one call?
+  - id: postApiV1TasksByTaskIdRetry
+    intent: Retry a failed CAD task
+    question: Can I re-run a CAD task that failed or was cancelled?
+  phrasing_ops: 7
   slug: bitbybit-dev-tasks-api
 artifact_total: 35
 common:
@@ -374,13 +490,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 51.42
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
@@ -394,7 +510,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.0
+  previous_composite: 51.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -411,8 +527,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -431,6 +547,7 @@ skill_count: 1
 skills:
 - name: execute-cad
   slug: bitbybit-dev-execute-cad
+  url: https://artifacts.apis.io/bitbybit-dev/skills/bitbybit-dev-execute-cad.md
 slug: bitbybit-dev
 tags:
 - 3D CAD

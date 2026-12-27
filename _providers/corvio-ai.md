@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 63.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 43
   human_in_the_loop: 2
@@ -464,8 +466,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -483,14 +485,19 @@ skill_count: 5
 skills:
 - name: corvio-ai-ask-a-workspace-question
   slug: corvio-ai-ask-a-workspace-question
+  url: https://artifacts.apis.io/corvio-ai/skills/corvio-ai-ask-a-workspace-question.md
 - name: corvio-ai-create-and-edit-a-document
   slug: corvio-ai-create-and-edit-a-document
+  url: https://artifacts.apis.io/corvio-ai/skills/corvio-ai-create-and-edit-a-document.md
 - name: corvio-ai-review-document-comments
   slug: corvio-ai-review-document-comments
+  url: https://artifacts.apis.io/corvio-ai/skills/corvio-ai-review-document-comments.md
 - name: corvio-ai-sync-local-markdown
   slug: corvio-ai-sync-local-markdown
+  url: https://artifacts.apis.io/corvio-ai/skills/corvio-ai-sync-local-markdown.md
 - name: corvio-ai-upload-and-organize-a-file
   slug: corvio-ai-upload-and-organize-a-file
+  url: https://artifacts.apis.io/corvio-ai/skills/corvio-ai-upload-and-organize-a-file.md
 slug: corvio-ai
 tags:
 - Company

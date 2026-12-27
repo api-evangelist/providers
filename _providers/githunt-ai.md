@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -61,26 +63,69 @@ apis:
   baseurl_source: declared
   description: The Briefs API from githunt-ai — 2 operation(s) for briefs.
   name: githunt-ai Briefs API
+  phrasing_intents:
+  - id: createBrief
+    intent: Submit a sourcing brief to find developers
+    question: How do I find developers in a region with certain skills without running dozens of searches?
+  - id: getBrief
+    intent: Check a sourcing brief's progress or result
+    question: Has my sourcing brief finished yet, and what did it find?
+  phrasing_ops: 2
   slug: githunt-ai-briefs-api
 - baseURL: https://api.githunt.ai
   baseurl_source: declared
   description: The Lists API from githunt-ai — 3 operation(s) for lists.
   name: githunt-ai Lists API
+  phrasing_intents:
+  - id: addSeenLogins
+    intent: Record logins on a seen list
+    question: How do I mark GitHub logins as reviewed on a seen list?
+  - id: removeSeenLogins
+    intent: Remove logins from a seen list
+    question: How do I take GitHub logins off a seen list?
+  - id: getSeenList
+    intent: List a seen list
+    question: What logins are on a seen list?
+  - id: deleteSeenList
+    intent: Delete a seen list
+    question: How do I delete a seen list and its entries?
+  - id: claimSeenLogins
+    intent: Claim logins for a brief
+    question: How do I reserve GitHub logins for one search run?
+  phrasing_ops: 5
   slug: githunt-ai-lists-api
 - baseURL: https://api.githunt.ai
   baseurl_source: declared
   description: The Profile API from githunt-ai — 1 operation(s) for profile.
   name: githunt-ai Profile API
+  phrasing_intents:
+  - id: analyzeProfile
+    intent: Run a deep profile analysis for a GitHub user
+    question: How do I get a deep profile analysis for one GitHub developer?
+  phrasing_ops: 1
   slug: githunt-ai-profile-api
 - baseURL: https://api.githunt.ai
   baseurl_source: declared
   description: The Search API from githunt-ai — 1 operation(s) for search.
   name: githunt-ai Search API
+  phrasing_intents:
+  - id: searchDevelopers
+    intent: Search GitHub developers by location, role and skills
+    question: Can I find senior Python developers in Berlin?
+  phrasing_ops: 1
   slug: githunt-ai-search-api
 - baseURL: https://api.githunt.ai
   baseurl_source: declared
   description: The Users API from githunt-ai — 2 operation(s) for users.
   name: githunt-ai Users API
+  phrasing_intents:
+  - id: getDeveloper
+    intent: Get a GitHub developer's profile
+    question: How do I look up a GitHub user's profile by username?
+  - id: getDeveloperEvidence
+    intent: Get evidence for a developer's skills
+    question: Can I see the typed evidence for a developer against specific skills?
+  phrasing_ops: 2
   slug: githunt-ai-users-api
 artifact_total: 21
 common:
@@ -302,13 +347,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 47.76
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 35.6
@@ -322,7 +367,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.3
+  previous_composite: 47.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -343,8 +388,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -363,6 +408,7 @@ skill_count: 1
 skills:
 - name: search-developers
   slug: githunt-ai-search-developers
+  url: https://artifacts.apis.io/githunt-ai/skills/githunt-ai-search-developers.md
 slug: githunt-ai
 tags:
 - Company

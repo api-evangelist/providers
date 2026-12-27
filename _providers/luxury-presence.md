@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -64,26 +66,129 @@ apis:
   baseurl_source: declared
   description: The Agents API from Luxury Presence — 5 operation(s) for agents.
   name: Luxury Presence Agents API
+  phrasing_intents:
+  - id: AgentsController_handleGetAgents
+    intent: List agents
+    question: Which agents are listed on the website?
+  - id: AgentsController_handlePostAgent
+    intent: Create an agent
+    question: How do I add a new agent with a license number?
+  - id: AgentsController_handleGetAgent
+    intent: Get an agent
+    question: What are the details of one agent?
+  - id: AgentsController_handlePatchAgent
+    intent: Update an agent
+    question: How do I change an agent's bio or website?
+  - id: AgentsController_handleDeleteAgent
+    intent: Delete an agent
+    question: How do I remove an agent from the site?
+  - id: AgentsController_handleBulkCreateAgents
+    intent: Bulk create agents
+    question: Can I add many agents in one request?
+  - id: AgentsController_handleDeleteAgentSocialLink
+    intent: Remove an agent's social link
+    question: How do I remove one social link from an agent?
+  - id: AgentsController_handleBulkDeleteAgent
+    intent: Delete several agents
+    question: Can I delete multiple agents in one call?
+  phrasing_ops: 8
   slug: luxury-presence-agents-api
 - baseURL: https://api.luxurypresence.com
   baseurl_source: declared
   description: The Media API from Luxury Presence — 1 operation(s) for media.
   name: Luxury Presence Media API
+  phrasing_intents:
+  - id: MediaReadController_getMedia
+    intent: Get a media record by ID
+    question: How do I fetch a single media record by its ID?
+  phrasing_ops: 1
   slug: luxury-presence-media-api
 - baseURL: https://api.luxurypresence.com
   baseurl_source: declared
   description: The Offices API from Luxury Presence — 5 operation(s) for offices.
   name: Luxury Presence Offices API
+  phrasing_intents:
+  - id: OfficesController_handleGetOffices
+    intent: List offices
+    question: Which offices are set up in Luxury Presence?
+  - id: OfficesController_handlePostOffice
+    intent: Create an office
+    question: How do I add a new office with a photo and hours?
+  - id: OfficesController_handleGetOffice
+    intent: Get an office
+    question: What are the details of one office?
+  - id: OfficesController_handlePatchOffice
+    intent: Update an office
+    question: How do I change an office's phone number or hours?
+  - id: OfficesController_handleDeleteOffice
+    intent: Delete an office
+    question: How do I remove an office?
+  - id: OfficesController_handleBulkCreateOffices
+    intent: Create offices in bulk
+    question: Can I add many offices at once?
+  - id: OfficesController_handleBulkDeleteOffice
+    intent: Delete offices in bulk
+    question: Can I delete several offices at once?
+  - id: OfficesController_handleGetOfficeAgents
+    intent: List an office's agents
+    question: Who are the agents assigned to an office?
+  phrasing_ops: 10
   slug: luxury-presence-offices-api
 - baseURL: https://api.luxurypresence.com
   baseurl_source: declared
   description: The Teams API from Luxury Presence — 5 operation(s) for teams.
   name: Luxury Presence Teams API
+  phrasing_intents:
+  - id: TeamsController_handleGetTeams
+    intent: List teams
+    question: Which teams exist in our CMS?
+  - id: TeamsController_handlePostTeam
+    intent: Create a team
+    question: How do I add a new team to the CMS?
+  - id: TeamsController_handleGetTeam
+    intent: Get a team
+    question: What details are stored for one team?
+  - id: TeamsController_handlePatchTeam
+    intent: Update a team
+    question: How do I change a team's phone number or website?
+  - id: TeamsController_handleDeleteTeam
+    intent: Delete a team
+    question: How do I remove a team from the CMS?
+  - id: TeamsController_handleGetTeamAgents
+    intent: List a team's members
+    question: Who are the agents on a particular team?
+  - id: TeamsController_handleDeleteTeamAgents
+    intent: Remove agents from a team
+    question: How do I take agents off a team?
+  - id: TeamsController_handlePostTeamAgents
+    intent: Add agents to a team
+    question: How do I assign agents to a team?
+  phrasing_ops: 10
   slug: luxury-presence-teams-api
 - baseURL: https://api.luxurypresence.com
   baseurl_source: declared
   description: The Webhooks API from Luxury Presence — 3 operation(s) for webhooks.
   name: Luxury Presence Webhooks API
+  phrasing_intents:
+  - id: WebhookController_createWebhook
+    intent: Subscribe a URL to events
+    question: How do I get CRM events sent to my own endpoint?
+  - id: WebhookController_listWebhooks
+    intent: List webhook subscriptions
+    question: Which webhooks are subscribed to my CRM account?
+  - id: WebhookController_getWebhook
+    intent: Get a webhook subscription
+    question: What URL and events does a specific webhook subscribe to?
+  - id: WebhookController_updateWebhook
+    intent: Update a webhook subscription
+    question: Can I change the URL or events of an existing webhook?
+  - id: WebhookController_deleteWebhook
+    intent: Delete a webhook subscription
+    question: How do I stop events being sent to an endpoint?
+  - id: WebhookController_exampleWebhookPayload
+    intent: Preview a webhook payload
+    question: What does a webhook payload look like for a given event?
+  phrasing_ops: 6
   slug: luxury-presence-webhooks-api
 artifact_total: 21
 asyncapis:
@@ -332,7 +437,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 0.0
   facets:
     access_clarity: 66.0
     contract_governance: 18.2
@@ -340,7 +445,7 @@ score:
     developer_ergonomics: 45.9
     discoverability: 71.7
     operational_transparency: 7.1
-  previous_composite: 49.9
+  previous_composite: 47.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -357,8 +462,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -377,10 +482,13 @@ skill_count: 3
 skills:
 - name: Manage an office roster
   slug: luxury-presence-manage-office-roster
+  url: https://artifacts.apis.io/luxury-presence/skills/luxury-presence-manage-office-roster.md
 - name: Onboard agents to Luxury Presence
   slug: luxury-presence-onboard-agents
+  url: https://artifacts.apis.io/luxury-presence/skills/luxury-presence-onboard-agents.md
 - name: Subscribe to lead-activity webhooks
   slug: luxury-presence-subscribe-lead-webhooks
+  url: https://artifacts.apis.io/luxury-presence/skills/luxury-presence-subscribe-lead-webhooks.md
 slug: luxury-presence
 tags:
 - Company

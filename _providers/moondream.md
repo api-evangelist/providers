@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -65,11 +67,33 @@ apis:
   baseurl_source: declared
   description: OpenAI-compatible chat completions endpoint.
   name: Moondream OpenAI Compatibility API
+  phrasing_intents:
+  - id: createChatCompletion
+    intent: Send a chat message with images and streaming
+    question: How do I send an image along with a chat message to Moondream?
+  phrasing_ops: 1
   slug: moondream-openai-compatibility-api
 - baseURL: https://api.moondream.ai/v1
   baseurl_source: declared
   description: Moondream vision Skills — query, caption, detect, point, segment.
   name: Moondream Skills API
+  phrasing_intents:
+  - id: query
+    intent: Answer a question about an image
+    question: How do I ask a model to answer a question about a picture?
+  - id: caption
+    intent: Describe an image in natural language
+    question: How do I generate a caption for a photo?
+  - id: detect
+    intent: Find objects in an image
+    question: How do I get bounding boxes for an object in a picture?
+  - id: point
+    intent: Get center coordinates of an object
+    question: How do I get the center pixel of an object in an image?
+  - id: segment
+    intent: Draw a segmentation mask for an object
+    question: How do I get an SVG path mask of an object?
+  phrasing_ops: 5
   slug: moondream-skills-api
 artifact_total: 14
 collections:
@@ -322,7 +346,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
@@ -330,7 +354,7 @@ score:
     developer_ergonomics: 68.0
     discoverability: 66.1
     operational_transparency: 19.0
-  previous_composite: 49.8
+  previous_composite: 49.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -351,8 +375,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -371,10 +395,13 @@ skill_count: 3
 skills:
 - name: Caption an image
   slug: moondream-caption-image
+  url: https://artifacts.apis.io/moondream/skills/moondream-caption-image.md
 - name: Detect and locate objects in an image
   slug: moondream-detect-and-point
+  url: https://artifacts.apis.io/moondream/skills/moondream-detect-and-point.md
 - name: Ask questions about an image
   slug: moondream-visual-qa
+  url: https://artifacts.apis.io/moondream/skills/moondream-visual-qa.md
 slug: moondream
 tags:
 - Company

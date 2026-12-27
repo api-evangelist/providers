@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: full
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-12-20'
+  score: 37.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -339,8 +341,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -358,6 +360,7 @@ skill_count: 1
 skills:
 - name: smarterdata-verify-and-crawl
   slug: smarterdata-verify-and-crawl
+  url: https://artifacts.apis.io/smarterdata/skills/smarterdata-verify-and-crawl.md
 slug: smarterdata
 tags:
 - Data

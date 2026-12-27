@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 48.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -62,22 +64,69 @@ apis:
   baseurl_source: declared
   description: Token-scoped quota and access status.
   name: gribstream-com Account API
+  phrasing_intents:
+  - id: getQuota
+    intent: Check my daily credit quota and status
+    question: How many forecast credits do I have left today?
+  phrasing_ops: 1
   slug: gribstream-com-account-api
 - baseURL: https://gribstream.com
   baseurl_source: declared
   conformant_ops: 1
   description: Free public dataset, parameter and selector discovery endpoints.
   name: gribstream-com Catalog API
+  phrasing_intents:
+  - id: getCatalogDatasets
+    intent: Browse the public dataset catalog
+    question: Which public weather datasets are available for discovery?
+  - id: getCatalogDataset
+    intent: Get metadata for one dataset
+    question: What metadata is available for a single weather dataset?
+  - id: getCatalogDatasetSelectors
+    intent: List every exact selector for a dataset
+    question: What exact selector variants does a dataset support?
+  - id: getCatalogDatasetParameters
+    intent: List parameter groups for a dataset
+    question: Which parameter short names does a dataset expose?
+  - id: getCatalogDatasetParameter
+    intent: Get one parameter's selector variants
+    question: What selector variants exist for a single parameter in a dataset?
+  - id: getCatalogSharedParameters
+    intent: Browse curated cross-dataset parameters
+    question: What shared parameter presets exist for multi-model dashboards?
+  - id: getCatalogSharedParameter
+    intent: Get one shared parameter preset
+    question: How do I resolve a shared parameter preset for one dataset?
+  phrasing_ops: 7
   slug: gribstream-com-catalog-api
 - baseURL: https://gribstream.com
   baseurl_source: declared
   description: Authenticated, metered native coordinate inventories.
   name: gribstream-com Grid coordinates API
+  phrasing_intents:
+  - id: getDatasetNativeCoordinates
+    intent: Get native grid cell centers for a dataset
+    question: How do I get the exact native grid cell centers for a weather model?
+  phrasing_ops: 1
   slug: gribstream-com-grid-coordinates-api
 - baseURL: https://gribstream.com
   baseurl_source: declared
   description: Historical and forecast-run extraction endpoints.
   name: gribstream-com Weather data API
+  phrasing_intents:
+  - id: postDatasetRuns
+    intent: Get every forecast run for a time window
+    question: Can I retrieve every model run for a given valid-time window, not just the latest?
+  - id: postDatasetForecastsAlias
+    intent: Get all forecast runs (legacy alias)
+    question: Does the old /forecasts endpoint still return every model run for a window?
+  - id: postDatasetTimeseries
+    intent: Get the latest run for each valid time
+    question: How do I get the most recent model run for each valid time?
+  - id: postDatasetHistoryAlias
+    intent: Get the latest run for each valid time (legacy alias)
+    question: Is there a legacy alias for /timeseries that returns the latest run per valid time?
+  phrasing_ops: 4
   slug: gribstream-com-weather-data-api
 artifact_total: 17
 common:
@@ -280,13 +329,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 42.87
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 57.0
     catalog_earned_first_party: 0.0
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 38.3
     contract_governance: 19.7
@@ -300,7 +349,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 42.5
+  previous_composite: 42.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -317,8 +366,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -337,6 +386,7 @@ skill_count: 1
 skills:
 - name: gribstream-com-get-latest-forecasts
   slug: gribstream-com-get-latest-forecasts
+  url: https://artifacts.apis.io/gribstream-com/skills/gribstream-com-get-latest-forecasts.md
 slug: gribstream-com
 tags:
 - Company

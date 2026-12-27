@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 53.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: GoFundMe Pro's single sign-on service, implemented against OpenID Connect, letting third-party apps register and log people in with their Classy/GoFundMe Pro account. Authorization endpoint at login.c
@@ -1895,7 +1897,7 @@ score:
     catalog_gap: 57.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.8
+  delta: 0.0
   facets:
     access_clarity: 59.6
     contract_governance: 18.2
@@ -1908,7 +1910,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 62.7
+  previous_composite: 59.9
   provenance:
     conformance: derived
     contracts:
@@ -1924,8 +1926,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 47.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1952,12 +1954,16 @@ skill_count: 4
 skills:
 - name: Read GoFundMe Pro campaign progress and build a leaderboard
   slug: gofundme-campaign-progress-and-leaderboard
+  url: https://artifacts.apis.io/gofundme/skills/gofundme-campaign-progress-and-leaderboard.md
 - name: Monitor and reconcile GoFundMe Pro recurring giving
   slug: gofundme-manage-recurring-giving
+  url: https://artifacts.apis.io/gofundme/skills/gofundme-manage-recurring-giving.md
 - name: Record offline donations against a GoFundMe Pro campaign
   slug: gofundme-record-offline-donations
+  url: https://artifacts.apis.io/gofundme/skills/gofundme-record-offline-donations.md
 - name: Sync GoFundMe Pro transactions and supporters into a CRM
   slug: gofundme-sync-transactions-to-crm
+  url: https://artifacts.apis.io/gofundme/skills/gofundme-sync-transactions-to-crm.md
 slug: gofundme
 tags:
 - Fundraising

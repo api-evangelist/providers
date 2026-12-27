@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -1528,8 +1530,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1552,10 +1554,13 @@ skill_count: 3
 skills:
 - name: precisely-apis-addresses-fetch-and-count
   slug: precisely-apis-addresses-fetch-and-count
+  url: https://artifacts.apis.io/precisely-apis/skills/precisely-apis-addresses-fetch-and-count.md
 - name: precisely-apis-find-pois-by-location
   slug: precisely-apis-find-pois-by-location
+  url: https://artifacts.apis.io/precisely-apis/skills/precisely-apis-find-pois-by-location.md
 - name: precisely-apis-segmentation-by-address
   slug: precisely-apis-segmentation-by-address
+  url: https://artifacts.apis.io/precisely-apis/skills/precisely-apis-segmentation-by-address.md
 slug: precisely-apis
 tags:
 - Geolocation

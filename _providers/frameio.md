@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 48.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 52
   human_in_the_loop: 0
@@ -704,7 +706,7 @@ modified: '2026-07-19'
 name: Frame.io
 nav: Providers
 network: true
-overview: 'Frame.io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Accounts API, Collections API, Comments API, and 17 more. Tagged areas include Company, Media, Video, Collaboration, and Review and Approval.
+overview: 'Frame.io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Accounts API, Collections API, Comments API, and 17 more. Tagged areas include Company, Media, Video, Collaboration, and Review And Approval.
 
 
   The Frame.io catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -768,7 +770,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 68.1
     contract_governance: 31.8
@@ -776,7 +778,7 @@ score:
     developer_ergonomics: 73.8
     discoverability: 75.0
     operational_transparency: 76.2
-  previous_composite: 66.8
+  previous_composite: 67.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -793,8 +795,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -817,17 +819,20 @@ skill_count: 3
 skills:
 - name: Share assets with external reviewers
   slug: frameio-share-for-review
+  url: https://artifacts.apis.io/frameio/skills/frameio-share-for-review.md
 - name: Upload media and collect review comments
   slug: frameio-upload-and-review
+  url: https://artifacts.apis.io/frameio/skills/frameio-upload-and-review.md
 - name: Automate workflows with webhooks
   slug: frameio-webhook-automation
+  url: https://artifacts.apis.io/frameio/skills/frameio-webhook-automation.md
 slug: frameio
 tags:
 - Company
 - Media
 - Video
 - Collaboration
-- Review and Approval
+- Review And Approval
 - Media Production
 - Adobe
 - Content

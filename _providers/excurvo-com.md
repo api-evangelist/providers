@@ -208,6 +208,7 @@ skill_count: 1
 skills:
 - name: excurvo-com-mcp-workflow
   slug: excurvo-com-mcp-workflow
+  url: https://artifacts.apis.io/excurvo-com/skills/excurvo-com-mcp-workflow.md
 slug: excurvo-com
 tags:
 - Travel

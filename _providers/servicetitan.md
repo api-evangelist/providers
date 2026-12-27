@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 0
@@ -1343,14 +1345,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 62.0
+  composite: 62.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.62
+      contribution: 4.75
       facet: regulatory
       mean: 15.1
-      score: 45.9
+      score: 46.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1360,7 +1362,7 @@ score:
       weight: 0.1
     base: 58.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.99
+    uncapped: 62.13
   coverage:
     artifact_dirs: 39
     catalog_earned: 78.8
@@ -1376,7 +1378,7 @@ score:
     developer_ergonomics: 58.7
     discoverability: 91.1
     operational_transparency: 33.3
-  previous_composite: 61.9
+  previous_composite: 62.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1392,9 +1394,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 46.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1421,12 +1423,16 @@ skill_count: 4
 skills:
 - name: servicetitan-create-and-retrieve-customer
   slug: servicetitan-create-and-retrieve-customer
+  url: https://artifacts.apis.io/servicetitan/skills/servicetitan-create-and-retrieve-customer.md
 - name: servicetitan-invoice-management
   slug: servicetitan-invoice-management
+  url: https://artifacts.apis.io/servicetitan/skills/servicetitan-invoice-management.md
 - name: servicetitan-payments-create-and-retrieve
   slug: servicetitan-payments-create-and-retrieve
+  url: https://artifacts.apis.io/servicetitan/skills/servicetitan-payments-create-and-retrieve.md
 - name: servicetitan-purchase-orders-workflow
   slug: servicetitan-purchase-orders-workflow
+  url: https://artifacts.apis.io/servicetitan/skills/servicetitan-purchase-orders-workflow.md
 slug: servicetitan
 tags:
 - Field Service Management

@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 29.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 1
@@ -61,26 +63,72 @@ apis:
   baseurl_source: declared
   description: The Approval Process API from KolayIK — 1 operation(s) for approval process.
   name: KolayIK Approval Process API
+  phrasing_intents:
+  - id: approvalProcessList
+    intent: List approval processes
+    question: Which approval processes are configured in Kolay?
+  phrasing_ops: 1
   slug: kolayik-approval-process-api
 - baseURL: https://api.kolayik.com
   baseurl_source: declared
   description: The Calendar API from KolayIK — 5 operation(s) for calendar.
   name: KolayIK Calendar API
+  phrasing_intents:
+  - id: eventCreate
+    intent: Create a calendar event
+    question: How do I add an event to a calendar?
+  - id: eventView
+    intent: View a calendar event
+    question: What are the details of a specific event?
+  - id: eventList
+    intent: List calendar events
+    question: Which events are on the calendar?
+  - id: eventUpdate
+    intent: Update a calendar event
+    question: How do I change an existing event?
+  - id: eventDelete
+    intent: Delete a calendar event
+    question: How do I remove an event from the calendar?
+  phrasing_ops: 5
   slug: kolayik-calendar-api
 - baseURL: https://api.kolayik.com
   baseurl_source: declared
   description: The Expense API from KolayIK — 1 operation(s) for expense.
   name: KolayIK Expense API
+  phrasing_intents:
+  - id: expenseListCategories
+    intent: List expense categories
+    question: What expense categories are set up for my company?
+  phrasing_ops: 1
   slug: kolayik-expense-api
 - baseURL: https://api.kolayik.com
   baseurl_source: declared
   description: The Leave API from KolayIK — 3 operation(s) for leave.
   name: KolayIK Leave API
+  phrasing_intents:
+  - id: leaveList
+    intent: List leave records
+    question: How do I see all leave records taken by one employee?
+  - id: leaveCreate
+    intent: Record a leave
+    question: How do I record a vacation or sick leave for an employee?
+  - id: leaveView
+    intent: View a leave record
+    question: What dates and type does a specific leave record cover?
+  phrasing_ops: 3
   slug: kolayik-leave-api
 - baseURL: https://api.kolayik.com
   baseurl_source: declared
   description: The Payroll API from KolayIK — 2 operation(s) for payroll.
   name: KolayIK Payroll API
+  phrasing_intents:
+  - id: payrollSheetView
+    intent: View a payroll run's full payroll sheet
+    question: Can I get the full payroll sheet for a payroll run as JSON instead of an Excel export?
+  - id: payrollList
+    intent: List payroll periods
+    question: Which payroll runs were run in a given year?
+  phrasing_ops: 2
   slug: kolayik-payroll-api
 - baseURL: https://api.kolayik.com
   baseurl_source: declared
@@ -91,26 +139,84 @@ apis:
   baseurl_source: declared
   description: The Profile API from KolayIK — 1 operation(s) for profile.
   name: KolayIK Profile API
+  phrasing_intents:
+  - id: profileMe
+    intent: Get my own profile
+    question: How do I see my own profile details?
+  phrasing_ops: 1
   slug: kolayik-profile-api
 - baseURL: https://api.kolayik.com
   baseurl_source: declared
   description: The Timelog API from KolayIK — 4 operation(s) for timelog.
   name: KolayIK Timelog API
+  phrasing_intents:
+  - id: timelogCreate
+    intent: Create a timelog record
+    question: How do I add a new timelog entry for an employee in Kolay?
+  - id: timelogList
+    intent: List and filter timelogs
+    question: How can I see all timelogs for a particular employee?
+  - id: timelogView
+    intent: View a single timelog
+    question: How do I look up the details of one specific timelog?
+  - id: timelogDelete
+    intent: Delete a timelog record
+    question: How do I remove a timelog record that was entered by mistake?
+  phrasing_ops: 4
   slug: kolayik-timelog-api
 - baseURL: https://api.kolayik.com
   baseurl_source: declared
   description: The Training API from KolayIK — 5 operation(s) for training.
   name: KolayIK Training API
+  phrasing_intents:
+  - id: trainingCreate
+    intent: Create a training session
+    question: How do I schedule a new training session?
+  - id: trainingView
+    intent: View a training session
+    question: What are the details of a training session?
+  - id: trainingList
+    intent: List training sessions
+    question: Which training sessions are scheduled?
+  - id: trainingUpdate
+    intent: Update a training session
+    question: How do I change the details of a training session?
+  - id: trainingDelete
+    intent: Delete a training session
+    question: How do I cancel a training session?
+  phrasing_ops: 5
   slug: kolayik-training-api
 - baseURL: https://api.kolayik.com
   baseurl_source: declared
   description: The Transaction API from KolayIK — 4 operation(s) for transaction.
   name: KolayIK Transaction API
+  phrasing_intents:
+  - id: transactionCreate
+    intent: Create a transaction record for a person
+    question: How do I add a new transaction for an employee in Kolay?
+  - id: transactionView
+    intent: View a single transaction's details
+    question: How can I see the details of one specific transaction?
+  - id: transactionList
+    intent: List and filter transactions
+    question: Which transactions has a particular employee had in a given date range?
+  - id: transactionDelete
+    intent: Delete a transaction record
+    question: How do I remove a transaction record I no longer need?
+  phrasing_ops: 4
   slug: kolayik-transaction-api
 - baseURL: https://api.kolayik.com
   baseurl_source: declared
   description: The Unit API from KolayIK — 2 operation(s) for unit.
   name: KolayIK Unit API
+  phrasing_intents:
+  - id: unitCreateUnitItem
+    intent: Create a unit item
+    question: How do I add a new unit item to a unit?
+  - id: unitShowUnitTree
+    intent: List units and their items
+    question: What units and items exist in my account?
+  phrasing_ops: 2
   slug: kolayik-unit-api
 arazzos:
 - description: Resolve an employee, read their leave balances, check for overlapping leave in the window, create the leave record, and verify it.
@@ -479,7 +585,7 @@ score:
     catalog_gap: 61.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 46.8
     contract_governance: 35.6
@@ -495,7 +601,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 56.6
+  previous_composite: 56.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -512,8 +618,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 31.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -536,12 +642,16 @@ skill_count: 4
 skills:
 - name: offboard-or-rehire-an-employee-in-kolay-i-k
   slug: kolayik-offboard-employee
+  url: https://artifacts.apis.io/kolayik/skills/kolayik-offboard-employee.md
 - name: onboard-an-employee-in-kolay-i-k
   slug: kolayik-onboard-employee
+  url: https://artifacts.apis.io/kolayik/skills/kolayik-onboard-employee.md
 - name: record-time-and-expenses-in-kolay-i-k
   slug: kolayik-record-time-and-expenses
+  url: https://artifacts.apis.io/kolayik/skills/kolayik-record-time-and-expenses.md
 - name: check-balances-and-file-a-leave-request-in-kolay-i-k
   slug: kolayik-request-and-track-leave
+  url: https://artifacts.apis.io/kolayik/skills/kolayik-request-and-track-leave.md
 slug: kolayik
 tags:
 - Company

@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -350,8 +352,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -369,10 +371,13 @@ skill_count: 3
 skills:
 - name: comparr-fr-browse-comparisons-and-versus
   slug: comparr-fr-browse-comparisons-and-versus
+  url: https://artifacts.apis.io/comparr-fr/skills/comparr-fr-browse-comparisons-and-versus.md
 - name: comparr-fr-check-if-price-is-good
   slug: comparr-fr-check-if-price-is-good
+  url: https://artifacts.apis.io/comparr-fr/skills/comparr-fr-check-if-price-is-good.md
 - name: comparr-fr-compare-products-by-query
   slug: comparr-fr-compare-products-by-query
+  url: https://artifacts.apis.io/comparr-fr/skills/comparr-fr-compare-products-by-query.md
 slug: comparr-fr
 tags:
 - Company

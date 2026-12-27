@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -652,14 +654,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.36
+      contribution: 0.39
       facet: regulatory
       mean: 20.6
-      score: 23.0
+      score: 23.2
       weight: 0.15
     base: 61.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.56
+    uncapped: 61.59
   coverage:
     artifact_dirs: 37
     catalog_earned: 89.8
@@ -695,9 +697,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 23.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -717,10 +719,13 @@ skill_count: 3
 skills:
 - name: discover-tickers-and-exchanges
   slug: marketstack-discover-tickers
+  url: https://artifacts.apis.io/marketstack/skills/marketstack-discover-tickers.md
 - name: fetch-end-of-day-price-history-for-a-ticker
   slug: marketstack-eod-history
+  url: https://artifacts.apis.io/marketstack/skills/marketstack-eod-history.md
 - name: get-real-time-and-intraday-prices
   slug: marketstack-realtime-intraday
+  url: https://artifacts.apis.io/marketstack/skills/marketstack-realtime-intraday.md
 slug: marketstack
 tags:
 - Finance

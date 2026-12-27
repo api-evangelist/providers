@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 1
@@ -1218,7 +1220,7 @@ rules:
   slug: zarq-ai-rules
 score:
   band: emerging
-  composite: 25.1
+  composite: 25.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1233,9 +1235,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 25.56
+    base: 26.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.12
+    uncapped: 25.84
   coverage:
     artifact_dirs: 21
     catalog_earned: 55.8
@@ -1249,7 +1251,7 @@ score:
     contract_governance: 22.0
     contract_quality: 51.2
     developer_ergonomics: 14.0
-    discoverability: 73.2
+    discoverability: 80.4
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -1257,7 +1259,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 25.1
+  previous_composite: 25.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1273,8 +1275,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

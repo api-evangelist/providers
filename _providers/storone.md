@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'The S1 REST API manages a StorONE storage system: create and manage applications, volumes, snapshots, shares, file systems and object stores; register hosts and mappings; configure NAS servers, floati'
@@ -295,8 +297,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -316,12 +318,16 @@ skill_count: 4
 skills:
 - name: storone-monitor-capacity-and-health
   slug: storone-monitor-capacity-and-health
+  url: https://artifacts.apis.io/storone/skills/storone-monitor-capacity-and-health.md
 - name: storone-provision-block-volume
   slug: storone-provision-block-volume
+  url: https://artifacts.apis.io/storone/skills/storone-provision-block-volume.md
 - name: storone-provision-nas-and-object
   slug: storone-provision-nas-and-object
+  url: https://artifacts.apis.io/storone/skills/storone-provision-nas-and-object.md
 - name: storone-snapshot-and-restore
   slug: storone-snapshot-and-restore
+  url: https://artifacts.apis.io/storone/skills/storone-snapshot-and-restore.md
 slug: storone
 tags:
 - Storage

@@ -38,22 +38,24 @@ agent_readiness:
     mcp_server: documented
     mcp_tool_quality: na
     model_metadata: partial
-    onboarding_descriptor: false
+    onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 69.7
-  scored_at: '2026-12-20'
+  score: 71.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 270
   human_in_the_loop: 4
@@ -65,6 +67,7 @@ api_count: 12
 apis:
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Endpoints for creating, managing, and configuring conversational AI agents with voice capabilities.
   name: elevenlabs Agents API
   phrasing_intents:
@@ -128,6 +131,7 @@ apis:
   slug: elevenlabs-audio-native-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Endpoints for retrieving and managing conversation sessions and their associated data.
   name: elevenlabs Conversations API
   phrasing_intents:
@@ -147,6 +151,7 @@ apis:
   slug: elevenlabs-conversations-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Endpoints for creating, managing, and retrieving dubbed audio and video content across languages.
   name: elevenlabs Dubbing API
   phrasing_intents:
@@ -210,6 +215,7 @@ apis:
   slug: elevenlabs-instant-voice-cloning-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Endpoints for managing knowledge base documents that agents use to answer questions.
   name: elevenlabs Knowledge Base API
   phrasing_intents:
@@ -346,6 +352,7 @@ apis:
   slug: elevenlabs-text-to-speech-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Endpoints for managing external tools and webhook integrations that agents can invoke during conversations.
   name: elevenlabs Tools API
   phrasing_intents:
@@ -375,7 +382,7 @@ apis:
   slug: elevenlabs-voice-library-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
-  conformant_ops: 1
+  conformant_ops: 2
   description: Endpoints for managing voice-specific settings such as stability, similarity boost, and style parameters.
   name: elevenlabs Voice Settings API
   phrasing_intents:
@@ -392,7 +399,7 @@ apis:
   slug: elevenlabs-voice-settings-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
-  conformant_ops: 3
+  conformant_ops: 7
   description: Endpoints for managing voices including listing, creating, editing, and deleting voices in the library.
   name: elevenlabs Voices API
   phrasing_intents:
@@ -447,6 +454,7 @@ apis:
   slug: elevenlabs-agents-insights-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 5
   description: Build, configure and manage Conversational AI agents, knowledge bases, tools, and conversations.
   name: ElevenLabs Agents Platform API
   phrasing_intents:
@@ -523,6 +531,7 @@ apis:
   slug: elevenlabs-assets-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 3
   description: The Convai API from ElevenLabs — 14 operation(s) for convai.
   name: ElevenLabs Convai API
   phrasing_intents:
@@ -554,6 +563,7 @@ apis:
   slug: elevenlabs-convai-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Build and manage conversational AI agents (legacy tag — see also Agents Platform).
   name: ElevenLabs Conversational AI API
   phrasing_intents:
@@ -680,6 +690,7 @@ apis:
   slug: elevenlabs-image-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 1
   description: Access the different models of the platform.
   name: ElevenLabs Models API
   phrasing_intents:
@@ -690,6 +701,7 @@ apis:
   slug: elevenlabs-models-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 2
   description: Create and manage music finetunes.
   name: ElevenLabs Music Finetunes API
   phrasing_intents:
@@ -743,6 +755,7 @@ apis:
   slug: elevenlabs-productions-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Manage pronunciation dictionaries that override how specific words are pronounced.
   name: ElevenLabs Pronunciation Dictionary API
   phrasing_intents:
@@ -900,6 +913,7 @@ apis:
   slug: elevenlabs-sound-generation-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Low-latency, real-time speech generation endpoints.
   name: ElevenLabs Speech Engine API
   phrasing_intents:
@@ -922,6 +936,7 @@ apis:
   slug: elevenlabs-speech-engine-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 1
   description: Accesses your speech history. Your speech history is a list of all your created audio including its metadata using our text-to-speech and speech-to-speech models.
   name: ElevenLabs Speech History API
   phrasing_intents:
@@ -1007,6 +1022,7 @@ apis:
   slug: elevenlabs-usage-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 2
   description: The User API from ElevenLabs — 2 operation(s) for user.
   name: ElevenLabs User API
   phrasing_intents:
@@ -1046,6 +1062,7 @@ apis:
   slug: elevenlabs-video-to-music-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 2
   description: Access to workspace related endpoints.
   name: ElevenLabs Workspace API
   phrasing_intents:
@@ -1087,6 +1104,7 @@ apis:
   slug: elevenlabs-customer-support-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Create and manage realtime voice sessions and their configuration on the ElevenLabs platform.
   name: ElevenLabs Realtime API
   slug: elevenlabs-realtime-api
@@ -1120,7 +1138,7 @@ apis:
   description: The Lip Sync API from ElevenLabs, for lip sync.
   name: ElevenLabs Lip Sync API
   slug: elevenlabs-lip-sync-api
-artifact_total: 391
+artifact_total: 396
 asyncapis:
 - description: The ElevenLabs Conversational AI WebSocket API enables real-time, interactive voice conversations with AI agents. It supports bidirectional audio streaming, text events, and conversation lifecycle man
   name: ElevenLabs Conversational AI Events
@@ -1612,6 +1630,25 @@ common:
   title: Agent Skills Index
   type: AgentSkills
   url: https://elevenlabs.io/.well-known/agent-skills/index.json
+- group: start
+  href: https://artifacts.apis.io/elevenlabs/well-known/elevenlabs-api-onboarding.json
+  title: API Onboarding Descriptor (derived from a recorded agent onboarding, 2026-12-19)
+  type: APIOnboarding
+  url: well-known/elevenlabs-api-onboarding.json
+- group: auth
+  title: Operation Certification (live-call conformance, 25 operations, 2026-12-19)
+  type: Certification
+  url: https://artifacts.apis.io/elevenlabs/certification/status.yml
+- group: design
+  href: https://artifacts.apis.io/elevenlabs/json-ld/elevenlabs-agent-onboarding-howto.jsonld
+  title: 'HowTo: transcribe a recording with an AI agent and ElevenLabs'
+  type: JSONLD
+  url: json-ld/elevenlabs-agent-onboarding-howto.jsonld
+- group: design
+  href: https://artifacts.apis.io/elevenlabs/json-ld/elevenlabs-agent-onboarding-faq.jsonld
+  title: 'FAQ: agent onboarding with ElevenLabs'
+  type: JSONLD
+  url: json-ld/elevenlabs-agent-onboarding-faq.jsonld
 created: '2026-05-04'
 description: 'ElevenLabs is an AI research and product company building voice and audio models, founded in 2022 and launched publicly in January 2023 with the first human-like AI voice model. It sells across three platforms: ElevenCreative (text to speech, speech to text, voice cloning and design, music, sound effects, dubbing, Studio, image and video across 70+ languages), ElevenAgents (an enterprise platform for voice and chat agents with telephony, testing, evaluation and analytics), and ElevenAPI (direct developer access to the audio foundation models over HTTP and WebSocket). It publishes a single first-party OpenAPI 3.1.0 covering 390 operations, official SDKs for Python, JavaScript, React, React Native, Swift, Kotlin and Flutter, a Rust CLI, a hosted remote MCP server with four data-residency endpoints, and ten Agent Skills of its own.'
 features:
@@ -2409,6 +2446,14 @@ json_structures:
   slug: elevenlabs-structure
 jsonld:
 - class_count: 0
+  name: Elevenlabs Agent Onboarding Faq Context
+  property_count: 0
+  slug: elevenlabs-agent-onboarding-faq
+- class_count: 0
+  name: Elevenlabs Agent Onboarding Howto Context
+  property_count: 0
+  slug: elevenlabs-agent-onboarding-howto
+- class_count: 0
   name: Elevenlabs Context
   property_count: 11
   slug: elevenlabs-context
@@ -2424,10 +2469,10 @@ network: true
 overview: 'ElevenLabs publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 59 APIs, including Agents API, Audio Isolation API, Audio Native API, and 56 more. Tagged areas include Artificial Intelligence, Text-to-Speech, Speech-to-Text, Voice, and Audio.
 
 
-  The ElevenLabs catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The ElevenLabs catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 3 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  ElevenLabs'' developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, pricing, and 75 more developer resources.'
+  ElevenLabs'' developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, pricing, and 79 more developer resources.'
 plans:
 - name: ElevenLabs Plans Pricing
   plan_count: 7
@@ -2483,7 +2528,7 @@ scopes:
   summary_line: 7 scopes · authorization_code
 score:
   band: exemplar
-  composite: 91.7
+  composite: 90.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2498,9 +2543,9 @@ score:
       mean: 7.06
       score: 72.2
       weight: 0.1
-    base: 78.38
+    base: 77.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 91.72
+    uncapped: 90.6
   coverage:
     artifact_dirs: 52
     catalog_earned: 89.8
@@ -2508,22 +2553,22 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.6
+  delta: -1.5
   facets:
     access_clarity: 100.0
     contract_governance: 35.6
-    contract_quality: 72.6
+    contract_quality: 68.1
     developer_ergonomics: 79.1
     discoverability: 90.0
     operational_transparency: 85.7
-  previous_composite: 84.1
+  previous_composite: 92.1
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 20.3
       derived: 0
-      marker_coverage: 88.1
+      marker_coverage: 0.0
       total: 59
     mcp: first-party
     skills: first-party
@@ -2533,9 +2578,9 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 63.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 72.2
@@ -2561,24 +2606,34 @@ skill_count: 10
 skills:
 - name: agents
   slug: elevenlabs-agents
+  url: https://artifacts.apis.io/elevenlabs/skills/elevenlabs-agents.md
 - name: dubbing
   slug: elevenlabs-dubbing
+  url: https://artifacts.apis.io/elevenlabs/skills/elevenlabs-dubbing.md
 - name: music
   slug: elevenlabs-music
+  url: https://artifacts.apis.io/elevenlabs/skills/elevenlabs-music.md
 - name: setup-api-key
   slug: elevenlabs-setup-api-key
+  url: https://artifacts.apis.io/elevenlabs/skills/elevenlabs-setup-api-key.md
 - name: sound-effects
   slug: elevenlabs-sound-effects
+  url: https://artifacts.apis.io/elevenlabs/skills/elevenlabs-sound-effects.md
 - name: speech-engine
   slug: elevenlabs-speech-engine
+  url: https://artifacts.apis.io/elevenlabs/skills/elevenlabs-speech-engine.md
 - name: speech-to-text
   slug: elevenlabs-speech-to-text
+  url: https://artifacts.apis.io/elevenlabs/skills/elevenlabs-speech-to-text.md
 - name: text-to-speech
   slug: elevenlabs-text-to-speech
+  url: https://artifacts.apis.io/elevenlabs/skills/elevenlabs-text-to-speech.md
 - name: voice-changer
   slug: elevenlabs-voice-changer
+  url: https://artifacts.apis.io/elevenlabs/skills/elevenlabs-voice-changer.md
 - name: voice-isolator
   slug: elevenlabs-voice-isolator
+  url: https://artifacts.apis.io/elevenlabs/skills/elevenlabs-voice-isolator.md
 slug: elevenlabs
 tags:
 - Artificial Intelligence
@@ -2594,5 +2649,12 @@ tags:
 - Real-Time
 - Voice AI
 - Voice Agents
+use_cases:
+- description: Turn meetings, voice memos and calls into text with language detection, speaker diarization and word-level timing.
+  name: Transcribe recordings with word timestamps
+- description: Generate lifelike speech in many voices and languages for agents, apps and narration.
+  name: Give an agent a voice
+- description: Create, test and deploy voice agents with tools, knowledge bases and telephony through ElevenAgents.
+  name: Build conversational voice agents
 website: https://www.elevenlabs.io/
 ---

@@ -223,8 +223,10 @@ skill_count: 2
 skills:
 - name: eorcompass-com-dataset-insight
   slug: eorcompass-com-dataset-insight
+  url: https://artifacts.apis.io/eorcompass-com/skills/eorcompass-com-dataset-insight.md
 - name: eorcompass-com-enquiry-process
   slug: eorcompass-com-enquiry-process
+  url: https://artifacts.apis.io/eorcompass-com/skills/eorcompass-com-enquiry-process.md
 slug: eorcompass-com
 tags:
 - Company

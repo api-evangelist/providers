@@ -28,7 +28,7 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
-    mcp_registry_listing: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
     model_metadata: na
@@ -38,16 +38,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 65.8
-  scored_at: '2026-12-20'
+  score: 66.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 1
@@ -61,61 +63,238 @@ apis:
   baseurl_source: declared
   description: Call detail and transcript routes.
   name: Ando Calls API
+  phrasing_intents:
+  - id: getCall
+    intent: Get a call's metadata and summary
+    question: Who participated in a call and when did it happen?
+  - id: getCallTranscript
+    intent: Get a call's transcript
+    question: What was said in a call?
+  phrasing_ops: 2
   slug: ando-calls-api
 - baseURL: https://api.ando.so/v1
   baseurl_source: declared
   description: Workspace member detail routes. Existing v1 paths keep member compatibility spellings.
   name: Ando Members API
+  phrasing_intents:
+  - id: getMember
+    intent: Get a workspace member
+    question: How do I look up a single workspace member by ID?
+  phrasing_ops: 1
   slug: ando-members-api
 - baseURL: https://api.ando.so/v1
   baseurl_source: declared
   description: Message and conversation message routes.
   name: Ando Messages API
+  phrasing_intents:
+  - id: getConversationMessage
+    intent: Get a conversation message
+    question: How do I read one message from a conversation?
+  - id: updateConversationMessage
+    intent: Edit a conversation message
+    question: How do I edit the text of a message I posted?
+  - id: deleteConversationMessage
+    intent: Delete a conversation message
+    question: How do I delete a message I posted in a conversation?
+  - id: listScheduledMessages
+    intent: List messages waiting to be sent
+    question: Which messages have I scheduled that haven't gone out yet?
+  - id: cancelScheduledMessage
+    intent: Cancel a scheduled message
+    question: How do I stop a message from being sent?
+  - id: listThreadReplies
+    intent: List replies to a thread root
+    question: How do I read the replies in a conversation thread?
+  - id: listConversationMessages
+    intent: List messages in a conversation
+    question: How do I read all the messages in a conversation?
+  - id: createConversationMessage
+    intent: Send a message to a conversation
+    question: How do I post a message in a conversation?
+  phrasing_ops: 8
   slug: ando-messages-api
 - baseURL: https://api.ando.so/v1
   baseurl_source: declared
   description: The Realtime API from Ando — 1 operation(s) for realtime.
   name: Ando Realtime API
+  phrasing_intents:
+  - id: openRealtimeConnection
+    intent: Open a temporary realtime connection
+    question: How do I get a temporary URL for realtime product events?
+  phrasing_ops: 1
   slug: ando-realtime-api
 - baseURL: https://api.ando.so/v1
   baseurl_source: declared
   description: Search routes.
   name: Ando Search API
+  phrasing_intents:
+  - id: searchCalls
+    intent: Search calls
+    question: Can I search calls by keyword?
+  - id: searchConversations
+    intent: Search conversations
+    question: Can I search conversations by keyword?
+  - id: searchMembers
+    intent: Search workspace members
+    question: Can I search my workspace members by name?
+  - id: searchMessages
+    intent: Search messages across conversations
+    question: Can I search messages across conversations?
+  phrasing_ops: 4
   slug: ando-search-api
 - baseURL: https://api.ando.so/v1
   baseurl_source: declared
   description: Outbound webhook endpoint and delivery routes.
   name: Ando Webhooks API
+  phrasing_intents:
+  - id: createWebhookEndpoint
+    intent: Create a webhook endpoint
+    question: How do I receive product events at my own HTTPS URL?
+  - id: listWebhookEndpoints
+    intent: List webhook endpoints
+    question: Which webhook endpoints does my workspace have?
+  - id: getWebhookEndpoint
+    intent: Get a webhook endpoint
+    question: What events and status does one endpoint deliver?
+  - id: updateWebhookEndpoint
+    intent: Update a webhook endpoint
+    question: How do I change the URL or events of an existing endpoint?
+  - id: rotateWebhookEndpointSecret
+    intent: Rotate a webhook endpoint's signing secret
+    question: How do I rotate the signing secret of an endpoint?
+  - id: sendWebhookEndpointTestEvent
+    intent: Send a test event to an endpoint
+    question: Can I send a test event to check my endpoint receives webhooks?
+  - id: listWebhookDeliveries
+    intent: List webhook deliveries
+    question: Which webhook deliveries failed recently?
+  - id: replayWebhookDelivery
+    intent: Replay a failed webhook delivery
+    question: How do I resend a webhook delivery that failed?
+  phrasing_ops: 8
   slug: ando-webhooks-api
 - baseURL: https://api.ando.so/v1
   baseurl_source: declared
   description: Workspace agent lifecycle routes.
   name: Ando Agents API
+  phrasing_intents:
+  - id: createAgent
+    intent: Create a workspace agent
+    question: How do I create an AI agent with a system prompt and model?
+  - id: listAgents
+    intent: List workspace agents
+    question: Which AI agents exist in my workspace?
+  - id: getAgent
+    intent: Get a workspace agent
+    question: What model and prompt does a particular agent use?
+  - id: retireAgent
+    intent: Retire an agent
+    question: How do I retire an agent and revoke its credential?
+  - id: restoreAgent
+    intent: Restore a retired agent
+    question: Can I bring back an agent I retired?
+  - id: pauseAgent
+    intent: Pause an agent
+    question: How do I pause an agent so it stops running?
+  - id: resumeAgent
+    intent: Resume a paused agent
+    question: How do I turn a paused agent back on?
+  phrasing_ops: 7
   slug: ando-agents-api
 - baseURL: https://api.ando.so/v1
   baseurl_source: declared
   description: Programmatic API key issuance and lifecycle routes.
   name: Ando API Keys API
+  phrasing_intents:
+  - id: issueApiKey
+    intent: Issue a new API key
+    question: How do I issue a new API key for a teammate or agent?
+  - id: listApiKeys
+    intent: List API keys in the workspace
+    question: Which API keys exist in my workspace?
+  - id: rotateApiKey
+    intent: Rotate an API key's secret
+    question: How do I rotate an API key's secret without changing its id?
+  - id: revokeApiKey
+    intent: Revoke an API key
+    question: How do I permanently revoke an API key?
+  phrasing_ops: 4
   slug: ando-api-keys-api
 - baseURL: https://api.ando.so/v1
   baseurl_source: declared
   description: Membership-scoped conversation routes.
   name: Ando Conversations API
+  phrasing_intents:
+  - id: listConversations
+    intent: List active conversations
+    question: Which conversations is the current workspace member in?
+  - id: createConversation
+    intent: Create a channel
+    question: How do I create a new channel in my workspace?
+  - id: getConversation
+    intent: Get a conversation
+    question: Can I fetch one conversation by its ID?
+  - id: getConversationContext
+    intent: Get a conversation's context
+    question: Can I see the bounded context of a conversation I'm in?
+  phrasing_ops: 4
   slug: ando-conversations-api
 - baseURL: https://api.ando.so/v1
   baseurl_source: declared
   description: File upload lifecycle routes for public API message attachments.
   name: Ando Files API
+  phrasing_intents:
+  - id: createFile
+    intent: Create a file upload intent
+    question: How do I get upload instructions for a file attachment?
+  - id: getFile
+    intent: Get a file's download URL
+    question: Where do I download a file I uploaded?
+  - id: completeFileUpload
+    intent: Complete a file upload
+    question: How do I mark a file upload as finished after sending the bytes?
+  - id: abortFileUpload
+    intent: Abort a file upload
+    question: How do I cancel a file upload I started?
+  phrasing_ops: 4
   slug: ando-files-api
 - baseURL: https://api.ando.so/v1
   baseurl_source: declared
   description: Move another chat tool's history into a workspace with original authors and timestamps. Requires an owner or admin API key with the imports:write scope.
   name: Ando Imports API
+  phrasing_intents:
+  - id: manageSlackMigration
+    intent: Start or retry a Slack migration
+    question: How do I bring my Slack team into Ando?
+  - id: createHistoryImport
+    intent: Start a chat history import
+    question: How do I import chat history from another tool?
+  - id: writeHistoryImportRecords
+    intent: Write imported chat messages
+    question: How do I import messages and reactions from another chat tool?
+  - id: completeHistoryImport
+    intent: Mark a history import complete
+    question: How do I finish a chat history import?
+  - id: lookupHistoryImportFiles
+    intent: Find files already uploaded for an import
+    question: Which files has my history import already uploaded?
+  phrasing_ops: 5
   slug: ando-imports-api
 - baseURL: https://api.ando.so/v1
   baseurl_source: declared
   description: The Webhook sources API from Ando — 2 operation(s) for webhook sources.
   name: Ando Webhook sources API
+  phrasing_intents:
+  - id: listWebhookSources
+    intent: List inbound webhook sources
+    question: Which external services are delivering events into my workspace?
+  - id: createWebhookSource
+    intent: Create an inbound webhook source
+    question: How do I connect an external service to deliver events into Ando?
+  - id: createWebhookSourceRoute
+    intent: Route a webhook source's events to a conversation
+    question: How do I get events from a webhook source into a conversation?
+  phrasing_ops: 3
   slug: ando-webhook-sources-api
 artifact_total: 31
 asyncapis:
@@ -400,7 +579,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 0.0
   facets:
     access_clarity: 27.7
     contract_governance: 18.2
@@ -408,7 +587,7 @@ score:
     developer_ergonomics: 73.8
     discoverability: 75.0
     operational_transparency: 33.3
-  previous_composite: 54.7
+  previous_composite: 52.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -425,8 +604,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -445,10 +624,13 @@ skill_count: 3
 skills:
 - name: Post a message and reply in a thread
   slug: ando-post-message-and-reply
+  url: https://artifacts.apis.io/ando/skills/ando-post-message-and-reply.md
 - name: Receive and verify Ando webhooks
   slug: ando-receive-and-verify-webhooks
+  url: https://artifacts.apis.io/ando/skills/ando-receive-and-verify-webhooks.md
 - name: Search and read Ando workspace context
   slug: ando-search-and-read-context
+  url: https://artifacts.apis.io/ando/skills/ando-search-and-read-context.md
 slug: ando
 tags:
 - Company

@@ -258,8 +258,10 @@ skill_count: 2
 skills:
 - name: route-activity-to-regulator
   slug: difcvsadgm-com-route-activity-to-regulator
+  url: https://artifacts.apis.io/difcvsadgm-com/skills/difcvsadgm-com-route-activity-to-regulator.md
 - name: submit-setup-enquiry
   slug: difcvsadgm-com-submit-setup-enquiry
+  url: https://artifacts.apis.io/difcvsadgm-com/skills/difcvsadgm-com-submit-setup-enquiry.md
 slug: difcvsadgm-com
 tags:
 - Company

@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 54.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -86,26 +88,57 @@ apis:
   baseurl_source: declared
   description: Batch operations for fetching multiple entities and their aspects in a single request. Supports version-specific retrieval and conditional writes.
   name: DataHub Batch API
+  phrasing_intents:
+  - id: batchGetEntities
+    intent: Fetch many entities of one type
+    question: How do I fetch several datasets or users in one request?
+  phrasing_ops: 1
   slug: datahub-batch-api
 - baseURL: http://localhost:8080/api/graphql
   baseurl_source: declared
   description: 'Read, write, and delete metadata entities in the DataHub metadata graph. The entities endpoints support upserting entity-aspect pairs, retrieving the latest aspects for a given entity, and performing '
   name: DataHub Entities API
+  phrasing_intents:
+  - id: upsertEntities
+    intent: Create or update entity aspects
+    question: How do I create or update aspects of a metadata entity?
+  - id: deleteEntities
+    intent: Delete entities
+    question: How do I delete an entity from the metadata graph?
+  - id: getEntityLatestAspects
+    intent: Get the latest aspects of entities
+    question: What aspects does an entity have right now?
+  phrasing_ops: 3
   slug: datahub-entities-api
 - baseURL: http://localhost:8080/api/graphql
   baseurl_source: declared
   description: Write metadata events using the standard platform format. Provides an alternative ingestion path for emitting metadata change proposals to the DataHub metadata graph.
   name: DataHub Platform API
+  phrasing_intents:
+  - id: emitPlatformEvents
+    intent: Emit platform metadata events
+    question: How do I send metadata change proposals to the DataHub graph?
+  phrasing_ops: 1
   slug: datahub-platform-api
 - baseURL: http://localhost:8080/api/graphql
   baseurl_source: declared
   description: Query the relationship graph to navigate connections between entities. Supports filtering by relationship type and traversal direction (incoming or outgoing) from a given entity URN.
   name: DataHub Relationships API
+  phrasing_intents:
+  - id: getRelationships
+    intent: Query relationships between entities
+    question: How do I find the owners of a dataset in DataHub?
+  phrasing_ops: 1
   slug: datahub-relationships-api
 - baseURL: http://localhost:8080/api/graphql
   baseurl_source: declared
   description: Query the versioned history of entity aspects over time. Useful for tracking schema changes, documentation updates, and other temporal metadata modifications for a given entity.
   name: DataHub Timeline API
+  phrasing_intents:
+  - id: getTimeline
+    intent: Query an entity's aspect history over time
+    question: How do I see the change history of a dataset's schema or documentation?
+  phrasing_ops: 1
   slug: datahub-timeline-api
 arazzos:
 - description: Confirm a dataset, attach glossary terms via its glossaryTerms aspect, then review the change in the entity timeline.
@@ -501,9 +534,9 @@ score:
       score: 21.7
       weight: 0.15
     - against: base
-      contribution: 4.56
+      contribution: 4.57
       facet: open_source
-      score: 98.3
+      score: 98.4
       weight: 0.1
     - against: peer mean
       contribution: 1.51
@@ -513,15 +546,15 @@ score:
       weight: 0.1
     base: 52.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.72
+    uncapped: 59.73
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 55.4
     catalog_earned_first_party: 0.0
     catalog_gap: 59.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 23.4
     contract_governance: 27.3
@@ -531,8 +564,8 @@ score:
     operational_transparency: 47.6
   open_source:
     applies: true
-    score: 98.3
-  previous_composite: 59.4
+    score: 98.4
+  previous_composite: 59.7
   provenance:
     agentic_access: derived
     contracts:
@@ -547,8 +580,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

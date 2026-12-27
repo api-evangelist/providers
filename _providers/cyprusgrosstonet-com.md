@@ -190,10 +190,13 @@ skill_count: 3
 skills:
 - name: cyprusgrosstonet-com-calculator-workflow
   slug: cyprusgrosstonet-com-calculator-workflow
+  url: https://artifacts.apis.io/cyprusgrosstonet-com/skills/cyprusgrosstonet-com-calculator-workflow.md
 - name: cyprusgrosstonet-com-enquiry-process
   slug: cyprusgrosstonet-com-enquiry-process
+  url: https://artifacts.apis.io/cyprusgrosstonet-com/skills/cyprusgrosstonet-com-enquiry-process.md
 - name: cyprusgrosstonet-com-mcp-interaction
   slug: cyprusgrosstonet-com-mcp-interaction
+  url: https://artifacts.apis.io/cyprusgrosstonet-com/skills/cyprusgrosstonet-com-mcp-interaction.md
 slug: cyprusgrosstonet-com
 tags:
 - Company

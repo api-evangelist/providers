@@ -12,19 +12,20 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
@@ -39,16 +40,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-12-20'
+  score: 45.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 67
   human_in_the_loop: 8
@@ -61,37 +64,6 @@ apis:
 - description: Java Management Extensions (JMX) API for programmatic management and monitoring of WebSphere Application Server. Provides MBean access for server configuration, performance monitoring, and resource ma
   name: WebSphere Application Server JMX API
   slug: websphere-jmx-api
-- baseURL: https://localhost:9443/ibm/api
-  baseurl_source: declared
-  description: Application deployment and lifecycle management
-  name: IBM WebSphere Applications API
-  phrasing_intents:
-  - id: listApplications
-    intent: List deployed applications
-    question: Which applications are deployed on my Liberty server?
-  - id: deployApplication
-    intent: Deploy a new application
-    question: How do I deploy a WAR file to Liberty?
-  - id: getApplication
-    intent: Get a deployed application's details
-    question: What is the status and context root of a deployed application?
-  - id: updateApplication
-    intent: Update a deployed application's configuration
-    question: How do I change the context root of an existing application?
-  - id: uninstallApplication
-    intent: Uninstall an application
-    question: How do I remove an application from Liberty?
-  - id: startApplication
-    intent: Start an application
-    question: How do I start a stopped application?
-  - id: stopApplication
-    intent: Stop an application
-    question: How do I stop a running application?
-  - id: restartApplication
-    intent: Restart an application
-    question: How do I restart an application after a configuration change?
-  phrasing_ops: 8
-  slug: websphere-applications-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Authentication and authorization
@@ -157,37 +129,6 @@ apis:
   slug: websphere-channels-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
-  description: Cluster management operations
-  name: IBM WebSphere Clusters API
-  phrasing_intents:
-  - id: listClusters
-    intent: List clusters in the cell
-    question: Which clusters exist in my WebSphere cell?
-  - id: createCluster
-    intent: Create a cluster
-    question: How do I create a new cluster in the collective?
-  - id: getCluster
-    intent: Get a cluster's details
-    question: What are the details of a specific cluster?
-  - id: deleteCluster
-    intent: Delete a cluster
-    question: How do I remove a cluster from the collective?
-  - id: startCluster
-    intent: Start a cluster
-    question: How do I start all members of a cluster?
-  - id: stopCluster
-    intent: Stop a cluster
-    question: How do I stop all members of a cluster?
-  - id: listClusterMembers
-    intent: List a cluster's members
-    question: Which members belong to a cluster?
-  - id: addClusterMember
-    intent: Add a member to a cluster
-    question: How do I add an existing server to a cluster?
-  phrasing_ops: 9
-  slug: websphere-clusters-api
-- baseURL: https://localhost:9443/ibm/api
-  baseurl_source: declared
   description: Compliance and configuration drift detection
   name: IBM WebSphere Compliance API
   phrasing_intents:
@@ -214,37 +155,6 @@ apis:
   slug: websphere-config-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
-  description: Server configuration management
-  name: IBM WebSphere Configuration API
-  phrasing_intents:
-  - id: getApiExplorer
-    intent: Open the API Explorer
-    question: Where can I browse the available REST endpoints?
-  - id: listConfigResources
-    intent: List configuration resource types
-    question: Which configuration resource types can I manage?
-  - id: updateServerConfig
-    intent: Update server configuration
-    question: How do I change the server description or feature manager?
-  - id: getConfigResources
-    intent: List configuration resources of a type
-    question: What configuration resources exist of a given type?
-  - id: createConfigResource
-    intent: Create a configuration resource
-    question: How do I add a new application or data source configuration?
-  - id: getConfigResource
-    intent: Get a configuration resource
-    question: What are the attributes of a specific application resource?
-  - id: updateConfigResource
-    intent: Update a configuration resource
-    question: How do I change the attributes of an existing application?
-  - id: deleteConfigResource
-    intent: Delete a configuration resource
-    question: How do I remove an application from the configuration?
-  phrasing_ops: 13
-  slug: websphere-configuration-api
-- baseURL: https://localhost:9443/ibm/api
-  baseurl_source: declared
   description: Collective controller operations
   name: IBM WebSphere Controller API
   phrasing_intents:
@@ -268,31 +178,6 @@ apis:
   slug: websphere-features-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
-  description: File upload and download operations
-  name: IBM WebSphere File Transfer API
-  phrasing_intents:
-  - id: downloadFile
-    intent: Download a file from the Liberty server
-    question: How do I download a file from the Liberty server file system?
-  - id: uploadFile
-    intent: Upload a file to the Liberty server
-    question: How do I upload a file to the Liberty server file system?
-  - id: deleteFile
-    intent: Delete a file from the Liberty server
-    question: How do I delete a file from the Liberty server file system?
-  - id: postFileUpload
-    intent: Upload a file to a Liberty server path
-    question: What do I need to send to store a new file on a Liberty server?
-  - id: getFileDownload
-    intent: Download a file from a Liberty server
-    question: What do I need to provide to retrieve a file's contents from a Liberty server?
-  - id: deleteFileDelete
-    intent: Delete a file from a Liberty server
-    question: What happens when I delete a file from a Liberty server's file system?
-  phrasing_ops: 6
-  slug: websphere-file-transfer-api
-- baseURL: https://localhost:9443/ibm/api
-  baseurl_source: declared
   description: Fix management and automated patching
   name: IBM WebSphere Fixes API
   phrasing_intents:
@@ -307,28 +192,6 @@ apis:
     question: How do I apply a security patch to my managed servers?
   phrasing_ops: 3
   slug: websphere-fixes-api
-- baseURL: https://localhost:9443/ibm/api
-  baseurl_source: declared
-  description: MicroProfile Health Check API
-  name: IBM WebSphere Health API
-  phrasing_intents:
-  - id: getOverallHealth
-    intent: Get the overall health of the server
-    question: Is the server healthy overall, including readiness and liveness?
-  - id: getReadiness
-    intent: Check if the server is ready to accept traffic
-    question: Is the server ready to start accepting requests?
-  - id: getLiveness
-    intent: Check if the server is alive and running
-    question: Is the server process still alive?
-  - id: getStarted
-    intent: Check if the server has finished startup
-    question: Has the server completed its startup phase?
-  - id: getServerHealth
-    intent: Get health for a managed server
-    question: How is a specific managed server doing?
-  phrasing_ops: 5
-  slug: websphere-health-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Host management
@@ -445,22 +308,6 @@ apis:
   slug: websphere-metrics-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
-  description: Performance monitoring and health checks
-  name: IBM WebSphere Monitoring API
-  phrasing_intents:
-  - id: getPerformanceData
-    intent: Get performance monitoring data
-    question: How do I pull performance monitoring data for a WebSphere server?
-  - id: getHealthStatus
-    intent: Get the server health status
-    question: Is my WebSphere server healthy right now?
-  - id: getMetrics
-    intent: Get MicroProfile metrics
-    question: How do I fetch MicroProfile metrics from a WebSphere server?
-  phrasing_ops: 3
-  slug: websphere-monitoring-api
-- baseURL: https://localhost:9443/ibm/api
-  baseurl_source: declared
   description: Node management operations
   name: IBM WebSphere Nodes API
   phrasing_intents:
@@ -475,28 +322,6 @@ apis:
     question: How do I push the latest configuration to a node?
   phrasing_ops: 3
   slug: websphere-nodes-api
-- baseURL: https://localhost:9443/ibm/api
-  baseurl_source: declared
-  description: Alert and notification management
-  name: IBM WebSphere Notifications API
-  phrasing_intents:
-  - id: listNotifications
-    intent: List notifications and alerts
-    question: What notifications and alerts have been generated on my Liberty server?
-  - id: createNotificationSubscription
-    intent: Subscribe to MBean notifications
-    question: How do I get notified when an MBean publishes a change?
-  - id: markNotificationRead
-    intent: Mark a notification as read
-    question: How do I mark a notification as read?
-  - id: getNotifications
-    intent: Get pending notifications for a subscription
-    question: What pending notifications are waiting for a subscription?
-  - id: deleteNotificationSubscription
-    intent: Unsubscribe from notifications
-    question: How do I stop receiving notifications from a subscription?
-  phrasing_ops: 5
-  slug: websphere-notifications-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Queue manager administration
@@ -614,34 +439,6 @@ apis:
   slug: websphere-server-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
-  description: Server configuration and management
-  name: IBM WebSphere Servers API
-  phrasing_intents:
-  - id: listServers
-    intent: List servers in the cell
-    question: Which servers are registered in my WebSphere cell?
-  - id: registerServer
-    intent: Register a server for management
-    question: How do I register a new server so WebSphere Automation can monitor it?
-  - id: getServer
-    intent: Get details of a server
-    question: What are the details of a specific server by name?
-  - id: startServer
-    intent: Start an application server
-    question: How do I start an application server that is stopped?
-  - id: stopServer
-    intent: Stop an application server
-    question: How do I stop an application server?
-  - id: getManagedServer
-    intent: Get details of a managed server
-    question: What are the details of a managed server by its ID?
-  - id: deregisterServer
-    intent: Deregister a server from management
-    question: How do I remove a server from WebSphere Automation management?
-  phrasing_ops: 7
-  slug: websphere-servers-api
-- baseURL: https://localhost:9443/ibm/api
-  baseurl_source: declared
   description: Subscription management
   name: IBM WebSphere Subscriptions API
   phrasing_intents:
@@ -693,6 +490,184 @@ apis:
   slug: websphere-vulnerabilities-api
 - baseURL: service:jmx:rmi:///jndi/rmi://localhost:2809/jmxrmi
   baseurl_source: declared
+  description: Application deployment and lifecycle management
+  name: IBM WebSphere Applications API
+  phrasing_intents:
+  - id: listApplications
+    intent: List deployed applications
+    question: Which applications are deployed on my Liberty server?
+  - id: deployApplication
+    intent: Deploy a new application
+    question: How do I deploy a WAR file to Liberty?
+  - id: getApplication
+    intent: Get a deployed application's details
+    question: What is the status and context root of a deployed application?
+  - id: updateApplication
+    intent: Update a deployed application's configuration
+    question: How do I change the context root of an existing application?
+  - id: uninstallApplication
+    intent: Uninstall an application
+    question: How do I remove an application from Liberty?
+  - id: startApplication
+    intent: Start an application
+    question: How do I start a stopped application?
+  - id: stopApplication
+    intent: Stop an application
+    question: How do I stop a running application?
+  - id: restartApplication
+    intent: Restart an application
+    question: How do I restart an application after a configuration change?
+  phrasing_ops: 8
+  slug: websphere-applications-api
+- baseURL: service:jmx:rmi:///jndi/rmi://localhost:2809/jmxrmi
+  baseurl_source: declared
+  description: Cluster management operations
+  name: IBM WebSphere Clusters API
+  phrasing_intents:
+  - id: listClusters
+    intent: List clusters in the cell
+    question: Which clusters exist in my WebSphere cell?
+  - id: createCluster
+    intent: Create a cluster
+    question: How do I create a new cluster in the collective?
+  - id: getCluster
+    intent: Get a cluster's details
+    question: What are the details of a specific cluster?
+  - id: deleteCluster
+    intent: Delete a cluster
+    question: How do I remove a cluster from the collective?
+  - id: startCluster
+    intent: Start a cluster
+    question: How do I start all members of a cluster?
+  - id: stopCluster
+    intent: Stop a cluster
+    question: How do I stop all members of a cluster?
+  - id: listClusterMembers
+    intent: List a cluster's members
+    question: Which members belong to a cluster?
+  - id: addClusterMember
+    intent: Add a member to a cluster
+    question: How do I add an existing server to a cluster?
+  phrasing_ops: 9
+  slug: websphere-clusters-api
+- baseURL: service:jmx:rmi:///jndi/rmi://localhost:2809/jmxrmi
+  baseurl_source: declared
+  description: Server configuration management
+  name: IBM WebSphere Configuration API
+  phrasing_intents:
+  - id: getApiExplorer
+    intent: Open the API Explorer
+    question: Where can I browse the available REST endpoints?
+  - id: listConfigResources
+    intent: List configuration resource types
+    question: Which configuration resource types can I manage?
+  - id: updateServerConfig
+    intent: Update server configuration
+    question: How do I change the server description or feature manager?
+  - id: getConfigResources
+    intent: List configuration resources of a type
+    question: What configuration resources exist of a given type?
+  - id: createConfigResource
+    intent: Create a configuration resource
+    question: How do I add a new application or data source configuration?
+  - id: getConfigResource
+    intent: Get a configuration resource
+    question: What are the attributes of a specific application resource?
+  - id: updateConfigResource
+    intent: Update a configuration resource
+    question: How do I change the attributes of an existing application?
+  - id: deleteConfigResource
+    intent: Delete a configuration resource
+    question: How do I remove an application from the configuration?
+  phrasing_ops: 13
+  slug: websphere-configuration-api
+- baseURL: service:jmx:rmi:///jndi/rmi://localhost:2809/jmxrmi
+  baseurl_source: declared
+  description: File upload and download operations
+  name: IBM WebSphere File Transfer API
+  phrasing_intents:
+  - id: downloadFile
+    intent: Download a file from the Liberty server
+    question: How do I download a file from the Liberty server file system?
+  - id: uploadFile
+    intent: Upload a file to the Liberty server
+    question: How do I upload a file to the Liberty server file system?
+  - id: deleteFile
+    intent: Delete a file from the Liberty server
+    question: How do I delete a file from the Liberty server file system?
+  - id: uploadFile
+    intent: Upload a file to a Liberty server path
+    question: What do I need to send to store a new file on a Liberty server?
+  - id: downloadFile
+    intent: Download a file from a Liberty server
+    question: What do I need to provide to retrieve a file's contents from a Liberty server?
+  - id: deleteFile
+    intent: Delete a file from a Liberty server
+    question: What happens when I delete a file from a Liberty server's file system?
+  phrasing_ops: 6
+  slug: websphere-file-transfer-api
+- baseURL: service:jmx:rmi:///jndi/rmi://localhost:2809/jmxrmi
+  baseurl_source: declared
+  description: MicroProfile Health Check API
+  name: IBM WebSphere Health API
+  phrasing_intents:
+  - id: getOverallHealth
+    intent: Get the overall health of the server
+    question: Is the server healthy overall, including readiness and liveness?
+  - id: getServerHealth
+    intent: Get health for a managed server
+    question: How is a specific managed server doing?
+  - id: getReadiness
+    intent: Check if the server is ready to accept traffic
+    question: Is the server ready to start accepting requests?
+  - id: getLiveness
+    intent: Check if the server is alive and running
+    question: Is the server process still alive?
+  - id: getStarted
+    intent: Check if the server has finished startup
+    question: Has the server completed its startup phase?
+  phrasing_ops: 5
+  slug: websphere-health-api
+- baseURL: service:jmx:rmi:///jndi/rmi://localhost:2809/jmxrmi
+  baseurl_source: declared
+  description: Performance monitoring and health checks
+  name: IBM WebSphere Monitoring API
+  phrasing_intents:
+  - id: getPerformanceData
+    intent: Get performance monitoring data
+    question: How do I pull performance monitoring data for a WebSphere server?
+  - id: getHealthStatus
+    intent: Get the server health status
+    question: Is my WebSphere server healthy right now?
+  - id: getMetrics
+    intent: Get MicroProfile metrics
+    question: How do I fetch MicroProfile metrics from a WebSphere server?
+  phrasing_ops: 3
+  slug: websphere-monitoring-api
+- baseURL: service:jmx:rmi:///jndi/rmi://localhost:2809/jmxrmi
+  baseurl_source: declared
+  description: Alert and notification management
+  name: IBM WebSphere Notifications API
+  phrasing_intents:
+  - id: listNotifications
+    intent: List notifications and alerts
+    question: What notifications and alerts have been generated on my Liberty server?
+  - id: createNotificationSubscription
+    intent: Subscribe to MBean notifications
+    question: How do I get notified when an MBean publishes a change?
+  - id: markNotificationRead
+    intent: Mark a notification as read
+    question: How do I mark a notification as read?
+  - id: getNotifications
+    intent: Get pending notifications for a subscription
+    question: What pending notifications are waiting for a subscription?
+  - id: deleteNotificationSubscription
+    intent: Unsubscribe from notifications
+    question: How do I stop receiving notifications from a subscription?
+  phrasing_ops: 5
+  slug: websphere-notifications-api
+- baseURL: service:jmx:rmi:///jndi/rmi://localhost:2809/jmxrmi
+  baseurl_source: declared
   description: MicroProfile OpenAPI documentation endpoints
   name: IBM WebSphere Open API
   phrasing_intents:
@@ -704,6 +679,34 @@ apis:
     question: How do I open the Swagger UI to explore and test the deployed REST endpoints?
   phrasing_ops: 2
   slug: websphere-open-api-api
+- baseURL: service:jmx:rmi:///jndi/rmi://localhost:2809/jmxrmi
+  baseurl_source: declared
+  description: Server configuration and management
+  name: IBM WebSphere Servers API
+  phrasing_intents:
+  - id: listServers
+    intent: List servers in the cell
+    question: Which servers are registered in my WebSphere cell?
+  - id: registerServer
+    intent: Register a server for management
+    question: How do I register a new server so WebSphere Automation can monitor it?
+  - id: getServer
+    intent: Get details of a server
+    question: What are the details of a specific server by name?
+  - id: startServer
+    intent: Start an application server
+    question: How do I start an application server that is stopped?
+  - id: stopServer
+    intent: Stop an application server
+    question: How do I stop an application server?
+  - id: getManagedServer
+    intent: Get details of a managed server
+    question: What are the details of a managed server by its ID?
+  - id: deregisterServer
+    intent: Deregister a server from management
+    question: How do I remove a server from WebSphere Automation management?
+  phrasing_ops: 7
+  slug: websphere-servers-api
 arazzos:
 - description: Deploy an application archive, confirm it installed, and start it.
   name: WebSphere Deploy and Start Application
@@ -732,7 +735,7 @@ arazzos:
 - description: Find an open critical vulnerability, inspect it, and apply a fix.
   name: WebSphere Automation Vulnerability Remediation
   slug: websphere-vulnerability-remediation-workflow
-artifact_total: 514
+artifact_total: 520
 collections:
 - collection_type: postman
   name: Open Liberty APIs
@@ -879,6 +882,134 @@ collections:
   name: Open Liberty APIs Applications Vulnerabilities API
   slug: open-websphere-vulnerabilities-api
 common:
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.ibm.com/
+- group: design
+  href: https://artifacts.apis.io/websphere/rules/websphere-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/websphere-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/websphere/rules/websphere-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/websphere-rules.yml
+- group: design
+  href: https://artifacts.apis.io/websphere/rules/websphere-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/websphere-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/websphere/json-ld/websphere-mq-rest-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/websphere-mq-rest-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/websphere/json-ld/websphere-liberty-rest-connector-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/websphere-liberty-rest-connector-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/websphere/json-ld/websphere-liberty-collective-controller-rest-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/websphere-liberty-collective-controller-rest-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/websphere/json-ld/websphere-liberty-admin-rest-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/websphere-liberty-admin-rest-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/websphere/json-ld/websphere-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/websphere-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/websphere/json-ld/websphere-automation-rest-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/websphere-automation-rest-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/websphere/json-ld/websphere-admin-rest-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/websphere-admin-rest-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/websphere/json-ld/open-libertys-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/open-libertys-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/websphere/vocabulary/websphere-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/websphere-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/websphere/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/websphere/data-model/websphere-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/websphere-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/websphere/security/websphere-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/websphere-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/websphere/errors/websphere-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/websphere-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/websphere/conformance/websphere-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/websphere-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/websphere/overlays/websphere-applications-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/websphere-applications-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/websphere/llms/websphere-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/websphere-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/websphere/well-known/websphere-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/websphere-security.txt
+- group: agent
+  href: https://artifacts.apis.io/websphere/well-known/websphere-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/websphere-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/websphere/hosts/websphere-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/websphere-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/websphere/vendors/websphere-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/websphere-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/websphere/packages/websphere-packages.yml
+  title: ''
+  type: Packages
+  url: packages/websphere-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.ibm.com/account/reg/us-en/signup?formid=urx-52753&cm_sp=ibmdev-_-developer-_-trial
 - group: operate
   href: https://artifacts.apis.io/websphere/rate-limits/websphere-rate-limits.yml
   title: ''
@@ -897,11 +1028,11 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.ibm.com/
+  url: https://www.ibm.com/products/websphere-application-server
 - group: other
   href: https://artifacts.apis.io/websphere/capabilities/websphere-capability-edges.yml
   title: IBM WebSphere Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/websphere-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/websphere/agentic-access/websphere-agentic-access.yml
@@ -972,10 +1103,6 @@ common:
   title: WebSphere Automation Vulnerability Remediation
   type: Arazzo
   url: arazzo/websphere-vulnerability-remediation-workflow.yml
-- group: start
-  title: ''
-  type: Portal
-  url: https://developer.ibm.com/wasdev/
 - group: operate
   title: ''
   type: Support
@@ -2255,6 +2382,10 @@ jsonld:
   name: Websphere Automation Rest Context
   property_count: 0
   slug: websphere-automation-rest-context
+- class_count: 59
+  name: Websphere Context
+  property_count: 172
+  slug: websphere-context
 - class_count: 0
   name: Websphere Liberty Admin Rest Context
   property_count: 0
@@ -2276,13 +2407,13 @@ modified: '2026-05-19'
 name: IBM WebSphere
 nav: Providers
 network: true
-overview: 'IBM WebSphere publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Applications API, Authentication API, Batch API, and 32 more. Tagged areas include Application Server, Cloud-Native, Enterprise Java, J2EE, and Microservices.
+overview: 'IBM WebSphere publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Authentication API, Batch API, Channels API, and 32 more. Tagged areas include Application Server, Cloud-Native, Enterprise Java, J2EE, and Microservices.
 
 
-  The IBM WebSphere catalog on APIs.io includes 8 JSON-LD contexts and 2 Spectral governance rulesets.
+  The IBM WebSphere catalog on APIs.io includes 9 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  IBM WebSphere''s developer surface includes authentication, developer portal, support, documentation, getting-started guide, changelog, pricing, and 32 more developer resources.'
+  IBM WebSphere''s developer surface includes signup flow, authentication, support, documentation, getting-started guide, changelog, pricing, and 57 more developer resources.'
 plans:
 - name: IBM WebSphere Plans Pricing
   plan_count: 1
@@ -2305,6 +2436,18 @@ rules:
     warn: 3
   slug: websphere-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 112
+  extends:
+  - spectral:oas
+  name: IBM WebSphere API Rules
+  rule_count: 71
+  severity_counts:
+    error: 51
+    hint: 0
+    info: 2
+    warn: 18
+  slug: websphere-rules
+- authorship: generated
   effective_rule_count: 58
   extends:
   - spectral:oas
@@ -2318,7 +2461,7 @@ rules:
   slug: websphere-spectral-rules
 score:
   band: strong
-  composite: 61.6
+  composite: 66.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2333,23 +2476,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.76
+    base: 64.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.59
+    uncapped: 66.49
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 64.5
+    artifact_dirs: 45
+    catalog_earned: 72.0
     catalog_earned_first_party: 8.0
-    catalog_gap: 50.5
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 4.9
   facets:
     access_clarity: 74.5
-    contract_governance: 13.6
-    contract_quality: 70.0
-    developer_ergonomics: 70.9
-    discoverability: 53.6
+    contract_governance: 31.8
+    contract_quality: 72.3
+    developer_ergonomics: 72.7
+    discoverability: 71.4
     operational_transparency: 47.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -2357,22 +2500,25 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 61.3
+  previous_composite: 61.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 34
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2391,6 +2537,20 @@ security:
   name: IBM WebSphere Vulnerability Disclosure
   slug: websphere-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
+skill_count: 4
+skills:
+- name: websphere-data-source-connection-test
+  slug: websphere-data-source-connection-test
+  url: https://artifacts.apis.io/websphere/skills/websphere-data-source-connection-test.md
+- name: websphere-manage-channels
+  slug: websphere-manage-channels
+  url: https://artifacts.apis.io/websphere/skills/websphere-manage-channels.md
+- name: websphere-notifications-read
+  slug: websphere-notifications-read
+  url: https://artifacts.apis.io/websphere/skills/websphere-notifications-read.md
+- name: websphere-send-and-receive-message
+  slug: websphere-send-and-receive-message
+  url: https://artifacts.apis.io/websphere/skills/websphere-send-and-receive-message.md
 slug: websphere
 tags:
 - Application Server
@@ -2406,5 +2566,5 @@ use_cases:
 - Automated Compliance and Security Patching
 - Batch Processing and Job Management
 - Centralized Multi-Server Administration
-website: https://www.ibm.com/
+website: https://www.ibm.com/products/websphere-application-server
 ---

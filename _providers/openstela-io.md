@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 1
@@ -319,8 +321,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -338,10 +340,13 @@ skill_count: 3
 skills:
 - name: openstela-io-manage-account-api-keys
   slug: openstela-io-manage-account-api-keys
+  url: https://artifacts.apis.io/openstela-io/skills/openstela-io-manage-account-api-keys.md
 - name: openstela-io-register-and-bind-work
   slug: openstela-io-register-and-bind-work
+  url: https://artifacts.apis.io/openstela-io/skills/openstela-io-register-and-bind-work.md
 - name: openstela-io-send-message
   slug: openstela-io-send-message
+  url: https://artifacts.apis.io/openstela-io/skills/openstela-io-send-message.md
 slug: openstela-io
 tags:
 - Company

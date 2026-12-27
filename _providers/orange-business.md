@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 44.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 142
   human_in_the_loop: 5
@@ -1906,8 +1908,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 42.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1930,14 +1932,19 @@ skill_count: 5
 skills:
 - name: orange-business-kyc-match-identity
   slug: orange-business-kyc-match-identity
+  url: https://artifacts.apis.io/orange-business/skills/orange-business-kyc-match-identity.md
 - name: orange-business-live-objects-onboard-device
   slug: orange-business-live-objects-onboard-device
+  url: https://artifacts.apis.io/orange-business/skills/orange-business-live-objects-onboard-device.md
 - name: orange-business-qos-session
   slug: orange-business-qos-session
+  url: https://artifacts.apis.io/orange-business/skills/orange-business-qos-session.md
 - name: orange-business-sim-swap-takeover-check
   slug: orange-business-sim-swap-takeover-check
+  url: https://artifacts.apis.io/orange-business/skills/orange-business-sim-swap-takeover-check.md
 - name: orange-business-verify-device-location
   slug: orange-business-verify-device-location
+  url: https://artifacts.apis.io/orange-business/skills/orange-business-verify-device-location.md
 slug: orange-business
 tags:
 - 5G

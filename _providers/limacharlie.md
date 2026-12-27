@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 122
   human_in_the_loop: 2
@@ -469,8 +471,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -497,14 +499,19 @@ skill_count: 5
 skills:
 - name: limacharlie-billing-view-invoices
   slug: limacharlie-billing-view-invoices
+  url: https://artifacts.apis.io/limacharlie/skills/limacharlie-billing-view-invoices.md
 - name: limacharlie-configure-output
   slug: limacharlie-configure-output
+  url: https://artifacts.apis.io/limacharlie/skills/limacharlie-configure-output.md
 - name: limacharlie-create-organization
   slug: limacharlie-create-organization
+  url: https://artifacts.apis.io/limacharlie/skills/limacharlie-create-organization.md
 - name: limacharlie-manage-partner-admins
   slug: limacharlie-manage-partner-admins
+  url: https://artifacts.apis.io/limacharlie/skills/limacharlie-manage-partner-admins.md
 - name: limacharlie-service-request
   slug: limacharlie-service-request
+  url: https://artifacts.apis.io/limacharlie/skills/limacharlie-service-request.md
 slug: limacharlie
 tags:
 - Security

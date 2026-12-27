@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - description: REST payment gateway API to initiate transactions, verify transaction status, and process refunds across 150+ payment options (cards, UPI, net banking, wallets, EMI). Requests are authenticated with a
@@ -296,18 +298,18 @@ rules:
   slug: easebuzz-rules
 score:
   band: developing
-  composite: 50.1
+  composite: 50.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.21
+      contribution: 2.28
       facet: regulatory
       mean: 19.5
-      score: 34.2
+      score: 34.7
       weight: 0.15
     base: 47.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.12
+    uncapped: 50.19
   coverage:
     artifact_dirs: 33
     catalog_earned: 57.8
@@ -315,7 +317,7 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.3
+  delta: 0.1
   facets:
     access_clarity: 61.7
     contract_governance: 35.6
@@ -330,7 +332,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 39.8
+  previous_composite: 50.1
   provenance:
     conformance: first-party
     contracts:
@@ -344,10 +346,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 34.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+    score: 34.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

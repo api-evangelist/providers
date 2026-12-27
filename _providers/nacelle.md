@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 0
@@ -90,71 +92,246 @@ apis:
   baseurl_source: declared
   description: The addresses API from Nacelle — 1 operation(s) for addresses.
   name: Nacelle Addresses API
+  phrasing_intents:
+  - id: updateAddress
+    intent: Update an address
+    question: How do I correct a typo in a customer's address?
+  phrasing_ops: 1
   slug: nacelle-addresses-api
 - baseURL: https://storefront.api.nacelle.com/graphql/v1/spaces
   baseurl_source: declared
   description: The checkout API from Nacelle — 2 operation(s) for checkout.
   name: Nacelle Checkout API
+  phrasing_intents:
+  - id: validateCheckout
+    intent: Validate an order checkout request
+    question: Is my checkout request valid before I place the order?
+  - id: multiCartValidate
+    intent: Validate a multi-cart of several orders
+    question: Can I validate a multi-cart containing several orders at once?
+  phrasing_ops: 2
   slug: nacelle-checkout-api
 - baseURL: https://storefront.api.nacelle.com/graphql/v1/spaces
   baseurl_source: declared
   description: The credentials API from Nacelle — 4 operation(s) for credentials.
   name: Nacelle Credentials API
+  phrasing_intents:
+  - id: createCredential
+    intent: Create an API credential
+    question: How do I create a new nacelle credential for a user?
+  - id: listCredentials
+    intent: List available credentials
+    question: Which credentials are available for my space?
+  - id: deleteCredential
+    intent: Delete a credential
+    question: How do I delete a credential?
+  - id: readCredential
+    intent: Get a credential's details
+    question: What are the details of a credential?
+  - id: rotateCredentialSecret
+    intent: Rotate a credential's secret
+    question: How do I rotate a credential's secret?
+  phrasing_ops: 5
   slug: nacelle-credentials-api
 - baseURL: https://storefront.api.nacelle.com/graphql/v1/spaces
   baseurl_source: declared
   description: The customers API from Nacelle — 3 operation(s) for customers.
   name: Nacelle Customers API
+  phrasing_intents:
+  - id: createCustomer
+    intent: Create a customer
+    question: How do I create a customer record from my own system?
+  - id: updateCustomer
+    intent: Update a customer
+    question: Can I change an existing customer's phone number?
+  - id: addCustomerAddress
+    intent: Add an address to a customer
+    question: How do I add a billing address to an existing customer?
+  phrasing_ops: 3
   slug: nacelle-customers-api
 - baseURL: https://storefront.api.nacelle.com/graphql/v1/spaces
   baseurl_source: declared
   description: The entries (ALPHA) API from Nacelle — 3 operation(s) for entries (alpha).
   name: Nacelle entries (ALPHA) API
+  phrasing_intents:
+  - id: putInventoryItem
+    intent: Add inventory items to the index
+    question: How do I add inventory items to the index?
+  - id: deleteInventoryItem
+    intent: Delete inventory items from the index
+    question: How do I remove inventory items from the index?
+  - id: putInventoryLevel
+    intent: Add inventory levels to the index
+    question: How do I add inventory levels for a location?
+  - id: deleteInventoryLevel
+    intent: Delete inventory levels from the index
+    question: How do I remove inventory levels from the index?
+  - id: putInventoryLocation
+    intent: Add inventory locations to the index
+    question: How do I add a new inventory location?
+  - id: deleteInventoryLocation
+    intent: Delete inventory locations from the index
+    question: How do I remove an inventory location?
+  phrasing_ops: 6
   slug: nacelle-entries-alpha-api
 - baseURL: https://storefront.api.nacelle.com/graphql/v1/spaces
   baseurl_source: declared
   description: The entries API from Nacelle — 7 operation(s) for entries.
   name: Nacelle Entries API
+  phrasing_intents:
+  - id: putCollection
+    intent: Add collection entries to an index
+    question: How do I add collection entries to a specific index?
+  - id: deleteCollection
+    intent: Delete collection entries from an index
+    question: How do I remove collection entries from the active index?
+  - id: putCollectionContent
+    intent: Add collection content entries to an index
+    question: How do I add content entries that belong to a collection?
+  - id: deleteCollectionContent
+    intent: Delete collection content entries from an index
+    question: How do I remove content entries that belong to a collection?
+  - id: putContent
+    intent: Add content entries to an index
+    question: How do I add content entries to an index?
+  - id: deleteContent
+    intent: Delete content entries from an index
+    question: How do I remove content entries from the active index?
+  - id: putProduct
+    intent: Add product entries to an index
+    question: How do I add product entries to an index?
+  - id: deleteProduct
+    intent: Delete product entries from an index
+    question: How do I remove product entries from the active index?
+  phrasing_ops: 14
   slug: nacelle-entries-api
 - baseURL: https://storefront.api.nacelle.com/graphql/v1/spaces
   baseurl_source: declared
   description: Entry operations
   name: Nacelle entries (BETA) API
+  phrasing_intents:
+  - id: putCustomSchema
+    intent: Update an index schema
+    question: How do I add a custom schema to an index?
+  - id: putPriceBook
+    intent: Add price books to an index
+    question: How do I add price books to an index?
+  - id: deletePriceBook
+    intent: Delete price book entries from an index
+    question: How do I remove price book entries from an index?
+  - id: putPricing
+    intent: Add pricing to an index
+    question: How do I add pricing entries to an index?
+  - id: deletePricing
+    intent: Delete pricing entries from an index
+    question: How do I remove pricing entries from an index?
+  phrasing_ops: 5
   slug: nacelle-entries-beta-api
 - baseURL: https://storefront.api.nacelle.com/graphql/v1/spaces
   baseurl_source: declared
   description: The fulfillments API from Nacelle — 2 operation(s) for fulfillments.
   name: Nacelle Fulfillments API
+  phrasing_intents:
+  - id: createFulfillment
+    intent: Create a fulfillment for an order
+    question: How do I record a shipment for an order?
+  - id: updateFulfillment
+    intent: Update a fulfillment
+    question: Can I change the tracking number on an existing fulfillment?
+  phrasing_ops: 2
   slug: nacelle-fulfillments-api
 - baseURL: https://storefront.api.nacelle.com/graphql/v1/spaces
   baseurl_source: declared
   description: The index API from Nacelle — 4 operation(s) for index.
   name: Nacelle Index API
+  phrasing_intents:
+  - id: getIndex
+    intent: Check an index's status
+    question: Is my source's index processing successfully?
+  - id: postIndex
+    intent: Start an index for entry types
+    question: How do I kick off a fresh index for blog posts and products?
+  - id: postIndexCancel
+    intent: Cancel all in-flight indexes for a source
+    question: How do I stop every indexing job for a source at once?
+  - id: postIndexClear
+    intent: Clear all entries of entry types
+    question: How do I wipe every product entry from a space?
+  - id: postIndexByIndexIdFinish
+    intent: Finish an index
+    question: How do I promote an index to the active index?
+  phrasing_ops: 5
   slug: nacelle-index-api
 - baseURL: https://storefront.api.nacelle.com/graphql/v1/spaces
   baseurl_source: declared
   description: The multiorders API from Nacelle — 3 operation(s) for multiorders.
   name: Nacelle Multiorders API
+  phrasing_intents:
+  - id: createMultiOrder
+    intent: Create a multi-order from orders and payments
+    question: How do I bundle several orders into one multi-order?
+  - id: updateMultiOrder
+    intent: Update a multi-order
+    question: Can I change the status of an existing multi-order?
+  - id: createAsyncMultiOrder
+    intent: Create a multi-order asynchronously
+    question: Is there an async endpoint for creating a multi-order?
+  phrasing_ops: 3
   slug: nacelle-multiorders-api
 - baseURL: https://storefront.api.nacelle.com/graphql/v1/spaces
   baseurl_source: declared
   description: The orderitems API from Nacelle — 1 operation(s) for orderitems.
   name: Nacelle Orderitems API
+  phrasing_intents:
+  - id: updateOrderItem
+    intent: Update an order item
+    question: Can I change the quantity of an item in an order?
+  phrasing_ops: 1
   slug: nacelle-orderitems-api
 - baseURL: https://storefront.api.nacelle.com/graphql/v1/spaces
   baseurl_source: declared
   description: The payment API from Nacelle — 1 operation(s) for payment.
   name: Nacelle Payment API
+  phrasing_intents:
+  - id: updatePayment
+    intent: Update a payment
+    question: Can I change the status of a payment after it's captured?
+  phrasing_ops: 1
   slug: nacelle-payment-api
 - baseURL: https://storefront.api.nacelle.com/graphql/v1/spaces
   baseurl_source: declared
   description: The paymentintent API from Nacelle — 5 operation(s) for paymentintent.
   name: Nacelle Paymentintent API
+  phrasing_intents:
+  - id: createPaymentIntent
+    intent: Create a payment intent
+    question: How do I create a payment intent to take a customer's card details?
+  - id: capturePaymentIntent
+    intent: Capture a payment intent
+    question: How do I capture the funds from a payment intent?
+  - id: refundPaymentIntent
+    intent: Refund a payment intent
+    question: How do I refund a customer's payment intent?
+  - id: retrievePaymentIntent
+    intent: Retrieve a payment intent
+    question: What is the status of a payment intent?
+  - id: updatePaymentIntent
+    intent: Update a payment intent
+    question: How do I change a payment intent after it's created?
+  phrasing_ops: 5
   slug: nacelle-paymentintent-api
 - baseURL: https://storefront.api.nacelle.com/graphql/v1/spaces
   baseurl_source: declared
   description: The token API from Nacelle — 2 operation(s) for token.
   name: Nacelle Token API
+  phrasing_intents:
+  - id: createPrivateToken
+    intent: Create a private nacelle token
+    question: How do I create a private token for a client in my space?
+  - id: issuePublicToken
+    intent: Issue a public token for a customer
+    question: How do I issue a public token for a customer in a segment?
+  phrasing_ops: 2
   slug: nacelle-token-api
 artifact_total: 51
 collections:
@@ -442,10 +619,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.65
+      contribution: 2.73
       facet: regulatory
       mean: 15.1
-      score: 32.8
+      score: 33.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -455,7 +632,7 @@ score:
       weight: 0.1
     base: 54.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.85
+    uncapped: 56.93
   coverage:
     artifact_dirs: 38
     catalog_earned: 79.8
@@ -463,7 +640,7 @@ score:
     catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 0.0
   facets:
     access_clarity: 38.3
     contract_governance: 17.4
@@ -471,7 +648,7 @@ score:
     developer_ergonomics: 58.6
     discoverability: 78.6
     operational_transparency: 50.0
-  previous_composite: 59.5
+  previous_composite: 56.9
   provenance:
     agentic_access: derived
     contracts:
@@ -486,9 +663,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 33.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -515,12 +692,16 @@ skill_count: 4
 skills:
 - name: nacelle-create-and-capture-paymentintent
   slug: nacelle-create-and-capture-paymentintent
+  url: https://artifacts.apis.io/nacelle/skills/nacelle-create-and-capture-paymentintent.md
 - name: nacelle-create-multiorder
   slug: nacelle-create-multiorder
+  url: https://artifacts.apis.io/nacelle/skills/nacelle-create-multiorder.md
 - name: nacelle-fulfillments-create-update
   slug: nacelle-fulfillments-create-update
+  url: https://artifacts.apis.io/nacelle/skills/nacelle-fulfillments-create-update.md
 - name: get-index
   slug: nacelle-get-index-skill
+  url: https://artifacts.apis.io/nacelle/skills/nacelle-get-index-skill.md
 slug: nacelle
 tags:
 - Commerce

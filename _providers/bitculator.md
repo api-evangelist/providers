@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://bitculator.com/api/v1
@@ -640,7 +642,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
@@ -648,7 +650,7 @@ score:
     developer_ergonomics: 45.9
     discoverability: 81.7
     operational_transparency: 40.5
-  previous_composite: 54.9
+  previous_composite: 55.4
   provenance:
     conformance: derived
     contracts:
@@ -664,8 +666,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 20.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -684,12 +686,16 @@ skill_count: 4
 skills:
 - name: bitculator-alarm-webhooks
   slug: bitculator-alarm-webhooks
+  url: https://artifacts.apis.io/bitculator/skills/bitculator-alarm-webhooks.md
 - name: bitculator-market-history
   slug: bitculator-market-history
+  url: https://artifacts.apis.io/bitculator/skills/bitculator-market-history.md
 - name: bitculator-price-lookup
   slug: bitculator-price-lookup
+  url: https://artifacts.apis.io/bitculator/skills/bitculator-price-lookup.md
 - name: bitculator-sentiment-briefing
   slug: bitculator-sentiment-briefing
+  url: https://artifacts.apis.io/bitculator/skills/bitculator-sentiment-briefing.md
 slug: bitculator
 tags:
 - Cryptocurrency

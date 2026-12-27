@@ -45,16 +45,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.4
-  scored_at: '2026-12-20'
+  score: 42.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 2
@@ -72,21 +74,62 @@ apis:
   conformant_ops: 0
   description: Free machine-readable discovery documents
   name: Hergert Synthora Discovery API
+  phrasing_intents:
+  - id: discoveryManifest
+    intent: List every payable resource
+    question: What does the x402 discovery manifest list?
+  - id: agentCard
+    intent: Get the mesh agent card
+    question: What skills does the mesh agent card list?
+  phrasing_ops: 2
   slug: hergertsynthora-com-discovery-api
 - baseURL: https://api.hergertsynthora.com
   baseurl_source: declared
   description: The polymarket API from Hergert Synthora — 6 operation(s) for polymarket.
   name: Hergert Synthora Polymarket API
+  phrasing_intents:
+  - id: polymarket_whales
+    intent: Track large Polymarket trades
+    question: Which Polymarket wallets have made the biggest trades recently?
+  - id: polymarket_odds_movers
+    intent: Rank markets by biggest odds moves
+    question: Which Polymarket markets have seen the biggest price swings in the last 24 hours?
+  - id: polymarket_resolution_watch
+    intent: Watch markets near resolution
+    question: Which Polymarket markets are close to resolution?
+  - id: dispute_risk
+    intent: Score resolution and dispute risk for markets
+    question: How risky is it to trade a Polymarket market with a disputed resolution?
+  - id: insider_radar
+    intent: Detect insider-style trades
+    question: Which fresh wallets have made unusually large trades on Polymarket?
+  - id: market_resolution
+    intent: Get a market's resolution status
+    question: Has a Polymarket market resolved yet, and what did it resolve to?
+  phrasing_ops: 6
   slug: hergertsynthora-com-polymarket-api
 - baseURL: https://api.hergertsynthora.com
   baseurl_source: declared
   description: Pre-trade and pre-payment safety checks
   name: Hergert Synthora Safety API
+  phrasing_intents:
+  - id: contractGuard
+    intent: Check a Base contract for honeypot and rug-pull risks
+    question: Is this Base contract a honeypot or a rug pull?
+  - id: payToPreflight
+    intent: Verify an x402 endpoint's payTo before paying
+    question: Is the x402 endpoint I'm about to pay still alive and unchanged?
+  phrasing_ops: 2
   slug: hergertsynthora-com-safety-api
 - baseURL: https://api.hergertsynthora.com
   baseurl_source: declared
   description: The wallet-enrichment API from Hergert Synthora — 1 operation(s) for wallet-enrichment.
   name: Hergert Synthora Wallet Enrichment API
+  phrasing_intents:
+  - id: walletEnrich
+    intent: Score and screen an EVM wallet
+    question: What is the risk score of a wallet address?
+  phrasing_ops: 1
   slug: hergertsynthora-com-wallet-enrichment-api
 artifact_total: 22
 common:
@@ -446,7 +489,7 @@ score:
     catalog_gap: 38.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 61.7
     contract_governance: 35.6
@@ -462,7 +505,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 56.2
+  previous_composite: 56.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -479,8 +522,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -503,12 +546,16 @@ skill_count: 4
 skills:
 - name: hergertsynthora-com-notarize-and-verify
   slug: hergertsynthora-com-notarize-and-verify
+  url: https://artifacts.apis.io/hergertsynthora-com/skills/hergertsynthora-com-notarize-and-verify.md
 - name: hergertsynthora-com-pay-per-call-x402
   slug: hergertsynthora-com-pay-per-call-x402
+  url: https://artifacts.apis.io/hergertsynthora-com/skills/hergertsynthora-com-pay-per-call-x402.md
 - name: hergertsynthora-com-polymarket-signal-sweep
   slug: hergertsynthora-com-polymarket-signal-sweep
+  url: https://artifacts.apis.io/hergertsynthora-com/skills/hergertsynthora-com-polymarket-signal-sweep.md
 - name: hergertsynthora-com-wallet-and-tx-screening
   slug: hergertsynthora-com-wallet-and-tx-screening
+  url: https://artifacts.apis.io/hergertsynthora-com/skills/hergertsynthora-com-wallet-and-tx-screening.md
 slug: hergertsynthora-com
 tags:
 - Company

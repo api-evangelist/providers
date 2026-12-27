@@ -266,8 +266,10 @@ skill_count: 2
 skills:
 - name: dailylogdesk-com-explore-the-dataset
   slug: dailylogdesk-com-explore-the-dataset
+  url: https://artifacts.apis.io/dailylogdesk-com/skills/dailylogdesk-com-explore-the-dataset.md
 - name: dailylogdesk-com-rank-and-compare
   slug: dailylogdesk-com-rank-and-compare
+  url: https://artifacts.apis.io/dailylogdesk-com/skills/dailylogdesk-com-rank-and-compare.md
 slug: dailylogdesk-com
 tags:
 - Company

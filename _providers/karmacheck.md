@@ -1,13 +1,12 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: medium
+  label: Enterprise
   onboarding: unknown
-  pricing: unknown
+  pricing: enterprise
   public: false
   source:
   - authentication
-  - rate-limits
   - security
   - sandbox
   trial: false
@@ -41,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 54.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -64,46 +65,172 @@ apis:
   baseurl_source: declared
   description: The Authentication API from KarmaCheck, covering authentication operations on api.karmacheck.io.
   name: KarmaCheck Authentication API
+  phrasing_intents:
+  - id: post-auth-api
+    intent: Authenticate an API client
+    question: How do I get a token for my API client to access KarmaCheck?
+  phrasing_ops: 1
   slug: karmacheck-authentication-api
 - baseURL: https://api.karmacheck.io
   baseurl_source: declared
   description: The Candidate onboarding API from KarmaCheck, covering candidate onboarding operations on api.karmacheck.io.
   name: KarmaCheck Candidate onboarding API
+  phrasing_intents:
+  - id: post-case-id-caseId-canadadisclosure-language
+    intent: Acknowledge the Canada disclosure
+    question: How do I record a candidate's acknowledgment of the Canada disclosure?
+  - id: get-case-id-caseId-canadadisclosure-language
+    intent: Get the Canada disclosure for a candidate
+    question: Can I show a candidate the Canada disclosure before they acknowledge it?
+  - id: post-case-id-caseId-customdisclosure-language
+    intent: Acknowledge a custom disclosure
+    question: How do I record a candidate's acknowledgment of a custom disclosure?
+  - id: get-case-id-caseId-customdisclosure-language
+    intent: Get a custom disclosure for a candidate
+    question: Can I show a candidate a custom disclosure before they acknowledge it?
+  - id: post-case-id-caseId-esig-language
+    intent: Acknowledge the e-signature consent form
+    question: How do I record a candidate's acknowledgment of the e-signature form?
+  - id: get-case-id-caseId-esig-language
+    intent: Get the e-signature consent form
+    question: Can I show a candidate the e-signature consent form before they sign it?
+  - id: post-case-id-caseId-fcra-language
+    intent: Acknowledge the FCRA consent form
+    question: How do I record a candidate's acknowledgment of the FCRA form?
+  - id: get-case-id-caseId-fcra-language
+    intent: Get the FCRA consent form
+    question: Can I show a candidate the FCRA consent form before they acknowledge it?
+  phrasing_ops: 26
   slug: karmacheck-candidate-onboarding-api
 - baseURL: https://api.karmacheck.io
   baseurl_source: declared
   description: The Case API from KarmaCheck, covering case operations on api.karmacheck.io.
   name: KarmaCheck Case API
+  phrasing_intents:
+  - id: post-case-id-caseId-cancel
+    intent: Cancel a case
+    question: How do I cancel a case I opened?
+  - id: post-case-id-caseId-service-cancel
+    intent: Cancel a service on a case
+    question: How do I cancel a service that was added to a case?
+  phrasing_ops: 2
   slug: karmacheck-case-api
 - baseURL: https://api.karmacheck.io
   baseurl_source: declared
   description: The Cases API from KarmaCheck, covering cases operations on api.karmacheck.io.
   name: KarmaCheck Cases API
+  phrasing_intents:
+  - id: post-case-id-caseId-add-services
+    intent: Add screening services to an existing case
+    question: How do I add more screenings to a case that already exists?
+  - id: post-case-archive-caseId
+    intent: Archive a case
+    question: How do I archive a case so it stops showing in the dashboard?
+  - id: put-case-id-caseId-action-beginprocessing
+    intent: Begin processing a case's screenings
+    question: When should I call begin processing on a case?
+  - id: post-case-data-id-caseDataId-search-id-searchId-cancel
+    intent: Cancel an education or employment search
+    question: How do I cancel an education search that is still running?
+  - id: post-case-create
+    intent: Order a background check and open a case
+    question: How do I order a background check for a candidate and open a case?
+  - id: get-case-id-caseId-data-serviceId-pdf-download
+    intent: Download a legal authorization document as a PDF
+    question: How do I download the FCRA or e-signature document for a case?
+  - id: get-case-id-caseId-preadverse-type-pdf-download
+    intent: Download a pre-adverse action notice or report
+    question: How do I download the pre-adverse action notice for a case?
+  - id: post-jurisdiction-find-all
+    intent: Find relevant jurisdictions for a background check
+    question: Which counties and federal districts should I order screenings in for a candidate?
+  phrasing_ops: 23
   slug: karmacheck-cases-api
 - baseURL: https://api.karmacheck.io
   baseurl_source: declared
   description: The Packages API from KarmaCheck, covering packages operations on api.karmacheck.io.
   name: KarmaCheck Packages API
+  phrasing_intents:
+  - id: get-package-id-packageId-services
+    intent: List enabled services in a package
+    question: Which identity verification and legal checks are included in a package?
+  - id: get-package-min-list
+    intent: List packages available to order
+    question: Which packages can I order reports or cases for?
+  - id: get-package-min-id-packageid
+    intent: Get a package's name and ID
+    question: What is the name of a package given its ID?
+  - id: get-package-id-packageId-services-serviceType
+    intent: List one service type in a package
+    question: Which identity verification services does a package include?
+  phrasing_ops: 4
   slug: karmacheck-packages-api
 - baseURL: https://api.karmacheck.io
   baseurl_source: declared
   description: The Secure documents API from KarmaCheck, covering secure documents operations on api.karmacheck.io.
   name: KarmaCheck Secure documents API
+  phrasing_intents:
+  - id: post-document-secure-create
+    intent: Associate uploaded documents with a case
+    question: How do I link uploaded documents to a case so they can be used?
+  - id: post-document-secure-upload
+    intent: Generate upload URLs for secure documents
+    question: How do I upload documents to KarmaCheck before associating them with a case?
+  - id: get-document-secure-id-secureDocumentId-download-url
+    intent: Get a download link for a secure document
+    question: How do I download a secure document that is already in KarmaCheck?
+  - id: get-document-secure-list-case-id-caseId
+    intent: List secure documents for a case
+    question: Which documents are attached to a given case?
+  - id: get-document-secure-mimetypes
+    intent: List allowed MIME types for secure documents
+    question: Which file types are allowed for secure documents?
+  - id: get-document-secure-type-list
+    intent: List secure document types
+    question: What document types can I choose when uploading documents?
+  phrasing_ops: 6
   slug: karmacheck-secure-documents-api
 - baseURL: https://api.karmacheck.io
   baseurl_source: declared
   description: The KarmaCheck Services API lists the services available to an account and serves the professional license and certification (CPLC) catalog used for professional licensing verification — the supported
   name: KarmaCheck Services API
+  phrasing_intents:
+  - id: get-service-cplc-list-filter
+    intent: List all professional licenses and certifications
+    question: Which professional licenses and certifications exist, including disabled ones?
+  - id: get-service-cplc-id-cplcId
+    intent: Get a professional license or certification definition
+    question: What does a specific professional license or certification cover?
+  - id: get-service-cplc-case-id-caseId
+    intent: Get CPLC definitions used in a case
+    question: Which professional licenses were used as testimony in a case?
+  - id: get-service-cplc-list
+    intent: List professional licenses enabled for verification
+    question: Which professional licenses are currently enabled for verification?
+  - id: get-shipment-mask-list
+    intent: List masks for new shipments
+    question: What masks can I order for a new shipment?
+  phrasing_ops: 5
   slug: karmacheck-services-api
 - baseURL: https://api.karmacheck.io
   baseurl_source: declared
   description: The Users API from KarmaCheck, covering users operations on api.karmacheck.io.
   name: KarmaCheck Users API
+  phrasing_intents:
+  - id: get-company-user-list
+    intent: List users in company groups
+    question: Which users belong to the groups my company has?
+  phrasing_ops: 1
   slug: karmacheck-users-api
 - baseURL: https://api.karmacheck.io
   baseurl_source: declared
   description: The Verification Book API from KarmaCheck, covering verification book operations on api.karmacheck.io.
   name: KarmaCheck Verification Book API
+  phrasing_intents:
+  - id: post-vbook-search
+    intent: Search Verification Book entries
+    question: Can I find a book item by its name or alias?
+  phrasing_ops: 1
   slug: karmacheck-verification-book-api
 artifact_total: 47
 asyncapis:
@@ -111,6 +238,11 @@ asyncapis:
   name: Karmacheck Webhooks
   slug: karmacheck-webhooks
 common:
+- group: build
+  href: https://artifacts.apis.io/karmacheck/integrations/karmacheck-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/karmacheck-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/karmacheck/agentic-access/karmacheck-agentic-access.yml
   title: ''
@@ -139,12 +271,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/karmacheck/hosts/karmacheck-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/karmacheck-hosts.yml
 - group: other
   href: https://artifacts.apis.io/karmacheck/vendors/karmacheck-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/karmacheck-vendors.yml
 - group: company
   title: ''
@@ -153,7 +285,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/karmacheck/capabilities/karmacheck-capability-edges.yml
   title: KarmaCheck Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/karmacheck-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/karmacheck/overlays/karmacheck-api-overlay.yaml
@@ -192,6 +324,26 @@ common:
   title: ''
   type: Login
   url: https://app.karmacheck.com/login
+- group: operate
+  title: ''
+  type: FAQ
+  url: https://www.karmacheck.com/faq
+- group: company
+  title: ''
+  type: About
+  url: https://www.karmacheck.com/about
+- group: company
+  title: ''
+  type: Careers
+  url: https://www.karmacheck.com/careers
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.karmacheck.com/integrations-api
+- group: company
+  title: ''
+  type: Partners
+  url: https://www.karmacheck.com/partners
 - group: commercial
   title: ''
   type: TermsOfService
@@ -218,7 +370,7 @@ common:
 - group: build
   href: https://artifacts.apis.io/karmacheck/mcp/karmacheck-tool-crosswalk.yml
   title: ''
-  type: ToolCrosswalk
+  type: X-ToolCrosswalk
   url: mcp/karmacheck-tool-crosswalk.yml
 - group: design
   href: https://artifacts.apis.io/karmacheck/asyncapi/karmacheck-webhooks.yml
@@ -265,16 +417,6 @@ common:
   title: ''
   type: Compliance
   url: conformance/karmacheck-conformance.yml
-- group: commercial
-  href: https://artifacts.apis.io/karmacheck/plans/karmacheck-plans-pricing.yml
-  title: ''
-  type: Plans
-  url: plans/karmacheck-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/karmacheck/rate-limits/karmacheck-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/karmacheck-rate-limits.yml
 - group: agent
   href: https://artifacts.apis.io/karmacheck/skills/_index.yml
   title: ''
@@ -416,7 +558,7 @@ mcp_servers:
 - description: KarmaCheck operates a first-party remote MCP server that lets an agent order and track background checks, ID verifications and motor vehicle record checks from natural language. The company markets it
   name: KarmaCheck MCP Server
   slug: karmacheck-mcp-server
-modified: '2026-08-23'
+modified: '2026-12-24'
 name: KarmaCheck
 nav: Providers
 network: true
@@ -426,7 +568,7 @@ overview: 'KarmaCheck publishes 1 API contract, indexed on the [APIs.io](https:/
   The KarmaCheck catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  KarmaCheck''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 36 more developer resources.'
+  KarmaCheck''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, FAQ, changelog, and 40 more developer resources.'
 plans:
 - name: KarmaCheck Plans Pricing
   plan_count: 0
@@ -438,15 +580,15 @@ rate_limits:
   slug: karmacheck-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 98
+  effective_rule_count: 99
   extends:
   - spectral:oas
   name: KarmaCheck API Rules
-  rule_count: 57
+  rule_count: 58
   severity_counts:
     error: 44
     hint: 0
-    info: 3
+    info: 4
     warn: 10
   slug: karmacheck-rules
 score:
@@ -501,8 +643,8 @@ score:
     regime: Health
     regime_id: health
     score: 18.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -521,8 +663,10 @@ skill_count: 2
 skills:
 - name: karmacheck-order-background-check
   slug: karmacheck-order-background-check
+  url: https://artifacts.apis.io/karmacheck/skills/karmacheck-order-background-check.md
 - name: karmacheck-track-and-adjudicate-case
   slug: karmacheck-track-and-adjudicate-case
+  url: https://artifacts.apis.io/karmacheck/skills/karmacheck-track-and-adjudicate-case.md
 slug: karmacheck
 tags:
 - Background Checks

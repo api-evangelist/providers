@@ -15,13 +15,13 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
     delegated_identity: false
@@ -29,7 +29,7 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_registry_listing: na
@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-12-20'
+  score: 29.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -127,7 +129,11 @@ apis:
   description: Standing area-of-interest delivery feeds.
   name: Planet Labs Subscriptions API
   slug: planet-labs-subscriptions-api
-artifact_total: 32
+artifact_total: 40
+asyncapis:
+- description: ''
+  name: Planet Labs Webhooks
+  slug: planet-labs-webhooks
 collections:
 - collection_type: open
   name: Planet Insights Platform Data - Item Types API
@@ -151,6 +157,111 @@ collections:
   name: Planet Insights Platform API
   slug: open-planet-labs
 common:
+- group: agent
+  href: https://artifacts.apis.io/planet-labs/well-known/planet-labs-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/planet-labs-well-known.yml
+- group: design
+  href: https://artifacts.apis.io/planet-labs/rules/planet-labs-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/planet-labs-rules.yml
+- group: design
+  href: https://artifacts.apis.io/planet-labs/json-ld/planet-labs-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/planet-labs-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/planet-labs/vocabulary/planet-labs-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/planet-labs-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/planet-labs/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/planet-labs/asyncapi/planet-labs-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/planet-labs-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/planet-labs/data-model/planet-labs-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/planet-labs-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.planet.com/
+- group: design
+  href: https://artifacts.apis.io/planet-labs/conformance/planet-labs-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/planet-labs-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/planet-labs/llms/planet-labs-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/planet-labs-llms.txt
+- group: other
+  href: https://artifacts.apis.io/planet-labs/hosts/planet-labs-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/planet-labs-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/planet-labs/integrations/planet-labs-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/planet-labs-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/planet-labs/vendors/planet-labs-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/planet-labs-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://community.planet.com/site/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.planet.com
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.planet.com
+- group: start
+  title: ''
+  type: SignUp
+  url: https://insights.planet.com/sign-up/
+- group: auth
+  title: ''
+  type: Security
+  url: https://planet.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.planet.com/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.planet.com/press/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.planet.com/platform/get-started/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developers.planet.com/planetschool
+- group: auth
+  href: https://artifacts.apis.io/planet-labs/security/planet-labs-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/planet-labs-trust-center.yml
 - group: commercial
   href: https://artifacts.apis.io/planet-labs/plans/planet-labs-plans-pricing.yml
   title: ''
@@ -201,10 +312,6 @@ common:
   title: ''
   type: Website
   url: https://www.planet.com/
-- group: other
-  title: ''
-  type: Developers
-  url: https://www.planet.com/markets/developers/
 - group: docs
   title: ''
   type: Documentation
@@ -251,6 +358,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/planet-labs-data-license.yml
+coverage:
+  checked: '2026-12-21'
+  detail: No OpenAPI or other machine-readable contract was found on the API host despite probing known spec URLs.
+  evidence:
+  - status: 404
+    url: https://api.planet.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-23'
 description: 'Planet Labs operates the world''s largest commercial Earth observation constellation, imaging the entire landmass of the planet daily with its PlanetScope satellites and capturing high-resolution targeted imagery with SkySat and Pelican. The Planet Insights Platform is API-first: developers search the archive through the Data and Catalog APIs, order processed bundles through the Orders API, set up standing area-of-interest deliveries through the Subscriptions API, request tip-and-cue collections through the Tasking API, and consume mosaics through the Basemaps and Tiles APIs. Analytics, Processing, Statistical, and Batch APIs run server-side workflows over the catalog and over Planetary Variables. All APIs sit under api.planet.com, authenticate with an API key over HTTP Basic, and are wrapped by the official Planet Python SDK.'
 finops:
@@ -262,6 +377,21 @@ finops:
   slug: planet-labs-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/planet-labs.png
+json_schemas:
+- name: OrderRequest
+  property_count: 7
+  slug: planet-labs-order-request
+- name: SearchRequest
+  property_count: 3
+  slug: planet-labs-search-request
+- name: SubscriptionRequest
+  property_count: 5
+  slug: planet-labs-subscription-request
+jsonld:
+- class_count: 3
+  name: Planet Labs Context
+  property_count: 10
+  slug: planet-labs-context
 layout: provider
 modified: '2026-05-23'
 name: Planet Labs
@@ -270,10 +400,10 @@ network: true
 overview: 'Planet Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Data - Item Types API, Data - Items API, Data - Search API, and 15 more. Tagged areas include Earth Observation, Satellite Imagery, Geospatial, Planet Scope, and Sky Sat.
 
 
-  The Planet Labs catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Planet Labs catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Planet Labs'' developer surface includes authentication, documentation, API reference, engineering blog, pricing, status page, and 17 more developer resources.'
+  Planet Labs'' developer surface includes support, signup flow, getting-started guide, authentication, documentation, API reference, engineering blog, and 38 more developer resources.'
 plans:
 - name: Planet Labs Plans Pricing
   plan_count: 1
@@ -297,18 +427,18 @@ rules:
     warn: 1
   slug: planet-labs-rules
 score:
-  band: thin
-  composite: 34.3
+  band: strong
+  composite: 58.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.93
+      contribution: 2.4
       facet: regulatory
       mean: 15.1
-      score: 8.9
+      score: 31.1
       weight: 0.15
     - against: base
-      contribution: 1.56
+      contribution: -0.7
       facet: open_source
       score: 50.0
       weight: 0.1
@@ -318,44 +448,47 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.42
+    base: 56.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.34
+    uncapped: 57.95
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 45.5
+    artifact_dirs: 31
+    catalog_earned: 60.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.5
+    catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 23.7
   facets:
-    access_clarity: 19.1
-    contract_governance: 13.6
-    contract_quality: 52.9
-    developer_ergonomics: 30.2
-    discoverability: 66.1
-    operational_transparency: 23.8
+    access_clarity: 59.6
+    contract_governance: 22.0
+    contract_quality: 65.0
+    developer_ergonomics: 57.6
+    discoverability: 75.0
+    operational_transparency: 54.8
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 33.9
+  previous_composite: 34.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 8.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 31.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -369,6 +502,18 @@ security:
   name: Planet Labs Domain Security
   slug: planet-labs-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: trust-center
+  name: Planet Labs Trust Center
+  slug: planet-labs-trust-center
+  summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, HIPAA, FedRAMP, GDPR
+skill_count: 2
+skills:
+- name: planet-labs-create-and-get-order
+  slug: planet-labs-create-and-get-order
+  url: https://artifacts.apis.io/planet-labs/skills/planet-labs-create-and-get-order.md
+- name: planet-labs-get-item-assets-coverage
+  slug: planet-labs-get-item-assets-coverage
+  url: https://artifacts.apis.io/planet-labs/skills/planet-labs-get-item-assets-coverage.md
 slug: planet-labs
 tags:
 - Earth Observation

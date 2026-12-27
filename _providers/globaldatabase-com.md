@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 51.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -70,76 +72,193 @@ apis:
   baseurl_source: declared
   description: The Autocomplete API from Global Database — 1 operation(s) for autocomplete.
   name: Global Database Autocomplete API
+  phrasing_intents:
+  - id: api_autocomplete_api_autocomplete_post
+    intent: Autocomplete a company name
+    question: Can I autocomplete a company name by its registration number?
+  phrasing_ops: 1
   slug: globaldatabase-com-autocomplete-api
 - baseURL: https://api.globaldatabase.com/v2/
   baseurl_source: declared
   description: The Company By Linkedin API from Global Database — 1 operation(s) for company by linkedin.
   name: Global Database Company By Linkedin API
+  phrasing_intents:
+  - id: api_company_by_linkedin_api_company_by_linkedin_post
+    intent: Find a company from a LinkedIn URL
+    question: How do I get company details from a LinkedIn profile URL?
+  phrasing_ops: 1
   slug: globaldatabase-com-company-by-linkedin-api
 - baseURL: https://api.globaldatabase.com/v2/
   baseurl_source: declared
   description: The Company By Url API from Global Database — 1 operation(s) for company by url.
   name: Global Database Company By Url API
+  phrasing_intents:
+  - id: api_company_by_url_api_company_by_url_post
+    intent: Find a company from its website URL
+    question: How do I look up a company's profile from its website?
+  phrasing_ops: 1
   slug: globaldatabase-com-company-by-url-api
 - baseURL: https://api.globaldatabase.com/v2/
   baseurl_source: declared
   description: The Company Details API from Global Database — 1 operation(s) for company details.
   name: Global Database Company Details API
+  phrasing_intents:
+  - id: api_company_details_api_company_details_post
+    intent: Look up a company's details
+    question: What are the details of a company by its ID?
+  phrasing_ops: 1
   slug: globaldatabase-com-company-details-api
 - baseURL: https://api.globaldatabase.com/v2/
   baseurl_source: declared
   description: The Company Financials API from Global Database — 1 operation(s) for company financials.
   name: Global Database Company Financials API
+  phrasing_intents:
+  - id: api_company_financials_api_company_financials_post
+    intent: Get a company's annual financials
+    question: Can I pull the annual financials for a company for a given year?
+  phrasing_ops: 1
   slug: globaldatabase-com-company-financials-api
 - baseURL: https://api.globaldatabase.com/v2/
   baseurl_source: declared
   description: The Company Ownership API from Global Database — 1 operation(s) for company ownership.
   name: Global Database Company Ownership API
+  phrasing_intents:
+  - id: api_company_ownership_api_company_ownership_post
+    intent: Look up a company's ownership
+    question: Who owns a given company?
+  phrasing_ops: 1
   slug: globaldatabase-com-company-ownership-api
 - baseURL: https://api.globaldatabase.com/v2/
   baseurl_source: declared
   description: The FastAPI API from Global Database — 1 operation(s) for fastapi.
   name: Global Database Fast API
+  phrasing_intents:
+  - id: landing__get
+    intent: Open the landing page
+    question: What does the landing page of the API return?
+  phrasing_ops: 1
   slug: globaldatabase-com-fastapi-api
 - baseURL: https://api.globaldatabase.com/v2/
   baseurl_source: declared
   description: The Health API from Global Database — 1 operation(s) for health.
   name: Global Database Health API
+  phrasing_intents:
+  - id: health_check_health_get
+    intent: Check the service health
+    question: Is the service up and responding?
+  phrasing_ops: 1
   slug: globaldatabase-com-health-api
 - baseURL: https://api.globaldatabase.com/v2/
   baseurl_source: declared
   description: The Nomenclature API from Global Database — 1 operation(s) for nomenclature.
   name: Global Database Nomenclature API
+  phrasing_intents:
+  - id: api_nomenclature_api_nomenclature_post
+    intent: Add a nomenclature term
+    question: How do I add a new term to a nomenclature type?
+  phrasing_ops: 1
   slug: globaldatabase-com-nomenclature-api
 - baseURL: https://api.globaldatabase.com/v2/
   baseurl_source: declared
   description: The Oauth API from Global Database — 7 operation(s) for oauth.
   name: Global Database OAuth API
+  phrasing_intents:
+  - id: login_form_oauth_login_get
+    intent: Open the OAuth login form
+    question: How do I open the OAuth login screen for a session?
+  - id: login_submit_oauth_login_post
+    intent: Authenticate a session with an API key
+    question: Can I authenticate a session using an API key instead of a browser login?
+  - id: sso_start_oauth_sso_start_get
+    intent: Start single sign-on for a session
+    question: How do I start single sign-on for a session?
+  - id: sso_callback_oauth_sso_callback_get
+    intent: Complete the single sign-on callback
+    question: What does the SSO callback return after I sign in?
+  - id: trial_form_oauth_trial_get
+    intent: Open the trial sign-up form
+    question: How do I open the trial sign-up form for a session?
+  - id: trial_submit_oauth_trial_post
+    intent: Create a trial account and email a code
+    question: How do I create a trial account and get a verification code emailed?
+  - id: trial_verify_oauth_trial_verify_post
+    intent: Verify the trial code
+    question: How do I verify the code a new user typed in to finish their trial sign-up?
+  - id: consent_form_oauth_consent_get
+    intent: Open the consent screen
+    question: How do I open the consent screen for a session?
+  phrasing_ops: 10
   slug: globaldatabase-com-oauth-api
 - baseURL: https://api.globaldatabase.com/v2/
   baseurl_source: declared
   description: The Playground API from Global Database — 1 operation(s) for playground.
   name: Global Database Playground API
+  phrasing_intents:
+  - id: playground_playground_get
+    intent: Open the playground
+    question: What does the playground do?
+  phrasing_ops: 1
   slug: globaldatabase-com-playground-api
 - baseURL: https://api.globaldatabase.com/v2/
   baseurl_source: declared
   description: The Prospecting API from Global Database — 1 operation(s) for prospecting.
   name: Global Database Prospecting API
+  phrasing_intents:
+  - id: api_prospecting_api_prospecting_post
+    intent: Search prospects
+    question: How do I find prospects matching certain filters?
+  phrasing_ops: 1
   slug: globaldatabase-com-prospecting-api
 - baseURL: https://api.globaldatabase.com/v2/
   baseurl_source: declared
   description: The Verify Token API from Global Database — 1 operation(s) for verify token.
   name: Global Database Verify Token API
+  phrasing_intents:
+  - id: api_verify_token_api_verify_token_post
+    intent: Verify an API key
+    question: How do I check that an API key is valid?
+  phrasing_ops: 1
   slug: globaldatabase-com-verify-token-api
 - baseURL: https://api.globaldatabase.com/v2/
   baseurl_source: declared
   description: The .well Known API from Global Database — 1 operation(s) for .well known.
   name: Global Database .well Known API
+  phrasing_intents:
+  - id: openai_apps_challenge__well_known_openai_apps_challenge_get
+    intent: Get the OpenAI Apps Challenge link
+    question: Where is the OpenAI Apps Challenge link?
+  phrasing_ops: 1
   slug: globaldatabase-com-well-known-api
 - baseURL: https://api.globaldatabase.com/v2/
   baseurl_source: declared
   description: The Osb API from Global Database — 5 operation(s) for osb.
   name: Global Database Osb API
+  phrasing_intents:
+  - id: catalog_osb_v2_catalog_get
+    intent: List the service broker catalog
+    question: What service plans does the broker offer?
+  - id: provision_osb_v2_service_instances__instance_id__put
+    intent: Provision a service instance
+    question: How do I provision a new service instance?
+  - id: update_osb_v2_service_instances__instance_id__patch
+    intent: Update a service instance
+    question: How do I update an existing service instance?
+  - id: deprovision_osb_v2_service_instances__instance_id__delete
+    intent: Deprovision a service instance
+    question: How do I deprovision a service instance?
+  - id: last_operation_osb_v2_service_instances__instance_id__last_operation_get
+    intent: Check the last operation on an instance
+    question: What was the most recent operation on a service instance?
+  - id: bindings_osb_v2_service_instances__instance_id__service_bindings__binding_id__delete
+    intent: Unbind a service binding
+    question: How do I unbind an application from a service instance?
+  - id: putOsbV2ServiceInstancesByInstanceIdServiceBindingsByBindingId
+    intent: Create a service binding
+    question: How do I bind a service instance to an application?
+  - id: getOsbV2ServiceInstancesByInstanceIdServiceBindingsByBindingId
+    intent: Get a service binding
+    question: How do I retrieve the credentials of a service binding?
+  phrasing_ops: 10
   slug: globaldatabase-com-osb-api
 artifact_total: 29
 asyncapis:
@@ -464,7 +583,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 44.7
     contract_governance: 31.8
@@ -486,7 +605,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.7
+  previous_composite: 51.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -507,8 +626,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 43.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -527,10 +646,13 @@ skill_count: 3
 skills:
 - name: company-due-diligence
   slug: globaldatabase-com-company-due-diligence
+  url: https://artifacts.apis.io/globaldatabase-com/skills/globaldatabase-com-company-due-diligence.md
 - name: company-snapshot
   slug: globaldatabase-com-company-snapshot
+  url: https://artifacts.apis.io/globaldatabase-com/skills/globaldatabase-com-company-snapshot.md
 - name: prospect-list
   slug: globaldatabase-com-prospect-list
+  url: https://artifacts.apis.io/globaldatabase-com/skills/globaldatabase-com-prospect-list.md
 slug: globaldatabase-com
 tags:
 - Company

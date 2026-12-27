@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,10 +48,20 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/exide-technologies/hosts/exide-technologies-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/exide-technologies-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/exide-technologies/vendors/exide-technologies-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/exide-technologies-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/exide-technologies/security/exide-technologies-domain-security.yml
   title: ''
@@ -63,14 +75,6 @@ common:
   title: ''
   type: Website
   url: https://www.exide.com
-- group: company
-  title: ''
-  type: Careers
-  url: https://www.exide.com/careers
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.exide.com/privacy-policy
 coverage:
   checked: '2026-12-19'
   detail: Exide Technologies provides no public developer APIs or documentation.
@@ -120,7 +124,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 2.56
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -135,15 +139,16 @@ score:
     discoverability: 48.2
     operational_transparency: 0.0
   previous_composite: 2.6
-  provenance: null
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

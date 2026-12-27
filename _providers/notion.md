@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 65.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -1139,7 +1141,7 @@ rules:
   slug: notion-rules
 score:
   band: exemplar
-  composite: 78.9
+  composite: 78.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1149,9 +1151,9 @@ score:
       score: 37.8
       weight: 0.15
     - against: base
-      contribution: -1.04
+      contribution: -1.16
       facet: open_source
-      score: 62.9
+      score: 61.7
       weight: 0.1
     - against: peer mean
       contribution: 3.18
@@ -1161,7 +1163,7 @@ score:
       weight: 0.1
     base: 73.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.88
+    uncapped: 78.76
   coverage:
     artifact_dirs: 52
     catalog_earned: 76.0
@@ -1184,8 +1186,8 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
   open_source:
     applies: true
-    score: 62.9
-  previous_composite: 79.0
+    score: 61.7
+  previous_composite: 78.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1206,8 +1208,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1234,12 +1236,16 @@ skill_count: 4
 skills:
 - name: notion-comments-create-and-list
   slug: notion-comments-create-and-list
+  url: https://artifacts.apis.io/notion/skills/notion-comments-create-and-list.md
 - name: notion-create-retrieve-update-page
   slug: notion-create-retrieve-update-page
+  url: https://artifacts.apis.io/notion/skills/notion-create-retrieve-update-page.md
 - name: notion-create-view-and-query
   slug: notion-create-view-and-query
+  url: https://artifacts.apis.io/notion/skills/notion-create-view-and-query.md
 - name: notion-databases-create-and-query
   slug: notion-databases-create-and-query
+  url: https://artifacts.apis.io/notion/skills/notion-databases-create-and-query.md
 slug: notion
 tags:
 - Collaboration

@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: partial
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 252
   human_in_the_loop: 11
@@ -2161,8 +2163,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 44.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2185,12 +2187,16 @@ skill_count: 4
 skills:
 - name: pagopa-io-send-message
   slug: pagopa-io-send-message
+  url: https://artifacts.apis.io/pagopa/skills/pagopa-io-send-message.md
 - name: pagopa-manage-debt-positions
   slug: pagopa-manage-debt-positions
+  url: https://artifacts.apis.io/pagopa/skills/pagopa-manage-debt-positions.md
 - name: pagopa-print-payment-notices
   slug: pagopa-print-payment-notices
+  url: https://artifacts.apis.io/pagopa/skills/pagopa-print-payment-notices.md
 - name: pagopa-send-digital-notification
   slug: pagopa-send-digital-notification
+  url: https://artifacts.apis.io/pagopa/skills/pagopa-send-digital-notification.md
 slug: pagopa
 tags:
 - Company

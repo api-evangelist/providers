@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -52,38 +54,68 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.geoloods.io/v2/
   baseurl_source: declared
   description: Machine signup
   name: Geoloods Agent API
+  phrasing_intents:
+  - id: agentSignup
+    intent: Register an agent for an API key
+    question: How do I get an API key without an email or browser?
+  phrasing_ops: 1
   slug: geoloods-agent-api
 - baseURL: https://api.geoloods.io/v2/
   baseurl_source: declared
   description: Bounding box search
   name: Geoloods Bbox API
+  phrasing_intents:
+  - id: searchBbox
+    intent: Find places inside a bounding box
+    question: Which named places fall inside a rectangle on the map?
+  phrasing_ops: 1
   slug: geoloods-bbox-api
 - baseURL: https://api.geoloods.io/v2/
   baseurl_source: declared
   description: Country list
   name: Geoloods Countries API
+  phrasing_intents:
+  - id: listCountries
+    intent: List countries with ISO codes
+    question: Which countries are in the Geoloods gazetteer?
+  phrasing_ops: 1
   slug: geoloods-countries-api
 - baseURL: https://api.geoloods.io/v2/
   baseurl_source: declared
   description: Reverse geocoding. Default filter=smart prefers settlements and excludes HTL/RSRT/MALL. filter=simple is opt-in nearest feature. Hotels via /nearby.
   name: Geoloods Geocode API
+  phrasing_intents:
+  - id: reverseGeocode
+    intent: Find a place name for coordinates
+    question: What is the settlement name for a latitude and longitude?
+  phrasing_ops: 1
   slug: geoloods-geocode-api
 - baseURL: https://api.geoloods.io/v2/
   baseurl_source: declared
   description: Named places within a radius, including hotels/venues when you want them
   name: Geoloods Nearby API
+  phrasing_intents:
+  - id: searchNearby
+    intent: Find named places near coordinates
+    question: What hotels and restaurants are near a latitude and longitude?
+  phrasing_ops: 1
   slug: geoloods-nearby-api
 - baseURL: https://api.geoloods.io/v2/
   baseurl_source: declared
   description: Named-place search (gazetteer only; not streets, addresses, or venues)
   name: Geoloods Search API
+  phrasing_intents:
+  - id: searchPlaces
+    intent: Search named places by name
+    question: How do I find a city, town or village by name?
+  phrasing_ops: 1
   slug: geoloods-search-api
 artifact_total: 17
 common:
@@ -284,7 +316,7 @@ score:
     catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
@@ -292,7 +324,7 @@ score:
     developer_ergonomics: 45.9
     discoverability: 69.6
     operational_transparency: 0.0
-  previous_composite: 49.9
+  previous_composite: 50.0
   provenance:
     conformance: derived
     contracts:
@@ -308,8 +340,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -328,10 +360,13 @@ skill_count: 3
 skills:
 - name: Sign up as an agent and search for a place
   slug: geoloods-agent-signup-and-search
+  url: https://artifacts.apis.io/geoloods/skills/geoloods-agent-signup-and-search.md
 - name: List places in an area
   slug: geoloods-places-in-an-area
+  url: https://artifacts.apis.io/geoloods/skills/geoloods-places-in-an-area.md
 - name: Reverse geocode a coordinate
   slug: geoloods-reverse-geocode-a-coordinate
+  url: https://artifacts.apis.io/geoloods/skills/geoloods-reverse-geocode-a-coordinate.md
 slug: geoloods
 tags:
 - Geocoding

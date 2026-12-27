@@ -210,6 +210,7 @@ skill_count: 1
 skills:
 - name: energyauditcost-co-uk-enquiry
   slug: energyauditcost-co-uk-enquiry
+  url: https://artifacts.apis.io/energyauditcost-co-uk/skills/energyauditcost-co-uk-enquiry.md
 slug: energyauditcost-co-uk
 tags:
 - Energy

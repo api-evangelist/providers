@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 5.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 8
 common:
@@ -212,8 +214,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -233,16 +235,22 @@ skill_count: 6
 skills:
 - name: add-feature
   slug: wasp-add-feature
+  url: https://artifacts.apis.io/wasp/skills/wasp-add-feature.md
 - name: deploying-app
   slug: wasp-deploying-app
+  url: https://artifacts.apis.io/wasp/skills/wasp-deploying-app.md
 - name: expert-advice
   slug: wasp-expert-advice
+  url: https://artifacts.apis.io/wasp/skills/wasp-expert-advice.md
 - name: wasp-plugin-help
   slug: wasp-plugin-help
+  url: https://artifacts.apis.io/wasp/skills/wasp-plugin-help.md
 - name: wasp-plugin-init
   slug: wasp-plugin-init
+  url: https://artifacts.apis.io/wasp/skills/wasp-plugin-init.md
 - name: start-dev-server
   slug: wasp-start-dev-server
+  url: https://artifacts.apis.io/wasp/skills/wasp-start-dev-server.md
 slug: wasp
 tags:
 - Company

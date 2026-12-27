@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,20 +48,19 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
 - group: other
+  title: ''
+  type: Leadership
+  url: https://epirium.com/leadership/
+- group: other
   href: https://artifacts.apis.io/epirium-bio/hosts/epirium-bio-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/epirium-bio-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/epirium-bio/vendors/epirium-bio-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/epirium-bio-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/epirium-bio/security/epirium-bio-domain-security.yml
   title: ''
@@ -68,14 +69,14 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.nasdaqprivatemarket.com/
+  url: https://epirium.com/
 coverage:
-  checked: '2026-12-01'
-  detail: No API developer program or documentation site was found for the company.
+  checked: '2026-12-21'
+  detail: Epirium Bio’s website provides only corporate information and no developer API documentation.
   evidence:
   - status: 200
-    url: https://www.nasdaqprivatemarket.com/
-  reason: no-developer-program
+    url: https://epirium.com
+  reason: not-a-software-company
   state: none
 created: '2026-12-01'
 description: Epirium Bio is a biotechnology company focused on developing innovative therapies targeting metabolic diseases. The firm leverages advanced molecular biology and data-driven approaches to discover and advance drug candidates aimed at improving patient outcomes in areas such as obesity, diabetes, and related metabolic disorders. Their platform integrates cutting‑edge research with clinical development to bring novel treatments to market.
@@ -88,7 +89,7 @@ overview: Epirium Bio is profiled on the [APIs.io](https://apis.io/) network. Ta
 random_paper: 2
 score:
   band: minimal
-  composite: 3.1
+  composite: 3.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -97,23 +98,23 @@ score:
       mean: 12.1
       score: 2.7
       weight: 0.15
-    base: 4.46
+    base: 4.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 3.05
+    uncapped: 3.23
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 7
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.1
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 44.6
+    discoverability: 46.4
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -121,18 +122,17 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 2.6
-  provenance: null
+  previous_composite: 3.1
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 2.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -150,5 +150,5 @@ tags:
 - Therapeutics
 - Drug Discovery
 - Health
-website: https://www.nasdaqprivatemarket.com/
+website: https://epirium.com/
 ---

@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Hosted remote MCP server (OAuth 2.1 resource server) exposing CloudQuell cost data as 65 tools (41 read, 24 write) covering cost pivots, savings, anomalies, budgets, commitments, tag coverage, allocat
@@ -312,8 +314,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -332,16 +334,22 @@ skill_count: 6
 skills:
 - name: cloudquell-allocation-hygiene
   slug: cloudquell-com-allocation-hygiene
+  url: https://artifacts.apis.io/cloudquell-com/skills/cloudquell-com-allocation-hygiene.md
 - name: cloudquell-anomaly-triage
   slug: cloudquell-com-anomaly-triage
+  url: https://artifacts.apis.io/cloudquell-com/skills/cloudquell-com-anomaly-triage.md
 - name: cloudquell-budget-guardrails
   slug: cloudquell-com-budget-guardrails
+  url: https://artifacts.apis.io/cloudquell-com/skills/cloudquell-com-budget-guardrails.md
 - name: cloudquell-savings-actions
   slug: cloudquell-com-savings-actions
+  url: https://artifacts.apis.io/cloudquell-com/skills/cloudquell-com-savings-actions.md
 - name: cloudquell-spend-review
   slug: cloudquell-com-spend-review
+  url: https://artifacts.apis.io/cloudquell-com/skills/cloudquell-com-spend-review.md
 - name: cloudquell-weekly-briefing
   slug: cloudquell-com-weekly-briefing
+  url: https://artifacts.apis.io/cloudquell-com/skills/cloudquell-com-weekly-briefing.md
 slug: cloudquell-com
 tags:
 - Company

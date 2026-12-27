@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 57
   human_in_the_loop: 1
@@ -65,36 +67,167 @@ apis:
   baseurl_source: declared
   description: The Agent Runs API from Toolhouse — 4 operation(s) for agent runs.
   name: Toolhouse Agent Runs API
+  phrasing_intents:
+  - id: get_user_agent_runs_me_agent_runs_get
+    intent: List my agent runs
+    question: What agent runs have I run?
+  - id: get_user_agent_run_me_agent_runs__run_id__get
+    intent: Get one agent run
+    question: What happened in one of my agent runs?
+  - id: get_user_agent_run_mcp_server_logs_me_agent_runs__run_id__mcp_server_logs_get
+    intent: Get an agent run's MCP server logs
+    question: Where can I see the MCP server logs for an agent run?
+  - id: get_user_agent_run_logs_me_agent_runs__run_id__logs_get
+    intent: Get an agent run's agent logs
+    question: What did my agent actually do in a run?
+  phrasing_ops: 4
   slug: toolhouse-agent-runs-api
 - baseURL: https://agents.toolhouse.ai
   baseurl_source: declared
   description: The API Keys API from Toolhouse — 3 operation(s) for api keys.
   name: Toolhouse API Keys API
+  phrasing_intents:
+  - id: get_api_keys_me_api_keys_get
+    intent: List my API keys
+    question: Which API keys have I created?
+  - id: post_create_api_key_me_api_keys_post
+    intent: Create an API key
+    question: How do I generate a new API key?
+  - id: get_default_api_key_me_api_keys_default_get
+    intent: Get my default API key
+    question: What is my default API key?
+  - id: get_api_key_me_api_keys__api_key_id__get
+    intent: Get an API key
+    question: How do I look up one API key by ID?
+  - id: delete_api_key_me_api_keys__api_key_id__delete
+    intent: Delete an API key
+    question: How do I revoke an API key I no longer use?
+  phrasing_ops: 5
   slug: toolhouse-api-keys-api
 - baseURL: https://agents.toolhouse.ai
   baseurl_source: declared
   description: The Backoffice API from Toolhouse — 15 operation(s) for backoffice.
   name: Toolhouse Backoffice API
+  phrasing_intents:
+  - id: bo_create_agent_run_from_schedule_backoffice_agent_runs_from_schedule_post
+    intent: Run an agent schedule on behalf of a user
+    question: How do I kick off an agent schedule for a user from the back office?
+  - id: post_create_api_key_backoffice_api_keys_post
+    intent: Create an API key for a user
+    question: How do I generate a new API key for a user?
+  - id: get_user_credits_request_backoffice_users__user_id__credits_get
+    intent: Get a user's credit balance
+    question: How many credits does a user have left?
+  - id: update_user_credits_request_backoffice_users__user_id__monthly_credit_allowance_put
+    intent: Change a user's monthly credit allowance
+    question: How do I give a user more free credits each month?
+  - id: post_reset_credit_allowance_backoffice_users_reset_credit_allowance_post
+    intent: Reset all users' credit allowances
+    question: How do I give every user a fresh monthly credit allowance?
+  - id: proxy_to_customerio_backoffice_events_post
+    intent: Forward an event to Customer.io
+    question: How do I send a customer event to Customer.io from the back office?
+  - id: create_run_backoffice_onboarding_runs_post
+    intent: Start an onboarding run
+    question: How do I kick off an onboarding run for a new user?
+  - id: get_active_schedules_backoffice_schedules_get
+    intent: List active agent schedules
+    question: Which agent schedules are currently active?
+  phrasing_ops: 16
   slug: toolhouse-backoffice-api
 - baseURL: https://agents.toolhouse.ai
   baseurl_source: declared
   description: The Logs API from Toolhouse — 2 operation(s) for logs.
   name: Toolhouse Logs API
+  phrasing_intents:
+  - id: get_user_logs_me_executions_get
+    intent: List my execution logs
+    question: What did my installed tools execute recently?
+  - id: get_user_log_by_id_me_executions__log_id__get
+    intent: Get one of my execution logs
+    question: How do I read a single execution log?
+  phrasing_ops: 2
   slug: toolhouse-logs-api
 - baseURL: https://agents.toolhouse.ai
   baseurl_source: declared
   description: The Metrics API from Toolhouse — 4 operation(s) for metrics.
   name: Toolhouse Metrics API
+  phrasing_intents:
+  - id: get_agent_run_metrics_me_metrics_agent_runs_get
+    intent: Get my agent run metrics
+    question: How many agent runs have I had in the last 30 days?
+  - id: get_agent_run_metrics_summary_me_metrics_agent_runs_summary_get
+    intent: Summarize my agent run metrics
+    question: What is the total number of agent runs I've made?
+  - id: get_agent_run_metrics_volume_me_metrics_agent_runs_volume_get
+    intent: Get my agent run volume
+    question: How many agent runs have I completed?
+  - id: get_agent_run_metrics_agents_me_metrics_agent_runs_agents_get
+    intent: List my agent run metrics by agent
+    question: Which agent has run the most of my agent runs?
+  phrasing_ops: 4
   slug: toolhouse-metrics-api
 - baseURL: https://agents.toolhouse.ai
   baseurl_source: declared
   description: The SDK API API from Toolhouse — 20 operation(s) for sdk api.
   name: Toolhouse SDK API
+  phrasing_intents:
+  - id: get_all_agent_runs_v1_agent_runs_get
+    intent: List my agent runs
+    question: Which agent runs have I run on Toolhouse?
+  - id: create_agent_run_v1_agent_runs_post
+    intent: Run an agent chat
+    question: How do I start an agent run from a chat?
+  - id: get_agent_run_v1_agent_runs__run_id__get
+    intent: Get an agent run
+    question: What did a specific agent run return?
+  - id: put_agent_run_v1_agent_runs__run_id__put
+    intent: Send a message to an agent run
+    question: How do I send a follow-up message to an agent run?
+  - id: get_agent_files_for_service_v1_agents__agent_id__files_get
+    intent: List an agent's enabled files
+    question: Which files are enabled for an agent?
+  - id: get_all_chats_v1_agents_get
+    intent: List my chats
+    question: What chats have I saved?
+  - id: upsert_agent_v1_agents_post
+    intent: Save or update a chat
+    question: How do I save a chat so I can reuse it?
+  - id: get_chat_v1_agents__chat_id__get
+    intent: Get a chat
+    question: What is in a specific chat?
+  phrasing_ops: 30
   slug: toolhouse-sdk-api-api
 - baseURL: https://agents.toolhouse.ai
   baseurl_source: declared
   description: The User API API from Toolhouse — 58 operation(s) for user api.
   name: Toolhouse User API
+  phrasing_intents:
+  - id: get_user_agent_runs_me_agent_runs_get
+    intent: List my agent runs
+    question: Which agent runs have I done?
+  - id: get_user_agent_run_me_agent_runs__run_id__get
+    intent: Get one agent run
+    question: What happened in a specific agent run?
+  - id: get_user_agent_run_mcp_server_logs_me_agent_runs__run_id__mcp_server_logs_get
+    intent: Get an agent run's MCP server logs
+    question: Where can I see the MCP server logs for an agent run?
+  - id: get_user_agent_run_logs_me_agent_runs__run_id__logs_get
+    intent: Get an agent run's logs
+    question: Can I read the logs of an agent run?
+  - id: subscribe_to_agent_me_agents__agent_id__subscribe_post
+    intent: Subscribe to a paid agent
+    question: How do I pay for and subscribe to a paid agent?
+  - id: unsubscribe_from_agent_me_agents__agent_id__unsubscribe_post
+    intent: Unsubscribe from a paid agent
+    question: How do I stop paying for a paid agent?
+  - id: list_agent_subscriptions_me_subscriptions_get
+    intent: List my agent subscriptions
+    question: Which paid agents am I subscribed to?
+  - id: get_agent_subscription_me_subscriptions__agent_id__get
+    intent: Get one agent subscription
+    question: What are the details of a specific agent subscription?
+  phrasing_ops: 78
   slug: toolhouse-user-api-api
 artifact_total: 98
 collections:
@@ -531,13 +664,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 51.95
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 57.0
     catalog_earned_first_party: 0.0
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 27.3
@@ -545,7 +678,7 @@ score:
     developer_ergonomics: 45.3
     discoverability: 71.7
     operational_transparency: 40.5
-  previous_composite: 51.6
+  previous_composite: 52.0
   provenance:
     agentic_access: derived
     contracts:
@@ -559,8 +692,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

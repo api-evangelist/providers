@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Allotex website at us.allotex.com: the route index of the site''s content management system, catalogued as one site surface rather than as separate APIs.'
@@ -275,8 +277,8 @@ score:
     regime: Health
     regime_id: health
     score: 12.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -296,10 +298,13 @@ skill_count: 3
 skills:
 - name: Detect changes on the Allotex site
   slug: allotex-detect-site-changes
+  url: https://artifacts.apis.io/allotex/skills/allotex-detect-site-changes.md
 - name: Harvest the Allotex media library
   slug: allotex-harvest-media-library
+  url: https://artifacts.apis.io/allotex/skills/allotex-harvest-media-library.md
 - name: Read Allotex corporate and clinical content
   slug: allotex-read-corporate-content
+  url: https://artifacts.apis.io/allotex/skills/allotex-read-corporate-content.md
 slug: allotex
 tags:
 - Company

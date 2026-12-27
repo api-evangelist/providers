@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,19 +48,27 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.enteligent.com/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.enteligent.com/privacy-policy
 - group: other
   href: https://artifacts.apis.io/enteligent/hosts/enteligent-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/enteligent-hosts.yml
 - group: other
   href: https://artifacts.apis.io/enteligent/vendors/enteligent-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/enteligent-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/enteligent/security/enteligent-domain-security.yml
@@ -68,48 +78,55 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.nasdaqprivatemarket.com/
+  url: https://enteligent.com
 - group: other
   title: ''
   type: x-coverage
   url: https://www.nasdaqprivatemark...
+coverage:
+  detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
+  evidence:
+  - status: 200
+    url: https://enteligent.com
+  reason: no-developer-program
+  state: none
 created: '2026-12-01'
-description: 'Enteligent is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Enteligent designs and delivers DC/DC conversion products for AI data centers and electric vehicle charging. It provides PowerCore modules that convert facility‑level 800 VDC to lower voltages for rack power supplies, GPU boards, and EV chargers. The company targets data‑center operators, off‑grid and microgrid sites, fleet owners, vehicle manufacturers, and equipment vendors that need high‑density compute or efficient charging infrastructure.
 layout: provider
 modified: '2026-12-01'
 name: Enteligent
 nav: Providers
 network: true
-overview: Enteligent is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: Enteligent is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include DC Power, Data Center, EV Charging, Microgrids, and Off-Grid.
 random_paper: 31
 score:
   band: minimal
-  composite: 0.9
+  composite: 7.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.77
+      contribution: -0.76
       facet: regulatory
-      mean: 15.1
-      score: 3.3
+      mean: 13.2
+      score: 8.1
       weight: 0.15
-    base: 2.68
+    base: 7.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.91
+    uncapped: 7.1
   coverage:
     artifact_dirs: 7
-    catalog_earned: 15.0
+    catalog_earned: 25.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 6.2
   facets:
-    access_clarity: 0.0
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
+    discoverability: 44.6
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -117,20 +134,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 0.4
+  previous_composite: 0.9
   provenance:
     mcp: unknown
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 3.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    matched_via: tags
+    regime: Energy & Utilities
+    regime_id: energy_utilities
+    score: 8.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -139,9 +154,15 @@ security:
 - kind: domain-security
   name: Enteligent Domain Security
   slug: enteligent-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC
 slug: enteligent
 tags:
-- Company
-website: https://www.nasdaqprivatemarket.com/
+- DC Power
+- Data Center
+- EV Charging
+- Microgrids
+- Off-Grid
+- Energy Storage
+- High Density Compute
+website: https://enteligent.com
 ---

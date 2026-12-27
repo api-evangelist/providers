@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 1
@@ -65,32 +67,116 @@ apis:
   baseurl_source: declared
   description: The async API from Parseur — 7 operation(s) for async.
   name: Parseur Async API
+  phrasing_intents:
+  - id: postParserByIdUpload
+    intent: Upload a binary document to a parser
+    question: How do I send a scanned invoice to a parser for extraction?
+  - id: postEmail
+    intent: Upload an email or text document
+    question: Can I parse an email by its subject and sender instead of uploading a file?
+  - id: postDocumentByIdProcess
+    intent: Reprocess a parsed document
+    question: Can I re-run the parsing on a document that already went through?
+  - id: postDocumentByIdCopyByTargetMailboxId
+    intent: Copy a document to another mailbox
+    question: Can I copy a parsed document into another mailbox?
+  - id: deleteParserById
+    intent: Delete a parser
+    question: How do I delete a parser I no longer use?
+  - id: postParserByIdCopy
+    intent: Copy a parser
+    question: Can I duplicate a parser into another mailbox?
+  - id: postTemplateByIdCopyByTargetMailboxId
+    intent: Copy a template to another mailbox
+    question: Can I copy a template into a different mailbox?
+  phrasing_ops: 7
   slug: parseur-async-api
 - baseURL: https://api.parseur.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Bootstrap API from Parseur — 1 operation(s) for bootstrap.
   name: Parseur Bootstrap API
+  phrasing_intents:
+  - id: getBootstrap
+    intent: Get the bootstrap configuration
+    question: What bootstrap config does Parseur use?
+  phrasing_ops: 1
   slug: parseur-bootstrap-api
 - baseURL: https://api.parseur.com
   baseurl_source: declared
   description: The Document API from Parseur — 3 operation(s) for document.
   name: Parseur Document API
+  phrasing_intents:
+  - id: getDocumentById
+    intent: Get a document
+    question: How do I fetch the full record of one document?
+  - id: deleteDocumentById
+    intent: Delete a document
+    question: How do I delete a document I no longer need?
+  - id: getDocumentByIdLogSet
+    intent: List a document's logs
+    question: What processing logs exist for a document?
+  - id: postDocumentByIdSkip
+    intent: Skip a document
+    question: How do I skip a document I don't want to process?
+  phrasing_ops: 4
   slug: parseur-document-api
 - baseURL: https://api.parseur.com
   baseurl_source: declared
   description: The Parser API from Parseur — 8 operation(s) for parser.
   name: Parseur Parser API
+  phrasing_intents:
+  - id: getParserByIdDocumentSet
+    intent: List documents in a mailbox
+    question: Which documents have arrived in a mailbox?
+  - id: getParser
+    intent: List mailboxes
+    question: What mailboxes do I have?
+  - id: postParser
+    intent: Create a mailbox
+    question: How do I set up a new mailbox to parse incoming documents?
+  - id: getParserById
+    intent: Get a mailbox
+    question: What are the settings of one mailbox?
+  - id: putParserById
+    intent: Update a mailbox
+    question: How do I change the settings of an existing mailbox?
+  - id: getParserByIdSchema
+    intent: Get a mailbox's field schema
+    question: What fields does a mailbox extract from documents?
+  - id: getParserByIdExportConfig
+    intent: List custom downloads for a mailbox
+    question: What custom downloads are configured for a mailbox?
+  - id: postParserByIdExportConfig
+    intent: Create a custom download for a mailbox
+    question: How do I add a new custom CSV or Excel download to a mailbox?
+  phrasing_ops: 13
   slug: parseur-parser-api
 - baseURL: https://api.parseur.com
   baseurl_source: declared
   description: The Template API from Parseur — 1 operation(s) for template.
   name: Parseur Template API
+  phrasing_intents:
+  - id: getTemplateById
+    intent: Get a template
+    question: How do I look up one template by id?
+  - id: deleteTemplateById
+    intent: Delete a template
+    question: How do I delete a template?
+  phrasing_ops: 2
   slug: parseur-template-api
 - baseURL: https://api.parseur.com
   baseurl_source: declared
   description: The Webhook API from Parseur — 2 operation(s) for webhook.
   name: Parseur Webhook API
+  phrasing_intents:
+  - id: postWebhook
+    intent: Create a webhook
+    question: How do I send a webhook to a URL when a document is processed?
+  - id: deleteWebhookById
+    intent: Delete a webhook
+    question: How do I stop a webhook from firing?
+  phrasing_ops: 2
   slug: parseur-webhook-api
 artifact_total: 21
 collections:
@@ -336,13 +422,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 55.51
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 13.6
@@ -355,7 +441,7 @@ score:
     countries:
     - singapore
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 55.2
+  previous_composite: 55.5
   provenance:
     agentic_access: derived
     contracts:
@@ -369,8 +455,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

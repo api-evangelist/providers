@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 55.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 1
@@ -60,7 +62,7 @@ agentic_access:
   operation_count: 36
   slug: mnemoverse-com-agentic-access
   summary_line: 36 operations · 20 acting · 1 human-in-the-loop
-api_count: 2
+api_count: 3
 apis:
 - baseURL: https://core.mnemoverse.com
   baseurl_source: declared
@@ -76,41 +78,10 @@ apis:
     question: Is the Mnemoverse service ready to take traffic?
   phrasing_ops: 2
   slug: mnemoverse-com-health-api
-- baseURL: https://core.mnemoverse.com/api/v1
-  baseurl_source: declared
-  description: The Memory API from Mnemoverse — 19 operation(s) for memory.
-  name: Mnemoverse Memory API
-  phrasing_intents:
-  - id: write_memory_api_v1_memory_write_post
-    intent: Store a new memory atom
-    question: How do I store a new lesson or preference so it persists across sessions?
-  - id: write_batch_legacy
-    intent: Store many memory atoms in one request
-    question: Can I store several memories in a single request?
-  - id: read_memory_api_v1_memory_read_post
-    intent: Search memory with a natural language query
-    question: How do I find memories that answer a question I just asked?
-  - id: read_graph_api_v1_memory_graph_post
-    intent: Read the concept association graph
-    question: Which concepts are most strongly associated with a given seed concept?
-  - id: recent_memory_api_v1_memory_recent_post
-    intent: List the newest memories
-    question: What is the newest memory I wrote?
-  - id: feedback_api_v1_memory_feedback_post
-    intent: Rate memories as helpful or harmful
-    question: How do I tell the system which retrieved memories were useful?
-  - id: consolidate_api_v1_memory_consolidate_post
-    intent: Run soft consolidation
-    question: How do I run consolidation on a domain?
-  - id: list_rooms_for_agent_api_v1_memory_rooms_get
-    intent: List rooms the agent can use
-    question: Which rooms does my agent account own or belong to?
-  phrasing_ops: 21
-  slug: mnemoverse-com-memory-api
 - baseURL: https://core.mnemoverse.com
   baseurl_source: declared
   conformant_ops: 1
-  description: The memory-v1 API from Mnemoverse — 8 operation(s) for memory-v1.
+  description: Mnemoverse Core memory extensions for batch write and read, structured query, atom chains, lookup by external reference, export and readiness, on core.mnemoverse.com.
   name: Mnemoverse Memory V1 API
   phrasing_intents:
   - id: get_atom_api_v1_memory_atoms__atom_id__get
@@ -164,8 +135,44 @@ apis:
 - description: Core API providing memory operations and other services.
   name: Mnemoverse Core API
   slug: mnemoverse-com-core-api
-artifact_total: 40
+- baseURL: https://core.mnemoverse.com
+  baseurl_source: declared
+  description: The Memory API from Mnemoverse, for memory.
+  name: Mnemoverse Memory API
+  phrasing_intents:
+  - id: write_memory_api_v1_memory_write_post
+    intent: Store a new memory atom
+    question: How do I store a new lesson or preference so it persists across sessions?
+  - id: write_batch_legacy
+    intent: Store many memory atoms in one request
+    question: Can I store several memories in a single request?
+  - id: read_memory_api_v1_memory_read_post
+    intent: Search memory with a natural language query
+    question: How do I find memories that answer a question I just asked?
+  - id: read_graph_api_v1_memory_graph_post
+    intent: Read the concept association graph
+    question: Which concepts are most strongly associated with a given seed concept?
+  - id: recent_memory_api_v1_memory_recent_post
+    intent: List the newest memories
+    question: What is the newest memory I wrote?
+  - id: feedback_api_v1_memory_feedback_post
+    intent: Rate memories as helpful or harmful
+    question: How do I tell the system which retrieved memories were useful?
+  - id: consolidate_api_v1_memory_consolidate_post
+    intent: Run soft consolidation
+    question: How do I run consolidation on a domain?
+  - id: list_rooms_for_agent_api_v1_memory_rooms_get
+    intent: List rooms the agent can use
+    question: Which rooms does my agent account own or belong to?
+  phrasing_ops: 17
+  slug: mnemoverse-com-memory-api
+artifact_total: 45
 common:
+- group: other
+  href: https://artifacts.apis.io/mnemoverse-com/overlays/mnemoverse-com-health-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/mnemoverse-com-health-api-phrasing-overlay.yaml
 - group: commercial
   href: https://artifacts.apis.io/mnemoverse-com/finops/mnemoverse-com-finops.yml
   title: ''
@@ -174,17 +181,17 @@ common:
 - group: build
   href: https://artifacts.apis.io/mnemoverse-com/integrations/mnemoverse-com-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/mnemoverse-com-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/mnemoverse-com/capabilities/mnemoverse-com-capability-edges.yml
   title: Mnemoverse Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/mnemoverse-com-capability-edges.yml
 - group: build
   href: https://artifacts.apis.io/mnemoverse-com/mcp/mnemoverse-com-tool-crosswalk.yml
   title: ''
-  type: ToolCrosswalk
+  type: X-ToolCrosswalk
   url: mcp/mnemoverse-com-tool-crosswalk.yml
 - group: auth
   href: https://artifacts.apis.io/mnemoverse-com/well-known/mnemoverse-com-cursor-security.txt
@@ -288,12 +295,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/mnemoverse-com/hosts/mnemoverse-com-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/mnemoverse-com-hosts.yml
 - group: other
   href: https://artifacts.apis.io/mnemoverse-com/vendors/mnemoverse-com-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/mnemoverse-com-vendors.yml
 - group: build
   href: https://artifacts.apis.io/mnemoverse-com/packages/mnemoverse-com-packages.yml
@@ -431,12 +438,21 @@ json_schemas:
 - name: FeedbackRequest
   property_count: 2
   slug: mnemoverse-com-feedback-request
+- name: GraphRequestSchema
+  property_count: 5
+  slug: mnemoverse-com-graph-request-schema
+- name: GraphResponseSchema
+  property_count: 4
+  slug: mnemoverse-com-graph-response-schema
 - name: HealthResponseSchema
   property_count: 3
   slug: mnemoverse-com-health-response-schema
 - name: QueryRequestSchema
   property_count: 9
   slug: mnemoverse-com-query-request-schema
+- name: ReadRequestSchema
+  property_count: 21
+  slug: mnemoverse-com-read-request-schema
 - name: ReadRequest
   property_count: 4
   slug: mnemoverse-com-read-request
@@ -449,6 +465,9 @@ json_schemas:
 - name: ReadyResponseSchema
   property_count: 8
   slug: mnemoverse-com-ready-response-schema
+- name: RecentRequestSchema
+  property_count: 9
+  slug: mnemoverse-com-recent-request-schema
 - name: ReplaceSecretRequest
   property_count: 5
   slug: mnemoverse-com-replace-secret-request
@@ -467,6 +486,9 @@ json_schemas:
 - name: WriteBatchResponseSchema
   property_count: 3
   slug: mnemoverse-com-write-batch-response-schema
+- name: WriteRequestSchema
+  property_count: 9
+  slug: mnemoverse-com-write-request-schema
 - name: WriteRequest
   property_count: 3
   slug: mnemoverse-com-write-request
@@ -487,13 +509,13 @@ modified: '2026-12-02'
 name: Mnemoverse
 nav: Providers
 network: true
-overview: 'Mnemoverse publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Health API, Memory API, Memory V1 API, and 2 more. Tagged areas include Company, Artificial Intelligence, Memory, and Persistent.
+overview: 'Mnemoverse publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Health API, Memory V1 API, Vault API, and 2 more. Tagged areas include Company, Artificial Intelligence, Memory, and Persistent.
 
 
   The Mnemoverse catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Mnemoverse''s developer surface includes changelog, authentication, support, pricing, documentation, getting-started guide, API reference, and 44 more developer resources.'
+  Mnemoverse''s developer surface includes changelog, authentication, support, pricing, documentation, getting-started guide, API reference, and 45 more developer resources.'
 plans:
 - name: Mnemoverse Plans Pricing
   plan_count: 4
@@ -507,14 +529,14 @@ rules:
   name: Mnemoverse API Rules
   rule_count: 62
   severity_counts:
-    error: 51
+    error: 55
     hint: 0
-    info: 6
+    info: 2
     warn: 5
   slug: mnemoverse-com-rules
 score:
   band: strong
-  composite: 62.2
+  composite: 61.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -529,23 +551,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.98
+    base: 60.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.18
+    uncapped: 61.61
   coverage:
     artifact_dirs: 39
-    catalog_earned: 72.8
+    catalog_earned: 75.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 42.3
+    catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.6
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 79.1
+    contract_quality: 74.8
     developer_ergonomics: 52.9
-    discoverability: 76.7
+    discoverability: 81.7
     operational_transparency: 28.6
   previous_composite: 62.2
   provenance:
@@ -554,7 +576,7 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 75.0
+      marker_coverage: 0.0
       total: 4
     mcp: first-party
     skills: derived
@@ -564,8 +586,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

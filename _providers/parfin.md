@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,19 +48,44 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
-artifact_total: 1
+artifact_total: 2
 common:
+- group: auth
+  href: https://artifacts.apis.io/parfin/security/parfin-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/parfin-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/parfin/well-known/parfin-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/parfin-security.txt
+- group: auth
+  href: https://artifacts.apis.io/parfin/well-known/parfin-api-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/parfin-api-security.txt
+- group: agent
+  href: https://artifacts.apis.io/parfin/well-known/parfin-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/parfin-well-known.yml
+- group: auth
+  href: https://artifacts.apis.io/parfin/security/parfin-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/parfin-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/parfin/hosts/parfin-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/parfin-hosts.yml
 - group: other
   href: https://artifacts.apis.io/parfin/vendors/parfin-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/parfin-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/parfin/security/parfin-domain-security.yml
@@ -80,38 +107,40 @@ overview: Parfin is profiled on the [APIs.io](https://apis.io/) network. Tagged 
 random_paper: 0
 score:
   band: minimal
-  composite: 0.7
+  composite: 4.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.93
+      contribution: -0.27
       facet: regulatory
       mean: 15.1
-      score: 2.2
+      score: 13.3
       weight: 0.15
-    base: 2.68
+    base: 4.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.75
+    uncapped: 4.72
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 15.0
     catalog_earned_first_party: 0.0
     catalog_gap: 100.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.6
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
-    operational_transparency: 0.0
+    discoverability: 37.5
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 3.1
   provenance:
     mcp: derived
   regulatory:
@@ -119,9 +148,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 2.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 13.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -130,7 +160,11 @@ security:
 - kind: domain-security
   name: Parfin Domain Security
   slug: parfin-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: Parfin Vulnerability Disclosure
+  slug: parfin-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: parfin
 tags:
 - Company

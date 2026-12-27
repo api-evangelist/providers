@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 1
@@ -135,17 +137,17 @@ common:
 - group: other
   href: https://artifacts.apis.io/zoho-sheet/hosts/zoho-sheet-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/zoho-sheet-hosts.yml
 - group: build
   href: https://artifacts.apis.io/zoho-sheet/integrations/zoho-sheet-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/zoho-sheet-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/zoho-sheet/vendors/zoho-sheet-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/zoho-sheet-vendors.yml
 - group: commercial
   title: ''
@@ -240,7 +242,7 @@ common:
   type: FinOps
   url: finops/zoho-sheet-finops.yml
 created: '2026-06-13'
-description: Online spreadsheet application with a REST API for reading, writing, and manipulating spreadsheet data, cells, formulas, and exporting to various formats. The Zoho Sheet Data API v2 supports workbook management, worksheet operations, cell content manipulation, chart management, tabular data operations, pivot tables, and merge templates. Authentication uses OAuth 2.0 with scopes for read and update access.
+description: Zoho Sheet is an online spreadsheet platform that enables individuals and teams to create, edit, and collaborate on spreadsheets in real time. It offers a RESTful Data API (v2) that allows programmatic access to workbooks, worksheets, cells, formulas, charts, and data import/export. The API supports operations such as creating workbooks, reading and writing tabular data, managing worksheets, handling pivot tables, and applying custom functions. Authentication is handled via OAuth 2.0 with scopes for read‑only and read‑write access, providing secure integration for custom applications and automation workflows.
 examples:
 - key_count: 4
   name: Add Worksheet
@@ -348,14 +350,14 @@ scopes:
   summary_line: 2 scopes · authorizationCode/implicit/clientCredentials
 score:
   band: strong
-  composite: 59.6
+  composite: 59.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.93
+      contribution: 3.77
       facet: regulatory
       mean: 15.1
-      score: 41.3
+      score: 40.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -365,15 +367,15 @@ score:
       weight: 0.1
     base: 56.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.63
+    uncapped: 59.47
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -0.1
   facets:
     access_clarity: 42.6
     contract_governance: 31.8
@@ -381,7 +383,7 @@ score:
     developer_ergonomics: 48.8
     discoverability: 83.9
     operational_transparency: 61.9
-  previous_composite: 59.5
+  previous_composite: 59.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -396,9 +398,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 40.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

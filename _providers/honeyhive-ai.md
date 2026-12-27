@@ -23,7 +23,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
     usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.3
-  scored_at: '2026-12-20'
+  score: 33.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 72
   human_in_the_loop: 0
@@ -485,8 +487,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -509,10 +511,13 @@ skill_count: 3
 skills:
 - name: honeyhive-ai-compare-experiment-runs
   slug: honeyhive-ai-compare-experiment-runs
+  url: https://artifacts.apis.io/honeyhive-ai/skills/honeyhive-ai-compare-experiment-runs.md
 - name: honeyhive-ai-create-dataset-with-datapoints
   slug: honeyhive-ai-create-dataset-with-datapoints
+  url: https://artifacts.apis.io/honeyhive-ai/skills/honeyhive-ai-create-dataset-with-datapoints.md
 - name: honeyhive-ai-create-session-with-events
   slug: honeyhive-ai-create-session-with-events
+  url: https://artifacts.apis.io/honeyhive-ai/skills/honeyhive-ai-create-session-with-events.md
 slug: honeyhive-ai
 tags:
 - Company

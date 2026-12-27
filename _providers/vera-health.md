@@ -40,16 +40,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: partial
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.6
-  scored_at: '2026-12-20'
+  score: 44.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -63,6 +65,26 @@ apis:
   baseurl_source: declared
   description: The Chat API from Vera Health — 6 operation(s) for chat.
   name: Vera Health Chat API
+  phrasing_intents:
+  - id: chatV1
+    intent: Ask a medical question and stream the answer
+    question: How do I ask a medical question and get an answer back as a stream?
+  - id: chatV2
+    intent: Ask a clinical question and get an answer
+    question: How do I ask a clinician a question and get an AI answer?
+  - id: resume-a-chat-stream
+    intent: Resume a chat stream by run ID
+    question: How do I reconnect to a chat stream that dropped mid-answer?
+  - id: get-your-rate-limit-quotas
+    intent: Check my rate-limit quotas
+    question: How much chat quota do I have left before I get throttled?
+  - id: chatV3
+    intent: Ask a question with a chosen tool set
+    question: Can I choose which tools the agent uses when answering a question?
+  - id: reconnect-to-an-agentic-stream
+    intent: Reconnect to an agentic chat stream
+    question: How do I pick up an agentic answer after my connection dropped?
+  phrasing_ops: 6
   slug: vera-health-chat-api
 artifact_total: 15
 common:
@@ -310,7 +332,7 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 44.7
     contract_governance: 22.0
@@ -324,7 +346,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.8
+  previous_composite: 50.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -341,8 +363,8 @@ score:
     regime: Health
     regime_id: health
     score: 20.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -365,6 +387,7 @@ skill_count: 1
 skills:
 - name: chat
   slug: vera-health-chat
+  url: https://artifacts.apis.io/vera-health/skills/vera-health-chat.md
 slug: vera-health
 tags:
 - Health

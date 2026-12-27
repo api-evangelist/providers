@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 36.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: The CrowdStrike Falcon API — 1,463 documented operations across 128 service collections covering hosts, detections, incidents, real-time response, threat intelligence, cloud and container security, id
@@ -404,8 +406,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 53.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -433,28 +435,40 @@ skill_count: 12
 skills:
 - name: api-integrations
   slug: crowdstrike-foundry-api-integrations
+  url: https://artifacts.apis.io/crowdstrike/skills/crowdstrike-foundry-api-integrations.md
 - name: collections-development
   slug: crowdstrike-foundry-collections-development
+  url: https://artifacts.apis.io/crowdstrike/skills/crowdstrike-foundry-collections-development.md
 - name: debugging-workflows
   slug: crowdstrike-foundry-debugging-workflows
+  url: https://artifacts.apis.io/crowdstrike/skills/crowdstrike-foundry-debugging-workflows.md
 - name: development-workflow
   slug: crowdstrike-foundry-development-workflow
+  url: https://artifacts.apis.io/crowdstrike/skills/crowdstrike-foundry-development-workflow.md
 - name: e2e-testing
   slug: crowdstrike-foundry-e2e-testing
+  url: https://artifacts.apis.io/crowdstrike/skills/crowdstrike-foundry-e2e-testing.md
 - name: functions-development
   slug: crowdstrike-foundry-functions-development
+  url: https://artifacts.apis.io/crowdstrike/skills/crowdstrike-foundry-functions-development.md
 - name: functions-falcon-api
   slug: crowdstrike-foundry-functions-falcon-api
+  url: https://artifacts.apis.io/crowdstrike/skills/crowdstrike-foundry-functions-falcon-api.md
 - name: fusion-redirect
   slug: crowdstrike-foundry-fusion-redirect
+  url: https://artifacts.apis.io/crowdstrike/skills/crowdstrike-foundry-fusion-redirect.md
 - name: security-patterns
   slug: crowdstrike-foundry-security-patterns
+  url: https://artifacts.apis.io/crowdstrike/skills/crowdstrike-foundry-security-patterns.md
 - name: ui-development
   slug: crowdstrike-foundry-ui-development
+  url: https://artifacts.apis.io/crowdstrike/skills/crowdstrike-foundry-ui-development.md
 - name: workflows-development
   slug: crowdstrike-foundry-workflows-development
+  url: https://artifacts.apis.io/crowdstrike/skills/crowdstrike-foundry-workflows-development.md
 - name: gofalcon-regenerate
   slug: crowdstrike-gofalcon-regenerate
+  url: https://artifacts.apis.io/crowdstrike/skills/crowdstrike-gofalcon-regenerate.md
 slug: crowdstrike
 tags:
 - Cybersecurity

@@ -10,9 +10,9 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
-    agent_card: false
+    agent_card: conformant
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
@@ -27,8 +27,8 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
-    mcp_registry_listing: na
-    mcp_server: false
+    mcp_registry_listing: hosted
+    mcp_server: documented
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
@@ -37,16 +37,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-12-20'
+  score: 37.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -54,18 +56,8 @@ agentic_access:
   operation_count: 4
   slug: cyberjobs-cc-agentic-access
   summary_line: 4 operations
-api_count: 1
+api_count: 2
 apis:
-- baseURL: https://cyberjobs.cc
-  baseurl_source: declared
-  description: The Jobs API from CyberJobs.cc — 1 operation(s) for jobs.
-  name: CyberJobs.cc Jobs API
-  slug: cyberjobs-cc-jobs-api
-- baseURL: https://cyberjobs.cc
-  baseurl_source: declared
-  description: The Pay.csv API from CyberJobs.cc — 1 operation(s) for pay.csv.
-  name: CyberJobs.cc Pay.csv API
-  slug: cyberjobs-cc-pay-csv-api
 - baseURL: https://cyberjobs.cc
   baseurl_source: declared
   description: The Pay.json API from CyberJobs.cc — 1 operation(s) for pay.json.
@@ -73,15 +65,78 @@ apis:
   slug: cyberjobs-cc-pay-json-api
 - baseURL: https://cyberjobs.cc
   baseurl_source: declared
-  description: The Roles.json API from CyberJobs.cc — 1 operation(s) for roles.json.
+  description: The Jobs API from CyberJobs.cc, for jobs.
+  name: CyberJobs.cc Jobs API
+  slug: cyberjobs-cc-jobs-api
+- baseURL: https://cyberjobs.cc
+  baseurl_source: declared
+  description: The Pay.csv API from CyberJobs.cc, for pay.csv.
+  name: CyberJobs.cc Pay.csv API
+  slug: cyberjobs-cc-pay-csv-api
+- baseURL: https://cyberjobs.cc
+  baseurl_source: declared
+  description: The Roles.json API from CyberJobs.cc, for roles.json.
   name: CyberJobs.cc Roles.json API
   slug: cyberjobs-cc-roles-json-api
-artifact_total: 12
+artifact_total: 13
 common:
+- group: other
+  title: ''
+  type: APICatalog
+  url: https://cyberjobs.cc/.well-known/api-catalog
+- group: other
+  title: ''
+  type: AICatalog
+  url: https://cyberjobs.cc/.well-known/ai-catalog.json
+- group: other
+  title: ''
+  type: AgentCard
+  url: https://cyberjobs.cc/.well-known/agent.json
+- group: other
+  title: ''
+  type: A2AEndpoint
+  url: https://cyberjobs.cc/api/a2a
+- group: agent
+  title: ''
+  type: MCPServer
+  url: https://cyberjobs.cc/api/mcp
+- group: agent
+  title: ''
+  type: LLMsTxt
+  url: https://cyberjobs.cc/llms.txt
+- group: auth
+  title: ''
+  type: SecurityTxt
+  url: https://cyberjobs.cc/.well-known/security.txt
+- group: agent
+  href: https://artifacts.apis.io/cyberjobs-cc/mcp/cyberjobs-cc-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/cyberjobs-cc-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/cyberjobs-cc/a2a/cyberjobs-cc-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/cyberjobs-cc-a2a.yml
+- group: build
+  href: https://artifacts.apis.io/cyberjobs-cc/integrations/cyberjobs-cc-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/cyberjobs-cc-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/cyberjobs-cc/packages/cyberjobs-cc-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/cyberjobs-cc-packages.yml
+- group: build
+  href: https://artifacts.apis.io/cyberjobs-cc/packages/cyberjobs-cc-packages.yml
+  title: ''
+  type: Packages
+  url: packages/cyberjobs-cc-packages.yml
 - group: other
   href: https://artifacts.apis.io/cyberjobs-cc/capabilities/cyberjobs-cc-capability-edges.yml
   title: CyberJobs.cc Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/cyberjobs-cc-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cyberjobs-cc/agentic-access/cyberjobs-cc-agentic-access.yml
@@ -141,12 +196,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/cyberjobs-cc/hosts/cyberjobs-cc-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/cyberjobs-cc-hosts.yml
 - group: other
   href: https://artifacts.apis.io/cyberjobs-cc/vendors/cyberjobs-cc-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/cyberjobs-cc-vendors.yml
 - group: commercial
   title: ''
@@ -166,6 +221,14 @@ common:
   title: ''
   type: DomainSecurity
   url: security/cyberjobs-cc-domain-security.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://cyberjobs.cc/data
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://cyberjobs.cc/openapi.json
 - group: company
   title: ''
   type: Website
@@ -175,7 +238,7 @@ common:
   type: Documentation
   url: https://cyberjobs.cc/data
 created: '2026-11-14'
-description: CyberJobs.cc aggregates live cybersecurity job listings from over 700 employers, providing real-time role details, salary ranges, and remote work options. The platform reads applicant tracking systems such as Greenhouse, Lever, and Ashby to ensure up-to-date openings, and presents salary data, company insights, and tools for job seekers to filter by specialty, location, and compensation.
+description: CyberJobs.cc is a platform that continuously aggregates cybersecurity job postings from hundreds of employers, delivering up-to-date role details, salary information, and remote‑work options. It pulls data directly from applicant‑tracking systems like Greenhouse, Lever, and Ashby, ensuring listings stay current. Users can explore positions by specialty, location, and compensation, and gain insights into companies and market trends, supporting both job seekers and analysts interested in the security hiring landscape.
 image: https://cyberjobs.cc/opengraph-image
 json_schemas:
 - name: JobsResult
@@ -193,34 +256,38 @@ jsonld:
   property_count: 30
   slug: cyberjobs-cc-context
 layout: provider
+mcp_servers:
+- description: ''
+  name: CyberJobs.cc MCP Server
+  slug: mcp
 modified: '2026-11-14'
 name: CyberJobs.cc
 nav: Providers
 network: true
-overview: 'CyberJobs.cc publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Jobs API, Pay.csv API, Pay.json API, and 1 more. Tagged areas include Cybersecurity Jobs, Job Board, Salary Data, Remote Work, and Security Hiring.
+overview: 'CyberJobs.cc publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Pay.json API, Jobs API, Pay.csv API, and 1 more. Tagged areas include Cybersecurity Jobs, Job Board, Salary Data, Remote Work, and Security Hiring.
 
 
   The CyberJobs.cc catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CyberJobs.cc''s developer surface includes documentation and 19 more developer resources.'
+  CyberJobs.cc''s developer surface includes documentation, API reference, and 32 more developer resources.'
 random_paper: 6
 rules:
 - authorship: generated
-  effective_rule_count: 86
+  effective_rule_count: 90
   extends:
   - spectral:oas
   name: CyberJobs.cc API Rules
-  rule_count: 45
+  rule_count: 49
   severity_counts:
-    error: 43
+    error: 47
     hint: 0
     info: 1
     warn: 1
   slug: cyberjobs-cc-rules
 score:
   band: developing
-  composite: 39.6
+  composite: 43.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -229,42 +296,42 @@ score:
       mean: 15.1
       score: 25.4
       weight: 0.15
-    base: 38.0
+    base: 42.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.55
+    uncapped: 43.89
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 59.2
     catalog_earned_first_party: 0.0
     catalog_gap: 40.9
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 4.3
   facets:
     access_clarity: 34.8
     contract_governance: 22.0
-    contract_quality: 64.8
-    developer_ergonomics: 9.3
-    discoverability: 91.1
+    contract_quality: 70.7
+    developer_ergonomics: 23.3
+    discoverability: 91.7
     operational_transparency: 9.5
-  previous_composite: 38.4
+  previous_composite: 39.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 4
-    mcp: unknown
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

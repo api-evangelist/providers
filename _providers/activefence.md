@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -61,36 +63,104 @@ apis:
   baseurl_source: declared
   description: Provides APIs to manage API key(s), including adding new keys, listing existing keys, and deleting keys.
   name: ActiveFence api keys API
+  phrasing_intents:
+  - id: post-generate-api-key
+    intent: Generate a new API key
+    question: How do I create a new API key for my application?
+  - id: get-api-keys
+    intent: List my API keys
+    question: Which API keys have I generated?
+  - id: delete-api-key
+    intent: Delete an API key
+    question: How do I revoke an API key I no longer use?
+  phrasing_ops: 3
   slug: activefence-api-keys-api
 - baseURL: https://api.alice.io
   baseurl_source: declared
   description: Collection API Represents grouped entities. A collection is comprised of multiple items grouped together in a playlist, album, folder, group or channel on your platform. For example, a playlist of vid
   name: ActiveFence Collection API
+  phrasing_intents:
+  - id: post-collections
+    intent: Send a collection for content analysis
+    question: How do I send a playlist or folder to Alice for violation detection?
+  phrasing_ops: 1
   slug: activefence-collection-api
 - baseURL: https://api.alice.io
   baseurl_source: declared
   description: Content APIs Represents WHAT content was created on your platform, such as a post, comment, review, message, article or data. For example, a web page containing a video, a customer review of a product
   name: ActiveFence Content API
+  phrasing_intents:
+  - id: post-content-text
+    intent: Submit text for content safety analysis (asynchronous)
+    question: How do I send a long text post to Alice for content safety review?
+  - id: post-sync-content-text
+    intent: Analyze text synchronously
+    question: Can I get a content safety verdict on text right away instead of waiting for a callback?
+  - id: post-sync-content-bulk-text
+    intent: Analyze many text items in one synchronous request
+    question: Is there a way to send a batch of text items for review in a single synchronous call?
+  - id: post-sync-content-image
+    intent: Analyze an image synchronously
+    question: Can I get a content safety verdict on an image right away?
+  - id: post-content-image
+    intent: Submit an image for content risk analysis
+    question: How do I send an image to Alice for copyright and policy violation analysis?
+  - id: post-content-video
+    intent: Submit a video for content risk analysis
+    question: How do I send a video so Alice can flag policy violations?
+  - id: post-content-audio
+    intent: Submit an audio file for content risk analysis
+    question: How do I send an audio file for content policy review?
+  phrasing_ops: 7
   slug: activefence-content-api
 - baseURL: https://api.alice.io
   baseurl_source: declared
   description: The Flags API enables you to send details about the flag made on an item on your platform to the Alice T&S platform.
   name: ActiveFence Flags API
+  phrasing_intents:
+  - id: post-flags
+    intent: Report a flagged item to Alice
+    question: How do I report offensive content, a user or a collection to Alice?
+  phrasing_ops: 1
   slug: activefence-flags-api
 - baseURL: https://api.alice.io
   baseurl_source: declared
   description: Users API Represents WHO created content on your platform. These are the end users that have uploaded content to your platform, meaning the people who are the creators or publishers of the content. Fo
   name: ActiveFence Users API
+  phrasing_intents:
+  - id: post-users-upsert
+    intent: Send user details for T&S violation analysis
+    question: How do I send a user's name, description and nickname to Alice for T&S violation analysis?
+  phrasing_ops: 1
   slug: activefence-users-api
 - baseURL: https://api.alice.io
   baseurl_source: declared
   description: WonderBuild provides red teaming and security assessment tools for AI applications. APIs for running comprehensive security assessments on gen-AI applications.
   name: ActiveFence Wonder Build API
+  phrasing_intents:
+  - id: get-assessments
+    intent: List red teaming assessments
+    question: Which red teaming assessments have been run against my AI apps?
+  - id: run-assessment
+    intent: Run an existing red teaming assessment
+    question: How do I run a red teaming assessment that is already defined?
+  - id: clone-and-run-assessment
+    intent: Clone and run an assessment
+    question: Can I clone an assessment and run the clone with different prompts?
+  - id: run-assessment-preset
+    intent: Run an assessment from a preset
+    question: How do I run a red teaming assessment from a preset for a specific app version?
+  phrasing_ops: 4
   slug: activefence-wonderbuild-api
 - baseURL: https://api.alice.io
   baseurl_source: declared
   description: 'WonderFence provides real-time guardrails for AI-generated content. APIs for evaluating and moderating AI-generated content and interactions to protect against harmful outputs and prompt attacks. ## A'
   name: ActiveFence Wonder Fence API
+  phrasing_intents:
+  - id: post-genai-evaluate
+    intent: Evaluate a message against guardrails
+    question: How do I check whether a message violates my content guardrails?
+  phrasing_ops: 1
   slug: activefence-wonderfence-api
 artifact_total: 22
 asyncapis:
@@ -349,7 +419,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 31.8
@@ -364,7 +434,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 55.7
+  previous_composite: 55.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -381,8 +451,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -401,10 +471,13 @@ skill_count: 3
 skills:
 - name: Guard GenAI prompts and responses with WonderFence
   slug: activefence-guard-genai-messages
+  url: https://artifacts.apis.io/activefence/skills/activefence-guard-genai-messages.md
 - name: Moderate user-generated content with ActiveScore
   slug: activefence-moderate-user-content
+  url: https://artifacts.apis.io/activefence/skills/activefence-moderate-user-content.md
 - name: Run a WonderBuild red-team assessment
   slug: activefence-run-redteam-assessment
+  url: https://artifacts.apis.io/activefence/skills/activefence-run-redteam-assessment.md
 slug: activefence
 tags:
 - AI Safety

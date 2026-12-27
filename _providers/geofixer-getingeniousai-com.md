@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 7.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -189,7 +191,7 @@ rules:
   slug: geofixer-getingeniousai-com-rules
 score:
   band: thin
-  composite: 29.8
+  composite: 30.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -198,9 +200,9 @@ score:
       mean: 15.1
       score: 24.3
       weight: 0.15
-    base: 28.38
+    base: 29.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.76
+    uncapped: 30.47
   coverage:
     artifact_dirs: 16
     catalog_earned: 48.5
@@ -214,7 +216,7 @@ score:
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 25.6
-    discoverability: 75.0
+    discoverability: 82.1
     operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -222,7 +224,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 29.8
+  previous_composite: 30.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -233,8 +235,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

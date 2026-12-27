@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 24.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -230,7 +232,7 @@ score:
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 20.4
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
@@ -238,7 +240,7 @@ score:
     developer_ergonomics: 13.4
     discoverability: 80.0
     operational_transparency: 19.0
-  previous_composite: 1.1
+  previous_composite: 21.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -250,9 +252,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -270,8 +272,10 @@ skill_count: 2
 skills:
 - name: check-ski-conditions
   slug: skilimone-com-check-ski-conditions
+  url: https://artifacts.apis.io/skilimone-com/skills/skilimone-com-check-ski-conditions.md
 - name: find-places-to-stay-and-eat
   slug: skilimone-com-find-places-to-stay-and-eat
+  url: https://artifacts.apis.io/skilimone-com/skills/skilimone-com-find-places-to-stay-and-eat.md
 slug: skilimone-com
 tags:
 - Company

@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.prevedere.com
@@ -396,8 +398,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -416,10 +418,13 @@ skill_count: 3
 skills:
 - name: Discover leading economic indicators and correlations
   slug: prevedere-discover-indicators
+  url: https://artifacts.apis.io/prevedere/skills/prevedere-discover-indicators.md
 - name: Monitor scenarios and alerts
   slug: prevedere-monitor-scenarios-alerts
+  url: https://artifacts.apis.io/prevedere/skills/prevedere-monitor-scenarios-alerts.md
 - name: Read a Board Foresight forecast model and its projection
   slug: prevedere-read-forecast
+  url: https://artifacts.apis.io/prevedere/skills/prevedere-read-forecast.md
 slug: prevedere
 tags:
 - Company

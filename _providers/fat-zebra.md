@@ -40,16 +40,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.9
-  scored_at: '2026-12-20'
+  score: 45.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 71
   human_in_the_loop: 2
@@ -619,7 +621,7 @@ apis:
     question: How do I stop a webhook from firing?
   phrasing_ops: 4
   slug: fat-zebra-webhooks-api
-artifact_total: 48
+artifact_total: 67
 asyncapis:
 - description: ''
   name: Fat Zebra Webhooks
@@ -886,6 +888,63 @@ finops:
   slug: fat-zebra-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: AcquirerConnectionCreateRequest
+  property_count: 4
+  slug: fat-zebra-acquirer-connection-create-request
+- name: AcquirerConnectionListEnvelope
+  property_count: 2
+  slug: fat-zebra-acquirer-connection-list-envelope
+- name: AcquirerConnection
+  property_count: 9
+  slug: fat-zebra-acquirer-connection
+- name: AcquirerConnectionUpdateRequest
+  property_count: 3
+  slug: fat-zebra-acquirer-connection-update-request
+- name: AcquirerListEnvelope
+  property_count: 2
+  slug: fat-zebra-acquirer-list-envelope
+- name: Acquirer
+  property_count: 4
+  slug: fat-zebra-acquirer
+- name: MerchantCredentials
+  property_count: 4
+  slug: fat-zebra-merchant-credentials
+- name: Merchant
+  property_count: 33
+  slug: fat-zebra-merchant
+- name: MerchantUpdateRequest
+  property_count: 31
+  slug: fat-zebra-merchant-update-request
+- name: PartnerCredentials
+  property_count: 3
+  slug: fat-zebra-partner-credentials
+- name: Partner
+  property_count: 6
+  slug: fat-zebra-partner
+- name: PingResponse
+  property_count: 1
+  slug: fat-zebra-ping-response
+- name: SsoState
+  property_count: 4
+  slug: fat-zebra-sso-state
+- name: UserCreateRequest
+  property_count: 4
+  slug: fat-zebra-user-create-request
+- name: UserListEnvelope
+  property_count: 2
+  slug: fat-zebra-user-list-envelope
+- name: User
+  property_count: 10
+  slug: fat-zebra-user
+- name: UserUpdateRequest
+  property_count: 4
+  slug: fat-zebra-user-update-request
+jsonld:
+- class_count: 26
+  name: Fat Zebra Context
+  property_count: 89
+  slug: fat-zebra-context
 layout: provider
 modified: '2026-10-06'
 name: Fat Zebra
@@ -894,7 +953,7 @@ network: true
 overview: 'Fat Zebra publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Acquirer connections API, Acquirers API, Applicable Surcharge API, and 28 more. Tagged areas include Payments, Australia, Payment Gateway, Payment Processing, and Acquiring.
 
 
-  The Fat Zebra catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Fat Zebra catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
   Fat Zebra''s developer surface includes authentication, documentation, API reference, getting-started guide, changelog, pricing, engineering blog, and 44 more developer resources.'
@@ -906,6 +965,10 @@ plans:
   plan_count: 0
   slug: fat-zebra-price-estimates
 random_paper: 12
+rate_limits:
+- limit_count: 0
+  name: Fat Zebra Rate Limits
+  slug: fat-zebra-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -921,7 +984,7 @@ rules:
   slug: fat-zebra-rules
 score:
   band: exemplar
-  composite: 66.7
+  composite: 68.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -936,21 +999,21 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.78
+    base: 66.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.68
+    uncapped: 68.53
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 59.5
+    artifact_dirs: 44
+    catalog_earned: 70.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 55.5
+    catalog_gap: 44.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 1.8
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 60.8
+    contract_quality: 68.2
     developer_ergonomics: 71.5
     discoverability: 78.6
     operational_transparency: 57.1
@@ -961,7 +1024,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 66.5
+  previous_composite: 66.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -978,8 +1041,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 36.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1002,12 +1065,16 @@ skill_count: 4
 skills:
 - name: Accept a card payment
   slug: fat-zebra-accept-a-card-payment
+  url: https://artifacts.apis.io/fat-zebra/skills/fat-zebra-accept-a-card-payment.md
 - name: Authorize then capture
   slug: fat-zebra-authorize-and-capture
+  url: https://artifacts.apis.io/fat-zebra/skills/fat-zebra-authorize-and-capture.md
 - name: Board a sub-merchant (Partner API)
   slug: fat-zebra-board-a-submerchant
+  url: https://artifacts.apis.io/fat-zebra/skills/fat-zebra-board-a-submerchant.md
 - name: Tokenize a card and charge it
   slug: fat-zebra-tokenize-and-charge
+  url: https://artifacts.apis.io/fat-zebra/skills/fat-zebra-tokenize-and-charge.md
 slug: fat-zebra
 tags:
 - Payments

@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 0
@@ -66,6 +68,32 @@ apis:
   baseurl_source: declared
   description: The Projects API from Google Earth Engine REST — 10 operation(s) for projects.
   name: Google Earth Engine REST Projects API
+  phrasing_intents:
+  - id: earthengine.projects.updateConfig
+    intent: Update a project's config state
+    question: How do I change the config state of a project?
+  - id: earthengine.projects.getConfig
+    intent: Get a project's config state
+    question: What is the current config state of my Earth Engine project?
+  - id: earthengine.projects.listAssets
+    intent: List assets in a project
+    question: Which folders and image collections are in my project?
+  - id: earthengine.projects.videoMap.export
+    intent: Export a tiled video map
+    question: How do I export a tiled video map of an expression?
+  - id: earthengine.projects.operations.delete
+    intent: Delete an operation
+    question: Can I delete an operation I no longer care about?
+  - id: earthengine.projects.operations.get
+    intent: Get a long-running operation
+    question: Has my long-running operation finished?
+  - id: earthengine.projects.operations.list
+    intent: List long-running operations
+    question: What long-running operations are running in my project?
+  - id: earthengine.projects.operations.wait
+    intent: Wait for an operation to finish
+    question: How do I wait for a long-running operation to complete?
+  phrasing_ops: 53
   slug: google-earth-engine-projects-api
 artifact_total: 18
 collections:
@@ -409,13 +437,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 73.57
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 86.2
     catalog_earned_first_party: 24.0
     catalog_gap: 28.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 78.7
     contract_governance: 22.0
@@ -423,7 +451,7 @@ score:
     developer_ergonomics: 70.9
     discoverability: 73.2
     operational_transparency: 71.4
-  previous_composite: 73.4
+  previous_composite: 73.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -439,8 +467,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

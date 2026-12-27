@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -507,8 +509,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 17.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -527,16 +529,22 @@ skill_count: 6
 skills:
 - name: Edit an image synchronously with the Decart Process API
   slug: decart-edit-image-process
+  url: https://artifacts.apis.io/decart/skills/decart-edit-image-process.md
 - name: Edit a video with the Decart Queue API
   slug: decart-edit-video-queue
+  url: https://artifacts.apis.io/decart/skills/decart-edit-video-queue.md
 - name: Upload and reuse a Decart reference image by file id
   slug: decart-manage-reference-files
+  url: https://artifacts.apis.io/decart/skills/decart-manage-reference-files.md
 - name: Mint a scoped client token for a Decart realtime session
   slug: decart-mint-client-token
+  url: https://artifacts.apis.io/decart/skills/decart-mint-client-token.md
 - name: decart
   slug: decart-provider-skill
+  url: https://artifacts.apis.io/decart/skills/decart-provider-skill.md
 - name: Run a virtual try-on job with Decart Lucy VTON
   slug: decart-virtual-try-on
+  url: https://artifacts.apis.io/decart/skills/decart-virtual-try-on.md
 slug: decart
 tags:
 - Artificial Intelligence

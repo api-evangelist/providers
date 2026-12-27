@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 54.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 63
   human_in_the_loop: 0
@@ -2020,14 +2022,14 @@ rules:
   slug: kraken-rules
 score:
   band: exemplar
-  composite: 68.9
+  composite: 68.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.13
+      contribution: 4.08
       facet: regulatory
       mean: 20.6
-      score: 48.1
+      score: 47.8
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -2037,7 +2039,7 @@ score:
       weight: 0.1
     base: 61.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.88
+    uncapped: 68.83
   coverage:
     artifact_dirs: 48
     catalog_earned: 72.0
@@ -2045,7 +2047,7 @@ score:
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: -0.1
   facets:
     access_clarity: 61.7
     contract_governance: 31.8
@@ -2064,7 +2066,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 68.6
+  previous_composite: 68.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2080,9 +2082,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 48.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 47.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2109,10 +2111,13 @@ skill_count: 3
 skills:
 - name: kraken-fund-withdrawal
   slug: kraken-fund-withdrawal
+  url: https://artifacts.apis.io/kraken/skills/kraken-fund-withdrawal.md
 - name: kraken-get-account-balance
   slug: kraken-get-account-balance
+  url: https://artifacts.apis.io/kraken/skills/kraken-get-account-balance.md
 - name: kraken-trading-place-and-cancel-order
   slug: kraken-trading-place-and-cancel-order
+  url: https://artifacts.apis.io/kraken/skills/kraken-trading-place-and-cancel-order.md
 slug: kraken
 solutions:
 - description: The simplified Kraken consumer app for buying, selling, sending, and staking crypto with a fixed 1.0% / 1.5% spread on instant and custom orders.

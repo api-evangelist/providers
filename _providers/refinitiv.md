@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -130,116 +132,303 @@ apis:
   baseurl_source: declared
   description: Case creation, screening, retrieval, update, and deletion operations for entity screening against the World-Check database.
   name: Refinitiv Cases API
+  phrasing_intents:
+  - id: createCaseAndScreen
+    intent: Screen an entity and create a case
+    question: How do I screen a person or company against watchlists in one step?
+  - id: getCase
+    intent: Get a screening case
+    question: What is the current status of a screening case?
+  - id: updateCase
+    intent: Update a screening case
+    question: Can I change the name or custom fields on an existing case?
+  - id: deleteCase
+    intent: Delete a screening case
+    question: Can I permanently delete a screening case and its results?
+  phrasing_ops: 4
   slug: refinitiv-cases-api
 - baseURL: https://api.globaldatacompany.com
   baseurl_source: declared
   description: Configuration retrieval for country codes, fields, consents, and test entities required for verification requests.
   name: Refinitiv Configuration API
+  phrasing_intents:
+  - id: getCountryCodes
+    intent: List country codes for a verification configuration
+    question: Which countries can I run identity verification for with a given configuration?
+  - id: getFields
+    intent: Get the data fields a verification needs
+    question: What fields do I need to send for identity verification in a given country?
+  - id: getConsents
+    intent: List data sources that need consent
+    question: Which data sources require explicit consent before verification in a country?
+  - id: getTestEntities
+    intent: Get sample test identity data
+    question: Can I get sample identity data to test verification in the sandbox?
+  phrasing_ops: 4
   slug: refinitiv-configuration-api
 - baseURL: https://api.globaldatacompany.com
   baseurl_source: declared
   description: Connectivity and authentication testing endpoints.
   name: Refinitiv Connection API
+  phrasing_intents:
+  - id: sayHello
+    intent: Test connectivity to the API
+    question: Is the Qual-ID connection API online right now?
+  - id: testAuthentication
+    intent: Test my Qual-ID credentials
+    question: How do I confirm my Qual-ID credentials are valid?
+  phrasing_ops: 2
   slug: refinitiv-connection-api
 - baseURL: https://api-eit.refinitiv.com/permid
   baseurl_source: declared
   description: Search for organizations, equity instruments, and equity quotes using various identifier types including name, ticker, RIC, LEI, and PermID.
   name: Refinitiv Entity Search API
+  phrasing_intents:
+  - id: searchEntities
+    intent: Search organizations, instruments and quotes by name
+    question: How do I find a company's PermID from its ticker or name?
+  - id: tagContent
+    intent: Tag text to extract named entities
+    question: Can I extract company names and people from a news article?
+  - id: lookupEntity
+    intent: Look up an entity by PermID
+    question: How do I get the full profile of an organization from its PermID?
+  phrasing_ops: 3
   slug: refinitiv-entity-search-api
 - baseURL: https://api.refinitiv.com
   baseurl_source: declared
   description: Environmental, Social, and Governance data including scores, measures, carbon emissions, and controversy tracking across thousands of companies.
   name: Refinitiv ESG API
+  phrasing_intents:
+  - id: getEsgBasic
+    intent: Get basic ESG scores for companies
+    question: What is the overall ESG score for a company?
+  - id: getEsgMeasuresFull
+    intent: Get full ESG measures with carbon and controversy data
+    question: How much carbon does a company emit, and what are its green revenue metrics?
+  phrasing_ops: 2
   slug: refinitiv-esg-api
 - baseURL: https://selectapi.datascope.lseg.com/RestApi/v1
   baseurl_source: declared
   description: On-demand and scheduled data extraction operations for retrieving pricing, reference, corporate actions, and historical data.
   name: Refinitiv Extractions API
+  phrasing_intents:
+  - id: extractData
+    intent: Submit a data extraction request
+    question: How do I pull a large batch of reference data out of DataScope Select?
+  - id: extractWithNotes
+    intent: Extract data with notes in JSON
+    question: Can I get JSON results with notes for a small data set?
+  - id: extractRaw
+    intent: Extract large data as compressed CSV
+    question: How do I get a huge data set back as compressed CSV?
+  - id: getRawExtractionResults
+    intent: Download raw extraction results
+    question: How do I download the compressed CSV results of a completed extraction?
+  phrasing_ops: 4
   slug: refinitiv-extractions-api
 - baseURL: https://api-worldcheck.refinitiv.com/v2
   baseurl_source: declared
   description: Group management operations for organizing cases and configuring screening parameters per group.
   name: Refinitiv Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List screening groups
+    question: Which screening groups are available in my account?
+  - id: getGroup
+    intent: Get a screening group's settings
+    question: What screening settings and resolution toolkit does a particular group use?
+  - id: getResolutionToolkit
+    intent: Get a group's resolution toolkit
+    question: Which resolution statuses, risk levels and reasons can cases in a group be closed with?
+  phrasing_ops: 3
   slug: refinitiv-groups-api
 - baseURL: https://api.refinitiv.com
   baseurl_source: declared
   description: Access to historical interday and intraday pricing data for financial instruments including summaries, events, and time series.
   name: Refinitiv Historical Pricing API
+  phrasing_intents:
+  - id: getInterdaySummaries
+    intent: Get daily OHLCV bars for an instrument
+    question: Can I get daily open, high, low and close bars for a stock?
+  - id: getIntradaySummaries
+    intent: Get intraday bars for an instrument
+    question: Can I get hourly or minute bars for a stock?
+  - id: getHistoricalPricingEvents
+    intent: Get tick-level trade and quote events
+    question: Can I see every trade and quote for a stock?
+  phrasing_ops: 3
   slug: refinitiv-historical-pricing-api
 - baseURL: https://selectapi.datascope.lseg.com/RestApi/v1
   baseurl_source: declared
   description: Instrument search, validation, and instrument list management operations.
   name: Refinitiv Instruments API
+  phrasing_intents:
+  - id: getInstrumentListByName
+    intent: Get an instrument list by name
+    question: How do I look up the instruments in a list by its name?
+  - id: listInstrumentLists
+    intent: List instrument lists
+    question: Which instrument lists exist in my account?
+  - id: createInstrumentList
+    intent: Create an instrument list
+    question: How do I create a new list of instruments?
+  phrasing_ops: 3
   slug: refinitiv-instruments-api
 - baseURL: https://api.refinitiv.com
   baseurl_source: declared
   description: Access to real-time and historical news headlines and stories from Reuters and other sources.
   name: Refinitiv News API
+  phrasing_intents:
+  - id: getNewsHeadlines
+    intent: Search news headlines
+    question: Can I find news headlines about a company using keyword search?
+  - id: getNewsStory
+    intent: Read a news story
+    question: How do I read the full text of a news story?
+  phrasing_ops: 2
   slug: refinitiv-news-api
 - baseURL: https://api-worldcheck.refinitiv.com/v2
   baseurl_source: declared
   description: Ongoing screening monitoring for cases that have been flagged for continuous surveillance against the World-Check database.
   name: Refinitiv Ongoing Screening API
+  phrasing_intents:
+  - id: getOngoingScreeningUpdates
+    intent: Get ongoing screening updates
+    question: Which cases have new or changed matches since my last ongoing screening check?
+  phrasing_ops: 1
   slug: refinitiv-ongoing-screening-api
 - baseURL: https://api.refinitiv.com
   baseurl_source: declared
   description: Real-time and delayed snapshot pricing data for financial instruments and pricing chains.
   name: Refinitiv Pricing API
+  phrasing_intents:
+  - id: getPricingSnapshots
+    intent: Get real-time or delayed prices for instruments
+    question: What is the latest bid, ask and volume for a stock or index?
+  - id: getPricingChains
+    intent: Get the constituents of an options or futures chain
+    question: Which options or futures make up a chain like a call or put series?
+  phrasing_ops: 2
   slug: refinitiv-pricing-api
 - baseURL: https://api.refinitiv.com
   baseurl_source: declared
   description: Instrument Pricing Analytics (IPA) service for pricing financial contracts, calculating risk measures, and running quantitative models.
   name: Refinitiv Quantitative Analytics API
+  phrasing_intents:
+  - id: calculateFinancialContracts
+    intent: Price and analyze financial contracts
+    question: How do I price a bond or swap with the quantitative analytics engine?
+  phrasing_ops: 1
   slug: refinitiv-quantitative-analytics-api
 - baseURL: https://api-eit.refinitiv.com/permid
   baseurl_source: declared
   description: Match unstructured entity records to PermID identifiers for concordance and entity resolution.
   name: Refinitiv Record Matching API
+  phrasing_intents:
+  - id: matchRecords
+    intent: Match an entity record to a PermID
+    question: How do I find the PermID for a company when I only have its name and address?
+  phrasing_ops: 1
   slug: refinitiv-record-matching-api
 - baseURL: https://api-worldcheck.refinitiv.com/v2
   baseurl_source: declared
   description: Reference data operations for retrieving profile details and resolution toolkit configurations.
   name: Refinitiv Reference API
+  phrasing_intents:
+  - id: getProfile
+    intent: Get a reference profile
+    question: What biographical and country details does World-Check hold for a matched entity?
+  phrasing_ops: 1
   slug: refinitiv-reference-api
 - baseURL: https://selectapi.datascope.lseg.com/RestApi/v1
   baseurl_source: declared
   description: Schedule management for recurring extraction jobs.
   name: Refinitiv Schedules API
+  phrasing_intents:
+  - id: listSchedules
+    intent: List data extraction schedules
+    question: Which data extraction schedules are defined in my account?
+  phrasing_ops: 1
   slug: refinitiv-schedules-api
 - baseURL: https://api-worldcheck.refinitiv.com/v2
   baseurl_source: declared
   description: Operations for retrieving and managing screening results including matched profiles and resolution workflows.
   name: Refinitiv Screening Results API
+  phrasing_intents:
+  - id: getScreeningResults
+    intent: Get screening results for a case
+    question: What profiles matched in a screening case and how strong were the matches?
+  - id: resolveResult
+    intent: Resolve a screening result match
+    question: How do I mark a screening match as a true or false positive?
+  phrasing_ops: 2
   slug: refinitiv-screening-results-api
 - baseURL: https://api.refinitiv.com
   baseurl_source: declared
   description: Discovery and search across organizations, instruments, quotes, and economic indicators.
   name: Refinitiv Search API
+  phrasing_intents:
+  - id: searchInstruments
+    intent: Search for securities and organizations
+    question: How do I find the ticker for a company like Apple?
+  phrasing_ops: 1
   slug: refinitiv-search-api
 - baseURL: https://api.refinitiv.com
   baseurl_source: declared
   description: Service discovery for streaming connections to real-time pricing and data services.
   name: Refinitiv Streaming API
+  phrasing_intents:
+  - id: getStreamingEndpoints
+    intent: Get streaming pricing endpoints
+    question: Which WebSocket endpoints can I connect to for real-time pricing data?
+  phrasing_ops: 1
   slug: refinitiv-streaming-api
 - baseURL: https://api.refinitiv.com
   baseurl_source: declared
   description: Symbol lookup and conversion between different identifier types including RIC, ISIN, CUSIP, SEDOL, and PermID.
   name: Refinitiv Symbology API
+  phrasing_intents:
+  - id: convertSymbology
+    intent: Convert financial instrument identifiers
+    question: How do I turn a ticker into a RIC or ISIN?
+  phrasing_ops: 1
   slug: refinitiv-symbology-api
 - baseURL: https://selectapi.datascope.lseg.com/RestApi/v1
   baseurl_source: declared
   description: User account information and preferences management.
   name: Refinitiv Users API
+  phrasing_intents:
+  - id: getUser
+    intent: Get a user account's details
+    question: How do I look up a user account by ID?
+  phrasing_ops: 1
   slug: refinitiv-users-api
 - baseURL: https://api.globaldatacompany.com
   baseurl_source: declared
   description: Identity and document verification submission and transaction record retrieval.
   name: Refinitiv Verification API
+  phrasing_intents:
+  - id: verifyIdentity
+    intent: Verify a person's identity
+    question: How do I check whether a customer's name and birth date match a government database?
+  - id: getTransactionRecord
+    intent: Get a past verification result
+    question: What did each data source say about a verification I ran earlier?
+  phrasing_ops: 2
   slug: refinitiv-verification-api
 - baseURL: https://api.refinitiv.com
   baseurl_source: declared
   description: OAuth 2.0 token management for obtaining and refreshing access tokens required by all other API endpoints.
   name: Refinitiv Authentication API
+  phrasing_intents:
+  - id: getToken
+    intent: Request an OAuth 2.0 access token
+    question: How do I get an access token for the Refinitiv Data Platform?
+  - id: requestToken
+    intent: Request a session token for API calls
+    question: How do I authenticate and get a session token for the RDP API?
+  phrasing_ops: 2
   slug: refinitiv-authentication-api
 artifact_total: 127
 asyncapis:
@@ -794,14 +983,14 @@ rules:
   slug: refinitiv-rules
 score:
   band: developing
-  composite: 48.2
+  composite: 48.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.02
+      contribution: 0.08
       facet: regulatory
       mean: 20.6
-      score: 20.5
+      score: 21.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -811,15 +1000,15 @@ score:
       weight: 0.1
     base: 48.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.21
+    uncapped: 48.3
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 65.0
     catalog_earned_first_party: 0.0
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.1
   facets:
     access_clarity: 31.9
     contract_governance: 31.8
@@ -827,7 +1016,7 @@ score:
     developer_ergonomics: 52.9
     discoverability: 71.4
     operational_transparency: 23.8
-  previous_composite: 48.0
+  previous_composite: 48.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -843,9 +1032,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 20.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 21.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -864,12 +1053,16 @@ skill_count: 4
 skills:
 - name: refinitiv-create-and-retrieve-case
   slug: refinitiv-create-and-retrieve-case
+  url: https://artifacts.apis.io/refinitiv/skills/refinitiv-create-and-retrieve-case.md
 - name: refinitiv-entity-search
   slug: refinitiv-entity-search
+  url: https://artifacts.apis.io/refinitiv/skills/refinitiv-entity-search.md
 - name: refinitiv-extract-data
   slug: refinitiv-extract-data
+  url: https://artifacts.apis.io/refinitiv/skills/refinitiv-extract-data.md
 - name: refinitiv-verify-identity
   slug: refinitiv-verify-identity
+  url: https://artifacts.apis.io/refinitiv/skills/refinitiv-verify-identity.md
 slug: refinitiv
 tags:
 - Financial Data

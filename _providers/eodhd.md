@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 51.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -924,7 +926,7 @@ score:
     catalog_gap: 40.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
@@ -932,7 +934,7 @@ score:
     developer_ergonomics: 81.4
     discoverability: 75.0
     operational_transparency: 26.2
-  previous_composite: 64.7
+  previous_composite: 64.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -949,8 +951,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 31.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -970,30 +972,43 @@ skill_count: 13
 skills:
 - name: eodhd-analyze
   slug: eodhd-analyze
+  url: https://artifacts.apis.io/eodhd/skills/eodhd-analyze.md
 - name: eodhd-api
   slug: eodhd-api
+  url: https://artifacts.apis.io/eodhd/skills/eodhd-api.md
 - name: company-brief
   slug: eodhd-company-brief
+  url: https://artifacts.apis.io/eodhd/skills/eodhd-company-brief.md
 - name: eodhd-compare
   slug: eodhd-compare
+  url: https://artifacts.apis.io/eodhd/skills/eodhd-compare.md
 - name: earnings-monitor
   slug: eodhd-earnings-monitor
+  url: https://artifacts.apis.io/eodhd/skills/eodhd-earnings-monitor.md
 - name: macro-dashboard
   slug: eodhd-macro-dashboard
+  url: https://artifacts.apis.io/eodhd/skills/eodhd-macro-dashboard.md
 - name: eodhd-macro
   slug: eodhd-macro
+  url: https://artifacts.apis.io/eodhd/skills/eodhd-macro.md
 - name: market-overview
   slug: eodhd-market-overview
+  url: https://artifacts.apis.io/eodhd/skills/eodhd-market-overview.md
 - name: eodhd-market
   slug: eodhd-market
+  url: https://artifacts.apis.io/eodhd/skills/eodhd-market.md
 - name: options-analyzer
   slug: eodhd-options-analyzer
+  url: https://artifacts.apis.io/eodhd/skills/eodhd-options-analyzer.md
 - name: portfolio-risk
   slug: eodhd-portfolio-risk
+  url: https://artifacts.apis.io/eodhd/skills/eodhd-portfolio-risk.md
 - name: eodhd-screen
   slug: eodhd-screen
+  url: https://artifacts.apis.io/eodhd/skills/eodhd-screen.md
 - name: stock-screener
   slug: eodhd-stock-screener
+  url: https://artifacts.apis.io/eodhd/skills/eodhd-stock-screener.md
 slug: eodhd
 tags:
 - Finance

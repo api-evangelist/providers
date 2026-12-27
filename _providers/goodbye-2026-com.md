@@ -1,12 +1,13 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   label: Paid
   onboarding: unknown
   pricing: paid
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
   try_now: false
@@ -29,7 +30,7 @@ agent_readiness:
     idempotency: false
     markdown_negotiation: na
     mcp_registry_listing: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
@@ -38,19 +39,30 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 21.1
-  scored_at: '2026-12-20'
-api_count: 0
-artifact_total: 2
+  score: 24.5
+  scored_at: '2026-12-26'
+api_count: 1
+apis:
+- description: Remote Model Context Protocol server (Streamable HTTP) that lets ChatGPT, Claude, Cursor, VS Code and other MCP clients create New Year videos and posters from a photo, browse styles, check generation
+  name: Goodbye 2026 MCP Server
+  slug: goodbye-2026-mcp-server
+artifact_total: 5
 common:
+- group: auth
+  href: https://artifacts.apis.io/goodbye-2026-com/authentication/goodbye-2026-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/goodbye-2026-com-authentication.yml
 - group: commercial
   href: https://artifacts.apis.io/goodbye-2026-com/plans/goodbye-2026-com-plans-pricing.yml
   title: ''
@@ -69,12 +81,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/goodbye-2026-com/hosts/goodbye-2026-com-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/goodbye-2026-com-hosts.yml
 - group: other
   href: https://artifacts.apis.io/goodbye-2026-com/vendors/goodbye-2026-com-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/goodbye-2026-com-vendors.yml
 - group: commercial
   title: ''
@@ -110,25 +122,30 @@ common:
   type: Documentation
   url: https://goodbye-2026.com/mcp-server
 coverage:
-  checked: '2026-12-13'
-  detail: Provider documentation is available as markdown pages but no machine‑readable OpenAPI, GraphQL, AsyncAPI or other contract was found.
+  detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
+  - status: 401
+    url: https://goodbye-2026.com/mcp
   - status: 200
-    url: https://goodbye-2026.com/mcp-server
-  reason: no-machine-readable-spec
-  state: unreadable
+    url: https://goodbye-2026.com
+  reason: partner-login
+  state: gated
 created: '2026-12-13'
-description: Goodbye 2026, Hello 2027 is an AI-powered video creation service that transforms a single photo into a short farewell video for 2026 and a welcome clip for 2027. The platform offers 26 visual styles, fireworks effects, and a countdown timer, all generated without watermarks. Users can customize the video length and style, making it suitable for personal memories, social media sharing, and marketing campaigns. The service is hosted at goodbye-2026.com and includes a remote MCP server for advanced integrations.
+description: Goodbye 2026, Hello 2027 is an AI-powered video creation service that transforms a single photo into a short farewell video for 2026 and a welcome clip for 2027. The platform offers 26 visual styles, fireworks effects, and a countdown timer, all generated without watermarks. Users can customize the video length and style, making it suitable for personal memories, social media sharing, and marketing campaigns. The service is hosted at goodbye-2026.com and publishes a remote MCP server at goodbye-2026.com/mcp, authenticated with OAuth 2.1 or an account API key, so AI assistants can create videos and posters on a user's behalf.
 image: https://goodbye-2026.com/og.jpg
 layout: provider
-modified: '2026-12-13'
+mcp_servers:
+- description: Remote MCP server at goodbye-2026.com requiring OAuth; 6 tools listed.
+  name: Goodbye 2026 MCP Server
+  slug: goodbye-2026-mcp-server
+modified: '2026-12-21'
 name: Goodbye 2026, Hello 2027
 nav: Providers
 network: true
-overview: 'Goodbye 2026, Hello 2027 is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Video, Photos, and Generation.
+overview: 'Goodbye 2026, Hello 2027 is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Video, Photos, Generation, and MCP.
 
 
-  Goodbye 2026, Hello 2027''s developer surface includes support, pricing, engineering blog, documentation, and 9 more developer resources.'
+  Goodbye 2026, Hello 2027''s developer surface includes authentication, support, pricing, engineering blog, documentation, and 9 more developer resources.'
 plans:
 - name: Goodbye 2026, Hello 2027 Plans Pricing
   plan_count: 9
@@ -136,31 +153,32 @@ plans:
 random_paper: 36
 score:
   band: emerging
-  composite: 18.2
+  composite: 23.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.12
+      contribution: 0.01
       facet: regulatory
       mean: 15.1
-      score: 15.9
+      score: 15.2
       weight: 0.15
-    base: 18.12
+    base: 23.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.24
+    uncapped: 23.32
   coverage:
-    artifact_dirs: 10
-    catalog_earned: 34.0
+    artifact_dirs: 11
+    catalog_earned: 49.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 81.0
+    catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 5.1
   facets:
     access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.3
-    discoverability: 46.4
+    developer_ergonomics: 27.9
+    discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -168,21 +186,27 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 18.2
   provenance:
-    mcp: unknown
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 15.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
+- kind: authentication
+  name: Goodbye 2026, Hello 2027 Authentication
+  slug: goodbye-2026-com-authentication
+  summary_line: 2 schemes
 - kind: domain-security
   name: Goodbye 2026, Hello 2027 Domain Security
   slug: goodbye-2026-com-domain-security
@@ -193,5 +217,6 @@ tags:
 - Video
 - Photos
 - Generation
+- MCP
 website: https://goodbye-2026.com
 ---

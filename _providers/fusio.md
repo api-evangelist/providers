@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 51.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 131
   human_in_the_loop: 3
@@ -1931,7 +1933,7 @@ score:
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.8
+  delta: 0.0
   facets:
     access_clarity: 6.4
     contract_governance: 35.6
@@ -1942,7 +1944,7 @@ score:
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 61.0
+  previous_composite: 58.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1959,8 +1961,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1983,12 +1985,16 @@ skill_count: 4
 skills:
 - name: fusio-events-and-webhooks
   slug: fusio-events-and-webhooks
+  url: https://artifacts.apis.io/fusio/skills/fusio-events-and-webhooks.md
 - name: fusio-onboard-a-consumer
   slug: fusio-onboard-a-consumer
+  url: https://artifacts.apis.io/fusio/skills/fusio-onboard-a-consumer.md
 - name: fusio-publish-an-operation
   slug: fusio-publish-an-operation
+  url: https://artifacts.apis.io/fusio/skills/fusio-publish-an-operation.md
 - name: fusio-restore-a-deleted-record
   slug: fusio-restore-a-deleted-record
+  url: https://artifacts.apis.io/fusio/skills/fusio-restore-a-deleted-record.md
 slug: fusio
 tags:
 - API Management

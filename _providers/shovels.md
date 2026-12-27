@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -65,31 +67,106 @@ apis:
   baseurl_source: declared
   description: The Addresses API from Shovels — 4 operation(s) for addresses.
   name: Shovels Addresses API
+  phrasing_intents:
+  - id: searchAddresses
+    intent: Find addresses with permits
+    question: Which addresses have at least one building permit?
+  - id: getAddressMetricsCurrent
+    intent: Get current metrics for an address
+    question: What are the current metrics for a specific address?
+  - id: getAddressMetricsMonthly
+    intent: Get monthly metrics for an address
+    question: What were the monthly metrics for an address over time?
+  - id: getAddressResidents
+    intent: Get residents of an address
+    question: Who lives at a given address?
+  phrasing_ops: 4
   slug: shovels-addresses-api
 - baseURL: https://api.shovels.ai/v2
   baseurl_source: declared
   description: The Contractors API from Shovels — 5 operation(s) for contractors.
   name: Shovels Contractors API
+  phrasing_intents:
+  - id: searchContractors
+    intent: Find contractors in a location
+    question: Which electricians have worked in a zip code over the past year?
+  - id: getContractorById
+    intent: Get a contractor's profile
+    question: What license and contact details does a contractor have?
+  - id: getContractorPermits
+    intent: List a contractor's permits
+    question: What permits has a contractor worked on?
+  - id: getContractorEmployees
+    intent: List a contractor's employees
+    question: Who are the employees at a contractor's company?
+  - id: getContractorMetrics
+    intent: Get a contractor's performance metrics
+    question: What are a contractor's performance metrics?
+  phrasing_ops: 5
   slug: shovels-contractors-api
 - baseURL: https://api.shovels.ai/v2
   baseurl_source: declared
   description: The Geography API from Shovels — 7 operation(s) for geography.
   name: Shovels Geography API
+  phrasing_intents:
+  - id: searchCities
+    intent: Find a city's geo ID
+    question: How do I get the geo ID for a city so I can look up its permit metrics?
+  - id: getCityById
+    intent: Get a city's location hierarchy
+    question: What is the location hierarchy for a city, like its state and metro area?
+  - id: getCityMetricsCurrent
+    intent: Get a city's current permit activity
+    question: How active are building permits in a city right now?
+  - id: searchCounties
+    intent: Find a county by name
+    question: How do I find a county's FIPS code for a permit lookup?
+  - id: searchJurisdictions
+    intent: Find a building permit jurisdiction
+    question: Which jurisdiction issues permits for a given city?
+  - id: searchStates
+    intent: Find a US state
+    question: How do I find a state's code for a permit lookup?
+  - id: searchZipcodes
+    intent: Find a US zip code
+    question: How do I find a zip code for a permit lookup?
+  phrasing_ops: 7
   slug: shovels-geography-api
 - baseURL: https://api.shovels.ai/v2
   baseurl_source: declared
   description: The Lists API from Shovels — 1 operation(s) for lists.
   name: Shovels Lists API
+  phrasing_intents:
+  - id: getTags
+    intent: List permit and contractor search tags
+    question: What permit tags can I use to filter searches?
+  phrasing_ops: 1
   slug: shovels-lists-api
 - baseURL: https://api.shovels.ai/v2
   baseurl_source: declared
   description: The Meta API from Shovels — 2 operation(s) for meta.
   name: Shovels Meta API
+  phrasing_intents:
+  - id: getMetaReleaseDate
+    intent: Get the current data release date
+    question: When was the latest Shovels data release published?
+  - id: getUsage
+    intent: Check rolling 30-day credit usage
+    question: How many credits have I used in the last 30 days?
+  phrasing_ops: 2
   slug: shovels-meta-api
 - baseURL: https://api.shovels.ai/v2
   baseurl_source: declared
   description: The Permits API from Shovels — 2 operation(s) for permits.
   name: Shovels Permits API
+  phrasing_intents:
+  - id: searchPermits
+    intent: Search building permits by location and date
+    question: How many permits were issued in a zip code last year?
+  - id: getPermitById
+    intent: Get a permit by ID
+    question: How do I look up one permit record by its ID?
+  phrasing_ops: 2
   slug: shovels-permits-api
 artifact_total: 29
 collections:
@@ -273,7 +350,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 49.48
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
@@ -301,8 +378,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

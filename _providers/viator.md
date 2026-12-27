@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: partial
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 0
@@ -63,86 +65,336 @@ apis:
   baseurl_source: contract
   description: Attraction services
   name: Viator Attraction services API
+  phrasing_intents:
+  - id: searchAttractions
+    intent: Search attractions in a destination
+    question: Which attractions are available in a destination?
+  - id: attraction
+    intent: Get details of an attraction
+    question: What are the details of a specific attraction?
+  - id: attractionReviews
+    intent: Get reviews for an attraction
+    question: What do travelers say about an attraction?
+  - id: attractionPhotos
+    intent: Get photos of an attraction
+    question: What photos are available for an attraction?
+  - id: attractionProducts
+    intent: Get products related to an attraction
+    question: What products are related to an attraction?
+  phrasing_ops: 5
   slug: viator-attraction-services-api
 - baseURL: https://api.viator.com/partner
   baseurl_source: declared
   description: The Attractions API from Viator — 2 operation(s) for attractions.
   name: Viator Attractions API
+  phrasing_intents:
+  - id: attractionsSearch
+    intent: Search attractions in a destination
+    question: What attractions are available in a destination?
+  - id: attractions
+    intent: Get an attraction and its products
+    question: What products are mapped to a specific attraction?
+  phrasing_ops: 2
   slug: viator-attractions-api
 - baseURL: https://api.viator.com/partner
   baseurl_source: declared
   description: The Auxiliary API from Viator — 6 operation(s) for auxiliary.
   name: Viator Auxiliary API
+  phrasing_intents:
+  - id: searchFreeText
+    intent: Search products, attractions and destinations
+    question: How do I find active tours or attractions by keyword?
+  - id: locationsBulk
+    intent: Look up full details for location references
+    question: How do I get the full details for a list of location references?
+  - id: exchangeRates
+    intent: Get currency exchange rates
+    question: What is the exchange rate between USD and EUR today?
+  - id: reviewsProduct
+    intent: Get reviews for a product
+    question: How do I pull the latest reviews for a product on my site?
+  - id: suppliersSearchProductCodes
+    intent: Look up suppliers for product codes
+    question: How do I find out which supplier operates each of my products?
+  - id: destinations
+    intent: List supported destinations
+    question: Which destinations does the API support for product content?
+  phrasing_ops: 6
   slug: viator-auxiliary-api
 - baseURL: https://api.viator.com/partner
   baseurl_source: declared
   description: The Availability API from Viator — 4 operation(s) for availability.
   name: Viator Availability API
+  phrasing_intents:
+  - id: availabilityCheck
+    intent: Check real-time availability and pricing for a tour
+    question: Is a tour still available for a given date and passenger mix?
+  - id: availabilitySchedules
+    intent: Get availability for all options of a product
+    question: What times and prices are available for every option of a tour?
+  - id: availabilitySchedulesBulk
+    intent: Get availability for many products at once
+    question: Can I fetch availability for a whole list of products in one call?
+  - id: availabilitySchedulesModifiedSince
+    intent: Get availability for products changed since a time
+    question: Which tours have had their availability updated since a certain time?
+  phrasing_ops: 4
   slug: viator-availability-api
 - baseURL: https://viatorapi.viator.com/service
   baseurl_source: contract
   description: Booking services
   name: Viator Booking services API
+  phrasing_intents:
+  - id: bookingAvailability
+    intent: Get the lowest-priced tour grade per day for a month
+    question: Which tour grade is cheapest for each day of a given month?
+  - id: bookingAvailabilityDates
+    intent: Get booking dates for a product
+    question: Which dates are available to book for a tour product?
+  - id: bookingAvailabilityTourgrades
+    intent: Get available tour grades for a date
+    question: Which tour grades are available for a product on a specific day?
+  - id: bookingAvailabilityTourgradesPricingmatrix
+    intent: Get a pricing matrix for a product's tour grades
+    question: What are the tour grades and prices for a product each day of a month?
+  - id: bookingCalculateprice
+    intent: Confirm the price of a booking before booking
+    question: Can I check the price of a tour before actually booking it?
+  - id: bookingHotels
+    intent: List hotel pickup locations for a product
+    question: Which hotels can I pick up at for a product?
+  - id: bookingBook
+    intent: Book a tour or activity
+    question: How do I book a tour for a customer?
+  - id: bookingStatus
+    intent: Check the status of several bookings
+    question: How do I check the status of many bookings at once?
+  phrasing_ops: 16
   slug: viator-booking-services-api
 - baseURL: https://api.viator.com/partner
   baseurl_source: declared
   description: The Bookings API from Viator — 13 operation(s) for bookings.
   name: Viator Bookings API
+  phrasing_intents:
+  - id: bookingsCartHold
+    intent: Hold prices and availability for cart items
+    question: How do I hold prices and availability for items in a partner cart before booking?
+  - id: bookingsCartBook
+    intent: Book all items in a cart
+    question: How do I book every item in a partner cart at once?
+  - id: bookingsHold
+    intent: Hold a single product's price and availability
+    question: How do I hold a product's price and availability before booking it?
+  - id: bookingsBook
+    intent: Book a single product
+    question: How do I book a single product through the API?
+  - id: bookingsStatus
+    intent: Check the status of a booking
+    question: Has my booking been confirmed yet?
+  - id: bookingsCancelReasons
+    intent: List cancellation reasons
+    question: What reasons can I give when cancelling a booking?
+  - id: bookingsCancelQuote
+    intent: Get a cancellation quote for a booking
+    question: How much will I get refunded if I cancel a booking?
+  - id: bookingsCancel
+    intent: Cancel a booking
+    question: How do I cancel a booking I made?
+  phrasing_ops: 13
   slug: viator-bookings-api
 - baseURL: https://api.viator.com/partner
   baseurl_source: declared
   description: This section lists endpoints that are no longer recommended for new or updated integrations. These endpoints remain available for existing connections only, will stop receiving new features or behavio
   name: Viator Deprecated API
+  phrasing_intents:
+  - id: availability
+    intent: Check real-time tour availability
+    question: Is a tour available for a specific date and number of passengers?
+  - id: batchAvailability
+    intent: Push future date-range availability
+    question: How do I tell Viator which future dates are available for my products?
+  - id: batchPricing
+    intent: Push bulk pricing for products
+    question: Can I send pricing for all my products at once?
+  - id: availabilityNotification2
+    intent: Notify Viator of availability changes
+    question: How do I tell Viator a tour is now available or sold out?
+  phrasing_ops: 4
   slug: viator-deprecated-api
 - baseURL: https://viatorapi.viator.com/service
   baseurl_source: contract
   description: Deprecated services
   name: Viator Deprecated services API
+  phrasing_intents:
+  - id: merchantCancellation
+    intent: Cancel a booking
+    question: How do I cancel a booking I sold through Viator?
+  phrasing_ops: 1
   slug: viator-deprecated-services-api
 - baseURL: https://viatorapi.viator.com/service
   baseurl_source: contract
   description: General services
   name: Viator General services API
+  phrasing_intents:
+  - id: healthCheck
+    intent: Check the Viator API is online
+    question: Is the Viator API up and my API key valid?
+  phrasing_ops: 1
   slug: viator-general-services-api
 - baseURL: https://api.viator.com/partner
   baseurl_source: declared
   description: The Payments API from Viator — 1 operation(s) for payments.
   name: Viator Payments API
+  phrasing_intents:
+  - id: paymentsCreateToken
+    intent: Create a payment token from card details
+    question: How do I tokenize a credit card so I can pay for a booking?
+  phrasing_ops: 1
   slug: viator-payments-api
 - baseURL: https://api.viator.com/partner
   baseurl_source: declared
   description: The Products API from Viator — 7 operation(s) for products.
   name: Viator Products API
+  phrasing_intents:
+  - id: productsModifiedSince
+    intent: Get products modified since a date
+    question: Which products have been changed since a given time?
+  - id: productsBulk
+    intent: Get full details for several products
+    question: How do I get full details for a batch of product codes?
+  - id: products
+    intent: Get full details for one product
+    question: What are the full details of a single product?
+  - id: productsTags
+    intent: Get all product tags
+    question: What tags are available for products?
+  - id: productsBookingQuestions
+    intent: List all preset booking questions
+    question: What preset booking questions does Viator make available for products?
+  - id: productsSearch
+    intent: Search products
+    question: How do I search products by filtering and sorting?
+  - id: productsRecommendations
+    intent: Get product recommendations
+    question: How do I get similar products for a given product?
+  phrasing_ops: 7
   slug: viator-products-api
 - baseURL: https://api.viator.com/partner
   baseurl_source: declared
   description: 'This section describes all the possible services, some of which are mandatory, that reservation systems can develop to integrate with Viator. All API requests made by Viator to the reservation system '
   name: Viator Reservation system APIs API
+  phrasing_intents:
+  - id: availabilityCheck
+    intent: Check capacity and pricing for a date
+    question: How many tickets are still available for a product on a given date?
+  - id: calendar
+    intent: Get a date-range calendar of capacity and pricing
+    question: Can I pull capacity and pricing for a whole month across all ticket types?
+  - id: reserve
+    intent: Reserve inventory for a booking
+    question: How do I hold inventory and price for a customer who wants to book?
+  - id: specialOffers
+    intent: Get special offer metadata
+    question: What special offers apply to a discounted event?
+  - id: tourList
+    intent: Get a list of available tours
+    question: Which tours and tour options are available to book?
+  - id: booking
+    intent: Create a booking
+    question: How do I confirm a booking in my reservation system?
+  - id: bookingAmendment
+    intent: Amend a booking
+    question: Can I change an existing confirmed booking?
+  - id: bookingCancellation
+    intent: Cancel a booking
+    question: How do I cancel a booking that was confirmed?
+  phrasing_ops: 9
   slug: viator-reservation-system-apis-api
 - baseURL: https://viatorapi.viator.com/service
   baseurl_source: contract
   description: Support services
   name: Viator Support services API
+  phrasing_intents:
+  - id: supportCustomercare
+    intent: Get the help page URL
+    question: Where can I send customers who need help?
+  phrasing_ops: 1
   slug: viator-support-services-api
 - baseURL: https://viatorapi.viator.com/service
   baseurl_source: contract
   description: Utility services
   name: Viator Utility services API
+  phrasing_intents:
+  - id: utilSitedetails
+    intent: Get my organization's site settings
+    question: What currency and language settings does my organization use?
+  - id: utilCountrymap
+    intent: Map country codes to names and dialling prefixes
+    question: What is the international dialling prefix for a given country code?
+  - id: utilGuid
+    intent: Generate a GUID
+    question: Can I generate a new GUID for my partner account?
+  - id: utilSiteBinaryData
+    intent: Get partner logo, favicon or quick links
+    question: How do I get my partner's logo or favicon as base64?
+  phrasing_ops: 4
   slug: viator-utility-services-api
 - baseURL: https://api.viator.com/partner
   baseurl_source: declared
   description: 'This section describes the Viator built API(s) available for reservation system consumption. **Note**: For these APIs, the request is sent **to** Viator and the response is received **from** Viator.'
   name: Viator APIs
+  phrasing_intents:
+  - id: eventNotification
+    intent: Notify Viator of event availability changes
+    question: How do I tell Viator that remaining capacity changed for my tour options?
+  - id: specialOffersNotification
+    intent: Notify Viator of new or updated special offers
+    question: How do I sync new special offers to Viator for a date range?
+  phrasing_ops: 2
   slug: viator-viator-apis-api
 - baseURL: https://viatorapi.viator.com/service
   baseurl_source: declared
   description: Product services
   name: Viator Product services API
+  phrasing_intents:
+  - id: searchProducts
+    intent: Search products by destination or attraction
+    question: How do I find tours operating in a specific destination?
+  - id: searchProductsCodes
+    intent: Look up products by their codes
+    question: Can I fetch several products by their codes for a shopping cart?
+  - id: searchFreetext
+    intent: Free text search across products and destinations
+    question: How do I search all products, destinations and recommendations by keyword?
+  - id: product
+    intent: Get full details for one product
+    question: What age bands, languages and pickup options does a specific tour offer?
+  - id: productReviews
+    intent: Get reviews for a product
+    question: What do travelers say about a particular product?
+  - id: productPhotos
+    intent: Get photos of a product
+    question: Where can I see pictures of a tour?
+  - id: availableProducts
+    intent: Check product availability for a date range
+    question: Is a tour available for a given number of adults on a specific date?
+  phrasing_ops: 7
   slug: viator-product-services-api
 - baseURL: https://viatorapi.viator.com/service
   baseurl_source: declared
   description: Taxonomy services
   name: Viator Taxonomy services API
+  phrasing_intents:
+  - id: taxonomyDestinations
+    intent: List destinations for navigation
+    question: How do I get a flat list of all Viator destinations with parent IDs?
+  - id: taxonomyCategories
+    intent: List product categories for a destination
+    question: What product categories and subcategories are available for a destination?
+  - id: taxonomyAttractions
+    intent: Find attractions by destination
+    question: How do I find the Eiffel Tower or Empire State Building by ID?
+  phrasing_ops: 3
   slug: viator-taxonomy-services-api
 artifact_total: 96
 asyncapis:
@@ -627,14 +879,14 @@ rules:
   slug: viator-rules
 score:
   band: developing
-  composite: 51.2
+  composite: 51.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.71
+      contribution: 0.79
       facet: regulatory
       mean: 15.1
-      score: 19.8
+      score: 20.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -644,7 +896,7 @@ score:
       weight: 0.1
     base: 51.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.25
+    uncapped: 51.34
   coverage:
     artifact_dirs: 39
     catalog_earned: 65.8
@@ -652,7 +904,7 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.0
+  delta: 0.1
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
@@ -673,7 +925,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.2
+  previous_composite: 51.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -689,9 +941,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 20.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -710,14 +962,19 @@ skill_count: 5
 skills:
 - name: amend-cancel-and-reconcile-viator-bookings
   slug: viator-amend-cancel-and-reconcile
+  url: https://artifacts.apis.io/viator/skills/viator-amend-cancel-and-reconcile.md
 - name: book-a-multi-item-viator-cart-and-tokenise-payment
   slug: viator-cart-booking-and-payment
+  url: https://artifacts.apis.io/viator/skills/viator-cart-booking-and-payment.md
 - name: ingest-and-maintain-the-viator-product-catalogue
   slug: viator-ingest-product-catalogue
+  url: https://artifacts.apis.io/viator/skills/viator-ingest-product-catalogue.md
 - name: implement-viator-reservation-system-connectivity-supplier-side
   slug: viator-reservation-system-connectivity
+  url: https://artifacts.apis.io/viator/skills/viator-reservation-system-connectivity.md
 - name: search-check-availability-and-complete-a-viator-booking
   slug: viator-search-and-book
+  url: https://artifacts.apis.io/viator/skills/viator-search-and-book.md
 slug: viator
 tags:
 - Travel

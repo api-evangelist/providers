@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -65,21 +67,65 @@ apis:
   baseurl_source: declared
   description: Device data storage and retrieval
   name: Cesanta Data API
+  phrasing_intents:
+  - id: getDeviceData
+    intent: Get saved data for one device
+    question: How do I read the saved data from a single device?
+  - id: getAllDevicesData
+    intent: Get saved data from all devices
+    question: How do I fetch saved data from every device on my account?
+  phrasing_ops: 2
   slug: cesanta-data-api
 - baseURL: https://dash.mongoose-os.com/api/v2
   baseurl_source: declared
   description: Device registration, updates, RPC, and OTA
   name: Cesanta Devices API
+  phrasing_intents:
+  - id: listDevices
+    intent: List registered devices
+    question: Which devices are registered to my account?
+  - id: registerDevice
+    intent: Register a new device
+    question: How do I register a brand-new device with mDash?
+  - id: updateDevice
+    intent: Rename or share a device
+    question: Can I rename a device or share it with other users?
+  - id: deleteDevice
+    intent: Delete a device
+    question: How do I remove a device from my account?
+  - id: callDeviceRpc
+    intent: Call an RPC function on a device
+    question: Can I call a GPIO function on a device remotely?
+  - id: deviceOta
+    intent: Perform an over-the-air firmware update
+    question: How do I push a firmware update to a device over the air?
+  phrasing_ops: 6
   slug: cesanta-devices-api
 - baseURL: https://dash.mongoose-os.com/api/v2
   baseurl_source: declared
   description: API key management
   name: Cesanta Keys API
+  phrasing_intents:
+  - id: listKeys
+    intent: List API keys
+    question: Which API keys have been issued for my account?
+  - id: createKey
+    intent: Create an API key
+    question: How do I generate a new API key for my account?
+  - id: deleteKey
+    intent: Delete an API key
+    question: How do I revoke an API key I no longer use?
+  phrasing_ops: 3
   slug: cesanta-keys-api
 - baseURL: https://dash.mongoose-os.com/api/v2
   baseurl_source: declared
   description: Notification logs
   name: Cesanta Logs API
+  phrasing_intents:
+  - id: getLogs
+    intent: Get stored notification logs
+    question: How do I read the notification logs stored in mDash?
+  phrasing_ops: 1
   slug: cesanta-logs-api
 artifact_total: 16
 collections:
@@ -320,7 +366,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 76.6
     contract_governance: 18.2
@@ -328,7 +374,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 4.8
-  previous_composite: 50.9
+  previous_composite: 51.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -345,8 +391,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -365,6 +411,7 @@ skill_count: 1
 skills:
 - name: Manage mDash IoT devices
   slug: cesanta-manage-devices
+  url: https://artifacts.apis.io/cesanta/skills/cesanta-manage-devices.md
 slug: cesanta
 tags:
 - Company

@@ -1,0 +1,227 @@
+---
+access_model:
+  confidence: medium
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - rate-limits
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
+    mcp_server: documented
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    per_operation_cost_declared: na
+    protected_resource_metadata: false
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 7.2
+  scored_at: '2026-12-26'
+api_count: 1
+apis:
+- description: 'Public, read-only remote MCP server (Streamable HTTP, no authentication) that returns the Iron/Out UX Score and the five Web Vitals (TTFB, FCP, LCP, INP, CLS) for one website, or compares two to five '
+  name: Iron/Out UX Score Benchmark MCP Server
+  slug: ux-score-benchmark-mcp
+artifact_total: 6
+common:
+- group: operate
+  href: https://artifacts.apis.io/iron-out-io/rate-limits/iron-out-io-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/iron-out-io-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/iron-out-io/plans/iron-out-io-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/iron-out-io-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/iron-out-io/conventions/iron-out-io-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/iron-out-io-conventions.yml
+- group: agent
+  href: https://artifacts.apis.io/iron-out-io/llms/iron-out-io-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/iron-out-io-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/iron-out-io/mcp/iron-out-io-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/iron-out-io-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/iron-out-io/hosts/iron-out-io-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/iron-out-io-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/iron-out-io/integrations/iron-out-io-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/iron-out-io-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/iron-out-io/vendors/iron-out-io-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/iron-out-io-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/iron-out-io/security/iron-out-io-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/iron-out-io-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://iron-out.io/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.iron-out.io/guides/
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.iron-out.io/blog/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.iron-out.io/privacy-policy/
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.iron-out.io/request/contact/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.iron-out.io/services/
+- group: company
+  title: ''
+  type: LinkedIn
+  url: https://www.linkedin.com/company/ironout/
+- group: company
+  title: ''
+  type: Twitter
+  url: https://twitter.com/iron_out_
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://www.iron-out.io/privacy-policy/
+created: '2026-12-25'
+description: Iron/Out is a specialist web performance consultancy based in Amersfoort, Netherlands, helping e-commerce and media companies improve Web Vitals, UX Score and conversion through real-user monitoring, performance audits and implementation sprints. Its free UX Score Benchmark scores any website from Chrome UX Report (CrUX) field data, and is exposed to AI agents through WebMCP in Chrome and a public, read-only, no-sign-up remote MCP server (io.iron-out/ux-benchmark) offering run_ux_benchmark and compare_sites.
+image: https://www.iron-out.io/homepage-hero-illustration.png
+layout: provider
+mcp_servers:
+- description: Remote MCP server at www.iron-out.io over streamable HTTP; 2 tools listed.
+  name: Iron/Out MCP Server
+  slug: iron-out-ux-score
+- description: ''
+  name: MCP Registry listing (io.iron-out/ux-benchmark)
+  slug: mcp-registry-listing-io-iron-out-ux-benchmark
+modified: '2026-12-25'
+name: Iron/Out
+nav: Providers
+network: true
+overview: 'Iron/Out is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Web Performance, Core Web Vitals, Real User Monitoring, and MCP.
+
+
+  Iron/Out''s developer surface includes documentation, engineering blog, support, pricing, and 14 more developer resources.'
+plans:
+- name: Iron/Out Plans Pricing
+  plan_count: 4
+  slug: iron-out-io-plans-pricing
+random_paper: 10
+rate_limits:
+- limit_count: 1
+  name: Iron/Out Rate Limits
+  slug: iron-out-io-rate-limits
+score:
+  band: emerging
+  composite: 20.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.83
+      facet: regulatory
+      mean: 15.1
+      score: 9.6
+      weight: 0.15
+    base: 21.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.93
+  coverage:
+    artifact_dirs: 11
+    catalog_earned: 57.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 58.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 42.6
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 16.3
+    discoverability: 75.0
+    operational_transparency: 19.0
+  provenance:
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 9.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Iron/Out Domain Security
+  slug: iron-out-io-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+slug: iron-out-io
+tags:
+- Company
+- Web Performance
+- Core Web Vitals
+- Real User Monitoring
+- MCP
+- User Experience
+- Consulting
+website: https://iron-out.io/
+---

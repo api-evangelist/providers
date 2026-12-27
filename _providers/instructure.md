@@ -26,7 +26,7 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -40,16 +40,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-12-20'
+  score: 33.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -129,7 +131,7 @@ apis:
   description: The Security API from Instructure — 2 operation(s) for security.
   name: Instructure Security API
   slug: instructure-security-api
-artifact_total: 60
+artifact_total: 63
 collections:
 - collection_type: open
   name: Canvas LMS LTI ExternalTool API
@@ -168,10 +170,111 @@ collections:
   name: Canvas LMS LTI ExternalTool Security API
   slug: open-instructure-security-api
 common:
+- group: design
+  href: https://artifacts.apis.io/instructure/rules/instructure-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/instructure-rules.yml
+- group: design
+  href: https://artifacts.apis.io/instructure/rules/instructure-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/instructure-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/instructure/json-ld/instructure-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/instructure-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/instructure/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.instructure.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.instructure.com/trust-center/vulnerability-disclosure
+- group: design
+  href: https://artifacts.apis.io/instructure/errors/instructure-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/instructure-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/instructure/conformance/instructure-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/instructure-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/instructure/overlays/instructure-security-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/instructure-security-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/instructure/llms/instructure-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/instructure-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/instructure/well-known/instructure-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/instructure-security.txt
+- group: agent
+  href: https://artifacts.apis.io/instructure/well-known/instructure-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/instructure-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/instructure/hosts/instructure-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/instructure-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/instructure/integrations/instructure-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/instructure-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/instructure/vendors/instructure-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/instructure-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.instructure.com/es/soporte/terminos-sobre-soporte
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.instructure.com/support/canvas-support-faq
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.instructure.com/privacy-security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.instructure.com/news
+- group: start
+  title: ''
+  type: Login
+  url: https://www.instructure.com/Login
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.instructure.com/about/leadership
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developerdocs.instructure.com/services/ab-connect/reference/providers
 - group: other
   href: https://artifacts.apis.io/instructure/capabilities/instructure-capability-edges.yml
   title: Instructure Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/instructure-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/instructure/agentic-access/instructure-agentic-access.yml
@@ -217,16 +320,8 @@ common:
   url: https://github.com/instructure
 - group: company
   title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/instructure
-- group: company
-  title: ''
   type: Blog
   url: https://www.instructure.com/resources/blog
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://www.instructure.com/canvas/pricing
 - group: operate
   title: ''
   type: StatusPage
@@ -269,6 +364,14 @@ common:
   title: Agent Skills
   type: AgentSkills
   url: https://github.com/instructure/instructure.ai
+coverage:
+  checked: '2026-12-21'
+  detail: Developer documentation is public but no OpenAPI/GraphQL/AsyncAPI spec is accessible.
+  evidence:
+  - status: 403
+    url: https://api-gateway.instructure.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-06-13'
 description: Instructure is an EdTech company best known for Canvas LMS, a widely adopted learning management system used by thousands of educational institutions and organizations worldwide. The platform provides a comprehensive REST API and GraphQL API enabling developers to programmatically access and manage courses, enrollments, assignments, grades, discussions, and institutional data. Instructure also offers the Data Access Platform (DAP) for bulk data queries, New Quizzes API, Canvas Studio API, and support for LTI 1.3 integrations. Authentication is handled via OAuth2 with per-token dynamic rate limiting, and all API responses are returned in JSON over HTTPS.
 examples:
@@ -362,10 +465,10 @@ network: true
 overview: 'Instructure publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including ExternalTool API, Lti::AccountExternalTool API, Lti::AccountLookup API, and 12 more. Tagged areas include Enrollment, Instructure, EdTech, Education, and LMS.
 
 
-  The Instructure catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Instructure catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Instructure''s developer surface includes authentication, documentation, engineering blog, pricing, and 18 more developer resources.'
+  Instructure''s developer surface includes support, API reference, authentication, documentation, engineering blog, and 37 more developer resources.'
 plans:
 - name: Instructure Plans Pricing
   plan_count: 3
@@ -387,6 +490,18 @@ rules:
     info: 2
     warn: 3
   slug: instructure-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Instructure API Rules
+  rule_count: 63
+  severity_counts:
+    error: 57
+    hint: 0
+    info: 1
+    warn: 5
+  slug: instructure-rules
 scopes:
 - name: Instructure Scopes
   scope_count: 17
@@ -394,14 +509,14 @@ scopes:
   summary_line: 17 scopes · authorizationCode
 score:
   band: developing
-  composite: 40.1
+  composite: 51.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.85
+      contribution: 3.96
       facet: regulatory
       mean: 18.4
-      score: 37.4
+      score: 44.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -409,41 +524,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.93
+    base: 48.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.08
+    uncapped: 51.85
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 58.8
+    artifact_dirs: 35
+    catalog_earned: 60.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 56.3
+    catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.8
   facets:
-    access_clarity: 17.0
-    contract_governance: 23.5
+    access_clarity: 51.1
+    contract_governance: 31.8
     contract_quality: 59.1
-    developer_ergonomics: 29.5
-    discoverability: 73.2
+    developer_ergonomics: 36.6
+    discoverability: 87.5
     operational_transparency: 28.6
   previous_composite: 40.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 12
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 37.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 44.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -464,7 +582,15 @@ security:
 - kind: trust-center
   name: Instructure Trust Center
   slug: instructure-trust-center
-  summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, GDPR, CSA STAR
+  summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, HIPAA, FedRAMP, GDPR, CSA STAR
+skill_count: 2
+skills:
+- name: instructure-lti-dynamic-registration
+  slug: instructure-lti-dynamic-registration
+  url: https://artifacts.apis.io/instructure/skills/instructure-lti-dynamic-registration.md
+- name: instructure-manage-lti-tool-configuration
+  slug: instructure-manage-lti-tool-configuration
+  url: https://artifacts.apis.io/instructure/skills/instructure-manage-lti-tool-configuration.md
 slug: instructure
 tags:
 - Enrollment

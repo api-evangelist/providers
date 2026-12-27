@@ -1,21 +1,22 @@
 ---
 access_model:
-  confidence: low
+  confidence: high
   gated: none
   gated_source:
   - onboarding
-  label: Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: unknown
+  pricing: paid
   public: false
   source:
+  - plans
   - authentication
+  - rate-limits
   - security
-  trial: false
-  try_now: false
+  trial: true
+  try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -28,30 +29,32 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
     mcp_registry_listing: na
-    mcp_server: false
+    mcp_server: verified
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
-    protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: documented
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
+    rate_limit_signal: verified
+    ratelimit_headers_declared: full
+    reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-12-20'
+  score: 67.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -63,95 +66,148 @@ api_count: 1
 apis:
 - baseURL: https://api.citeladder.com
   baseurl_source: declared
-  description: The actions API from CiteLadder — 3 operation(s) for actions.
+  description: The CiteLadder actions endpoints of the CiteLadder REST API (v1), authenticated with a bearer API key, for reading and managing actions data in a CiteLadder AI visibility project.
   name: CiteLadder Actions API
   slug: citeladder-com-actions-api
 - baseURL: https://api.citeladder.com
   baseurl_source: declared
-  description: The ai-traffic API from CiteLadder — 3 operation(s) for ai-traffic.
+  description: The CiteLadder ai traffic endpoints of the CiteLadder REST API (v1), authenticated with a bearer API key, for reading and managing ai traffic data in a CiteLadder AI visibility project.
   name: CiteLadder AI Traffic API
   slug: citeladder-com-ai-traffic-api
 - baseURL: https://api.citeladder.com
   baseurl_source: declared
-  description: The audit-schedules API from CiteLadder — 2 operation(s) for audit-schedules.
+  description: The CiteLadder audit schedules endpoints of the CiteLadder REST API (v1), authenticated with a bearer API key, for reading and managing audit schedules data in a CiteLadder AI visibility project.
   name: CiteLadder Audit Schedules API
   slug: citeladder-com-audit-schedules-api
 - baseURL: https://api.citeladder.com
   baseurl_source: declared
-  description: The audits API from CiteLadder — 4 operation(s) for audits.
+  description: The CiteLadder audits endpoints of the CiteLadder REST API (v1), authenticated with a bearer API key, for reading and managing audits data in a CiteLadder AI visibility project.
   name: CiteLadder Audits API
   slug: citeladder-com-audits-api
 - baseURL: https://api.citeladder.com
   baseurl_source: declared
-  description: The business-map API from CiteLadder — 1 operation(s) for business-map.
+  description: The CiteLadder business map endpoints of the CiteLadder REST API (v1), authenticated with a bearer API key, for reading and managing business map data in a CiteLadder AI visibility project.
   name: CiteLadder Business Map API
   slug: citeladder-com-business-map-api
 - baseURL: https://api.citeladder.com
   baseurl_source: declared
-  description: The competitor-suggestions API from CiteLadder — 2 operation(s) for competitor-suggestions.
+  description: The CiteLadder competitor suggestions endpoints of the CiteLadder REST API (v1), authenticated with a bearer API key, for reading and managing competitor suggestions data in a CiteLadder AI visibility
   name: CiteLadder Competitor Suggestions API
   slug: citeladder-com-competitor-suggestions-api
 - baseURL: https://api.citeladder.com
   baseurl_source: declared
-  description: The competitors API from CiteLadder — 2 operation(s) for competitors.
+  description: The CiteLadder competitors endpoints of the CiteLadder REST API (v1), authenticated with a bearer API key, for reading and managing competitors data in a CiteLadder AI visibility project.
   name: CiteLadder Competitors API
   slug: citeladder-com-competitors-api
 - baseURL: https://api.citeladder.com
   baseurl_source: declared
-  description: The markets API from CiteLadder — 1 operation(s) for markets.
+  description: The CiteLadder markets endpoints of the CiteLadder REST API (v1), authenticated with a bearer API key, for reading and managing markets data in a CiteLadder AI visibility project.
   name: CiteLadder Markets API
   slug: citeladder-com-markets-api
 - baseURL: https://api.citeladder.com
   baseurl_source: declared
-  description: The performance API from CiteLadder — 2 operation(s) for performance.
+  description: The CiteLadder performance endpoints of the CiteLadder REST API (v1), authenticated with a bearer API key, for reading and managing performance data in a CiteLadder AI visibility project.
   name: CiteLadder Performance API
   slug: citeladder-com-performance-api
 - baseURL: https://api.citeladder.com
   baseurl_source: declared
-  description: The projects API from CiteLadder — 2 operation(s) for projects.
+  description: The CiteLadder projects endpoints of the CiteLadder REST API (v1), authenticated with a bearer API key, for reading and managing projects data in a CiteLadder AI visibility project.
   name: CiteLadder Projects API
   slug: citeladder-com-projects-api
 - baseURL: https://api.citeladder.com
   baseurl_source: declared
-  description: The prompt-sets API from CiteLadder — 8 operation(s) for prompt-sets.
+  description: The CiteLadder prompt sets endpoints of the CiteLadder REST API (v1), authenticated with a bearer API key, for reading and managing prompt sets data in a CiteLadder AI visibility project.
   name: CiteLadder Prompt Sets API
   slug: citeladder-com-prompt-sets-api
 - baseURL: https://api.citeladder.com
   baseurl_source: declared
-  description: The prompts API from CiteLadder — 2 operation(s) for prompts.
+  description: The CiteLadder prompts endpoints of the CiteLadder REST API (v1), authenticated with a bearer API key, for reading and managing prompts data in a CiteLadder AI visibility project.
   name: CiteLadder Prompts API
   slug: citeladder-com-prompts-api
 - baseURL: https://api.citeladder.com
   baseurl_source: declared
-  description: The search-intelligence API from CiteLadder — 2 operation(s) for search-intelligence.
+  description: The CiteLadder search intelligence endpoints of the CiteLadder REST API (v1), authenticated with a bearer API key, for reading and managing search intelligence data in a CiteLadder AI visibility proje
   name: CiteLadder Search Intelligence API
   slug: citeladder-com-search-intelligence-api
 - baseURL: https://api.citeladder.com
   baseurl_source: declared
-  description: The site-crawls API from CiteLadder — 2 operation(s) for site-crawls.
+  description: The CiteLadder site crawls endpoints of the CiteLadder REST API (v1), authenticated with a bearer API key, for reading and managing site crawls data in a CiteLadder AI visibility project.
   name: CiteLadder Site Crawls API
   slug: citeladder-com-site-crawls-api
 - baseURL: https://api.citeladder.com
   baseurl_source: declared
-  description: The site-health API from CiteLadder — 1 operation(s) for site-health.
+  description: The CiteLadder site health endpoints of the CiteLadder REST API (v1), authenticated with a bearer API key, for reading and managing site health data in a CiteLadder AI visibility project.
   name: CiteLadder Site Health API
   slug: citeladder-com-site-health-api
 - baseURL: https://api.citeladder.com
   baseurl_source: declared
-  description: The topics API from CiteLadder — 2 operation(s) for topics.
+  description: The CiteLadder topics endpoints of the CiteLadder REST API (v1), authenticated with a bearer API key, for reading and managing topics data in a CiteLadder AI visibility project.
   name: CiteLadder Topics API
   slug: citeladder-com-topics-api
 - baseURL: https://api.citeladder.com
   baseurl_source: declared
-  description: The visibility API from CiteLadder — 9 operation(s) for visibility.
+  description: The CiteLadder visibility endpoints of the CiteLadder REST API (v1), authenticated with a bearer API key, for reading and managing visibility data in a CiteLadder AI visibility project.
   name: CiteLadder Visibility API
   slug: citeladder-com-visibility-api
-artifact_total: 57
+- baseURL: https://api.citeladder.com
+  baseurl_source: declared
+  description: The CiteLadder rank tracking endpoints of the CiteLadder REST API (v1), authenticated with a bearer API key, for reading and managing rank tracking data in a CiteLadder AI visibility project.
+  name: CiteLadder Rank Tracking API
+  slug: citeladder-com-rank-tracking-api
+- baseURL: https://api.citeladder.com
+  baseurl_source: declared
+  description: The CiteLadder urls endpoints of the CiteLadder REST API (v1), authenticated with a bearer API key, for reading and managing urls data in a CiteLadder AI visibility project.
+  name: CiteLadder URLs API
+  slug: citeladder-com-urls-api
+- description: 'The official CiteLadder remote MCP server (streamable HTTP), listed in the official MCP registry as com.citeladder/citeladder. It gives AI clients read-only tools over CiteLadder projects, visibility '
+  name: CiteLadder MCP Server
+  slug: citeladder-com-mcp
+artifact_total: 65
 common:
+- group: operate
+  href: https://artifacts.apis.io/citeladder-com/rate-limits/citeladder-com-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/citeladder-com-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/citeladder-com/plans/citeladder-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/citeladder-com-plans-pricing.yml
+- group: auth
+  href: https://artifacts.apis.io/citeladder-com/security/citeladder-com-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/citeladder-com-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/citeladder-com/errors/citeladder-com-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/citeladder-com-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/citeladder-com/errors/citeladder-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/citeladder-com-problem-types.yml
+- group: auth
+  href: https://artifacts.apis.io/citeladder-com/well-known/citeladder-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/citeladder-com-security.txt
+- group: build
+  href: https://artifacts.apis.io/citeladder-com/integrations/citeladder-com-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/citeladder-com-integration-edges.yml
+- group: auth
+  href: https://artifacts.apis.io/citeladder-com/security/citeladder-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/citeladder-com-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/citeladder-com/capabilities/citeladder-com-capability-edges.yml
   title: CiteLadder Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/citeladder-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/citeladder-com/agentic-access/citeladder-com-agentic-access.yml
@@ -216,12 +272,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/citeladder-com/hosts/citeladder-com-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/citeladder-com-hosts.yml
 - group: other
   href: https://artifacts.apis.io/citeladder-com/vendors/citeladder-com-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/citeladder-com-vendors.yml
 - group: start
   title: ''
@@ -238,7 +294,7 @@ common:
 - group: start
   title: ''
   type: DeveloperPortal
-  url: https://api.citeladder.com</code
+  url: https://docs.citeladder.com/
 - group: docs
   title: ''
   type: APIReference
@@ -404,6 +460,9 @@ json_schemas:
 - name: Topic
   property_count: 9
   slug: citeladder-com-topic
+- name: UrlActions
+  property_count: 5
+  slug: citeladder-com-url-actions
 - name: VisibilityAdsResponse
   property_count: 13
   slug: citeladder-com-visibility-ads-response
@@ -416,41 +475,53 @@ jsonld:
   property_count: 512
   slug: citeladder-com-context
 layout: provider
-modified: '2026-11-03'
+mcp_servers:
+- description: Remote MCP server at api.citeladder.com requiring OAuth; 44 tools listed.
+  name: CiteLadder MCP Server
+  slug: citeladder-mcp-server
+modified: '2026-12-19'
 name: CiteLadder
 nav: Providers
 network: true
-overview: 'CiteLadder publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Actions API, AI Traffic API, Audit Schedules API, and 14 more. Tagged areas include Artificial Intelligence, Visibility, Search, Citations, and Analytics.
+overview: 'CiteLadder publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Actions API, AI Traffic API, Audit Schedules API, and 17 more. Tagged areas include Artificial Intelligence, Visibility, Search, Citations, and Analytics.
 
 
   The CiteLadder catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CiteLadder''s developer surface includes changelog, authentication, getting-started guide, API reference, documentation, pricing, engineering blog, and 26 more developer resources.'
+  CiteLadder''s developer surface includes changelog, authentication, getting-started guide, API reference, documentation, pricing, engineering blog, and 34 more developer resources.'
+plans:
+- name: CiteLadder Plans Pricing
+  plan_count: 3
+  slug: citeladder-com-plans-pricing
 random_paper: 5
+rate_limits:
+- limit_count: 2
+  name: CiteLadder Rate Limits
+  slug: citeladder-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 78
+  effective_rule_count: 98
   extends:
   - spectral:oas
   name: CiteLadder API Rules
-  rule_count: 37
+  rule_count: 57
   severity_counts:
-    error: 31
+    error: 49
     hint: 0
     info: 1
-    warn: 5
+    warn: 7
   slug: citeladder-com-rules
 score:
-  band: developing
-  composite: 47.5
+  band: strong
+  composite: 61.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.66
+      contribution: 2.21
       facet: regulatory
       mean: 15.1
-      score: 19.5
+      score: 29.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -458,31 +529,31 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.51
+    base: 59.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.47
+    uncapped: 61.39
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 62.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 52.3
+    artifact_dirs: 32
+    catalog_earned: 82.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 9.3
   facets:
-    access_clarity: 51.1
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 64.7
+    contract_quality: 74.2
     developer_ergonomics: 46.5
-    discoverability: 73.2
-    operational_transparency: 14.3
+    discoverability: 85.0
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.1
+  previous_composite: 52.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -490,17 +561,17 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 17
-    mcp: derived
+      total: 19
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 29.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -513,6 +584,10 @@ security:
   name: CiteLadder Domain Security
   slug: citeladder-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: CiteLadder Vulnerability Disclosure
+  slug: citeladder-com-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: citeladder-com
 tags:
 - Artificial Intelligence

@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,20 +48,15 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
 - group: other
   href: https://artifacts.apis.io/microbiotix7dab/hosts/microbiotix7dab-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/microbiotix7dab-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/microbiotix7dab/vendors/microbiotix7dab-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/microbiotix7dab-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/microbiotix7dab/security/microbiotix7dab-domain-security.yml
   title: ''
@@ -68,72 +65,80 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/microbiotix7dab
+  url: https://microbiotix.com
+coverage:
+  checked: '2026-12-23'
+  detail: OpenAPI spec not found at https://api.microbiotix.com/openapi.json (request timed out)
+  evidence:
+  - status: timeout
+    url: https://api.microbiotix.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-12-15'
-description: 'Microbiotix7dab is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Microbiotix, Inc. is a clinical‑stage biopharmaceutical company that discovers and develops proprietary small‑molecule drugs targeting serious infectious diseases, including multi‑drug‑resistant pathogens. Its lead therapeutic, MBX‑400, a nucleoside‑analog dual DNA polymerase/kinase inhibitor for human cytomegalovirus, has completed Phase 1 testing. The company is based in Worcester, Massachusetts and collaborates with NIH and other partners.
 layout: provider
 modified: '2026-12-15'
-name: Microbiotix7dab
+name: Microbiotix, Inc.
 nav: Providers
 network: true
-overview: Microbiotix7dab is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: Microbiotix, Inc. is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Infectious Diseases, Small Molecule Drugs, Biopharma, Clinical Stage, and Antiviral.
 random_paper: 23
 score:
   band: minimal
-  composite: 0.8
+  composite: 2.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.85
+      contribution: -1.54
       facet: regulatory
-      mean: 15.1
-      score: 2.8
+      mean: 12.1
+      score: 1.8
       weight: 0.15
-    base: 2.68
+    base: 4.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.84
+    uncapped: 2.92
   coverage:
-    artifact_dirs: 5
-    catalog_earned: 15.0
+    artifact_dirs: 8
+    catalog_earned: 25.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 2.1
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
+    discoverability: 44.6
     operational_transparency: 0.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  provenance: null
+  previous_composite: 0.8
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 2.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 1.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Microbiotix7dab Domain Security
+  name: Microbiotix, Inc. Domain Security
   slug: microbiotix7dab-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: microbiotix7dab
 tags:
-- Company
-website: https://equityzen.com/company/microbiotix7dab
+- Infectious Diseases
+- Small Molecule Drugs
+- Biopharma
+- Clinical Stage
+- Antiviral
+website: https://microbiotix.com
 ---

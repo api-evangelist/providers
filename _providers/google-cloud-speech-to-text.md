@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -66,16 +68,58 @@ apis:
   baseurl_source: declared
   description: Manage long-running operations
   name: Google Cloud Speech-To-Text Operations API
+  phrasing_intents:
+  - id: speech.operations.list
+    intent: List long-running operations
+    question: Which long-running operations have I started in Speech-to-Text?
+  - id: speech.operations.get
+    intent: Get a long-running operation
+    question: Has my long-running Speech-to-Text operation finished?
+  phrasing_ops: 2
   slug: google-cloud-speech-to-text-operations-api
 - baseURL: https://speech.googleapis.com/v1
   baseurl_source: declared
   description: Perform speech recognition on audio
   name: Google Cloud Speech-To-Text Speech API
+  phrasing_intents:
+  - id: speech.speech.recognize
+    intent: Recognize speech in a short audio file
+    question: How do I transcribe a short audio clip into text?
+  - id: speech.speech.longrunningrecognize
+    intent: Recognize speech in a long audio file
+    question: How do I transcribe a long audio file that takes minutes to process?
+  phrasing_ops: 2
   slug: google-cloud-speech-to-text-speech-api
 - baseURL: https://speech.googleapis.com
   baseurl_source: declared
   description: The Cloud Speech To Text Projects API from Google Cloud Speech-To-Text — 4 operation(s) for cloud speech to text projects.
   name: Google Cloud Speech-To-Text Cloud Speech To Text Projects API
+  phrasing_intents:
+  - id: speech.projects.locations.phraseSets.delete
+    intent: Delete a phrase set
+    question: How do I remove a custom phrase set from speech recognition?
+  - id: speech.projects.locations.phraseSets.patch
+    intent: Update a phrase set
+    question: How do I add more phrases to an existing phrase set?
+  - id: speech.projects.locations.phraseSets.get
+    intent: Get a phrase set
+    question: How do I look up a custom phrase set I saved for speech recognition?
+  - id: speech.projects.locations.phraseSets.list
+    intent: List phrase sets
+    question: Which phrase sets exist in my speech recognition project?
+  - id: speech.projects.locations.phraseSets.create
+    intent: Create a phrase set
+    question: How do I create a custom phrase set for speech recognition?
+  - id: speech.projects.locations.customClasses.patch
+    intent: Update a custom class
+    question: How do I add more items to an existing custom class?
+  - id: speech.projects.locations.customClasses.get
+    intent: Get a custom class
+    question: How do I look up a custom class I created for speech recognition?
+  - id: speech.projects.locations.customClasses.delete
+    intent: Delete a custom class
+    question: How do I remove a custom class from speech recognition?
+  phrasing_ops: 10
   slug: google-cloud-speech-to-text-projects-api
 artifact_total: 25
 collections:
@@ -419,13 +463,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 73.28
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 87.8
     catalog_earned_first_party: 24.0
     catalog_gap: 27.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
@@ -433,7 +477,7 @@ score:
     developer_ergonomics: 73.3
     discoverability: 80.4
     operational_transparency: 71.4
-  previous_composite: 73.1
+  previous_composite: 73.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -449,8 +493,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 38.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

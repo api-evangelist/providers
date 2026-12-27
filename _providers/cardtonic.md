@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: The Cardtonic Gift Card Developer API enables merchants and platforms to integrate gift card services into their websites, mobile apps, and point-of-sale systems. The API exposes a catalog of more tha
@@ -69,11 +71,57 @@ apis:
   baseurl_source: declared
   description: The Auth API from Cardtonic — 6 operation(s) for auth.
   name: Cardtonic Auth API
+  phrasing_intents:
+  - id: postAuthSignupBusiness
+    intent: Sign up a business user
+    question: How do I sign up a new business user with Cardtonic?
+  - id: patchAuthVerifyEmail
+    intent: Verify a business user's email
+    question: How do I confirm a business user's email address?
+  - id: postAuthResendVerificationEmail
+    intent: Resend a business user's email verification
+    question: Can I resend the email verification link to a business user?
+  - id: postAuthLoginBusiness
+    intent: Log in a business user
+    question: How do I log in a business user with their email and password?
+  - id: postAuthForgotPassword
+    intent: Request a password reset for a business user
+    question: How do I reset a business user's password if they forgot it?
+  - id: postAuthResetPassword
+    intent: Reset a forgotten password
+    question: How do I recover a user's account password with a one-time link?
+  phrasing_ops: 6
   slug: cardtonic-auth-api
 - baseURL: https://api.cardtonic.com/v1
   baseurl_source: declared
   description: The User API from Cardtonic — 8 operation(s) for user.
   name: Cardtonic User API
+  phrasing_intents:
+  - id: postUsersKycVerifyBvn
+    intent: Add a BVN to a user
+    question: How do I add a Bank Verification Number to a user?
+  - id: postUsersEnable2fa
+    intent: Enable two-factor authentication
+    question: How do I turn on 2FA for my account?
+  - id: postUsersGenerateKey
+    intent: Generate an API key
+    question: How do I generate an API key for my account?
+  - id: getUsersShowApiKey
+    intent: Show my API key
+    question: What is my current API key?
+  - id: postUsersDisable2fa
+    intent: Disable two-factor authentication
+    question: How do I turn off 2FA on my account?
+  - id: patchUsersChangePassword
+    intent: Change a user's password
+    question: How do I change a user's password?
+  - id: postUsersKycVerifyKyc
+    intent: Verify KYC documents
+    question: How do I verify a user's KYC documents?
+  - id: putUsersUpload
+    intent: Upload a file for a user
+    question: How do I upload a file for a user?
+  phrasing_ops: 8
   slug: cardtonic-user-api
 artifact_total: 16
 collections:
@@ -317,7 +365,7 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
@@ -333,7 +381,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 47.3
+  previous_composite: 47.6
   provenance:
     conformance: first-party
     contracts:
@@ -349,8 +397,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 35.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -369,10 +417,13 @@ skill_count: 3
 skills:
 - name: cardtonic-account-security
   slug: cardtonic-account-security
+  url: https://artifacts.apis.io/cardtonic/skills/cardtonic-account-security.md
 - name: cardtonic-api-credentials
   slug: cardtonic-api-credentials
+  url: https://artifacts.apis.io/cardtonic/skills/cardtonic-api-credentials.md
 - name: cardtonic-business-onboarding
   slug: cardtonic-business-onboarding
+  url: https://artifacts.apis.io/cardtonic/skills/cardtonic-business-onboarding.md
 slug: cardtonic
 tags:
 - Africa

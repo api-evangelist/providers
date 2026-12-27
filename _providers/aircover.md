@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 52.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Remote Model Context Protocol server over Streamable HTTP at https://api.aircover.ai/mcp. An authenticated Aircover user's agent can list and read meetings and transcripts, ask questions across indexe
@@ -465,8 +467,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -489,12 +491,16 @@ skill_count: 4
 skills:
 - name: aircover-mutual-action-plan
   slug: aircover-mutual-action-plan
+  url: https://artifacts.apis.io/aircover/skills/aircover-mutual-action-plan.md
 - name: path-to-quota
   slug: aircover-path-to-quota
+  url: https://artifacts.apis.io/aircover/skills/aircover-path-to-quota.md
 - name: pre-call-prep
   slug: aircover-pre-call-prep
+  url: https://artifacts.apis.io/aircover/skills/aircover-pre-call-prep.md
 - name: product-sentiment-tracker
   slug: aircover-product-sentiment-tracker
+  url: https://artifacts.apis.io/aircover/skills/aircover-product-sentiment-tracker.md
 slug: aircover
 tags:
 - Sales Enablement

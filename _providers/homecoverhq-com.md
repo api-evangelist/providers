@@ -239,8 +239,10 @@ skill_count: 2
 skills:
 - name: homecoverhq-com-dataset
   slug: homecoverhq-com-dataset
+  url: https://artifacts.apis.io/homecoverhq-com/skills/homecoverhq-com-dataset.md
 - name: homecoverhq-com-enquiry
   slug: homecoverhq-com-enquiry
+  url: https://artifacts.apis.io/homecoverhq-com/skills/homecoverhq-com-enquiry.md
 slug: homecoverhq-com
 tags:
 - Company

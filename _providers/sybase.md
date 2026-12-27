@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -77,36 +79,98 @@ apis:
   baseurl_source: declared
   description: Operations for managing database backup and recovery operations including scheduling and status monitoring.
   name: Sybase Backups API
+  phrasing_intents:
+  - id: listBackups
+    intent: List backup history for a server
+    question: What backups have run on my SAP ASE server?
+  - id: createBackup
+    intent: Back up a database
+    question: How do I back up a database on SAP ASE?
+  phrasing_ops: 2
   slug: sybase-backups-api
 - baseURL: https://{server}:{port}/ase/v1
   baseurl_source: declared
   description: Operations for viewing and modifying SAP ASE server configuration parameters via sp_configure equivalents.
   name: Sybase Configuration API
+  phrasing_intents:
+  - id: getConfiguration
+    intent: Get SAP ASE server configuration
+    question: What server configuration parameters are set on my SAP ASE instance?
+  - id: updateConfiguration
+    intent: Update SAP ASE server configuration
+    question: How do I change a server configuration parameter on SAP ASE?
+  phrasing_ops: 2
   slug: sybase-configuration-api
 - baseURL: https://{server}:{port}/ase/v1
   baseurl_source: declared
   description: Operations for managing databases within an SAP ASE server including creation, configuration, and status monitoring.
   name: Sybase Databases API
+  phrasing_intents:
+  - id: listDatabases
+    intent: List databases on an ASE server
+    question: Which databases exist on my SAP ASE server?
+  - id: createDatabase
+    intent: Create a database on an ASE server
+    question: How do I create a new database on an SAP ASE server?
+  - id: getDatabase
+    intent: Get details of one database
+    question: What size and space usage does a specific database have?
+  phrasing_ops: 3
   slug: sybase-databases-api
 - baseURL: https://{server}:{port}/ase/v1
   baseurl_source: declared
   description: Operations for managing database devices and disk storage resources used by SAP ASE.
   name: Sybase Devices API
+  phrasing_intents:
+  - id: listDevices
+    intent: List database devices on a server
+    question: Which database devices are configured on my ASE server?
+  phrasing_ops: 1
   slug: sybase-devices-api
 - baseURL: https://{server}:{port}/ase/v1
   baseurl_source: declared
   description: Operations for monitoring server performance metrics including cache statistics, lock activity, and resource utilization.
   name: Sybase Performance API
+  phrasing_intents:
+  - id: getPerformanceMetrics
+    intent: Get overall SAP ASE server performance metrics
+    question: How busy is my SAP ASE server right now in terms of CPU and I/O?
+  - id: getCacheMetrics
+    intent: Get SAP ASE cache performance statistics
+    question: What is the data cache hit ratio on my SAP ASE server?
+  - id: getLockMetrics
+    intent: Get SAP ASE lock activity statistics
+    question: Is my SAP ASE server suffering from lock contention or deadlocks?
+  phrasing_ops: 3
   slug: sybase-performance-api
 - baseURL: https://{server}:{port}/ase/v1
   baseurl_source: declared
   description: Operations for retrieving server information, status, and configuration details for SAP ASE instances.
   name: Sybase Servers API
+  phrasing_intents:
+  - id: listServers
+    intent: List ASE server instances
+    question: Which SAP ASE server instances can I administer through this API?
+  - id: getServer
+    intent: Get details of an ASE server
+    question: What version and status is a particular ASE server running?
+  - id: getServerStatus
+    intent: Get the status of an ASE server
+    question: Is a specific ASE server up and how many connections does it have?
+  phrasing_ops: 3
   slug: sybase-servers-api
 - baseURL: https://{server}:{port}/ase/v1
   baseurl_source: declared
   description: Operations for managing server logins and database users including role assignments and permission management.
   name: Sybase Users API
+  phrasing_intents:
+  - id: listLogins
+    intent: List server logins
+    question: Which server logins exist on my ASE instance?
+  - id: createLogin
+    intent: Create a server login
+    question: How do I create a new server login on ASE?
+  phrasing_ops: 2
   slug: sybase-users-api
 artifact_total: 65
 collections:
@@ -558,13 +622,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 45.69
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 49.8
     catalog_earned_first_party: 0.0
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
@@ -572,7 +636,7 @@ score:
     developer_ergonomics: 33.7
     discoverability: 62.5
     operational_transparency: 33.3
-  previous_composite: 45.6
+  previous_composite: 45.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -588,8 +652,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

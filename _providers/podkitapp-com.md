@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -60,18 +62,49 @@ api_count: 1
 apis:
 - description: The Admin API from podkitapp-com — 1 operation(s) for admin.
   name: podkitapp-com Admin API
+  phrasing_intents:
+  - id: postAdminKeys
+    intent: Issue a new API key
+    question: How do I generate a new API key for a user?
+  phrasing_ops: 1
   slug: podkitapp-com-admin-api
 - description: The Episodes API from podkitapp-com — 3 operation(s) for episodes.
   name: podkitapp-com Episodes API
+  phrasing_intents:
+  - id: getV1EpisodeById
+    intent: Get an episode
+    question: What are the details of a single episode?
+  - id: getV1EpisodeByIdChapters
+    intent: Get an episode's chapters
+    question: Where are the chapter markers in an episode?
+  - id: getV1EpisodeByIdTranscript
+    intent: Get an episode's transcript
+    question: Which transcript format is returned for an episode?
+  phrasing_ops: 3
   slug: podkitapp-com-episodes-api
 - description: The Podcasts API from podkitapp-com — 1 operation(s) for podcasts.
   name: podkitapp-com Podcasts API
+  phrasing_intents:
+  - id: getV1PodcastByItunesId
+    intent: Look up a podcast by iTunes ID
+    question: How do I get a podcast's episodes from its iTunes ID?
+  phrasing_ops: 1
   slug: podkitapp-com-podcasts-api
 - description: The Search API from podkitapp-com — 1 operation(s) for search.
   name: podkitapp-com Search API
+  phrasing_intents:
+  - id: getV1Search
+    intent: Search podcasts by keyword
+    question: How do I find podcasts about a given topic?
+  phrasing_ops: 1
   slug: podkitapp-com-search-api
 - description: The Usage API from podkitapp-com — 1 operation(s) for usage.
   name: podkitapp-com Usage API
+  phrasing_intents:
+  - id: getV1Usage
+    intent: Check current plan usage
+    question: How many requests have I used this month and how many remain?
+  phrasing_ops: 1
   slug: podkitapp-com-usage-api
 artifact_total: 20
 common:
@@ -310,7 +343,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 42.43
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 60.8
     catalog_earned_first_party: 8.0
     catalog_gap: 54.3
@@ -347,8 +380,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -367,6 +400,7 @@ skill_count: 1
 skills:
 - name: search-podkitapp-com
   slug: podkitapp-com-search-skill
+  url: https://artifacts.apis.io/podkitapp-com/skills/podkitapp-com-search-skill.md
 slug: podkitapp-com
 tags:
 - Podcasts

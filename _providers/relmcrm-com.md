@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 64.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: First-party hosted Model Context Protocol server (Streamable HTTP) at https://api.relmcrm.com/mcp. 41 typed tools covering every REST capability — schema discovery, search, list/get/create/update/dele
@@ -703,7 +705,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 78.7
     contract_governance: 31.8
@@ -719,7 +721,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 69.1
+  previous_composite: 68.8
   provenance:
     conformance: first-party
     contracts:
@@ -735,8 +737,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 53.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -759,12 +761,16 @@ skill_count: 4
 skills:
 - name: Create a contact and open a deal
   slug: relmcrm-com-create-contact-and-open-deal
+  url: https://artifacts.apis.io/relmcrm-com/skills/relmcrm-com-create-contact-and-open-deal.md
 - name: Import leads in batch
   slug: relmcrm-com-import-leads-in-batch
+  url: https://artifacts.apis.io/relmcrm-com/skills/relmcrm-com-import-leads-in-batch.md
 - name: Move a deal and log the activity
   slug: relmcrm-com-move-deal-and-log-activity
+  url: https://artifacts.apis.io/relmcrm-com/skills/relmcrm-com-move-deal-and-log-activity.md
 - name: Subscribe to and verify webhooks
   slug: relmcrm-com-subscribe-and-verify-webhooks
+  url: https://artifacts.apis.io/relmcrm-com/skills/relmcrm-com-subscribe-and-verify-webhooks.md
 slug: relmcrm-com
 tags:
 - CRM

@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 0
@@ -629,7 +631,7 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 10.6
     contract_governance: 22.0
@@ -637,7 +639,7 @@ score:
     developer_ergonomics: 50.6
     discoverability: 83.9
     operational_transparency: 50.0
-  previous_composite: 49.9
+  previous_composite: 50.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -654,8 +656,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 28.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -674,14 +676,19 @@ skill_count: 5
 skills:
 - name: lucca-create-and-retrieve-employee
   slug: lucca-create-and-retrieve-employee
+  url: https://artifacts.apis.io/lucca/skills/lucca-create-and-retrieve-employee.md
 - name: lucca-create-and-retrieve-employment
   slug: lucca-create-and-retrieve-employment
+  url: https://artifacts.apis.io/lucca/skills/lucca-create-and-retrieve-employment.md
 - name: lucca-create-and-test-webhook
   slug: lucca-create-and-test-webhook
+  url: https://artifacts.apis.io/lucca/skills/lucca-create-and-test-webhook.md
 - name: lucca-create-update-department
   slug: lucca-create-update-department
+  url: https://artifacts.apis.io/lucca/skills/lucca-create-update-department.md
 - name: lucca-files-upload-and-retrieve
   slug: lucca-files-upload-and-retrieve
+  url: https://artifacts.apis.io/lucca/skills/lucca-files-upload-and-retrieve.md
 slug: lucca
 tags:
 - Company

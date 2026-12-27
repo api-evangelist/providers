@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: The Butlr GraphQL API manages spatial assets and their configuration across the organization hierarchy - sites, buildings, floors, rooms, zones, hives, and sensors - plus asset tags and self-service w
@@ -310,8 +312,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -335,10 +337,13 @@ skill_count: 3
 skills:
 - name: Find available space and current busyness
   slug: butlr-find-available-space
+  url: https://artifacts.apis.io/butlr/skills/butlr-find-available-space.md
 - name: Analyze historical occupancy and traffic
   slug: butlr-occupancy-analytics
+  url: https://artifacts.apis.io/butlr/skills/butlr-occupancy-analytics.md
 - name: Check sensor and hardware health
   slug: butlr-sensor-health
+  url: https://artifacts.apis.io/butlr/skills/butlr-sensor-health.md
 slug: butlr
 tags:
 - Company

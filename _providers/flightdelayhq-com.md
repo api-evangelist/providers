@@ -192,6 +192,7 @@ skill_count: 1
 skills:
 - name: dataset
   slug: flightdelayhq-com-dataset
+  url: https://artifacts.apis.io/flightdelayhq-com/skills/flightdelayhq-com-dataset.md
 slug: flightdelayhq-com
 tags:
 - Aviation

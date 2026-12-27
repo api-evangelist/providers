@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Public GraphQL API over DSCVR's SocialFi graph. Query users (by id or username), portals (by id or slug), content (posts and comments), on-chain wallets, reactions, and unpack Frame messages. Currentl
@@ -206,7 +208,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 5.3
     contract_governance: 4.5
@@ -214,7 +216,7 @@ score:
     developer_ergonomics: 80.8
     discoverability: 73.2
     operational_transparency: 4.8
-  previous_composite: 33.6
+  previous_composite: 33.7
   provenance:
     conformance: derived
     mcp: derived
@@ -225,8 +227,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -246,10 +248,13 @@ skill_count: 3
 skills:
 - name: Inspect a DSCVR portal and its content
   slug: dscvr-inspect-portal-and-content
+  url: https://artifacts.apis.io/dscvr/skills/dscvr-inspect-portal-and-content.md
 - name: Look up a DSCVR user profile and social graph
   slug: dscvr-lookup-user-profile
+  url: https://artifacts.apis.io/dscvr/skills/dscvr-lookup-user-profile.md
 - name: Verify and decode a DSCVR Frame message
   slug: dscvr-verify-frame-message
+  url: https://artifacts.apis.io/dscvr/skills/dscvr-verify-frame-message.md
 slug: dscvr
 tags:
 - Company

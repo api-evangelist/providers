@@ -12,19 +12,19 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
@@ -39,16 +39,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-12-20'
+  score: 35.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -107,7 +109,7 @@ apis:
   description: Wi-Fi access points (APs) registered to a tenant.
   name: CommScope Holding Access Points API
   slug: commscope-holding-access-points-api
-artifact_total: 30
+artifact_total: 40
 collections:
 - collection_type: open
   name: RUCKUS One AccessPoints API
@@ -137,6 +139,75 @@ collections:
   name: RUCKUS One API
   slug: open-ruckus-one-api
 common:
+- group: design
+  href: https://artifacts.apis.io/commscope-holding/rules/commscope-holding-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/commscope-holding-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/commscope-holding/vocabulary/commscope-holding-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/commscope-holding-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/commscope-holding/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/commscope-holding/data-model/commscope-holding-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/commscope-holding-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/commscope-holding/lifecycle/commscope-holding-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/commscope-holding-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/commscope-holding/lifecycle/commscope-holding-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/commscope-holding-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/commscope-holding/conformance/commscope-holding-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/commscope-holding-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/commscope-holding/llms/commscope-holding-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/commscope-holding-llms.txt
+- group: other
+  href: https://artifacts.apis.io/commscope-holding/a2a/commscope-holding-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/commscope-holding-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/commscope-holding/well-known/commscope-holding-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/commscope-holding-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/commscope-holding/hosts/commscope-holding-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/commscope-holding-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/commscope-holding/integrations/commscope-holding-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/commscope-holding-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/commscope-holding/vendors/commscope-holding-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/commscope-holding-vendors.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://dev.ruckus.cloud/
 - group: commercial
   href: https://artifacts.apis.io/commscope-holding/plans/commscope-holding-plans-pricing.yml
   title: ''
@@ -155,7 +226,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/commscope-holding/capabilities/commscope-holding-capability-edges.yml
   title: CommScope Holding Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/commscope-holding-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/commscope-holding/agentic-access/commscope-holding-agentic-access.yml
@@ -239,6 +310,33 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/commscope-holding.png
 json_schemas:
+- name: AccessPoint
+  property_count: 4
+  slug: commscope-holding-access-point
+- name: AccessToken
+  property_count: 3
+  slug: commscope-holding-access-token
+- name: Activity
+  property_count: 4
+  slug: commscope-holding-activity
+- name: AsyncResponse
+  property_count: 1
+  slug: commscope-holding-async-response
+- name: Client
+  property_count: 6
+  slug: commscope-holding-client
+- name: MSPCustomer
+  property_count: 3
+  slug: commscope-holding-mspcustomer
+- name: Network
+  property_count: 5
+  slug: commscope-holding-network
+- name: Switch
+  property_count: 4
+  slug: commscope-holding-switch
+- name: Venue
+  property_count: 3
+  slug: commscope-holding-venue
 - name: RUCKUS One Network
   property_count: 6
   slug: ruckus-one-network
@@ -258,7 +356,7 @@ overview: 'CommScope Holding publishes 1 API contract, indexed on the [APIs.io](
   The CommScope Holding catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  CommScope Holding''s developer surface includes authentication, GitHub presence, privacy policy, engineering blog, and 16 more developer resources.'
+  CommScope Holding''s developer surface includes documentation, authentication, GitHub presence, privacy policy, engineering blog, and 29 more developer resources.'
 plans:
 - name: CommScope Holding Plans Pricing
   plan_count: 1
@@ -319,7 +417,7 @@ rules:
   slug: commscope-holding-rules
 score:
   band: thin
-  composite: 31.0
+  composite: 34.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -334,40 +432,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.54
+    base: 35.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.98
+    uncapped: 34.94
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 45.5
+    artifact_dirs: 33
+    catalog_earned: 55.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.5
+    catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 3.9
   facets:
     access_clarity: 12.8
-    contract_governance: 13.6
-    contract_quality: 56.4
-    developer_ergonomics: 27.9
+    contract_governance: 22.0
+    contract_quality: 63.0
+    developer_ergonomics: 29.7
     discoverability: 64.3
-    operational_transparency: 9.5
-  previous_composite: 30.8
+    operational_transparency: 16.7
+  previous_composite: 31.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 8
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -382,6 +483,11 @@ security:
   name: CommScope Holding Domain Security
   slug: commscope-holding-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 1
+skills:
+- name: commscope-holding-venue-create-and-list
+  slug: commscope-holding-venue-create-and-list
+  url: https://artifacts.apis.io/commscope-holding/skills/commscope-holding-venue-create-and-list.md
 slug: commscope-holding
 tags:
 - Access Points

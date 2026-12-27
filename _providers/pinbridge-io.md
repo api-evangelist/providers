@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 49.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 5
@@ -440,8 +442,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 24.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -459,14 +461,19 @@ skill_count: 5
 skills:
 - name: pinbridge-io-create-and-manage-pinterest-board
   slug: pinbridge-io-create-and-manage-pinterest-board
+  url: https://artifacts.apis.io/pinbridge-io/skills/pinbridge-io-create-and-manage-pinterest-board.md
 - name: pinbridge-io-create-and-retrieve-pin
   slug: pinbridge-io-create-and-retrieve-pin
+  url: https://artifacts.apis.io/pinbridge-io/skills/pinbridge-io-create-and-retrieve-pin.md
 - name: pinbridge-io-create-and-validate-schedule
   slug: pinbridge-io-create-and-validate-schedule
+  url: https://artifacts.apis.io/pinbridge-io/skills/pinbridge-io-create-and-validate-schedule.md
 - name: pinbridge-io-upload-image-and-retrieve
   slug: pinbridge-io-upload-image-and-retrieve
+  url: https://artifacts.apis.io/pinbridge-io/skills/pinbridge-io-upload-image-and-retrieve.md
 - name: pinbridge-io-webhook-management
   slug: pinbridge-io-webhook-management
+  url: https://artifacts.apis.io/pinbridge-io/skills/pinbridge-io-webhook-management.md
 slug: pinbridge-io
 tags:
 - Pinterest

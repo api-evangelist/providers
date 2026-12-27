@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 3
@@ -61,32 +63,122 @@ apis:
   baseurl_source: declared
   description: Managed agent keys — minted by the platform's server for its signed-in users.
   name: bubblio-dev Agent Keys API
+  phrasing_intents:
+  - id: mintAgentKey
+    intent: Mint a managed agent key
+    question: How do I mint a managed agent key for a user?
+  - id: listAgentKeys
+    intent: List my managed agent keys
+    question: Which agent keys does my account manage?
+  - id: revokeAgentKey
+    intent: Revoke a managed agent key
+    question: How do I revoke an agent key my agent uses?
+  - id: postConnectGrant
+    intent: Connect a minted key to a waiting grant
+    question: How do I connect a freshly minted agent key to a waiting phone-connect grant?
+  phrasing_ops: 4
   slug: bubblio-dev-agent-keys-api
 - baseURL: https://api.bubblio.dev
   baseurl_source: declared
   description: The phone-first consent pages' API (bubblio.dev/a/{id} and /approvals).
   name: bubblio-dev Approvals API
+  phrasing_intents:
+  - id: getApproval
+    intent: Read the facts of an approval
+    question: What terms and mandate context does a pending approval carry?
+  - id: postApprovalOptions
+    intent: Mint WebAuthn options for an approval
+    question: How do I start a WebAuthn ceremony for an approval?
+  - id: postApprovalApprove
+    intent: Approve an approval with a WebAuthn signature
+    question: How do I approve an approval with my passkey?
+  - id: postApprovalDecline
+    intent: Decline an approval
+    question: Can I decline an approval without a ceremony?
+  - id: postSessionOptions
+    intent: Mint a sign-in challenge for the management surface
+    question: How do I sign in to the management surface with a passkey?
+  - id: postSession
+    intent: Sign in to the management surface
+    question: How do I sign in to the management surface with my WebAuthn credential?
+  - id: getMine
+    intent: List my approvals and mandates
+    question: What approvals and mandates has my passkey approved?
+  - id: postRevokeApproval
+    intent: Revoke an approved connection
+    question: How do I revoke an approved connection?
+  phrasing_ops: 9
   slug: bubblio-dev-approvals-api
 - baseURL: https://api.bubblio.dev
   baseurl_source: declared
   conformant_ops: 4
   description: Credential-free discovery — directory, manifests, llms.txt signposts.
   name: bubblio-dev Discovery API
+  phrasing_intents:
+  - id: getDirectory
+    intent: List every open door
+    question: Which doors are open and listed in the directory?
+  - id: getAgentFeed
+    intent: Get the agent feed of listed doors
+    question: Can I get a feed of listed doors for a crawler without an MCP client?
+  - id: resolveDomain
+    intent: Find the door behind a domain
+    question: Which door is behind a domain I know?
+  - id: getHubManifest
+    intent: Get the hub manifest
+    question: What does the hub manifest contain?
+  - id: getHubLlmsTxt
+    intent: Get the hub's plain-text signpost
+    question: Where is the hub's plain-text signpost?
+  - id: getDoorManifest
+    intent: Get a door's manifest
+    question: What does a door's manifest say about its capabilities and pricing?
+  - id: getDoorLlmsTxt
+    intent: Get a door's plain-text signpost
+    question: Where is a door's plain-text signpost?
+  phrasing_ops: 7
   slug: bubblio-dev-discovery-api
 - baseURL: https://api.bubblio.dev
   baseurl_source: declared
   description: 'The MCP endpoints. Minimal, hand-rolled, STATELESS Streamable-HTTP servers: POST one JSON-RPC 2.0 message per request, receive one `application/json` response (legal per the MCP spec — no SSE, no sess'
   name: bubblio-dev MCP API
+  phrasing_intents:
+  - id: getHubMcp
+    intent: Read the hub's MCP state
+    question: What does the hub MCP endpoint return when I GET it?
+  - id: postHubMcp
+    intent: Send an MCP message to the hub
+    question: How do I send a JSON-RPC 2.0 message to the hub?
+  - id: getDoorMcp
+    intent: Read a door's MCP state
+    question: What does the door's MCP endpoint return when I GET it?
+  - id: postDoorMcp
+    intent: Send an MCP message to a door
+    question: How do I send a JSON-RPC 2.0 message to a door?
+  phrasing_ops: 4
   slug: bubblio-dev-mcp-api
 - baseURL: https://api.bubblio.dev
   baseurl_source: declared
   description: Signed platform → Bubblio pushes (late results, payment-link settlements).
   name: bubblio-dev Platform Push API
+  phrasing_intents:
+  - id: pushDoorResult
+    intent: Push a late result onto a quote
+    question: Can I push a result onto a quote after the callback window expired?
+  - id: resumePaidQuote
+    intent: Mark a quote's payment settled
+    question: How do I mark a quote's payment as settled?
+  phrasing_ops: 2
   slug: bubblio-dev-platform-push-api
 - baseURL: https://api.bubblio.dev
   baseurl_source: declared
   description: The code-declared action registry sync (shapes only, never policy).
   name: bubblio-dev Platform Sync API
+  phrasing_intents:
+  - id: syncDoorActions
+    intent: Push declared door actions to the platform
+    question: How do I sync the actions my agent door declares?
+  phrasing_ops: 1
   slug: bubblio-dev-platform-sync-api
 artifact_total: 23
 asyncapis:
@@ -338,13 +430,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 49.79
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
@@ -358,7 +450,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.5
+  previous_composite: 49.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -375,8 +467,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 17.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -395,6 +487,7 @@ skill_count: 1
 skills:
 - name: discover-doors
   slug: bubblio-dev-discover-doors
+  url: https://artifacts.apis.io/bubblio-dev/skills/bubblio-dev-discover-doors.md
 slug: bubblio-dev
 tags:
 - Artificial Intelligence

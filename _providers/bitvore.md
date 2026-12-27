@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 0
@@ -64,76 +66,301 @@ apis:
   baseurl_source: declared
   description: Alerts API
   name: Bitvore Alert API
+  phrasing_intents:
+  - id: handleListAlertsUsingGET
+    intent: List municipal bond alerts
+    question: What municipal bond alerts are set up for a given issuer?
+  - id: handleSetAlertLimitUsingPOST
+    intent: Set a municipal bond alert limit
+    question: How do I cap how much a municipal bond alert can rise before triggering?
+  - id: handleAlertRecordUsingGET
+    intent: Get a municipal bond alert record
+    question: What is the full record behind one municipal bond alert?
+  - id: handleAlertResultsUsingGET
+    intent: Get municipal bond alert results
+    question: Where do I get the results of a municipal bond alert?
+  - id: handleAlertTransactionsUsingGET
+    intent: List transactions for a municipal bond alert
+    question: Which transactions triggered a particular municipal bond alert?
+  - id: handleAlertAPIVersionUsingGET
+    intent: Get the municipal bond alert API version
+    question: Which version of the muni alert API am I using?
+  phrasing_ops: 6
   slug: bitvore-alert-api-api
 - baseURL: https://api.bitvore.com/bondapi/
   baseurl_source: declared
   description: Municipal Bond API
   name: Bitvore Bond API
+  phrasing_intents:
+  - id: handleGetCusipUsingGET
+    intent: Get intelligence for a bond by CUSIP
+    question: What intelligence is available for a specific bond, like a municipal bond?
+  - id: handleStateSectorUsingGET
+    intent: Get intelligence for a state and sector
+    question: What intelligence is available for a state's education sector?
+  - id: getVersionUsingGET_4
+    intent: Get the bond intelligence API version
+    question: Which version of the deprecated bond intelligence API am I using?
+  phrasing_ops: 3
   slug: bitvore-bond-api
 - baseURL: https://api.bitvore.com/corpnews/
   baseurl_source: declared
   description: Corp News API
   name: Bitvore Corporate News API
+  phrasing_intents:
+  - id: handleCorpSimpleSearchUsingGET
+    intent: Search corporate news with a GET query
+    question: Can I search corporate news by keyword and filter by theme?
+  - id: handleCorpAdvancedSearchUsingPOST
+    intent: Run an advanced corporate news search
+    question: Can I search corporate news with a POST body and org scope?
+  phrasing_ops: 2
   slug: bitvore-corporate-news-api
 - baseURL: https://api.bitvore.com/v2/corp/
   baseurl_source: declared
   description: Export Files and Reports
   name: Bitvore Datasets API
+  phrasing_intents:
+  - id: getChangesetsUsingGET
+    intent: List corporate changesets over a date range
+    question: Which entities were added, modified or removed between two dates?
+  - id: downloadChangesetsUsingGET
+    intent: Download a changeset as CSV
+    question: Can I download changes to a dataset as a CSV file?
+  - id: getDailyDatasetsUsingGET
+    intent: Get a daily changeset file URL
+    question: Where can I download the changes made on a single day?
+  - id: getYearlyDatasetsUsingGET
+    intent: Get a yearly dataset file URL
+    question: Where is the yearly dataset file for a given year?
+  - id: getDailyDatasetsUsingGET_1
+    intent: Get a daily dataset file URL
+    question: Where can I download the daily dataset for one day?
+  phrasing_ops: 5
   slug: bitvore-datasets-api-api
 - baseURL: https://api.bitvore.com/econnews/
   baseurl_source: declared
   description: Economic News API
   name: Bitvore Economic News API
+  phrasing_intents:
+  - id: handleEconSearchUsingGET
+    intent: Search economic news for a location
+    question: What economic news has been published in a given city?
+  phrasing_ops: 1
   slug: bitvore-economic-news-api
 - baseURL: https://api.bitvore.com/entityapi/
   baseurl_source: declared
   description: Entity API
   name: Bitvore Entity API
+  phrasing_intents:
+  - id: handleOrgLookupUsingGET
+    intent: Look up an organization by name, ticker or domain
+    question: How do I find a company by its ticker symbol?
+  - id: handleGetOrgUsingGET
+    intent: Get detailed information about one company
+    question: What is the revenue and employee count of a company?
+  - id: handleOrgMatchingUsingPOST
+    intent: Match a list of company properties to known companies
+    question: Can I match several company property sets to known companies in one call?
+  - id: getVersionUsingGET
+    intent: Get the API version
+    question: Which version of the entity API is this?
+  phrasing_ops: 4
   slug: bitvore-entity-api
 - baseURL: https://api.bitvore.com/v2/corp/
   baseurl_source: declared
   description: Financial Filings, Submissions and Summaries
   name: Bitvore Filings API
+  phrasing_intents:
+  - id: downloadFilingsUsingGET_1
+    intent: Download a company's financial filings submission
+    question: How do I download the compressed file of a company's financial filings?
+  - id: downloadFilingUsingGET_1
+    intent: Download one financial filing submission
+    question: How do I download a single financial filing submission as a compressed archive?
+  - id: getFilingsUsingGET_1
+    intent: Search financial filing summaries
+    question: What financial filings has a company submitted recently?
+  - id: getFilingUsingGET
+    intent: Get one financial filing
+    question: How do I look up a single financial filing by its ID?
+  phrasing_ops: 4
   slug: bitvore-filings-api-api
 - baseURL: https://api.bitvore.com/financialfiling/
   baseurl_source: declared
   description: Financial Filings API
   name: Bitvore Financial Filings API
+  phrasing_intents:
+  - id: downloadFilingsUsingGET
+    intent: Download full financial filings
+    question: How do I download the full text of every 8-K a company filed?
+  - id: downloadFilingUsingGET
+    intent: Download one financial filing submission
+    question: How do I download the full submission files for one 10-K filing?
+  - id: getFilingsUsingGET
+    intent: List financial filing summaries
+    question: What 10-Qs has a company filed recently?
+  phrasing_ops: 3
   slug: bitvore-financial-filings-api
 - baseURL: https://api.bitvore.com/idapi/
   baseurl_source: declared
   description: Identification API
   name: Bitvore Identification API
+  phrasing_intents:
+  - id: handleDownloadMapUsingGET
+    intent: Download an identification map
+    question: How do I download the identification map for a foreign Id system?
+  - id: handleAddMappingsUsingPOST
+    intent: Add an Id mapping to a foreign system
+    question: How do I add a new mapping to an identification map?
+  - id: handleDeleteMappingsUsingDELETE
+    intent: Delete all Id mappings for a system
+    question: How do I clear every Id mapping from a foreign system?
+  - id: handleGetMappingUsingGET
+    intent: Look up one Id mapping
+    question: What Bitvore Id corresponds to a given foreign Id?
+  - id: handleModifyMappingUsingPUT
+    intent: Change an Id mapping
+    question: How do I change the Bitvore Id behind an existing foreign Id mapping?
+  - id: handleRemoveMappingUsingDELETE
+    intent: Delete one Id mapping
+    question: How do I remove a single foreign Id mapping?
+  - id: handleUploadMapUsingPOST
+    intent: Upload Id mappings to a foreign system
+    question: How do I upload a file of Id mappings for a foreign system?
+  - id: getVersionUsingGET_1
+    intent: Get the API version (deprecated)
+    question: What version of the Id API is this?
+  phrasing_ops: 8
   slug: bitvore-identification-api
 - baseURL: https://api.bitvore.com/intelapi/
   baseurl_source: declared
   description: Intelligence API
   name: Bitvore Intel API
+  phrasing_intents:
+  - id: handleNewsSearchUsingGET_2
+    intent: Search corporate and municipal intelligence
+    question: Can I pull business intelligence for a company by its Bitvore ID?
+  - id: getVersionUsingGET_3
+    intent: Get the intelligence API version
+    question: Which version of the deprecated intelligence API am I using?
+  phrasing_ops: 2
   slug: bitvore-intel-api
 - baseURL: https://api.bitvore.com/muni/api/
   baseurl_source: declared
   description: Municipal API
   name: Bitvore Muni API
+  phrasing_intents:
+  - id: searchWithCUSIPUsingGET
+    intent: Search municipal bond news by CUSIP
+    question: Can I pull news articles for a municipal bond by its CUSIP?
+  - id: searchWithWatchListUsingGET
+    intent: Search news for a watchlist of municipal bonds
+    question: Can I see news coverage for every bond on a watchlist?
+  - id: searchWithVqlUsingGET
+    intent: Search municipal bond news with VQL
+    question: Can I run a VQL query to find municipal bond news?
+  - id: getVersionUsingGET_5
+    intent: Get the municipal bond news API version
+    question: Which version of the municipal bond news API am I using?
+  phrasing_ops: 4
   slug: bitvore-muni-api-api
 - baseURL: https://api.bitvore.com/muninews/
   baseurl_source: declared
   description: Muni News API
   name: Bitvore Muni News API
+  phrasing_intents:
+  - id: handleMuniSearchUsingGET
+    intent: Search municipal bond news
+    question: Which news stories affect a municipal bond with a given CUSIP?
+  - id: handleMuniAdvancedSearchUsingPOST
+    intent: Advanced municipal news search
+    question: Can I search municipal news by keyword and return every CUSIP affected?
+  phrasing_ops: 2
   slug: bitvore-muni-news-api
 - baseURL: https://api.bitvore.com/v2/
   baseurl_source: declared
   description: Precision and Economic News
   name: Bitvore News API
+  phrasing_intents:
+  - id: handleFipsEconSearchUsingGET
+    intent: Search economic news for a FIPS code
+    question: What economic news is happening in a given county or CBSA?
+  - id: handleEconSearchUsingGET_1
+    intent: Search corporate economic news by state or city
+    question: Can I get economic news for a U.S. state from the corporate news feed?
+  - id: handleNewsSearchUsingGET
+    intent: Search corporate news by keyword
+    question: What corporate news is coming out about a company?
+  - id: handleCorpAdvancedSearchUsingPOST_1
+    intent: Advanced corporate news search
+    question: Can I run a complex corporate news search with filters?
+  - id: handleGetEnrichedRecordUsingPOST
+    intent: Get enriched news by record key (POST)
+    question: Can I fetch enriched news for a record key with a POST request?
+  - id: handleGetEnrichedRecordUsingGET
+    intent: Get enriched news by record key (GET)
+    question: Can I fetch enriched news for a record key with a GET request?
+  - id: handleNewsSearchUsingGET_1
+    intent: Get corporate news by organization ID
+    question: How do I pull all corporate news for one company by its ID?
+  - id: handlePortfolioNewsSearchUsingGET
+    intent: Get corporate news for a portfolio
+    question: What corporate news is affecting a portfolio of companies?
+  phrasing_ops: 15
   slug: bitvore-news-api-api
 - baseURL: https://api.bitvore.com/v2/corp/
   baseurl_source: declared
   description: Organization Details and Search
   name: Bitvore Organizations API
+  phrasing_intents:
+  - id: handleGetOrgUsingGET_1
+    intent: Look up an organization by alternate ID
+    question: How do I look up a company's details using its CUSIP or FIGI?
+  - id: handleOrgLookupUsingGET_1
+    intent: Search organizations by name, ticker or domain
+    question: How do I find a company by its name, ticker or website domain?
+  - id: handleOrgMatchingUsingPOST_1
+    intent: Match organizations against a list of properties
+    question: Can I match a list of company properties to organizations in one call?
+  - id: handleOrgSearchUsingPOST
+    intent: Search organizations with exact property matches
+    question: How do I find companies headquartered in a specific city or zip code?
+  - id: handleGetOrgUsingGET_2
+    intent: Get an organization's details by Bitvore ID
+    question: How do I get full details for a company using its Bitvore ID?
+  phrasing_ops: 5
   slug: bitvore-organizations-api-api
 - baseURL: https://api.bitvore.com/portfolioapi/
   baseurl_source: declared
   description: Portfolio API
   name: Bitvore Portfolio API
+  phrasing_intents:
+  - id: handleGetPortfoliosUsingGET
+    intent: List my portfolios
+    question: What portfolios do I have set up?
+  - id: handleAddPortfolioUsingPOST
+    intent: Create a portfolio
+    question: How do I create a new portfolio?
+  - id: handleGetPortfolioUsingGET
+    intent: Get a portfolio
+    question: What are the details of one portfolio?
+  - id: handleModifyPortfolioUsingPUT
+    intent: Rename or change a portfolio
+    question: How do I rename an existing portfolio?
+  - id: handleDeletePortfolioUsingDELETE
+    intent: Delete a portfolio
+    question: How do I delete a portfolio?
+  - id: handleUploadPortfolioItemsUsingPOST
+    intent: Upload portfolio items from a CSV
+    question: How do I bulk load portfolio holdings from a CSV?
+  - id: handleGetPortfolioItemsUsingGET
+    intent: List a portfolio's items
+    question: Which holdings are in a portfolio?
+  - id: handleAddPortfolioItemsUsingPOST
+    intent: Add items to a portfolio
+    question: How do I add new holdings to a portfolio?
+  phrasing_ops: 12
   slug: bitvore-portfolio-api
 - baseURL: https://api.bitvore.com/v2/
   baseurl_source: declared
@@ -144,16 +371,31 @@ apis:
   baseurl_source: declared
   description: Organization Scores
   name: Bitvore Sentiment Scores API
+  phrasing_intents:
+  - id: handleSentimentScoreQueryUsingGET_1
+    intent: Get daily sentiment scores for companies
+    question: What is the overall sentiment score for a company over a period?
+  phrasing_ops: 1
   slug: bitvore-sentiment-scores-api-api
 - baseURL: https://api.bitvore.com/sentimentscores/
   baseurl_source: declared
   description: Company Sentiment Score API
   name: Bitvore Sentiment Scores API
+  phrasing_intents:
+  - id: handleSentimentScoreQueryUsingGET
+    intent: Get a company's sentiment scores over time
+    question: What is the overall sentiment score for a company each day?
+  phrasing_ops: 1
   slug: bitvore-sentiment-scores-api
 - baseURL: https://api.bitvore.com/muni/alerts/
   baseurl_source: declared
   description: Bitvore OAuth2 Authorization Server API
   name: Bitvore O Auth2 API
+  phrasing_intents:
+  - id: issueAccessTokenUsingPOST
+    intent: Issue an access token
+    question: How do I get an access token for the Bitvore APIs?
+  phrasing_ops: 1
   slug: bitvore-oauth2-api
 artifact_total: 50
 collections:
@@ -449,7 +691,7 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 17.0
     contract_governance: 18.2
@@ -457,7 +699,7 @@ score:
     developer_ergonomics: 27.3
     discoverability: 78.6
     operational_transparency: 23.8
-  previous_composite: 37.5
+  previous_composite: 37.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -474,8 +716,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 29.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -494,14 +736,19 @@ skill_count: 5
 skills:
 - name: Authenticate against the Bitvore Cellenus API
   slug: bitvore-authenticate
+  url: https://artifacts.apis.io/bitvore/skills/bitvore-authenticate.md
 - name: Surveil a company for material business events
   slug: bitvore-corporate-news-surveillance
+  url: https://artifacts.apis.io/bitvore/skills/bitvore-corporate-news-surveillance.md
 - name: Export Cellenus datasets and reconcile with changesets
   slug: bitvore-dataset-and-changeset-export
+  url: https://artifacts.apis.io/bitvore/skills/bitvore-dataset-and-changeset-export.md
 - name: Find municipal bond news by CUSIP, location or sector
   slug: bitvore-muni-bond-news
+  url: https://artifacts.apis.io/bitvore/skills/bitvore-muni-bond-news.md
 - name: Load a portfolio into Bitvore and monitor it
   slug: bitvore-portfolio-monitoring
+  url: https://artifacts.apis.io/bitvore/skills/bitvore-portfolio-monitoring.md
 slug: bitvore
 tags:
 - Financial Data

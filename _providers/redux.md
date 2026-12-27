@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -34,21 +34,23 @@ agent_readiness:
     model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: false
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-12-20'
-api_count: 8
+  score: 13.0
+  scored_at: '2026-12-26'
+api_count: 9
 apis:
 - description: 'Core Redux library for managing application state through a predictable unidirectional data flow. The library exposes createStore, combineReducers, applyMiddleware, compose, and bindActionCreators as '
   name: Redux Core API
@@ -74,8 +76,69 @@ apis:
 - description: A selector library for Redux. Selectors are functions that compute derived data from the Redux state, allowing Redux to store the minimal possible state. Reselect creates memoized selector functions t
   name: Reselect
   slug: reselect
-artifact_total: 17
+- description: Redux API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-23); not the provider's own document.
+  name: Redux API
+  slug: redux-api
+artifact_total: 20
 common:
+- group: design
+  href: https://artifacts.apis.io/redux/rules/redux-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/redux-rules.yml
+- group: design
+  href: https://artifacts.apis.io/redux/rules/redux-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/redux-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/redux/json-ld/redux-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/redux-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/redux/data-model/redux-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/redux-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/redux/conformance/redux-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/redux-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/redux/hosts/redux-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/redux-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/redux/integrations/redux-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/redux-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/redux/vendors/redux-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/redux-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/redux/packages/redux-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/redux-packages.yml
+- group: build
+  href: https://artifacts.apis.io/redux/packages/redux-packages.yml
+  title: ''
+  type: Packages
+  url: packages/redux-packages.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://redux.js.org/toolkit/api/configureStore
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://api-docs.js.org/
 - group: commercial
   href: https://artifacts.apis.io/redux/plans/redux-plans-pricing.yml
   title: ''
@@ -173,6 +236,14 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/redux-vocabulary.yml
+coverage:
+  checked: '2026-12-23'
+  detail: Documentation pages exist but no machine‑readable OpenAPI/GraphQL/AsyncAPI spec was found.
+  evidence:
+  - status: 200
+    url: https://redux.js.org/api/api-reference
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2024-01-15'
 description: Redux is a predictable state container for JavaScript apps. It helps write applications that behave consistently, run in different environments (client, server, and native), and are easy to test. Redux provides a single immutable state tree, pure reducer functions for state transitions, and a unidirectional data flow pattern based on the Flux architecture. The Redux ecosystem includes React Redux for React bindings, Redux Toolkit for simplified development patterns, and Redux DevTools for time-travel debugging. Redux is widely used with React but can be paired with any JavaScript view library.
 finops:
@@ -188,6 +259,9 @@ json_schemas:
 - name: Redux Action
   property_count: 4
   slug: redux-action
+- name: PatchPostsPostidRequest
+  property_count: 1
+  slug: redux-patch-posts-postid-request
 - name: Redux Store
   property_count: 4
   slug: redux-store
@@ -205,13 +279,13 @@ modified: '2026-05-02'
 name: Redux
 nav: Providers
 network: true
-overview: 'Redux is listed with 8 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Flux Architecture, Frontend, JavaScript, Predictable State, and React.
+overview: 'Redux is listed with 9 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Flux Architecture, Frontend, JavaScript, Predictable State, and React.
 
 
-  The Redux catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Redux catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Redux''s developer surface includes engineering blog, Stack Overflow tag, FAQ, and 19 more developer resources.'
+  Redux''s developer surface includes getting-started guide, documentation, engineering blog, Stack Overflow tag, FAQ, and 29 more developer resources.'
 plans:
 - name: Redux Plans Pricing
   plan_count: 3
@@ -233,9 +307,21 @@ rules:
     info: 1
     warn: 4
   slug: redux-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 72
+  extends:
+  - spectral:oas
+  name: Redux API Rules
+  rule_count: 31
+  severity_counts:
+    error: 29
+    hint: 0
+    info: 1
+    warn: 1
+  slug: redux-rules
 score:
-  band: emerging
-  composite: 25.9
+  band: thin
+  composite: 31.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -245,42 +331,49 @@ score:
       score: 8.0
       weight: 0.15
     - against: base
-      contribution: 4.22
+      contribution: 3.61
       facet: open_source
       score: 65.0
       weight: 0.1
-    base: 22.79
+    base: 28.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.95
+    uncapped: 31.41
   coverage:
-    artifact_dirs: 14
-    catalog_earned: 59.8
+    artifact_dirs: 24
+    catalog_earned: 66.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.3
+    catalog_gap: 48.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 5.5
   facets:
     access_clarity: 6.4
-    contract_governance: 23.5
-    contract_quality: 17.5
-    developer_ergonomics: 23.3
+    contract_governance: 31.8
+    contract_quality: 22.9
+    developer_ergonomics: 41.9
     discoverability: 62.5
     operational_transparency: 26.2
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 25.5
-  provenance: null
+  previous_composite: 25.9
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 8.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

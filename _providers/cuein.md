@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 24.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -330,8 +332,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 21.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -355,8 +357,10 @@ skill_count: 2
 skills:
 - name: Retrieve customer conversation insights
   slug: cuein-conversation-insights
+  url: https://artifacts.apis.io/cuein/skills/cuein-conversation-insights.md
 - name: Answer a question from the knowledge base
   slug: cuein-knowledge-answer
+  url: https://artifacts.apis.io/cuein/skills/cuein-knowledge-answer.md
 slug: cuein
 tags:
 - Company

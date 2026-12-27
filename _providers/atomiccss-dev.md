@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 5.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Atomic CSS 프레임워크를 소개합니다. 설계 철학, 특징, 동작 방식을 설명합니다.
@@ -139,7 +141,7 @@ modified: '2026-11-01'
 name: Atomic CSS
 nav: Providers
 network: true
-overview: 'Atomic CSS is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include CSS, Utility First, Framework, atomic, and Open Source.
+overview: 'Atomic CSS is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include CSS, Utility-First, Framework, atomic, and Open Source.
 
 
   Atomic CSS''s developer surface includes sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 8 more developer resources.'
@@ -197,8 +199,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 0.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -217,7 +219,7 @@ security:
 slug: atomiccss-dev
 tags:
 - CSS
-- Utility First
+- Utility-First
 - Framework
 - atomic
 - Open Source

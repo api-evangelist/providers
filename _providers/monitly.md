@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: full
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 39.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -376,8 +378,8 @@ rules:
     warn: 1
   slug: monitly-rules
 score:
-  band: strong
-  composite: 59.8
+  band: exemplar
+  composite: 66.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -392,9 +394,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.3
+    base: 65.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.8
+    uncapped: 66.65
   coverage:
     artifact_dirs: 35
     catalog_earned: 89.8
@@ -402,23 +404,23 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 6.9
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 40.1
+    contract_quality: 67.5
     developer_ergonomics: 69.8
     discoverability: 91.7
     operational_transparency: 61.9
-  previous_composite: 59.9
+  previous_composite: 59.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 20.0
-      derived: 4
-      marker_coverage: 80.0
-      total: 5
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 1
     mcp: first-party
     skills: first-party
   regulatory:
@@ -427,9 +429,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -451,6 +453,7 @@ skill_count: 1
 skills:
 - name: monitly
   slug: monitly
+  url: https://artifacts.apis.io/monitly/skills/monitly.md
 slug: monitly
 tags:
 - Company

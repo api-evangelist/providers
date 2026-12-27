@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -152,7 +154,7 @@ apis:
 - description: librarysearch.cardiff.ac.uk is Cardiff's discovery layer, an Ex Libris Primo view (vid=44WHELF_CAR:CAR) sitting on the WHELF shared Alma library management system; the IT status page lists ALMA, Primo
   name: Cardiff LibrarySearch (Ex Libris Primo tenancy)
   slug: cardiff-librarysearch
-artifact_total: 58
+artifact_total: 59
 collections:
 - collection_type: open
   name: CoursesApi Assessments API
@@ -203,6 +205,61 @@ collections:
   name: CoursesApi Assessments Years API
   slug: open-cardiff-years-api
 common:
+- group: design
+  href: https://artifacts.apis.io/cardiff/rules/cardiff-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cardiff-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cardiff/rules/cardiff-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cardiff-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cardiff/json-ld/cardiff-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/cardiff-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/cardiff/vocabulary/cardiff-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/cardiff-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/cardiff/data-model/cardiff-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/cardiff-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/cardiff/conformance/cardiff-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cardiff-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/cardiff/well-known/cardiff-orca-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/cardiff-orca-security.txt
+- group: agent
+  href: https://artifacts.apis.io/cardiff/well-known/cardiff-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/cardiff-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/cardiff/hosts/cardiff-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/cardiff-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/cardiff/integrations/cardiff-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/cardiff-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/cardiff/vendors/cardiff-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/cardiff-vendors.yml
 - group: company
   title: ''
   type: Blog
@@ -279,7 +336,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/cardiff/capabilities/cardiff-capability-edges.yml
   title: Cardiff University Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/cardiff-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cardiff/agentic-access/cardiff-agentic-access.yml
@@ -347,6 +404,9 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cardiff.png
 json_schemas:
+- name: assessment
+  property_count: 11
+  slug: cardiff-assessment
 - name: Course
   property_count: 19
   slug: cardiff-course
@@ -385,7 +445,7 @@ overview: 'Cardiff University publishes 5 API contracts, indexed on the [APIs.io
   The Cardiff University catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Cardiff University''s developer surface includes engineering blog, status page, authentication, and 24 more developer resources.'
+  Cardiff University''s developer surface includes engineering blog, status page, authentication, and 35 more developer resources.'
 plans:
 - name: Cardiff University Plans Pricing
   plan_count: 2
@@ -425,33 +485,33 @@ scopes:
   summary_line: 2 scopes · implicit
 score:
   band: thin
-  composite: 31.8
+  composite: 38.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.89
+      contribution: 1.71
       facet: regulatory
       mean: 18.4
-      score: 24.3
+      score: 29.8
       weight: 0.15
-    base: 30.95
+    base: 37.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.84
+    uncapped: 38.75
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 50.3
+    artifact_dirs: 30
+    catalog_earned: 63.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 64.8
+    catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 7.0
   facets:
     access_clarity: 23.4
-    contract_governance: 9.8
-    contract_quality: 51.8
+    contract_governance: 28.0
+    contract_quality: 58.2
     developer_ergonomics: 23.3
-    discoverability: 62.5
-    operational_transparency: 9.5
+    discoverability: 73.2
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -460,24 +520,25 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 31.9
+  previous_composite: 31.8
   provenance:
     agentic_access: derived
-    conformance: first-party
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 16
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 29.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

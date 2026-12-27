@@ -18,7 +18,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-12-20'
+  score: 27.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 87
   human_in_the_loop: 2
@@ -168,25 +170,25 @@ apis:
   slug: azure-test-labs-subscriptions-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The Notification Channels API from Azure DevTest Labs — 3 operation(s) for notification channels.
+  description: The Notification Channels API from Azure DevTest Labs, for notification channels.
   name: Azure DevTest Labs Notification Channels API
   slug: azure-test-labs-notification-channels-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The Policy Sets API from Azure DevTest Labs — 1 operation(s) for policy sets.
+  description: The Policy Sets API from Azure DevTest Labs, for policy sets.
   name: Azure DevTest Labs Policy Sets API
   slug: azure-test-labs-policy-sets-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The Virtual Machines API from Azure DevTest Labs — 15 operation(s) for virtual machines.
+  description: The Virtual Machines API from Azure DevTest Labs, for virtual machines.
   name: Azure DevTest Labs Virtual Machines API
   slug: azure-test-labs-virtual-machines-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The Virtual Networks API from Azure DevTest Labs — 2 operation(s) for virtual networks.
+  description: The Virtual Networks API from Azure DevTest Labs, for virtual networks.
   name: Azure DevTest Labs Virtual Networks API
   slug: azure-test-labs-virtual-networks-api
-artifact_total: 230
+artifact_total: 234
 collections:
 - collection_type: postman
   name: DevTestLabsClient ArmTemplates API
@@ -340,6 +342,16 @@ collections:
   slug: open-azure-test-labs-virtualnetworks-api
 common:
 - group: agent
+  href: https://artifacts.apis.io/azure-test-labs/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: agent
+  href: https://artifacts.apis.io/azure-test-labs/well-known/azure-test-labs-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/azure-test-labs-well-known.yml
+- group: agent
   href: https://artifacts.apis.io/azure-test-labs/llms/azure-test-labs-llms.txt
   title: ''
   type: LLMsTxt
@@ -412,12 +424,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/azure-test-labs/hosts/azure-test-labs-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/azure-test-labs-hosts.yml
 - group: other
   href: https://artifacts.apis.io/azure-test-labs/vendors/azure-test-labs-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/azure-test-labs-vendors.yml
 - group: build
   href: https://artifacts.apis.io/azure-test-labs/packages/azure-test-labs-packages.yml
@@ -447,7 +459,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/azure-test-labs/capabilities/azure-test-labs-capability-edges.yml
   title: Azure DevTest Labs Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/azure-test-labs-capability-edges.yml
 - group: build
   title: ''
@@ -506,7 +518,7 @@ common:
   type: PrivacyPolicy
   url: https://privacy.microsoft.com/en-us/privacystatement
 created: '2024-01-01'
-description: Azure DevTest Labs enables developers to efficiently self-manage virtual machines and PaaS resources without waiting for approvals. DevTest Labs creates labs consisting of pre-configured bases or Azure Resource Manager templates for development and testing purposes.
+description: Azure DevTest Labs provides a cloud-based service that lets developers quickly create and manage isolated development and testing environments. It offers pre‑configured lab templates, custom images, and Azure Resource Manager integration, enabling teams to provision virtual machines, containers, and other resources on demand without lengthy approval processes. The platform supports cost tracking, artifact management, and seamless integration with Azure services, helping accelerate development cycles while maintaining governance and security.
 examples:
 - key_count: 0
   name: Azure DevTest Labs Applicable Schedule Example
@@ -964,7 +976,7 @@ overview: 'Azure DevTest Labs publishes 1 API contract, indexed on the [APIs.io]
   The Azure DevTest Labs catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Azure DevTest Labs'' developer surface includes pricing, changelog, authentication, developer portal, documentation, getting-started guide, engineering blog, and 29 more developer resources.'
+  Azure DevTest Labs'' developer surface includes pricing, changelog, authentication, developer portal, documentation, getting-started guide, engineering blog, and 31 more developer resources.'
 plans:
 - name: Azure DevTest Labs Plans Pricing
   plan_count: 3
@@ -993,10 +1005,10 @@ rules:
   name: Azure DevTest Labs API Rules
   rule_count: 58
   severity_counts:
-    error: 52
+    error: 51
     hint: 0
     info: 2
-    warn: 4
+    warn: 5
   slug: azure-test-labs-rules
 - authorship: generated
   effective_rule_count: 59
@@ -1017,7 +1029,7 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: strong
-  composite: 57.5
+  composite: 56.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1032,42 +1044,43 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 52.04
+    base: 51.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.49
+    uncapped: 56.89
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 37
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: -0.6
   facets:
     access_clarity: 31.9
     contract_governance: 31.8
-    contract_quality: 66.5
-    developer_ergonomics: 57.0
-    discoverability: 73.2
+    contract_quality: 61.3
+    developer_ergonomics: 58.7
+    discoverability: 76.8
     operational_transparency: 50.0
-  previous_composite: 57.3
+  previous_composite: 57.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 25
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1086,6 +1099,20 @@ security:
   name: Azure DevTest Labs Vulnerability Disclosure
   slug: azure-test-labs-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 4
+skills:
+- name: azure-test-labs-create-environment
+  slug: azure-test-labs-create-environment
+  url: https://artifacts.apis.io/azure-test-labs/skills/azure-test-labs-create-environment.md
+- name: azure-test-labs-generate-arm-template
+  slug: azure-test-labs-generate-arm-template
+  url: https://artifacts.apis.io/azure-test-labs/skills/azure-test-labs-generate-arm-template.md
+- name: azure-test-labs-notification-channels-create-and-notify
+  slug: azure-test-labs-notification-channels-create-and-notify
+  url: https://artifacts.apis.io/azure-test-labs/skills/azure-test-labs-notification-channels-create-and-notify.md
+- name: azure-test-labs-schedule-create-and-execute
+  slug: azure-test-labs-schedule-create-and-execute
+  url: https://artifacts.apis.io/azure-test-labs/skills/azure-test-labs-schedule-create-and-execute.md
 slug: azure-test-labs
 tags:
 - Microsoft Azure

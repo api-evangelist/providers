@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,39 +48,34 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: company
+  title: ''
+  type: Website
+  url: https://goclerky.com
 - group: other
   href: https://artifacts.apis.io/goclerky/hosts/goclerky-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/goclerky-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/goclerky/vendors/goclerky-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/goclerky-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/goclerky/security/goclerky-domain-security.yml
   title: ''
   type: DomainSecurity
   url: security/goclerky-domain-security.yml
-- group: company
-  title: ''
-  type: Website
-  url: https://equityzen.com/company/goclerky
 coverage:
-  checked: '2026-12-02'
-  detail: No developer portal, API documentation, or machine-readable contracts were located for Goclerky.
+  checked: '2026-12-22'
+  detail: The provider's website renders a JavaScript shell with no machine‑readable API specification.
   evidence:
-  - status: 403
-    url: https://equityzen.com/company/goclerky
-  reason: no-developer-program
-  state: none
+  - status: 200
+    url: https://goclerky.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-12-02'
-description: 'Goclerky is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: 'Goclerky is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling. No public developer portal, API documentation, or machine‑readable contracts have been located for this provider. Attempts to discover a corporate website at https://goclerky.com redirected to an unrelated betting site, and no evidence was found that the domain is owned by the company. Consequently, the identity of Goclerky remains limited to the harvested record, with no verified online presence or detailed public information about its products or services.'
 layout: provider
 modified: '2026-12-02'
 name: Goclerky
@@ -88,32 +85,32 @@ overview: Goclerky is profiled on the [APIs.io](https://apis.io/) network. Tagge
 random_paper: 24
 score:
   band: minimal
-  composite: 0.7
+  composite: 1.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.93
+      contribution: -2.1
       facet: regulatory
       mean: 15.1
-      score: 2.2
+      score: 1.1
       weight: 0.15
-    base: 2.68
+    base: 3.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.75
+    uncapped: 1.47
   coverage:
-    artifact_dirs: 5
-    catalog_earned: 15.0
+    artifact_dirs: 7
+    catalog_earned: 20.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 95.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.8
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
+    discoverability: 35.7
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -121,18 +118,16 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 0.4
+  previous_composite: 0.7
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 2.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 1.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -143,9 +138,9 @@ security:
 - kind: domain-security
   name: Goclerky Domain Security
   slug: goclerky-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS
 slug: goclerky
 tags:
 - Company
-website: https://equityzen.com/company/goclerky
+website: https://goclerky.com
 ---

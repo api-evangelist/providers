@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,38 +51,131 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.gengo.com/v2
   baseurl_source: declared
   description: Account information, stats, balance and preferred translators.
   name: Gengo Account API
+  phrasing_intents:
+  - id: getAccountStats
+    intent: Get account usage stats
+    question: How many orders has my account placed?
+  - id: getAccountMe
+    intent: Get my account details
+    question: What email is on my account?
+  - id: getAccountBalance
+    intent: Check my account balance
+    question: How many credits are left on my account?
+  - id: getPreferredTranslators
+    intent: List my preferred translators
+    question: Which translators do I have on my preferred list?
+  phrasing_ops: 4
   slug: gengo-account-api
 - baseURL: https://api.gengo.com/v2
   baseurl_source: declared
   description: Manage translation glossaries.
   name: Gengo Glossary API
+  phrasing_intents:
+  - id: getGlossaries
+    intent: List my glossaries
+    question: Which glossaries have I saved for repeated terms?
+  - id: getGlossary
+    intent: Get one glossary
+    question: How do I look up a single glossary by its ID?
+  phrasing_ops: 2
   slug: gengo-glossary-api
 - baseURL: https://api.gengo.com/v2
   baseurl_source: declared
   description: Operations on a single translation job.
   name: Gengo Job API
+  phrasing_intents:
+  - id: getJob
+    intent: Get a translation job
+    question: How do I check the status of a translation job?
+  - id: updateJob
+    intent: Approve, reject or revise a translation job
+    question: How do I accept a translator's completed translation?
+  - id: cancelJob
+    intent: Cancel a translation job
+    question: How do I cancel a translation job I no longer need?
+  - id: getJobRevisions
+    intent: List a job's revisions
+    question: What revisions have been made to a translation job?
+  - id: getJobRevision
+    intent: Get one revision of a job
+    question: How do I read a specific revision of a translation job?
+  - id: getJobFeedback
+    intent: Get feedback submitted on a job
+    question: What feedback have I given on a translation job?
+  - id: getJobComments
+    intent: Get the comment thread on a job
+    question: How do I read the comments on a translation job?
+  - id: postJobComment
+    intent: Comment on a translation job
+    question: How do I leave a comment on a translation job?
+  phrasing_ops: 8
   slug: gengo-job-api
 - baseURL: https://api.gengo.com/v2
   baseurl_source: declared
   description: Submit and manage groups of translation jobs.
   name: Gengo Jobs API
+  phrasing_intents:
+  - id: postJobs
+    intent: Submit translation jobs
+    question: How do I submit a translation job to Gengo?
+  - id: getJobs
+    intent: List translation jobs
+    question: What translation jobs have I submitted recently?
+  - id: updateJobs
+    intent: Update a group of translation jobs
+    question: How do I change the status of several translation jobs at once?
+  - id: getJobsByIds
+    intent: Get translation jobs by id
+    question: How do I fetch specific translation jobs by their ids?
+  phrasing_ops: 4
   slug: gengo-jobs-api
 - baseURL: https://api.gengo.com/v2
   baseurl_source: declared
   description: Operations on an order (a group of jobs submitted together).
   name: Gengo Order API
+  phrasing_intents:
+  - id: getOrder
+    intent: Get a translation order
+    question: What is the status of a translation order I submitted?
+  - id: cancelOrder
+    intent: Cancel a translation order
+    question: Can I cancel a translation order before the translators start?
+  - id: getOrderComments
+    intent: Read comments on a translation order
+    question: What comments have been left on a translation order?
+  - id: postOrderComment
+    intent: Comment on a translation order
+    question: Can I leave a comment on a translation order?
+  phrasing_ops: 4
   slug: gengo-order-api
 - baseURL: https://api.gengo.com/v2
   baseurl_source: declared
   description: Language pairs, supported languages, quotes and unit counts.
   name: Gengo Service API
+  phrasing_intents:
+  - id: getServiceLanguagePairs
+    intent: List supported language pairs and prices
+    question: Which language pairs can I order a translation for?
+  - id: getServiceLanguages
+    intent: List supported languages
+    question: What languages does Gengo support for translation?
+  - id: postServiceQuote
+    intent: Quote credits needed to translate text
+    question: How many credits will a given text take to translate?
+  - id: postServiceQuoteFile
+    intent: Quote credits for a file to translate
+    question: How many credits does a file translation cost?
+  - id: getServiceUnitCount
+    intent: Count units in text for a language pair
+    question: How many units are in a given text for a language pair?
+  phrasing_ops: 5
   slug: gengo-service-api
 artifact_total: 20
 asyncapis:
@@ -348,8 +443,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -368,8 +463,10 @@ skill_count: 2
 skills:
 - name: Monitor and manage Gengo translation jobs
   slug: gengo-manage-jobs
+  url: https://artifacts.apis.io/gengo/skills/gengo-manage-jobs.md
 - name: Order human translation with Gengo
   slug: gengo-order-translation
+  url: https://artifacts.apis.io/gengo/skills/gengo-order-translation.md
 slug: gengo
 tags:
 - Company

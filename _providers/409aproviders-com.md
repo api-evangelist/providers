@@ -134,6 +134,7 @@ skill_count: 1
 skills:
 - name: getting-started
   slug: 409aproviders-com-getting_started
+  url: https://artifacts.apis.io/409aproviders-com/skills/409aproviders-com-getting_started.md
 slug: 409aproviders-com
 tags:
 - Company

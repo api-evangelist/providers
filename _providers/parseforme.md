@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -53,18 +55,40 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.parseforme.com/v1
   baseurl_source: declared
   description: The webhooks API from ParseForMe — 4 operation(s) for webhooks.
   name: ParseForMe Webhooks API
+  phrasing_intents:
+  - id: V1WebhooksController_create
+    intent: Register a webhook endpoint
+    question: How do I get ParseForMe to send parsed document data to my server?
+  - id: V1WebhooksController_list
+    intent: List webhook endpoints
+    question: Which webhook endpoints are registered in my workspace?
+  - id: V1WebhooksController_remove
+    intent: Delete a webhook endpoint
+    question: How do I stop webhook deliveries to a URL?
+  - id: V1WebhooksController_rotate
+    intent: Rotate a webhook signing secret
+    question: Can I rotate a webhook's signing secret without downtime?
+  - id: V1WebhooksController_test
+    intent: Send a test event to a webhook
+    question: Can I send a test parsed document event to my webhook?
+  phrasing_ops: 5
   slug: parseforme-webhooks-api
 - baseURL: https://api.parseforme.com/v1
   baseurl_source: declared
   description: The Document Types API from ParseForMe — 1 operation(s) for document types.
   name: ParseForMe Document Types API
+  phrasing_intents:
+  - id: V1CatalogController_documentTypes
+    intent: List document types and their fields
+    question: Which document types can I extract fields from?
+  phrasing_ops: 1
   slug: parseforme-document-types-api
 - baseURL: https://api.parseforme.com/v1
   baseurl_source: declared
@@ -75,11 +99,21 @@ apis:
   baseurl_source: declared
   description: The Me API from ParseForMe — 1 operation(s) for me.
   name: ParseForMe Me API
+  phrasing_intents:
+  - id: V1MeController_me
+    intent: Check my workspace and token balance
+    question: Which ParseForMe workspace is my API key tied to?
+  phrasing_ops: 1
   slug: parseforme-me-api
 - baseURL: https://api.parseforme.com/v1
   baseurl_source: declared
   description: The Meta API from ParseForMe — 1 operation(s) for meta.
   name: ParseForMe Meta API
+  phrasing_intents:
+  - id: V1CatalogController_meta
+    intent: Get callback addresses for webhooks
+    question: Which IP addresses do ParseForMe webhooks come from?
+  phrasing_ops: 1
   slug: parseforme-meta-api
 artifact_total: 16
 asyncapis:
@@ -328,8 +362,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 15.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -348,10 +382,13 @@ skill_count: 3
 skills:
 - name: Parse a document and read back its fields
   slug: parseforme-parse-a-document
+  url: https://artifacts.apis.io/parseforme/skills/parseforme-parse-a-document.md
 - name: Poll for parsed documents and export them
   slug: parseforme-poll-and-export
+  url: https://artifacts.apis.io/parseforme/skills/parseforme-poll-and-export.md
 - name: Receive parse results by webhook
   slug: parseforme-receive-webhooks
+  url: https://artifacts.apis.io/parseforme/skills/parseforme-receive-webhooks.md
 slug: parseforme
 tags:
 - Document Parsing

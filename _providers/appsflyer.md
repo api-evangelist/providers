@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 56.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 40
 apis:
 - description: The Creative External API uploads creative assets and publishes ads to ad networks programmatically, bypassing the AppsFlyer Creative Dashboard UI. It is asynchronous — a batch is submitted for upload
@@ -1817,7 +1819,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 91.5
     contract_governance: 18.2
@@ -1836,7 +1838,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 71.5
+  previous_composite: 71.6
   provenance:
     conformance: derived
     contracts:
@@ -1860,8 +1862,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1888,22 +1890,31 @@ skill_count: 9
 skills:
 - name: Configure Push API webhooks (postbacks)
   slug: appsflyer-configure-push-api-webhooks
+  url: https://artifacts.apis.io/appsflyer/skills/appsflyer-configure-push-api-webhooks.md
 - name: Create, inspect and retire a OneLink short link
   slug: appsflyer-create-and-manage-onelink
+  url: https://artifacts.apis.io/appsflyer/skills/appsflyer-create-and-manage-onelink.md
 - name: Handle an OpenDSR privacy request end to end
   slug: appsflyer-handle-opendsr-privacy-requests
+  url: https://artifacts.apis.io/appsflyer/skills/appsflyer-handle-opendsr-privacy-requests.md
 - name: List, import and pause audiences
   slug: appsflyer-manage-audiences
+  url: https://artifacts.apis.io/appsflyer/skills/appsflyer-manage-audiences.md
 - name: Manage users in bulk and read the audit log
   slug: appsflyer-manage-users-and-audit
+  url: https://artifacts.apis.io/appsflyer/skills/appsflyer-manage-users-and-audit.md
 - name: Onboard an app and register a test device
   slug: appsflyer-onboard-an-app
+  url: https://artifacts.apis.io/appsflyer/skills/appsflyer-onboard-an-app.md
 - name: Roll out and rotate Protect360 click signing
   slug: appsflyer-protect360-click-signing
+  url: https://artifacts.apis.io/appsflyer/skills/appsflyer-protect360-click-signing.md
 - name: Pull raw and aggregate attribution data
   slug: appsflyer-pull-attribution-data
+  url: https://artifacts.apis.io/appsflyer/skills/appsflyer-pull-attribution-data.md
 - name: Send server-to-server and web events
   slug: appsflyer-send-server-to-server-events
+  url: https://artifacts.apis.io/appsflyer/skills/appsflyer-send-server-to-server-events.md
 slug: appsflyer
 tags:
 - Company

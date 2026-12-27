@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 1
@@ -67,16 +69,67 @@ apis:
   baseurl_source: declared
   description: How to create, retrieve, update and delete plans.
   name: Kardinal Plan API
+  phrasing_intents:
+  - id: postPlan
+    intent: Create an optimization plan
+    question: How do I start optimizing a delivery plan from my resources and orders?
+  - id: getPlansLight
+    intent: List optimization plans
+    question: Which delivery plans does Kardinal have for my agency?
+  - id: getPlan
+    intent: Get an optimization plan
+    question: What resources and orders are in a particular plan?
+  - id: putPlan
+    intent: Update an optimization plan
+    question: How do I change the orders in a plan I already created?
+  - id: deletePlan
+    intent: Delete an optimization plan
+    question: How do I permanently delete a plan and its solution?
+  - id: putPlanRunning
+    intent: Stop or restart a plan's optimization
+    question: How do I pause the optimization of a plan?
+  - id: getLastPlanState
+    intent: Get a plan's latest optimization state
+    question: Is my plan still optimizing, or has it finished?
+  phrasing_ops: 7
   slug: kardinal-plan-api
 - baseURL: https://app.kardinal.ai/api/v2
   baseurl_source: declared
   description: The Solution API from Kardinal — 2 operation(s) for solution.
   name: Kardinal Solution API
+  phrasing_intents:
+  - id: getPlanSolution
+    intent: Get the current best solution for a plan
+    question: What is the best solution found so far for my plan?
+  - id: getPlanSolutionObjectives
+    intent: Get a plan solution's objective values
+    question: How do I see how well a plan solution met its objectives?
+  phrasing_ops: 2
   slug: kardinal-solution-api
 - baseURL: https://app.kardinal.ai/api/v2
   baseurl_source: declared
   description: How to register, retrieve, update, and delete plan webhooks, and inspect their delivery results.
   name: Kardinal Webhook API
+  phrasing_intents:
+  - id: postPlanWebhook
+    intent: Add a webhook to a plan
+    question: How do I get plan events pushed to my own endpoint?
+  - id: getPlanWebhooks
+    intent: List a plan's webhooks
+    question: Which webhooks are attached to a route plan?
+  - id: getPlanWebhook
+    intent: Get one webhook of a plan
+    question: What URL and headers does a specific plan webhook use?
+  - id: putPlanWebhook
+    intent: Update a plan webhook
+    question: How do I deactivate a webhook on a plan?
+  - id: deletePlanWebhook
+    intent: Delete a webhook from a plan
+    question: How do I stop a plan from sending events to a webhook?
+  - id: getPlanWebhookResults
+    intent: List a plan webhook's delivery results
+    question: Did my plan webhook reach its destination?
+  phrasing_ops: 6
   slug: kardinal-webhook-api
 artifact_total: 15
 common:
@@ -336,7 +389,7 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 63.8
     contract_governance: 18.2
@@ -352,7 +405,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 52.5
+  previous_composite: 52.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -369,8 +422,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -389,12 +442,16 @@ skill_count: 4
 skills:
 - name: Authenticate against the Kardinal ARO API and keep the token alive
   slug: kardinal-authenticate-and-refresh
+  url: https://artifacts.apis.io/kardinal/skills/kardinal-authenticate-and-refresh.md
 - name: Create a Kardinal plan and retrieve its optimized solution
   slug: kardinal-create-plan-and-get-solution
+  url: https://artifacts.apis.io/kardinal/skills/kardinal-create-plan-and-get-solution.md
 - name: Re-optimize a running Kardinal plan after a field disruption
   slug: kardinal-realtime-reoptimization
+  url: https://artifacts.apis.io/kardinal/skills/kardinal-realtime-reoptimization.md
 - name: Kardinal
   slug: kardinal-route-optimization
+  url: https://artifacts.apis.io/kardinal/skills/kardinal-route-optimization.md
 slug: kardinal
 tags:
 - Company

@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -63,21 +65,59 @@ apis:
   baseurl_source: declared
   description: Endpoints for listing companies associated with the authenticated entity.
   name: Wellhub Companies API
+  phrasing_intents:
+  - id: getV1Companies
+    intent: List companies under my entity
+    question: Which companies are under my entity?
+  phrasing_ops: 1
   slug: wellhub-companies-api
 - baseURL: https://api.clients.wellhub.com
   baseurl_source: declared
   description: Endpoints for listing employees associated with a company or entity.
   name: Wellhub Employees API
+  phrasing_intents:
+  - id: getV1CompaniesByCompanyTaxIdEmployees
+    intent: List employees of a company by tax ID
+    question: How do I list all employees of a company when I know its tax ID?
+  - id: getV1Employees
+    intent: List employees of a single entity
+    question: How do I get every employee record for my single-entity client?
+  phrasing_ops: 2
   slug: wellhub-employees-api
 - baseURL: https://api.clients.wellhub.com
   baseurl_source: declared
   description: 'Endpoints for managing eligibility batch jobs. A job follows a lifecycle: Create → Add Items → Submit → Monitor. After submission, the job transitions through the following statuses: - `PENDING` — job'
   name: Wellhub Jobs API
+  phrasing_intents:
+  - id: postV1EligibilityJobs
+    intent: Create an eligibility batch job
+    question: How do I start a batch of eligibility records for newcomers and leavers?
+  - id: getV1EligibilityJobsByJobIdItems
+    intent: List items in an eligibility job
+    question: Which employees have been added to my eligibility job?
+  - id: postV1EligibilityJobsByJobIdItems
+    intent: Add employees to an eligibility job
+    question: How do I add employee records to an eligibility job?
+  - id: postV1EligibilityJobsByJobIdSubmit
+    intent: Submit an eligibility job for processing
+    question: How do I submit a draft eligibility job for processing?
+  - id: getV1EligibilityJobsByJobIdStatus
+    intent: Check an eligibility job's status
+    question: Has my eligibility job finished processing?
+  - id: getV1EligibilityJobsByJobIdErrors
+    intent: List errors in an eligibility job
+    question: Which records failed processing in my eligibility job?
+  phrasing_ops: 6
   slug: wellhub-jobs-api
 - baseURL: https://api.clients.wellhub.com
   baseurl_source: declared
   description: Endpoints for obtaining access tokens using the OAuth 2.0 Client Credentials flow.
   name: Wellhub O Auth API
+  phrasing_intents:
+  - id: postOauthToken
+    intent: Get an access token for the API
+    question: How do I get a bearer token to call the protected endpoints?
+  phrasing_ops: 1
   slug: wellhub-oauth-api
 artifact_total: 15
 collections:
@@ -298,7 +338,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 47.9
     contract_governance: 18.2
@@ -306,7 +346,7 @@ score:
     developer_ergonomics: 48.3
     discoverability: 73.2
     operational_transparency: 28.6
-  previous_composite: 46.3
+  previous_composite: 46.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -323,8 +363,8 @@ score:
     regime: Health
     regime_id: health
     score: 19.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -347,6 +387,7 @@ skill_count: 1
 skills:
 - name: Sync employee eligibility to Wellhub
   slug: wellhub-sync-eligibility
+  url: https://artifacts.apis.io/wellhub/skills/wellhub-sync-eligibility.md
 slug: wellhub
 tags:
 - Company

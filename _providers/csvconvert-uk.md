@@ -240,8 +240,10 @@ skill_count: 2
 skills:
 - name: csvconvert-uk-pdf-to-csv-route
   slug: csvconvert-uk-pdf-to-csv-route
+  url: https://artifacts.apis.io/csvconvert-uk/skills/csvconvert-uk-pdf-to-csv-route.md
 - name: csvconvert-uk-submit-enquiry
   slug: csvconvert-uk-submit-enquiry
+  url: https://artifacts.apis.io/csvconvert-uk/skills/csvconvert-uk-submit-enquiry.md
 slug: csvconvert-uk
 tags:
 - Company

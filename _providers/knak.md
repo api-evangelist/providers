@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 56.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 6
 apis:
 - baseURL: https://enterprise.knak.io/api/published/v1
@@ -799,7 +801,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
@@ -813,7 +815,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 69.1
+  previous_composite: 69.2
   provenance:
     conformance: derived
     contracts:
@@ -829,8 +831,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -857,14 +859,19 @@ skill_count: 5
 skills:
 - name: Receive and verify Knak webhooks
   slug: knak-consume-webhooks
+  url: https://artifacts.apis.io/knak/skills/knak-consume-webhooks.md
 - name: Generate a Knak email and sync it to a marketing platform
   slug: knak-generate-and-sync-email
+  url: https://artifacts.apis.io/knak/skills/knak-generate-and-sync-email.md
 - name: Manage Knak Send contacts and fields
   slug: knak-manage-send-contacts
+  url: https://artifacts.apis.io/knak/skills/knak-manage-send-contacts.md
 - name: Provision and deprovision Knak users
   slug: knak-provision-users-scim
+  url: https://artifacts.apis.io/knak/skills/knak-provision-users-scim.md
 - name: Run a Knak asset through a translation round trip
   slug: knak-translate-asset
+  url: https://artifacts.apis.io/knak/skills/knak-translate-asset.md
 slug: knak
 tags:
 - Company

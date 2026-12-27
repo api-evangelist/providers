@@ -178,8 +178,10 @@ skill_count: 2
 skills:
 - name: forsaccreditationcost-co-uk-enquiry-process
   slug: forsaccreditationcost-co-uk-enquiry-process
+  url: https://artifacts.apis.io/forsaccreditationcost-co-uk/skills/forsaccreditationcost-co-uk-enquiry-process.md
 - name: forsaccreditationcost-co-uk-mcp-interaction
   slug: forsaccreditationcost-co-uk-mcp-interaction
+  url: https://artifacts.apis.io/forsaccreditationcost-co-uk/skills/forsaccreditationcost-co-uk-mcp-interaction.md
 slug: forsaccreditationcost-co-uk
 tags:
 - Transportation

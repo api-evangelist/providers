@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 91.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 71
   human_in_the_loop: 5
@@ -1308,7 +1310,7 @@ score:
     catalog_gap: 7.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 0.0
   facets:
     access_clarity: 89.4
     contract_governance: 88.6
@@ -1316,7 +1318,7 @@ score:
     developer_ergonomics: 76.2
     discoverability: 98.3
     operational_transparency: 85.7
-  previous_composite: 97.3
+  previous_composite: 100.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1333,8 +1335,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 92.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1360,12 +1362,16 @@ skill_count: 4
 skills:
 - name: audit-and-fix-a-site
   slug: crawlcheck-io-audit-and-fix-a-site
+  url: https://artifacts.apis.io/crawlcheck-io/skills/crawlcheck-io-audit-and-fix-a-site.md
 - name: preflight-before-acting
   slug: crawlcheck-io-preflight-before-acting
+  url: https://artifacts.apis.io/crawlcheck-io/skills/crawlcheck-io-preflight-before-acting.md
 - name: verify-crawler-access
   slug: crawlcheck-io-verify-crawler-access
+  url: https://artifacts.apis.io/crawlcheck-io/skills/crawlcheck-io-verify-crawler-access.md
 - name: vet-an-mcp-server
   slug: crawlcheck-io-vet-an-mcp-server
+  url: https://artifacts.apis.io/crawlcheck-io/skills/crawlcheck-io-vet-an-mcp-server.md
 slug: crawlcheck-io
 tags:
 - Company

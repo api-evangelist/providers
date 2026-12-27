@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Peruvian Statistical Government Open Data
@@ -54,6 +56,11 @@ apis:
   slug: inei
 artifact_total: 2
 common:
+- group: other
+  href: https://artifacts.apis.io/inei/hosts/inei-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/inei-hosts.yml
 - group: auth
   href: https://artifacts.apis.io/inei/security/inei-domain-security.yml
   title: ''
@@ -67,6 +74,14 @@ common:
   title: ''
   type: PublicAPIsListing
   url: https://github.com/public-apis/public-apis
+coverage:
+  checked: '2026-12-23'
+  detail: Documentation page http://iinei.inei.gob.pe/microdatos/ was unreachable, preventing retrieval of any machine‑readable spec.
+  evidence:
+  - status: null
+    url: http://iinei.inei.gob.pe/microdatos/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-28'
 description: Peruvian Statistical Government Open Data
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/inei.png
@@ -92,13 +107,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 3.09
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 9
     catalog_earned: 22.0
     catalog_earned_first_party: 0.0
     catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -106,16 +121,17 @@ score:
     developer_ergonomics: 4.7
     discoverability: 39.3
     operational_transparency: 0.0
-  previous_composite: 2.9
-  provenance: null
+  previous_composite: 3.1
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
     score: 1.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

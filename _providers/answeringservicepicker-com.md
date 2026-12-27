@@ -199,6 +199,7 @@ skill_count: 1
 skills:
 - name: compare
   slug: answeringservicepicker-com-compare-skill
+  url: https://artifacts.apis.io/answeringservicepicker-com/skills/answeringservicepicker-com-compare-skill.md
 slug: answeringservicepicker-com
 tags:
 - Answering Service

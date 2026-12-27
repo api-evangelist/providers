@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -318,13 +320,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 43.12
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 40
     catalog_earned: 59.3
     catalog_earned_first_party: 8.0
     catalog_gap: 55.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 40.4
     contract_governance: 14.4
@@ -332,7 +334,7 @@ score:
     developer_ergonomics: 52.9
     discoverability: 73.2
     operational_transparency: 19.0
-  previous_composite: 42.9
+  previous_composite: 43.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -353,8 +355,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -373,12 +375,16 @@ skill_count: 4
 skills:
 - name: Authenticate against the RTB House Client Panel API and keep the token alive
   slug: rtbhouse-authenticate-and-rotate-token
+  url: https://artifacts.apis.io/rtbhouse/skills/rtbhouse-authenticate-and-rotate-token.md
 - name: Inspect and control RTB House campaigns, creatives and the product offer catalog
   slug: rtbhouse-manage-campaign-and-offer-catalog
+  url: https://artifacts.apis.io/rtbhouse/skills/rtbhouse-manage-campaign-and-offer-catalog.md
 - name: Pull RTB House campaign performance statistics
   slug: rtbhouse-pull-campaign-performance
+  url: https://artifacts.apis.io/rtbhouse/skills/rtbhouse-pull-campaign-performance.md
 - name: Reconcile RTB House conversions against billing
   slug: rtbhouse-reconcile-conversions-and-billing
+  url: https://artifacts.apis.io/rtbhouse/skills/rtbhouse-reconcile-conversions-and-billing.md
 slug: rtbhouse
 tags:
 - Advertising

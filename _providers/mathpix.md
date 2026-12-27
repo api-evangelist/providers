@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -571,14 +573,14 @@ rules:
   slug: mathpix-rules
 score:
   band: strong
-  composite: 65.1
+  composite: 65.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.19
+      contribution: 2.26
       facet: regulatory
       mean: 15.1
-      score: 29.7
+      score: 30.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -588,7 +590,7 @@ score:
       weight: 0.1
     base: 63.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.12
+    uncapped: 65.2
   coverage:
     artifact_dirs: 41
     catalog_earned: 76.0
@@ -604,7 +606,7 @@ score:
     developer_ergonomics: 75.0
     discoverability: 62.5
     operational_transparency: 42.9
-  previous_composite: 65.0
+  previous_composite: 65.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -620,9 +622,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 30.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -649,10 +651,13 @@ skill_count: 3
 skills:
 - name: mathpix-conversions
   slug: mathpix-conversions
+  url: https://artifacts.apis.io/mathpix/skills/mathpix-conversions.md
 - name: mathpix-process-and-download
   slug: mathpix-process-and-download
+  url: https://artifacts.apis.io/mathpix/skills/mathpix-process-and-download.md
 - name: mathpix-submit-batch-and-get-results
   slug: mathpix-submit-batch-and-get-results
+  url: https://artifacts.apis.io/mathpix/skills/mathpix-submit-batch-and-get-results.md
 slug: mathpix
 tags:
 - OCR

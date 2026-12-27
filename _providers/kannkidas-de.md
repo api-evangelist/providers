@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 65.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -71,28 +73,65 @@ apis:
   baseurl_source: declared
   description: The Agent API from Kann KI das? Sponsoring Agent — 3 operation(s) for agent.
   name: Kann KI das? Sponsoring Agent Agent API
+  phrasing_intents:
+  - id: registerAgentClient
+    intent: Register an OAuth client for an agent
+    question: How does an agent register its OAuth client?
+  - id: createSponsorPurchase
+    intent: Create a sponsor purchase checkout
+    question: How does a buyer confirm a live slot before paying?
+  - id: getSponsorPurchase
+    intent: Read a sponsor purchase without buyer PII
+    question: Can I check a sponsor purchase without seeing the buyer's personal data?
+  phrasing_ops: 3
   slug: kannkidas-de-agent-api
 - baseURL: https://kannkidas.de/api
   baseurl_source: declared
   description: The Kann KI Das? API API from Kann KI das? Sponsoring Agent — 1 operation(s) for kann ki das? api.
   name: Kann KI das? Sponsoring Agent Kann KI Das? API
+  phrasing_intents:
+  - id: getPaidSponsorBuyerBrief
+    intent: Get a sponsor buyer brief
+    question: Can I fetch the buyer brief for a paid sponsor placement?
+  phrasing_ops: 1
   slug: kannkidas-de-kann-ki-das-api-api
 - baseURL: https://kannkidas.de/api
   baseurl_source: declared
   description: The Oauth API from Kann KI das? Sponsoring Agent — 1 operation(s) for oauth.
   name: Kann KI das? Sponsoring Agent OAuth API
+  phrasing_intents:
+  - id: issueAgentAccessToken
+    intent: Get an access token for the agent
+    question: How do I get an opaque access token for my agent?
+  phrasing_ops: 1
   slug: kannkidas-de-oauth-api
 - baseURL: https://kannkidas.de/api
   baseurl_source: declared
   conformant_ops: 1
   description: The Search API from Kann KI das? Sponsoring Agent — 3 operation(s) for search.
   name: Kann KI das? Sponsoring Agent Search API
+  phrasing_intents:
+  - id: searchProductsAndCategories
+    intent: Search products and categories
+    question: Can I search products and categories together?
+  - id: suggestSearchTerms
+    intent: Suggest search terms
+    question: What should I type to find a product?
+  - id: getSimilarProducts
+    intent: Find similar products
+    question: Which products are most similar to one I'm viewing?
+  phrasing_ops: 3
   slug: kannkidas-de-search-api
 - baseURL: https://kannkidas.de/api
   baseurl_source: declared
   conformant_ops: 1
   description: The Slots API from Kann KI das? Sponsoring Agent — 1 operation(s) for slots.
   name: Kann KI das? Sponsoring Agent Slots API
+  phrasing_intents:
+  - id: listSponsorSlots
+    intent: List live sponsor-slot availability
+    question: Which sponsor slots are still available?
+  phrasing_ops: 1
   slug: kannkidas-de-slots-api
 artifact_total: 24
 common:
@@ -409,7 +448,7 @@ score:
     catalog_gap: 57.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
@@ -425,7 +464,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 53.3
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -442,8 +481,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 26.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -462,8 +501,10 @@ skill_count: 2
 skills:
 - name: buy-sponsorship
   slug: kannkidas-de-buy-sponsorship
+  url: https://artifacts.apis.io/kannkidas-de/skills/kannkidas-de-buy-sponsorship.md
 - name: find-software
   slug: kannkidas-de-find-software
+  url: https://artifacts.apis.io/kannkidas-de/skills/kannkidas-de-find-software.md
 slug: kannkidas-de
 tags:
 - Company

@@ -43,17 +43,19 @@ agent_readiness:
     operation_distinctiveness: mostly
     oss_agent_tooling: na
     oss_license_coverage: na
-    pagination_ratio: na
+    pagination_ratio: false
+    per_operation_cost_declared: full
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.4
-  scored_at: '2026-12-20'
+  score: 46.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -110,10 +112,20 @@ apis:
   slug: asterpay-io-utility-api
 artifact_total: 20
 common:
+- group: commercial
+  href: https://artifacts.apis.io/asterpay-io/finops/asterpay-io-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/asterpay-io-finops.yml
+- group: build
+  href: https://artifacts.apis.io/asterpay-io/integrations/asterpay-io-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/asterpay-io-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/asterpay-io/capabilities/asterpay-io-capability-edges.yml
   title: AsterPay Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/asterpay-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/asterpay-io/agentic-access/asterpay-io-agentic-access.yml
@@ -192,7 +204,7 @@ common:
 - group: build
   href: https://artifacts.apis.io/asterpay-io/mcp/asterpay-io-tool-crosswalk.yml
   title: ''
-  type: ToolCrosswalk
+  type: X-ToolCrosswalk
   url: mcp/asterpay-io-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/asterpay-io/mcp/asterpay-io-mcp.yml
@@ -227,12 +239,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/asterpay-io/hosts/asterpay-io-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/asterpay-io-hosts.yml
 - group: other
   href: https://artifacts.apis.io/asterpay-io/vendors/asterpay-io-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/asterpay-io-vendors.yml
 - group: build
   href: https://artifacts.apis.io/asterpay-io/packages/asterpay-io-packages.yml
@@ -271,6 +283,10 @@ common:
   title: ''
   type: Website
   url: https://asterpay.io/
+- group: other
+  title: ''
+  type: APIsJSON
+  url: https://asterpay.io/apis.json
 - group: docs
   title: ''
   type: Documentation
@@ -342,9 +358,9 @@ finops:
 image: https://asterpay.io/assets/asterpay-icon.svg
 layout: provider
 mcp_servers:
-- description: Remote MCP server at api.asterpay.io.
-  name: AsterPay MCP Server
-  slug: asterpay-io-mcp-yml
+- description: Remote MCP server at x402.asterpay.io; 34 tools listed.
+  name: AsterPay MCP server
+  slug: asterpay-mcp-server
 modified: '2026-11-01'
 name: AsterPay
 nav: Providers
@@ -355,7 +371,7 @@ overview: 'AsterPay publishes 1 API contract, indexed on the [APIs.io](https://a
   The AsterPay catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AsterPay''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 40 more developer resources.'
+  AsterPay''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 43 more developer resources.'
 plans:
 - name: AsterPay Plans Pricing
   plan_count: 3
@@ -367,20 +383,20 @@ rate_limits:
   slug: asterpay-io-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 96
+  effective_rule_count: 100
   extends:
   - spectral:oas
   name: AsterPay API Rules
-  rule_count: 55
+  rule_count: 59
   severity_counts:
-    error: 47
+    error: 50
     hint: 0
-    info: 2
+    info: 3
     warn: 6
   slug: asterpay-io-rules
 score:
   band: strong
-  composite: 58.4
+  composite: 60.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -395,23 +411,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.19
+    base: 59.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.42
+    uncapped: 60.72
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 38
     catalog_earned: 62.8
     catalog_earned_first_party: 20.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 2.3
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 58.1
+    contract_quality: 64.6
     developer_ergonomics: 58.6
-    discoverability: 85.0
+    discoverability: 91.7
     operational_transparency: 47.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -419,16 +435,16 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 58.1
+  previous_composite: 58.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 9
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
@@ -436,8 +452,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 32.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -464,6 +480,7 @@ skill_count: 1
 skills:
 - name: agent-trust-score
   slug: asterpay-io-agent-trust-score
+  url: https://artifacts.apis.io/asterpay-io/skills/asterpay-io-agent-trust-score.md
 slug: asterpay-io
 tags:
 - Payments

@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: partial
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -683,8 +685,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -703,8 +705,10 @@ skill_count: 2
 skills:
 - name: marketcheck-batch-marketmatch-rank-download
   slug: marketcheck-batch-marketmatch-rank-download
+  url: https://artifacts.apis.io/marketcheck/skills/marketcheck-batch-marketmatch-rank-download.md
 - name: marketcheck-decode-vin-specs
   slug: marketcheck-decode-vin-specs
+  url: https://artifacts.apis.io/marketcheck/skills/marketcheck-decode-vin-specs.md
 slug: marketcheck
 tags:
 - Automotive

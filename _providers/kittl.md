@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'The Kittl SDK is the bridge between a sandboxed app and the Kittl editor host. It exposes async namespaces — kittl.design for design operations, kittl.state for editor and app state, kittl.upload for '
@@ -305,8 +307,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -330,10 +332,13 @@ skill_count: 3
 skills:
 - name: Authenticate a Kittl app user and connect a third-party provider
   slug: kittl-authenticate-app-user
+  url: https://artifacts.apis.io/kittl/skills/kittl-authenticate-app-user.md
 - name: Build and release a Kittl app
   slug: kittl-build-and-release-app
+  url: https://artifacts.apis.io/kittl/skills/kittl-build-and-release-app.md
 - name: Compose a design on the Kittl canvas
   slug: kittl-compose-a-design
+  url: https://artifacts.apis.io/kittl/skills/kittl-compose-a-design.md
 slug: kittl
 tags:
 - Company

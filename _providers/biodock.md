@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,28 +49,63 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://app.biodock.ai/api/external
   baseurl_source: declared
   description: Submitting, tracking, and downloading analysis jobs
   name: Biodock Analysis Jobs API
+  phrasing_intents:
+  - id: listAnalysisJobs
+    intent: List my analysis jobs
+    question: What analysis jobs have I submitted?
+  - id: submitAnalysisJob
+    intent: Submit an analysis job
+    question: How do I run a published analysis pipeline on my files?
+  - id: fetchAnalysisJob
+    intent: Check an analysis job's progress
+    question: Has my analysis job finished?
+  - id: submitDownloadMasksJob
+    intent: Generate masks data for an analysis job
+    question: How do I get the masks data after an analysis job?
+  - id: fetchDownloadMasksJob
+    intent: Check masks generation progress
+    question: Are the masks for my analysis job ready?
+  phrasing_ops: 5
   slug: biodock-analysis-jobs-api
 - baseURL: https://app.biodock.ai/api/external
   baseurl_source: declared
   description: API key verification
   name: Biodock Auth API
+  phrasing_intents:
+  - id: checkApiKey
+    intent: Check an API key
+    question: Is my API key valid?
+  phrasing_ops: 1
   slug: biodock-auth-api
 - baseURL: https://app.biodock.ai/api/external
   baseurl_source: declared
   description: Uploading and listing Biodock Filesystem items
   name: Biodock Files API
+  phrasing_intents:
+  - id: uploadFile
+    intent: Upload a file to the filesystem
+    question: How do I upload a large image file to Biodock?
+  - id: listFilesystemItems
+    intent: List files and folders in the filesystem
+    question: What files are in my Biodock folder?
+  phrasing_ops: 2
   slug: biodock-files-api
 - baseURL: https://app.biodock.ai/api/external
   baseurl_source: declared
   description: Listing published analysis pipelines
   name: Biodock Pipelines API
+  phrasing_intents:
+  - id: listPipelines
+    intent: List published analysis pipelines
+    question: Which analysis pipelines have I published?
+  phrasing_ops: 1
   slug: biodock-pipelines-api
 artifact_total: 15
 collections:
@@ -257,7 +294,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
     access_clarity: 25.5
     contract_governance: 18.2
@@ -265,7 +302,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 23.8
-  previous_composite: 45.6
+  previous_composite: 45.0
   provenance:
     conformance: derived
     contracts:
@@ -281,8 +318,8 @@ score:
     regime: Health
     regime_id: health
     score: 20.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -309,8 +346,10 @@ skill_count: 2
 skills:
 - name: Manage the Biodock Filesystem
   slug: biodock-manage-files
+  url: https://artifacts.apis.io/biodock/skills/biodock-manage-files.md
 - name: Upload images and run a Biodock analysis
   slug: biodock-upload-and-analyze
+  url: https://artifacts.apis.io/biodock/skills/biodock-upload-and-analyze.md
 slug: biodock
 tags:
 - Company

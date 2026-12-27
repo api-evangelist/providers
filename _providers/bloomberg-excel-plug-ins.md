@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: The Bloomberg Add-in for Microsoft Excel provides formula functions including BDP (Bloomberg Data Point), BDH (Bloomberg Data History), BDS (Bloomberg Data Set), and BQL for accessing Bloomberg data d
@@ -80,12 +82,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/bloomberg-excel-plug-ins/hosts/bloomberg-excel-plug-ins-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/bloomberg-excel-plug-ins-hosts.yml
 - group: other
   href: https://artifacts.apis.io/bloomberg-excel-plug-ins/vendors/bloomberg-excel-plug-ins-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/bloomberg-excel-plug-ins-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/bloomberg-excel-plug-ins/security/bloomberg-excel-plug-ins-vulnerability-disclosure.yml
@@ -237,13 +239,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 22.9
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 43.0
     catalog_earned_first_party: 0.0
     catalog_gap: 72.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 34.0
     contract_governance: 0.0
@@ -251,16 +253,17 @@ score:
     developer_ergonomics: 23.3
     discoverability: 76.8
     operational_transparency: 16.7
-  previous_composite: 22.7
-  provenance: null
+  previous_composite: 22.9
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 31.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

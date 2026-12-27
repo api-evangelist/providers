@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -88,6 +90,65 @@ collections:
   name: Procter & Gamble API Marketplace Orders Supply Chain API
   slug: open-procter-and-gamble-supply-chain-api
 common:
+- group: design
+  href: https://artifacts.apis.io/procter-and-gamble/rules/procter-and-gamble-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/procter-and-gamble-rules.yml
+- group: design
+  href: https://artifacts.apis.io/procter-and-gamble/vocabulary/procter-and-gamble-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/procter-and-gamble-vocabulary.yml
+- group: auth
+  href: https://artifacts.apis.io/procter-and-gamble/security/procter-and-gamble-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/procter-and-gamble-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/procter-and-gamble/conformance/procter-and-gamble-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/procter-and-gamble-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/procter-and-gamble/well-known/procter-and-gamble-termsandconditions-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/procter-and-gamble-termsandconditions-security.txt
+- group: auth
+  href: https://artifacts.apis.io/procter-and-gamble/well-known/procter-and-gamble-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/procter-and-gamble-security.txt
+- group: auth
+  href: https://artifacts.apis.io/procter-and-gamble/well-known/procter-and-gamble-privacypolicy-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/procter-and-gamble-privacypolicy-security.txt
+- group: auth
+  href: https://artifacts.apis.io/procter-and-gamble/well-known/procter-and-gamble-preferencecenter-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/procter-and-gamble-preferencecenter-security.txt
+- group: auth
+  href: https://artifacts.apis.io/procter-and-gamble/well-known/procter-and-gamble-accessibility-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/procter-and-gamble-accessibility-security.txt
+- group: agent
+  href: https://artifacts.apis.io/procter-and-gamble/well-known/procter-and-gamble-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/procter-and-gamble-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/procter-and-gamble/hosts/procter-and-gamble-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/procter-and-gamble-hosts.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://us.pg.com/newsroom/
 - group: commercial
   href: https://artifacts.apis.io/procter-and-gamble/plans/procter-and-gamble-plans-pricing.yml
   title: ''
@@ -106,7 +167,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/procter-and-gamble/capabilities/procter-and-gamble-capability-edges.yml
   title: Procter & Gamble Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/procter-and-gamble-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/procter-and-gamble/agentic-access/procter-and-gamble-agentic-access.yml
@@ -132,8 +193,20 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/procter-gamble
+- group: company
+  title: ''
+  type: Website
+  url: https://us.pg.com/
+coverage:
+  checked: '2026-12-22'
+  detail: API endpoints redirect to an identity provider login page, preventing unauthenticated access.
+  evidence:
+  - status: 301
+    url: https://developer.pg.com/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-03-21'
-description: Procter & Gamble (P&G) is one of the world's largest consumer goods companies, with a portfolio of trusted brands across beauty, grooming, health care, fabric and home care, and baby, feminine, and family care. P&G operates an API Marketplace at developer.pg.com that provides partners, suppliers, and developers with programmatic access to P&G systems for integrating with the company's supply chain, product data, and business operations.
+description: Procter & Gamble (P&G) is a global leader in consumer goods, offering a broad portfolio of trusted brands across beauty, grooming, health care, fabric and home care, as well as baby, feminine, and family care. The company runs an API Marketplace at developer.pg.com, giving partners, suppliers, and developers programmatic access to its supply chain, product data, and business operations. The corporate website (us.pg.com) details its brands, sustainability initiatives, governance, investor relations, and community impact, reflecting P&G's commitment to innovation, responsible sourcing, and consumer safety.
 finops:
 - has_sources: true
   method: generated
@@ -154,7 +227,7 @@ overview: 'Procter & Gamble publishes 1 API contract, indexed on the [APIs.io](h
   The Procter & Gamble catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Procter & Gamble''s developer surface includes authentication and 8 more developer resources.'
+  Procter & Gamble''s developer surface includes authentication and 21 more developer resources.'
 plans:
 - name: Procter & Gamble Plans Pricing
   plan_count: 1
@@ -195,49 +268,51 @@ rules:
   slug: procter-and-gamble-rules
 score:
   band: thin
-  composite: 29.0
+  composite: 31.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.57
+      contribution: 1.26
       facet: regulatory
       mean: 15.1
-      score: 18.9
+      score: 23.5
       weight: 0.15
-    base: 28.43
+    base: 30.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.0
+    uncapped: 31.95
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 45.5
+    artifact_dirs: 25
+    catalog_earned: 46.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.5
+    catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 2.9
   facets:
     access_clarity: 4.3
-    contract_governance: 13.6
+    contract_governance: 22.0
     contract_quality: 50.7
     developer_ergonomics: 20.9
-    discoverability: 66.1
+    discoverability: 78.6
     operational_transparency: 19.0
-  previous_composite: 28.8
+  previous_composite: 29.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 23.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -252,7 +327,7 @@ security:
 - kind: domain-security
   name: Procter & Gamble Domain Security
   slug: procter-and-gamble-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Procter & Gamble Vulnerability Disclosure
   slug: procter-and-gamble-vulnerability-disclosure
@@ -265,4 +340,5 @@ tags:
 - Supply Chain
 - Fortune 100
 - Consumer Packaged Goods
+website: https://us.pg.com/
 ---

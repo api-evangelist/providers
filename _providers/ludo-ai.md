@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 60.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 137
   human_in_the_loop: 2
@@ -70,121 +72,532 @@ apis:
   baseurl_source: declared
   description: Generate sound effects, background music, speech presets, and voice audio for games using the Hydra audio model.
   name: Ludo.ai Audio API
+  phrasing_intents:
+  - id: createSoundEffect
+    intent: Generate a short sound effect from a description
+    question: How do I make a laser gun sound effect?
+  - id: createAmbiance
+    intent: Generate a looping background ambiance
+    question: How do I make a windy forest at dusk background loop?
+  - id: createMusic
+    intent: Generate a piece of music from a description
+    question: How do I create an orchestral battle theme?
+  - id: createAudioTransform
+    intent: Remix an existing audio sample with a prompt
+    question: How do I turn a track into a synthwave version?
+  - id: createVoice
+    intent: Create a new character voice from a description
+    question: How do I design a deep-voiced warrior character voice?
+  - id: createSpeech
+    intent: Clone a voice from an audio sample and speak text
+    question: How do I clone a voice from a sample and have it say a line?
+  - id: createSpeechPreset
+    intent: Speak text with a named built-in voice preset
+    question: How do I speak text with a named preset voice like Rachel?
+  - id: getAudioResults
+    intent: List previously generated audio clips
+    question: Where can I see the sound effects I generated earlier?
+  phrasing_ops: 8
   slug: ludo-ai-audio-api
 - baseURL: https://api.ludo.ai/api
   baseurl_source: declared
   description: Generate, edit and transform game-ready images — sprites, tilesets, textures, pixel art, normal maps, upscales, background removal, and style/pose variations.
   name: Ludo.ai Images API
+  phrasing_intents:
+  - id: createImage
+    intent: Generate game art from a text prompt
+    question: How do I generate a sprite or background image from a text prompt alone?
+  - id: generateWithStyle
+    intent: Match a reference image's style
+    question: Can I make new images that copy the style of a reference image?
+  - id: editImage
+    intent: Edit an existing image with text instructions
+    question: Can I change the sky in an existing image with a text prompt?
+  - id: removeBackground
+    intent: Isolate the subject on a transparent background
+    question: How do I cut a character out of a background and put it on transparent?
+  - id: upscaleImage
+    intent: Upscale an image to a higher resolution
+    question: Can I make a low-res sprite look sharper without changing it?
+  - id: createNormalMap
+    intent: Create a normal map for 2.5D lighting
+    question: How do I get a normal map for a 2.5D lighting effect?
+  - id: convertToPixelArt
+    intent: Convert an image to pixel art
+    question: Can I turn a hand-drawn image into pixel art?
+  - id: createTile
+    intent: Generate a seamless base tile for a map
+    question: How do I make a ground tile for a top-down map from a description?
+  phrasing_ops: 11
   slug: ludo-ai-images-api
 - baseURL: https://api.ludo.ai/api
   baseurl_source: declared
   description: Animate sprites, transfer motion, rotate, pose, and edit spritesheets — including directional stills, previews, accessories and spritesheet audio.
   name: Ludo.ai Spritesheets API
+  phrasing_intents:
+  - id: animateSprite
+    intent: Animate a sprite from a motion prompt
+    question: How do I turn a still sprite into a walking animation with a motion prompt?
+  - id: animateSpriteKeyframes
+    intent: Animate a sprite through keyframes
+    question: Can I animate a sprite by supplying its first, middle and last frames?
+  - id: generatePose
+    intent: Re-pose an existing sprite
+    question: How do I change an existing sprite's pose while keeping the character?
+  - id: rotateSprite
+    intent: Rotate an existing sprite to a new camera angle
+    question: How do I render an existing sprite from a different camera viewpoint?
+  - id: transferMotion
+    intent: Transfer motion from a video or preset onto a sprite
+    question: How do I make a sprite mimic the motion of a reference video?
+  - id: listAnimationPresets
+    intent: List animation presets and directions
+    question: What animation presets and directions are available for motion transfer?
+  - id: editSpritesheet
+    intent: Edit a generated spritesheet
+    question: Can I fix a bad loop on a spritesheet I already generated?
+  - id: rotateSpritesheet
+    intent: Render a spritesheet from a new view
+    question: How do I render an existing animation from a different camera angle?
+  phrasing_ops: 17
   slug: ludo-ai-spritesheets-api
 - baseURL: https://api.ludo.ai/api
   baseurl_source: declared
   description: Generate short videos with motion from images and references, edit frames, and upscale output using the Griffin video models.
   name: Ludo.ai Videos API
+  phrasing_intents:
+  - id: createVideo
+    intent: Animate a still image into a short video
+    question: How do I turn a single image into a short animated video clip?
+  - id: createVideoFromReferences
+    intent: Generate a video from reference images and a prompt
+    question: Can I compose a new scene by borrowing characters and style from several reference images?
+  - id: editVideo
+    intent: Edit an existing generated video
+    question: Can I change an existing video I generated through the API with a text prompt?
+  - id: upscaleVideo
+    intent: Upscale a generated video to twice its resolution
+    question: Can I double the resolution of a video I already generated?
+  - id: getVideoResults
+    intent: List videos generated through the API
+    question: Which videos have I generated through the API recently?
+  phrasing_ops: 5
   slug: ludo-ai-videos-api
 - baseURL: https://api.ludo.ai/api
   baseurl_source: declared
   description: Generate, rig, animate and export 3D models from images, prompts and animation presets.
   name: Ludo.ai 3D Models API
+  phrasing_intents:
+  - id: create3DModel
+    intent: Convert a 2D image into a textured 3D model
+    question: How do I turn a front-facing image into a 3D model?
+  - id: create3DModelImage
+    intent: Make a character image ready for 3D model creation
+    question: How do I get a 3D render of a character from a prompt and my own image?
+  - id: rigModel
+    intent: Rig an existing 3D model with a skeleton and skin weights
+    question: How do I make an existing 3D model animatable with a skeleton?
+  - id: export3DModel
+    intent: Export a 3D model to another file format
+    question: How do I export a rigged 3D model to FBX with its animations?
+  - id: animate3DModel
+    intent: Generate skeletal animations for a rigged 3D model
+    question: How do I make a rigged 3D model walk or swing its axe with text?
+  - id: animate3DModelPreset
+    intent: Apply an animation preset to a rigged 3D model
+    question: How do I apply a curated animation preset to a rigged character?
+  - id: createAnimation
+    intent: Generate reusable text-driven animations
+    question: How do I create a reusable animation like a sword slash from a prompt?
+  - id: listMyAnimations
+    intent: List my account's generated animations
+    question: What animations have I generated in my account?
+  phrasing_ops: 9
   slug: ludo-ai-3d-models-api
 - baseURL: https://api.ludo.ai/api
   baseurl_source: declared
   description: List, poll and cancel asynchronous generation jobs — the async workflow backing every generator.
   name: Ludo.ai Jobs API
+  phrasing_intents:
+  - id: listApiJobs
+    intent: List my generation jobs
+    question: Which generation jobs have I started through the API?
+  - id: getApiJob
+    intent: Check a generation job
+    question: Has my generation job finished?
+  - id: cancelApiJob
+    intent: Cancel a queued generation job
+    question: Can I cancel a generation job that is still queued?
+  phrasing_ops: 3
   slug: ludo-ai-jobs-api
 - baseURL: https://api.ludo.ai/api
   baseurl_source: declared
   description: List recent cross-asset API generations tied to an account.
   name: Ludo.ai Generations API
+  phrasing_intents:
+  - id: listGenerations
+    intent: List my generation history
+    question: Which assets have I generated through the API or web studio?
+  phrasing_ops: 1
   slug: ludo-ai-generations-api
 - baseURL: https://api.ludo.ai/api
   baseurl_source: declared
   description: Upload input files (images, sprites, videos) that generation operations reference by URL.
   name: Ludo.ai Files API
+  phrasing_intents:
+  - id: createUpload
+    intent: Start an upload of a local file
+    question: How do I upload a local image so I can pass it to a generation endpoint by URL?
+  phrasing_ops: 1
   slug: ludo-ai-files-api
 - baseURL: https://api.ludo.ai/api
   baseurl_source: declared
   description: Read and search Ludo.ai's own feature guides programmatically — GET /docs and GET /docs/search.
   name: Ludo.ai Documentation API
+  phrasing_intents:
+  - id: getDocs
+    intent: Read Ludo's full documentation
+    question: Which sprite animation modes exist and when should I use each?
+  - id: searchDocs
+    intent: Search the documentation for a question
+    question: How do I keep a sprite animation's colors consistent?
+  phrasing_ops: 2
   slug: ludo-ai-documentation-api
 - baseURL: https://api.ludo.ai/api
   baseurl_source: declared
   description: Read the authenticated account, submit feedback, manage the CLI key, and purchase credit top-ups.
   name: Ludo.ai Account API
+  phrasing_intents:
+  - id: getAccount
+    intent: Check my credit balance and plan
+    question: How many credits do I have left before I run out?
+  - id: getTopupQuote
+    intent: Quote the price of a credit top-up
+    question: How much would it cost to buy more credits on my plan?
+  - id: createTopupLink
+    intent: Buy extra credits with a payment page
+    question: How do I let a user buy more credits through a payment page?
+  - id: getTopupLink
+    intent: Check a top-up payment page
+    question: Has the user paid for the credits they bought on a payment page?
+  - id: payTopup
+    intent: Buy credits with a payment token
+    question: Can I buy credits using a one-time payment token the user approved?
+  - id: revokeCurrentCliKey
+    intent: Revoke my current CLI key
+    question: How do I revoke the API key my browser login created?
+  - id: submitApiFeedback
+    intent: Report an API bug or limitation
+    question: How do I report a bug in the Ludo API itself?
+  phrasing_ops: 7
   slug: ludo-ai-account-api
 - baseURL: https://api.ludo.ai/api
   baseurl_source: declared
   description: Validate an API key — GET /auth/validate-api-key returns 200 for a valid key and 403 for an invalid one.
   name: Ludo.ai Authentication API
+  phrasing_intents:
+  - id: validateApiKeyEndpoint
+    intent: Check that an API key is valid
+    question: Is my API key still valid?
+  phrasing_ops: 1
   slug: ludo-ai-authentication-api
 - baseURL: https://api.ludo.ai/api
   baseurl_source: declared
   description: Public pricing endpoint — GET /pricing returns the current plans and per-action credit costs served to the Ludo.ai pricing page.
   name: Ludo.ai Pricing API
+  phrasing_intents:
+  - id: getPricing
+    intent: Get Ludo.ai pricing and plans
+    question: How much does the Pro and Studio plan cost, and what do they include?
+  phrasing_ops: 1
   slug: ludo-ai-pricing-api
 - baseURL: https://api.ludo.ai/api
   baseurl_source: declared
   description: Create animated spritesheets from static sprites, transfer motion from videos or presets, and list available animation presets.
   name: Ludo.ai Animation API
+  phrasing_intents:
+  - id: animateSprite
+    intent: Animate a static sprite into a spritesheet
+    question: How do I turn a still character image into a walking or idle animation?
+  - id: transferMotion
+    intent: Apply motion from a video to a sprite
+    question: Can I make a character walk by transferring motion from a video clip?
+  - id: listAnimationPresets
+    intent: List animation presets for motion transfer
+    question: What animation presets are available for transferring motion onto sprites?
+  phrasing_ops: 3
   slug: ludo-ai-animation-api
 - baseURL: https://mcp.ludo.ai/mcp
   baseurl_source: declared
   description: The API Keys API from Ludo.ai, for api keys.
   name: Ludo.ai API Keys API
+  phrasing_intents:
+  - id: listApiKeys
+    intent: List my API keys
+    question: Which API keys have I created?
+  - id: createApiKey
+    intent: Create an API key
+    question: How do I generate a new API key?
+  - id: revokeApiKey
+    intent: Revoke an API key
+    question: How do I revoke an API key I no longer use?
+  phrasing_ops: 3
   slug: ludo-ai-api-keys-api
 - baseURL: https://mcp.ludo.ai/mcp
   baseurl_source: declared
   description: The CLI API from Ludo.ai, for cli.
   name: Ludo.ai CLI API
+  phrasing_intents:
+  - id: startCliAuth
+    intent: Start a browser login for the ludo CLI
+    question: How do I log in to the ludo CLI on a new computer?
+  - id: recordCliEvents
+    intent: Send CLI usage telemetry
+    question: Can I send anonymous CLI usage events to ludo?
+  - id: pollCliAuth
+    intent: Poll for the CLI key after browser approval
+    question: How do I get the CLI key once I approve the login on my browser?
+  - id: getCliAuthRequest
+    intent: View a pending CLI login request
+    question: What is the status of a CLI login request I started?
+  - id: approveCliAuthRequest
+    intent: Approve a CLI login request
+    question: How do I approve a CLI login request from my browser?
+  - id: denyCliAuthRequest
+    intent: Deny a CLI login request
+    question: How do I reject a CLI login request?
+  phrasing_ops: 6
   slug: ludo-ai-cli-api
 - baseURL: https://mcp.ludo.ai/mcp
   baseurl_source: declared
   description: The Games API from Ludo.ai, for games.
   name: Ludo.ai Games API
+  phrasing_intents:
+  - id: getGameInformation
+    intent: Get one game's information
+    question: How do I look up a single game's details by its ID?
+  - id: getGamesInformation
+    intent: Look up several games at once
+    question: Can I fetch information for multiple games in one request?
+  - id: searchGamesByTitle
+    intent: Search games by title
+    question: How do I find a game when I only remember part of its title?
+  - id: getGenres
+    intent: List game genres
+    question: What genres are available for games?
+  - id: getGenerationStyles
+    intent: List generative styles
+    question: What generative styles can I use for a game?
+  - id: getPlatforms
+    intent: List game platforms
+    question: Which platforms can games be released on?
+  - id: getSpritePoses
+    intent: List supported sprite poses
+    question: Which sprite poses can a character stand in?
+  - id: getAnimationPresets
+    intent: List animation presets
+    question: What animation presets can I apply to a character?
+  phrasing_ops: 11
   slug: ludo-ai-games-api
 - baseURL: https://mcp.ludo.ai/mcp
   baseurl_source: declared
   description: The Gamestorming API from Ludo.ai, for gamestorming.
   name: Ludo.ai Gamestorming API
+  phrasing_intents:
+  - id: suggestProjectAssets
+    intent: Suggest assets for a game project
+    question: What assets could go into a game project I'm building?
+  - id: suggestProjectVideos
+    intent: Suggest videos for a game project
+    question: Can I get video suggestions for a game project?
+  - id: suggestProjectAudio
+    intent: Suggest audio for a game project
+    question: What sound effects or music could go into a game project?
+  - id: suggestSectionsToAdd
+    intent: Suggest sections to add to a project
+    question: Which sections would improve a game project?
+  - id: suggestProjectGeneratedImages
+    intent: Suggest generated images for a project
+    question: Can I generate images for a game project?
+  - id: suggestProjectText
+    intent: Suggest text for a game project
+    question: Can I get text suggestions for a game project?
+  - id: suggestProjectFollowUp
+    intent: Suggest follow-up text for a project
+    question: Can I get follow-up text suggestions for a game project?
+  - id: suggestProjectTitles
+    intent: Suggest titles for a game project
+    question: What titles could a game project have?
+  phrasing_ops: 42
   slug: ludo-ai-gamestorming-api
 - baseURL: https://mcp.ludo.ai/mcp
   baseurl_source: declared
   description: The Guide API from Ludo.ai, for guide.
   name: Ludo.ai Guide API
+  phrasing_intents:
+  - id: getProjectGuideContent
+    intent: Get a project's guide content
+    question: What is the current guide content for a project?
+  - id: getGuideContent
+    intent: Generate guide content for a game concept
+    question: How do I generate a guide for a game concept at a given skill level?
+  phrasing_ops: 2
   slug: ludo-ai-guide-api
 - baseURL: https://mcp.ludo.ai/mcp
   baseurl_source: declared
   description: The Misc API from Ludo.ai, for misc.
   name: Ludo.ai Misc API
+  phrasing_intents:
+  - id: getGenerationHistory
+    intent: List a user's generation history
+    question: How do I see all my generated images and games?
+  - id: getGenerationHistoryTags
+    intent: List tags used in generation history
+    question: Which tags have I used on my generated assets?
+  - id: updateGenerationHistory
+    intent: Record a generated asset in history
+    question: How do I log a new generated image or game into my history?
+  - id: removeGenerationHistory
+    intent: Delete generation history
+    question: How do I clear my generation history?
+  - id: keepGenerationHistory
+    intent: Keep an API-generated asset permanently
+    question: How do I keep an API-generated asset so it doesn't expire?
+  - id: chatGdd
+    intent: Chat with a game design document
+    question: How do I ask the AI assistant questions about my game design document?
+  - id: listGddConversations
+    intent: List stored GDD chat conversations
+    question: Which conversations have I saved about my game design document?
+  - id: saveGddConversation
+    intent: Save a Generative Data Design chat conversation
+    question: How do I save the chat history for a Generative Data Design session?
+  phrasing_ops: 43
   slug: ludo-ai-misc-api
 - baseURL: https://mcp.ludo.ai/mcp
   baseurl_source: declared
   description: The Payments API from Ludo.ai, for payments.
   name: Ludo.ai Payments API
+  phrasing_intents:
+  - id: goToCheckout
+    intent: Start a one-time payment checkout
+    question: How do I pay for a one-time service through Stripe Checkout?
+  - id: checkoutSession
+    intent: Create a checkout session for a subscription
+    question: How do I create a Stripe Checkout session for a subscription?
+  - id: goToBillingPortal
+    intent: Open the Stripe Billing portal
+    question: How do I send a user to the Stripe Billing portal?
+  - id: getPaymentPlans
+    intent: List available payment plans
+    question: What payment plans are available?
+  - id: subscribe
+    intent: Subscribe to a payment plan
+    question: How do I subscribe a user to a plan?
+  - id: confirmSetupIntent
+    intent: Confirm a card setup intent
+    question: How do I confirm a card setup intent?
+  - id: confirmPaymentIntent
+    intent: Confirm a payment intent
+    question: How do I confirm a payment intent?
+  - id: renewCredits
+    intent: Renew credits for active subscribers
+    question: How do I top up a user's credits right away?
+  phrasing_ops: 27
   slug: ludo-ai-payments-api
 - baseURL: https://mcp.ludo.ai/mcp
   baseurl_source: declared
   description: The Projects API from Ludo.ai, for projects.
   name: Ludo.ai Projects API
+  phrasing_intents:
+  - id: getPlayables
+    intent: List my playables
+    question: Which playables have I created?
+  - id: getPlayableTemplates
+    intent: List playable templates
+    question: What playable templates are available?
+  - id: remixPlayable
+    intent: Remix a playable
+    question: Can I remix a playable I already made?
+  - id: getSharedPlayable
+    intent: Get a playable's share link
+    question: How do I get a share link for a playable?
+  - id: sharePlayable
+    intent: Share a playable
+    question: How do I share a playable with someone?
+  - id: getPlayablesShowcase
+    intent: Browse the shared playable showcase
+    question: What playables have other creators shared?
+  - id: promptPlayable
+    intent: Generate or iterate on a playable prototype
+    question: How do I generate a playable from a prompt?
+  - id: savePlayable
+    intent: Save a playable
+    question: How do I save a playable I'm working on?
+  phrasing_ops: 15
   slug: ludo-ai-projects-api
 - baseURL: https://api.ludo.ai/api
   baseurl_source: declared
   description: Retrieve previously generated assets using request IDs or browse recent API-generated content.
   name: Ludo.ai Results API
+  phrasing_intents:
+  - id: getImageResults
+    intent: List generated images
+    question: Where do I get the images my generation request produced?
+  - id: getSpriteResults
+    intent: List generated spritesheets
+    question: Which spritesheets did my generation request produce?
+  - id: getVideoResults
+    intent: List generated videos
+    question: Where are the videos my generation request made?
+  - id: getAudioResults
+    intent: List generated audio files
+    question: Which audio files came back from my generation request?
+  - id: get3DModelResults
+    intent: List generated 3D models
+    question: What 3D models did my generation request return?
+  phrasing_ops: 5
   slug: ludo-ai-results-api
 - baseURL: https://mcp.ludo.ai/mcp
   baseurl_source: declared
   description: The Team API from Ludo.ai, for team.
   name: Ludo.ai Team API
+  phrasing_intents:
+  - id: addTeam
+    intent: Create a new team
+    question: How do I create a new team?
+  - id: getTeams
+    intent: List the teams I belong to
+    question: Which teams am I a member of?
+  - id: updateTeam
+    intent: Rename a team
+    question: Can I rename a team I own?
+  - id: joinTeam
+    intent: Join a team
+    question: How do I join a team?
+  - id: inviteToTeam
+    intent: Invite someone to a team
+    question: How do I invite a teammate to a team?
+  - id: removeInvite
+    intent: Withdraw a team invitation
+    question: How do I withdraw an invitation I sent to a team?
+  - id: getTeamUsers
+    intent: List the members of a team
+    question: Who are the members of a team?
+  - id: removeTeamUser
+    intent: Remove a user from a team
+    question: How do I remove someone from a team?
+  phrasing_ops: 13
   slug: ludo-ai-team-api
 - baseURL: https://api.ludo.ai/api
   baseurl_source: declared
   description: Generate short videos from images with motion prompts, suitable for cinematics, trailers, and dynamic backgrounds.
   name: Ludo.ai Video API
+  phrasing_intents:
+  - id: createVideo
+    intent: Generate a short video from an image
+    question: How do I turn a still image into a short animated video?
+  phrasing_ops: 1
   slug: ludo-ai-video-api
 artifact_total: 74
 collections:
@@ -621,7 +1034,7 @@ score:
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -629,7 +1042,7 @@ score:
     developer_ergonomics: 73.8
     discoverability: 85.0
     operational_transparency: 64.3
-  previous_composite: 65.6
+  previous_composite: 65.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -646,8 +1059,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -670,10 +1083,13 @@ skill_count: 3
 skills:
 - name: ludo-ai-animate-sprite
   slug: ludo-ai-animate-sprite
+  url: https://artifacts.apis.io/ludo-ai/skills/ludo-ai-animate-sprite.md
 - name: ludo-ai-create-and-fetch-video
   slug: ludo-ai-create-and-fetch-video
+  url: https://artifacts.apis.io/ludo-ai/skills/ludo-ai-create-and-fetch-video.md
 - name: ludo-ai-generate-and-edit-image
   slug: ludo-ai-generate-and-edit-image
+  url: https://artifacts.apis.io/ludo-ai/skills/ludo-ai-generate-and-edit-image.md
 slug: ludo-ai
 tags:
 - Artificial Intelligence

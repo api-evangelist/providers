@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 4
@@ -66,71 +68,219 @@ apis:
   baseurl_source: declared
   description: The AWS CodeBuild API API from AWS CodeBuild — 1 operation(s) for aws codebuild api.
   name: AWS CodeBuild AWS CodeBuild API
+  phrasing_intents:
+  - id: StartSandbox
+    intent: Start a CodeBuild sandbox
+    question: How do I launch a sandbox for a CodeBuild project?
+  - id: StopSandbox
+    intent: Stop a CodeBuild sandbox
+    question: How do I stop a running sandbox?
+  - id: StartSandboxConnection
+    intent: Start a connection to a sandbox
+    question: How do I connect to a sandbox?
+  phrasing_ops: 3
   slug: aws-codebuild-aws-codebuild-api-api
 - baseURL: https://codebuild.us-east-1.amazonaws.com
   baseurl_source: declared
   description: 'The AWS CodeBuild #X Amz Target=CodeBuild 20161006.DeleteReport… API from AWS CodeBuild — 1 operation(s) for aws codebuild #x amz target=codebuild 20161006.deletereport….'
   name: 'AWS CodeBuild AWS CodeBuild #X Amz Target=CodeBuild 20161006.DeleteReport… API'
+  phrasing_intents:
+  - id: DeleteReport
+    intent: Delete a CodeBuild report
+    question: How do I delete a report that was uploaded to CodeBuild?
+  phrasing_ops: 1
   slug: aws-codebuild-aws-codebuild-x-amz-target-codebuild-20161006-deletereport-api
 - baseURL: https://codebuild.us-east-1.amazonaws.com
   baseurl_source: declared
   description: 'The AWS CodeBuild #X Amz Target=CodeBuild 20161006.ListBuilds… API from AWS CodeBuild — 1 operation(s) for aws codebuild #x amz target=codebuild 20161006.listbuilds….'
   name: 'AWS CodeBuild AWS CodeBuild #X Amz Target=CodeBuild 20161006.ListBuilds… API'
+  phrasing_intents:
+  - id: ListBuilds
+    intent: List build IDs
+    question: Which build IDs have been run in my CodeBuild projects?
+  phrasing_ops: 1
   slug: aws-codebuild-aws-codebuild-x-amz-target-codebuild-20161006-listbuilds-api
 - baseURL: https://codebuild.us-east-1.amazonaws.com
   baseurl_source: declared
   description: 'The AWS CodeBuild #X Amz Target=CodeBuild 20161006.ListProjects… API from AWS CodeBuild — 1 operation(s) for aws codebuild #x amz target=codebuild 20161006.listprojects….'
   name: 'AWS CodeBuild AWS CodeBuild #X Amz Target=CodeBuild 20161006.ListProjects… API'
+  phrasing_intents:
+  - id: ListProjects
+    intent: List CodeBuild project names
+    question: Which build projects exist in my CodeBuild account?
+  phrasing_ops: 1
   slug: aws-codebuild-aws-codebuild-x-amz-target-codebuild-20161006-listprojects-api
 - baseURL: https://codebuild.us-east-1.amazonaws.com
   baseurl_source: declared
   description: 'The AWS CodeBuild #X Amz Target=CodeBuild 20161006.ListReports… API from AWS CodeBuild — 1 operation(s) for aws codebuild #x amz target=codebuild 20161006.listreports….'
   name: 'AWS CodeBuild AWS CodeBuild #X Amz Target=CodeBuild 20161006.ListReports… API'
+  phrasing_intents:
+  - id: ListReports
+    intent: List report ARNs in CodeBuild
+    question: Which report ARNs exist in my CodeBuild account?
+  phrasing_ops: 1
   slug: aws-codebuild-aws-codebuild-x-amz-target-codebuild-20161006-listreports-api
 - baseURL: https://codebuild.us-east-1.amazonaws.com
   baseurl_source: declared
   description: 'The AWS CodeBuild #X Amz Target=CodeBuild 20161006.RetryBuild… API from AWS CodeBuild — 1 operation(s) for aws codebuild #x amz target=codebuild 20161006.retrybuild….'
   name: 'AWS CodeBuild AWS CodeBuild #X Amz Target=CodeBuild 20161006.RetryBuild… API'
+  phrasing_intents:
+  - id: RetryBuild
+    intent: Restart a failed build
+    question: How do I retry a build that failed?
+  phrasing_ops: 1
   slug: aws-codebuild-aws-codebuild-x-amz-target-codebuild-20161006-retrybuild-api
 - baseURL: https://codebuild.us-east-1.amazonaws.com
   baseurl_source: declared
   description: 'The AWS CodeBuild #X Amz Target=CodeBuild 20161006.StartBuild… API from AWS CodeBuild — 1 operation(s) for aws codebuild #x amz target=codebuild 20161006.startbuild….'
   name: 'AWS CodeBuild AWS CodeBuild #X Amz Target=CodeBuild 20161006.StartBuild… API'
+  phrasing_intents:
+  - id: StartBuild
+    intent: Start a build run for a project
+    question: How do I kick off a build for a CodeBuild project?
+  phrasing_ops: 1
   slug: aws-codebuild-aws-codebuild-x-amz-target-codebuild-20161006-startbuild-api
 - baseURL: https://codebuild.us-east-1.amazonaws.com
   baseurl_source: declared
   description: 'The AWS CodeBuild #X Amz Target=CodeBuild 20161006.StopBuild API API from AWS CodeBuild — 1 operation(s) for aws codebuild #x amz target=codebuild 20161006.stopbuild api.'
   name: 'AWS CodeBuild AWS CodeBuild #X Amz Target=CodeBuild 20161006.StopBuild API'
+  phrasing_intents:
+  - id: StopBuild
+    intent: Stop a running build
+    question: How do I stop a build that is running in CodeBuild?
+  phrasing_ops: 1
   slug: aws-codebuild-aws-codebuild-x-amz-target-codebuild-20161006-stopbuild-api-api
 - baseURL: https://codebuild.us-east-1.amazonaws.com
   baseurl_source: declared
   description: 'The AWS CodeBuild #X Amz Target=CodeBuild… API from AWS CodeBuild — 38 operation(s) for aws codebuild #x amz target=codebuild….'
   name: 'AWS CodeBuild AWS CodeBuild #X Amz Target=CodeBuild… API'
+  phrasing_intents:
+  - id: BatchDeleteBuilds
+    intent: Delete several builds at once
+    question: Can I delete many builds in one call?
+  - id: BatchGetBuilds
+    intent: Get several builds
+    question: Can I fetch information about many builds in one call?
+  - id: ListBuildsForProject
+    intent: List builds for a project
+    question: Which builds have run for a given project?
+  - id: BatchGetBuildBatches
+    intent: Get several batch builds at once
+    question: Can I fetch details for a batch of build batches in one call?
+  - id: ListBuildBatches
+    intent: List build batches
+    question: Which build batches have been run?
+  - id: ListBuildBatchesForProject
+    intent: List build batches for a project
+    question: Which build batches belong to a particular project?
+  - id: BatchGetProjects
+    intent: Get several build projects
+    question: Can I fetch information about many build projects in one call?
+  - id: CreateProject
+    intent: Create a build project
+    question: How do I create a new build project?
+  phrasing_ops: 38
   slug: aws-codebuild-aws-codebuild-x-amz-target-codebuild-api
 - baseURL: https://codebuild.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Operations for starting, stopping, and viewing builds
   name: AWS CodeBuild Builds API
+  phrasing_intents:
+  - id: BatchDeleteBuilds
+    intent: Delete several builds at once
+    question: How do I delete a batch of builds I no longer need?
+  - id: BatchGetBuilds
+    intent: Get several builds at once
+    question: Can I fetch information about multiple builds in a single call?
+  - id: ListBuilds
+    intent: List all build IDs
+    question: How do I get a list of every build ID in my account?
+  - id: ListBuildsForProject
+    intent: List builds for one project
+    question: Which builds have run on a particular project?
+  - id: StartBuild
+    intent: Start a build with overrides
+    question: How do I kick off a build with a different source version than the project defines?
+  - id: StopBuild
+    intent: Stop a running build
+    question: How do I stop a build that's running too long?
+  phrasing_ops: 6
   slug: aws-codebuild-builds-api
 - baseURL: https://codebuild.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Operations for creating and managing build projects
   name: AWS CodeBuild Projects API
+  phrasing_intents:
+  - id: BatchGetProjects
+    intent: Get several build projects at once
+    question: Can I fetch information about multiple CodeBuild projects in one call?
+  - id: CreateProject
+    intent: Create a build project
+    question: How do I create a new build project with a source, environment and artifacts?
+  - id: DeleteProject
+    intent: Delete a build project
+    question: How do I delete a build project I no longer need?
+  - id: ListProjects
+    intent: List build projects
+    question: Which build projects exist in my account?
+  - id: UpdateProject
+    intent: Update a build project's settings
+    question: Can I change the source or environment of an existing build project?
+  phrasing_ops: 5
   slug: aws-codebuild-projects-api
 - baseURL: https://codebuild.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Codebuild Command Execution API from AWS CodeBuild — 3 operation(s) for codebuild command execution.
   name: AWS CodeBuild Codebuild Command Execution API
+  phrasing_intents:
+  - id: BatchGetCommandExecutions
+    intent: Get several command executions
+    question: How do I fetch the results of several command executions at once?
+  - id: ListCommandExecutionsForSandbox
+    intent: List command executions in a sandbox
+    question: Which commands have been run in a sandbox?
+  - id: StartCommandExecution
+    intent: Run a command in a sandbox
+    question: How do I run a shell command inside a CodeBuild sandbox?
+  phrasing_ops: 3
   slug: aws-codebuild-command-execution-api
 - baseURL: https://codebuild.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Codebuild Fleet API from AWS CodeBuild — 5 operation(s) for codebuild fleet.
   name: AWS CodeBuild Codebuild Fleet API
+  phrasing_intents:
+  - id: BatchGetFleets
+    intent: Get several compute fleets
+    question: How do I look up several CodeBuild fleets by name at once?
+  - id: CreateFleet
+    intent: Create a compute fleet
+    question: How do I create a fleet of CodeBuild machines for my builds?
+  - id: DeleteFleet
+    intent: Delete a compute fleet
+    question: How do I delete a CodeBuild fleet I no longer need?
+  - id: ListFleets
+    intent: List compute fleets
+    question: Which CodeBuild fleets exist in my account?
+  - id: UpdateFleet
+    intent: Update a compute fleet
+    question: How do I change the base capacity of an existing fleet?
+  phrasing_ops: 5
   slug: aws-codebuild-fleet-api
 - baseURL: https://codebuild.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Codebuild Sandboxe API from AWS CodeBuild — 3 operation(s) for codebuild sandboxe.
   name: AWS CodeBuild Codebuild Sandboxe API
+  phrasing_intents:
+  - id: BatchGetSandboxes
+    intent: Get sandbox status
+    question: What is the status of my sandbox?
+  - id: ListSandboxes
+    intent: List sandboxes
+    question: Which sandboxes do I have?
+  - id: ListSandboxesForProject
+    intent: List sandboxes for a project
+    question: Which sandboxes belong to a project?
+  phrasing_ops: 3
   slug: aws-codebuild-sandboxe-api
 artifact_total: 75
 collections:
@@ -580,13 +730,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 75.96
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 92.8
     catalog_earned_first_party: 24.0
     catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 85.1
     contract_governance: 22.0
@@ -594,7 +744,7 @@ score:
     developer_ergonomics: 76.7
     discoverability: 91.1
     operational_transparency: 71.4
-  previous_composite: 75.9
+  previous_composite: 76.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -610,8 +760,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -204,8 +204,10 @@ skill_count: 2
 skills:
 - name: capitalgainstaxhq-com-dataset-search
   slug: capitalgainstaxhq-com-dataset-search
+  url: https://artifacts.apis.io/capitalgainstaxhq-com/skills/capitalgainstaxhq-com-dataset-search.md
 - name: capitalgainstaxhq-com-enquiry-process
   slug: capitalgainstaxhq-com-enquiry-process
+  url: https://artifacts.apis.io/capitalgainstaxhq-com/skills/capitalgainstaxhq-com-enquiry-process.md
 slug: capitalgainstaxhq-com
 tags:
 - Finance

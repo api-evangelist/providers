@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 1
@@ -464,7 +466,7 @@ apis:
     question: How do I read a parsed document by its reference ID?
   phrasing_ops: 1
   slug: bem-filesystem-api
-artifact_total: 55
+artifact_total: 56
 asyncapis:
 - description: ''
   name: Bem Webhooks
@@ -789,13 +791,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 69.79
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 87.2
     contract_governance: 31.8
@@ -803,7 +805,7 @@ score:
     developer_ergonomics: 70.3
     discoverability: 71.7
     operational_transparency: 33.3
-  previous_composite: 69.6
+  previous_composite: 69.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -826,8 +828,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -842,6 +844,10 @@ security:
   name: Bem Domain Security
   slug: bem-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Bem Vulnerability Disclosure
+  slug: bem-vulnerability-disclosure
+  summary_line: security.txt · contact published
 - kind: trust-center
   name: Bem Trust Center
   slug: bem-trust-center
@@ -850,10 +856,13 @@ skill_count: 3
 skills:
 - name: Extract structured data from a document
   slug: bem-extract-structured-data
+  url: https://artifacts.apis.io/bem/skills/bem-extract-structured-data.md
 - name: Infer a schema and build an extractor
   slug: bem-infer-schema-and-build-extractor
+  url: https://artifacts.apis.io/bem/skills/bem-infer-schema-and-build-extractor.md
 - name: Subscribe to webhook events and verify signatures
   slug: bem-subscribe-to-webhook-events
+  url: https://artifacts.apis.io/bem/skills/bem-subscribe-to-webhook-events.md
 slug: bem
 tags:
 - Company

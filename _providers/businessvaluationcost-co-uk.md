@@ -209,6 +209,7 @@ skill_count: 1
 skills:
 - name: businessvaluationcost-co-uk-enquiry-process
   slug: businessvaluationcost-co-uk-enquiry-process
+  url: https://artifacts.apis.io/businessvaluationcost-co-uk/skills/businessvaluationcost-co-uk-enquiry-process.md
 slug: businessvaluationcost-co-uk
 tags:
 - Business Valuation

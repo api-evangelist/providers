@@ -1,4 +1,15 @@
 ---
+access_model:
+  confidence: low
+  label: Free
+  onboarding: unknown
+  pricing: free
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
 agent_readiness:
   band: agent-ready
   dimensions:
@@ -27,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -36,7 +49,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 33.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -312,7 +325,7 @@ modified: '2026-12-03'
 name: unicum.gg
 nav: Providers
 network: true
-overview: 'unicum.gg publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including MCP API, OG Images API, Server API, and 9 more. Tagged areas include Gaming, Stats, World of Tanks, Leaderboards, and API.
+overview: 'unicum.gg publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including MCP API, OG Images API, Server API, and 9 more. Tagged areas include Gaming, Stats, World of Tanks, Leaderboards, and MCP.
 
 
   The unicum.gg catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -368,7 +381,7 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
@@ -376,7 +389,7 @@ score:
     developer_ergonomics: 22.7
     discoverability: 85.0
     operational_transparency: 7.1
-  previous_composite: 36.1
+  previous_composite: 36.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -393,8 +406,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 6.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -409,19 +422,22 @@ skill_count: 4
 skills:
 - name: unicum-gg-clan-details
   slug: unicum-gg-clan-details
+  url: https://artifacts.apis.io/unicum-gg/skills/unicum-gg-clan-details.md
 - name: unicum-gg-get-player-full-profile
   slug: unicum-gg-get-player-full-profile
+  url: https://artifacts.apis.io/unicum-gg/skills/unicum-gg-get-player-full-profile.md
 - name: unicum-gg-rate-map
   slug: unicum-gg-rate-map
+  url: https://artifacts.apis.io/unicum-gg/skills/unicum-gg-rate-map.md
 - name: unicum-gg-rate-tank
   slug: unicum-gg-rate-tank
+  url: https://artifacts.apis.io/unicum-gg/skills/unicum-gg-rate-tank.md
 slug: unicum-gg
 tags:
 - Gaming
 - Stats
 - World of Tanks
 - Leaderboards
-- API
 - MCP
 website: https://unicum.gg
 ---

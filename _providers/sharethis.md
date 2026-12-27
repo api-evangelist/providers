@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Public, unauthenticated GET endpoint returning aggregate social sharing metrics for any URL — clicks and shares broken out per network (facebook, twitter, linkedin, pinterest, whatsapp and dozens more
@@ -67,31 +69,85 @@ apis:
   baseurl_source: declared
   description: Generates the "Key Observations" summary for the Sharing Intelligence Overview page from a compact, pre-aggregated metrics payload. The OpenAI key stays server-side.
   name: ShareThis AI Summary API
+  phrasing_intents:
+  - id: postGenerateAiSummary
+    intent: Get AI summary of a property's sharing metrics
+    question: What are the key observations from a property's social sharing metrics?
+  phrasing_ops: 1
   slug: sharethis-ai-summary-api
 - baseURL: https://platform-api.sharethis.com/v2.0
   baseurl_source: declared
   description: ShareThis apps attached to a property
   name: ShareThis Apps API
+  phrasing_intents:
+  - id: postPropertiesByPropertyIdApps
+    intent: Create or update a website app
+    question: How do I install a share or comment app on my site?
+  - id: listPropertyApps
+    intent: List apps on a property
+    question: Which apps are enabled on my property?
+  - id: getPropertyApp
+    intent: Get an app's configuration on a property
+    question: How do I see the configuration of one app on a property?
+  - id: deletePropertyApp
+    intent: Remove an app from a property
+    question: How do I remove an app from my website property?
+  phrasing_ops: 4
   slug: sharethis-apps-api
 - baseURL: https://platform-api.sharethis.com/v2.0
   baseurl_source: declared
   description: Audience analytics for the Sharing Intelligence page.
   name: ShareThis Audience API
+  phrasing_intents:
+  - id: postAudiencePageviews
+    intent: Get total pageviews for a property
+    question: How many total pageviews has my website had over a date range?
+  phrasing_ops: 1
   slug: sharethis-audience-api
 - baseURL: https://platform-api.sharethis.com/v2.0
   baseurl_source: declared
   description: Managing user authentication
   name: ShareThis Authentication API
+  phrasing_intents:
+  - id: postAuthLogin
+    intent: Log in and get an access token
+    question: How do I get a short-lived JWT to use the ShareThis Platform?
+  phrasing_ops: 1
   slug: sharethis-authentication-api
 - baseURL: https://platform-api.sharethis.com/v2.0
   baseurl_source: declared
   description: Manage machine-to-machine (client_credentials) OAuth credentials for the authenticated account. Create a client to receive a client_id and a client_secret (shown once), then exchange them at /v2.0/mcp
   name: ShareThis OAuth Clients API
+  phrasing_intents:
+  - id: postOauthClients
+    intent: Create an OAuth client
+    question: How do I generate machine-to-machine credentials for my account?
+  - id: getOauthClients
+    intent: List OAuth clients
+    question: Which OAuth clients does my account own?
+  - id: deleteOauthClientsByClientId
+    intent: Delete an OAuth client
+    question: How do I revoke an OAuth client I no longer use?
+  phrasing_ops: 3
   slug: sharethis-oauth-clients-api
 - baseURL: https://platform-api.sharethis.com/v2.0
   baseurl_source: declared
   description: Managing properties. A Property represents a single website or domain and is used to configure and manage multiple apps under that domain.
   name: ShareThis Properties API
+  phrasing_intents:
+  - id: postProperties
+    intent: Create a website property
+    question: How do I add a new website to my ShareThis account?
+  - id: getProperties
+    intent: List my website properties
+    question: Which websites have I added to my account?
+  - id: getPropertiesByPropertyId
+    intent: Get a website property
+    question: How do I look up one property by its ID?
+  - id: postPropertiesByPropertyIdValidate
+    intent: Verify a website property
+    question: How do I prove I own a website property?
+  phrasing_ops: 4
   slug: sharethis-properties-api
 artifact_total: 19
 common:
@@ -344,7 +400,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 31.8
@@ -352,7 +408,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 68.3
     operational_transparency: 4.8
-  previous_composite: 51.7
+  previous_composite: 51.6
   provenance:
     conformance: first-party
     contracts:
@@ -368,8 +424,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -388,10 +444,13 @@ skill_count: 3
 skills:
 - name: sharethis-configure-buttons
   slug: sharethis-configure-buttons
+  url: https://artifacts.apis.io/sharethis/skills/sharethis-configure-buttons.md
 - name: sharethis-onboard-property
   slug: sharethis-onboard-property
+  url: https://artifacts.apis.io/sharethis/skills/sharethis-onboard-property.md
 - name: sharethis-share-counts
   slug: sharethis-share-counts
+  url: https://artifacts.apis.io/sharethis/skills/sharethis-share-counts.md
 slug: sharethis
 tags:
 - Company

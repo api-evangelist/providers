@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,19 +48,39 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://triumph.io/terms-of-service/
+- group: operate
+  title: ''
+  type: Support
+  url: https://triumph.io/support/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://triumph.io/privacy-policy/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://triumph.io/about-us/leadership/
+- group: company
+  title: ''
+  type: Blog
+  url: https://triumph.io/about-us/blog/
 - group: other
   href: https://artifacts.apis.io/isometrictechnologies/hosts/isometrictechnologies-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/isometrictechnologies-hosts.yml
 - group: other
   href: https://artifacts.apis.io/isometrictechnologies/vendors/isometrictechnologies-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/isometrictechnologies-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/isometrictechnologies/security/isometrictechnologies-domain-security.yml
@@ -68,44 +90,56 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/isometrictechnologies
+  url: https://iso.io
+coverage:
+  checked: '2026-12-24'
+  detail: Provider docs are public HTML pages without any machine‑readable OpenAPI, AsyncAPI, GraphQL or other contract.
+  evidence:
+  - status: 200
+    url: https://triumph.io/broker/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-12-04'
-description: 'Isometrictechnologies is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Triumph Network provides freight‑related payments, banking, factoring, insurance, equipment finance and intelligence services to freight brokers, carriers, shippers and invoice factors. The platform automates invoice processing, centralizes payments and offers access to financing and risk‑mitigation tools. Triumph’s products are offered through TBK Bank and its affiliated insurance and fuel‑card partners.
+image: https://triumph.io/api/opengraph-image?image_src=https%3A%2F%2Fstatic.triumph.io%2Fwp-content%2Fuploads%2F2025%2F02%2FTriumph-Graphic-1.png
 layout: provider
 modified: '2026-12-04'
 name: Isometrictechnologies
 nav: Providers
 network: true
-overview: Isometrictechnologies is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: 'Isometrictechnologies is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Payments, Factoring, Freight, Banking, and Insurance.
+
+
+  Isometrictechnologies'' developer surface includes support, engineering blog, and 7 more developer resources.'
 random_paper: 19
 score:
   band: minimal
-  composite: 0.7
+  composite: 8.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.93
+      contribution: -1.19
       facet: regulatory
-      mean: 15.1
-      score: 2.2
+      mean: 16.6
+      score: 8.7
       weight: 0.15
-    base: 2.68
+    base: 9.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.75
+    uncapped: 8.62
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 15.0
+    artifact_dirs: 8
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 7.9
   facets:
-    access_clarity: 0.0
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 26.8
+    developer_ergonomics: 7.0
+    discoverability: 50.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -113,19 +147,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 0.4
-  provenance: null
+  previous_composite: 0.7
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 2.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    matched_via: tags
+    regime: Insurance
+    regime_id: insurance
+    score: 8.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -135,9 +168,16 @@ security:
 - kind: domain-security
   name: Isometrictechnologies Domain Security
   slug: isometrictechnologies-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: isometrictechnologies
 tags:
-- Company
-website: https://equityzen.com/company/isometrictechnologies
+- Payments
+- Factoring
+- Freight
+- Banking
+- Insurance
+- Equipment Finance
+- Intelligence
+- Supply Chain Finance
+website: https://iso.io
 ---

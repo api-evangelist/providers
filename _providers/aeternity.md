@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 53.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - description: A remote Model Context Protocol endpoint published on aeternity.com and advertised through RFC 9728 protected-resource metadata and RFC 8414 authorization-server metadata. The endpoint is OAuth 2.1 ga
@@ -695,7 +697,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 21.3
     contract_governance: 18.2
@@ -703,7 +705,7 @@ score:
     developer_ergonomics: 80.8
     discoverability: 80.0
     operational_transparency: 61.9
-  previous_composite: 54.2
+  previous_composite: 54.3
   provenance:
     conformance: derived
     contracts:
@@ -719,8 +721,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -739,12 +741,16 @@ skill_count: 4
 skills:
 - name: aeternity-inspect-token-contract
   slug: aeternity-inspect-token-contract
+  url: https://artifacts.apis.io/aeternity/skills/aeternity-inspect-token-contract.md
 - name: aeternity-read-account-history
   slug: aeternity-read-account-history
+  url: https://artifacts.apis.io/aeternity/skills/aeternity-read-account-history.md
 - name: aeternity-submit-transaction
   slug: aeternity-submit-transaction
+  url: https://artifacts.apis.io/aeternity/skills/aeternity-submit-transaction.md
 - name: aeternity-watch-chain-events
   slug: aeternity-watch-chain-events
+  url: https://artifacts.apis.io/aeternity/skills/aeternity-watch-chain-events.md
 slug: aeternity
 tags:
 - Blockchain

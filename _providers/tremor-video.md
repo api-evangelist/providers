@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 5
 apis:
 - baseURL: https://services.amobee.com/campaign/v5/api
@@ -293,8 +295,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -314,10 +316,13 @@ skill_count: 3
 skills:
 - name: Authenticate against the Nexxen DSP API and read a resource list
   slug: tremor-video-authenticate-and-read
+  url: https://artifacts.apis.io/tremor-video/skills/tremor-video-authenticate-and-read.md
 - name: Build a Nexxen DSP campaign end to end
   slug: tremor-video-build-a-campaign
+  url: https://artifacts.apis.io/tremor-video/skills/tremor-video-build-a-campaign.md
 - name: Run a Nexxen DSP performance report
   slug: tremor-video-run-a-report
+  url: https://artifacts.apis.io/tremor-video/skills/tremor-video-run-a-report.md
 slug: tremor-video
 tags:
 - Company

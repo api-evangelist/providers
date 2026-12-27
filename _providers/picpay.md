@@ -1,11 +1,12 @@
 ---
 access_model:
   confidence: low
-  label: Unknown
+  label: Paid
   onboarding: unknown
-  pricing: unknown
+  pricing: paid
   public: false
   source:
+  - plans
   - security
   trial: false
   try_now: false
@@ -37,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - description: Public REST API on appws.picpay.com that lets merchants charge a PicPay user's wallet from an ecommerce checkout. Creates a payment with a referenceId, returns a payment URL plus a QR code for the buy
@@ -61,8 +64,37 @@ apis:
 - description: Lets merchants accept remote sales by generating a hosted PicPay checkout link that can be paid with credit card, PIX, or the PicPay wallet. Useful for social-commerce, invoicing, and conversational s
   name: PicPay Payment Link API
   slug: picpay-payment-link-api
-artifact_total: 5
+artifact_total: 6
 common:
+- group: commercial
+  href: https://artifacts.apis.io/picpay/plans/picpay-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/picpay-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/picpay/llms/picpay-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/picpay-llms.txt
+- group: other
+  href: https://artifacts.apis.io/picpay/hosts/picpay-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/picpay-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/picpay/integrations/picpay-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/picpay-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/picpay/vendors/picpay-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/picpay-vendors.yml
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://picpay.com/pt-br/sala-de-imprensa/institucional/pricing-ipo
 - group: auth
   href: https://artifacts.apis.io/picpay/security/picpay-domain-security.yml
   title: ''
@@ -84,10 +116,6 @@ common:
   title: ''
   type: Documentation
   url: https://picpay.github.io/picpay-docs-ms-ecommerce-checkout/en/docs/introduction/
-- group: other
-  title: ''
-  type: Business
-  url: https://www.picpay.com/site/parapme
 - group: other
   title: PicPay Wallet & Banking
   type: Product
@@ -188,6 +216,14 @@ common:
   title: PicPay Android
   type: PlayStore
   url: https://play.google.com/store/apps/details?id=com.picpay
+coverage:
+  checked: '2026-12-21'
+  detail: Developer portal pages render only via JavaScript, preventing machine‑readable spec discovery.
+  evidence:
+  - status: 403
+    url: https://developers-business.picpay.com/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-25'
 description: PicPay is a Brazilian fintech super-app and digital bank serving over 67 million users with a digital wallet, payment account, credit and debit cards, personal loans, investments (Cofrinho / fixed income), insurance, and PIX-based money movement. Founded in 2012 and acquired by J&F Investimentos (the holding company behind JBS) in 2015, PicPay is controlled today by J&F Participações and in 2024 incorporated the retail customer base of Banco Original to consolidate the group's consumer banking strategy. For developers and merchants, PicPay Business exposes a set of REST APIs that let online stores accept the PicPay wallet, credit/debit cards, PIX, and payment links as payment methods. The historical Ecommerce Public API on appws.picpay.com is authenticated with the x-picpay-token / x-seller-token headers and remains in use for direct wallet checkout. A newer unified business developer portal at developers-business.picpay.com publishes the Gateway PicPay Checkout API, Carteira
   PicPay Wallet API, PIX API, and Payment Link API, all of which now use OAuth 2.0 client_credentials bearer JWTs minted at api.picpay.com/oauth2/token (5-minute TTL) and webhook callbacks for payment status notifications. PicPay also publishes GitHub repos for Magento, Shopify, and Wake ecommerce integrations, plus its open developer documentation for the wallet and PIX APIs under picpay.github.io. PicPay reported a return to profitability in 2023 and is reportedly working with Citigroup on a U.S. IPO.
@@ -200,11 +236,15 @@ network: true
 overview: 'PicPay is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Payments, Digital Wallet, Digital Bank, Neobank, and Fintech.
 
 
-  PicPay''s developer surface includes developer portal, documentation, engineering blog, support, YouTube channel, and 26 more developer resources.'
+  PicPay''s developer surface includes pricing, developer portal, documentation, engineering blog, support, YouTube channel, and 30 more developer resources.'
+plans:
+- name: PicPay Plans Pricing
+  plan_count: 1
+  slug: picpay-plans-pricing
 random_paper: 6
 score:
   band: emerging
-  composite: 19.3
+  composite: 24.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -213,19 +253,19 @@ score:
       mean: 19.5
       score: 10.5
       weight: 0.15
-    base: 20.63
+    base: 25.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.28
+    uncapped: 24.38
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 35.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 80.0
+    artifact_dirs: 13
+    catalog_earned: 43.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 72.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 5.1
   facets:
-    access_clarity: 8.5
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 51.2
@@ -238,17 +278,18 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 19.0
-  provenance: null
+  previous_composite: 19.3
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 10.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -18,11 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    cli: quarter
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,7 +33,7 @@ agent_readiness:
     idempotency: false
     markdown_negotiation: na
     mcp_registry_listing: na
-    mcp_server: documented
+    mcp_server: false
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-12-20'
+  score: 31.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -92,7 +94,7 @@ apis:
   description: The AgentQL Tetra (Remote Chrome Browser) API from AgentQL — 4 operation(s) for agentql tetra (remote chrome browser).
   name: AgentQL AgentQL Tetra (Remote Chrome Browser) API
   slug: agentql-agentql-tetra-remote-chrome-browser-api
-artifact_total: 58
+artifact_total: 67
 collections:
 - collection_type: postman
   name: AgentQL Query Data API
@@ -113,6 +115,83 @@ collections:
   name: AgentQL Query Data Remote Browser API
   slug: open-agentql-remote-browser-api
 common:
+- group: design
+  href: https://artifacts.apis.io/agentql/rules/agentql-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/agentql-rules.yml
+- group: design
+  href: https://artifacts.apis.io/agentql/rules/agentql-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/agentql-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/agentql/json-ld/agentql-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/agentql-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/agentql/vocabulary/agentql-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/agentql-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/agentql/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/agentql/data-model/agentql-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/agentql-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/agentql/changelog/agentql-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/agentql-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/agentql/errors/agentql-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/agentql-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/agentql/conformance/agentql-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/agentql-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/agentql/hosts/agentql-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/agentql-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/agentql/integrations/agentql-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/agentql-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/agentql/vendors/agentql-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/agentql-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/agentql/packages/agentql-packages.yml
+  title: ''
+  type: Packages
+  url: packages/agentql-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.agentql.com/legal/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.agentql.com/legal/privacy-policy
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.agentql.com/release-notes
 - group: operate
   href: https://artifacts.apis.io/agentql/rate-limits/agentql-rate-limits.yml
   title: ''
@@ -189,10 +268,6 @@ common:
   url: https://www.npmjs.com/package/agentql
 - group: build
   title: ''
-  type: CLI
-  url: https://docs.agentql.com/cli
-- group: build
-  title: ''
   type: GitHubOrganization
   url: https://github.com/tinyfish-io
 - group: build
@@ -252,6 +327,12 @@ integrations:
 - description: Extend Playwright browser automation with AgentQL AI-powered element querying and data extraction.
   name: Playwright
 json_schemas:
+- name: BrowserRequest
+  property_count: 11
+  slug: agentql-browser-request
+- name: BrowserSession
+  property_count: 3
+  slug: agentql-browser-session
 - name: CreateSessionRequest
   property_count: 4
   slug: agentql-create-session-request
@@ -273,6 +354,18 @@ json_schemas:
 - name: ResponseMetadata
   property_count: 2
   slug: agentql-response-metadata
+- name: RestQueryResponse
+  property_count: 2
+  slug: agentql-rest-query-response
+- name: RestWebPageQueryRequest
+  property_count: 5
+  slug: agentql-rest-web-page-query-request
+- name: TelemetryListResponse
+  property_count: 6
+  slug: agentql-telemetry-list-response
+- name: UsageResponse
+  property_count: 2
+  slug: agentql-usage-response
 json_structures:
 - name: AgentQL Create Session Request Structure
   property_count: 4
@@ -312,10 +405,10 @@ network: true
 overview: 'AgentQL publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Query Data API, Query Document API, Remote Browser API, and 4 more. Tagged areas include Agents, Artificial Intelligence, Web Scraping, Data Extraction, and Browser Automation.
 
 
-  The AgentQL catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The AgentQL catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  AgentQL''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, engineering blog, support, and 14 more developer resources.'
+  AgentQL''s developer surface includes changelog, authentication, developer portal, documentation, getting-started guide, pricing, engineering blog, and 29 more developer resources.'
 plans:
 - name: AgentQL Plans Pricing
   plan_count: 4
@@ -337,16 +430,28 @@ rules:
     info: 1
     warn: 4
   slug: agentql-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 90
+  extends:
+  - spectral:oas
+  name: AgentQL API Rules
+  rule_count: 49
+  severity_counts:
+    error: 46
+    hint: 0
+    info: 2
+    warn: 1
+  slug: agentql-rules
 score:
   band: developing
-  composite: 40.4
+  composite: 51.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: 0.66
       facet: regulatory
       mean: 15.1
-      score: 12.6
+      score: 19.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -354,41 +459,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.51
+    base: 51.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.43
+    uncapped: 51.51
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 69.3
+    artifact_dirs: 37
+    catalog_earned: 84.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.8
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 11.1
   facets:
-    access_clarity: 40.4
-    contract_governance: 9.8
-    contract_quality: 55.0
-    developer_ergonomics: 52.3
-    discoverability: 65.0
-    operational_transparency: 11.9
-  previous_composite: 40.0
+    access_clarity: 57.4
+    contract_governance: 31.8
+    contract_quality: 61.7
+    developer_ergonomics: 54.1
+    discoverability: 66.1
+    operational_transparency: 26.2
+  previous_composite: 40.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 66.7
       derived: 2
       marker_coverage: 100.0
       total: 6
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 19.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -402,6 +510,14 @@ security:
   name: AgentQL Domain Security
   slug: agentql-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 2
+skills:
+- name: agentql-create-session-and-check-usage
+  slug: agentql-create-session-and-check-usage
+  url: https://artifacts.apis.io/agentql/skills/agentql-create-session-and-check-usage.md
+- name: agentql-query-and-usage
+  slug: agentql-query-and-usage
+  url: https://artifacts.apis.io/agentql/skills/agentql-query-and-usage.md
 slug: agentql
 tags:
 - Agents

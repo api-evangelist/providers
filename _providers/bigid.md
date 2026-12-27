@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -62,51 +64,152 @@ apis:
   baseurl_source: spec
   description: Authenticate against a BigID deployment using either username/password or a long-lived user token. Exchange a user token for a short-lived system token (JWT) used to authorize subsequent REST API call
   name: BigID Authentication API
+  phrasing_intents:
+  - id: createSession
+    intent: Log in with username and password
+    question: How do I get an auth token to call the BigID REST API?
+  - id: refreshAccessToken
+    intent: Exchange a user token for a system token
+    question: How do I get a short-lived system token from my long-lived user token?
+  phrasing_ops: 2
   slug: bigid-authentication-api
 - baseURL: https://sandbox.bigid.tools/api/v1
   baseurl_source: spec
   description: Programmatically manage data source connections in BigID. List, create, test, and export data sources, and inspect the catalog of available connector templates (e.g. rdb-mysql, s3-v2, snowflake, share
   name: BigID Data Sources API
+  phrasing_intents:
+  - id: listDataSources
+    intent: List configured data sources
+    question: Which data sources are configured in my BigID deployment?
+  - id: createDataSource
+    intent: Create a data source connection
+    question: How do I connect a new database or cloud storage to BigID?
+  - id: testDataSourceConnection
+    intent: Test a data source connection
+    question: Can I check connectivity to a data source before saving it?
+  - id: exportDataSources
+    intent: Export configured data sources
+    question: Can I download all configured data sources as a JSON file?
+  phrasing_ops: 4
   slug: bigid-data-sources-api
 - baseURL: https://sandbox.bigid.tools/api/v1
   baseurl_source: spec
   description: Configure and execute BigID scans. Create scan profiles to control which data sources are scanned and using which classifier template, then start and monitor scan executions and parent-scan rollups.
   name: BigID Scans API
+  phrasing_intents:
+  - id: listScans
+    intent: List data discovery scan executions
+    question: Which data discovery scans have run on our tenant?
+  - id: startScan
+    intent: Start a data discovery scan
+    question: How do I kick off a data discovery scan?
+  - id: listParentScans
+    intent: List parent scans
+    question: What parent scans are available for filtering?
+  - id: getScanStatus
+    intent: Check a scan's status
+    question: Is my data discovery scan still running or has it finished?
+  phrasing_ops: 4
   slug: bigid-scans-api
 - baseURL: https://sandbox.bigid.tools/api/v1
   baseurl_source: spec
   description: Run Data Subject Access Requests (DSARs) and retrieve the resulting reports. Inspect available DSAR profiles and identifier attributes, submit new DSAR scans, poll status, and download short or full r
   name: BigID DSAR API
+  phrasing_intents:
+  - id: listDsarProfiles
+    intent: List DSAR profiles
+    question: Which DSAR profiles are configured in my BigID environment?
+  - id: listDsarAttributes
+    intent: List attributes for a DSAR profile
+    question: What identifier attributes does a DSAR profile use?
+  - id: createDsarReport
+    intent: Submit a DSAR scan request
+    question: How do I submit a data subject access request scan?
+  - id: getDsarReportStatus
+    intent: Check a DSAR request status
+    question: Has my data subject access request finished?
+  - id: getDsarShortReport
+    intent: Download a DSAR short report
+    question: Can I get a DSAR result as JSON or CSV?
+  phrasing_ops: 5
   slug: bigid-dsar-api
 - baseURL_template: https://{deployment}.bigid.com/api/v1
   baseurl_source: spec_template
   description: DSPM cases and remediation.
   name: BigID Actionable Insights API
+  phrasing_intents:
+  - id: listActionableInsightsCases
+    intent: List security issues from actionable insights
+    question: Which data security issues are still open in actionable insights?
+  - id: bulkUpdateActionableInsightsCases
+    intent: Resolve or update actionable insights cases in bulk
+    question: How do I resolve several actionable insights cases at once?
+  - id: updateActionableInsightsCaseStatus
+    intent: Resolve an actionable insights case with a reason
+    question: How do I close a single actionable insights case?
+  phrasing_ops: 3
   slug: bigid-actionable-insights-api
 - baseURL_template: https://{deployment}.bigid.com/api/v1
   baseurl_source: spec_template
   description: Browse catalog objects.
   name: BigID Catalog API
+  phrasing_intents:
+  - id: queryDataCatalog
+    intent: Query the data catalog
+    question: Which data catalog entries match a filter like has_duplicates="true"?
+  - id: listSimilarClusterColumns
+    intent: List columns in a similarity cluster
+    question: Which columns belong to a given similarity cluster?
+  phrasing_ops: 2
   slug: bigid-catalog-api
 - baseURL_template: https://{deployment}.bigid.com/api/v1
   baseurl_source: spec_template
   description: Cluster analysis operations.
   name: BigID Clusters API
+  phrasing_intents:
+  - id: listClusters
+    intent: List data clusters
+    question: What clusters of similar data has BigID found?
+  phrasing_ops: 1
   slug: bigid-clusters-api
 - baseURL: https://sandbox.bigid.tools/api/v1
   baseurl_source: spec
   description: Inspect available connector templates.
   name: BigID Connector Templates API
+  phrasing_intents:
+  - id: listConnectorTemplates
+    intent: List data source connector templates
+    question: Which data source connector templates are available in my BigID deployment?
+  - id: getConnectorTemplate
+    intent: Get a connector template for a data source type
+    question: What does the connector template look like for a specific data source type?
+  phrasing_ops: 2
   slug: bigid-connector-templates-api
 - baseURL_template: https://{deployment}.bigid.com/api/v1
   baseurl_source: spec_template
   description: Export catalog metadata.
   name: BigID Metadata Export API
+  phrasing_intents:
+  - id: getCatalogObjectColumns
+    intent: Get column-level metadata for catalog objects
+    question: What column-level metadata is available for my data catalog objects?
+  - id: getCatalogObjectAttributes
+    intent: Get attribute-level metadata for unstructured objects
+    question: Which classifier hits were found for unstructured catalog objects?
+  phrasing_ops: 2
   slug: bigid-metadata-export-api
 - baseURL: https://sandbox.bigid.tools/api/v1
   baseurl_source: spec
   description: Configure recurring scan profiles.
   name: BigID Scan Profiles API
+  phrasing_intents:
+  - id: createScanProfile
+    intent: Create a data scan profile
+    question: How do I create a scan profile that runs against specific data sources?
+  - id: getScanProfile
+    intent: Get a scan profile
+    question: What data sources and schedule does a scan profile use?
+  phrasing_ops: 2
   slug: bigid-scan-profiles-api
 artifact_total: 87
 collections:
@@ -544,13 +647,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 54.75
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 64.0
     catalog_earned_first_party: 0.0
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 57.4
     contract_governance: 27.3
@@ -565,7 +668,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 54.5
+  previous_composite: 54.8
   provenance:
     agentic_access: derived
     contracts:
@@ -580,8 +683,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

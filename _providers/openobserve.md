@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 126
   human_in_the_loop: 7
@@ -748,7 +750,7 @@ rules:
   slug: openobserve-rules
 score:
   band: strong
-  composite: 61.3
+  composite: 61.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -758,9 +760,9 @@ score:
       score: 34.1
       weight: 0.15
     - against: base
-      contribution: 2.92
+      contribution: 2.62
       facet: open_source
-      score: 82.1
+      score: 79.1
       weight: 0.1
     - against: peer mean
       contribution: 2.62
@@ -770,7 +772,7 @@ score:
       weight: 0.1
     base: 52.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.27
+    uncapped: 60.97
   coverage:
     artifact_dirs: 39
     catalog_earned: 68.8
@@ -778,7 +780,7 @@ score:
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: -0.3
   facets:
     access_clarity: 40.4
     contract_governance: 35.6
@@ -788,8 +790,8 @@ score:
     operational_transparency: 50.0
   open_source:
     applies: true
-    score: 82.1
-  previous_composite: 60.3
+    score: 79.1
+  previous_composite: 61.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -806,8 +808,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -834,12 +836,16 @@ skill_count: 4
 skills:
 - name: openobserve-alerts-create-and-enable
   slug: openobserve-alerts-create-and-enable
+  url: https://artifacts.apis.io/openobserve/skills/openobserve-alerts-create-and-enable.md
 - name: openobserve-create-and-enable-pipeline
   slug: openobserve-create-and-enable-pipeline
+  url: https://artifacts.apis.io/openobserve/skills/openobserve-create-and-enable-pipeline.md
 - name: openobserve-create-and-trigger-report
   slug: openobserve-create-and-trigger-report
+  url: https://artifacts.apis.io/openobserve/skills/openobserve-create-and-trigger-report.md
 - name: openobserve-service-streams-analytics-correlation
   slug: openobserve-service-streams-analytics-correlation
+  url: https://artifacts.apis.io/openobserve/skills/openobserve-service-streams-analytics-correlation.md
 slug: openobserve
 tags:
 - Observability

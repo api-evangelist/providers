@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,13 +52,27 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 6
 apis:
 - baseURL: https://api.bombora.com/reference/v1
   baseurl_source: contract
   description: 'Streams Bombora''s Company Surge intent signals — account-level scores against 18,000+ B2B intent topics — derived from the Bombora Data Cooperative. Subscribers pull weekly Surge scores for monitored '
   name: Bombora Intent API
+  phrasing_intents:
+  - id: getTopics
+    intent: List intent topics
+    question: What topics are available for intent targeting?
+  - id: getB2cInterest
+    intent: List B2C interest attributes
+    question: Which B2C interest attributes can I target?
+  - id: getB2bInterestGroups
+    intent: List B2B interest group attributes
+    question: Which B2B interest group attributes exist?
+  - id: getDemographicB2bPersonas
+    intent: List B2B persona attributes
+    question: Which demographic B2B personas can I use?
+  phrasing_ops: 4
   slug: bombora-intent-api
 - description: Partner API for orchestrating Company Surge reports — create reports with topic, geography, blacklist, and AutoGen options (POST /v4/Surge/Create), list reports (GET /v4/Surge/GetList), and retrieve r
   name: Bombora Company Surge API (v4)
@@ -65,76 +81,256 @@ apis:
   baseurl_source: declared
   description: The Accounts API from Bombora — 4 operation(s) for accounts.
   name: Bombora Accounts API
+  phrasing_intents:
+  - id: updateAccounts
+    intent: Add or update accounts in an account list
+    question: How do I add new accounts to an account list?
+  - id: deleteAccountListByAccountListIdAccounts
+    intent: Clear all accounts from a list
+    question: How do I empty every company out of a manual account list?
+  - id: getAccountListByAccountListIdAccountsDomains
+    intent: List the domains in an account list
+    question: Which company domains are in my account list?
+  - id: postAccountListByAccountListIdAccountsSearch
+    intent: Request account data from a list
+    question: How do I fetch account data from an account list?
+  - id: getAccountListByAccountListIdAccountsSearch
+    intent: Get paginated account data from a list
+    question: How do I page through the accounts in an account list?
+  - id: postAccountListByAccountListIdDeleteAccounts
+    intent: Remove accounts from a list
+    question: How do I remove specific companies from a manual account list?
+  phrasing_ops: 6
   slug: bombora-accounts-api
 - baseURL: https://api.bombora.com
   baseurl_source: declared
   description: The Activate API from Bombora — 1 operation(s) for activate.
   name: Bombora Activate API
+  phrasing_intents:
+  - id: putByDataexchangeByExternalIdByPartnerIdActivate
+    intent: Activate a suspended digital audience
+    question: How do I turn a suspended digital audience back on?
+  phrasing_ops: 1
   slug: bombora-activate-api
 - baseURL: https://api.bombora.com
   baseurl_source: declared
   description: The Data API from Bombora — 1 operation(s) for data.
   name: Bombora Data API
+  phrasing_intents:
+  - id: getData
+    intent: Retrieve paginated intent data
+    question: How do I page through the intent data I requested?
+  - id: postData
+    intent: Request intent data by signal definition or topics
+    question: How do I request intent data for a specific signal definition?
+  phrasing_ops: 2
   slug: bombora-data-api
 - baseURL: https://api.bombora.com
   baseurl_source: declared
   description: The Demographic API from Bombora — 4 operation(s) for demographic.
   name: Bombora Demographic API
+  phrasing_intents:
+  - id: getDemographicFunctionalArea
+    intent: List employee functional areas
+    question: What functional areas do employees work in?
+  - id: getDemographicSeniority
+    intent: List employee seniority levels
+    question: What seniority levels do employees hold?
+  - id: getDemographicProfessionalGroup
+    intent: List employee professional groups
+    question: What professional groups do employees belong to?
+  - id: getDemographicB2bPersonas
+    intent: List B2B personas
+    question: Which B2B personas identify employees showing positive intent?
+  phrasing_ops: 4
   slug: bombora-demographic-api
 - baseURL: https://api.bombora.com
   baseurl_source: declared
   description: The Destinations API from Bombora — 4 operation(s) for destinations.
   name: Bombora Destinations API
+  phrasing_intents:
+  - id: getDestinations
+    intent: List webhook destinations
+    question: Which webhook destinations have I set up to receive events?
+  - id: postDestination
+    intent: Create a webhook destination
+    question: How do I create a destination for my webhook events?
+  - id: getDestinationByDestinationId
+    intent: Get a webhook destination
+    question: What address and headers does a specific destination use?
+  - id: putDestinationByDestinationId
+    intent: Replace a webhook destination's address
+    question: How do I change the URL a destination posts to?
+  - id: deleteDestinationByDestinationId
+    intent: Delete a webhook destination
+    question: How do I delete a destination I no longer use?
+  - id: putDestinationByDestinationIdAuth
+    intent: Set a destination's HMAC secret
+    question: How do I secure a destination with a HMAC secret?
+  phrasing_ops: 6
   slug: bombora-destinations-api
 - baseURL: https://api.bombora.com
   baseurl_source: declared
   description: The Digital Audience Builder (DAB) API API from Bombora — 2 operation(s) for digital audience builder (dab) api.
   name: Bombora Digital Audience Builder (DAB) API
+  phrasing_intents:
+  - id: postByDataexchange
+    intent: Create a digital audience
+    question: How do I build a custom audience from company surge data?
+  - id: getByDataexchangeByExternalIdByPartnerId
+    intent: Get a digital audience
+    question: What topics and domains does an existing audience have?
+  - id: putByDataexchangeByExternalIdByPartnerId
+    intent: Update a digital audience
+    question: How do I change the end date of an existing audience?
+  - id: deleteByDataexchangeByExternalIdByPartnerId
+    intent: Delete a digital audience
+    question: How do I delete a custom audience?
+  phrasing_ops: 4
   slug: bombora-digital-audience-builder-dab-api-api
 - baseURL: https://api.bombora.com
   baseurl_source: declared
   description: The Estimate API from Bombora — 1 operation(s) for estimate.
   name: Bombora Estimate API
+  phrasing_intents:
+  - id: postByDataexchangeEstimate
+    intent: Estimate a digital audience's size
+    question: How many people in a digital audience match my topics?
+  phrasing_ops: 1
   slug: bombora-estimate-api
 - baseURL: https://api.bombora.com
   baseurl_source: declared
   description: The Events API from Bombora — 2 operation(s) for events.
   name: Bombora Events API
+  phrasing_intents:
+  - id: getDestinationByDestinationIdEvents
+    intent: List events a webhook destination subscribes to
+    question: Which events is a webhook destination subscribed to?
+  - id: getDestinationByDestinationIdEventByEventType
+    intent: Get one event type's config on a destination
+    question: Is a specific event type enabled on a webhook destination?
+  - id: putDestinationByDestinationIdEventByEventType
+    intent: Enable or disable an event type on a destination
+    question: How do I stop a webhook destination from receiving a certain event type?
+  - id: deleteDestinationByDestinationIdEventByEventType
+    intent: Remove an event type from a destination
+    question: How do I unsubscribe a webhook destination from one event type?
+  phrasing_ops: 4
   slug: bombora-events-api
 - baseURL: https://api.bombora.com
   baseurl_source: declared
   description: The Firmographic API from Bombora — 3 operation(s) for firmographic.
   name: Bombora Firmographic API
+  phrasing_intents:
+  - id: getFirmographicCompanySize
+    intent: List company size attributes
+    question: What company size values can I use for firmographics?
+  - id: getFirmographicIndustry
+    intent: List industry attributes
+    question: What industry values can I use for firmographics?
+  - id: getFirmographicRevenue
+    intent: List company revenue attributes
+    question: What company revenue values can I use for firmographics?
+  phrasing_ops: 3
   slug: bombora-firmographic-api
 - baseURL: https://api.bombora.com
   baseurl_source: declared
   description: The Geographic API from Bombora — 3 operation(s) for geographic.
   name: Bombora Geographic API
+  phrasing_intents:
+  - id: getGeographicCountry
+    intent: List country attributes
+    question: Which countries are available for targeting?
+  - id: getGeographicState
+    intent: List US and Canadian state attributes
+    question: What states are available for targeting in the US and Canada?
+  - id: getGeographicMetroArea
+    intent: List metropolitan area attributes
+    question: Which metropolitan areas are available for targeting?
+  phrasing_ops: 3
   slug: bombora-geographic-api
 - baseURL: https://api.bombora.com
   baseurl_source: declared
   description: The Install Data API from Bombora — 1 operation(s) for install data.
   name: Bombora Install Data API
+  phrasing_intents:
+  - id: getInstallDataProducts
+    intent: List products with install data
+    question: Which technologies do we have install data for?
+  phrasing_ops: 1
   slug: bombora-install-data-api
 - baseURL: https://api.bombora.com
   baseurl_source: declared
   description: The SignalDefinition API from Bombora — 5 operation(s) for signaldefinition.
   name: Bombora Signal Definition API
+  phrasing_intents:
+  - id: getSignalDefinitionBySignalDefinitionId
+    intent: Get one intent signal definition
+    question: What keywords and URLs make up a particular intent signal definition?
+  - id: putSignalDefinitionBySignalDefinitionId
+    intent: Replace a signal definition
+    question: How do I update the topics in an existing signal definition?
+  - id: deleteSignalDefinitionBySignalDefinitionId
+    intent: Delete an intent signal definition
+    question: How do I delete an intent signal definition?
+  - id: postSignalDefinition
+    intent: Create an intent signal definition
+    question: How do I create a new intent signal definition from keywords?
+  - id: getSignalDefinitions
+    intent: List all intent signal definitions
+    question: Which intent signal definitions exist in my account?
+  - id: getSignalDefinitionBySignalDefinitionIdMetadata
+    intent: Get metadata of a signal definition
+    question: What metadata is stored on a signal definition?
+  - id: putSignalDefinitionBySignalDefinitionIdMetadata
+    intent: Update metadata on a signal definition
+    question: How do I rename or redescribe an existing signal definition?
+  - id: getSignalDefinitionBySignalDefinitionIdProductDefinition
+    intent: Get a signal's product definition
+    question: What keywords and URLs are in a signal's product definition?
+  phrasing_ops: 9
   slug: bombora-signaldefinition-api
 - baseURL: https://api.bombora.com
   baseurl_source: declared
   description: The Suspend API from Bombora — 1 operation(s) for suspend.
   name: Bombora Suspend API
+  phrasing_intents:
+  - id: putByDataexchangeByExternalIdByPartnerIdSuspend
+    intent: Suspend a digital audience
+    question: How do I pause a digital audience I built in DAB?
+  phrasing_ops: 1
   slug: bombora-suspend-api
 - baseURL: https://api.bombora.com
   baseurl_source: contract
   description: The Oauth API from Bombora — 1 operation(s) for oauth.
   name: Bombora OAUTH API
+  phrasing_intents:
+  - id: postOauthToken
+    intent: Get a bearer token for the API
+    question: How do I get a bearer token to call Bombora's APIs?
+  phrasing_ops: 1
   slug: bombora-oauth-api
 - baseURL: https://api.bombora.com/account-list/v1
   baseurl_source: contract
   description: The account lists API from Bombora — 2 operation(s) for account lists.
   name: Bombora account lists API
+  phrasing_intents:
+  - id: getAccountList
+    intent: List account lists
+    question: What account lists do I have defined?
+  - id: postAccountList
+    intent: Create an account list
+    question: How do I create a new list of accounts?
+  - id: getAccountListByAccountListId
+    intent: Get an account list
+    question: What accounts are in a particular account list?
+  - id: putAccountListByAccountListId
+    intent: Update an account list
+    question: Can I change the specification of an existing account list?
+  - id: deleteAccountListByAccountListId
+    intent: Delete an account list
+    question: How do I delete an account list?
+  phrasing_ops: 5
   slug: bombora-account-lists-api
 artifact_total: 37
 asyncapis:
@@ -483,7 +679,7 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 31.9
     contract_governance: 18.2
@@ -504,7 +700,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.8
+  previous_composite: 48.0
   provenance:
     conformance: derived
     contracts:
@@ -520,8 +716,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -540,16 +736,22 @@ skill_count: 6
 skills:
 - name: Build and maintain a Bombora account list
   slug: bombora-account-lists
+  url: https://artifacts.apis.io/bombora/skills/bombora-account-lists.md
 - name: Authenticate against the Bombora APIs
   slug: bombora-authenticate
+  url: https://artifacts.apis.io/bombora/skills/bombora-authenticate.md
 - name: Build, estimate and activate a Bombora digital audience
   slug: bombora-digital-audience
+  url: https://artifacts.apis.io/bombora/skills/bombora-digital-audience.md
 - name: Resolve Bombora reference attributes
   slug: bombora-reference-data
+  url: https://artifacts.apis.io/bombora/skills/bombora-reference-data.md
 - name: Define a Bombora intent signal and pull its data
   slug: bombora-signal-definition-and-intent
+  url: https://artifacts.apis.io/bombora/skills/bombora-signal-definition-and-intent.md
 - name: Receive Bombora events over webhooks
   slug: bombora-webhook-destinations
+  url: https://artifacts.apis.io/bombora/skills/bombora-webhook-destinations.md
 slug: bombora
 tags:
 - Intent Data

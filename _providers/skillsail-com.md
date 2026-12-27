@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 48.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -351,7 +353,7 @@ score:
     catalog_gap: 44.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 54.5
+  delta: 0.0
   facets:
     access_clarity: 59.6
     contract_governance: 35.6
@@ -359,7 +361,7 @@ score:
     developer_ergonomics: 52.9
     discoverability: 90.0
     operational_transparency: 26.2
-  previous_composite: 1.1
+  previous_composite: 55.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -371,9 +373,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -391,8 +393,10 @@ skill_count: 2
 skills:
 - name: connect-to-skillsail-mcp
   slug: skillsail-com-connect-to-skillsail-mcp
+  url: https://artifacts.apis.io/skillsail-com/skills/skillsail-com-connect-to-skillsail-mcp.md
 - name: discover-skillsail-api
   slug: skillsail-com-discover-skillsail-api
+  url: https://artifacts.apis.io/skillsail-com/skills/skillsail-com-discover-skillsail-api.md
 slug: skillsail-com
 tags:
 - Company

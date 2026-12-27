@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: Nextra is the core Next.js plugin and library that provides MDX compilation, file-system page mapping, static image handling, search indexing, syntax highlighting, LaTeX support, and i18n utilities. I
@@ -61,6 +63,21 @@ apis:
   slug: nextra-theme-blog
 artifact_total: 12
 common:
+- group: design
+  href: https://artifacts.apis.io/nextra/rules/nextra-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/nextra-jsonschema-spectral-rules.yml
+- group: other
+  href: https://artifacts.apis.io/nextra/hosts/nextra-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/nextra-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/nextra/vendors/nextra-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/nextra-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/nextra/plans/nextra-plans-pricing.yml
   title: ''
@@ -129,6 +146,14 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/nextra-context.jsonld
+coverage:
+  checked: '2026-12-22'
+  detail: Nextra provides a documentation framework library, not a public API.
+  evidence:
+  - status: 200
+    url: https://nextra.site/docs
+  reason: not-a-software-company
+  state: none
 created: '2026-03-18'
 description: Nextra is an open-source, Next.js-based documentation framework for building fast, modern, and beautifully styled documentation sites. It extends Next.js with MDX support, file-system routing, built-in search powered by Pagefind, syntax highlighting via Rehype Pretty Code, LaTeX rendering, static image optimization, i18n support, and a full-featured docs theme with sidebar, navbar, TOC, dark mode, and breadcrumb navigation.
 finops:
@@ -166,7 +191,7 @@ overview: 'Nextra is listed with 3 APIs on the [APIs.io](https://apis.io/) netwo
   The Nextra catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Nextra''s developer surface includes engineering blog, documentation, getting-started guide, GitHub presence, changelog, and 10 more developer resources.'
+  Nextra''s developer surface includes engineering blog, documentation, getting-started guide, GitHub presence, changelog, and 13 more developer resources.'
 plans:
 - name: Nextra Plans Pricing
   plan_count: 3
@@ -203,13 +228,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 20.87
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 17
     catalog_earned: 57.7
     catalog_earned_first_party: 0.0
     catalog_gap: 57.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 6.4
     contract_governance: 9.8
@@ -217,7 +242,7 @@ score:
     developer_ergonomics: 23.3
     discoverability: 62.5
     operational_transparency: 26.2
-  previous_composite: 20.6
+  previous_composite: 20.9
   provenance: null
   regulatory:
     applies: true
@@ -225,8 +250,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 6.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

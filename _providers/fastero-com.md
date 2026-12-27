@@ -1,17 +1,22 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
+  - scopes
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -29,7 +34,7 @@ agent_readiness:
     idempotency: false
     markdown_negotiation: na
     mcp_registry_listing: na
-    mcp_server: false
+    mcp_server: verified
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
@@ -38,23 +43,44 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 21.1
-  scored_at: '2026-12-20'
+  score: 29.6
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
-- description: API for Fastero's MCP platform as described on the product page.
-  name: Fastero MCP API
+- description: Fastero's first-party remote MCP server (Streamable HTTP, registry name com.fastero/fastero). Agents authenticate with OAuth, using dynamic client registration, or with a Fastero AI Agent Access key s
+  name: Fastero MCP Server
   slug: fastero-mcp-api
-artifact_total: 3
+artifact_total: 6
 common:
+- group: auth
+  href: https://artifacts.apis.io/fastero-com/authentication/fastero-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/fastero-com-authentication.yml
+- group: auth
+  href: https://artifacts.apis.io/fastero-com/scopes/fastero-com-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/fastero-com-scopes.yml
+- group: build
+  href: https://artifacts.apis.io/fastero-com/integrations/fastero-com-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/fastero-com-integration-edges.yml
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://fastero.com/changelog
 - group: commercial
   href: https://artifacts.apis.io/fastero-com/plans/fastero-com-plans-pricing.yml
   title: ''
@@ -73,12 +99,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/fastero-com/hosts/fastero-com-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/fastero-com-hosts.yml
 - group: other
   href: https://artifacts.apis.io/fastero-com/vendors/fastero-com-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/fastero-com-vendors.yml
 - group: commercial
   title: ''
@@ -116,27 +142,19 @@ common:
 - group: docs
   title: ''
   type: Documentation
-  url: https://fastero.com/product/mcp-server
-coverage:
-  checked: '2026-11-08'
-  detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL spec discovered on any host.
-  evidence:
-  - status: 404
-    url: https://api.fastero.com/openapi.json
-  - status: 404
-    url: https://api.fastero.com/openapi.yaml
-  - status: 404
-    url: https://api.fastero.com/swagger.json
-  - status: 404
-    url: https://api.fastero.com/v1/openapi.json
-  - status: 404
-    url: https://api.fastero.com/api
-  reason: no-machine-readable-spec
-  state: unreadable
+  url: https://fastero.com/docs/connect-claude-mcp
+- group: build
+  title: ''
+  type: GitHubRepository
+  url: https://github.com/fastero/fastero-mcp
 created: '2026-11-08'
-description: Fastero is an AI and data platform where people and AI agents collaborate on a team's data. It offers tools like Claude Code, MCP, NL2SQL, and AI Studio to query databases, build dashboards, notebooks, and Streamlit apps, all behind a unified login. The platform enables agents to work with live data, providing a seamless interface for data-driven teams.
+description: Fastero is an AI and data platform where people and AI agents work together on a team's data. It connects SQL databases and warehouses, Google Sheets, Amazon S3, uploaded files, Stripe, HubSpot and Xero, and hosts dashboards, Jupyter notebooks and Streamlit apps behind an organisation login. Claude Code, claude.ai and other MCP clients connect to Fastero's first-party remote MCP server to query data and build dashboards, reports and apps.
 image: https://fastero.com/opengraph-image.png?62a3540456156b02
 layout: provider
+mcp_servers:
+- description: Remote MCP server at api.fastero.com over streamable HTTP requiring OAuth.
+  name: Fastero MCP server
+  slug: fastero-mcp-server
 modified: '2026-11-08'
 name: Fastero
 nav: Providers
@@ -144,58 +162,67 @@ network: true
 overview: 'Fastero is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Data Platform, Agents, and Dashboards.
 
 
-  Fastero''s developer surface includes signup flow, pricing, engineering blog, documentation, and 10 more developer resources.'
+  Fastero''s developer surface includes authentication, changelog, signup flow, pricing, engineering blog, documentation, and 13 more developer resources.'
 plans:
 - name: Fastero Plans Pricing
-  plan_count: 2
+  plan_count: 3
   slug: fastero-com-plans-pricing
 random_paper: 0
+scopes:
+- name: Fastero Scopes
+  scope_count: 9
+  slug: fastero-com-scopes
+  summary_line: 9 scopes
 score:
-  band: emerging
-  composite: 19.0
+  band: thin
+  composite: 27.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.48
+      contribution: 1.77
       facet: regulatory
       mean: 15.1
-      score: 18.3
+      score: 26.9
       weight: 0.15
-    base: 18.51
+    base: 26.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.99
+    uncapped: 27.87
   coverage:
-    artifact_dirs: 10
-    catalog_earned: 40.0
-    catalog_earned_first_party: 8.0
-    catalog_gap: 75.0
+    artifact_dirs: 12
+    catalog_earned: 49.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.9
   facets:
-    access_clarity: 42.6
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.6
-    discoverability: 64.3
-    operational_transparency: 9.5
+    developer_ergonomics: 23.3
+    discoverability: 75.0
+    operational_transparency: 28.6
   previous_composite: 19.0
   provenance:
-    mcp: unknown
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 26.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
+- kind: authentication
+  name: Fastero Authentication
+  slug: fastero-com-authentication
+  summary_line: 2 schemes
 - kind: domain-security
   name: Fastero Domain Security
   slug: fastero-com-domain-security

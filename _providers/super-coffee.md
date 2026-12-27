@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The Universal Commerce Protocol (UCP) shopping service that Super Coffee's storefront implements over MCP transport. An anonymous tools/list returns 13 tools covering catalog search and lookup, produc
@@ -211,7 +213,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 18.2
@@ -219,7 +221,7 @@ score:
     developer_ergonomics: 27.3
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 27.4
+  previous_composite: 27.5
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -230,8 +232,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -251,8 +253,10 @@ skill_count: 2
 skills:
 - name: Buy Super Coffee products as an agent via UCP/MCP
   slug: super-coffee-agentic-purchase
+  url: https://artifacts.apis.io/super-coffee/skills/super-coffee-agentic-purchase.md
 - name: Read the Super Coffee catalog without transacting
   slug: super-coffee-catalog-research
+  url: https://artifacts.apis.io/super-coffee/skills/super-coffee-catalog-research.md
 slug: super-coffee
 tags:
 - Company

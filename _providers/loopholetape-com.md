@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: documented
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.1
-  scored_at: '2026-12-20'
+  score: 50.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -66,17 +68,80 @@ apis:
   conformant_ops: 0
   description: machine-readable descriptions of this service
   name: loopholetape-com Discovery API
+  phrasing_intents:
+  - id: index__get
+    intent: List the API's routes and pricing
+    question: Which endpoints does the loophole tape API offer, and how much do they cost?
+  - id: well_known_x402__well_known_x402_get
+    intent: Get the x402 payment manifest
+    question: Where can I read the x402 manifest that lists paid resources and their payment terms?
+  - id: labels_v1_labels_get
+    intent: Explain the labels in the answers
+    question: What do the rug flags, risk labels and confidence scores in the answers mean?
+  phrasing_ops: 3
   slug: loopholetape-com-discovery-api
 - baseURL: https://api.loopholetape.com
   baseurl_source: declared
   conformant_ops: 0
   description: no payment
   name: loopholetape-com Free API
+  phrasing_intents:
+  - id: calibration_v1_calibration_get
+    intent: Get the validation tables behind calibrated probabilities
+    question: What do the calibrated probabilities in compact checks rely on?
+  - id: health_health_get
+    intent: Check feed health and lag behind the chain
+    question: How far behind the chain is the feed right now?
+  - id: market_regime_v1_market_regime_get
+    intent: Get the pump.fun market regime meter
+    question: What is the launch rate and rug share on pump.fun?
+  - id: sample_launches_v1_sample_launches_get
+    intent: Get a sample of recent pump.fun launches
+    question: What are some of the newest pump.fun memecoins?
+  - id: sample_rugs_v1_sample_rugs_get
+    intent: Get a sample of recent rug flags
+    question: Which coins have been flagged for rug risk recently?
+  - id: sample_mint_v1_sample_mint_get
+    intent: Get a full risk card for an older mint
+    question: What does a full risk card look like for a mint over 300 seconds old?
+  - id: datasets_index_v1_datasets_get
+    intent: List bulk dataset days
+    question: Which days have bulk dataset files available?
+  - id: track_record_view_v1_track_record_get
+    intent: Get the radar's daily scorecard
+    question: How did the radar's calls score against outcomes each day?
+  phrasing_ops: 14
   slug: loopholetape-com-free-api
 - baseURL: https://api.loopholetape.com
   baseurl_source: declared
   description: x402-paid resources (USDC on Solana mainnet or Base)
   name: loopholetape-com Paid API
+  phrasing_intents:
+  - id: dataset
+    intent: Download a day's pump.fun launches as a file
+    question: Can I backtest rug or graduation models on pump.fun memecoins with a full day's launches?
+  - id: keys
+    intent: Buy a prepaid API key with $2.00 credit
+    question: How do I pay for many rug checks without signing an x402 payment on every call?
+  - id: keys_trial
+    intent: Buy a $0.10 trial key
+    question: Can I try the prepaid-key path with a small budget before buying the $2.00 key?
+  - id: mint
+    intent: Get a full safety card for one Solana token
+    question: What are the calibrated rug odds and graduation odds for a pump.fun memecoin?
+  - id: mint_holders
+    intent: Get holder concentration for a pump.fun mint
+    question: Who holds a pump.fun memecoin and how concentrated is ownership?
+  - id: mint_flow
+    intent: List every buy and sell of a pump.fun mint
+    question: Who bought and sold a pump.fun memecoin, trade by trade?
+  - id: outcome_batch
+    intent: Get outcome labels for many pump.fun mints
+    question: Can I grade a list of my own rug or graduation calls in one payment?
+  - id: outcome
+    intent: Get rug and graduation outcome labels for one mint
+    question: Did a pump.fun mint rugged or truly graduate by the public rule?
+  phrasing_ops: 23
   slug: loopholetape-com-paid-api
 artifact_total: 16
 common:
@@ -332,7 +397,7 @@ score:
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 21.3
     contract_governance: 22.0
@@ -346,7 +411,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 41.8
+  previous_composite: 42.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -363,8 +428,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -388,6 +453,7 @@ skill_count: 1
 skills:
 - name: token-check
   slug: loopholetape-com-token_check
+  url: https://artifacts.apis.io/loopholetape-com/skills/loopholetape-com-token_check.md
 slug: loopholetape-com
 tags:
 - Company

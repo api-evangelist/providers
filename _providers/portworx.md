@@ -18,7 +18,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -28,7 +28,7 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-12-20'
+  score: 21.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 82
   human_in_the_loop: 8
@@ -581,7 +583,7 @@ apis:
     question: How do I stream events for volumes managed by the driver?
   phrasing_ops: 1
   slug: portworx-openstoragewatch-api
-artifact_total: 58
+artifact_total: 181
 collections:
 - collection_type: open
   name: OpenStorage SDK OpenStorageAlerts API
@@ -663,6 +665,83 @@ collections:
   slug: open-portworx
 common:
 - group: commercial
+  title: ''
+  type: Pricing
+  url: https://portworx.com/pricing-and-features/
+- group: design
+  href: https://artifacts.apis.io/portworx/rules/portworx-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/portworx-rules.yml
+- group: design
+  href: https://artifacts.apis.io/portworx/json-ld/portworx-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/portworx-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/portworx/vocabulary/portworx-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/portworx-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/portworx/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/portworx/data-model/portworx-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/portworx-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/portworx/changelog/portworx-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/portworx-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/portworx/errors/portworx-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/portworx-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/portworx/conformance/portworx-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/portworx-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/portworx/overlays/portworx-openstoragealerts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/portworx-openstoragealerts-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/portworx/llms/portworx-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/portworx-llms.txt
+- group: other
+  href: https://artifacts.apis.io/portworx/hosts/portworx-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/portworx-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/portworx/integrations/portworx-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/portworx-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/portworx/vendors/portworx-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/portworx-vendors.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://central.portworx.com/landing/login
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.portworx.com/px-cli/release-notes/
+- group: commercial
   href: https://artifacts.apis.io/portworx/plans/portworx-plans-pricing.yml
   title: ''
   type: Plans
@@ -680,7 +759,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/portworx/capabilities/portworx-capability-edges.yml
   title: Portworx Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/portworx-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/portworx/agentic-access/portworx-agentic-access.yml
@@ -717,18 +796,10 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/portworx
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://portworx.com/pricing/
 - group: start
   title: ''
   type: Signup
   url: https://central.portworx.com/
-- group: operate
-  title: ''
-  type: Support
-  url: https://portworx.com/support/
 - group: build
   title: ''
   type: Integrations
@@ -744,6 +815,396 @@ finops:
   slug: portworx-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/portworx.png
+json_schemas:
+- name: apiBucketCreateRequest
+  property_count: 4
+  slug: portworx-api-bucket-create-request
+- name: Defines a response to the creation of a bucket
+  property_count: 1
+  slug: portworx-api-bucket-create-response
+- name: Empty response
+  property_count: 0
+  slug: portworx-api-bucket-delete-response
+- name: Defines a request to grant access to the bucket
+  property_count: 3
+  slug: portworx-api-bucket-grant-access-request
+- name: Defines a response to the creation of a bucket
+  property_count: 2
+  slug: portworx-api-bucket-grant-access-response
+- name: Defines the request to revoke access to the bucket
+  property_count: 2
+  slug: portworx-api-bucket-revoke-access-request
+- name: apiSdkAlertsDeleteRequest
+  property_count: 1
+  slug: portworx-api-sdk-alerts-delete-request
+- name: apiSdkAlertsDeleteResponse
+  property_count: 0
+  slug: portworx-api-sdk-alerts-delete-response
+- name: apiSdkAlertsEnumerateWithFiltersRequest
+  property_count: 1
+  slug: portworx-api-sdk-alerts-enumerate-with-filters-request
+- name: apiSdkAlertsEnumerateWithFiltersResponse
+  property_count: 1
+  slug: portworx-api-sdk-alerts-enumerate-with-filters-response
+- name: apiSdkAutoFSTrimStatusResponse
+  property_count: 2
+  slug: portworx-api-sdk-auto-fstrim-status-response
+- name: apiSdkAutoFSTrimUsageResponse
+  property_count: 2
+  slug: portworx-api-sdk-auto-fstrim-usage-response
+- name: Defines a response of defrag schedules clean-up
+  property_count: 0
+  slug: portworx-api-sdk-clean-up-defrag-schedules-response
+- name: Defines a request to create a backup of a volume to the cloud
+  property_count: 8
+  slug: portworx-api-sdk-cloud-backup-create-request
+- name: 'Defines a request to list the backups stored by a cloud provider.
+
+    The following combinations can be used to get cloud backup information:'
+  property_count: 10
+  slug: portworx-api-sdk-cloud-backup-enumerate-with-filters-request
+- name: Defines a request to create a group backup of a group to the cloud
+  property_count: 6
+  slug: portworx-api-sdk-cloud-backup-group-create-request
+- name: 'Defines a request to restore a volume from an existing backup stored by
+
+    a cloud provider'
+  property_count: 7
+  slug: portworx-api-sdk-cloud-backup-restore-request
+- name: Defines a response containing the size of the volume
+  property_count: 4
+  slug: portworx-api-sdk-cloud-backup-size-response
+- name: 'Defines a request to retrieve the status of a backup or restore for a
+
+    specified volume'
+  property_count: 4
+  slug: portworx-api-sdk-cloud-backup-status-request
+- name: Defines a migration request
+  property_count: 5
+  slug: portworx-api-sdk-cloud-migrate-start-request
+- name: Empty response
+  property_count: 0
+  slug: portworx-api-sdk-cluster-domain-activate-response
+- name: Empty response
+  property_count: 0
+  slug: portworx-api-sdk-cluster-domain-deactivate-response
+- name: Defines a response to inspecting a cluster domain
+  property_count: 2
+  slug: portworx-api-sdk-cluster-domain-inspect-response
+- name: Defines a response when enumerating cluster domains
+  property_count: 1
+  slug: portworx-api-sdk-cluster-domains-enumerate-response
+- name: Defines a response when inspecting the current cluster
+  property_count: 1
+  slug: portworx-api-sdk-cluster-inspect-current-response
+- name: Defines a request for creating a cluster pair
+  property_count: 1
+  slug: portworx-api-sdk-cluster-pair-create-request
+- name: Defines a result of the cluster pair
+  property_count: 1
+  slug: portworx-api-sdk-cluster-pair-create-response
+- name: Defines a list of cluster pair
+  property_count: 1
+  slug: portworx-api-sdk-cluster-pair-enumerate-response
+- name: Defines a response for the token request
+  property_count: 1
+  slug: portworx-api-sdk-cluster-pair-get-token-response
+- name: Defines a cluster pair inspect response
+  property_count: 1
+  slug: portworx-api-sdk-cluster-pair-inspect-response
+- name: Defines a response for the token request
+  property_count: 1
+  slug: portworx-api-sdk-cluster-pair-reset-token-response
+- name: Defines a request to create a defrag schedule
+  property_count: 2
+  slug: portworx-api-sdk-create-defrag-schedule-request
+- name: Defines a response of defrag schedule creation
+  property_count: 1
+  slug: portworx-api-sdk-create-defrag-schedule-response
+- name: apiSdkCreateRebalanceScheduleResponse
+  property_count: 1
+  slug: portworx-api-sdk-create-rebalance-schedule-response
+- name: Defines a request to create credentials
+  property_count: 11
+  slug: portworx-api-sdk-credential-create-request
+- name: Defines a response from creating a credential
+  property_count: 1
+  slug: portworx-api-sdk-credential-create-response
+- name: Defines response for a enumeration of credentials
+  property_count: 1
+  slug: portworx-api-sdk-credential-enumerate-response
+- name: apiSdkCredentialInspectResponse
+  property_count: 10
+  slug: portworx-api-sdk-credential-inspect-response
+- name: Defines request for credential update
+  property_count: 2
+  slug: portworx-api-sdk-credential-update-request
+- name: Defines response for credential update
+  property_count: 0
+  slug: portworx-api-sdk-credential-update-response
+- name: Empty response
+  property_count: 0
+  slug: portworx-api-sdk-delete-schedule-response
+- name: 'SdkDiagsCollectRequest is the request object that specifies what should be part of the diags that are collected
+
+    User can specify both Node and Volume or just one of them. If both are provided, the implementation will select
+
+    nodes based on both and also handle overlaps'
+  property_count: 7
+  slug: portworx-api-sdk-diags-collect-request
+- name: SdkDiagsCollectResponse defines a response for an SDK request to collect diags
+  property_count: 1
+  slug: portworx-api-sdk-diags-collect-response
+- name: Defines a response of defrag status of the entire cluster
+  property_count: 1
+  slug: portworx-api-sdk-enumerate-defrag-status-response
+- name: Defines a response will all the known jobs
+  property_count: 1
+  slug: portworx-api-sdk-enumerate-jobs-response
+- name: apiSdkEnumerateRebalanceJobsResponse
+  property_count: 1
+  slug: portworx-api-sdk-enumerate-rebalance-jobs-response
+- name: Defines a response containing list of schedules
+  property_count: 1
+  slug: portworx-api-sdk-enumerate-schedules-response
+- name: 'SdkFilesystemCheckDeleteSnapshotsRequest defines a request to delete
+
+    snapshots created by fsck for a volume'
+  property_count: 2
+  slug: portworx-api-sdk-filesystem-check-delete-snapshots-request
+- name: 'SdkFilesystemCheckListSnapshotsResponse defines a response to list
+
+    snapshots created by fsck for a volume'
+  property_count: 1
+  slug: portworx-api-sdk-filesystem-check-list-snapshots-response
+- name: 'SdkFilesystemCheckListVolumesResponse defines a response to list
+
+    all volumes needing fsck check/fix'
+  property_count: 1
+  slug: portworx-api-sdk-filesystem-check-list-volumes-response
+- name: 'SdkFilesystemCheckStartRequest defines a request to start a background
+
+    filesystem consistency check operation'
+  property_count: 2
+  slug: portworx-api-sdk-filesystem-check-start-request
+- name: apiSdkFilesystemCheckStartResponse
+  property_count: 2
+  slug: portworx-api-sdk-filesystem-check-start-response
+- name: apiSdkFilesystemCheckStatusResponse
+  property_count: 4
+  slug: portworx-api-sdk-filesystem-check-status-response
+- name: SdkFilesystemTrimStartRequest defines a request to start a background filesystem trim operation
+  property_count: 2
+  slug: portworx-api-sdk-filesystem-trim-start-request
+- name: apiSdkFilesystemTrimStartResponse
+  property_count: 2
+  slug: portworx-api-sdk-filesystem-trim-start-response
+- name: apiSdkFilesystemTrimStatusResponse
+  property_count: 2
+  slug: portworx-api-sdk-filesystem-trim-status-response
+- name: 'SdkFilesystemTrimStopRequest defines a request to stop a background
+
+    filesystem trim operation'
+  property_count: 2
+  slug: portworx-api-sdk-filesystem-trim-stop-request
+- name: Defines a response of defrag node status
+  property_count: 4
+  slug: portworx-api-sdk-get-defrag-node-status-response
+- name: Defines the status of an existing job
+  property_count: 2
+  slug: portworx-api-sdk-get-job-status-response
+- name: apiSdkGetRebalanceJobStatusResponse
+  property_count: 3
+  slug: portworx-api-sdk-get-rebalance-job-status-response
+- name: apiSdkGetRebalanceScheduleResponse
+  property_count: 1
+  slug: portworx-api-sdk-get-rebalance-schedule-response
+- name: Defines a response containing the capabilities of the cluster
+  property_count: 1
+  slug: portworx-api-sdk-identity-capabilities-response
+- name: Defines a response containing version information
+  property_count: 2
+  slug: portworx-api-sdk-identity-version-response
+- name: Defines a response of schedule information
+  property_count: 1
+  slug: portworx-api-sdk-inspect-schedule-response
+- name: 'SdkNodeCordonAttachmentsRequest request for disabling new volume
+
+    attachments from a node'
+  property_count: 1
+  slug: portworx-api-sdk-node-cordon-attachments-request
+- name: Defines a node drain volume attachments request
+  property_count: 4
+  slug: portworx-api-sdk-node-drain-attachments-request
+- name: Defines a response with a list of nodes
+  property_count: 1
+  slug: portworx-api-sdk-node-enumerate-with-filters-response
+- name: 'SdkNodeUncordonAttachmentsRequest request for re-enabling volume
+
+    attachments for a node'
+  property_count: 1
+  slug: portworx-api-sdk-node-uncordon-attachments-request
+- name: Defines a request to create an object store
+  property_count: 1
+  slug: portworx-api-sdk-objectstore-create-request
+- name: 'Defines a response when an object store has been created for a
+
+    specified volume'
+  property_count: 1
+  slug: portworx-api-sdk-objectstore-create-response
+- name: Empty response
+  property_count: 0
+  slug: portworx-api-sdk-objectstore-delete-response
+- name: Defines a response when inspecting an object store endpoint
+  property_count: 1
+  slug: portworx-api-sdk-objectstore-inspect-response
+- name: Defines a request to update an object store
+  property_count: 2
+  slug: portworx-api-sdk-objectstore-update-request
+- name: Empty response
+  property_count: 0
+  slug: portworx-api-sdk-objectstore-update-response
+- name: Define a request to create storage policy
+  property_count: 1
+  slug: portworx-api-sdk-open-storage-policy-create-request
+- name: Define default storage policy response
+  property_count: 1
+  slug: portworx-api-sdk-open-storage-policy-default-inspect-response
+- name: Define a storage policy enumerate response
+  property_count: 1
+  slug: portworx-api-sdk-open-storage-policy-enumerate-response
+- name: Define a storage policy inspect response
+  property_count: 1
+  slug: portworx-api-sdk-open-storage-policy-inspect-response
+- name: Define a request to set default storage policy
+  property_count: 1
+  slug: portworx-api-sdk-open-storage-policy-set-default-request
+- name: Define a request to update storage policy
+  property_count: 1
+  slug: portworx-api-sdk-open-storage-policy-update-request
+- name: Defines a request for creating a role
+  property_count: 1
+  slug: portworx-api-sdk-role-create-request
+- name: Response contains informaiton about the creation of the role
+  property_count: 1
+  slug: portworx-api-sdk-role-create-response
+- name: Respose to enumerate all roles
+  property_count: 1
+  slug: portworx-api-sdk-role-enumerate-response
+- name: Response to inspection request
+  property_count: 1
+  slug: portworx-api-sdk-role-inspect-response
+- name: Defines a request to update an existing role
+  property_count: 1
+  slug: portworx-api-sdk-role-update-request
+- name: Response contains information about the updated role
+  property_count: 1
+  slug: portworx-api-sdk-role-update-response
+- name: Define a schedule policy request
+  property_count: 1
+  slug: portworx-api-sdk-schedule-policy-create-request
+- name: Empty response
+  property_count: 0
+  slug: portworx-api-sdk-schedule-policy-create-response
+- name: Empty response
+  property_count: 0
+  slug: portworx-api-sdk-schedule-policy-delete-response
+- name: Defines a schedule policy enumerate response
+  property_count: 1
+  slug: portworx-api-sdk-schedule-policy-enumerate-response
+- name: Defines a schedule policy inspection response
+  property_count: 1
+  slug: portworx-api-sdk-schedule-policy-inspect-response
+- name: Define a request to update a schedule policy
+  property_count: 1
+  slug: portworx-api-sdk-schedule-policy-update-request
+- name: Defines a response when resizing a storage pool
+  property_count: 0
+  slug: portworx-api-sdk-storage-pool-resize-response
+- name: SdkStorageRebalanceResponse is the response to a storage rebalance request
+  property_count: 3
+  slug: portworx-api-sdk-storage-rebalance-response
+- name: Defines a request to update an existing job
+  property_count: 3
+  slug: portworx-api-sdk-update-job-request
+- name: Defines the response for an update to an existing job
+  property_count: 0
+  slug: portworx-api-sdk-update-job-response
+- name: SdkVerifyChecksumStartRequest defines a request to start a background verify checksum operation
+  property_count: 2
+  slug: portworx-api-sdk-verify-checksum-start-request
+- name: apiSdkVerifyChecksumStartResponse
+  property_count: 2
+  slug: portworx-api-sdk-verify-checksum-start-response
+- name: apiSdkVerifyChecksumStatusResponse
+  property_count: 2
+  slug: portworx-api-sdk-verify-checksum-status-response
+- name: 'SdkVerifyChecksumStopRequest defines a request to stop a background
+
+    filesystem check operation'
+  property_count: 1
+  slug: portworx-api-sdk-verify-checksum-stop-request
+- name: apiSdkVerifyChecksumStopResponse
+  property_count: 1
+  slug: portworx-api-sdk-verify-checksum-stop-response
+- name: Defines a request to attach a volume to the node receiving this request
+  property_count: 3
+  slug: portworx-api-sdk-volume-attach-request
+- name: Defines a response from the node which received the request to attach
+  property_count: 1
+  slug: portworx-api-sdk-volume-attach-response
+- name: 'SdkVolumeBytesUsedRequest defines a request for fetching per volume utilization
+
+    from multiple volume in a given node'
+  property_count: 2
+  slug: portworx-api-sdk-volume-bytes-used-request
+- name: SdkVolumeBytesUsedResponse defines a response to fetch multiple volume util from a given node
+  property_count: 1
+  slug: portworx-api-sdk-volume-bytes-used-response
+- name: Request message to get the volume catalog
+  property_count: 3
+  slug: portworx-api-sdk-volume-catalog-request
+- name: Defines a request to clone a volume or create a volume from a snapshot
+  property_count: 3
+  slug: portworx-api-sdk-volume-clone-request
+- name: apiSdkVolumeCreateRequest
+  property_count: 3
+  slug: portworx-api-sdk-volume-create-request
+- name: Defines a request to detach a volume
+  property_count: 3
+  slug: portworx-api-sdk-volume-detach-request
+- name: Empty response
+  property_count: 0
+  slug: portworx-api-sdk-volume-detach-response
+- name: Defines the request to inspect volumes using a filter
+  property_count: 5
+  slug: portworx-api-sdk-volume-inspect-with-filters-request
+- name: Defines a request to mount a volume to the node receiving this request
+  property_count: 4
+  slug: portworx-api-sdk-volume-mount-request
+- name: apiSdkVolumeSnapshotCreateRequest
+  property_count: 3
+  slug: portworx-api-sdk-volume-snapshot-create-request
+- name: Defines a request to unmount a volume on the node receiving this request
+  property_count: 4
+  slug: portworx-api-sdk-volume-unmount-request
+- name: This request is used to adjust or set new values in the volume
+  property_count: 3
+  slug: portworx-api-sdk-volume-update-request
+- name: Defines the request to watch an openstorage event. An event can be a volume, a node, a disk, etc
+  property_count: 1
+  slug: portworx-api-sdk-watch-request
+- name: Defines the response to watch an openstorage event. An event can be a volume, a node, a disk, etc
+  property_count: 1
+  slug: portworx-api-sdk-watch-response
+- name: runtimeStreamError
+  property_count: 5
+  slug: portworx-runtime-stream-error
+jsonld:
+- class_count: 120
+  name: Portworx Context
+  property_count: 228
+  slug: portworx-context
 layout: provider
 modified: '2026-05-19'
 name: Portworx
@@ -752,10 +1213,10 @@ network: true
 overview: 'Portworx publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including OpenStorageAlerts API, OpenStorageBucket API, OpenStorageCloudBackup API, and 22 more. Tagged areas include Cloud-Native, Containers, Data Management, Kubernetes, and Storage.
 
 
-  The Portworx catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Portworx catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Portworx''s developer surface includes authentication, documentation, engineering blog, pricing, signup flow, support, and 10 more developer resources.'
+  Portworx''s developer surface includes pricing, changelog, authentication, documentation, engineering blog, signup flow, and 24 more developer resources.'
 plans:
 - name: Portworx Plans Pricing
   plan_count: 3
@@ -779,15 +1240,15 @@ rules:
     warn: 9
   slug: portworx-rules
 score:
-  band: thin
-  composite: 31.5
+  band: developing
+  composite: 39.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.76
+      contribution: -0.08
       facet: regulatory
       mean: 15.1
-      score: 10.0
+      score: 14.6
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -795,41 +1256,44 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 31.88
+    base: 39.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.52
+    uncapped: 39.85
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 47.5
+    artifact_dirs: 32
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 8.3
   facets:
     access_clarity: 17.0
-    contract_governance: 13.6
-    contract_quality: 50.6
-    developer_ergonomics: 30.2
-    discoverability: 66.1
-    operational_transparency: 11.9
-  previous_composite: 30.9
+    contract_governance: 22.0
+    contract_quality: 65.4
+    developer_ergonomics: 32.0
+    discoverability: 73.2
+    operational_transparency: 26.2
+  previous_composite: 31.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 25
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 14.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 11.1
@@ -843,6 +1307,20 @@ security:
   name: Portworx Domain Security
   slug: portworx-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: portworx-create-and-inspect-volume
+  slug: portworx-create-and-inspect-volume
+  url: https://artifacts.apis.io/portworx/skills/portworx-create-and-inspect-volume.md
+- name: portworx-open-storage-alerts-cleanup
+  slug: portworx-open-storage-alerts-cleanup
+  url: https://artifacts.apis.io/portworx/skills/portworx-open-storage-alerts-cleanup.md
+- name: portworx-open-storage-cloud-backup-create-and-monitor
+  slug: portworx-open-storage-cloud-backup-create-and-monitor
+  url: https://artifacts.apis.io/portworx/skills/portworx-open-storage-cloud-backup-create-and-monitor.md
+- name: portworx-openstoragemountattach-attach-and-mount
+  slug: portworx-openstoragemountattach-attach-and-mount
+  url: https://artifacts.apis.io/portworx/skills/portworx-openstoragemountattach-attach-and-mount.md
 slug: portworx
 tags:
 - Cloud-Native

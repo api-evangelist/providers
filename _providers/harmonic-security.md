@@ -37,28 +37,45 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-12-20'
+  score: 2.8
+  scored_at: '2026-12-26'
 api_count: 0
-artifact_total: 1
+artifact_total: 2
 common:
+- group: agent
+  href: https://artifacts.apis.io/harmonic-security/llms/harmonic-security-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/harmonic-security-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/harmonic-security/well-known/harmonic-security-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/harmonic-security-well-known.yml
+- group: auth
+  href: https://artifacts.apis.io/harmonic-security/security/harmonic-security-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/harmonic-security-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/harmonic-security/hosts/harmonic-security-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/harmonic-security-hosts.yml
 - group: other
   href: https://artifacts.apis.io/harmonic-security/vendors/harmonic-security-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/harmonic-security-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/harmonic-security/security/harmonic-security-domain-security.yml
@@ -67,65 +84,100 @@ common:
   url: security/harmonic-security-domain-security.yml
 - group: company
   title: ''
+  type: Blog
+  url: https://www.harmonic.security/blog
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/harmonic-security
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.harmonic.security/pricing
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.harmonic.security/terms-and-conditions
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.harmonic.security/privacy-policy
+- group: build
+  title: ''
+  type: Postman
+  url: https://www.postman.com/harmonic-security/workspace
+- group: company
+  title: ''
   type: Website
-  url: https://www.nasdaqprivatemarket.com/
+  url: https://www.harmonic.security
+coverage:
+  checked: '2026-12-23'
+  detail: Harmonic Security provides no public developer program or API documentation.
+  evidence:
+  - status: 200
+    url: https://www.harmonic.security
+  reason: no-developer-program
+  state: none
 created: '2026-12-03'
-description: 'Harmonic Security is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Harmonic Security provides an AI governance and control platform that classifies every AI task, discovers how employees and agents use AI, and applies real‑time inline controls across browsers, desktops, endpoints and APIs. The solution is aimed at enterprise security teams that need visibility, policy enforcement and compliance reporting for AI‑driven workflows.
+image: https://cdn.prod.website-files.com/6932186a6c06d62bc4b12891/695c2875110af64a202e3913_harmonic-1200x630.png
 layout: provider
 modified: '2026-12-03'
 name: Harmonic Security
 nav: Providers
 network: true
-overview: Harmonic Security is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: 'Harmonic Security is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include AI Security, AI Governance, Endpoint Security, Compliance, and DLP.
+
+
+  Harmonic Security''s developer surface includes engineering blog, pricing, and 11 more developer resources.'
 random_paper: 22
 score:
-  band: minimal
-  composite: 0.9
+  band: emerging
+  composite: 14.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.77
+      contribution: 0.05
       facet: regulatory
       mean: 15.1
-      score: 3.3
+      score: 15.4
       weight: 0.15
-    base: 2.68
+    base: 13.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.91
+    uncapped: 13.99
   coverage:
-    artifact_dirs: 5
-    catalog_earned: 15.0
+    artifact_dirs: 10
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 13.1
   facets:
-    access_clarity: 0.0
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 26.8
-    operational_transparency: 0.0
+    developer_ergonomics: 7.0
+    discoverability: 55.4
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 0.4
-  provenance: null
+  previous_composite: 0.9
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 3.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 15.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -136,8 +188,17 @@ security:
   name: Harmonic Security Domain Security
   slug: harmonic-security-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: trust-center
+  name: Harmonic Security Trust Center
+  slug: harmonic-security-trust-center
+  summary_line: trust center published
 slug: harmonic-security
 tags:
-- Company
-website: https://www.nasdaqprivatemarket.com/
+- AI Security
+- AI Governance
+- Endpoint Security
+- Compliance
+- DLP
+- Enterprise AI
+website: https://www.harmonic.security
 ---

@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -42,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-12-20'
+  score: 24.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 75
   human_in_the_loop: 1
@@ -66,7 +69,7 @@ apis:
   description: Key-authenticated /v1 runtime-defense API for AI agents from Ingenious AI. It checks prompts, tool calls, completions and outbound traffic for prompt injection, instruction hijacking, data exfiltratio
   name: Rogue-Agent Defense API
   slug: rogue-defense-api
-artifact_total: 9
+artifact_total: 18
 common:
 - group: other
   href: https://artifacts.apis.io/rogue-defense-getingeniousai-com/capabilities/rogue-defense-getingeniousai-com-capability-edges.yml
@@ -223,6 +226,10 @@ plans:
   plan_count: 3
   slug: rogue-defense-getingeniousai-com-plans-pricing
 random_paper: 29
+rate_limits:
+- limit_count: 3
+  name: Rogue-Agent Defense (Ingenious AI) Rate Limits
+  slug: rogue-defense-getingeniousai-com-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -237,8 +244,8 @@ rules:
     warn: 1
   slug: rogue-defense-getingeniousai-com-rules
 score:
-  band: developing
-  composite: 50.7
+  band: strong
+  composite: 54.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -253,31 +260,31 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.3
+    base: 52.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.67
+    uncapped: 54.38
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 56.5
-    catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    artifact_dirs: 26
+    catalog_earned: 68.5
+    catalog_earned_first_party: 24.0
+    catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 3.7
   facets:
     access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 48.0
     developer_ergonomics: 29.5
     discoverability: 96.4
-    operational_transparency: 38.1
+    operational_transparency: 66.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.9
+  previous_composite: 50.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -294,8 +301,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -317,10 +324,35 @@ security:
   name: Rogue-Agent Defense (Ingenious AI) Trust Center
   slug: rogue-defense-getingeniousai-com-trust-center
   summary_line: trust center published
-skill_count: 1
+skill_count: 9
 skills:
+- name: canaries
+  slug: rogue-defense-getingeniousai-com-canaries
+  url: https://artifacts.apis.io/rogue-defense-getingeniousai-com/skills/rogue-defense-getingeniousai-com-canaries.md
+- name: containment
+  slug: rogue-defense-getingeniousai-com-containment
+  url: https://artifacts.apis.io/rogue-defense-getingeniousai-com/skills/rogue-defense-getingeniousai-com-containment.md
+- name: egress-scan
+  slug: rogue-defense-getingeniousai-com-egress-scan
+  url: https://artifacts.apis.io/rogue-defense-getingeniousai-com/skills/rogue-defense-getingeniousai-com-egress-scan.md
+- name: kill-switch
+  slug: rogue-defense-getingeniousai-com-kill-switch
+  url: https://artifacts.apis.io/rogue-defense-getingeniousai-com/skills/rogue-defense-getingeniousai-com-kill-switch.md
+- name: policy-check
+  slug: rogue-defense-getingeniousai-com-policy-check
+  url: https://artifacts.apis.io/rogue-defense-getingeniousai-com/skills/rogue-defense-getingeniousai-com-policy-check.md
+- name: red-team-self-test
+  slug: rogue-defense-getingeniousai-com-red-team-self-test
+  url: https://artifacts.apis.io/rogue-defense-getingeniousai-com/skills/rogue-defense-getingeniousai-com-red-team-self-test.md
+- name: shield-score
+  slug: rogue-defense-getingeniousai-com-shield-score
+  url: https://artifacts.apis.io/rogue-defense-getingeniousai-com/skills/rogue-defense-getingeniousai-com-shield-score.md
+- name: trace-evaluate
+  slug: rogue-defense-getingeniousai-com-trace-evaluate
+  url: https://artifacts.apis.io/rogue-defense-getingeniousai-com/skills/rogue-defense-getingeniousai-com-trace-evaluate.md
 - name: usage
   slug: rogue-defense-getingeniousai-com-usage
+  url: https://artifacts.apis.io/rogue-defense-getingeniousai-com/skills/rogue-defense-getingeniousai-com-usage.md
 slug: rogue-defense-getingeniousai-com
 tags:
 - AI Security

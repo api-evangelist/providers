@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 13.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Credit-metered REST intelligence API exposing App Store and Google Play keyword rankings, app metadata, ad creatives, Apple Search Ads / CPP data, and dashboard resources. Authenticated with an accoun
@@ -299,7 +301,7 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 57.4
     contract_governance: 18.2
@@ -307,7 +309,7 @@ score:
     developer_ergonomics: 41.3
     discoverability: 75.0
     operational_transparency: 45.2
-  previous_composite: 38.0
+  previous_composite: 38.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -322,8 +324,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -347,12 +349,16 @@ skill_count: 4
 skills:
 - name: Tear down a competitor's ad creative strategy
   slug: mobile-action-ad-creative-teardown
+  url: https://artifacts.apis.io/mobile-action/skills/mobile-action-ad-creative-teardown.md
 - name: Pull Apple Ads campaign performance and paid-keyword competition
   slug: mobile-action-apple-ads-reporting
+  url: https://artifacts.apis.io/mobile-action/skills/mobile-action-apple-ads-reporting.md
 - name: Track and diagnose App Store / Google Play keyword rankings
   slug: mobile-action-keyword-rank-tracking
+  url: https://artifacts.apis.io/mobile-action/skills/mobile-action-keyword-rank-tracking.md
 - name: Mine app store reviews for product signal
   slug: mobile-action-review-intelligence
+  url: https://artifacts.apis.io/mobile-action/skills/mobile-action-review-intelligence.md
 slug: mobile-action
 tags:
 - Company

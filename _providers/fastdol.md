@@ -14,7 +14,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -38,16 +38,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-12-20'
+  score: 29.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 2
@@ -112,7 +114,7 @@ apis:
   description: The Webhooks API from FastDOL — 1 operation(s) for webhooks.
   name: FastDOL Webhooks API
   slug: fastdol-webhooks-api
-artifact_total: 136
+artifact_total: 139
 collections:
 - collection_type: postman
   name: FastDOL Auth API
@@ -184,6 +186,46 @@ collections:
   name: FastDOL API
   slug: open-fastdol
 common:
+- group: design
+  href: https://artifacts.apis.io/fastdol/rules/fastdol-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fastdol-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fastdol/rules/fastdol-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fastdol-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/fastdol/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/fastdol/data-model/fastdol-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/fastdol-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/fastdol/errors/fastdol-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/fastdol-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/fastdol/conformance/fastdol-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/fastdol-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/fastdol/hosts/fastdol-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/fastdol-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/fastdol/vendors/fastdol-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/fastdol-vendors.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -544,7 +586,7 @@ overview: 'FastDOL publishes 1 API contract, indexed on the [APIs.io](https://ap
   The FastDOL catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  FastDOL''s developer surface includes documentation, API reference, sandbox, signup flow, pricing, engineering blog, support, and 19 more developer resources.'
+  FastDOL''s developer surface includes documentation, API reference, sandbox, signup flow, pricing, engineering blog, support, and 27 more developer resources.'
 plans:
 - name: FastDOL Plans Pricing
   plan_count: 2
@@ -580,7 +622,7 @@ rules:
   slug: fastdol-rules
 score:
   band: thin
-  composite: 37.8
+  composite: 38.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -595,40 +637,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 38.08
+    base: 38.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.79
+    uncapped: 38.69
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 29
     catalog_earned: 67.4
     catalog_earned_first_party: 0.0
     catalog_gap: 47.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.9
   facets:
     access_clarity: 27.7
-    contract_governance: 27.3
+    contract_governance: 31.8
     contract_quality: 67.4
-    developer_ergonomics: 24.4
+    developer_ergonomics: 26.2
     discoverability: 66.1
     operational_transparency: 7.1
-  previous_composite: 37.6
+  previous_composite: 37.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 11
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
     score: 16.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -639,6 +684,17 @@ security:
   name: FastDOL Domain Security
   slug: fastdol-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 3
+skills:
+- name: fastdol-auth-signup-flow
+  slug: fastdol-auth-signup-flow
+  url: https://artifacts.apis.io/fastdol/skills/fastdol-auth-signup-flow.md
+- name: fastdol-employer-search-and-detail
+  slug: fastdol-employer-search-and-detail
+  url: https://artifacts.apis.io/fastdol/skills/fastdol-employer-search-and-detail.md
+- name: fastdol-manage-dashboard-keys
+  slug: fastdol-manage-dashboard-keys
+  url: https://artifacts.apis.io/fastdol/skills/fastdol-manage-dashboard-keys.md
 slug: fastdol
 solutions:
 - description: 50 monthly API lookups per key, no credit card required, for evaluation and light research use.

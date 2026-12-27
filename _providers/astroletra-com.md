@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -254,7 +256,7 @@ rules:
   slug: astroletra-com-rules
 score:
   band: developing
-  composite: 43.9
+  composite: 46.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -263,9 +265,9 @@ score:
       mean: 13.3
       score: 25.4
       weight: 0.15
-    base: 42.13
+    base: 44.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.95
+    uncapped: 46.52
   coverage:
     artifact_dirs: 26
     catalog_earned: 72.8
@@ -273,11 +275,11 @@ score:
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 2.6
   facets:
     access_clarity: 34.0
     contract_governance: 22.0
-    contract_quality: 54.9
+    contract_quality: 65.2
     developer_ergonomics: 34.3
     discoverability: 83.9
     operational_transparency: 28.6
@@ -287,15 +289,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.8
+  previous_composite: 43.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 1
+      derived: 0
       marker_coverage: 100.0
-      total: 4
+      total: 3
     mcp: derived
     skills: derived
   regulatory:
@@ -304,8 +306,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 25.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -325,8 +327,10 @@ skill_count: 2
 skills:
 - name: get-cielo
   slug: astroletra-com-get-cielo
+  url: https://artifacts.apis.io/astroletra-com/skills/astroletra-com-get-cielo.md
 - name: astroletra-sky-of-the-day
   slug: astroletra-com-sky-of-the-day
+  url: https://artifacts.apis.io/astroletra-com/skills/astroletra-com-sky-of-the-day.md
 slug: astroletra-com
 tags:
 - Company

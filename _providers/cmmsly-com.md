@@ -215,18 +215,25 @@ skill_count: 7
 skills:
 - name: cmmsly-com-dataset-columns
   slug: cmmsly-com-dataset_columns
+  url: https://artifacts.apis.io/cmmsly-com/skills/cmmsly-com-dataset_columns.md
 - name: cmmsly-com-dataset-compare
   slug: cmmsly-com-dataset_compare
+  url: https://artifacts.apis.io/cmmsly-com/skills/cmmsly-com-dataset_compare.md
 - name: cmmsly-com-dataset-provenance
   slug: cmmsly-com-dataset_provenance
+  url: https://artifacts.apis.io/cmmsly-com/skills/cmmsly-com-dataset_provenance.md
 - name: cmmsly-com-dataset-row
   slug: cmmsly-com-dataset_row
+  url: https://artifacts.apis.io/cmmsly-com/skills/cmmsly-com-dataset_row.md
 - name: cmmsly-com-dataset-search
   slug: cmmsly-com-dataset_search
+  url: https://artifacts.apis.io/cmmsly-com/skills/cmmsly-com-dataset_search.md
 - name: cmmsly-com-dataset-stats
   slug: cmmsly-com-dataset_stats
+  url: https://artifacts.apis.io/cmmsly-com/skills/cmmsly-com-dataset_stats.md
 - name: cmmsly-com-dataset-top
   slug: cmmsly-com-dataset_top
+  url: https://artifacts.apis.io/cmmsly-com/skills/cmmsly-com-dataset_top.md
 slug: cmmsly-com
 tags:
 - Company

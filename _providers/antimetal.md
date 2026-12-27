@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 58.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -390,7 +392,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 31.8
@@ -398,7 +400,7 @@ score:
     developer_ergonomics: 69.8
     discoverability: 75.0
     operational_transparency: 40.5
-  previous_composite: 59.2
+  previous_composite: 59.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -415,8 +417,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 44.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -443,12 +445,16 @@ skill_count: 4
 skills:
 - name: fix
   slug: antimetal-fix
+  url: https://artifacts.apis.io/antimetal/skills/antimetal-fix.md
 - name: investigate
   slug: antimetal-investigate
+  url: https://artifacts.apis.io/antimetal/skills/antimetal-investigate.md
 - name: antimetal-mcp-setup
   slug: antimetal-mcp-setup
+  url: https://artifacts.apis.io/antimetal/skills/antimetal-mcp-setup.md
 - name: Antimetal
   slug: antimetal-published-skill
+  url: https://artifacts.apis.io/antimetal/skills/antimetal-published-skill.md
 slug: antimetal
 tags:
 - Company

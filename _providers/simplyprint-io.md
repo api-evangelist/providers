@@ -46,8 +46,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -55,7 +57,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 42.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.simplyprint.io
@@ -414,8 +416,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 39.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -438,12 +440,16 @@ skill_count: 4
 skills:
 - name: simplyprint-io-approve-pending-queue-items
   slug: simplyprint-io-approve-pending-queue-items
+  url: https://artifacts.apis.io/simplyprint-io/skills/simplyprint-io-approve-pending-queue-items.md
 - name: simplyprint-io-control-a-printer
   slug: simplyprint-io-control-a-printer
+  url: https://artifacts.apis.io/simplyprint-io/skills/simplyprint-io-control-a-printer.md
 - name: simplyprint-io-manage-webhooks
   slug: simplyprint-io-manage-webhooks
+  url: https://artifacts.apis.io/simplyprint-io/skills/simplyprint-io-manage-webhooks.md
 - name: simplyprint-io-queue-a-print
   slug: simplyprint-io-queue-a-print
+  url: https://artifacts.apis.io/simplyprint-io/skills/simplyprint-io-queue-a-print.md
 slug: simplyprint-io
 tags:
 - Company

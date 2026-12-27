@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 145
 apis:
 - baseURL: https://api.fenergox.com/advanceddashboardcommand
@@ -6485,8 +6487,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -6513,14 +6515,19 @@ skill_count: 5
 skills:
 - name: Authenticate and read a Fenergo legal entity
   slug: fenergo-authenticate-and-read-entity
+  url: https://artifacts.apis.io/fenergo/skills/fenergo-authenticate-and-read-entity.md
 - name: Create, update and verify a Fenergo entity draft
   slug: fenergo-create-entity-draft-and-verify
+  url: https://artifacts.apis.io/fenergo/skills/fenergo-create-entity-draft-and-verify.md
 - name: Provision Fen-X users with SCIM 2.0
   slug: fenergo-scim-user-provisioning
+  url: https://artifacts.apis.io/fenergo/skills/fenergo-scim-user-provisioning.md
 - name: Run and resolve a Fenergo AML screening batch
   slug: fenergo-screening-batch
+  url: https://artifacts.apis.io/fenergo/skills/fenergo-screening-batch.md
 - name: Subscribe to Fenergo events by webhook or polling
   slug: fenergo-webhooks-and-events
+  url: https://artifacts.apis.io/fenergo/skills/fenergo-webhooks-and-events.md
 slug: fenergo
 tags:
 - Compliance

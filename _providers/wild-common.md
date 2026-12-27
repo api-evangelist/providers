@@ -1,0 +1,204 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: platform
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: platform
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    ratelimit_headers_declared: na
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 6.5
+  scored_at: '2026-12-26'
+api_count: 0
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/wild-common/llms/wild-common-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/wild-common-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/wild-common/mcp/wild-common-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/wild-common-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/wild-common/well-known/wild-common-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/wild-common-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/wild-common/hosts/wild-common-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/wild-common-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/wild-common/vendors/wild-common-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/wild-common-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/wild-common/security/wild-common-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/wild-common-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://wildcommon.com/
+- group: company
+  title: ''
+  type: About
+  url: https://wildcommon.com/pages/story
+- group: company
+  title: ''
+  type: Blog
+  url: https://wildcommon.com/blogs/news
+- group: operate
+  title: ''
+  type: Support
+  url: https://wildcommon.com/pages/contact
+- group: company
+  title: ''
+  type: Careers
+  url: https://wildcommon.com/pages/careers
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://wildcommon.com/policies/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://wildcommon.com/policies/privacy-policy
+coverage:
+  checked: '2026-12-25'
+  detail: wildcommon.com is a Shopify storefront and the only machine-readable surfaces found on it (/api/graphql, /api/mcp) are Shopify's platform-provided Storefront GraphQL and Storefront MCP endpoints present on every Shopify shop, which Wild Common neither documents nor owns; it publishes no developer docs, OpenAPI, AsyncAPI, gRPC or WSDL contract of its own.
+  evidence:
+  - status: 200
+    url: https://wildcommon.com/
+  - status: 200
+    url: https://wildcommon.com/api/graphql
+  - status: 200
+    url: https://wildcommon.com/api/mcp
+  reason: tenant-only
+  state: none
+created: '2026-12-25'
+description: Wild Common is an agave spirits company that produces additive-free tequila (Blanco, Reposado, Añejo and a still-strength Blanco) made from only agave and water at the family-run El Cascahuin distillery (NOM 1123) in Jalisco, Mexico. Founded by photographer Andy Bardon, the brand sells through its Shopify online store and distributors, emphasizing traditional production, transparency and sustainability. It publishes no public developer API.
+image: https://wildcommon.com/cdn/shop/files/wildcommon-share_1200x1200.jpg?v=1661208459
+layout: provider
+mcp_servers:
+- description: Remote MCP server advertised by Wild Common's own storefront llms.txt and /.well-known/ucp profile for agent product discovery, carts and checkout. The server itself (serverInfo universal-commerce 0.1
+  name: Wild Common Storefront MCP (Universal Commerce Protocol)
+  slug: wild-common-storefront-mcp-universal-commerce-protocol
+modified: '2026-12-25'
+name: Wild Common
+nav: Providers
+network: true
+overview: 'Wild Common is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Tequila, Spirits, Beverages, and Consumer Goods.
+
+
+  Wild Common''s developer surface includes engineering blog, support, and 11 more developer resources.'
+random_paper: 6
+score:
+  band: minimal
+  composite: 10.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.66
+      facet: regulatory
+      mean: 15.1
+      score: 10.7
+      weight: 0.15
+    base: 10.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.97
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 7.0
+    discoverability: 58.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: platform-generated
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 10.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Wild Common Domain Security
+  slug: wild-common-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: wild-common
+tags:
+- Company
+- Tequila
+- Spirits
+- Beverages
+- Consumer Goods
+- E-Commerce
+website: https://wildcommon.com/
+---

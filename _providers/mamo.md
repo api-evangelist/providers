@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://business.mamopay.com/manage_api/v1
@@ -578,7 +580,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.0
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
@@ -594,7 +596,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 67.9
+  previous_composite: 65.4
   provenance:
     conformance: first-party
     contracts:
@@ -610,8 +612,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 44.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -638,10 +640,13 @@ skill_count: 3
 skills:
 - name: Charge a saved card and refund
   slug: mamo-charge-and-refund
+  url: https://artifacts.apis.io/mamo/skills/mamo-charge-and-refund.md
 - name: Create and track a Mamo payment link
   slug: mamo-create-payment-link
+  url: https://artifacts.apis.io/mamo/skills/mamo-create-payment-link.md
 - name: Pay out to a recipient
   slug: mamo-payouts
+  url: https://artifacts.apis.io/mamo/skills/mamo-payouts.md
 slug: mamo
 tags:
 - Company

@@ -11,13 +11,13 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
     cli: na
     consent_identity: false
     delegated_identity: false
@@ -34,21 +34,23 @@ agent_readiness:
     model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 13.3
-  scored_at: '2026-12-20'
-api_count: 3
+  score: 31.8
+  scored_at: '2026-12-26'
+api_count: 4
 apis:
 - description: The AgentOps Python SDK is the primary entry point, installable via pip install agentops and initialized with two lines of code. It auto-instruments supported agent frameworks and LLM providers, suppo
   name: AgentOps Python SDK
@@ -59,8 +61,81 @@ apis:
 - description: The hosted dashboard at app.agentops.ai visualizes agent sessions with waterfall views, time-travel replay, LLM cost tracking, and multi-agent interaction graphs. Supports session export and team coll
   name: AgentOps Dashboard
   slug: agentops-dashboard
-artifact_total: 36
+- baseURL: https://api.agentops.ai
+  baseurl_source: declared
+  description: AgentOps API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-22); not the provider's own document.
+  name: AgentOps API
+  slug: agentops-api
+artifact_total: 45
 common:
+- group: design
+  href: https://artifacts.apis.io/agentops/rules/agentops-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/agentops-rules.yml
+- group: design
+  href: https://artifacts.apis.io/agentops/json-ld/agentops-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/agentops-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/agentops/vocabulary/agentops-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/agentops-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/agentops/data-model/agentops-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/agentops-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/agentops/conformance/agentops-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/agentops-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/agentops/llms/agentops-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/agentops-llms.txt
+- group: other
+  href: https://artifacts.apis.io/agentops/a2a/agentops-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/agentops-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/agentops/mcp/agentops-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/agentops-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/agentops/well-known/agentops-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/agentops-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/agentops/hosts/agentops-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/agentops-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/agentops/vendors/agentops-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/agentops-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/agentops/packages/agentops-packages.yml
+  title: ''
+  type: Packages
+  url: packages/agentops-packages.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.agentops.ai/v2/quickstart
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.agentops.ai`
 - group: commercial
   href: https://artifacts.apis.io/agentops/plans/agentops-plans-pricing.yml
   title: ''
@@ -109,10 +184,6 @@ common:
   title: ''
   type: Blog
   url: https://www.agentops.ai/blog
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://www.agentops.ai/pricing
 - group: start
   title: ''
   type: Login
@@ -155,6 +226,15 @@ common:
   title: ''
   type: DataLicense
   url: data-license/agentops-data-license.yml
+coverage:
+  detail: the company publishes developer documentation but serves no machine-readable contract from it
+  evidence:
+  - status: null
+    url: https://docs.agentops.ai/mcp
+  - status: 200
+    url: https://www.agentops.ai/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-23'
 description: AgentOps is an observability, evaluation, and debugging platform for AI agents. Its open-source Python SDK (with TypeScript support for OpenAI Agents) instruments agent runs in two lines of code, capturing LLM calls, tool invocations, costs, latencies, and multi-agent interactions. Sessions are visualized in a hosted dashboard at app.agentops.ai with time-travel debugging, waterfall views, and replay. AgentOps offers native integrations with 400+ LLMs and frameworks including CrewAI, AutoGen / AG2, LangChain, LangGraph, LlamaIndex, OpenAI Agents, Haystack, and Camel AI.
 features:
@@ -214,6 +294,30 @@ integrations:
   name: Google Generative AI
 - description: Instrumentation for xAI Grok models.
   name: xAI
+json_schemas:
+- name: GetPublicV1ProjectResponse
+  property_count: 3
+  slug: agentops-get-public-v1-project-response
+- name: GetPublicV1SpansSpan456MetricsResponse
+  property_count: 11
+  slug: agentops-get-public-v1-spans-span456-metrics-response
+- name: GetPublicV1SpansSpan456Response
+  property_count: 13
+  slug: agentops-get-public-v1-spans-span456-response
+- name: GetPublicV1TracesTrace123MetricsResponse
+  property_count: 14
+  slug: agentops-get-public-v1-traces-trace123-metrics-response
+- name: GetPublicV1TracesTrace123Response
+  property_count: 4
+  slug: agentops-get-public-v1-traces-trace123-response
+- name: PostPublicV1AuthAccessTokenRequest
+  property_count: 1
+  slug: agentops-post-public-v1-auth-access-token-request
+jsonld:
+- class_count: 7
+  name: Agentops Context
+  property_count: 39
+  slug: agentops-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at docs.agentops.ai over HTTP; 3 tools listed.
@@ -223,10 +327,13 @@ modified: '2026-05-23'
 name: AgentOps
 nav: Providers
 network: true
-overview: 'AgentOps is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include AI Agents, Observability, Evaluation, Tracing, and Python SDK.
+overview: 'AgentOps is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include AI Agents, Observability, Evaluation, Tracing, and Python SDK.
 
 
-  AgentOps'' developer surface includes documentation, engineering blog, pricing, and 19 more developer resources.'
+  The AgentOps catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  AgentOps'' developer surface includes getting-started guide, documentation, engineering blog, and 32 more developer resources.'
 plans:
 - name: AgentOps Plans Pricing
   plan_count: 1
@@ -236,55 +343,74 @@ rate_limits:
 - limit_count: 2
   name: AgentOps Rate Limits
   slug: agentops-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 81
+  extends:
+  - spectral:oas
+  name: AgentOps API Rules
+  rule_count: 40
+  severity_counts:
+    error: 38
+    hint: 0
+    info: 1
+    warn: 1
+  slug: agentops-rules
 score:
-  band: emerging
-  composite: 21.7
+  band: thin
+  composite: 35.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.1
+      contribution: -1.41
       facet: regulatory
       mean: 15.1
-      score: 1.1
+      score: 5.7
       weight: 0.15
     - against: base
-      contribution: 4.58
+      contribution: 3.18
       facet: open_source
       score: 65.0
       weight: 0.1
-    base: 19.18
+    base: 33.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.67
+    uncapped: 35.0
   coverage:
-    artifact_dirs: 14
-    catalog_earned: 39.0
+    artifact_dirs: 26
+    catalog_earned: 64.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 76.0
+    catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 13.3
   facets:
     access_clarity: 21.3
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 23.3
+    contract_governance: 22.0
+    contract_quality: 28.9
+    developer_ergonomics: 44.2
     discoverability: 71.7
     operational_transparency: 23.8
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 21.5
+  previous_composite: 21.7
   provenance:
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
     mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 1.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 5.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

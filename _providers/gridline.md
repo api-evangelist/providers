@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -484,8 +486,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -504,14 +506,19 @@ skill_count: 5
 skills:
 - name: gridline-aadhaar-ovse-verification
   slug: gridline-aadhaar-ovse-verification
+  url: https://artifacts.apis.io/gridline/skills/gridline-aadhaar-ovse-verification.md
 - name: gridline-deepfake-check
   slug: gridline-deepfake-check
+  url: https://artifacts.apis.io/gridline/skills/gridline-deepfake-check.md
 - name: gridline-digilocker-document-fetch
   slug: gridline-digilocker-document-fetch
+  url: https://artifacts.apis.io/gridline/skills/gridline-digilocker-document-fetch.md
 - name: gridline-esign-document
   slug: gridline-esign-document
+  url: https://artifacts.apis.io/gridline/skills/gridline-esign-document.md
 - name: gridline-selfie-face-verification
   slug: gridline-selfie-face-verification
+  url: https://artifacts.apis.io/gridline/skills/gridline-selfie-face-verification.md
 slug: gridline
 tags:
 - Company

@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,29 +48,36 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.metagentx.com/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.metagentx.com/news
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/metagentx
+- group: company
+  title: ''
+  type: Website
+  url: https://www.metagentx.com
 - group: other
   href: https://artifacts.apis.io/metagentherapeutics/hosts/metagentherapeutics-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/metagentherapeutics-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/metagentherapeutics/vendors/metagentherapeutics-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/metagentherapeutics-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/metagentherapeutics/security/metagentherapeutics-domain-security.yml
   title: ''
   type: DomainSecurity
   url: security/metagentherapeutics-domain-security.yml
-- group: company
-  title: ''
-  type: Website
-  url: https://www.metagentx.com
 coverage:
   checked: '2026-12-19'
   detail: The provider's website renders a JavaScript shell with no machine‑readable docs discovered.
@@ -79,6 +88,7 @@ coverage:
   state: unreadable
 created: '2026-12-15'
 description: Metagentherapeutics is a biotechnology company focused on developing innovative gene‑editing therapies for rare genetic diseases. The firm aims to harness advanced CRISPR‑based platforms to create precise, durable treatments, collaborating with academic institutions and industry partners to advance pre‑clinical programs toward clinical trials. While detailed public information is limited, the company positions itself at the intersection of molecular biology and therapeutic development, seeking to address unmet medical needs through cutting‑edge genome engineering technologies.
+image: https://storage.googleapis.com/production-os-assets/assets/55a58c30-1e9a-46f0-a4bc-4e94bce868fe
 layout: provider
 modified: '2026-12-15'
 name: Metagentherapeutics
@@ -88,47 +98,50 @@ overview: Metagentherapeutics is profiled on the [APIs.io](https://apis.io/) net
 random_paper: 34
 score:
   band: minimal
-  composite: 1.7
+  composite: 5.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.85
+      contribution: -1.38
       facet: regulatory
       mean: 15.1
-      score: 2.8
+      score: 5.9
       weight: 0.15
-    base: 3.57
+    base: 6.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 1.73
+    uncapped: 5.05
   coverage:
-    artifact_dirs: 4
-    catalog_earned: 20.0
+    artifact_dirs: 6
+    catalog_earned: 22.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 95.0
+    catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 3.5
   facets:
-    access_clarity: 0.0
+    access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 35.7
-    operational_transparency: 0.0
+    discoverability: 41.1
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 1.6
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 2.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 5.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -137,7 +150,7 @@ security:
 - kind: domain-security
   name: Metagentherapeutics Domain Security
   slug: metagentherapeutics-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: metagentherapeutics
 tags:
 - Company

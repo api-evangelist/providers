@@ -38,16 +38,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: full
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.3
-  scored_at: '2026-12-20'
+  score: 33.2
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.doppel.com/v1
@@ -446,7 +448,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 59.6
     contract_governance: 18.2
@@ -454,7 +456,7 @@ score:
     developer_ergonomics: 55.2
     discoverability: 73.2
     operational_transparency: 35.7
-  previous_composite: 54.8
+  previous_composite: 54.9
   provenance:
     conformance: derived
     contracts:
@@ -474,8 +476,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -502,12 +504,16 @@ skill_count: 4
 skills:
 - name: Pull Doppel Human Risk Management campaign results
   slug: doppel-hrm-campaign-results
+  url: https://artifacts.apis.io/doppel/skills/doppel-hrm-campaign-results.md
 - name: Manage Doppel brands and protected assets
   slug: doppel-manage-protected-assets
+  url: https://artifacts.apis.io/doppel/skills/doppel-manage-protected-assets.md
 - name: Scan a URL for suspiciousness with Doppel
   slug: doppel-scan-url
+  url: https://artifacts.apis.io/doppel/skills/doppel-scan-url.md
 - name: Submit and triage a Doppel Brand Protection alert
   slug: doppel-submit-and-triage-alert
+  url: https://artifacts.apis.io/doppel/skills/doppel-submit-and-triage-alert.md
 slug: doppel
 tags:
 - Company

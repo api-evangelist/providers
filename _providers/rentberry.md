@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Open-source gRPC geocoding and timezone-lookup service Rentberry built and runs for its own property search, with published proto3 definitions and PHP client bindings on Packagist. Two services: Geoco'
@@ -659,7 +661,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 18.2
@@ -677,7 +679,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 45.2
+  previous_composite: 45.3
   provenance:
     conformance: derived
     contracts:
@@ -693,8 +695,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 18.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -713,16 +715,22 @@ skill_count: 6
 skills:
 - name: Apply for a rental on Rentberry
   slug: rentberry-apply-for-a-rental
+  url: https://artifacts.apis.io/rentberry/skills/rentberry-apply-for-a-rental.md
 - name: Create and e-sign a Rentberry rental contract
   slug: rentberry-contract-and-esign
+  url: https://artifacts.apis.io/rentberry/skills/rentberry-contract-and-esign.md
 - name: List a property on Rentberry
   slug: rentberry-list-a-property
+  url: https://artifacts.apis.io/rentberry/skills/rentberry-list-a-property.md
 - name: Collect rent on Rentberry
   slug: rentberry-rent-collection
+  url: https://artifacts.apis.io/rentberry/skills/rentberry-rent-collection.md
 - name: Screen a tenant on Rentberry
   slug: rentberry-screen-a-tenant
+  url: https://artifacts.apis.io/rentberry/skills/rentberry-screen-a-tenant.md
 - name: Search Rentberry listings and send an inquiry
   slug: rentberry-search-and-inquire
+  url: https://artifacts.apis.io/rentberry/skills/rentberry-search-and-inquire.md
 slug: rentberry
 tags:
 - Real Estate

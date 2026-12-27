@@ -26,7 +26,7 @@ agent_readiness:
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
@@ -37,29 +37,43 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-12-20'
+  score: 0.7
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: agent
+  href: https://artifacts.apis.io/montaihealth/llms/montaihealth-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/montaihealth-llms.txt
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.montai.com/terms-of-use/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.montai.com/privacy-policy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.montai.com/news/
 - group: other
   href: https://artifacts.apis.io/montaihealth/hosts/montaihealth-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/montaihealth-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/montaihealth/vendors/montaihealth-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/montaihealth-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/montaihealth/security/montaihealth-domain-security.yml
   title: ''
@@ -78,41 +92,43 @@ coverage:
   reason: not-a-software-company
   state: none
 created: '2026-12-16'
-description: 'Montaihealth is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Montai leverages artificial intelligence and nature’s chemistry to discover breakthrough oral medicines for chronic inflammatory diseases. The company focuses on AI‑powered drug discovery for complex biology, aiming to develop novel oral therapeutics for chronic inflammatory conditions.
+image: https://www.montai.com/wp-content/uploads/2026/09/Montai-1.jpg
 layout: provider
 modified: '2026-12-16'
-name: Montaihealth
+name: Montai
 nav: Providers
 network: true
-overview: Montaihealth is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: Montai is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Drug Discovery, Biotechnology, Healthcare, and Therapeutics.
 random_paper: 38
 score:
   band: minimal
-  composite: 0.8
+  composite: 8.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.85
+      contribution: -0.72
       facet: regulatory
-      mean: 15.1
-      score: 2.8
+      mean: 12.1
+      score: 7.3
       weight: 0.15
-    base: 2.68
+    base: 9.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.84
+    uncapped: 8.39
   coverage:
-    artifact_dirs: 5
-    catalog_earned: 15.0
+    artifact_dirs: 8
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 6.9
   facets:
-    access_clarity: 0.0
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
+    discoverability: 57.1
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -120,27 +136,33 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 1.5
   provenance:
     mcp: unknown
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 2.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 7.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Montaihealth Domain Security
+  name: Montai Domain Security
   slug: montaihealth-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: montaihealth
 tags:
-- Company
+- Artificial Intelligence
+- Drug Discovery
+- Biotechnology
+- Healthcare
+- Therapeutics
 website: https://www.montai.com
 ---

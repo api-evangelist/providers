@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 43.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -66,17 +68,38 @@ apis:
   baseurl_source: declared
   description: The Domains API from CatchDoms Expired Domains API — 2 operation(s) for domains.
   name: CatchDoms Expired Domains API Domains API
+  phrasing_intents:
+  - id: listDomains
+    intent: Search expired and auction domains
+    question: What expired domains have a quality score above 70 in a given TLD?
+  - id: getDomain
+    intent: Get full details for one domain
+    question: What are the quality score and traffic estimate for a specific domain?
+  phrasing_ops: 2
   slug: catchdoms-domains-api
 - baseURL: https://catchdoms.com/api
   baseurl_source: declared
   conformant_ops: 1
   description: The Free API from CatchDoms Expired Domains API — 1 operation(s) for free.
   name: CatchDoms Expired Domains API Free API
+  phrasing_intents:
+  - id: freeDomains
+    intent: Search free domains (demo)
+    question: Can I search expired domains without logging in?
+  phrasing_ops: 1
   slug: catchdoms-free-api
 - baseURL: https://catchdoms.com/api
   baseurl_source: declared
   description: The Pending-Delete API from CatchDoms Expired Domains API — 2 operation(s) for pending-delete.
   name: CatchDoms Expired Domains API Pending Delete API
+  phrasing_intents:
+  - id: listPendingDeleteDomains
+    intent: List domains about to drop
+    question: Which domains are scheduled to drop this week?
+  - id: getPendingDeleteDomain
+    intent: Look up one pending-delete domain
+    question: What is the estimated drop date of a specific domain?
+  phrasing_ops: 2
   slug: catchdoms-pending-delete-api
 artifact_total: 17
 common:
@@ -299,7 +322,7 @@ score:
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
@@ -307,7 +330,7 @@ score:
     developer_ergonomics: 34.9
     discoverability: 80.0
     operational_transparency: 14.3
-  previous_composite: 52.9
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -323,8 +346,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -63,43 +65,113 @@ apis:
   baseurl_source: declared
   description: The Data API from FERC — 1 operation(s) for data.
   name: FERC Data API
+  phrasing_intents:
+  - id: data-id
+    intent: Fetch the rows of a dataset
+    question: How do I pull the actual data rows for a dataset I found?
+  phrasing_ops: 1
   slug: ferc-data-api
 - baseURL: https://api.data.ferc.gov/v1
   baseurl_source: declared
   description: The Data-Assets API from FERC — 1 operation(s) for data-assets.
   name: FERC Data Assets API
+  phrasing_intents:
+  - id: data-asset-id
+    intent: List data assets and their datasets
+    question: Which datasets are available for me to explore?
+  phrasing_ops: 1
   slug: ferc-data-assets-api
 - baseURL: https://api.data.ferc.gov/v1
   baseurl_source: declared
   description: The Details API from FERC — 1 operation(s) for details.
   name: FERC Details API
+  phrasing_intents:
+  - id: detail-id
+    intent: Get a dataset's metadata and row count
+    question: What is the description, industry and last update of a dataset?
+  phrasing_ops: 1
   slug: ferc-details-api
 - baseURL: https://api.data.ferc.gov/v1
   baseurl_source: declared
   description: The Dictionary API from FERC — 1 operation(s) for dictionary.
   name: FERC Dictionary API
+  phrasing_intents:
+  - id: dictionary-id
+    intent: Get a dataset's column definitions
+    question: What does each column in a dataset mean?
+  phrasing_ops: 1
   slug: ferc-dictionary-api
 - baseURL: https://api.data.ferc.gov/v1
   baseurl_source: declared
   description: Credentialed machine-to-machine submission of XBRL filings.
   name: FERC Filing API
+  phrasing_intents:
+  - id: getFilerToken
+    intent: Get a bearer token for eForms filings
+    question: How do I exchange my eRegistration credentials for a bearer token to file?
+  - id: postExternalFiling
+    intent: Submit a zipped XBRL filing
+    question: How do I submit an XBRL filing for a company's form?
+  - id: getFilerClaims
+    intent: List my eForms claims
+    question: Which companies am I authorized to file for?
+  - id: listFilerSubmissionHistory
+    intent: List my eForms submission history
+    question: What filings have I submitted in eForms?
+  phrasing_ops: 4
   slug: ferc-filing-api
 - baseURL: https://api.data.ferc.gov/v1
   baseurl_source: declared
   description: Anonymous read access to the public FERC eForms submission record.
   name: FERC Public Filings API
+  phrasing_intents:
+  - id: listPublicSubmissionHistory
+    intent: List the public eForms filing history
+    question: What has been filed in the public eForms record?
+  - id: getSubmissionDetail
+    intent: Get a public filing's detail and attachments
+    question: What does a single public filing contain?
+  phrasing_ops: 2
   slug: ferc-public-filings-api
 - baseURL: https://api.data.ferc.gov/v1
   baseurl_source: declared
   conformant_ops: 2
   description: Form lists and submission constraints.
   name: FERC Reference API
+  phrasing_intents:
+  - id: listForms
+    intent: List eForms and their identifiers
+    question: Which eForms are available for filing, and what are their numeric IDs?
+  - id: getTestStatus
+    intent: Check test mode and submission limits
+    question: Is the eForms environment currently in test mode?
+  - id: listFaq
+    intent: List eForms FAQ entries
+    question: What are the frequently asked questions about eForms filings?
+  phrasing_ops: 3
   slug: ferc-reference-api
 - baseURL: https://api.data.ferc.gov/v1
   baseurl_source: declared
   conformant_ops: 1
   description: XBRL taxonomy versions, packages and sample forms for the FERC eForms.
   name: FERC Taxonomy API
+  phrasing_intents:
+  - id: listTaxonomyHistory
+    intent: List published XBRL taxonomy versions
+    question: Which XBRL taxonomy versions cover which reporting windows?
+  - id: getTaxonomyFile
+    intent: Download a taxonomy file bundle
+    question: How do I download the XBRL schema files for a taxonomy version?
+  - id: getTaxonomySampleForm
+    intent: Download sample blank forms for a version
+    question: Can I download blank rendered forms for a taxonomy version?
+  - id: getTaxonomyReleaseFiles
+    intent: Get the taxonomy release notes PDF
+    question: Where are the current taxonomy release notes?
+  - id: listTaxonomyRevisions
+    intent: List taxonomy revisions
+    question: What administrative taxonomy revisions exist?
+  phrasing_ops: 5
   slug: ferc-taxonomy-api
 arazzos:
 - description: 'The full happy path against the FERC Open Data API: list the catalog, resolve a dataset ID from the nested data-sets array, read its metadata and record count, fetch the column dictionary so the rows '
@@ -425,7 +497,7 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.0
   facets:
     access_clarity: 38.3
     contract_governance: 22.0
@@ -440,7 +512,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 51.9
+  previous_composite: 50.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -457,8 +529,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 28.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -481,8 +553,10 @@ skill_count: 2
 skills:
 - name: ferc-retrieve-open-data-dataset
   slug: ferc-retrieve-open-data-dataset
+  url: https://artifacts.apis.io/ferc/skills/ferc-retrieve-open-data-dataset.md
 - name: ferc-track-eforms-taxonomy
   slug: ferc-track-eforms-taxonomy
+  url: https://artifacts.apis.io/ferc/skills/ferc-track-eforms-taxonomy.md
 slug: ferc
 tags:
 - Energy

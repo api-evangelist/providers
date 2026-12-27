@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - scopes
   - rate-limits
   - security
   trial: false
@@ -20,13 +21,13 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    cli: quarter
+    cli: full
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: documented
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
@@ -40,16 +41,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-12-20'
+  score: 38.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 59
   human_in_the_loop: 0
@@ -57,11 +60,11 @@ agentic_access:
   operation_count: 101
   slug: azure-container-registry-agentic-access
   summary_line: 101 operations · 59 acting
-api_count: 3
+api_count: 4
 apis:
 - baseURL: https://management.azure.com
-  baseurl_source: spec
-  description: The Registries API from Azure Container Registry — 7 operation(s) for registries.
+  baseurl_source: declared
+  description: The Registries API from Azure Container Registry — operations for registries.
   name: Azure Container Registry Registries API
   phrasing_intents:
   - id: Registries_CheckNameAvailability
@@ -91,8 +94,8 @@ apis:
   phrasing_ops: 14
   slug: azure-container-registry-registries-api
 - baseURL: https://management.azure.com
-  baseurl_source: spec
-  description: The Replications API from Azure Container Registry — 2 operation(s) for replications.
+  baseurl_source: declared
+  description: The Replications API from Azure Container Registry — operations for replications.
   name: Azure Container Registry Replications API
   phrasing_intents:
   - id: Replications_List
@@ -113,8 +116,8 @@ apis:
   phrasing_ops: 5
   slug: azure-container-registry-replications-api
 - baseURL: https://management.azure.com
-  baseurl_source: spec
-  description: The Webhooks API from Azure Container Registry — 5 operation(s) for webhooks.
+  baseurl_source: declared
+  description: The Webhooks API from Azure Container Registry — operations for webhooks.
   name: Azure Container Registry Webhooks API
   phrasing_intents:
   - id: Webhooks_List
@@ -145,7 +148,7 @@ apis:
   slug: azure-container-registry-webhooks-api
 - baseURL: https://{registry}.azurecr.io/
   baseurl_source: declared
-  description: The Blobs API from microsoft-azure-container-registry — 1 operation(s) for blobs.
+  description: The Blobs API from Azure Container Registry — operations for blobs.
   name: Azure Container Registry Blobs API
   phrasing_intents:
   - id: ContainerRegistryBlob_GetBlob
@@ -164,7 +167,7 @@ apis:
   slug: microsoft-azure-container-registry-blobs-api
 - baseURL: https://{registry}.azurecr.io/
   baseurl_source: declared
-  description: The Manifests API from microsoft-azure-container-registry — 1 operation(s) for manifests.
+  description: The Manifests API from Azure Container Registry — operations for manifests.
   name: Azure Container Registry Manifests API
   phrasing_intents:
   - id: ContainerRegistry_GetManifest
@@ -180,7 +183,7 @@ apis:
   slug: microsoft-azure-container-registry-manifests-api
 - baseURL: https://{registry}.azurecr.io/
   baseurl_source: declared
-  description: The Acr API from Azure Container Registry — 6 operation(s) for acr.
+  description: The Acr API from Azure Container Registry — operations for acr.
   name: Azure Container Registry Acr API
   phrasing_intents:
   - id: ContainerRegistry_GetProperties
@@ -211,7 +214,7 @@ apis:
   slug: azure-container-registry-acr-api
 - baseURL: https://{registry}.azurecr.io/
   baseurl_source: declared
-  description: The Azure Container Registry API from Azure Container Registry — 2 operation(s) for azure container registry.
+  description: The Azure Container Registry API from Azure Container Registry — operations for azure container registry.
   name: Azure Container Registry Azure Container Registry API
   phrasing_intents:
   - id: ContainerRegistryBlob_GetUploadStatus
@@ -233,7 +236,7 @@ apis:
   slug: azure-container-registry-azure-container-registry-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The CacheRules API from Azure Container Registry — 2 operation(s) for cacherules.
+  description: The CacheRules API from Azure Container Registry — operations for cacherules.
   name: Azure Container Registry Cache Rules API
   phrasing_intents:
   - id: CacheRules_List
@@ -255,7 +258,7 @@ apis:
   slug: azure-container-registry-cacherules-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The ConnectedRegistries API from Azure Container Registry — 3 operation(s) for connectedregistries.
+  description: The ConnectedRegistries API from Azure Container Registry — operations for connectedregistries.
   name: Azure Container Registry Connected Registries API
   phrasing_intents:
   - id: ConnectedRegistries_List
@@ -280,7 +283,7 @@ apis:
   slug: azure-container-registry-connectedregistries-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The CredentialSets API from Azure Container Registry — 2 operation(s) for credentialsets.
+  description: The CredentialSets API from Azure Container Registry — operations for credentialsets.
   name: Azure Container Registry Credential Sets API
   phrasing_intents:
   - id: CredentialSets_List
@@ -302,7 +305,7 @@ apis:
   slug: azure-container-registry-credentialsets-api
 - baseURL: https://{registry}.azurecr.io/
   baseurl_source: declared
-  description: The Oauth2 API from Azure Container Registry — 2 operation(s) for oauth2.
+  description: The Oauth2 API from Azure Container Registry — operations for oauth2.
   name: Azure Container Registry Oauth2 API
   phrasing_intents:
   - id: Authentication_ExchangeAadAccessTokenForAcrRefreshToken
@@ -318,7 +321,7 @@ apis:
   slug: azure-container-registry-oauth2-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The Operations API from Azure Container Registry — 1 operation(s) for operations.
+  description: The Operations API from Azure Container Registry — operations for operations.
   name: Azure Container Registry Operations API
   phrasing_intents:
   - id: Operations_List
@@ -328,7 +331,7 @@ apis:
   slug: azure-container-registry-operations-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The PrivateLinkResources API from Azure Container Registry — 2 operation(s) for privatelinkresources.
+  description: The PrivateLinkResources API from Azure Container Registry — operations for privatelinkresources.
   name: Azure Container Registry Private Link Resources API
   phrasing_intents:
   - id: Registries_ListPrivateLinkResources
@@ -341,7 +344,7 @@ apis:
   slug: azure-container-registry-privatelinkresources-api
 - baseURL: https://management.azure.com/
   baseurl_source: declared
-  description: The Runs API from Azure Container Registry — 4 operation(s) for runs.
+  description: The Runs API from Azure Container Registry — operations for runs.
   name: Azure Container Registry Runs API
   phrasing_intents:
   - id: Runs_List
@@ -363,7 +366,7 @@ apis:
   slug: azure-container-registry-runs-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The ScopeMaps API from Azure Container Registry — 2 operation(s) for scopemaps.
+  description: The ScopeMaps API from Azure Container Registry — operations for scopemaps.
   name: Azure Container Registry Scope Maps API
   phrasing_intents:
   - id: ScopeMaps_List
@@ -385,7 +388,7 @@ apis:
   slug: azure-container-registry-scopemaps-api
 - baseURL: https://management.azure.com/
   baseurl_source: declared
-  description: The Tasks API from Azure Container Registry — 3 operation(s) for tasks.
+  description: The Tasks API from Azure Container Registry — operations for tasks.
   name: Azure Container Registry Tasks API
   phrasing_intents:
   - id: Tasks_List
@@ -410,7 +413,7 @@ apis:
   slug: azure-container-registry-tasks-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The Tokens API from Azure Container Registry — 2 operation(s) for tokens.
+  description: The Tokens API from Azure Container Registry — operations for tokens.
   name: Azure Container Registry Tokens API
   phrasing_intents:
   - id: Tokens_List
@@ -432,7 +435,27 @@ apis:
   slug: azure-container-registry-tokens-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The Private Endpoint Connections API from Azure Container Registry — 2 operation(s) for private endpoint connections.
+  description: The Repositories API from Azure Container Registry, for repositories.
+  name: Azure Container Registry Repositories API
+  phrasing_intents:
+  - id: listRepositories
+    intent: List repositories in a registry
+    question: Which repositories are in this registry?
+  phrasing_ops: 1
+  slug: azure-container-registry-repositories-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Tags API from Azure Container Registry, for tags.
+  name: Azure Container Registry Tags API
+  phrasing_intents:
+  - id: listTags
+    intent: List tags for a repository
+    question: What tags does this image repository have?
+  phrasing_ops: 1
+  slug: azure-container-registry-tags-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Private Endpoint Connections API from Azure Container Registry, for private endpoint connections.
   name: Azure Container Registry Private Endpoint Connections API
   phrasing_intents:
   - id: PrivateEndpointConnections_List
@@ -449,7 +472,7 @@ apis:
     question: Can I remove a private endpoint connection from my registry?
   phrasing_ops: 4
   slug: azure-container-registry-private-endpoint-connections-api
-artifact_total: 170
+artifact_total: 172
 collections:
 - collection_type: open
   name: ContainerRegistryManagementClient Operation API
@@ -464,6 +487,21 @@ collections:
   name: ContainerRegistryManagementClient Operation Webhooks API
   slug: open-azure-container-registry-webhooks-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/azure-container-registry/changelog/azure-container-registry-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/azure-container-registry-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/azure-container-registry/errors/azure-container-registry-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/azure-container-registry-error-codes.yml
+- group: other
+  href: https://artifacts.apis.io/azure-container-registry/overlays/azure-container-registry-acr-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/azure-container-registry-acr-api-phrasing-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/azure-container-registry/rules/azure-container-registry-spectral-rules.yml
   title: ''
@@ -532,7 +570,7 @@ common:
 - group: build
   href: https://artifacts.apis.io/azure-container-registry/mcp/azure-container-registry-tool-crosswalk.yml
   title: ''
-  type: ToolCrosswalk
+  type: X-ToolCrosswalk
   url: mcp/azure-container-registry-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/azure-container-registry/mcp/azure-container-registry-mcp.yml
@@ -552,17 +590,17 @@ common:
 - group: other
   href: https://artifacts.apis.io/azure-container-registry/hosts/azure-container-registry-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/azure-container-registry-hosts.yml
 - group: build
   href: https://artifacts.apis.io/azure-container-registry/integrations/azure-container-registry-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/azure-container-registry-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/azure-container-registry/vendors/azure-container-registry-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/azure-container-registry-vendors.yml
 - group: build
   href: https://artifacts.apis.io/azure-container-registry/packages/azure-container-registry-packages.yml
@@ -600,7 +638,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/azure-container-registry/capabilities/azure-container-registry-capability-edges.yml
   title: Azure Container Registry Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/azure-container-registry-capability-edges.yml
 - group: start
   title: ''
@@ -673,8 +711,20 @@ common:
   url: https://status.azure.com/
 - group: start
   title: ''
-  type: Signup
+  type: SignUp
   url: https://azure.microsoft.com/en-us/free/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://learn.microsoft.com/en-us/rest/api/containerregistry/
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://aka.ms/acr/roadmap
+- group: build
+  title: ''
+  type: GitHubRepository
+  url: https://github.com/Azure/acr
 - group: commercial
   href: https://artifacts.apis.io/azure-container-registry/terms/azure-container-registry-terms-of-service.yml
   title: ''
@@ -1120,20 +1170,20 @@ mcp_servers:
 - description: Microsoft publishes the Azure MCP Server, a first-party MCP server spanning Azure services; its acr namespace exposes Azure Container Registry tools. It is distributed as an npm package run locally ov
   name: Azure MCP Server (Azure Container Registry tools)
   slug: azure-mcp-server-azure-container-registry-tools
-modified: '2026-05-19'
+modified: '2026-12-24'
 name: Azure Container Registry
 nav: Providers
 network: true
-overview: 'Azure Container Registry publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Registries API, Replications API, Webhooks API, and 15 more. Tagged areas include Microsoft Azure, Container Images, Containers, Docker, and Registry.
+overview: 'Azure Container Registry publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Registries API, Replications API, Webhooks API, and 17 more. Tagged areas include Microsoft Azure, Container Images, Containers, Docker, and Registry.
 
 
   The Azure Container Registry catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Azure Container Registry''s developer surface includes CLI, changelog, developer portal, support, authentication, documentation, getting-started guide, and 43 more developer resources.'
+  Azure Container Registry''s developer surface includes changelog, CLI, developer portal, support, authentication, documentation, getting-started guide, and 49 more developer resources.'
 plans:
 - name: Azure Container Registry Plans Pricing
-  plan_count: 3
+  plan_count: 7
   slug: azure-container-registry-plans-pricing
 random_paper: 13
 rate_limits:
@@ -1153,16 +1203,16 @@ rules:
     warn: 3
   slug: azure-container-registry-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 99
+  effective_rule_count: 101
   extends:
   - spectral:oas
   name: Azure Container Registry API Rules
-  rule_count: 58
+  rule_count: 60
   severity_counts:
     error: 38
     hint: 0
-    info: 5
-    warn: 15
+    info: 4
+    warn: 18
   slug: azure-container-registry-rules
 - authorship: generated
   effective_rule_count: 59
@@ -1183,7 +1233,7 @@ scopes:
   summary_line: 2 scopes · implicit
 score:
   band: exemplar
-  composite: 70.2
+  composite: 72.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1198,33 +1248,33 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 64.73
+    base: 66.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.17
+    uncapped: 72.15
   coverage:
-    artifact_dirs: 49
-    catalog_earned: 88.0
+    artifact_dirs: 50
+    catalog_earned: 93.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 27.0
+    catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 1.9
   facets:
     access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 60.4
-    developer_ergonomics: 66.9
-    discoverability: 78.3
-    operational_transparency: 71.4
-  previous_composite: 70.1
+    contract_quality: 59.6
+    developer_ergonomics: 73.8
+    discoverability: 80.0
+    operational_transparency: 76.2
+  previous_composite: 70.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 72.2
+      callable: 75.0
       derived: 0
-      marker_coverage: 16.7
-      total: 18
+      marker_coverage: 0.0
+      total: 20
     mcp: first-party
     skills: derived
   regulatory:
@@ -1233,8 +1283,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1257,10 +1307,13 @@ skill_count: 3
 skills:
 - name: automate-builds
   slug: azure-container-registry-automate-builds
+  url: https://artifacts.apis.io/azure-container-registry/skills/azure-container-registry-automate-builds.md
 - name: manage-images
   slug: azure-container-registry-manage-images
+  url: https://artifacts.apis.io/azure-container-registry/skills/azure-container-registry-manage-images.md
 - name: provision-registry
   slug: azure-container-registry-provision-registry
+  url: https://artifacts.apis.io/azure-container-registry/skills/azure-container-registry-provision-registry.md
 slug: azure-container-registry
 tags:
 - Microsoft Azure

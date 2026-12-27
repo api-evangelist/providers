@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -66,51 +68,140 @@ apis:
   baseurl_source: spec
   description: Manage assets within albums
   name: Adobe Lightroom Album Assets API
+  phrasing_intents:
+  - id: listAlbumAssets
+    intent: List the assets in an album
+    question: Which photos are in one of my Lightroom albums?
+  - id: addAssetsToAlbum
+    intent: Add assets to an album
+    question: How do I put existing photos into a Lightroom album?
+  - id: removeAssetFromAlbum
+    intent: Remove an asset from an album
+    question: Can I take a photo out of an album without deleting it?
+  phrasing_ops: 3
   slug: lightroom-album-assets-api
 - baseURL: https://lr.adobe.io/v2
   baseurl_source: spec
   description: CRUD operations on photo and video assets
   name: Adobe Lightroom Assets API
+  phrasing_intents:
+  - id: listCatalogAssets
+    intent: List assets in a Lightroom catalog
+    question: How do I list all the photos in a Lightroom catalog?
+  - id: getAsset
+    intent: Get metadata for one asset
+    question: What EXIF and develop settings does a specific photo have?
+  - id: createRevisionForAsset
+    intent: Create or update an asset revision
+    question: How do I upload a new photo into a Lightroom catalog?
+  - id: uploadMasterAsset
+    intent: Upload an asset's master file
+    question: How do I upload the original image file for a photo I already added?
+  - id: getAssetDevelopXmp
+    intent: Get an asset's develop settings XMP
+    question: Where are the develop settings stored for a photo?
+  - id: putAssetDevelopXmp
+    intent: Upload an asset's develop settings XMP
+    question: How do I apply develop settings to a photo from an XMP file?
+  phrasing_ops: 6
   slug: lightroom-assets-api
 - baseURL: https://image.adobe.io
   baseurl_source: spec
   description: Automatically detect and correct image horizon alignment
   name: Adobe Lightroom Auto Straighten API
+  phrasing_intents:
+  - id: autoStraighten
+    intent: Auto straighten a crooked photo
+    question: How do I fix a tilted photo with a crooked horizon?
+  phrasing_ops: 1
   slug: lightroom-auto-straighten-api
 - baseURL: https://image.adobe.io
   baseurl_source: spec
   description: Automatically adjust tonal values for optimal exposure and contrast
   name: Adobe Lightroom Auto Tone API
+  phrasing_intents:
+  - id: autoTone
+    intent: Apply auto tone to an image
+    question: How do I automatically fix exposure and contrast on a photo with AI?
+  phrasing_ops: 1
   slug: lightroom-auto-tone-api
 - baseURL: https://lr.adobe.io/v2
   baseurl_source: spec
   description: Catalog metadata and configuration
   name: Adobe Lightroom Catalog API
+  phrasing_intents:
+  - id: getCatalog
+    intent: Get the authenticated user's Lightroom catalog
+    question: How do I get the catalog ID for the Lightroom user I'm authenticated as?
+  - id: getCatalogById
+    intent: Get a Lightroom catalog by ID
+    question: Can I fetch a Lightroom catalog using its catalog ID?
+  phrasing_ops: 2
   slug: lightroom-catalog-api
 - baseURL: https://image.adobe.io
   baseurl_source: spec
   description: Apply custom Lightroom edit settings to images
   name: Adobe Lightroom Edit Image API
+  phrasing_intents:
+  - id: editImage
+    intent: Apply custom Lightroom edits to an image
+    question: Can I apply custom develop settings like exposure and contrast to an image?
+  phrasing_ops: 1
   slug: lightroom-edit-image-api
 - baseURL: https://lr.adobe.io/v2
   baseurl_source: spec
   description: API health and availability checks
   name: Adobe Lightroom Health API
+  phrasing_intents:
+  - id: getHealthCheck
+    intent: Check the Lightroom API health
+    question: Is the Lightroom Services API up and responding?
+  phrasing_ops: 1
   slug: lightroom-health-api
 - baseURL: https://image.adobe.io
   baseurl_source: spec
   description: Apply Lightroom presets (XMP develop settings) to images
   name: Adobe Lightroom Presets API
+  phrasing_intents:
+  - id: applyPresets
+    intent: Apply Lightroom presets to an image
+    question: How do I apply a Lightroom preset to a photo?
+  phrasing_ops: 1
   slug: lightroom-presets-api
 - baseURL: https://lr.adobe.io/v2
   baseurl_source: spec
   description: Retrieve generated renditions (previews and thumbnails)
   name: Adobe Lightroom Renditions API
+  phrasing_intents:
+  - id: getAssetRendition
+    intent: Get a preview image of a photo
+    question: How do I get a thumbnail preview of a photo in a Lightroom catalog?
+  phrasing_ops: 1
   slug: lightroom-renditions-api
 - baseURL: https://lr.adobe.io/v2
   baseurl_source: declared
   description: CRUD operations on albums
   name: Adobe Lightroom Albums API
+  phrasing_intents:
+  - id: listAlbums
+    intent: List albums in a catalog
+    question: What albums exist in my Lightroom catalog?
+  - id: getAlbum
+    intent: Get an album's details
+    question: What cover asset and parent album does an album have?
+  - id: createOrUpdateAlbum
+    intent: Create or update an album
+    question: How do I create a new album in a catalog?
+  - id: deleteAlbum
+    intent: Delete an album
+    question: Does deleting an album remove its assets?
+  - id: listAlbumAssets
+    intent: List assets in an album
+    question: Which assets are in one album?
+  - id: addAssetsToAlbum
+    intent: Add assets to an album
+    question: How do I add existing assets to an album?
+  phrasing_ops: 6
   slug: lightroom-albums-api
 artifact_total: 191
 collections:
@@ -1004,8 +1095,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

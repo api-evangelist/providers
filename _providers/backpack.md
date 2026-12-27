@@ -14,7 +14,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -38,16 +38,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-12-20'
+  score: 31.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -64,76 +66,323 @@ apis:
   baseurl_source: declared
   description: Account settings and limits.
   name: Backpack Account API
+  phrasing_intents:
+  - id: get_account
+    intent: Get my account settings and status
+    question: What are my current account settings and status on Backpack Exchange?
+  - id: update_account_settings
+    intent: Change my account settings
+    question: How do I turn on auto-lending for my account?
+  - id: get_max_borrow_quantity
+    intent: Get maximum borrowable quantity for an asset
+    question: What is the most I can borrow in a given asset given my current exposure?
+  - id: get_max_order_quantity
+    intent: Find how much I can trade
+    question: What's the maximum quantity I can buy or sell for BTC?
+  - id: get_max_withdrawal_quantity
+    intent: Find how much I can withdraw
+    question: What's the maximum amount I can withdraw for ETH?
+  phrasing_ops: 5
   slug: backpack-account-api
 - baseURL: https://api.backpack.exchange
   baseurl_source: declared
   conformant_ops: 1
   description: Assets and collateral data.
   name: Backpack Assets API
+  phrasing_intents:
+  - id: get_assets
+    intent: List supported assets
+    question: Which digital assets can I trade on Backpack?
+  - id: get_collateral_parameters
+    intent: Get collateral parameters for assets
+    question: What collateral is required to trade each asset?
+  phrasing_ops: 2
   slug: backpack-assets-api
 - baseURL: https://api.backpack.exchange
   baseurl_source: declared
   description: Borrowing and lending.
   name: Backpack Borrow Lend API
+  phrasing_intents:
+  - id: get_borrow_lend_positions
+    intent: List open borrow and lend positions
+    question: Which borrow and lend positions are open on my account?
+  - id: get_borrow_lend_estimated_liquidation_price
+    intent: Estimate a position's liquidation price
+    question: At what price would a borrow lend position get liquidated?
+  - id: execute_borrow_lend
+    intent: Borrow or lend an asset
+    question: How do I lend an asset for interest?
+  - id: get_borrow_lend_history
+    intent: List borrow and lend history
+    question: What borrow and lend trades has my account made?
+  - id: get_interest_history
+    intent: List interest payments from borrows and lends
+    question: How much interest have I earned or paid on borrows and lends?
+  - id: get_borrow_lend_position_history
+    intent: List borrow and lend position history
+    question: Which borrow and lend positions have been opened or closed?
+  phrasing_ops: 6
   slug: backpack-borrow-lend-api
 - baseURL: https://api.backpack.exchange
   baseurl_source: declared
   conformant_ops: 2
   description: Borrowing and lending.
   name: Backpack Borrow Lend Markets API
+  phrasing_intents:
+  - id: get_borrow_lend_markets
+    intent: List borrow and lend markets
+    question: Which markets can I lend or borrow on?
+  - id: get_borrow_lend_markets_history
+    intent: Get borrow-lend market history
+    question: How have borrow and lend rates moved over time?
+  - id: get_apy_rates
+    intent: Get APY rates for lending and staking
+    question: What APY do I earn on lend and stake positions?
+  phrasing_ops: 3
   slug: backpack-borrow-lend-markets-api
 - baseURL: https://api.backpack.exchange
   baseurl_source: declared
   description: Capital management.
   name: Backpack Capital API
+  phrasing_intents:
+  - id: convert_dust
+    intent: Convert dust balances to USDC
+    question: How do I turn my leftover dust balances into USDC?
+  - id: get_balances
+    intent: Get my account balances
+    question: What is my current account balance?
+  - id: get_collateral
+    intent: Get collateral information
+    question: What collateral do I have on deposit?
+  - id: get_deposits
+    intent: Get deposit history
+    question: Where have funds been deposited into my account?
+  - id: get_deposit_address
+    intent: Get a deposit address for an asset
+    question: What address should I send funds to for a specific blockchain?
+  - id: get_withdrawals
+    intent: Get withdrawal history
+    question: What withdrawals have I requested?
+  - id: request_withdrawal
+    intent: Withdraw funds from the exchange
+    question: How do I withdraw funds from my Backpack account?
+  - id: get_dust_history
+    intent: Get dust conversion history
+    question: Which dust balances have I converted to USDC?
+  phrasing_ops: 9
   slug: backpack-capital-api
 - baseURL: https://api.backpack.exchange
   baseurl_source: declared
   conformant_ops: 5
   description: Public market data.
   name: Backpack Markets API
+  phrasing_intents:
+  - id: get_markets
+    intent: List supported markets
+    question: Which spot and perp markets does the exchange support?
+  - id: get_market
+    intent: Get a market by symbol
+    question: What are the details of a single market?
+  - id: get_depth
+    intent: Get the order book depth for a market
+    question: What is the order book depth for a market?
+  - id: get_prediction_events
+    intent: List prediction markets
+    question: Which prediction markets are available?
+  - id: get_prediction_tags
+    intent: List prediction market tags
+    question: What tags are used on prediction markets?
+  - id: get_market_sessions
+    intent: List market sessions
+    question: Which market sessions exist?
+  - id: get_securities
+    intent: List tradable securities
+    question: What securities can I trade?
+  - id: get_mark_prices
+    intent: Get mark prices and funding rates
+    question: What are the mark prices and funding rates for futures?
+  phrasing_ops: 13
   slug: backpack-markets-api
 - baseURL: https://api.backpack.exchange
   baseurl_source: declared
   description: Order management.
   name: Backpack Order API
+  phrasing_intents:
+  - id: get_order
+    intent: Get an open order from the book
+    question: Is my order still resting on the book?
+  - id: execute_order
+    intent: Submit an order to the book
+    question: How do I place a limit buy order for BTC/USDT?
+  - id: cancel_order
+    intent: Cancel an open order
+    question: How do I cancel an order I no longer want?
+  - id: execute_order_batch
+    intent: Submit a batch of orders for execution
+    question: How do I submit a set of orders to the matching engine at once?
+  - id: get_open_orders
+    intent: List my open orders
+    question: What orders do I have open right now?
+  - id: cancel_open_orders
+    intent: Cancel all open orders on a market
+    question: How do I clear every open order on a market?
+  - id: get_fills
+    intent: Get my fill history
+    question: What has my strategy filled so far?
+  - id: get_order_history
+    intent: Get my filled order history
+    question: Where do I find orders that have been filled?
+  phrasing_ops: 8
   slug: backpack-order-api
 - baseURL: https://api.backpack.exchange
   baseurl_source: declared
   description: Positions and futures data.
   name: Backpack Position API
+  phrasing_intents:
+  - id: get_positions
+    intent: Get my open positions
+    question: What positions do I currently hold on Backpack?
+  - id: get_funding_payments
+    intent: Get my futures funding payments
+    question: How much funding have I paid or received on my futures positions?
+  - id: get_position_history
+    intent: Get my position history
+    question: What has happened to my positions over time?
+  phrasing_ops: 3
   slug: backpack-position-api
 - baseURL: https://api.backpack.exchange
   baseurl_source: declared
   description: RFQ (Request For Quote) - Maker.
   name: Backpack RFQ API
+  phrasing_intents:
+  - id: submit_quote
+    intent: Submit a quote in response to an RFQ
+    question: How do I respond to an RFQ with a bid and ask price?
+  - id: get_open_rfqs
+    intent: List open RFQs with quotes
+    question: Which RFQs have I submitted that are still open?
+  - id: submit_rfq
+    intent: Submit a Request For Quote
+    question: How do I request a quote for a token on a market?
+  - id: accept_quote
+    intent: Accept a quote on an RFQ
+    question: How do I accept a maker's quote on an RFQ?
+  - id: refresh_rfq
+    intent: Extend the window of an RFQ
+    question: How do I keep an RFQ open longer?
+  - id: cancel_rfq
+    intent: Cancel an RFQ
+    question: How do I cancel an RFQ I submitted?
+  - id: get_rfq_history
+    intent: List RFQ history
+    question: Which RFQs have I submitted, filled or expired?
+  - id: get_quote_history
+    intent: List quote history
+    question: Which quotes have I submitted, filled or expired?
+  phrasing_ops: 10
   slug: backpack-rfq-api
 - baseURL: https://api.backpack.exchange
   baseurl_source: declared
   description: Strategies.
   name: Backpack Strategy API
+  phrasing_intents:
+  - id: get_strategy
+    intent: Get an open strategy
+    question: Is there an open strategy on a given market?
+  - id: strategy_create
+    intent: Submit a recurring strategy
+    question: How do I submit a recurring strategy to the engine?
+  - id: cancel_strategy
+    intent: Cancel an open strategy
+    question: How do I cancel a single strategy that is still running?
+  - id: get_open_strategies
+    intent: List all open strategies
+    question: What strategies are currently running?
+  - id: cancel_open_strategies
+    intent: Cancel all strategies on a market
+    question: How do I cancel every strategy running on a market?
+  - id: get_strategies_history
+    intent: Get strategy history
+    question: Which strategies have I submitted in the past?
+  phrasing_ops: 6
   slug: backpack-strategy-api
 - baseURL: https://api.backpack.exchange
   baseurl_source: declared
   conformant_ops: 1
   description: Exchange system status.
   name: Backpack System API
+  phrasing_intents:
+  - id: get_status
+    intent: Check the system status
+    question: Is the Backpack system up and running?
+  - id: ping
+    intent: Ping the system
+    question: Can I ping the exchange system to confirm it's reachable?
+  - id: get_time
+    intent: Get the current system time
+    question: What time is it on the exchange system?
+  - id: get_wallets
+    intent: List configured blockchain wallets
+    question: Which blockchain wallets are configured on the exchange?
+  phrasing_ops: 4
   slug: backpack-system-api
 - baseURL: https://api.backpack.exchange
   baseurl_source: declared
   description: Public trade data.
   name: Backpack Trades API
+  phrasing_intents:
+  - id: get_recent_trades
+    intent: Get recent trades for a symbol
+    question: What were the most recent trades for BTC/USD?
+  - id: get_historical_trades
+    intent: Get all historical trades for a symbol
+    question: Can I get every trade that has ever happened for a symbol?
+  phrasing_ops: 2
   slug: backpack-trades-api
 - baseURL: https://api.backpack.exchange
   baseurl_source: declared
   conformant_ops: 1
   description: Vault data.
   name: Backpack Vaults API
+  phrasing_intents:
+  - id: get_vaults
+    intent: List vaults on the exchange
+    question: Which vaults are available on Backpack Exchange?
+  - id: vault_mint
+    intent: Deposit into a vault and mint tokens
+    question: How do I deposit an asset into a vault and get vault tokens back?
+  - id: vault_redeem
+    intent: Request redemption of vault tokens for USDC
+    question: How do I redeem vault tokens for USDC?
+  - id: vault_redeem_cancel
+    intent: Cancel a pending vault redemption
+    question: How do I cancel a vault redemption I requested?
+  - id: get_vault_pending_redeems
+    intent: List pending vault redemptions
+    question: Which vault redemptions are still pending?
+  - id: get_vault_nav
+    intent: Get a vault's NAV
+    question: What is the current NAV of a vault?
+  - id: get_vault_history
+    intent: Get a vault's historical NAV and equity
+    question: How has a vault's NAV and equity changed over time?
+  phrasing_ops: 7
   slug: backpack-vaults-api
 - baseURL: https://api.backpack.exchange
   baseurl_source: declared
   description: Withdrawal delays.
   name: Backpack Withdrawal Delays API
+  phrasing_intents:
+  - id: get_withdrawal_delay
+    intent: Get the withdrawal delay
+    question: How long does a withdrawal to a non-whitelisted address wait before it goes through?
+  - id: create_withdrawal_delay
+    intent: Set a withdrawal delay
+    question: How do I add a delay to withdrawals to non-whitelisted addresses?
+  - id: update_withdrawal_delay
+    intent: Change the withdrawal delay
+    question: Can I shorten or lengthen the withdrawal delay after it's set?
+  phrasing_ops: 3
   slug: backpack-withdrawal-delays-api
 arazzos:
 - description: Confirm available balance, read the ticker, then place a market buy and verify the fill.
@@ -160,7 +409,7 @@ arazzos:
 - description: Read an open futures position and the mark price, then place a reduce-only take-profit order.
   name: Backpack Add a Take-Profit to a Position
   slug: backpack-position-take-profit-workflow
-artifact_total: 95
+artifact_total: 100
 asyncapis:
 - description: Real-time market data and account event streams for Backpack Exchange. Clients connect to a single WebSocket endpoint and manage many streams over that connection by sending `SUBSCRIBE` / `UNSUBSCRIBE
   name: Backpack Exchange WebSocket Streams API
@@ -215,27 +464,115 @@ collections:
   name: Backpack Exchange Account Withdrawal Delays API
   slug: open-backpack-withdrawal-delays-api
 common:
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://support.backpack.exchange/articles/privacy-policy
+- group: company
+  title: ''
+  type: Blog
+  url: https://learn.backpack.exchange/blog
+- group: design
+  href: https://artifacts.apis.io/backpack/rules/backpack-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/backpack-rules.yml
+- group: design
+  href: https://artifacts.apis.io/backpack/rules/backpack-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/backpack-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/backpack/rules/backpack-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/backpack-asyncapi-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/backpack/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/backpack/data-model/backpack-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/backpack-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://support.backpack.exchange/exchange/programs/bug-bounty-program
+- group: design
+  href: https://artifacts.apis.io/backpack/errors/backpack-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/backpack-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/backpack/conformance/backpack-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/backpack-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/backpack/overlays/backpack-account-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/backpack-account-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/backpack/llms/backpack-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/backpack-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/backpack/well-known/backpack-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/backpack-www-security.txt
+- group: auth
+  href: https://artifacts.apis.io/backpack/well-known/backpack-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/backpack-security.txt
+- group: agent
+  href: https://artifacts.apis.io/backpack/well-known/backpack-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/backpack-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/backpack/hosts/backpack-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/backpack-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/backpack/integrations/backpack-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/backpack-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/backpack/vendors/backpack-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/backpack-vendors.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://backpack.exchange/login
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://support.backpack.exchange/wallet/setup-and-recovery
+- group: auth
+  href: https://artifacts.apis.io/backpack/security/backpack-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/backpack-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/backpack/capabilities/backpack-capability-edges.yml
   title: Backpack Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/backpack-capability-edges.yml
 - group: company
   title: ''
   type: Website
   url: https://www.backpack.exchange/
-- group: operate
-  title: ''
-  type: IssueTracker
-  url: https://github.com/coral-xyz/backpack/issues
-- group: operate
-  title: ''
-  type: Releases
-  url: https://github.com/coral-xyz/backpack/releases
-- group: auth
-  title: ''
-  type: SecurityPolicy
-  url: https://github.com/coral-xyz/backpack/blob/master/SECURITY.md
 - group: commercial
   title: GPL-3.0
   type: License
@@ -306,22 +643,10 @@ common:
   title: ''
   type: Documentation
   url: https://docs.backpack.exchange/
-- group: start
-  title: ''
-  type: Signup
-  url: https://backpack.exchange/join
-- group: start
-  title: ''
-  type: Signup
-  url: https://backpack.exchange/refer
 - group: build
   title: ''
   type: GitHubOrganization
   url: https://github.com/coral-xyz
-- group: build
-  title: Backpack Wallet (open source)
-  type: GitHubRepository
-  url: https://github.com/coral-xyz/backpack
 - group: build
   title: Anchor framework for Solana
   type: GitHubRepository
@@ -344,20 +669,12 @@ common:
   url: https://status.backpack.exchange/
 - group: company
   title: ''
-  type: Blog
-  url: https://backpack.exchange/blog
-- group: company
-  title: ''
   type: Twitter
   url: https://twitter.com/Backpack
 - group: operate
   title: Discord
   type: Forums
   url: https://discord.gg/backpack
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/backpack-exchange
 - group: operate
   title: ''
   type: Support
@@ -370,10 +687,6 @@ common:
   title: ''
   type: TermsOfService
   url: https://backpack.exchange/refer/terms
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://backpack.exchange/privacy
 - group: auth
   title: ED25519 Signed Requests
   type: Authentication
@@ -503,7 +816,7 @@ overview: 'Backpack publishes 1 API contract, indexed on the [APIs.io](https://a
   The Backpack catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Backpack''s developer surface includes developer portal, documentation, signup flow, engineering blog, support, FAQ, authentication, and 38 more developer resources.'
+  Backpack''s developer surface includes engineering blog, getting-started guide, developer portal, documentation, support, FAQ, authentication, and 50 more developer resources.'
 plans:
 - name: Backpack Plans Pricing
   plan_count: 5
@@ -551,17 +864,17 @@ rules:
   slug: backpack-rules
 score:
   band: developing
-  composite: 45.0
+  composite: 49.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.36
+      contribution: 1.11
       facet: regulatory
       mean: 19.5
-      score: 21.9
+      score: 26.9
       weight: 0.15
     - against: base
-      contribution: 1.63
+      contribution: 1.2
       facet: open_source
       score: 60.0
       weight: 0.1
@@ -571,43 +884,46 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.69
+    base: 47.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.97
+    uncapped: 49.58
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 38
     catalog_earned: 67.0
     catalog_earned_first_party: 0.0
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 4.6
   facets:
     access_clarity: 25.5
-    contract_governance: 27.3
+    contract_governance: 31.8
     contract_quality: 70.3
-    developer_ergonomics: 30.2
-    discoverability: 64.3
+    developer_ergonomics: 43.6
+    discoverability: 75.0
     operational_transparency: 40.5
   open_source:
     applies: true
     score: 60.0
-  previous_composite: 44.5
+  previous_composite: 45.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 14
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 21.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 26.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -618,6 +934,24 @@ security:
   name: Backpack Domain Security
   slug: backpack-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: Backpack Vulnerability Disclosure
+  slug: backpack-vulnerability-disclosure
+  summary_line: security.txt · contact published
+skill_count: 4
+skills:
+- name: backpack-convert-dust-after-balance-check
+  slug: backpack-convert-dust-after-balance-check
+  url: https://artifacts.apis.io/backpack/skills/backpack-convert-dust-after-balance-check.md
+- name: backpack-execute-borrow-lend
+  slug: backpack-execute-borrow-lend
+  url: https://artifacts.apis.io/backpack/skills/backpack-execute-borrow-lend.md
+- name: backpack-place-order
+  slug: backpack-place-order
+  url: https://artifacts.apis.io/backpack/skills/backpack-place-order.md
+- name: backpack-vault-management
+  slug: backpack-vault-management
+  url: https://artifacts.apis.io/backpack/skills/backpack-vault-management.md
 slug: backpack
 solutions:
 - description: Centralized crypto exchange with spot, perpetuals, lending, RFQ, strategies, and prediction markets — accessible via the REST + WebSocket API.

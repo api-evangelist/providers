@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 55.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 0
@@ -690,7 +692,7 @@ score:
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
@@ -698,7 +700,7 @@ score:
     developer_ergonomics: 50.6
     discoverability: 75.0
     operational_transparency: 71.4
-  previous_composite: 58.4
+  previous_composite: 58.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -715,8 +717,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -735,14 +737,19 @@ skill_count: 5
 skills:
 - name: pictify-io-batch-render
   slug: pictify-io-batch-render
+  url: https://artifacts.apis.io/pictify-io/skills/pictify-io-batch-render.md
 - name: pictify-io-generate-and-retrieve-image
   slug: pictify-io-generate-and-retrieve-image
+  url: https://artifacts.apis.io/pictify-io/skills/pictify-io-generate-and-retrieve-image.md
 - name: pictify-io-generate-pdf-with-presets
   slug: pictify-io-generate-pdf-with-presets
+  url: https://artifacts.apis.io/pictify-io/skills/pictify-io-generate-pdf-with-presets.md
 - name: pictify-io-manage-webhook-subscriptions
   slug: pictify-io-manage-webhook-subscriptions
+  url: https://artifacts.apis.io/pictify-io/skills/pictify-io-manage-webhook-subscriptions.md
 - name: pictify
   slug: pictify-io-pictify
+  url: https://artifacts.apis.io/pictify-io/skills/pictify-io-pictify.md
 slug: pictify-io
 tags:
 - Company

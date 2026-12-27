@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://eu.rest.relexsolutions.com
@@ -490,8 +492,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 44.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -518,8 +520,10 @@ skill_count: 2
 skills:
 - name: relex-collect-planning-output
   slug: relex-collect-planning-output
+  url: https://artifacts.apis.io/relex/skills/relex-collect-planning-output.md
 - name: relex-ingest-transaction-batch
   slug: relex-ingest-transaction-batch
+  url: https://artifacts.apis.io/relex/skills/relex-ingest-transaction-batch.md
 slug: relex
 tags:
 - Supply Chain

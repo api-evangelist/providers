@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - description: The Northbound Interface allows humans or applications to define and orchestrate a Spacetime network. It carries the Model API (NMTS entities and relationships describing platforms, antennas, interfac
@@ -256,7 +258,7 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 29.8
     contract_governance: 4.5
@@ -267,7 +269,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 37.7
+  previous_composite: 38.0
   provenance:
     conformance: derived
     mcp: derived
@@ -278,8 +280,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 17.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -299,14 +301,19 @@ skill_count: 5
 skills:
 - name: Build and maintain the Spacetime network model
   slug: aalyria-build-network-model
+  url: https://artifacts.apis.io/aalyria/skills/aalyria-build-network-model.md
 - name: Connect to a Spacetime instance and verify credentials
   slug: aalyria-connect-and-verify-instance
+  url: https://artifacts.apis.io/aalyria/skills/aalyria-connect-and-verify-instance.md
 - name: Federate capacity with a peer network operator
   slug: aalyria-federate-with-peer-network
+  url: https://artifacts.apis.io/aalyria/skills/aalyria-federate-with-peer-network.md
 - name: Operate a Spacetime SBI agent (control stream and telemetry)
   slug: aalyria-operate-sbi-agent
+  url: https://artifacts.apis.io/aalyria/skills/aalyria-operate-sbi-agent.md
 - name: Provision traffic-engineering intent and inspect the computed solution
   slug: aalyria-provision-and-inspect-routes
+  url: https://artifacts.apis.io/aalyria/skills/aalyria-provision-and-inspect-routes.md
 slug: aalyria
 tags:
 - Company

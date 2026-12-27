@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -66,96 +68,293 @@ apis:
   baseurl_source: declared
   description: The Agent API from Authenticx — 3 operation(s) for agent.
   name: Authenticx Agent API
+  phrasing_intents:
+  - id: postAgent
+    intent: Add an agent to the organization
+    question: How do I add a new agent to my AuthenticX organization?
+  - id: getAgentByAgentId
+    intent: Get an agent's details
+    question: What are the details of a specific agent?
+  - id: putAgentByAgentId
+    intent: Update an agent's details
+    question: How do I deactivate an agent?
+  - id: getAgentAll
+    intent: List all agents in the organization
+    question: Who are all the agents in my organization?
+  phrasing_ops: 4
   slug: authenticx-agent-api
 - baseURL: https://api.beauthenticx.com
   baseurl_source: declared
   description: The Conversations API from Authenticx — 4 operation(s) for conversations.
   name: Authenticx Conversations API
+  phrasing_intents:
+  - id: getConversationsClassifiers
+    intent: List conversation classifiers
+    question: Which classifiers are available for conversation tagging?
+  - id: getConversationsInsights
+    intent: Get conversation classifier results
+    question: How do I get classifier results for sampled conversations?
+  - id: postConversationsInsights
+    intent: Post conversation insights filters
+    question: Can I post classifier IDs to get conversation insights?
+  - id: postConversationsTranscriptions
+    intent: Batch-get conversation transcriptions
+    question: Can I get transcriptions for many conversations in one request?
+  - id: getConversationsTranscriptionsByConversationId
+    intent: Get one conversation's transcription
+    question: Where do I get the transcription for a single conversation?
+  phrasing_ops: 5
   slug: authenticx-conversations-api
 - baseURL: https://api.beauthenticx.com
   baseurl_source: declared
   description: The Evaluations API from Authenticx — 2 operation(s) for evaluations.
   name: Authenticx Evaluations API
+  phrasing_intents:
+  - id: getEvaluations
+    intent: List evaluations
+    question: Which evaluations have been completed?
+  - id: getEvaluationsModules
+    intent: List evaluations with modules
+    question: Can I get each evaluation together with its modules?
+  phrasing_ops: 2
   slug: authenticx-evaluations-api
 - baseURL: https://api.beauthenticx.com
   baseurl_source: declared
   description: The Hierarchy API from Authenticx — 3 operation(s) for hierarchy.
   name: Authenticx Hierarchy API
+  phrasing_intents:
+  - id: postHierarchy
+    intent: Create an organizational hierarchy node
+    question: How do I add a new department or team to the org hierarchy?
+  - id: putHierarchyByHierarchyId
+    intent: Update an existing hierarchy node
+    question: How do I rename an existing department in the hierarchy?
+  - id: getHierarchyAll
+    intent: List all hierarchies with contacts
+    question: Which departments and teams are in my organization hierarchy?
+  phrasing_ops: 3
   slug: authenticx-hierarchy-api
 - baseURL: https://api.beauthenticx.com
   baseurl_source: declared
   description: The Interactions API from Authenticx — 2 operation(s) for interactions.
   name: Authenticx Interactions API
+  phrasing_intents:
+  - id: getInteractions
+    intent: List interactions by date (legacy)
+    question: How do I get interactions processed between two dates using the older interactions endpoint?
+  - id: postInteractions
+    intent: Search interactions by date and hierarchy (legacy)
+    question: Can I filter interactions by a list of hierarchy IDs with the legacy endpoint?
+  - id: getInteractionsByAmdID
+    intent: Get an interaction by ID (legacy)
+    question: How do I check the status of a single interaction?
+  phrasing_ops: 3
   slug: authenticx-interactions-api
 - baseURL: https://api.beauthenticx.com
   baseurl_source: declared
   description: The Media API from Authenticx — 1 operation(s) for media.
   name: Authenticx Media API
+  phrasing_intents:
+  - id: postMediaUpload
+    intent: Upload an audio or chat file for processing
+    question: How do I upload an audio file for processing?
+  phrasing_ops: 1
   slug: authenticx-media-api
 - baseURL: https://api.beauthenticx.com
   baseurl_source: declared
   description: The Metadata API from Authenticx — 2 operation(s) for metadata.
   name: Authenticx Metadata API
+  phrasing_intents:
+  - id: getMetadata
+    intent: List metadata files by date
+    question: Which audio, email or chat metadata files arrived between two dates?
+  - id: postMetadata
+    intent: Search metadata with a request body
+    question: How do I search metadata files with a request body instead of query parameters?
+  - id: patchMetadataById
+    intent: Update a metadata record
+    question: How do I correct the timestamp or phone number on a metadata record?
+  - id: getMetadataIngestionStats
+    intent: Get metadata ingestion stats
+    question: How many metadata files were ingested each day last month?
+  phrasing_ops: 4
   slug: authenticx-metadata-api
 - baseURL: https://api.beauthenticx.com
   baseurl_source: declared
   description: The ModelResults API from Authenticx — 2 operation(s) for modelresults.
   name: Authenticx Model Results API
+  phrasing_intents:
+  - id: getModelResults
+    intent: Get model results for conversations
+    question: How do I pull model predictions and human review results for conversations in a date range?
+  - id: getModelResultsConversation
+    intent: Get model results for specific conversations
+    question: How do I get model results for a set of conversation IDs?
+  phrasing_ops: 2
   slug: authenticx-modelresults-api
 - baseURL: https://api.beauthenticx.com
   baseurl_source: declared
   description: The Receipts API from Authenticx — 1 operation(s) for receipts.
   name: Authenticx Receipts API
+  phrasing_intents:
+  - id: getReceipts
+    intent: List export receipts for finished interactions
+    question: Which interactions have finished processing and are ready to export?
+  phrasing_ops: 1
   slug: authenticx-receipts-api
 - baseURL: https://api.beauthenticx.com
   baseurl_source: declared
   description: The Roles API from Authenticx — 1 operation(s) for roles.
   name: Authenticx Roles API
+  phrasing_intents:
+  - id: getRolesAll
+    intent: List all roles and their permissions
+    question: What roles exist in my organization and what permissions do they have?
+  phrasing_ops: 1
   slug: authenticx-roles-api
 - baseURL: https://api.beauthenticx.com
   baseurl_source: declared
   description: The (Scim) ResourceTypes API from Authenticx — 2 operation(s) for (scim) resourcetypes.
   name: Authenticx (Scim) ResourceTypes API
+  phrasing_intents:
+  - id: getScimV2ResourceTypes
+    intent: List SCIM resource types
+    question: Which resource types does SCIM support for provisioning users?
+  - id: getScimV2ResourceTypesByResourceTypeId
+    intent: Get one SCIM resource type
+    question: What attributes does a specific SCIM resource type define?
+  phrasing_ops: 2
   slug: authenticx-scim-resourcetypes-api
 - baseURL: https://api.beauthenticx.com
   baseurl_source: declared
   description: The (Scim) Schemas API from Authenticx — 2 operation(s) for (scim) schemas.
   name: Authenticx (Scim) Schemas API
+  phrasing_intents:
+  - id: getScimV2Schemas
+    intent: List all SCIM schemas
+    question: Which SCIM schemas does Authenticx define?
+  - id: getScimV2SchemasBySchemaUri
+    intent: Get one SCIM schema by URI
+    question: How do I fetch a single SCIM schema definition by its URI?
+  phrasing_ops: 2
   slug: authenticx-scim-schemas-api
 - baseURL: https://api.beauthenticx.com
   baseurl_source: declared
   description: The (Scim) ServiceProviderConfig API from Authenticx — 1 operation(s) for (scim) serviceproviderconfig.
   name: Authenticx (Scim) ServiceProviderConfig API
+  phrasing_intents:
+  - id: getScimV2ServiceProviderConfig
+    intent: Get the SCIM service provider config
+    question: What SCIM capabilities does the service provider advertise?
+  phrasing_ops: 1
   slug: authenticx-scim-serviceproviderconfig-api
 - baseURL: https://api.beauthenticx.com
   baseurl_source: declared
   description: The (Scim) Users API from Authenticx — 2 operation(s) for (scim) users.
   name: Authenticx (Scim) Users API
+  phrasing_intents:
+  - id: getScimV2Users
+    intent: List users via SCIM
+    question: How do I pull all users from Authenticx using SCIM?
+  - id: postScimV2Users
+    intent: Create a user via SCIM
+    question: How do I provision a new user through SCIM?
+  - id: deleteScimV2UsersByUserId
+    intent: Deactivate a user via SCIM
+    question: How do I deactivate a user without deleting them?
+  - id: getScimV2UsersByUserId
+    intent: Get a user via SCIM
+    question: How do I fetch one user by id through SCIM?
+  - id: patchScimV2UsersByUserId
+    intent: Patch a user via SCIM
+    question: How do I change just one field on a user through SCIM?
+  - id: putScimV2UsersByUserId
+    intent: Replace a user via SCIM
+    question: How do I overwrite a user's profile through SCIM?
+  phrasing_ops: 6
   slug: authenticx-scim-users-api
 - baseURL: https://api.beauthenticx.com
   baseurl_source: declared
   description: The TextMedia API from Authenticx — 1 operation(s) for textmedia.
   name: Authenticx Text Media API
+  phrasing_intents:
+  - id: postTextMediaUpload
+    intent: Upload a text media file for processing
+    question: How do I upload a JSON chat transcript so AuthenticX can process it?
+  phrasing_ops: 1
   slug: authenticx-textmedia-api
 - baseURL: https://api.beauthenticx.com
   baseurl_source: declared
   description: The User API from Authenticx — 3 operation(s) for user.
   name: Authenticx User API
+  phrasing_intents:
+  - id: getUser
+    intent: Look up a user by username
+    question: How do I find a user's profile from their username?
+  - id: postUser
+    intent: Create a user in the organization
+    question: How do I add a new person to my AuthenticX organization?
+  - id: getUserByUserId
+    intent: Get a user by ID
+    question: How do I fetch a user's details when I only have their user ID?
+  - id: putUserByUserId
+    intent: Update a user's details
+    question: How do I change an existing user's role or phone number?
+  - id: getUserAll
+    intent: List all users in the organization
+    question: How do I get a list of every user in my organization?
+  phrasing_ops: 5
   slug: authenticx-user-api
 - baseURL: https://api.beauthenticx.com
   baseurl_source: declared
   description: The UserHierarchy API from Authenticx — 2 operation(s) for userhierarchy.
   name: Authenticx User Hierarchy API
+  phrasing_intents:
+  - id: getUserHierarchyByUserIdByHierarchyId
+    intent: Get one hierarchy's permissions for a user
+    question: What permissions does a user have in one specific hierarchy?
+  - id: putUserHierarchyByUserIdByHierarchyId
+    intent: Update a user's permissions in a hierarchy
+    question: How do I change a user's access level in a hierarchy?
+  - id: getUserHierarchyByUserIdAll
+    intent: Get all hierarchies' permissions for a user
+    question: Which hierarchies is a user a member of and what are their permissions?
+  phrasing_ops: 3
   slug: authenticx-userhierarchy-api
 - baseURL: https://api.beauthenticx.com
   baseurl_source: declared
   description: The Workflows API from Authenticx — 1 operation(s) for workflows.
   name: Authenticx Workflows API
+  phrasing_intents:
+  - id: getWorkflows
+    intent: List workflows in a date range
+    question: Which workflows were created between two dates?
+  phrasing_ops: 1
   slug: authenticx-workflows-api
 - baseURL: https://api.beauthenticx.com
   baseurl_source: declared
   description: The (Scim) Groups API from Authenticx — 2 operation(s) for (scim) groups.
   name: Authenticx (Scim) Groups API
+  phrasing_intents:
+  - id: getScimV2Groups
+    intent: List SCIM groups
+    question: Which groups exist in the directory?
+  - id: postScimV2Groups
+    intent: Create a SCIM group
+    question: How do I create a group in the directory?
+  - id: deleteScimV2GroupsByGroupId
+    intent: Delete a SCIM group
+    question: How do I delete a group from the directory?
+  - id: getScimV2GroupsByGroupId
+    intent: Get a SCIM group
+    question: What are the details of one group?
+  - id: patchScimV2GroupsByGroupId
+    intent: Update a SCIM group
+    question: How do I change a few fields of an existing group?
+  - id: putScimV2GroupsByGroupId
+    intent: Replace a SCIM group
+    question: How do I fully replace a group's details?
+  phrasing_ops: 6
   slug: authenticx-scim-groups-api
 artifact_total: 50
 asyncapis:
@@ -472,7 +671,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 0.0
   facets:
     access_clarity: 57.4
     contract_governance: 31.8
@@ -480,7 +679,7 @@ score:
     developer_ergonomics: 45.9
     discoverability: 73.2
     operational_transparency: 11.9
-  previous_composite: 55.6
+  previous_composite: 52.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -497,8 +696,8 @@ score:
     regime: Health
     regime_id: health
     score: 30.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -521,10 +720,13 @@ skill_count: 3
 skills:
 - name: Reconcile Authenticx pharmacovigilance and model results with a downstream safety system
   slug: authenticx-pharmacovigilance-reconciliation
+  url: https://artifacts.apis.io/authenticx/skills/authenticx-pharmacovigilance-reconciliation.md
 - name: Provision Authenticx users, agents, roles and hierarchy
   slug: authenticx-provision-users-and-hierarchy
+  url: https://artifacts.apis.io/authenticx/skills/authenticx-provision-users-and-hierarchy.md
 - name: Upload a conversation to Authenticx and retrieve its insights
   slug: authenticx-upload-and-retrieve-insights
+  url: https://artifacts.apis.io/authenticx/skills/authenticx-upload-and-retrieve-insights.md
 slug: authenticx
 tags:
 - Conversation Intelligence

@@ -33,7 +33,7 @@ agent_readiness:
     idempotency: verified
     markdown_negotiation: true
     mcp_registry_listing: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
     usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.6
-  scored_at: '2026-12-20'
+  score: 46.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 2
@@ -65,58 +67,212 @@ apis:
   baseurl_source: declared
   description: Upload and download files for Devin to work with.
   name: Cognition Labs Attachments API
+  phrasing_intents:
+  - id: uploadAttachment
+    intent: Upload a file for Devin to work with
+    question: How do I upload a file so Devin can read it in a session?
+  - id: downloadAttachment
+    intent: Download an uploaded attachment
+    question: Can I download a file I uploaded earlier?
+  - id: postV1Attachments
+    intent: Upload files for Devin (v1)
+    question: Can I upload files for Devin using the v1 endpoint?
+  - id: getV1AttachmentsByUuidByName
+    intent: Download an attachment by UUID and name
+    question: How do I download a file when I know its UUID and filename?
+  phrasing_ops: 4
   slug: cognition-labs-attachments-api
 - baseURL: https://api.devin.ai/v1
   baseurl_source: declared
   description: Agent Compute Unit (ACU) usage and billing metrics.
   name: Cognition Labs Consumption API
+  phrasing_intents:
+  - id: getEnterpriseDailyConsumption
+    intent: Get daily ACU consumption for the enterprise
+    question: How many ACUs has my enterprise used each day?
+  - id: getSessionDailyConsumption
+    intent: Get per-session daily ACU consumption
+    question: How much ACU did each session use per day?
+  phrasing_ops: 2
   slug: cognition-labs-consumption-api
 - baseURL: https://api.devin.ai/v1
   baseurl_source: declared
   description: Cross-organization administration.
   name: Cognition Labs Enterprise (v3) API
+  phrasing_intents:
+  - id: listEnterpriseOrganizations
+    intent: List organizations under my enterprise account
+    question: Which organizations are under my enterprise account?
+  - id: listEnterpriseAuditLogs
+    intent: List enterprise audit log entries
+    question: Who changed settings in my enterprise account recently?
+  phrasing_ops: 2
   slug: cognition-labs-enterprise-v3-api
 - baseURL: https://api.devin.ai/v1
   baseurl_source: declared
   description: Organization knowledge entries and folders.
   name: Cognition Labs Knowledge API
+  phrasing_intents:
+  - id: listKnowledge
+    intent: List knowledge entries and folders
+    question: What knowledge entries and folders do I have?
+  - id: createKnowledge
+    intent: Create a knowledge entry
+    question: How do I add a new knowledge entry with a trigger description?
+  - id: updateKnowledge
+    intent: Update a knowledge entry
+    question: How do I change the body or trigger of an existing knowledge entry?
+  - id: deleteKnowledge
+    intent: Delete a knowledge entry
+    question: How do I delete a knowledge entry?
+  - id: getV1Knowledge
+    intent: List knowledge (v1)
+    question: Which knowledge entries exist in my organization?
+  - id: postV1Knowledge
+    intent: Create a knowledge entry (v1)
+    question: How do I create a knowledge entry through the v1 endpoint?
+  - id: deleteV1KnowledgeByNoteId
+    intent: Delete a knowledge entry (v1)
+    question: How do I permanently delete a knowledge entry by ID?
+  - id: putV1KnowledgeByNoteId
+    intent: Update a knowledge entry (v1)
+    question: How do I edit an existing knowledge entry with the v1 endpoint?
+  phrasing_ops: 8
   slug: cognition-labs-knowledge-api
 - baseURL: https://api.devin.ai/v1
   baseurl_source: declared
   description: Send and read messages within a running session.
   name: Cognition Labs Messages API
+  phrasing_intents:
+  - id: sendMessage
+    intent: Send a follow-up message to a Devin session
+    question: How do I ask Devin a follow-up question in a running session?
+  phrasing_ops: 1
   slug: cognition-labs-messages-api
 - baseURL: https://api.devin.ai/v1
   baseurl_source: declared
   description: Current org-scoped session and user management.
   name: Cognition Labs Organizations (v3) API
+  phrasing_intents:
+  - id: createOrganizationSession
+    intent: Start a Devin session in an organization
+    question: How do I start a Devin session for my organization?
+  - id: listOrganizationUsers
+    intent: List users in an organization
+    question: Who are the members of my organization?
+  phrasing_ops: 2
   slug: cognition-labs-organizations-v3-api
 - baseURL: https://api.devin.ai/v1
   baseurl_source: declared
   description: Reusable team playbooks that seed new sessions.
   name: Cognition Labs Playbooks API
+  phrasing_intents:
+  - id: listPlaybooks
+    intent: List team playbooks (legacy)
+    question: Which team playbooks exist in my Cognition Labs org?
+  - id: createPlaybook
+    intent: Create a team playbook (legacy)
+    question: How do I create a new team playbook with the legacy endpoint?
+  - id: getPlaybook
+    intent: Get a team playbook (legacy)
+    question: How do I read one team playbook with the legacy endpoint?
+  - id: updatePlaybook
+    intent: Update a team playbook (legacy)
+    question: How do I edit an existing team playbook with the legacy endpoint?
+  - id: deletePlaybook
+    intent: Delete a team playbook (legacy)
+    question: How do I delete a team playbook with the legacy endpoint?
+  - id: getV1Playbooks
+    intent: List team playbooks (v1)
+    question: Which team playbooks can my organization access?
+  - id: postV1Playbooks
+    intent: Create a team playbook (v1)
+    question: How do I create a team playbook through the v1 API?
+  - id: getV1PlaybooksByPlaybookId
+    intent: Get a team playbook (v1)
+    question: How do I fetch a single team playbook through the v1 API?
+  phrasing_ops: 10
   slug: cognition-labs-playbooks-api
 - baseURL: https://api.devin.ai/v1
   baseurl_source: declared
   description: Encrypted credentials Devin can use inside sessions.
   name: Cognition Labs Secrets API
+  phrasing_intents:
+  - id: listSecrets
+    intent: List all secrets (v2)
+    question: Which secrets do we have stored in Cognition Labs?
+  - id: createSecret
+    intent: Create a secret (v2)
+    question: How do I store a new API key as a secret?
+  - id: deleteSecret
+    intent: Delete a secret (v2)
+    question: How do I permanently remove a secret?
+  - id: getV1Secrets
+    intent: List secrets metadata (v1)
+    question: What secrets exist in the v1 API, without their values?
+  - id: postV1Secrets
+    intent: Create a secret (v1)
+    question: How do I create a secret using the v1 API?
+  - id: deleteV1SecretsBySecretId
+    intent: Delete a secret (v1)
+    question: How do I delete a secret with the v1 API?
+  phrasing_ops: 6
   slug: cognition-labs-secrets-api
 - baseURL: https://api.devin.ai/v1
   baseurl_source: declared
   description: Create and manage Devin sessions (v1 legacy surface).
   name: Cognition Labs Sessions API
+  phrasing_intents:
+  - id: createSession
+    intent: Start a new Devin session
+    question: How do I kick off a Devin session from a natural-language prompt?
+  - id: listSessions
+    intent: List Devin sessions (legacy)
+    question: Which Devin sessions exist in my organization?
+  - id: getSession
+    intent: Get a session's status and output (legacy)
+    question: What is the current status and message history of a legacy session?
+  - id: terminateSession
+    intent: Stop a running session (legacy)
+    question: How do I stop a Devin session that is still running?
+  - id: updateSessionTags
+    intent: Replace a session's tags (legacy)
+    question: How do I replace the tags on a legacy session?
+  - id: getV1Sessions
+    intent: List Devin sessions (v1)
+    question: What Devin sessions exist in my organization, newest first?
+  - id: postV1Sessions
+    intent: Start a new Devin session (v1)
+    question: How do I start a new Devin session through the v1 endpoint?
+  - id: getV1SessionsBySessionId
+    intent: Get a session's details (v1)
+    question: What is the current status and timestamps of a v1 session?
+  phrasing_ops: 11
   slug: cognition-labs-sessions-api
 - baseURL: https://api.devin.ai/v1
   baseurl_source: declared
   description: Operations for enterprise-specific features and reporting
   name: Cognition Labs Enterprise API
+  phrasing_intents:
+  - id: getEnterpriseConsumption
+    intent: Get enterprise consumption data
+    question: How much has my enterprise organization consumed over a date range?
+  phrasing_ops: 1
   slug: cognition-labs-enterprise-api
 - baseURL: https://api.devin.ai/v1
   baseurl_source: declared
   description: Operations for managing audit logs
   name: Cognition Labs Audit Logs API
+  phrasing_intents:
+  - id: getV1AuditLogs
+    intent: List audit logs
+    question: Who changed settings in our organization recently?
+  phrasing_ops: 1
   slug: cognition-labs-audit-logs-api
-artifact_total: 48
+- description: DeepWiki is Cognition's AI-generated documentation for public GitHub repositories. Its free, remote, no-authentication MCP server at mcp.deepwiki.com exposes three tools - read_wiki_structure, read_wi
+  name: DeepWiki MCP Server
+  slug: cognition-labs-deepwiki-mcp
+artifact_total: 50
 collections:
 - collection_type: open
   name: Devin API (Cognition Labs) Attachments API
@@ -398,11 +554,15 @@ jsonld:
   property_count: 68
   slug: cognition-labs-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at mcp.deepwiki.com over HTTP; 3 tools listed.
+  name: DeepWiki
+  slug: deepwiki
 modified: '2026-07-02'
 name: Cognition Labs
 nav: Providers
 network: true
-overview: 'Cognition Labs publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Attachments API, Consumption API, Enterprise (v3) API, and 8 more. Tagged areas include Artificial Intelligence, AI Agents, Autonomous Coding, Software Engineering, and LLM.
+overview: 'Cognition Labs publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Attachments API, Consumption API, Enterprise (v3) API, and 9 more. Tagged areas include Artificial Intelligence, AI Agents, Autonomous Coding, Software Engineering, and LLM.
 
 
   The Cognition Labs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -433,7 +593,7 @@ rules:
   slug: cognition-labs-rules
 score:
   band: strong
-  composite: 58.2
+  composite: 58.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -448,23 +608,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.2
+    base: 56.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.19
+    uncapped: 58.37
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 68.8
     catalog_earned_first_party: 0.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.2
   facets:
     access_clarity: 51.1
     contract_governance: 35.6
     contract_quality: 75.7
     developer_ergonomics: 54.1
-    discoverability: 73.2
+    discoverability: 75.0
     operational_transparency: 35.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -472,7 +632,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 58.1
+  previous_composite: 58.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -481,7 +641,7 @@ score:
       derived: 0
       marker_coverage: 18.2
       total: 11
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
@@ -493,8 +653,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -521,12 +681,16 @@ skill_count: 4
 skills:
 - name: cognition-labs-create-use-terminate-session
   slug: cognition-labs-create-use-terminate-session
+  url: https://artifacts.apis.io/cognition-labs/skills/cognition-labs-create-use-terminate-session.md
 - name: cognition-labs-manage-knowledge
   slug: cognition-labs-manage-knowledge
+  url: https://artifacts.apis.io/cognition-labs/skills/cognition-labs-manage-knowledge.md
 - name: cognition-labs-manage-playbooks
   slug: cognition-labs-manage-playbooks
+  url: https://artifacts.apis.io/cognition-labs/skills/cognition-labs-manage-playbooks.md
 - name: cognition-labs-upload-download-attachment
   slug: cognition-labs-upload-download-attachment
+  url: https://artifacts.apis.io/cognition-labs/skills/cognition-labs-upload-download-attachment.md
 slug: cognition-labs
 tags:
 - Artificial Intelligence

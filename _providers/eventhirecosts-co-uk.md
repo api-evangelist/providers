@@ -183,6 +183,7 @@ skill_count: 1
 skills:
 - name: enquiry
   slug: eventhirecosts-co-uk-enquiry
+  url: https://artifacts.apis.io/eventhirecosts-co-uk/skills/eventhirecosts-co-uk-enquiry.md
 slug: eventhirecosts-co-uk
 tags:
 - Event

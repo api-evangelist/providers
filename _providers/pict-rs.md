@@ -6,7 +6,6 @@ access_model:
   pricing: unknown
   public: false
   source:
-  - authentication
   - security
   trial: false
   try_now: false
@@ -14,7 +13,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: documented
+    agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
@@ -38,22 +37,24 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.3
-  scored_at: '2026-12-20'
+  score: 13.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Simple image hosting service API as described in the repository README.
   name: pict-rs API
   slug: pict-rs-api
-artifact_total: 8
+artifact_total: 4
 common:
 - group: operate
   href: https://artifacts.apis.io/pict-rs/changelog/pict-rs-changelog.yml
@@ -137,10 +138,7 @@ modified: '2026-10-28'
 name: pict-rs
 nav: Providers
 network: true
-overview: 'pict-rs publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Image Hosting, Rust, Open Source, and Self-Hosted.
-
-
-  The pict-rs catalog on APIs.io includes 1 Spectral governance ruleset.
+overview: 'pict-rs is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Image Hosting, Rust, Open Source, and Self-Hosted.
 
 
   pict-rs'' developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, and 9 more developer resources.'
@@ -153,22 +151,9 @@ rate_limits:
 - limit_count: 0
   name: pict-rs Rate Limits
   slug: pict-rs-rate-limits
-rules:
-- authorship: generated
-  effective_rule_count: 75
-  extends:
-  - spectral:oas
-  name: pict-rs API Rules
-  rule_count: 34
-  severity_counts:
-    error: 23
-    hint: 0
-    info: 1
-    warn: 10
-  slug: pict-rs-rules
 score:
   band: emerging
-  composite: 16.5
+  composite: 11.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -177,65 +162,46 @@ score:
       mean: 15.1
       score: 11.5
       weight: 0.15
-    - against: peer mean
-      contribution: 1.51
-      facet: upsert
-      mean: 7.06
-      score: 22.2
-      weight: 0.1
-    base: 15.52
+    base: 12.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.49
+    uncapped: 11.56
   coverage:
     artifact_dirs: 30
-    catalog_earned: 31.5
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 83.5
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: -4.9
   facets:
     access_clarity: 8.5
-    contract_governance: 18.2
+    contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 18.6
     discoverability: 48.2
-    operational_transparency: 23.8
-  previous_composite: 16.2
+    operational_transparency: 14.3
+  previous_composite: 16.5
   provenance:
-    conformance: derived
     mcp: derived
-    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
-    applies: true
-    score: 22.2
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/pict-rs/pict-rs-2026-11-03T141207.png
 security:
-- kind: authentication
-  name: pict-rs Authentication
-  slug: pict-rs-authentication
-  summary_line: 3 schemes
 - kind: domain-security
   name: pict-rs Domain Security
   slug: pict-rs-domain-security
   summary_line: TLSv1.3 · DMARC
-- kind: vulnerability-disclosure
-  name: pict-rs Vulnerability Disclosure
-  slug: pict-rs-vulnerability-disclosure
-  summary_line: security.txt · contact published
-skill_count: 1
-skills:
-- name: get-actions-run
-  slug: pict-rs-get-actions-run
 slug: pict-rs
 tags:
 - Image Hosting

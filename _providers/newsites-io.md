@@ -1,0 +1,265 @@
+---
+access_model:
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - authentication
+  - scopes
+  - rate-limits
+  - security
+  trial: false
+  try_now: true
+agent_readiness:
+  band: agent-ready
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    cli: na
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
+    mcp_server: verified
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 30.2
+  scored_at: '2026-12-26'
+api_count: 1
+apis:
+- description: 'Remote Model Context Protocol server (Streamable HTTP) that lets Claude, ChatGPT, Grok Build, Cursor and Gemini CLI search newly launched websites from the last 30 days by words, category, site type, '
+  name: newsites.io MCP Server
+  slug: newsites-io-mcp-server
+artifact_total: 7
+common:
+- group: agent
+  href: https://artifacts.apis.io/newsites-io/mcp/newsites-io-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/newsites-io-mcp.yml
+- group: operate
+  href: https://artifacts.apis.io/newsites-io/rate-limits/newsites-io-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/newsites-io-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/newsites-io/plans/newsites-io-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/newsites-io-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/newsites-io/conventions/newsites-io-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/newsites-io-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/newsites-io/authentication/newsites-io-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/newsites-io-authentication.yml
+- group: auth
+  href: https://artifacts.apis.io/newsites-io/scopes/newsites-io-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/newsites-io-scopes.yml
+- group: agent
+  href: https://artifacts.apis.io/newsites-io/well-known/newsites-io-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/newsites-io-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/newsites-io/hosts/newsites-io-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/newsites-io-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/newsites-io/integrations/newsites-io-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/newsites-io-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/newsites-io/vendors/newsites-io-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/newsites-io-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/newsites-io/security/newsites-io-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/newsites-io-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://newsites.io/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://newsites.io/mcp-server
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://newsites.io/pricing
+- group: company
+  title: ''
+  type: Blog
+  url: https://newsites.io/blog
+- group: start
+  title: ''
+  type: Login
+  url: https://newsites.io/login
+- group: start
+  title: ''
+  type: SignUp
+  url: https://newsites.io/register
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://newsites.io/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://newsites.io/privacy
+- group: operate
+  title: ''
+  type: Support
+  url: https://newsites.io/contact
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/ABTdomain
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://newsites.io/privacy
+coverage:
+  detail: the company serves an API surface but requires credentials before any description of it can be read
+  evidence:
+  - status: 401
+    url: https://api.newsites.io/mcp
+  - status: 200
+    url: https://newsites.io/
+  reason: partner-login
+  state: gated
+created: '2026-12-25'
+description: newsites.io, operated by Lyalpha GmbH (Düsseldorf, Germany), is a searchable list of live websites launched in the last 30 days, filtered to exclude parked and for-sale domains, browsable by category, platform (WordPress, Shopify, Wix), front-end framework, domain extension, language and launch date. It offers its search to AI assistants through a read-only remote MCP server at api.newsites.io/mcp (OAuth sign-in or a Bearer API key), listed in the Claude directory, the Grok Build Directory and the MCP Registry; it publishes no REST API.
+image: https://newsites.io/apple-touch-icon.png
+layout: provider
+mcp_servers:
+- description: Remote MCP server (Streamable HTTP) that lets an AI assistant search websites launched in the last 30 days on newsites.io. All tools are read-only.
+  name: newsites.io MCP server
+  slug: io-github-abtdomain-newsites
+modified: '2026-12-25'
+name: newsites.io
+nav: Providers
+network: true
+overview: 'newsites.io is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Websites, Domains, Lead Generation, and Market Research.
+
+
+  newsites.io''s developer surface includes authentication, documentation, pricing, engineering blog, signup flow, support, and 16 more developer resources.'
+plans:
+- name: newsites.io Plans Pricing
+  plan_count: 5
+  slug: newsites-io-plans-pricing
+random_paper: 23
+rate_limits:
+- limit_count: 4
+  name: newsites.io Rate Limits
+  slug: newsites-io-rate-limits
+scopes:
+- name: newsites.io Scopes
+  scope_count: 1
+  slug: newsites-io-scopes
+  summary_line: 1 scope
+score:
+  band: thin
+  composite: 31.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.13
+      facet: regulatory
+      mean: 15.1
+      score: 29.3
+      weight: 0.15
+    base: 29.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.21
+  coverage:
+    artifact_dirs: 12
+    catalog_earned: 61.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 54.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 61.7
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 27.9
+    discoverability: 68.3
+    operational_transparency: 33.3
+  provenance:
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 29.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: authentication
+  name: newsites.io Authentication
+  slug: newsites-io-authentication
+  summary_line: 2 schemes
+- kind: domain-security
+  name: newsites.io Domain Security
+  slug: newsites-io-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: newsites-io
+tags:
+- Company
+- Websites
+- Domains
+- Lead Generation
+- Market Research
+- MCP
+- Web Analytics
+website: https://newsites.io/
+---

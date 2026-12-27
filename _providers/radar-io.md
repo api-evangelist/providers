@@ -15,21 +15,22 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
     mcp_registry_listing: na
@@ -42,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-12-20'
+  score: 48.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -202,7 +205,11 @@ apis:
     question: How do I mark an existing trip as completed?
   phrasing_ops: 4
   slug: radar-io-trips-api
-artifact_total: 26
+artifact_total: 52
+asyncapis:
+- description: ''
+  name: Radar Io Webhooks
+  slug: radar-io-webhooks
 collections:
 - collection_type: open
   name: Radar Addresses API
@@ -235,10 +242,118 @@ collections:
   name: Radar API
   slug: open-radar-io
 common:
+- group: design
+  href: https://artifacts.apis.io/radar-io/rules/radar-io-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/radar-io-rules.yml
+- group: design
+  href: https://artifacts.apis.io/radar-io/json-ld/radar-io-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/radar-io-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/radar-io/vocabulary/radar-io-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/radar-io-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/radar-io/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/radar-io/asyncapi/radar-io-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/radar-io-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/radar-io/data-model/radar-io-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/radar-io-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/radar-io/conformance/radar-io-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/radar-io-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/radar-io/overlays/radar-io-addresses-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/radar-io-addresses-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/radar-io/llms/radar-io-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/radar-io-llms.txt
+- group: other
+  href: https://artifacts.apis.io/radar-io/a2a/radar-io-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/radar-io-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/radar-io/well-known/radar-io-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/radar-io-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/radar-io/hosts/radar-io-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/radar-io-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/radar-io/integrations/radar-io-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/radar-io-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/radar-io/vendors/radar-io-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/radar-io-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/radar-io/packages/radar-io-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/radar-io-packages.yml
+- group: build
+  href: https://artifacts.apis.io/radar-io/packages/radar-io-packages.yml
+  title: ''
+  type: Packages
+  url: packages/radar-io-packages.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.radar.com/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://radar.com/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://radar.com/support
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://radar.com/privacy
+- group: start
+  title: ''
+  type: Login
+  url: https://dashboard.radar.com/login
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://radar.com/pricing
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.radar.com/geo-compliance/overview
 - group: other
   href: https://artifacts.apis.io/radar-io/capabilities/radar-io-capability-edges.yml
   title: Radar Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/radar-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/radar-io/agentic-access/radar-io-agentic-access.yml
@@ -290,6 +405,13 @@ common:
   title: ''
   type: Blog
   url: https://radar.com/blog
+coverage:
+  detail: Documentation pages are HTML without a machine-readable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://radar.com/documentation/api
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-01'
 description: Radar is a geofencing and maps platform that gives developers a unified location infrastructure - forward and reverse geocoding, IP geocoding, address and place autocomplete, place and geofence search, routing (distance, matrix, directions, and route matching), geofence management, device tracking, events, trips, address verification, and map tiles - all under a single api.radar.io/v1 REST interface.
 finops:
@@ -301,6 +423,78 @@ finops:
   slug: radar-io-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/radar-io.png
+json_schemas:
+- name: AddressValidationResponse
+  property_count: 3
+  slug: radar-io-address-validation-response
+- name: AutocompleteResponse
+  property_count: 2
+  slug: radar-io-autocomplete-response
+- name: DirectionsResponse
+  property_count: 2
+  slug: radar-io-directions-response
+- name: DistanceResponse
+  property_count: 2
+  slug: radar-io-distance-response
+- name: EventListResponse
+  property_count: 2
+  slug: radar-io-event-list-response
+- name: EventResponse
+  property_count: 2
+  slug: radar-io-event-response
+- name: GeocodeResponse
+  property_count: 2
+  slug: radar-io-geocode-response
+- name: GeofenceListResponse
+  property_count: 2
+  slug: radar-io-geofence-list-response
+- name: GeofenceResponse
+  property_count: 2
+  slug: radar-io-geofence-response
+- name: GeofenceUpsertRequest
+  property_count: 6
+  slug: radar-io-geofence-upsert-request
+- name: IpGeocodeResponse
+  property_count: 4
+  slug: radar-io-ip-geocode-response
+- name: MatrixResponse
+  property_count: 4
+  slug: radar-io-matrix-response
+- name: PlaceSearchResponse
+  property_count: 2
+  slug: radar-io-place-search-response
+- name: RouteMatchRequest
+  property_count: 3
+  slug: radar-io-route-match-request
+- name: TrackRequest
+  property_count: 9
+  slug: radar-io-track-request
+- name: TrackResponse
+  property_count: 3
+  slug: radar-io-track-response
+- name: TripListResponse
+  property_count: 2
+  slug: radar-io-trip-list-response
+- name: TripResponse
+  property_count: 3
+  slug: radar-io-trip-response
+- name: TripUpdateRequest
+  property_count: 2
+  slug: radar-io-trip-update-request
+- name: TripUpsertRequest
+  property_count: 6
+  slug: radar-io-trip-upsert-request
+- name: UserListResponse
+  property_count: 2
+  slug: radar-io-user-list-response
+- name: UserResponse
+  property_count: 2
+  slug: radar-io-user-response
+jsonld:
+- class_count: 31
+  name: Radar Io Context
+  property_count: 69
+  slug: radar-io-context
 layout: provider
 modified: '2026-07-01'
 name: Radar
@@ -309,10 +503,10 @@ network: true
 overview: 'Radar publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Addresses API, Events API, Geocoding API, and 6 more. Tagged areas include Location, Geocoding, Geofencing, Maps, and Routing.
 
 
-  The Radar catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Radar catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Radar''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
+  Radar''s developer surface includes support, pricing, getting-started guide, authentication, documentation, engineering blog, and 29 more developer resources.'
 plans:
 - name: Radar Plans Pricing
   plan_count: 2
@@ -336,15 +530,15 @@ rules:
     warn: 5
   slug: radar-io-rules
 score:
-  band: thin
-  composite: 33.8
+  band: strong
+  composite: 56.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.1
+      contribution: 1.39
       facet: regulatory
       mean: 15.1
-      score: 7.8
+      score: 24.4
       weight: 0.15
     - against: peer mean
       contribution: 4.29
@@ -352,41 +546,44 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 30.62
+    base: 50.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.82
+    uncapped: 56.47
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 46.5
+    artifact_dirs: 33
+    catalog_earned: 67.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.5
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 22.7
   facets:
-    access_clarity: 4.3
-    contract_governance: 13.6
-    contract_quality: 52.9
-    developer_ergonomics: 30.2
+    access_clarity: 46.8
+    contract_governance: 22.0
+    contract_quality: 71.8
+    developer_ergonomics: 55.2
     discoverability: 73.2
-    operational_transparency: 11.9
-  previous_composite: 33.3
+    operational_transparency: 19.0
+  previous_composite: 33.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 9
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 24.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 50.0
@@ -400,6 +597,14 @@ security:
   name: Radar Domain Security
   slug: radar-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: radar-io-routing-workflow
+  slug: radar-io-routing-workflow
+  url: https://artifacts.apis.io/radar-io/skills/radar-io-routing-workflow.md
+- name: radar-io-upsert-and-get-trip
+  slug: radar-io-upsert-and-get-trip
+  url: https://artifacts.apis.io/radar-io/skills/radar-io-upsert-and-get-trip.md
 slug: radar-io
 tags:
 - Location

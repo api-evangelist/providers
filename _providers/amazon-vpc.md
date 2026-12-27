@@ -19,7 +19,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-12-20'
+  score: 36.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -197,6 +199,16 @@ collections:
   name: Amazon VPC API
   slug: open-amazon-vpc
 common:
+- group: agent
+  href: https://artifacts.apis.io/amazon-vpc/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-vpc/overlays/amazon-vpc-internet-gateways-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/amazon-vpc-internet-gateways-api-phrasing-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/amazon-vpc/rules/amazon-vpc-spectral-rules.yml
   title: ''
@@ -275,12 +287,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/amazon-vpc/hosts/amazon-vpc-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/amazon-vpc-hosts.yml
 - group: other
   href: https://artifacts.apis.io/amazon-vpc/vendors/amazon-vpc-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/amazon-vpc-vendors.yml
 - group: build
   href: https://artifacts.apis.io/amazon-vpc/packages/amazon-vpc-packages.yml
@@ -322,7 +334,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/amazon-vpc/capabilities/amazon-vpc-capability-edges.yml
   title: Amazon VPC Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/amazon-vpc-capability-edges.yml
 - group: build
   title: ''
@@ -571,7 +583,7 @@ overview: 'Amazon VPC publishes 1 API contract, indexed on the [APIs.io](https:/
   The Amazon VPC catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon VPC''s developer surface includes CLI, getting-started guide, pricing, authentication, developer portal, documentation, support, and 48 more developer resources.'
+  Amazon VPC''s developer surface includes CLI, getting-started guide, pricing, authentication, developer portal, documentation, support, and 50 more developer resources.'
 plans:
 - name: Amazon VPC Plans Pricing
   plan_count: 12
@@ -619,7 +631,7 @@ rules:
   slug: amazon-vpc-spectral-rules
 score:
   band: exemplar
-  composite: 74.4
+  composite: 75.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -628,22 +640,22 @@ score:
       mean: 15.1
       score: 35.6
       weight: 0.15
-    base: 71.35
+    base: 72.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.43
+    uncapped: 75.69
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 45
     catalog_earned: 83.4
     catalog_earned_first_party: 24.0
     catalog_gap: 31.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
     contract_quality: 68.1
-    developer_ergonomics: 80.2
+    developer_ergonomics: 86.5
     discoverability: 83.3
     operational_transparency: 57.1
   jurisdiction:
@@ -661,14 +673,15 @@ score:
       marker_coverage: 0.0
       total: 6
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -691,7 +704,7 @@ security:
 - kind: trust-center
   name: Amazon VPC Trust Center
   slug: amazon-vpc-trust-center
-  summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+  summary_line: trust center published
 slug: amazon-vpc
 tags:
 - Amazon Web Services

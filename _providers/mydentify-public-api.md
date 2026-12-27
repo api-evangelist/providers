@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 48.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -67,34 +69,88 @@ apis:
   conformant_ops: 0
   description: The Directories API from Mydentify Public API — 2 operation(s) for directories.
   name: Mydentify Public API Directories API
+  phrasing_intents:
+  - id: getApiDirectoriesBySlugJson
+    intent: Get structured data for a directory
+    question: Can I fetch the structured JSON record behind a directory slug?
+  - id: getDirectoriesBySlugLlmsTxt
+    intent: Get the concise Markdown of a directory
+    question: Can I get a concise Markdown summary of a directory record?
+  phrasing_ops: 2
   slug: mydentify-public-api-directories-api
 - baseURL: https://mydentify.com
   baseurl_source: spec
   conformant_ops: 1
   description: The Directories.json API from Mydentify Public API — 1 operation(s) for directories.json.
   name: Mydentify Public API Directories.json API
+  phrasing_intents:
+  - id: getDirectoriesJson
+    intent: Get the public product directory catalog
+    question: Where is the full catalog of public product directories?
+  phrasing_ops: 1
   slug: mydentify-public-api-directories-json-api
 - baseURL: https://mydentify.com
   baseurl_source: spec
   description: The Imports API from Mydentify Public API — 8 operation(s) for imports.
   name: Mydentify Public API Imports API
+  phrasing_intents:
+  - id: postApiImportsDryRun
+    intent: Inspect a product URL for identity and duplicates
+    question: How do I check whether a URL already has a product without creating one?
+  - id: postApiImports
+    intent: Create or reuse a product import
+    question: How do I import a product from a URL and reuse an existing product if it matches?
+  - id: getApiImportsById
+    intent: Get an import's state and duplicate resolution
+    question: What state is my product import in, and which evidence candidates were found?
+  - id: getApiImportsByIdEvents
+    intent: Stream events for a product import
+    question: How do I stream the event history of a product import?
+  - id: postApiImportsByIdRetry
+    intent: Retry a failed product import
+    question: How do I retry a product import that failed?
+  - id: postApiImportsByIdManualReview
+    intent: Send a failed import to editorial review
+    question: How do I send a failed product import to editorial review?
+  - id: postApiImportsByIdGoals
+    intent: Confirm intents and choose a publication path
+    question: How do I confirm the evidence-backed intents for a product import?
+  - id: postApiImportsByIdVerifyBadge
+    intent: Verify the free-product backlink and publish
+    question: How do I recheck the required backlink for a free product and publish it?
+  phrasing_ops: 8
   slug: mydentify-public-api-imports-api
 - baseURL: https://mydentify.com
   baseurl_source: spec
   description: The Leaderboards API from Mydentify Public API — 1 operation(s) for leaderboards.
   name: Mydentify Public API Leaderboards API
+  phrasing_intents:
+  - id: getApiLeaderboardsBySlugJson
+    intent: Get a weekly leaderboard record
+    question: What does a weekly leaderboard record contain?
+  phrasing_ops: 1
   slug: mydentify-public-api-leaderboards-api
 - baseURL: https://mydentify.com
   baseurl_source: spec
   conformant_ops: 0
   description: The Leaderboards.json API from Mydentify Public API — 1 operation(s) for leaderboards.json.
   name: Mydentify Public API Leaderboards.json API
+  phrasing_intents:
+  - id: getLeaderboardsJson
+    intent: Get the current product leaderboard
+    question: Which products are leading in real activity and completed results this week?
+  phrasing_ops: 1
   slug: mydentify-public-api-leaderboards-json-api
 - baseURL: https://mydentify.com
   baseurl_source: spec
   conformant_ops: 1
   description: The Product Categories.json API from Mydentify Public API — 1 operation(s) for product categories.json.
   name: Mydentify Public API Product Categories.json API
+  phrasing_intents:
+  - id: getProductCategoriesJson
+    intent: Get the product category taxonomy
+    question: What product categories and directory mappings does Mydentify use?
+  phrasing_ops: 1
   slug: mydentify-public-api-product-categories-json-api
 artifact_total: 27
 collections:
@@ -340,7 +396,7 @@ score:
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 0.0
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
@@ -348,7 +404,7 @@ score:
     developer_ergonomics: 62.8
     discoverability: 64.3
     operational_transparency: 11.9
-  previous_composite: 53.0
+  previous_composite: 52.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -365,8 +421,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -385,12 +441,16 @@ skill_count: 4
 skills:
 - name: submit-to-mydentify
   slug: mydentify-public-api-diagnostic-first
+  url: https://artifacts.apis.io/mydentify-public-api/skills/mydentify-public-api-diagnostic-first.md
 - name: find-products-by-intent
   slug: mydentify-public-api-find-products-by-intent
+  url: https://artifacts.apis.io/mydentify-public-api/skills/mydentify-public-api-find-products-by-intent.md
 - name: research-product-directories
   slug: mydentify-public-api-research-product-directories
+  url: https://artifacts.apis.io/mydentify-public-api/skills/mydentify-public-api-research-product-directories.md
 - name: submit-to-mydentify
   slug: mydentify-public-api-submit-to-mydentify
+  url: https://artifacts.apis.io/mydentify-public-api/skills/mydentify-public-api-submit-to-mydentify.md
 slug: mydentify-public-api
 tags:
 - Product Discovery

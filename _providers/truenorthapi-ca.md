@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: partial
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 52.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -331,7 +333,7 @@ apis:
   description: The Validate Address API from TrueNorth API, for validate address.
   name: TrueNorth API Validate Address API
   slug: truenorthapi-ca-validate-address-api
-artifact_total: 70
+artifact_total: 71
 common:
 - group: design
   href: https://artifacts.apis.io/truenorthapi-ca/json-ld/truenorthapi-ca-context.jsonld
@@ -391,12 +393,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/truenorthapi-ca/capabilities/truenorthapi-ca-capability-edges.yml
   title: TrueNorth API Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/truenorthapi-ca-capability-edges.yml
 - group: build
   href: https://artifacts.apis.io/truenorthapi-ca/mcp/truenorthapi-ca-tool-crosswalk.yml
   title: ''
-  type: ToolCrosswalk
+  type: X-ToolCrosswalk
   url: mcp/truenorthapi-ca-tool-crosswalk.yml
 - group: design
   href: https://artifacts.apis.io/truenorthapi-ca/vocabulary/truenorthapi-ca-vocabulary.yml
@@ -419,6 +421,10 @@ common:
   title: ''
   type: AgentCard
   url: https://truenorthapi.ca/.well-known/agent-card.json
+- group: agent
+  title: ''
+  type: MCPServer
+  url: https://mcp.truenorthapi.ca
 - group: agent
   title: ''
   type: MCPServer
@@ -460,12 +466,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/truenorthapi-ca/hosts/truenorthapi-ca-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/truenorthapi-ca-hosts.yml
 - group: other
   href: https://artifacts.apis.io/truenorthapi-ca/vendors/truenorthapi-ca-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/truenorthapi-ca-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/truenorthapi-ca/security/truenorthapi-ca-domain-security.yml
@@ -506,7 +512,8 @@ common:
   type: SignUp
   url: https://truenorthapi.ca/auth
 created: '2026-11-16'
-description: 'TrueNorth API answers business questions for Canada, Australia and the United States in one REST API: payroll deductions and withholding, sales tax and GST, product tax classification, statutory holidays and business days, postal code and ZIP code lookup, business number, ABN and EIN validation, address and shipping checks, and cross-border services such as place of supply, filing deadlines, excise and treaty withholding rates, e-invoicing mandates and customs duty rates. Keys are country scoped (Canada, Australia, United States) and draw from one shared credit balance, one credit per successful answer, with the remaining balance returned in the X-Credits-Remaining header. The same services are exposed as tools on a remote Model Context Protocol server over Streamable HTTP, called with the caller''s own TrueNorth key. A Windows app is available on the Microsoft Store (https://apps.microsoft.com/detail/9PCF33SPMVH0) and an Android app on the Amazon Appstore.'
+description: 'TrueNorth API is a business answers API covering Canada, Australia, the United States, New Zealand, France, the United Kingdom, Ireland, Singapore, the Netherlands and Germany: payroll deductions and withholding, exact sales tax, GST and VAT, product tax classification, statutory holidays and business days, postal code and address lookup, business number and VAT number validation, income, corporate, trade, transfer, vehicle and other national taxes, and cross-border services such as place of supply, filing deadlines, excise and treaty withholding rates, e-invoicing mandates and customs duty rates. Germany is the newest country, adding income, corporate, trade and vehicle tax among its services. Keys are country scoped, with 2 keys per country included on every account, and every key draws on one shared credit balance; each successful answer costs 1, 2, 3 or 5 credits by the work behind it, failed calls are free, and new accounts start with free credits on registration. The
+  same services are exposed as tools on a remote Model Context Protocol server at https://mcp.truenorthapi.ca over Streamable HTTP, whose tool list is public and whose tool calls use the caller''s own TrueNorth key. A Windows app is available on the Microsoft Store (https://apps.microsoft.com/detail/9PCF33SPMVH0) and an Android app on the Amazon Appstore.'
 image: https://truenorthapi.ca/og-image.png
 json_schemas:
 - name: AnswerReceipt
@@ -533,8 +540,11 @@ layout: provider
 mcp_servers:
 - description: ''
   name: TrueNorth API MCP Server
+  slug: https-mcp-truenorthapi-ca
+- description: ''
+  name: TrueNorth API MCP Server
   slug: mcp
-modified: '2026-12-11'
+modified: '2026-12-21'
 name: TrueNorth API
 nav: Providers
 network: true
@@ -544,7 +554,7 @@ overview: 'TrueNorth API publishes 3 API contracts, indexed on the [APIs.io](htt
   The TrueNorth API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  TrueNorth API''s developer surface includes changelog, authentication, documentation, support, getting-started guide, pricing, signup flow, and 30 more developer resources.'
+  TrueNorth API''s developer surface includes changelog, authentication, documentation, support, getting-started guide, pricing, signup flow, and 31 more developer resources.'
 plans:
 - name: TrueNorth API Plans Pricing
   plan_count: 7
@@ -552,16 +562,16 @@ plans:
 random_paper: 38
 rules:
 - authorship: generated
-  effective_rule_count: 106
+  effective_rule_count: 107
   extends:
   - spectral:oas
   name: TrueNorth API API Rules
-  rule_count: 65
+  rule_count: 66
   severity_counts:
-    error: 49
+    error: 48
     hint: 0
     info: 5
-    warn: 11
+    warn: 13
   slug: truenorthapi-ca-rules
 score:
   band: strong
@@ -590,7 +600,7 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -608,7 +618,7 @@ score:
     regions:
     - anz
     - north-america
-  previous_composite: 54.1
+  previous_composite: 55.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -616,7 +626,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 54
+      total: 55
     mcp: first-party
     skills: derived
   regulatory:
@@ -625,8 +635,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 29.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -648,10 +658,13 @@ skill_count: 3
 skills:
 - name: truenorthapi-ca-create-registration-pack
   slug: truenorthapi-ca-create-registration-pack
+  url: https://artifacts.apis.io/truenorthapi-ca/skills/truenorthapi-ca-create-registration-pack.md
 - name: truenorthapi-ca-records-generate-verify-pack
   slug: truenorthapi-ca-records-generate-verify-pack
+  url: https://artifacts.apis.io/truenorthapi-ca/skills/truenorthapi-ca-records-generate-verify-pack.md
 - name: truenorthapi-ca-tax-calculation
   slug: truenorthapi-ca-tax-calculation
+  url: https://artifacts.apis.io/truenorthapi-ca/skills/truenorthapi-ca-tax-calculation.md
 slug: truenorthapi-ca
 tags:
 - Company
@@ -661,5 +674,13 @@ tags:
 - Canada
 - Australia
 - United States
+- New Zealand
+- France
+- United Kingdom
+- Ireland
+- Singapore
+- Netherlands
+- Germany
+- VAT
 website: https://truenorthapi.ca
 ---

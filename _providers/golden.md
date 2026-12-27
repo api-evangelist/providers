@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -66,16 +68,46 @@ apis:
   baseurl_source: declared
   description: The Entity API API from Golden — 2 operation(s) for entity api.
   name: Golden Entity API
+  phrasing_intents:
+  - id: public_api_entities_list
+    intent: List entities
+    question: Which entities exist in Golden?
+  - id: public_api_entities_retrieve
+    intent: Get an entity
+    question: How do I look up one entity by ID?
+  phrasing_ops: 2
   slug: golden-entity-api-api
 - baseURL: https://golden.com/api/v2/public
   baseurl_source: declared
   description: The Query API API from Golden — 2 operation(s) for query api.
   name: Golden Query API
+  phrasing_intents:
+  - id: public_api_queries_results_list
+    intent: Get the results of a saved query
+    question: How do I fetch the results of a saved query by its ID?
+  - id: public_api_queries_permalink_list
+    intent: Get the results of a query from its permalink
+    question: How do I run a query using its permalink?
+  phrasing_ops: 2
   slug: golden-query-api-api
 - baseURL: https://golden.com/api/v2/public
   baseurl_source: declared
   description: The Schema API API from Golden — 4 operation(s) for schema api.
   name: Golden Schema API
+  phrasing_intents:
+  - id: public_api_schema_entityTypes_list
+    intent: List entity types in the data schema
+    question: Which entity types are defined in the Golden data schema?
+  - id: public_api_schema_entityTypes_retrieve
+    intent: Get an entity type's schema
+    question: What fields does a particular entity type define?
+  - id: public_api_schema_predicates_list
+    intent: List predicates in the data schema
+    question: Which predicates are available in the data schema?
+  - id: public_api_schema_predicates_retrieve
+    intent: Get a predicate's schema
+    question: What does a particular predicate define?
+  phrasing_ops: 4
   slug: golden-schema-api-api
 artifact_total: 16
 collections:
@@ -309,7 +341,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
@@ -317,7 +349,7 @@ score:
     developer_ergonomics: 21.5
     discoverability: 73.2
     operational_transparency: 4.8
-  previous_composite: 46.9
+  previous_composite: 47.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -334,8 +366,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -355,10 +387,13 @@ skill_count: 3
 skills:
 - name: Explore the Golden schema (entity types and predicates)
   slug: golden-explore-schema
+  url: https://artifacts.apis.io/golden/skills/golden-explore-schema.md
 - name: Look up an entity and its properties
   slug: golden-lookup-entity
+  url: https://artifacts.apis.io/golden/skills/golden-lookup-entity.md
 - name: Run a Golden Query and read its results
   slug: golden-run-query
+  url: https://artifacts.apis.io/golden/skills/golden-run-query.md
 slug: golden
 tags:
 - Company

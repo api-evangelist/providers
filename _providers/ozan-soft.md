@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,24 +54,57 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.genderapi.io
   baseurl_source: declared
   description: The Gender inference API from Ozan Soft — 6 operation(s) for gender inference.
   name: Ozan Soft Gender inference API
+  phrasing_intents:
+  - id: inferGenderFromName
+    intent: Infer gender from a single name
+    question: How likely is a given first name to be male or female in a particular country?
+  - id: inferGenderFromNames
+    intent: Infer gender from several names
+    question: Can I send a batch of names and get gender probabilities back for each?
+  - id: inferGenderFromEmail
+    intent: Infer gender from an email address
+    question: Can I guess someone's gender from their email address?
+  - id: inferGenderFromEmails
+    intent: Infer gender from several email addresses
+    question: Can I batch-guess gender from a list of email addresses?
+  - id: inferGenderFromUsername
+    intent: Infer gender from a username
+    question: Can I guess a person's gender from just their username?
+  - id: inferGenderFromUsernames
+    intent: Infer gender from several usernames
+    question: Can I send a batch of usernames and get gender probabilities back for each?
+  phrasing_ops: 6
   slug: ozan-soft-gender-inference-api
 - baseURL: https://api.genderapi.io
   baseurl_source: declared
   description: The Phone API from Ozan Soft — 1 operation(s) for phone.
   name: Ozan Soft Phone API
+  phrasing_intents:
+  - id: validatePhoneWithQuery
+    intent: Validate and format a phone number via query
+    question: How do I validate a phone number by passing it as a query parameter?
+  - id: validatePhone
+    intent: Validate and format a phone number with a request body
+    question: Can I send a phone number in a request body to get it validated and formatted?
+  phrasing_ops: 2
   slug: ozan-soft-phone-api
 - baseURL: https://api.genderapi.io
   baseurl_source: declared
   conformant_ops: 1
   description: The Quota API from Ozan Soft — 1 operation(s) for quota.
   name: Ozan Soft Quota API
+  phrasing_intents:
+  - id: getRemainingQuota
+    intent: Check remaining gender API quota
+    question: How many gender API lookups do I have left before my quota resets?
+  phrasing_ops: 1
   slug: ozan-soft-quota-api
 artifact_total: 11
 common:
@@ -330,7 +365,7 @@ score:
     catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 74.5
     contract_governance: 18.2
@@ -346,7 +381,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 56.5
+  previous_composite: 56.6
   provenance:
     conformance: derived
     contracts:
@@ -368,8 +403,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -388,6 +423,7 @@ skill_count: 1
 skills:
 - name: integrate-genderapi
   slug: ozan-soft-integrate-genderapi
+  url: https://artifacts.apis.io/ozan-soft/skills/ozan-soft-integrate-genderapi.md
 slug: ozan-soft
 tags:
 - Data Enrichment

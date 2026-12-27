@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 0
@@ -66,31 +68,127 @@ apis:
   baseurl_source: declared
   description: The Connection API from PropertyMe — 1 operation(s) for connection.
   name: PropertyMe Connection API
+  phrasing_intents:
+  - id: DisconnectPortfolioRequestportfoliosdisconnect_Delete
+    intent: Disconnect from the current portfolio
+    question: How do I disconnect from the portfolio I'm currently connected to?
+  phrasing_ops: 1
   slug: propertyme-connection-api
 - baseURL: https://app.propertyme.com/api
   baseurl_source: declared
   description: 'The Scope: Activities API from PropertyMe — 43 operation(s) for scope: activities.'
   name: 'PropertyMe Scope: Activities API'
+  phrasing_intents:
+  - id: ChangedTasksRequesttasks_Get
+    intent: List tasks changed since a timestamp
+    question: Which tasks have changed since a given timestamp?
+  - id: AddTaskRequesttasks_Post
+    intent: Create a new task
+    question: How do I add a new task?
+  - id: ChangedJobTaskRequestjobtasks_Get
+    intent: List job tasks changed since a timestamp
+    question: Which job tasks have changed since a given timestamp?
+  - id: AddJobRequestjobtasks_Post
+    intent: Create a new job
+    question: How do I create a new job?
+  - id: ChangedInspectionsRequestinspections_Get
+    intent: List inspections changed since a timestamp
+    question: Which inspections have changed since a given timestamp?
+  - id: AddInspectionRequestinspections_Post
+    intent: Create a new inspection
+    question: How do I add a new inspection?
+  - id: GetTaskRequesttasksId_Get
+    intent: Find a task by id
+    question: How do I look up a single task by its id?
+  - id: UpdateTaskRequesttasksId_Post
+    intent: Update an existing task
+    question: How do I update an existing task?
+  phrasing_ops: 54
   slug: propertyme-scope-activities-api
 - baseURL: https://app.propertyme.com/api
   baseurl_source: declared
   description: 'The Scope: Bills API from PropertyMe — 2 operation(s) for scope: bills.'
   name: 'PropertyMe Scope: Bills API'
+  phrasing_intents:
+  - id: AddBillRequestbills_Post
+    intent: Create a bill with a document
+    question: How do I add a new bill along with its document?
+  - id: TransactionDashboardRequestdashboardstransactionsType_Get
+    intent: Get a transaction dashboard item
+    question: What is the status of rent arrears on the transaction dashboard?
+  phrasing_ops: 2
   slug: propertyme-scope-bills-api
 - baseURL: https://app.propertyme.com/api
   baseurl_source: declared
   description: 'The Scope: Contacts API from PropertyMe — 11 operation(s) for scope: contacts.'
   name: 'PropertyMe Scope: Contacts API'
+  phrasing_intents:
+  - id: MembersRequestmembers_Get
+    intent: List all members
+    question: Who are all the members in the system?
+  - id: ChangedContactsRequestcontacts_Get
+    intent: Find contacts changed since a timestamp
+    question: Which contacts were changed after a certain timestamp?
+  - id: AgencyRequestcontactsagency_Get
+    intent: Get the agency contact
+    question: What is the agency's contact record?
+  - id: ContactRequestcontactsId_Get
+    intent: Find a contact by id
+    question: How do I look up one contact by id?
+  - id: ContactOwnershipsRequestcontactsownerships_Get
+    intent: List owners related to a contact
+    question: Who are the owners linked to a contact?
+  - id: QuerySuppliersRequestcontactssuppliers_Get
+    intent: List suppliers related to a contact
+    question: Which suppliers are linked to a contact?
+  - id: ContactTenantsRequestcontactstenants_Get
+    intent: List tenants related to a contact
+    question: Who are the tenants linked to a contact?
+  - id: AddContactCommentRequestcontactsIdcomments_Post
+    intent: Add a comment to a contact
+    question: How do I add a comment to a contact?
+  phrasing_ops: 11
   slug: propertyme-scope-contacts-api
 - baseURL: https://app.propertyme.com/api
   baseurl_source: declared
   description: 'The Scope: Messages API from PropertyMe — 1 operation(s) for scope: messages.'
   name: 'PropertyMe Scope: Messages API'
+  phrasing_intents:
+  - id: CommunicationDashboardRequestdashboardscommunicationsType_Get
+    intent: Get the messages communication dashboard
+    question: How do I see the messages dashboard for a property?
+  phrasing_ops: 1
   slug: propertyme-scope-messages-api
 - baseURL: https://app.propertyme.com/api
   baseurl_source: declared
   description: 'The Scope: Properties API from PropertyMe — 17 operation(s) for scope: properties.'
   name: 'PropertyMe Scope: Properties API'
+  phrasing_intents:
+  - id: TenancyRequesttenancies_Get
+    intent: List tenancies
+    question: Which tenancies are currently active?
+  - id: ChangedLotRequestlots_Get
+    intent: List lots changed since a timestamp
+    question: Which lots changed since a given time?
+  - id: TenancyBalanceRequesttenanciesbalances_Get
+    intent: List tenancy balances
+    question: What are the current balances for all tenancies?
+  - id: LotActiveSalesRequestlotssales_Get
+    intent: List lots with active sales
+    question: Which lots are currently for sale?
+  - id: LotArchivedRequestlotsarchived_Get
+    intent: List archived lots
+    question: Which lots are archived?
+  - id: LotRequestlotsId_Get
+    intent: Get a lot by id
+    question: How do I look up one lot by its id?
+  - id: LotRentalsRequestlotsrentals_Get
+    intent: List rental lots
+    question: Which lots are currently rented out?
+  - id: LotVacantSalesRequestlotsvacancy_Get
+    intent: List vacant lots
+    question: Which lots are vacant?
+  phrasing_ops: 17
   slug: propertyme-scope-properties-api
 arazzos:
 - description: 'PropertyMe publishes no webhooks, so an integration keeps a portfolio current by polling the six change-since collections with an int64 Timestamp cursor. This workflow seeds the mirror from Timestamp '
@@ -511,7 +609,7 @@ score:
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.4
+  delta: 0.0
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
@@ -527,7 +625,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 58.6
+  previous_composite: 57.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -544,8 +642,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 33.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -564,14 +662,19 @@ skill_count: 5
 skills:
 - name: connect-a-propertyme-portfolio-and-keep-it-in-sync
   slug: propertyme-connect-and-sync-portfolio
+  url: https://artifacts.apis.io/propertyme/skills/propertyme-connect-and-sync-portfolio.md
 - name: schedule-conduct-and-close-a-propertyme-inspection
   slug: propertyme-inspection-lifecycle
+  url: https://artifacts.apis.io/propertyme/skills/propertyme-inspection-lifecycle.md
 - name: run-a-propertyme-maintenance-job-end-to-end
   slug: propertyme-maintenance-job-lifecycle
+  url: https://artifacts.apis.io/propertyme/skills/propertyme-maintenance-job-lifecycle.md
 - name: post-a-supplier-bill-to-the-propertyme-trust-ledger
   slug: propertyme-post-supplier-bill
+  url: https://artifacts.apis.io/propertyme/skills/propertyme-post-supplier-bill.md
 - name: review-propertyme-tenancies-and-arrears
   slug: propertyme-tenancy-arrears-review
+  url: https://artifacts.apis.io/propertyme/skills/propertyme-tenancy-arrears-review.md
 slug: propertyme
 tags:
 - Real Estate

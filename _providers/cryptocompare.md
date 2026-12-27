@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 54.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -881,7 +883,7 @@ score:
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 44.7
     contract_governance: 31.8
@@ -895,7 +897,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.3
+  previous_composite: 46.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -912,8 +914,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 17.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -933,14 +935,19 @@ skill_count: 5
 skills:
 - name: fetch-spot-instruments
   slug: cryptocompare-fetch-spot-instruments
+  url: https://artifacts.apis.io/cryptocompare/skills/cryptocompare-fetch-spot-instruments.md
 - name: coindesk-index-reference-rates
   slug: cryptocompare-index-reference-rates
+  url: https://artifacts.apis.io/cryptocompare/skills/cryptocompare-index-reference-rates.md
 - name: crypto-news-monitoring
   slug: cryptocompare-news-monitoring
+  url: https://artifacts.apis.io/cryptocompare/skills/cryptocompare-news-monitoring.md
 - name: legacy-price-snapshot
   slug: cryptocompare-price-snapshot
+  url: https://artifacts.apis.io/cryptocompare/skills/cryptocompare-price-snapshot.md
 - name: cryptocompare-spot-market-analysis
   slug: cryptocompare-spot-market-analysis
+  url: https://artifacts.apis.io/cryptocompare/skills/cryptocompare-spot-market-analysis.md
 slug: cryptocompare
 solutions:
 - description: Price, Ticker, Order Book, and OHLC streaming for live trading interfaces.

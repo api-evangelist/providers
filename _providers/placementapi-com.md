@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 2
@@ -62,52 +64,180 @@ apis:
   baseurl_source: declared
   description: Balance, spend limits, keys, briefs and automation.
   name: placementapi-com Account API
+  phrasing_intents:
+  - id: check_balance
+    intent: Check my credit balance and limits
+    question: How many credits do I have left and what is my monthly allowance?
+  - id: create_topup_checkout
+    intent: Top up my credit balance by card
+    question: How do I add more credits to my account with a card?
+  - id: get_spend_settings
+    intent: View my spend caps and auto-reload
+    question: What are my per-order and daily credit caps?
+  - id: update_spend_settings
+    intent: Change my spend caps or auto-reload
+    question: How do I raise my per-order credit cap?
+  - id: list_keys
+    intent: List my API keys
+    question: Which API keys have I issued and which is my current key?
+  - id: create_key
+    intent: Issue a new API key
+    question: How do I generate a new API key with read-only access?
+  - id: rename_key
+    intent: Rename an API key
+    question: How do I relabel an API key to make it easier to identify?
+  - id: revoke_key
+    intent: Revoke an API key
+    question: How do I permanently disable an API key I no longer use?
+  phrasing_ops: 21
   slug: placementapi-com-account-api
 - baseURL: https://api.placementapi.com
   baseurl_source: declared
   description: Search inventory, inspect a publisher, read market context.
   name: placementapi-com Catalogue API
+  phrasing_intents:
+  - id: search_placements
+    intent: Search backlink inventory
+    question: What is the cheapest backlink placement available for a given DR and traffic level?
+  - id: compare_domain
+    intent: Compare all listings for a domain
+    question: What is the cheapest backlink placement on a given domain?
+  - id: market_prices
+    intent: See what a market slice costs
+    question: What is the cheapest way to buy a backlink in a given DR range?
+  - id: market_taste
+    intent: See what buyers actually buy in a niche
+    question: Which DR and traffic bands do buyers prefer in a niche?
+  - id: perch_compare
+    intent: Compare on-screen placements anonymously
+    question: Can I compare backlink prices from a screenshot without logging in?
+  phrasing_ops: 5
   slug: placementapi-com-catalogue-api
 - baseURL: https://api.placementapi.com
   baseurl_source: declared
   description: Card checkout for a basket, with or without an account.
   name: placementapi-com Checkout API
+  phrasing_intents:
+  - id: checkout_basket
+    intent: Buy a basket of placements by card
+    question: How do I buy a basket of placements with a card?
+  - id: checkout_basket_status
+    intent: Check whether a basket was placed
+    question: Did my basket of placements go through?
+  phrasing_ops: 2
   slug: placementapi-com-checkout-api
 - baseURL: https://api.placementapi.com
   baseurl_source: declared
   description: Read-only comparison of a basket captured elsewhere (Perch). No ordering, no writes.
   name: placementapi-com Comparison API
+  phrasing_intents:
+  - id: compare_basket
+    intent: Estimate what a captured basket would cost
+    question: How much would a basket of placements I captured on another marketplace cost here?
+  phrasing_ops: 1
   slug: placementapi-com-comparison-api
 - baseURL: https://api.placementapi.com
   baseurl_source: declared
   description: Articles for placements where the buyer supplies or commissions copy.
   name: placementapi-com Content API
+  phrasing_intents:
+  - id: submit_content
+    intent: Submit an article for an order
+    question: How do I send the article to the publisher for an order?
+  - id: get_order_content
+    intent: Get every version of an article
+    question: What versions of the article were sent for an order?
+  - id: write_it_for_me
+    intent: Have Papi write the article
+    question: Can Placement Papi write the article for me?
+  phrasing_ops: 3
   slug: placementapi-com-content-api
 - baseURL: https://api.placementapi.com
   baseurl_source: declared
   conformant_ops: 1
   description: Service banner, health and field semantics.
   name: placementapi-com Meta API
+  phrasing_intents:
+  - id: service_banner
+    intent: Check the service is up
+    question: Is the placement service up?
+  - id: health
+    intent: Check catalogue coverage and freshness
+    question: Is the placement catalogue coverage fresh?
+  - id: field_semantics
+    intent: Get field semantics for agents
+    question: What do the field names mean for agents?
+  phrasing_ops: 3
   slug: placementapi-com-meta-api
 - baseURL: https://api.placementapi.com
   baseurl_source: declared
   description: Place, list, cancel and follow orders. Requires the `order` scope to spend.
   name: placementapi-com Orders API
+  phrasing_intents:
+  - id: place_order
+    intent: Place a backlink order
+    question: How do I buy a backlink on a specific page?
+  - id: list_orders
+    intent: List my backlink orders
+    question: Which backlink orders have I placed?
+  - id: cancel_order
+    intent: Cancel an order before it reaches a supplier
+    question: Can I pull back an order before it goes to a supplier?
+  - id: order_outcome
+    intent: Get placement outcome tracking
+    question: Has my backlink reached its target keyword?
+  phrasing_ops: 4
   slug: placementapi-com-orders-api
 - baseURL: https://api.placementapi.com
   baseurl_source: declared
   description: Briefs in, costed and held baskets out.
   name: placementapi-com Planning API
+  phrasing_intents:
+  - id: plan_links
+    intent: Plan backlink placements with a brief
+    question: How do I get a basket of backlink placements for a new campaign?
+  - id: get_quote
+    intent: Read a placement planning quote
+    question: How do I check the placements and prices in a planning quote?
+  - id: campaign_status
+    intent: See what I already bought for a target
+    question: How many links has my account already placed for a given URL?
+  phrasing_ops: 3
   slug: placementapi-com-planning-api
 - baseURL: https://api.placementapi.com
   baseurl_source: declared
   description: Target profiles, gap maps and keyword winners (DataForSEO-backed).
   name: placementapi-com Research API
+  phrasing_intents:
+  - id: target_profile
+    intent: Get a backlink profile for a domain
+    question: How many referring domains does a site have, and what is its spam score?
+  - id: gap_map
+    intent: Find competitors' referring domains I lack
+    question: Which of my competitors' backlinking domains can I buy?
+  - id: keyword_winners
+    intent: See who ranks for a keyword and what we sell
+    question: Which domains rank for a keyword, and who links to them?
+  - id: report_purchases
+    intent: Report backlink placements bought elsewhere
+    question: How do I feed demand data from placements bought outside the platform?
+  phrasing_ops: 4
   slug: placementapi-com-research-api
 - baseURL: https://api.placementapi.com
   baseurl_source: declared
   description: A customer's own retained Search Console rows. Read-only, never shared.
   name: placementapi-com Search Console API
+  phrasing_intents:
+  - id: gsc_properties
+    intent: List my Search Console properties
+    question: Which Google Search Console properties can my connection see?
+  - id: gsc_select_properties
+    intent: Choose which properties to pull
+    question: How do I keep only certain Search Console properties current?
+  - id: gsc_daily_rows
+    intent: Read my Search Console rows by day
+    question: How many clicks and impressions did my site get each day?
+  phrasing_ops: 3
   slug: placementapi-com-search-console-api
 artifact_total: 35
 common:
@@ -381,13 +511,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 46.81
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 64.8
     catalog_earned_first_party: 0.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
@@ -401,7 +531,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.6
+  previous_composite: 46.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -418,8 +548,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -438,10 +568,13 @@ skill_count: 3
 skills:
 - name: catalogue
   slug: placementapi-com-catalogue
+  url: https://artifacts.apis.io/placementapi-com/skills/placementapi-com-catalogue.md
 - name: content
   slug: placementapi-com-content
+  url: https://artifacts.apis.io/placementapi-com/skills/placementapi-com-content.md
 - name: orders
   slug: placementapi-com-orders
+  url: https://artifacts.apis.io/placementapi-com/skills/placementapi-com-orders.md
 slug: placementapi-com
 tags:
 - Company

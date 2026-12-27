@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: REST API for reading CallSync workspace data such as calls, CRM tasks and webhook subscriptions, authenticated with a workspace API key sent as an Authorization Bearer header.
@@ -307,7 +309,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 39.59
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
@@ -347,8 +349,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

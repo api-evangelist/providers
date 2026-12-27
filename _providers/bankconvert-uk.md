@@ -189,16 +189,22 @@ skill_count: 6
 skills:
 - name: compare-criteria
   slug: bankconvert-uk-compare_criteria
+  url: https://artifacts.apis.io/bankconvert-uk/skills/bankconvert-uk-compare_criteria.md
 - name: compare-options
   slug: bankconvert-uk-compare_options
+  url: https://artifacts.apis.io/bankconvert-uk/skills/bankconvert-uk-compare_options.md
 - name: compare-table
   slug: bankconvert-uk-compare_table
+  url: https://artifacts.apis.io/bankconvert-uk/skills/bankconvert-uk-compare_table.md
 - name: enquiry-describe
   slug: bankconvert-uk-enquiry_describe
+  url: https://artifacts.apis.io/bankconvert-uk/skills/bankconvert-uk-enquiry_describe.md
 - name: enquiry-fields
   slug: bankconvert-uk-enquiry_fields
+  url: https://artifacts.apis.io/bankconvert-uk/skills/bankconvert-uk-enquiry_fields.md
 - name: submit-enquiry
   slug: bankconvert-uk-submit_enquiry
+  url: https://artifacts.apis.io/bankconvert-uk/skills/bankconvert-uk-submit_enquiry.md
 slug: bankconvert-uk
 tags:
 - Finance

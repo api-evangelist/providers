@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -50,33 +52,127 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://gpt-oss.cray-lm.com
   baseurl_source: declared
   description: Queue-backed batch inference and worker coordination.
   name: TensorWave Generate API
+  phrasing_intents:
+  - id: generate
+    intent: Submit prompts to the inference queue
+    question: How do I send a batch of prompts to the inference queue?
+  - id: getResults
+    intent: Fetch results for queued requests
+    question: How do I get the outputs for inference requests I queued?
+  - id: getWork
+    intent: Pull inference work from the queue
+    question: How do I claim inference work from the queue?
+  - id: finishWork
+    intent: Return completed inference work
+    question: How do I report finished inference requests back to the queue?
+  - id: uploadGenerateData
+    intent: Upload inference payload data
+    question: How do I upload inference payload data?
+  - id: downloadGenerateData
+    intent: Download the payload for a request
+    question: How do I download the payload for an inference request?
+  - id: clearQueue
+    intent: Clear the inference work queue
+    question: How do I clear the inference queue?
+  - id: getAdaptors
+    intent: List newer adaptors in the queue
+    question: Which adaptor versions are newer than the ones I have loaded?
+  phrasing_ops: 12
   slug: tensorwave-generate-api
 - baseURL: https://gpt-oss.cray-lm.com
   baseurl_source: declared
   description: Health checks, service logs and metrics.
   name: TensorWave Health API
+  phrasing_intents:
+  - id: checkHealth
+    intent: Check the service health
+    question: Is the service up and responding?
+  - id: keepalive
+    intent: Send a liveness probe
+    question: How do I check that the service is alive?
+  - id: getServiceLogs
+    intent: Tail a service's logs
+    question: How do I tail the logs of one service?
+  - id: listHealthEndpoints
+    intent: List health routes
+    question: Which routes does the health router register?
+  - id: getPrometheusMetrics
+    intent: Expose Prometheus metrics
+    question: Where do I scrape Prometheus metrics from?
+  phrasing_ops: 5
   slug: tensorwave-health-api
 - baseURL: https://gpt-oss.cray-lm.com
   baseurl_source: declared
   description: OpenAI-compatible inference endpoints proxied to vLLM.
   name: TensorWave Open AI API
+  phrasing_intents:
+  - id: listModels
+    intent: List available vLLM models
+    question: Which language models can I call through the vLLM server?
+  - id: createCompletion
+    intent: Generate a text completion
+    question: How do I get a model to continue a prompt with a simple completion?
+  - id: createChatCompletion
+    intent: Send a chat completion request
+    question: How do I send a chat message to a model and get a streamed reply?
+  phrasing_ops: 3
   slug: tensorwave-openai-api
 - baseURL: https://gpt-oss.cray-lm.com
   baseurl_source: declared
   description: Slurm scheduler status and job control.
   name: TensorWave Slurm API
+  phrasing_intents:
+  - id: getSlurmStatus
+    intent: Get Slurm cluster status
+    question: How many GPUs and nodes does the Slurm cluster have?
+  - id: getSlurmSqueue
+    intent: List Slurm jobs in the queue
+    question: Which jobs are running or pending on Slurm?
+  - id: cancelSlurmJob
+    intent: Cancel a Slurm job
+    question: How do I cancel a job that's running on Slurm?
+  - id: listSlurmEndpoints
+    intent: List Slurm router endpoints
+    question: Which routes does the Slurm router register?
+  phrasing_ops: 4
   slug: tensorwave-slurm-api
 - baseURL: https://gpt-oss.cray-lm.com
   baseurl_source: declared
   description: Megatron-LM training jobs, chunked dataset upload, checkpoints and Hugging Face publishing.
   name: TensorWave Training API
+  phrasing_intents:
+  - id: submitTrainingJob
+    intent: Launch a Megatron training job
+    question: How do I start a Megatron training job from my own data?
+  - id: initChunkedUpload
+    intent: Start a chunked training-data upload
+    question: How do I begin uploading training data in chunks?
+  - id: uploadChunk
+    intent: Upload one chunk of training data
+    question: How do I upload a single chunk of training data?
+  - id: finalizeChunkedUpload
+    intent: Finalize a chunked upload and launch training
+    question: How do I finish a chunked upload and start training?
+  - id: getTrainingJob
+    intent: Get a training job's status
+    question: Is my training job running, finished or failed?
+  - id: getTrainingDataset
+    intent: Page through a training job's dataset
+    question: Can I search through the training data a job saw?
+  - id: downloadTrainingDataset
+    intent: Download a training job's dataset
+    question: Can I download the training data a job used as a file?
+  - id: listCheckpoints
+    intent: List checkpoints a training job wrote
+    question: Which checkpoints did my training job produce?
+  phrasing_ops: 21
   slug: tensorwave-training-api
 artifact_total: 18
 collections:
@@ -313,7 +409,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 31.8
@@ -328,7 +424,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 53.7
+  previous_composite: 53.6
   provenance:
     conformance: first-party
     contracts:
@@ -344,8 +440,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -372,10 +468,13 @@ skill_count: 3
 skills:
 - name: Run batch inference on a ScalarLM deployment
   slug: tensorwave-batch-inference
+  url: https://artifacts.apis.io/tensorwave/skills/tensorwave-batch-inference.md
 - name: Fine-tune a model on ScalarLM and publish it to Hugging Face
   slug: tensorwave-fine-tune-and-publish
+  url: https://artifacts.apis.io/tensorwave/skills/tensorwave-fine-tune-and-publish.md
 - name: Call ScalarLM as an OpenAI-compatible endpoint
   slug: tensorwave-openai-compatible-chat
+  url: https://artifacts.apis.io/tensorwave/skills/tensorwave-openai-compatible-chat.md
 slug: tensorwave
 tags:
 - Company

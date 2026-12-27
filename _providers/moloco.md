@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: full
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 58.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 112
   human_in_the_loop: 2
@@ -1250,7 +1252,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 18.2
@@ -1264,7 +1266,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 71.6
+  previous_composite: 71.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1285,8 +1287,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1309,16 +1311,22 @@ skill_count: 6
 skills:
 - name: ad-preview-template
   slug: moloco-ad-preview-template
+  url: https://artifacts.apis.io/moloco/skills/moloco-ad-preview-template.md
 - name: moloco-ads-reporting
   slug: moloco-ads-reporting
+  url: https://artifacts.apis.io/moloco/skills/moloco-ads-reporting.md
 - name: moloco-consume-mcm-webhooks
   slug: moloco-consume-mcm-webhooks
+  url: https://artifacts.apis.io/moloco/skills/moloco-consume-mcm-webhooks.md
 - name: moloco-launch-ads-campaign
   slug: moloco-launch-ads-campaign
+  url: https://artifacts.apis.io/moloco/skills/moloco-launch-ads-campaign.md
 - name: moloco-manage-mcm-budget
   slug: moloco-manage-mcm-budget
+  url: https://artifacts.apis.io/moloco/skills/moloco-manage-mcm-budget.md
 - name: moloco-serve-retail-media-ad
   slug: moloco-serve-retail-media-ad
+  url: https://artifacts.apis.io/moloco/skills/moloco-serve-retail-media-ad.md
 slug: moloco
 tags:
 - Advertising

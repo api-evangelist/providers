@@ -229,6 +229,7 @@ skill_count: 1
 skills:
 - name: submit-drainage-enquiry
   slug: commercialdrainagequotes-co-uk-submit-drainage-enquiry
+  url: https://artifacts.apis.io/commercialdrainagequotes-co-uk/skills/commercialdrainagequotes-co-uk-submit-drainage-enquiry.md
 slug: commercialdrainagequotes-co-uk
 tags:
 - Company

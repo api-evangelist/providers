@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 103
   human_in_the_loop: 13
@@ -953,8 +955,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -981,10 +983,13 @@ skill_count: 3
 skills:
 - name: amazon-lightsail-back-up-before-you-destroy
   slug: amazon-lightsail-back-up-before-you-destroy
+  url: https://artifacts.apis.io/amazon-lightsail/skills/amazon-lightsail-back-up-before-you-destroy.md
 - name: amazon-lightsail-deploy-a-container-service
   slug: amazon-lightsail-deploy-a-container-service
+  url: https://artifacts.apis.io/amazon-lightsail/skills/amazon-lightsail-deploy-a-container-service.md
 - name: amazon-lightsail-launch-a-web-server
   slug: amazon-lightsail-launch-a-web-server
+  url: https://artifacts.apis.io/amazon-lightsail/skills/amazon-lightsail-launch-a-web-server.md
 slug: amazon-lightsail
 tags:
 - Cloud

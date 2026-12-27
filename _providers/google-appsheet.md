@@ -15,7 +15,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
@@ -39,16 +39,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-12-20'
+  score: 30.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -63,7 +65,7 @@ apis:
   description: The Apps API from Google AppSheet — 1 operation(s) for apps.
   name: Google AppSheet Apps API
   slug: google-appsheet-apps-api
-artifact_total: 15
+artifact_total: 16
 collections:
 - collection_type: open
   name: Google AppSheet Apps API
@@ -72,6 +74,11 @@ collections:
   name: Google AppSheet API
   slug: open-openapi
 common:
+- group: agent
+  href: https://artifacts.apis.io/google-appsheet/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/google-appsheet/llms/google-appsheet-llms.txt
   title: ''
@@ -137,17 +144,17 @@ common:
 - group: other
   href: https://artifacts.apis.io/google-appsheet/hosts/google-appsheet-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/google-appsheet-hosts.yml
 - group: build
   href: https://artifacts.apis.io/google-appsheet/integrations/google-appsheet-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/google-appsheet-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/google-appsheet/vendors/google-appsheet-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/google-appsheet-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/google-appsheet/plans/google-appsheet-plans-pricing.yml
@@ -255,7 +262,7 @@ overview: 'Google AppSheet publishes 1 API contract indexed on the [APIs.io](htt
   The Google AppSheet catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Google AppSheet''s developer surface includes sandbox, documentation, authentication, getting-started guide, pricing, support, FAQ, and 25 more developer resources.'
+  Google AppSheet''s developer surface includes sandbox, documentation, authentication, getting-started guide, pricing, support, FAQ, and 26 more developer resources.'
 plans:
 - name: Google AppSheet Plans Pricing
   plan_count: 3
@@ -291,7 +298,7 @@ rules:
   slug: google-appsheet-rules
 score:
   band: developing
-  composite: 49.9
+  composite: 48.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -306,25 +313,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.1
+    base: 46.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.93
+    uncapped: 48.49
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 28
     catalog_earned: 68.2
     catalog_earned_first_party: 12.0
     catalog_gap: 46.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: -1.4
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 67.9
-    developer_ergonomics: 32.6
-    discoverability: 83.9
+    developer_ergonomics: 34.3
+    discoverability: 66.1
     operational_transparency: 9.5
-  previous_composite: 49.7
+  previous_composite: 49.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -334,14 +341,15 @@ score:
       marker_coverage: 0.0
       total: 1
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -360,6 +368,11 @@ security:
   name: Google AppSheet Vulnerability Disclosure
   slug: google-appsheet-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: invoke-action
+  slug: google-appsheet-invoke_action
+  url: https://artifacts.apis.io/google-appsheet/skills/google-appsheet-invoke_action.md
 slug: google-appsheet
 tags:
 - Application

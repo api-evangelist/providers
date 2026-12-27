@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -316,8 +318,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -336,12 +338,16 @@ skill_count: 4
 skills:
 - name: Run a job applicant pipeline
   slug: micro1-job-applicant-pipeline
+  url: https://artifacts.apis.io/micro1/skills/micro1-job-applicant-pipeline.md
 - name: Micro1
   slug: micro1-recruiter-skill
+  url: https://artifacts.apis.io/micro1/skills/micro1-recruiter-skill.md
 - name: Screen candidates with an AI interview
   slug: micro1-screen-candidates
+  url: https://artifacts.apis.io/micro1/skills/micro1-screen-candidates.md
 - name: Keep an ATS in sync with micro1 webhooks
   slug: micro1-webhook-ats-sync
+  url: https://artifacts.apis.io/micro1/skills/micro1-webhook-ats-sync.md
 slug: micro1
 tags:
 - Company

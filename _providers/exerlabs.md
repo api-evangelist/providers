@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,19 +48,57 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: auth
+  href: https://artifacts.apis.io/exerlabs/well-known/exerlabs-support-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/exerlabs-support-security.txt
+- group: agent
+  href: https://artifacts.apis.io/exerlabs/well-known/exerlabs-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/exerlabs-well-known.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.exer.ai/terms-of-use
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.exer.ai/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.exer.ai/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.exer.ai/news/digital-therapeutics-alliance
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.exer.ai/team
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.exer.ai/blog
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.exer.ai/
 - group: other
   href: https://artifacts.apis.io/exerlabs/hosts/exerlabs-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/exerlabs-hosts.yml
 - group: other
   href: https://artifacts.apis.io/exerlabs/vendors/exerlabs-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/exerlabs-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/exerlabs/security/exerlabs-domain-security.yml
@@ -68,86 +108,96 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/exerlabs
+  url: https://exer.ai
 coverage:
-  checked: '2026-12-01'
-  detail: The company website provides no API documentation or contract links.
+  checked: '2026-12-22'
+  detail: Docs site at docs.exer.ai renders via JavaScript and provides no machine‑readable spec.
   evidence:
-  - status: 200
-    url: https://exerlabs.com
-  reason: not-a-software-company
-  state: none
+  - status: '200'
+    url: https://docs.exer.exer.ai
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-12-01'
-description: Exerlabs is a technology company that provides API-driven solutions for data integration and workflow automation. The firm focuses on enabling developers to connect disparate systems, streamline processes, and build custom integrations using a suite of RESTful services and SDKs. While detailed public information is limited, the company positions itself as a partner for enterprises seeking to accelerate digital transformation through flexible API offerings and developer tools.
+description: Exer AI delivers a comprehensive digital health platform that provides real‑time clinical insights for musculoskeletal (MSK) and motion disorder patients. By integrating wearable sensor data, imaging, and electronic health records, the service offers clinicians actionable analytics to support in‑clinic and remote care pathways. The platform includes APIs for data ingestion, patient monitoring, AI‑driven diagnosis assistance, and reporting, enabling developers to build custom health applications and integrate with existing EMR systems. Exer AI aims to improve outcomes, reduce diagnostic delays, and streamline workflows across orthopedic and neurology practices.
+image: https://cdn.prod.website-files.com/6503b88cac1f4f97edf984a1/65e003ee9ed35d9e9d30be2c_exer_meta.png
 layout: provider
 modified: '2026-12-01'
-name: Exerlabs
+name: Exer AI
 nav: Providers
 network: true
-overview: Exerlabs is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Integration, Automation, and Data.
+overview: 'Exer AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Integration, Automation, Data, and Clinical AI.
+
+
+  Exer AI''s developer surface includes support, engineering blog, documentation, and 10 more developer resources.'
 random_paper: 14
 score:
-  band: minimal
-  composite: 1.6
+  band: emerging
+  composite: 14.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.93
+      contribution: 0.01
       facet: regulatory
-      mean: 15.1
-      score: 2.2
+      mean: 12.1
+      score: 12.2
       weight: 0.15
-    base: 3.57
+    base: 14.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 1.64
+    uncapped: 14.16
   coverage:
-    artifact_dirs: 4
-    catalog_earned: 20.0
+    artifact_dirs: 8
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 95.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 12.6
   facets:
-    access_clarity: 0.0
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 35.7
-    operational_transparency: 0.0
+    developer_ergonomics: 16.3
+    discoverability: 62.5
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 1.3
-  provenance: null
+  previous_composite: 1.6
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 2.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 12.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Exerlabs Domain Security
+  name: Exer AI Domain Security
   slug: exerlabs-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: exerlabs
 tags:
 - Company
 - Integration
 - Automation
 - Data
-website: https://equityzen.com/company/exerlabs
+- Clinical AI
+- Musculoskeletal
+- Orthopedics
+- Telehealth
+- Remote Monitoring
+- Fall Prevention
+- Rehabilitation
+website: https://exer.ai
 ---

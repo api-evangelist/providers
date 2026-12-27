@@ -20,7 +20,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     cli: na
-    consent_identity: signal
+    consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
@@ -39,16 +39,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 67.6
-  scored_at: '2026-12-20'
+  score: 68.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 61
   human_in_the_loop: 2
@@ -368,7 +370,7 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
@@ -382,7 +384,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.6
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -399,8 +401,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -418,12 +420,16 @@ skill_count: 4
 skills:
 - name: viralnote-app-billing-checkout
   slug: viralnote-app-billing-checkout
+  url: https://artifacts.apis.io/viralnote-app/skills/viralnote-app-billing-checkout.md
 - name: viralnote-app-create-product-ads
   slug: viralnote-app-create-product-ads
+  url: https://artifacts.apis.io/viralnote-app/skills/viralnote-app-create-product-ads.md
 - name: viralnote-app-publish-post
   slug: viralnote-app-publish-post
+  url: https://artifacts.apis.io/viralnote-app/skills/viralnote-app-publish-post.md
 - name: viralnote-app-webhook-management
   slug: viralnote-app-webhook-management
+  url: https://artifacts.apis.io/viralnote-app/skills/viralnote-app-webhook-management.md
 slug: viralnote-app
 tags:
 - Artificial Intelligence

@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 59.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -1306,7 +1308,7 @@ score:
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 72.3
     contract_governance: 31.8
@@ -1320,7 +1322,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 66.8
+  previous_composite: 66.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1337,8 +1339,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 28.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1361,12 +1363,16 @@ skill_count: 4
 skills:
 - name: deepgram-audio-generate-speech
   slug: deepgram-audio-generate-speech
+  url: https://artifacts.apis.io/deepgram/skills/deepgram-audio-generate-speech.md
 - name: deepgram-audio-generate
   slug: deepgram-audio-generate
+  url: https://artifacts.apis.io/deepgram/skills/deepgram-audio-generate.md
 - name: deepgram-configurations-manage
   slug: deepgram-configurations-manage
+  url: https://artifacts.apis.io/deepgram/skills/deepgram-configurations-manage.md
 - name: deepgram-manage-keys
   slug: deepgram-manage-keys
+  url: https://artifacts.apis.io/deepgram/skills/deepgram-manage-keys.md
 slug: deepgram
 tags:
 - Artificial Intelligence

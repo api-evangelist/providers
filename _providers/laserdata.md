@@ -11,12 +11,14 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   - sandbox
   trial: false
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: partial
@@ -32,7 +34,7 @@ agent_readiness:
     error_semantics: derived
     event_surface_described: verified
     idempotency: documented
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
@@ -43,16 +45,18 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-12-20'
+  score: 40.8
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - baseURL: https://api.laserdata.cloud
@@ -500,11 +504,14 @@ apis:
     question: How do I leave a tenant I no longer need?
   phrasing_ops: 11
   slug: laserdata-tenants-api
-artifact_total: 57
+artifact_total: 60
 asyncapis:
 - description: ''
   name: Laserdata Notifications Webhooks
   slug: laserdata-notifications-webhooks
+- description: ''
+  name: Laserdata Webhooks
+  slug: laserdata-webhooks
 collections:
 - collection_type: open
   name: LaserData Cloud Audit Account API
@@ -783,7 +790,7 @@ network: true
 overview: 'LaserData publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Account API, API Keys API, Audit API, and 15 more. Tagged areas include Streaming, Message Streaming, Event Streaming, Data Infrastructure, and Real-Time.
 
 
-  The LaserData catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The LaserData catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
   LaserData''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, CLI, and 37 more developer resources.'
@@ -792,6 +799,10 @@ plans:
   plan_count: 5
   slug: laserdata-plans-pricing
 random_paper: 25
+rate_limits:
+- limit_count: 0
+  name: LaserData Rate Limits
+  slug: laserdata-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 114
@@ -826,13 +837,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 68.4
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 45
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.0
   facets:
     access_clarity: 74.5
     contract_governance: 18.2
@@ -840,7 +851,7 @@ score:
     developer_ergonomics: 87.2
     discoverability: 78.6
     operational_transparency: 47.6
-  previous_composite: 70.9
+  previous_composite: 68.4
   provenance:
     conformance: derived
     contracts:
@@ -856,8 +867,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -876,36 +887,54 @@ security:
   name: LaserData Vulnerability Disclosure
   slug: laserdata-vulnerability-disclosure
   summary_line: Hackerone · contact published
+- kind: trust-center
+  name: LaserData Trust Center
+  slug: laserdata-trust-center
+  summary_line: SOC 2, ISO 27001, GDPR
 skill_count: 14
 skills:
 - name: laser-access
   slug: laserdata-access
+  url: https://artifacts.apis.io/laserdata/skills/laserdata-access.md
 - name: laser-audit
   slug: laserdata-audit
+  url: https://artifacts.apis.io/laserdata/skills/laserdata-audit.md
 - name: laser-backup
   slug: laserdata-backup
+  url: https://artifacts.apis.io/laserdata/skills/laserdata-backup.md
 - name: laser-billing
   slug: laserdata-billing
+  url: https://artifacts.apis.io/laserdata/skills/laserdata-billing.md
 - name: laser-channel
   slug: laserdata-channel
+  url: https://artifacts.apis.io/laserdata/skills/laserdata-channel.md
 - name: laser-config
   slug: laserdata-config
+  url: https://artifacts.apis.io/laserdata/skills/laserdata-config.md
 - name: laser-context
   slug: laserdata-context
+  url: https://artifacts.apis.io/laserdata/skills/laserdata-context.md
 - name: laser-credentials
   slug: laserdata-credentials
+  url: https://artifacts.apis.io/laserdata/skills/laserdata-credentials.md
 - name: laser-debug
   slug: laserdata-debug
+  url: https://artifacts.apis.io/laserdata/skills/laserdata-debug.md
 - name: laser-deploy
   slug: laserdata-deploy
+  url: https://artifacts.apis.io/laserdata/skills/laserdata-deploy.md
 - name: laser-iam
   slug: laserdata-iam
+  url: https://artifacts.apis.io/laserdata/skills/laserdata-iam.md
 - name: laser-onboard
   slug: laserdata-onboard
+  url: https://artifacts.apis.io/laserdata/skills/laserdata-onboard.md
 - name: laser-snapshot
   slug: laserdata-snapshot
+  url: https://artifacts.apis.io/laserdata/skills/laserdata-snapshot.md
 - name: laser-troubleshoot
   slug: laserdata-troubleshoot
+  url: https://artifacts.apis.io/laserdata/skills/laserdata-troubleshoot.md
 slug: laserdata
 tags:
 - Streaming

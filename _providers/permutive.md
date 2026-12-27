@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 55.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -62,6 +64,11 @@ apis:
   baseurl_source: declared
   description: Retrieve contextual cohort targeting values for a page URL without processing any user data, for ad-server integration. Returns cohort codes, per-destination activation mappings and content classifica
   name: Permutive Contextual API
+  phrasing_intents:
+  - id: getContextualSegments
+    intent: Get contextual cohort targeting values
+    question: What contextual segments can I use for ad-server targeting?
+  phrasing_ops: 1
   slug: permutive-contextual-api
 - description: Permutive's Model Context Protocol surface. A live, anonymous documentation MCP server at https://docs.permutive.com/mcp (search, virtual-filesystem query, feedback), plus an invitation-only audience-
   name: Permutive MCP Server
@@ -70,26 +77,93 @@ apis:
   baseurl_source: declared
   description: Create, read, update and delete audience cohorts.
   name: Permutive Cohorts API
+  phrasing_intents:
+  - id: createCohort
+    intent: Create a cohort
+    question: How do I build a new audience cohort from a query?
+  - id: getCohorts
+    intent: List all cohorts
+    question: Which audience cohorts exist in my workspace?
+  - id: getCohort
+    intent: Get a cohort
+    question: What query defines a specific cohort?
+  - id: updateCohort
+    intent: Update a cohort
+    question: Can I change the query of an existing cohort?
+  - id: deleteCohort
+    intent: Delete a cohort
+    question: How do I delete an audience cohort I no longer need?
+  phrasing_ops: 5
   slug: permutive-cohorts-api
 - baseURL: https://api.permutive.com/ctx/v1
   baseurl_source: declared
   description: Track first-party behavioural events into Permutive.
   name: Permutive Events API
+  phrasing_intents:
+  - id: trackEvent
+    intent: Track a user event
+    question: How do I record a user action for segmentation?
+  phrasing_ops: 1
   slug: permutive-events-api
 - baseURL: https://api.permutive.com/ctx/v1
   baseurl_source: declared
   description: Create user IDs and associate identities with a Permutive user.
   name: Permutive Identity API
+  phrasing_intents:
+  - id: createUserId
+    intent: Generate a user ID
+    question: How do I get a new user ID for a visitor?
+  - id: identifyUser
+    intent: Link identities to a user
+    question: How do I connect a known user ID to a visitor's aliases?
+  - id: retrieveIdentities
+    intent: List a user's identities
+    question: What aliases are linked to a user?
+  phrasing_ops: 3
   slug: permutive-identity-api
 - baseURL: https://api.permutive.com/ctx/v1
   baseurl_source: declared
   description: Cohort-based Segmentation (CCS) — evaluate a user's events into cohorts.
   name: Permutive Segmentation API
+  phrasing_intents:
+  - id: segmentUser
+    intent: Segment a user into cohorts
+    question: How do I determine which cohorts a user belongs to from their events?
+  - id: statelessSegmentation
+    intent: Compute segments without saving state
+    question: Can I check which cohorts a user belongs to without storing their state?
+  phrasing_ops: 2
   slug: permutive-segmentation-api
 - baseURL: https://api.permutive.com/ctx/v1
   baseurl_source: declared
   description: Manage second-party data imports and their segment taxonomy.
   name: Permutive Taxonomy API
+  phrasing_intents:
+  - id: getImports
+    intent: List second-party data imports
+    question: Which second-party data imports are available in my workspace?
+  - id: retrieveImport
+    intent: Get one second-party data import
+    question: How do I look up a single data import by its ID?
+  - id: getSegmentsForImport
+    intent: List segments in a data import
+    question: What segments belong to a given data import?
+  - id: createSegment
+    intent: Create a segment in a data import
+    question: How do I add a new segment to a data import?
+  - id: batchUpdateSegments
+    intent: Apply batch operations to segments
+    question: Can I update many segments in one request?
+  - id: getSegmentById
+    intent: Get a segment by its public ID
+    question: How do I fetch a segment using its globally unique public ID?
+  - id: updateSegmentById
+    intent: Update a segment by its public ID
+    question: How do I change an existing segment using its public ID?
+  - id: deleteSegmentById
+    intent: Delete a segment by its public ID
+    question: How do I remove a segment using its globally unique public ID?
+  phrasing_ops: 11
   slug: permutive-taxonomy-api
 artifact_total: 29
 asyncapis:
@@ -445,7 +519,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
@@ -453,7 +527,7 @@ score:
     developer_ergonomics: 65.1
     discoverability: 80.0
     operational_transparency: 50.0
-  previous_composite: 51.5
+  previous_composite: 51.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -476,8 +550,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -504,14 +578,19 @@ skill_count: 5
 skills:
 - name: Manage Permutive audience cohorts
   slug: permutive-manage-cohorts
+  url: https://artifacts.apis.io/permutive/skills/permutive-manage-cohorts.md
 - name: Manage Permutive import segment taxonomy
   slug: permutive-manage-import-taxonomy
+  url: https://artifacts.apis.io/permutive/skills/permutive-manage-import-taxonomy.md
 - name: Permutive
   slug: permutive-provider-published-skill
+  url: https://artifacts.apis.io/permutive/skills/permutive-provider-published-skill.md
 - name: Segment users without a Permutive SDK
   slug: permutive-segment-without-an-sdk
+  url: https://artifacts.apis.io/permutive/skills/permutive-segment-without-an-sdk.md
 - name: Track events and identify Permutive users
   slug: permutive-track-and-identify
+  url: https://artifacts.apis.io/permutive/skills/permutive-track-and-identify.md
 slug: permutive
 tags:
 - Company

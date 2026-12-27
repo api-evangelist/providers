@@ -41,16 +41,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 24.2
-  scored_at: '2026-12-20'
+  score: 27.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 2
@@ -64,18 +66,54 @@ apis:
   baseurl_source: declared
   description: The Operations API from Azure Container Instances — 1 operation(s) for operations.
   name: Azure Container Instances Operations API
+  phrasing_intents:
+  - id: Operations_List
+    intent: List Container Instances provider operations
+    question: Which operations does the Container Instances resource provider support?
+  phrasing_ops: 1
   slug: azure-container-instances-operations-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Subscriptions API from Azure Container Instances — 12 operation(s) for subscriptions.
   name: Azure Container Instances Subscriptions API
+  phrasing_intents:
+  - id: CGProfiles_ListBySubscription
+    intent: List container group profiles in a subscription
+    question: Which container group profiles exist across my whole subscription?
+  - id: ContainerGroups_List
+    intent: List container groups in a subscription
+    question: What container groups exist in my subscription?
+  - id: Location_ListCachedImages
+    intent: List cached container images in a region
+    question: Which container images are cached in a region for faster deployment?
+  - id: Location_ListCapabilities
+    intent: List CPU, memory and GPU capabilities of a region
+    question: What CPU, memory and GPU capabilities does a region support?
+  - id: Location_ListUsage
+    intent: Get container instance usage in a region
+    question: How much container instance capacity am I using in a region?
+  - id: NGroups_List
+    intent: List NGroups in a subscription
+    question: What NGroups resources exist in my subscription?
+  - id: CGProfiles_ListByResourceGroup
+    intent: List container group profiles in a resource group
+    question: Which container group profiles are in one resource group?
+  - id: CGProfile_Get
+    intent: Get a container group profile
+    question: What are the properties of a container group profile?
+  phrasing_ops: 34
   slug: azure-container-instances-subscriptions-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SandboxGroups API from Azure Container Instances — 4 operation(s) for sandboxgroups.
   name: Azure Container Instances Sandbox Groups API
   slug: azure-container-instances-sandboxgroups-api
-artifact_total: 114
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Container Groups operations
+  name: Azure Container Instances Container Groups API
+  slug: azure-container-instances-container-groups-api
+artifact_total: 115
 collections:
 - collection_type: open
   name: ContainerInstanceManagementClient Operations API
@@ -89,6 +127,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/azure-container-instances/overlays/azure-container-instances-operations-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/azure-container-instances-operations-api-phrasing-overlay.yaml
 - group: operate
   title: ''
   type: Deprecation
@@ -166,12 +209,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/azure-container-instances/hosts/azure-container-instances-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/azure-container-instances-hosts.yml
 - group: other
   href: https://artifacts.apis.io/azure-container-instances/vendors/azure-container-instances-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/azure-container-instances-vendors.yml
 - group: build
   href: https://artifacts.apis.io/azure-container-instances/packages/azure-container-instances-packages.yml
@@ -213,7 +256,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/azure-container-instances/capabilities/azure-container-instances-capability-edges.yml
   title: Azure Container Instances Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/azure-container-instances-capability-edges.yml
 - group: start
   title: ''
@@ -313,6 +356,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/azure-container-instances-data-license.yml
+coverage:
+  checked: '2026-12-24'
+  detail: Documentation pages exist but no OpenAPI/AsyncAPI/GraphQL spec could be retrieved.
+  evidence:
+  - status: 200
+    url: https://learn.microsoft.com/en-us/rest/api/container-instances/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-03-26'
 description: Azure Container Instances (ACI) is the fastest and simplest way to run containers in Azure without having to manage virtual machines or adopt a higher-level orchestration service. It offers serverless containers with per-second billing, custom sizes, and seamless integration with the Azure ecosystem for burst and event-driven workloads.
 examples:
@@ -622,13 +673,13 @@ modified: '2026-05-19'
 name: Azure Container Instances
 nav: Providers
 network: true
-overview: 'Azure Container Instances publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Operations API, Subscriptions API, and Sandbox Groups API. Tagged areas include Microsoft Azure, Cloud, Container Instances, Containers, and Microsoft.
+overview: 'Azure Container Instances publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Operations API, Subscriptions API, Sandbox Groups API, and 1 more. Tagged areas include Microsoft Azure, Cloud, Container Instances, Containers, and Microsoft.
 
 
   The Azure Container Instances catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Azure Container Instances'' developer surface includes CLI, changelog, getting-started guide, developer portal, authentication, documentation, pricing, and 42 more developer resources.'
+  Azure Container Instances'' developer surface includes CLI, changelog, getting-started guide, developer portal, authentication, documentation, pricing, and 43 more developer resources.'
 plans:
 - name: Azure Container Instances Plans Pricing
   plan_count: 0
@@ -657,10 +708,10 @@ rules:
   name: Azure Container Instances API Rules
   rule_count: 56
   severity_counts:
-    error: 45
+    error: 43
     hint: 0
-    info: 4
-    warn: 7
+    info: 5
+    warn: 8
   slug: azure-container-instances-rules
 - authorship: generated
   effective_rule_count: 59
@@ -681,7 +732,7 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: strong
-  composite: 65.2
+  composite: 65.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -696,43 +747,43 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 58.68
+    base: 59.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.23
+    uncapped: 65.71
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 47
     catalog_earned: 69.0
     catalog_earned_first_party: 0.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.5
   facets:
     access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 61.8
-    developer_ergonomics: 66.9
+    contract_quality: 60.1
+    developer_ergonomics: 71.4
     discoverability: 83.9
     operational_transparency: 57.1
-  previous_composite: 64.9
+  previous_composite: 65.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 33.3
-      total: 3
+      marker_coverage: 0.0
+      total: 4
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -755,8 +806,10 @@ skill_count: 2
 skills:
 - name: manage-sandbox-group
   slug: azure-container-instances-manage-sandbox-group
+  url: https://artifacts.apis.io/azure-container-instances/skills/azure-container-instances-manage-sandbox-group.md
 - name: run-container-group
   slug: azure-container-instances-run-container-group
+  url: https://artifacts.apis.io/azure-container-instances/skills/azure-container-instances-run-container-group.md
 slug: azure-container-instances
 tags:
 - Microsoft Azure

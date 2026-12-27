@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -62,71 +64,216 @@ apis:
   baseurl_source: declared
   description: The Customer Links API from Imprint — 1 operation(s) for customer links.
   name: Imprint Customer Links API
+  phrasing_intents:
+  - id: linkCustomerAccount
+    intent: Link a partner customer to an Imprint customer
+    question: How do I link a partner's customer account to an existing Imprint customer?
+  - id: updateCustomerLink
+    intent: Change the partner customer ID on a customer link
+    question: How do I update the partner customer ID on an existing customer link?
+  phrasing_ops: 2
   slug: imprint-customer-links-api
 - baseURL: https://dev.imprint.co
   baseurl_source: declared
   description: The Customer Sessions API from Imprint — 2 operation(s) for customer sessions.
   name: Imprint Customer Sessions API
+  phrasing_intents:
+  - id: createSession
+    intent: Start a customer session for profile and card edits
+    question: How does a customer start a session to edit their own profile or card?
+  - id: getSession
+    intent: Get a customer session
+    question: What is the status of a customer session I started?
+  phrasing_ops: 2
   slug: imprint-customer-sessions-api
 - baseURL: https://dev.imprint.co
   baseurl_source: declared
   description: The Customers API from Imprint — 7 operation(s) for customers.
   name: Imprint Customers API
+  phrasing_intents:
+  - id: searchCustomers
+    intent: Find customers by partner ID
+    question: How do I look up a customer using the ID my partner system gives them?
+  - id: searchCustomersPost
+    intent: Search customers with a POST body
+    question: Is there a POST search for customers that takes the SSN and DOB in the body?
+  - id: getCustomer
+    intent: Retrieve a customer
+    question: What does a customer record contain, like their name and email?
+  - id: listAccounts
+    intent: List a customer's card accounts
+    question: Which card accounts does a customer hold with my program?
+  - id: getAccount
+    intent: Get one card account's snapshot
+    question: What is the current credit limit and available credit on a customer's card account?
+  - id: listRewardCategories
+    intent: List an account's reward categories
+    question: Which spending categories earn rewards on a card account?
+  - id: listStatements
+    intent: List an account's billing statements
+    question: When did a customer's billing cycle close, and what was charged?
+  - id: getRewardsBalance
+    intent: Get a customer's current rewards balance
+    question: How many reward points does a customer have right now?
+  phrasing_ops: 12
   slug: imprint-customers-api
 - baseURL: https://dev.imprint.co
   baseurl_source: declared
   description: The Keys API from Imprint — 1 operation(s) for keys.
   name: Imprint Keys API
+  phrasing_intents:
+  - id: createKey
+    intent: Create an API key
+    question: How do I generate a new API key with the same permissions as my current key?
+  - id: deleteKey
+    intent: Delete an API key
+    question: How do I revoke an API key I no longer use?
+  phrasing_ops: 2
   slug: imprint-keys-api
 - baseURL: https://dev.imprint.co
   baseurl_source: declared
   description: The Offers API from Imprint — 1 operation(s) for offers.
   name: Imprint Offers API
+  phrasing_intents:
+  - id: getOffer
+    intent: Get a customer's marketing offer
+    question: What marketing placement is shown to a customer?
+  phrasing_ops: 1
   slug: imprint-offers-api
 - baseURL: https://dev.imprint.co
   baseurl_source: declared
   description: The Order Events API from Imprint — 2 operation(s) for order events.
   name: Imprint Order Events API
+  phrasing_intents:
+  - id: listOrderEvents
+    intent: List order events
+    question: What events have happened on a particular order?
+  - id: postOrderEvent
+    intent: Record an order event
+    question: How do I record a charge or refund on an order?
+  - id: deleteOrderEvent
+    intent: Delete an order event
+    question: Can I remove an order event I recorded by mistake?
+  phrasing_ops: 3
   slug: imprint-order-events-api
 - baseURL: https://dev.imprint.co
   baseurl_source: declared
   description: The Orders API from Imprint — 2 operation(s) for orders.
   name: Imprint Orders API
+  phrasing_intents:
+  - id: listOrders
+    intent: List orders
+    question: Which orders have I placed?
+  - id: createOrder
+    intent: Place a new order
+    question: How do I place a new order for a customer?
+  - id: putOrder
+    intent: Modify an existing order
+    question: Can I change the items or amount on an order I already placed?
+  - id: deleteOrder
+    intent: Delete an order
+    question: Can I delete an order I no longer need?
+  phrasing_ops: 4
   slug: imprint-orders-api
 - baseURL: https://dev.imprint.co
   baseurl_source: declared
   description: The Payment Methods API from Imprint — 2 operation(s) for payment methods.
   name: Imprint Payment Methods API
+  phrasing_intents:
+  - id: searchPaymentMethods
+    intent: List a customer's saved payment methods
+    question: Which cards has a customer saved on file?
+  - id: searchPaymentMethodsPost
+    intent: Find a saved card by its PAN
+    question: Can I find a customer's saved card by its card number?
+  - id: getPaymentMethod
+    intent: Retrieve a saved payment method
+    question: What details are stored for one saved card?
+  - id: provisionPaymentMethod
+    intent: Add a saved card to a device wallet
+    question: How do I add a saved card to Apple Pay on a device?
+  - id: getPaymentMethodCardDesign
+    intent: Get the card design of a saved card
+    question: What design is printed on a customer's saved card?
+  phrasing_ops: 5
   slug: imprint-payment-methods-api
 - baseURL: https://dev.imprint.co
   baseurl_source: declared
   description: The Rewards API from Imprint — 2 operation(s) for rewards.
   name: Imprint Rewards API
+  phrasing_intents:
+  - id: searchRewards
+    intent: Search earned rewards
+    question: Which rewards have I earned from a particular transaction?
+  - id: listProductRewardCategories
+    intent: List a product's reward categories
+    question: What are the standard and signup reward categories for my product?
+  - id: getReward
+    intent: Get a reward
+    question: What are the details of one reward?
+  - id: patchReward
+    intent: Update a pending reward
+    question: Can I change the amount or status of a reward I already issued?
+  phrasing_ops: 4
   slug: imprint-rewards-api
 - baseURL: https://dev.imprint.co
   baseurl_source: declared
   description: The Simulate Reward API from Imprint — 1 operation(s) for simulate reward.
   name: Imprint Simulate Reward API
+  phrasing_intents:
+  - id: simulateReward
+    intent: Simulate a reward webhook in sandbox
+    question: How do I trigger a reward webhook for testing in sandbox?
+  phrasing_ops: 1
   slug: imprint-simulate-reward-api
 - baseURL: https://dev.imprint.co
   baseurl_source: declared
   description: The Simulate Statement Reward API from Imprint — 1 operation(s) for simulate statement reward.
   name: Imprint Simulate Statement Reward API
+  phrasing_intents:
+  - id: simulateStatementReward
+    intent: Trigger a statement reward webhook in sandbox
+    question: How do I trigger a statement reward webhook for testing in sandbox?
+  phrasing_ops: 1
   slug: imprint-simulate-statement-reward-api
 - baseURL: https://dev.imprint.co
   baseurl_source: declared
   description: The Simulate Transaction Event API from Imprint — 1 operation(s) for simulate transaction event.
   name: Imprint Simulate Transaction Event API
+  phrasing_intents:
+  - id: simulateTransactionEvent
+    intent: Simulate a transaction event in sandbox
+    question: Can I simulate a declined card authorization in sandbox?
+  phrasing_ops: 1
   slug: imprint-simulate-transaction-event-api
 - baseURL: https://dev.imprint.co
   baseurl_source: declared
   description: The Transaction Intents API from Imprint — 2 operation(s) for transaction intents.
   name: Imprint Transaction Intents API
+  phrasing_intents:
+  - id: createTransactionIntent
+    intent: Create a transaction intent
+    question: How do I start a pending transaction for a customer?
+  - id: searchTransactionIntents
+    intent: List transaction intents
+    question: Which pending transactions have I created?
+  - id: getTransactionIntent
+    intent: Retrieve a transaction intent
+    question: What is the status of a transaction intent?
+  - id: updateTransactionIntent
+    intent: Update a transaction intent
+    question: Can I change the amount or status of a transaction intent?
+  phrasing_ops: 4
   slug: imprint-transaction-intents-api
 - baseURL: https://dev.imprint.co
   baseurl_source: declared
   description: The Transactions API from Imprint — 1 operation(s) for transactions.
   name: Imprint Transactions API
+  phrasing_intents:
+  - id: getTransaction
+    intent: Get a transaction
+    question: What happened in a particular transaction?
+  phrasing_ops: 1
   slug: imprint-transactions-api
 - baseURL: https://dev.imprint.co
   baseurl_source: declared
@@ -137,11 +284,42 @@ apis:
   baseurl_source: declared
   description: The Applications API from Imprint — 10 operation(s) for applications.
   name: Imprint Applications API
+  phrasing_intents:
+  - id: getApplicationConfiguration
+    intent: Get the application field schema
+    question: What fields and verification modes does my program's application ask for?
+  - id: createApplication
+    intent: Start an application for a customer
+    question: How do I start a new application for a customer?
+  - id: listApplications
+    intent: List a customer's applications
+    question: Which applications belong to one of my customers?
+  - id: getApplication
+    intent: Get an application's status and offers
+    question: Has my applicant's application been decided yet?
+  - id: updateApplication
+    intent: Update an application's applicant data
+    question: How do I save the applicant's data from a multi-page form?
+  - id: verifyApplicationPhone
+    intent: Send or verify an applicant's phone number
+    question: How do I send a one-time code to an applicant's phone?
+  - id: prefillApplication
+    intent: Prefill an application from SSN and phone
+    question: Can I look up an applicant's identity data from their phone and SSN?
+  - id: verifyApplicationAccountOwnership
+    intent: Prove an applicant owns an existing account
+    question: How do I prove an applicant owns the account on their phone?
+  phrasing_ops: 12
   slug: imprint-applications-api
 - baseURL: https://dev.imprint.co
   baseurl_source: declared
   description: The Card Designs API from Imprint — 1 operation(s) for card designs.
   name: Imprint Card Designs API
+  phrasing_intents:
+  - id: listCardDesigns
+    intent: List card designs available to customers
+    question: Which card designs can a customer choose from in my loyalty program?
+  phrasing_ops: 1
   slug: imprint-card-designs-api
 artifact_total: 79
 asyncapis:
@@ -570,7 +748,7 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 38.3
     contract_governance: 22.0
@@ -578,7 +756,7 @@ score:
     developer_ergonomics: 69.1
     discoverability: 73.2
     operational_transparency: 40.5
-  previous_composite: 56.8
+  previous_composite: 57.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -595,8 +773,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 25.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -619,10 +797,13 @@ skill_count: 3
 skills:
 - name: apply-for-an-imprint-card-or-loan
   slug: imprint-apply-for-card
+  url: https://artifacts.apis.io/imprint/skills/imprint-apply-for-card.md
 - name: manage-imprint-rewards
   slug: imprint-manage-rewards
+  url: https://artifacts.apis.io/imprint/skills/imprint-manage-rewards.md
 - name: reconcile-imprint-transactions
   slug: imprint-reconcile-transactions
+  url: https://artifacts.apis.io/imprint/skills/imprint-reconcile-transactions.md
 slug: imprint
 tags:
 - Company

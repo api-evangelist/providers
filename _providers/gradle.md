@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://develocity.example.com/api
@@ -550,8 +552,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -578,10 +580,13 @@ skill_count: 3
 skills:
 - name: Inspect a build and its performance
   slug: gradle-inspect-build
+  url: https://artifacts.apis.io/gradle/skills/gradle-inspect-build.md
 - name: Manage Test Distribution agent pools
   slug: gradle-manage-test-distribution
+  url: https://artifacts.apis.io/gradle/skills/gradle-manage-test-distribution.md
 - name: Triage build failures
   slug: gradle-triage-failures
+  url: https://artifacts.apis.io/gradle/skills/gradle-triage-failures.md
 slug: gradle
 tags:
 - Company

@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - baseURL: https://api.deluxe.com/dpp/v1
@@ -401,7 +403,7 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
     access_clarity: 29.8
     contract_governance: 18.2
@@ -409,7 +411,7 @@ score:
     developer_ergonomics: 61.0
     discoverability: 71.4
     operational_transparency: 7.1
-  previous_composite: 32.5
+  previous_composite: 33.7
   provenance:
     conformance: derived
     contracts:
@@ -425,8 +427,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 21.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -445,16 +447,22 @@ skill_count: 6
 skills:
 - name: deluxe-authenticate
   slug: deluxe-authenticate
+  url: https://artifacts.apis.io/deluxe/skills/deluxe-authenticate.md
 - name: deluxe-issue-an-invoice
   slug: deluxe-issue-an-invoice
+  url: https://artifacts.apis.io/deluxe/skills/deluxe-issue-an-invoice.md
 - name: deluxe-pull-settlement-reports
   slug: deluxe-pull-settlement-reports
+  url: https://artifacts.apis.io/deluxe/skills/deluxe-pull-settlement-reports.md
 - name: deluxe-subscribe-to-events
   slug: deluxe-subscribe-to-events
+  url: https://artifacts.apis.io/deluxe/skills/deluxe-subscribe-to-events.md
 - name: deluxe-take-a-card-payment
   slug: deluxe-take-a-card-payment
+  url: https://artifacts.apis.io/deluxe/skills/deluxe-take-a-card-payment.md
 - name: deluxe-vault-a-customer
   slug: deluxe-vault-a-customer
+  url: https://artifacts.apis.io/deluxe/skills/deluxe-vault-a-customer.md
 slug: deluxe
 tags:
 - Payments

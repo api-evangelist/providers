@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 116
   human_in_the_loop: 0
@@ -916,8 +918,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 23.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -940,12 +942,16 @@ skill_count: 4
 skills:
 - name: rutter-connect-a-business
   slug: rutter-connect-a-business
+  url: https://artifacts.apis.io/rutter/skills/rutter-connect-a-business.md
 - name: rutter-create-accounting-invoice
   slug: rutter-create-accounting-invoice
+  url: https://artifacts.apis.io/rutter/skills/rutter-create-accounting-invoice.md
 - name: rutter-read-commerce-orders
   slug: rutter-read-commerce-orders
+  url: https://artifacts.apis.io/rutter/skills/rutter-read-commerce-orders.md
 - name: rutter-sync-bank-feed-transactions
   slug: rutter-sync-bank-feed-transactions
+  url: https://artifacts.apis.io/rutter/skills/rutter-sync-bank-feed-transactions.md
 slug: rutter
 tags:
 - Accounting

@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 33.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The Globant Enterprise AI platform API. Twenty-six documented API groups — Access Control, Agents, Agentic Processes, Analytics, Assistant, Chat, Corpus, Corpus Semantic Similarity, Embeddings, Evalua
@@ -62,11 +64,21 @@ apis:
   conformant_ops: 0
   description: The Catalog API from Globant — 1 operation(s) for catalog.
   name: Globant Catalog API
+  phrasing_intents:
+  - id: getCatalog
+    intent: Browse the public AI Pods catalog
+    question: What AI Pods are available to everyone?
+  phrasing_ops: 1
   slug: globant-catalog-api
 - baseURL: https://api.saia.ai
   baseurl_source: declared
   description: The Health API from Globant — 1 operation(s) for health.
   name: Globant Health API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check the platform API health
+    question: Is the Glob.AI platform API up and responding?
+  phrasing_ops: 1
   slug: globant-health-api
 artifact_total: 12
 common:
@@ -331,7 +343,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 19.1
     contract_governance: 31.8
@@ -339,7 +351,7 @@ score:
     developer_ergonomics: 79.1
     discoverability: 81.7
     operational_transparency: 26.2
-  previous_composite: 47.7
+  previous_composite: 47.9
   provenance:
     conformance: first-party
     contracts:
@@ -361,8 +373,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -382,8 +394,10 @@ skill_count: 2
 skills:
 - name: globai-catalog
   slug: globant-globai-catalog
+  url: https://artifacts.apis.io/globant/skills/globant-globai-catalog.md
 - name: orchestrator-mcp-setup
   slug: globant-orchestrator-mcp-setup
+  url: https://artifacts.apis.io/globant/skills/globant-orchestrator-mcp-setup.md
 slug: globant
 tags:
 - Software

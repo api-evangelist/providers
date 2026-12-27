@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 7
 apis:
 - description: Remote MCP server that lets any MCP-compatible assistant query the NordStellar platform in natural language. Clients connect through the open-source nordstellar-mcp auth proxy (PyPI, run via uvx, or a
@@ -1077,7 +1079,7 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
@@ -1093,7 +1095,7 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 66.2
+  previous_composite: 66.5
   provenance:
     conformance: derived
     contracts:
@@ -1109,8 +1111,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1137,36 +1139,52 @@ skill_count: 16
 skills:
 - name: asset-dark-web-research
   slug: nord-security-asset-dark-web-research
+  url: https://artifacts.apis.io/nord-security/skills/nord-security-asset-dark-web-research.md
 - name: attack-surface-management
   slug: nord-security-attack-surface-management
+  url: https://artifacts.apis.io/nord-security/skills/nord-security-attack-surface-management.md
 - name: cis-controls-audit
   slug: nord-security-cis-controls-audit
+  url: https://artifacts.apis.io/nord-security/skills/nord-security-cis-controls-audit.md
 - name: company-compliance-review
   slug: nord-security-company-compliance-review
+  url: https://artifacts.apis.io/nord-security/skills/nord-security-company-compliance-review.md
 - name: dark-web-search
   slug: nord-security-dark-web-search
+  url: https://artifacts.apis.io/nord-security/skills/nord-security-dark-web-search.md
 - name: data-center-compliance-review
   slug: nord-security-data-center-compliance-review
+  url: https://artifacts.apis.io/nord-security/skills/nord-security-data-center-compliance-review.md
 - name: domain-squatting
   slug: nord-security-domain-squatting
+  url: https://artifacts.apis.io/nord-security/skills/nord-security-domain-squatting.md
 - name: externally-exposed-network-overview
   slug: nord-security-externally-exposed-network-overview
+  url: https://artifacts.apis.io/nord-security/skills/nord-security-externally-exposed-network-overview.md
 - name: iso-27001-audit
   slug: nord-security-iso-27001-audit
+  url: https://artifacts.apis.io/nord-security/skills/nord-security-iso-27001-audit.md
 - name: malware-infection-analysis
   slug: nord-security-malware-infection-analysis
+  url: https://artifacts.apis.io/nord-security/skills/nord-security-malware-infection-analysis.md
 - name: nist-800-53-audit
   slug: nord-security-nist-800-53-audit
+  url: https://artifacts.apis.io/nord-security/skills/nord-security-nist-800-53-audit.md
 - name: nist-csf-audit
   slug: nord-security-nist-csf-audit
+  url: https://artifacts.apis.io/nord-security/skills/nord-security-nist-csf-audit.md
 - name: nordstellar
   slug: nord-security-nordstellar-general
+  url: https://artifacts.apis.io/nord-security/skills/nord-security-nordstellar-general.md
 - name: pci-dss-audit
   slug: nord-security-pci-dss-audit
+  url: https://artifacts.apis.io/nord-security/skills/nord-security-pci-dss-audit.md
 - name: soc-2-audit
   slug: nord-security-soc-2-audit
+  url: https://artifacts.apis.io/nord-security/skills/nord-security-soc-2-audit.md
 - name: web-application-review
   slug: nord-security-web-application-review
+  url: https://artifacts.apis.io/nord-security/skills/nord-security-web-application-review.md
 slug: nord-security
 tags:
 - Cybersecurity

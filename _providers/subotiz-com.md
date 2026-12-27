@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 4
@@ -64,66 +66,239 @@ apis:
   baseurl_source: declared
   description: 结账会话
   name: subotiz-com Checkout Session API
+  phrasing_intents:
+  - id: v1-checkout-session-list-checkout-session
+    intent: List checkout sessions
+    question: Which checkout sessions are still open?
+  - id: v1-checkout-session-create-checkout-session
+    intent: Create a checkout session
+    question: How do I start a checkout session for a customer?
+  - id: v1-checkout-session-get-checkout-session
+    intent: Get a checkout session
+    question: What is the status of a specific checkout session?
+  - id: v1-checkout-session-expire-checkout-session
+    intent: Expire a checkout session
+    question: How do I close an expired checkout session?
+  phrasing_ops: 4
   slug: subotiz-com-checkout-session-api
 - baseURL: https://api.subotiz.com
   baseurl_source: declared
   description: 顾客
   name: subotiz-com Customer API
+  phrasing_intents:
+  - id: v1-customer-create-customer
+    intent: Create a customer
+    question: How do I add a new customer to Subotiz?
+  - id: v1-customer-update-customer
+    intent: Update a customer
+    question: How do I change a customer's email or phone?
+  - id: v1-customer-Get-customer
+    intent: Get a customer
+    question: What are the details of a specific customer?
+  - id: v1-customer-list-customer
+    intent: List customers
+    question: Which customers have been created since a certain date?
+  - id: v1-customer-delete-customer
+    intent: Delete a customer
+    question: How do I delete a customer from Subotiz?
+  phrasing_ops: 5
   slug: subotiz-com-customer-api
 - baseURL: https://api.subotiz.com
   baseurl_source: declared
   description: 顾客门户
   name: subotiz-com Customer Portal API
+  phrasing_intents:
+  - id: v1-customer-portal-api-auth
+    intent: Get a customer portal session
+    question: How do I authenticate a customer into the customer portal?
+  phrasing_ops: 1
   slug: subotiz-com-customer-portal-api
 - baseURL: https://api.subotiz.com
   baseurl_source: declared
   description: The 争议 API from subotiz-com — 2 operation(s) for 争议.
   name: subotiz-com 争议 API
+  phrasing_intents:
+  - id: v1-dispute-list-dispute
+    intent: List chargeback disputes
+    question: Which of my disputes are still under review?
+  - id: v1-dispute-get-dispute
+    intent: Get a dispute
+    question: What evidence has been submitted for a specific dispute?
+  phrasing_ops: 2
   slug: subotiz-com-default-api
 - baseURL: https://api.subotiz.com
   baseurl_source: declared
   description: The Discount API from subotiz-com — 3 operation(s) for discount.
   name: subotiz-com Discount API
+  phrasing_intents:
+  - id: v1-discount-get-discount
+    intent: Get a discount
+    question: How do I look up one discount by its ID?
+  - id: v1-discount-list-discount
+    intent: List discounts
+    question: Which discounts are currently active?
+  - id: v1-discount-end-discount
+    intent: End a discount early
+    question: How do I end a discount before its scheduled end date?
+  phrasing_ops: 3
   slug: subotiz-com-discount-api
 - baseURL: https://api.subotiz.com
   baseurl_source: declared
   description: The Invoice API from subotiz-com — 2 operation(s) for invoice.
   name: subotiz-com Invoice API
+  phrasing_intents:
+  - id: v1-invoice-list-invoice
+    intent: List invoices
+    question: Which invoices have been issued to a customer?
+  - id: v1-invoice-get-invoice
+    intent: Get an invoice
+    question: How do I look up one invoice by ID?
+  phrasing_ops: 2
   slug: subotiz-com-invoice-api
 - baseURL: https://api.subotiz.com
   baseurl_source: declared
   description: 支付流水
   name: subotiz-com Payment API
+  phrasing_intents:
+  - id: v1-payment-list-payments-by-trade-id
+    intent: List payment flows for a trade
+    question: What payment flows were processed for a given trade?
+  - id: v1-payment-query-payments
+    intent: List payments within a time range
+    question: Which payments were created between two dates?
+  phrasing_ops: 2
   slug: subotiz-com-payment-api
 - baseURL: https://api.subotiz.com
   baseurl_source: declared
   description: 商品定价方案
   name: subotiz-com Price API
+  phrasing_intents:
+  - id: v1-price-get-price
+    intent: Get a price plan
+    question: How do I look up one price plan by its ID?
+  - id: v1-price-list-price
+    intent: List prices
+    question: Which prices are currently active?
+  - id: v1-price-create-price
+    intent: Create a price plan
+    question: How do I create a one-time price for a product version?
+  - id: v1-price-get-price-version
+    intent: Get a price version
+    question: How do I look up a price version by its ID?
+  - id: v1-price-list-price-version
+    intent: List price versions
+    question: Which versions exist for a price?
+  - id: v1-price-change-price-status
+    intent: Activate or freeze a price version
+    question: How do I activate a price version?
+  phrasing_ops: 6
   slug: subotiz-com-price-api
 - baseURL: https://api.subotiz.com
   baseurl_source: declared
   description: The Product API from subotiz-com — 6 operation(s) for product.
   name: subotiz-com Product API
+  phrasing_intents:
+  - id: v1-product-get-product
+    intent: Get a product
+    question: How do I look up one product by its ID?
+  - id: v1-product-list-product
+    intent: List products
+    question: Which products are active or draft?
+  - id: v1-product-create-product
+    intent: Create a product
+    question: How do I add a new product with a name and image?
+  - id: v1-product-get-product-version
+    intent: Get a product version
+    question: How do I fetch one product version by its ID?
+  - id: v1-product-list-product-version
+    intent: List product versions
+    question: Which product versions are active?
+  - id: v1-product-change-product-status
+    intent: Change a product version's status
+    question: How do I activate or deactivate a product version?
+  - id: v1-product-list-product-categories
+    intent: List product categories
+    question: What product categories can I assign to my products in Subotiz?
+  phrasing_ops: 7
   slug: subotiz-com-product-api
 - baseURL: https://api.subotiz.com
   baseurl_source: declared
   description: The Refund API from subotiz-com — 2 operation(s) for refund.
   name: subotiz-com Refund API
+  phrasing_intents:
+  - id: v1-refund-list-refund
+    intent: List refunds on a trade
+    question: Which refunds have been issued on a particular trade?
+  - id: v1-refund-create-refund
+    intent: Refund a trade amount
+    question: How do I refund part of a trade?
+  - id: v1-refund-get-refund
+    intent: Get a refund on a trade
+    question: What is the status of a specific refund on a trade?
+  phrasing_ops: 3
   slug: subotiz-com-refund-api
 - baseURL: https://api.subotiz.com
   baseurl_source: declared
   description: 订阅
   name: subotiz-com Subscription API
+  phrasing_intents:
+  - id: v1-subscription-get-subscription
+    intent: Get a subscription
+    question: What is the current status of a subscription?
+  - id: v1-subscription-update-subscription
+    intent: Change a subscription's price or quantity
+    question: How do I switch a subscription to a different price?
+  - id: v1-subscription-list-subscription
+    intent: List subscriptions
+    question: Which subscriptions are active for a merchant?
+  - id: v1-subscription-cancel-subscription
+    intent: Cancel a subscription
+    question: How do I cancel a subscription and get a refund?
+  - id: v1-subscription-renewal-subscription
+    intent: Renew a subscription
+    question: How do I manually renew a subscription?
+  - id: v1-subscription-record-subscription-usage
+    intent: Record usage against a subscription
+    question: How do I track usage against a subscription?
+  - id: v1-subscription-update-subscription-fixed-term
+    intent: Set a fixed-term subscription
+    question: How do I make a subscription a fixed term?
+  - id: v1-subscription-get-subscription-usage
+    intent: Get a subscription's usage
+    question: How much usage has a subscription recorded?
+  phrasing_ops: 13
   slug: subotiz-com-subscription-api
 - baseURL: https://api.subotiz.com
   baseurl_source: declared
   description: 交易单
   name: subotiz-com Trade API
+  phrasing_intents:
+  - id: v1-trade-list-trade
+    intent: List payment trades
+    question: Which trades have I created?
+  - id: v1-trade-create-trade
+    intent: Create a trade
+    question: How do I create a one-time trade for a customer?
+  - id: v1-trade-get-trade
+    intent: Get a payment trade
+    question: What is the status of a specific trade?
+  phrasing_ops: 3
   slug: subotiz-com-trade-api
 - baseURL: https://api.subotiz.com
   baseurl_source: declared
   description: The Webhook API from subotiz-com — 3 operation(s) for webhook.
   name: subotiz-com Webhook API
+  phrasing_intents:
+  - id: v1-webhook-list-webhook-event
+    intent: List webhook events from the v1 API
+    question: Which webhook events were created through the v1 API?
+  - id: v1-webhook-list-endpoint
+    intent: List webhook endpoints (v1)
+    question: What webhook endpoints exist in the v1 API?
+  - id: v2-webhook-list-event
+    intent: List webhook events from the v2 API
+    question: Which webhook events were created with configured endpoints?
+  phrasing_ops: 3
   slug: subotiz-com-webhook-api
 artifact_total: 54
 common:
@@ -483,7 +658,7 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 57.4
     contract_governance: 22.0
@@ -497,7 +672,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.9
+  previous_composite: 47.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -514,8 +689,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 17.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -534,6 +709,7 @@ skill_count: 1
 skills:
 - name: create-customer
   slug: subotiz-com-create-customer
+  url: https://artifacts.apis.io/subotiz-com/skills/subotiz-com-create-customer.md
 slug: subotiz-com
 tags:
 - Payments

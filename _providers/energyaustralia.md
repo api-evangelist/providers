@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -60,46 +62,145 @@ apis:
   baseurl_source: spec
   description: Data Holder Customer endpoints
   name: EnergyAustralia Data Holder Customers API
+  phrasing_intents:
+  - id: getCustomer
+    intent: Get basic customer information
+    question: What basic details are available for the customer who authorised this session?
+  - id: getCustomerDetail
+    intent: Get detailed customer information
+    question: Can I get a more detailed profile of the customer who authorised this session?
+  phrasing_ops: 2
   slug: energyaustralia-data-holder-customers-api
 - baseURL: https://cdr.energymadeeasy.gov.au/energyaustralia/cds-au/v1
   baseurl_source: declared
   description: Data Holder Operations endpoints
   name: EnergyAustralia Data Holder Operations API
+  phrasing_intents:
+  - id: getStatus
+    intent: Check the data holder health
+    question: Is the data holder up and responding?
+  - id: getOutages
+    intent: List scheduled outages
+    question: When are the next scheduled outages?
+  phrasing_ops: 2
   slug: energyaustralia-data-holder-operations-api
 - baseURL: https://mtls.dh.example.com/cds-au/v1
   baseurl_source: spec
   description: Distributed Energy Resource endpoints
   name: EnergyAustralia Distributed Energy Resources API
+  phrasing_intents:
+  - id: getElectricityDERForServicePoint
+    intent: Get distributed energy data for a service point
+    question: How do I get solar or battery data for one service point?
+  - id: listElectricityDERBulk
+    intent: Get DER data for all service points
+    question: Can I pull distributed energy resource data for every service point a customer owns at once?
+  - id: listElectricityDERForSpecificServicePoints
+    intent: Get DER data for selected service points
+    question: How do I get DER data for a specific list of service points?
+  phrasing_ops: 3
   slug: energyaustralia-distributed-energy-resources-api
 - baseURL: https://mtls.dh.example.com/cds-au/v1
   baseurl_source: spec
   description: Electricity Service Point endpoints
   name: EnergyAustralia Electricity Service Points API
+  phrasing_intents:
+  - id: listElectricityServicePoints
+    intent: List electricity service points
+    question: Which electricity service points do I own?
+  - id: getElectricityServicePointDetail
+    intent: Get an electricity service point
+    question: What standing information is held for one electricity service point?
+  phrasing_ops: 2
   slug: energyaustralia-electricity-service-points-api
 - baseURL: https://mtls.dh.example.com/cds-au/v1
   baseurl_source: spec
   description: Electricity Usage endpoints
   name: EnergyAustralia Electricity Usage API
+  phrasing_intents:
+  - id: getElectricityServicePointUsage
+    intent: Get electricity usage for one service point
+    question: How much electricity did I use at one service point last month?
+  - id: listElectricityUsageBulk
+    intent: Get electricity usage for all my service points
+    question: What is my total electricity usage across all meters?
+  - id: listElectricityUsageForServicePoints
+    intent: Get electricity usage for selected service points
+    question: Can I request usage for a specific set of meters in one call?
+  phrasing_ops: 3
   slug: energyaustralia-electricity-usage-api
 - baseURL: https://mtls.dh.example.com/cds-au/v1
   baseurl_source: spec
   description: Energy Account Balance endpoints
   name: EnergyAustralia Energy Account Balances API
+  phrasing_intents:
+  - id: getEnergyAccountBalance
+    intent: Get one energy account's balance
+    question: What is the current balance on a specific energy account?
+  - id: listEnergyAccountBalancesBulk
+    intent: Get current balances for all energy accounts
+    question: What is the current balance of every energy account?
+  - id: listEnergyAccountBalancesSpecificAccounts
+    intent: Get balances for selected energy accounts
+    question: How do I get the balances of several specific energy accounts in one request?
+  phrasing_ops: 3
   slug: energyaustralia-energy-account-balances-api
 - baseURL: https://mtls.dh.example.com/cds-au/v1
   baseurl_source: spec
   description: Energy Account Billing endpoints
   name: EnergyAustralia Energy Account Billing API
+  phrasing_intents:
+  - id: getEnergyAccountInvoices
+    intent: List invoices for one energy account
+    question: What bills have been issued for my energy account?
+  - id: listEnergyAccountInvoicesBulk
+    intent: List invoices for all energy accounts
+    question: Can I get every energy invoice across all my accounts at once?
+  - id: listEnergyInvoicesForSpecificAccounts
+    intent: List invoices for selected energy accounts
+    question: Can I fetch energy invoices for a few specific accounts in one request?
+  - id: getBillingForEnergyAccount
+    intent: List billing transactions for one energy account
+    question: What billing transactions have been recorded for my energy account?
+  - id: listEnergyAccountBillingBulk
+    intent: List billing transactions for all energy accounts
+    question: Can I get the billing history for every energy account in one call?
+  - id: listEnergyAccountBillingForSpecificAccounts
+    intent: Get energy account bills for specific accounts
+    question: How do I pull energy account bills for several accounts at once?
+  phrasing_ops: 6
   slug: energyaustralia-energy-account-billing-api
 - baseURL: https://mtls.dh.example.com/cds-au/v1
   baseurl_source: spec
   description: Energy Account endpoints
   name: EnergyAustralia Energy Accounts API
+  phrasing_intents:
+  - id: listEnergyAccounts
+    intent: List energy accounts
+    question: Which energy accounts does the customer have access to?
+  - id: getEnergyAccountDetail
+    intent: Get an energy account's details
+    question: What are the full details of one energy account?
+  - id: getEnergyAccountPaymentSchedule
+    intent: Get an energy account's payment schedule
+    question: What is the agreed payment schedule for an energy account?
+  - id: getEnergyAccountConcessions
+    intent: Get concessions on an energy account
+    question: What concessions or arrangements apply to an energy account?
+  phrasing_ops: 4
   slug: energyaustralia-energy-accounts-api
 - baseURL: https://cdr.energymadeeasy.gov.au/energyaustralia/cds-au/v1
   baseurl_source: declared
   description: Energy Plan endpoints
   name: EnergyAustralia Energy Plans API
+  phrasing_intents:
+  - id: listEnergyPlans
+    intent: List energy plans on offer
+    question: What electricity and gas plans are currently available?
+  - id: getEnergyPlanDetail
+    intent: Get details of one energy plan
+    question: What does a specific energy plan include?
+  phrasing_ops: 2
   slug: energyaustralia-energy-plans-api
 artifact_total: 42
 collections:
@@ -408,7 +509,7 @@ score:
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
     access_clarity: 18.1
     contract_governance: 19.7
@@ -423,7 +524,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 44.1
+  previous_composite: 43.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -444,8 +545,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 22.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -465,12 +566,16 @@ skill_count: 4
 skills:
 - name: energyaustralia-check-status-and-outages
   slug: energyaustralia-check-status-and-outages
+  url: https://artifacts.apis.io/energyaustralia/skills/energyaustralia-check-status-and-outages.md
 - name: energyaustralia-compare-energy-plans
   slug: energyaustralia-compare-energy-plans
+  url: https://artifacts.apis.io/energyaustralia/skills/energyaustralia-compare-energy-plans.md
 - name: energyaustralia-consumer-data-sharing
   slug: energyaustralia-consumer-data-sharing
+  url: https://artifacts.apis.io/energyaustralia/skills/energyaustralia-consumer-data-sharing.md
 - name: energyaustralia-usage-and-der
   slug: energyaustralia-usage-and-der
+  url: https://artifacts.apis.io/energyaustralia/skills/energyaustralia-usage-and-der.md
 slug: energyaustralia
 tags:
 - Energy

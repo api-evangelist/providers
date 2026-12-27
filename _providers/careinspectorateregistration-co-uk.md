@@ -206,6 +206,7 @@ skill_count: 1
 skills:
 - name: careinspectorateregistration-co-uk-enquiry-process
   slug: careinspectorateregistration-co-uk-enquiry-process
+  url: https://artifacts.apis.io/careinspectorateregistration-co-uk/skills/careinspectorateregistration-co-uk-enquiry-process.md
 slug: careinspectorateregistration-co-uk
 tags:
 - Company

@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -54,34 +56,92 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://proofdraw.com/api/v1
   baseurl_source: declared
   description: The Account API from ProofDraw — 2 operation(s) for account.
   name: ProofDraw Account API
+  phrasing_intents:
+  - id: getV1Me
+    intent: Get my account, usage and limits
+    question: What are my current usage limits and account details?
+  - id: patchV1Me
+    intent: Update my name, email or password
+    question: How do I change my account email?
+  - id: putV1MeProfile
+    intent: Create or replace my business profile
+    question: How do I add my company's website and contact details?
+  phrasing_ops: 3
   slug: proofdraw-account-api
 - baseURL: https://proofdraw.com/api/v1
   baseurl_source: declared
   description: The Auth API from ProofDraw — 2 operation(s) for auth.
   name: ProofDraw Auth API
+  phrasing_intents:
+  - id: postV1AuthLogin
+    intent: Get a fresh API key from email and password
+    question: How do I get a new API key when I know my email and password?
+  - id: postV1AuthRegister
+    intent: Create a free-tier account with an API key
+    question: Can I sign up for a free account with a name, email and password?
+  phrasing_ops: 2
   slug: proofdraw-auth-api
 - baseURL: https://proofdraw.com/api/v1
   baseurl_source: declared
   description: The Draws API from ProofDraw — 6 operation(s) for draws.
   name: ProofDraw Draws API
+  phrasing_intents:
+  - id: getV1Draws
+    intent: List my draws
+    question: Which draws have I created recently?
+  - id: postV1Draws
+    intent: Create an open draw
+    question: How do I create a draw that is still open to entries?
+  - id: postV1DrawsInstant
+    intent: Create, add entries and seal in one call
+    question: Can I create a draw, add all entries and seal it in one request?
+  - id: getV1DrawsById
+    intent: Fetch a draw
+    question: What are the details of a draw I created?
+  - id: deleteV1DrawsById
+    intent: Cancel an open draw
+    question: Can I cancel a draw that hasn't been sealed yet?
+  - id: postV1DrawsByIdEntries
+    intent: Add entries to a draw
+    question: How do I add many entries to a draw at once?
+  - id: postV1DrawsByIdSeal
+    intent: Seal a draw
+    question: How do I freeze a draw's entry list and commit it?
+  - id: postV1DrawsByIdResolve
+    intent: Resolve a sealed draw
+    question: How do I get the winner of a sealed draw right away?
+  phrasing_ops: 8
   slug: proofdraw-draws-api
 - baseURL: https://proofdraw.com/api/v1
   baseurl_source: declared
   conformant_ops: 1
   description: The System API from ProofDraw — 1 operation(s) for system.
   name: ProofDraw System API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check the service health
+    question: Is the ProofDraw service up and responding?
+  phrasing_ops: 1
   slug: proofdraw-system-api
 - baseURL: https://proofdraw.com/api/v1
   baseurl_source: declared
   description: Public, unauthenticated artifacts used to verify a draw.
   name: ProofDraw Verification API
+  phrasing_intents:
+  - id: getListByHash
+    intent: Download a sealed draw entry list
+    question: How do I download the sealed entry list for a draw?
+  - id: getListByHashOts
+    intent: Download the OpenTimestamps proof for a sealed list
+    question: Where is the OpenTimestamps proof for a sealed draw list?
+  phrasing_ops: 2
   slug: proofdraw-verification-api
 artifact_total: 17
 asyncapis:
@@ -328,7 +388,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 47.9
     contract_governance: 18.2
@@ -336,7 +396,7 @@ score:
     developer_ergonomics: 35.5
     discoverability: 66.1
     operational_transparency: 16.7
-  previous_composite: 44.8
+  previous_composite: 44.9
   provenance:
     conformance: derived
     contracts:
@@ -352,8 +412,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -376,10 +436,13 @@ skill_count: 3
 skills:
 - name: Run a verifiable draw
   slug: proofdraw-run-verifiable-draw
+  url: https://artifacts.apis.io/proofdraw/skills/proofdraw-run-verifiable-draw.md
 - name: Schedule a draw and collect the result asynchronously
   slug: proofdraw-schedule-a-draw
+  url: https://artifacts.apis.io/proofdraw/skills/proofdraw-schedule-a-draw.md
 - name: Independently verify a ProofDraw result
   slug: proofdraw-verify-a-draw
+  url: https://artifacts.apis.io/proofdraw/skills/proofdraw-verify-a-draw.md
 slug: proofdraw
 tags:
 - Randomness

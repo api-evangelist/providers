@@ -1,16 +1,19 @@
 ---
 access_model:
   confidence: medium
-  label: Paid
-  onboarding: unknown
-  pricing: paid
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
   - plans
   - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
@@ -29,7 +32,7 @@ agent_readiness:
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
@@ -40,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 56.7
-  scored_at: '2026-12-20'
+  score: 57.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -81,6 +86,11 @@ apis:
   slug: linkinseconds-com-uploads-api
 artifact_total: 16
 common:
+- group: build
+  href: https://artifacts.apis.io/linkinseconds-com/integrations/linkinseconds-com-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/linkinseconds-com-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/linkinseconds-com/agentic-access/linkinseconds-com-agentic-access.yml
   title: ''
@@ -164,12 +174,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/linkinseconds-com/hosts/linkinseconds-com-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/linkinseconds-com-hosts.yml
 - group: other
   href: https://artifacts.apis.io/linkinseconds-com/vendors/linkinseconds-com-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/linkinseconds-com-vendors.yml
 - group: auth
   title: ''
@@ -235,7 +245,7 @@ common:
   type: AgentSkills
   url: https://linkinseconds.com/.well-known/agent-skills/index.json
 created: '2026-11-17'
-description: Link in Seconds provides a browser‑based service that lets users upload files – PDFs, images, videos, audio, code, data archives and more – and instantly generate clean public links. Links can be password‑protected, set to expire, tracked for views, and even hosted as static HTML sites. Plans start with a 7‑day free trial and scale to Pro ($9/mo) and Lifetime ($99) offering unlimited links and up to 200 GB storage. The founder Sunny Radadiya runs the service from Surat, India, focusing on simplicity and privacy.
+description: Link in Seconds provides a browser‑based service that lets users upload files – PDFs, images, videos, audio, code, data archives and more – and instantly generate clean public links. Links can be password‑protected, set to expire, tracked for views, and even hosted as static HTML sites. Plans run from a free tier through Starter and Small to Pro ($9/mo or $89/yr, up to 20 GB per file) and Max ($19/mo, up to 50 GB per file), all with unlimited links. The founder Sunny Radadiya runs the service from Surat, India, focusing on simplicity and privacy.
 image: https://linkinseconds.com/og?title=Send%20files%20as%20trackable%20links%20your%20clients%20just%20open&subtitle=Any%20file%2C%20one%20link%2C%20with%20tracking%20and%20a%20QR%20code&sig=34d695d8e349eaf7
 json_schemas:
 - name: AnalyticsReport
@@ -267,21 +277,21 @@ overview: 'Link in Seconds publishes 1 API contract, indexed on the [APIs.io](ht
   The Link in Seconds catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Link in Seconds'' developer surface includes changelog, pricing, documentation, engineering blog, getting-started guide, API reference, authentication, and 26 more developer resources.'
+  Link in Seconds'' developer surface includes changelog, pricing, documentation, engineering blog, getting-started guide, API reference, authentication, and 27 more developer resources.'
 plans:
 - name: Link in Seconds Plans Pricing
-  plan_count: 3
+  plan_count: 7
   slug: linkinseconds-com-plans-pricing
 random_paper: 0
 rules:
 - authorship: generated
-  effective_rule_count: 87
+  effective_rule_count: 91
   extends:
   - spectral:oas
   name: Link in Seconds API Rules
-  rule_count: 46
+  rule_count: 50
   severity_counts:
-    error: 41
+    error: 45
     hint: 0
     info: 3
     warn: 2
@@ -313,7 +323,7 @@ score:
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 68.1
     contract_governance: 35.6
@@ -327,7 +337,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 57.3
+  previous_composite: 57.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -348,8 +358,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -372,6 +382,7 @@ skill_count: 1
 skills:
 - name: analytics
   slug: linkinseconds-com-analytics
+  url: https://artifacts.apis.io/linkinseconds-com/skills/linkinseconds-com-analytics.md
 slug: linkinseconds-com
 tags:
 - File Sharing

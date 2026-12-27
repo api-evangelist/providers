@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - description: 'U-Haul provides do-it-yourself moving and storage services including truck and trailer rentals, self-storage, moving supplies, and U-Box portable storage containers. Partners access dealer management '
@@ -59,11 +61,63 @@ apis:
   baseurl_source: declared
   description: The WssApi API from AMERCO — 12 operation(s) for wssapi.
   name: AMERCO Wss API
+  phrasing_intents:
+  - id: getV3Test
+    intent: Test the API connection
+    question: Is there a way to test that my API key works?
+  - id: getV3Error
+    intent: Test an error response
+    question: Can I trigger an error response to test my error handling?
+  - id: getV3Locations
+    intent: List locations I have access to
+    question: Which storage locations can I access?
+  - id: getV3LocationByEntity
+    intent: Get information about a location
+    question: What details are available for a storage location?
+  - id: getV3LocationByEntityRentroll
+    intent: Get the rent roll for a location
+    question: What are the current rents and leases for a location?
+  - id: getV3LocationByEntityWaitinglist
+    intent: Get the waiting list for a location
+    question: Who is on the waiting list for a storage location?
+  - id: getV3LocationByEntityReviews
+    intent: List reviews for a location
+    question: What do customers say about a storage location?
+  - id: getV3LocationByEntityImages
+    intent: List images for a location
+    question: Can I see photos of a storage location?
+  phrasing_ops: 13
   slug: amerco-wssapi-api
 - baseURL: https://www.uhaul.com
   baseurl_source: declared
   description: The WssApiV4 API from AMERCO — 12 operation(s) for wssapiv4.
   name: AMERCO Wss API V4 API
+  phrasing_intents:
+  - id: getV4Test
+    intent: Test the API connection
+    question: Is the API up and responding?
+  - id: getV4Error
+    intent: Trigger a simulated error
+    question: Can I test error handling by simulating an error?
+  - id: getV4Locations
+    intent: List locations I have access to
+    question: Which storage locations can I access?
+  - id: getV4LocationByEntity
+    intent: Get information about a location
+    question: What details are available for a storage location?
+  - id: getV4LocationByEntityRentroll
+    intent: Get the rent roll for a location
+    question: What are the current rents and leases at a location?
+  - id: getV4LocationByEntityWaitinglist
+    intent: Get the waiting list for a location
+    question: Who is waiting for a unit at a location?
+  - id: getV4LocationByEntityReviews
+    intent: List reviews for a location
+    question: What do customers say about a storage location?
+  - id: getV4LocationByEntityImages
+    intent: List images of a location
+    question: Can I see photos of a storage location?
+  phrasing_ops: 13
   slug: amerco-wssapiv4-api
 artifact_total: 25
 common:
@@ -332,7 +386,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 74.5
     contract_governance: 31.8
@@ -340,7 +394,7 @@ score:
     developer_ergonomics: 45.9
     discoverability: 78.6
     operational_transparency: 19.0
-  previous_composite: 51.3
+  previous_composite: 51.4
   provenance:
     conformance: first-party
     contracts:
@@ -356,8 +410,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -376,10 +430,13 @@ skill_count: 3
 skills:
 - name: amerco-facility-inventory-sync
   slug: amerco-facility-inventory-sync
+  url: https://artifacts.apis.io/amerco/skills/amerco-facility-inventory-sync.md
 - name: amerco-move-in-quote-and-commit
   slug: amerco-move-in-quote-and-commit
+  url: https://artifacts.apis.io/amerco/skills/amerco-move-in-quote-and-commit.md
 - name: amerco-rent-roll-reporting
   slug: amerco-rent-roll-reporting
+  url: https://artifacts.apis.io/amerco/skills/amerco-rent-roll-reporting.md
 slug: amerco
 tags:
 - Moving

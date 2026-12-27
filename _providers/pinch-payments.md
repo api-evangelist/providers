@@ -20,10 +20,10 @@ agent_readiness:
     agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
@@ -41,16 +41,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 39.1
-  scored_at: '2026-12-20'
+  score: 53.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -347,7 +349,7 @@ apis:
     question: What URI and event types does a specific webhook use?
   phrasing_ops: 4
   slug: pinch-payments-webhooks-api
-artifact_total: 52
+artifact_total: 53
 asyncapis:
 - description: ''
   name: Pinch Payments Webhooks
@@ -415,6 +417,41 @@ collections:
   slug: open-pinch-payments-webhooks
 common:
 - group: commercial
+  href: https://artifacts.apis.io/pinch-payments/finops/pinch-payments-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/pinch-payments-finops.yml
+- group: design
+  href: https://artifacts.apis.io/pinch-payments/rules/pinch-payments-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/pinch-payments-rules.yml
+- group: design
+  href: https://artifacts.apis.io/pinch-payments/vocabulary/pinch-payments-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/pinch-payments-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/pinch-payments/well-known/pinch-payments-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/pinch-payments-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/pinch-payments/hosts/pinch-payments-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/pinch-payments-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/pinch-payments/integrations/pinch-payments-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/pinch-payments-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/pinch-payments/vendors/pinch-payments-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/pinch-payments-vendors.yml
+- group: commercial
   href: https://artifacts.apis.io/pinch-payments/plans/pinch-payments-plans-pricing.yml
   title: ''
   type: Plans
@@ -426,7 +463,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/pinch-payments/capabilities/pinch-payments-capability-edges.yml
   title: Pinch Payments Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/pinch-payments-capability-edges.yml
 - group: build
   title: ''
@@ -526,7 +563,7 @@ common:
 - group: build
   href: https://artifacts.apis.io/pinch-payments/mcp/pinch-payments-tool-crosswalk.yml
   title: ''
-  type: ToolCrosswalk
+  type: X-ToolCrosswalk
   url: mcp/pinch-payments-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/pinch-payments/llms/pinch-payments-llms.txt
@@ -644,7 +681,7 @@ overview: 'Pinch Payments publishes 10 API contracts, indexed on the [APIs.io](h
   The Pinch Payments catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Pinch Payments'' developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, signup flow, and 37 more developer resources.'
+  Pinch Payments'' developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, signup flow, and 44 more developer resources.'
 plans:
 - name: Pinch Payments Plans Pricing
   plan_count: 4
@@ -653,18 +690,22 @@ plans:
   plan_count: 0
   slug: pinch-payments-price-estimates
 random_paper: 16
+rate_limits:
+- limit_count: 0
+  name: Pinch Payments Rate Limits
+  slug: pinch-payments-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 87
+  effective_rule_count: 86
   extends:
   - spectral:oas
   name: Pinch Payments API Rules
-  rule_count: 46
+  rule_count: 45
   severity_counts:
-    error: 30
+    error: 24
     hint: 0
-    info: 2
-    warn: 14
+    info: 3
+    warn: 18
   slug: pinch-payments-rules
 scopes:
 - name: Pinch Payments Scopes
@@ -673,7 +714,7 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: strong
-  composite: 63.4
+  composite: 65.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -688,23 +729,23 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 60.82
+    base: 62.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.4
+    uncapped: 65.09
   coverage:
-    artifact_dirs: 39
-    catalog_earned: 59.5
+    artifact_dirs: 45
+    catalog_earned: 60.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 55.5
+    catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 1.7
   facets:
     access_clarity: 78.7
-    contract_governance: 18.2
+    contract_governance: 22.0
     contract_quality: 55.2
-    developer_ergonomics: 76.2
-    discoverability: 76.7
+    developer_ergonomics: 80.7
+    discoverability: 80.0
     operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -714,7 +755,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 63.3
+  previous_composite: 63.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -724,15 +765,15 @@ score:
       marker_coverage: 0.0
       total: 17
     mcp: first-party
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 26.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -749,16 +790,21 @@ security:
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5
 skills:
-- name: Set up a direct debit and reconcile settlement
+- name: set-up-a-direct-debit-and-reconcile-settlement
   slug: pinch-payments-direct-debit-and-reconcile
+  url: https://artifacts.apis.io/pinch-payments/skills/pinch-payments-direct-debit-and-reconcile.md
 - name: Onboard a managed (sub-) merchant
   slug: pinch-payments-managed-merchant-onboarding
-- name: Create a plan and subscribe a payer
+  url: https://artifacts.apis.io/pinch-payments/skills/pinch-payments-managed-merchant-onboarding.md
+- name: create-a-plan-and-subscribe-a-payer
   slug: pinch-payments-plan-and-subscription
-- name: Issue an idempotent refund
+  url: https://artifacts.apis.io/pinch-payments/skills/pinch-payments-plan-and-subscription.md
+- name: issue-an-idempotent-refund
   slug: pinch-payments-refund-with-nonce
-- name: Take a realtime card payment
+  url: https://artifacts.apis.io/pinch-payments/skills/pinch-payments-refund-with-nonce.md
+- name: take-a-realtime-card-payment
   slug: pinch-payments-take-card-payment
+  url: https://artifacts.apis.io/pinch-payments/skills/pinch-payments-take-card-payment.md
 slug: pinch-payments
 tags:
 - Payments

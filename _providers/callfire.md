@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 13
 apis:
 - description: CallFire API provides voice calls, SMS, and related communication services.
@@ -57,61 +59,184 @@ apis:
   baseurl_source: declared
   description: The Callfire API API from Callfire — 2 operation(s) for callfire api.
   name: Callfire Callfire API
+  phrasing_intents:
+  - id: get_v2
+    intent: List call campaigns
+    question: What call campaigns do I have?
+  - id: get_v2_v2id
+    intent: Get a call campaign
+    question: How do I look up one calling campaign by ID?
+  - id: post_v2_v2id
+    intent: Start a call campaign
+    question: How do I start a new outbound calling campaign?
+  phrasing_ops: 3
   slug: callfire-callfire-api-api
 - baseURL: https://api.callfire.com/v2
   baseurl_source: declared
   description: The Callfirexml API from Callfire — 2 operation(s) for callfirexml.
   name: Callfire Callfirexml API
+  phrasing_intents:
+  - id: post_callfirexml_campaign
+    intent: Create a campaign via XML
+    question: How do I create a campaign using the XML format?
+  - id: put_callfirexml_campaign_id
+    intent: Update a campaign via XML
+    question: How do I update an existing campaign with XML?
+  phrasing_ops: 2
   slug: callfire-callfirexml-api
 - baseURL: https://api.callfire.com/v2
   baseurl_source: declared
   description: The Calls API from Callfire — 6 operation(s) for calls.
   name: Callfire Calls API
+  phrasing_intents:
+  - id: get_calls
+    intent: Search call logs
+    question: Which calls did I send or receive?
+  - id: post_calls
+    intent: Send a quick outbound call
+    question: How do I send a single outbound call to a number?
+  - id: get_calls_broadcasts
+    intent: Search voice broadcasts
+    question: What voice broadcasts have I created?
+  - id: get_v2_calls_broadcasts
+    intent: Search voice broadcasts (v2)
+    question: Can I search voice broadcasts by name with the v2 API?
+  - id: post_v2_calls_broadcasts
+    intent: Start a phone broadcast
+    question: How do I call many contacts by phone in a single broadcast?
+  - id: put_v2_calls_broadcasts_broadcastid
+    intent: Update a voice broadcast (v2)
+    question: Can I edit an existing voice broadcast with v2?
+  - id: post_v2_calls_broadcasts_broadcastid_id
+    intent: Archive a v2 broadcast (v2)
+    question: How do I archive a voice broadcast using the v2 endpoint?
+  - id: get_v2_calls_broadcasts_id_recipients
+    intent: List recipients of a v2 broadcast
+    question: Who received a particular voice broadcast?
+  phrasing_ops: 8
   slug: callfire-calls-api
 - baseURL: https://api.callfire.com/v2
   baseurl_source: declared
   description: The Campaign API from Callfire — 1 operation(s) for campaign.
   name: Callfire Campaign API
+  phrasing_intents:
+  - id: post_campaign_campaignid_call
+    intent: Call a phone number in a campaign
+    question: How do I make a phone call to a number that is part of a campaign?
+  phrasing_ops: 1
   slug: callfire-campaign-api
 - baseURL: https://api.callfire.com/v2
   baseurl_source: declared
   description: The Contacts API from Callfire — 3 operation(s) for contacts.
   name: Callfire Contacts API
+  phrasing_intents:
+  - id: post_v2_contacts_lists
+    intent: Create a contact list
+    question: How do I create a new list to store contacts?
+  - id: post_v2_contacts_lists_upload
+    intent: Upload contacts into a list
+    question: How do I bulk add contacts to a list by uploading a file?
+  - id: post_v2_contacts_lists_listid_items
+    intent: Add contacts to a list
+    question: How do I add individual contacts to a list by their IDs?
+  phrasing_ops: 3
   slug: callfire-contacts-api
 - baseURL: https://api.callfire.com/v2
   baseurl_source: declared
   description: The Files API from Callfire — 4 operation(s) for files.
   name: Callfire Files API
+  phrasing_intents:
+  - id: get_files_recording_dynamic_hash_year_month_campaign_filename
+    intent: Get a dynamic recording file by hash
+    question: Can I fetch a dynamic recording file using its hash, year, month and campaign?
+  - id: get_files_recording_dynamic_hash_year_month_campaign_filename_mp3
+    intent: Get a dynamic recording as MP3 by hash
+    question: Can I download a dynamic recording as an MP3 using its hash?
+  - id: get_files_recording_list_campid_callid
+    intent: List recordings for a call
+    question: Which recordings were made during a specific call?
+  - id: get_files_recording_fileid
+    intent: Get a recording file
+    question: Can I fetch a recording file by its file ID?
+  phrasing_ops: 4
   slug: callfire-files-api
 - baseURL: https://api.callfire.com/v2
   baseurl_source: declared
   description: The Inbound API from Callfire — 1 operation(s) for inbound.
   name: Callfire Inbound API
+  phrasing_intents:
+  - id: get_inbound_numbers
+    intent: List inbound phone numbers
+    question: Which phone numbers are set up for inbound calls?
+  - id: post_inbound_numbers
+    intent: Buy an inbound phone number
+    question: How do I buy a new phone number for inbound calls?
+  phrasing_ops: 2
   slug: callfire-inbound-api
 - baseURL: https://api.callfire.com/v2
   baseurl_source: declared
   description: The Me API from Callfire — 2 operation(s) for me.
   name: Callfire Me API
+  phrasing_intents:
+  - id: post_v2_me_callerids_calleridid
+    intent: Verify a caller ID
+    question: How do I confirm a phone number I want to use as my caller ID?
+  - id: post_v2_me_callerids_calleridid_verification_code
+    intent: Send a caller ID verification code
+    question: How do I get a verification code for a caller ID?
+  phrasing_ops: 2
   slug: callfire-me-api
 - baseURL: https://api.callfire.com/v2
   baseurl_source: declared
   description: The Reports API from Callfire — 5 operation(s) for reports.
   name: Callfire Reports API
+  phrasing_intents:
+  - id: get_reports_call_callid
+    intent: Get a call report
+    question: What happened during a specific call?
+  - id: post_reports_callback_callfinish_campaignid
+    intent: Report a call as finished
+    question: How do I tell Callfire a call finished?
+  - id: post_reports_callback_callbackid
+    intent: Respond to a call callback
+    question: How do I reply to a callback about a call?
+  - id: get_reports_calls_finished_campaignid
+    intent: List finished calls in a campaign
+    question: Which calls in a campaign were completed?
+  - id: get_reports_calls_campaignid
+    intent: List all calls in a campaign
+    question: What calls were made in a campaign?
+  phrasing_ops: 5
   slug: callfire-reports-api
 - baseURL: https://api.callfire.com/v2
   baseurl_source: declared
   description: The Service API from Callfire — 1 operation(s) for service.
   name: Callfire Service API
+  phrasing_intents:
+  - id: get_service_clicktocall_sendconnect
+    intent: Send a connect code for click-to-call
+    question: How do I get a connect code for a click-to-call setup?
+  phrasing_ops: 1
   slug: callfire-service-api
 - baseURL: https://api.callfire.com/v2
   baseurl_source: declared
   description: The Sms API from Callfire — 1 operation(s) for sms.
   name: Callfire Sms API
+  phrasing_intents:
+  - id: post_sms_send
+    intent: Send an SMS message
+    question: How do I send a text message to a phone number?
+  phrasing_ops: 1
   slug: callfire-sms-api
 - baseURL: https://api.callfire.com/v2
   baseurl_source: declared
   description: The Utils API from Callfire — 1 operation(s) for utils.
   name: Callfire Utils API
+  phrasing_intents:
+  - id: get_utils_getNumberDetails
+    intent: Look up a phone number's area code details
+    question: What area code does a given phone number belong to?
+  phrasing_ops: 1
   slug: callfire-utils-api
 artifact_total: 28
 asyncapis:
@@ -402,8 +527,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

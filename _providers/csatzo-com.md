@@ -203,6 +203,7 @@ skill_count: 1
 skills:
 - name: csatzo-com-analyze-dataset
   slug: csatzo-com-analyze-dataset
+  url: https://artifacts.apis.io/csatzo-com/skills/csatzo-com-analyze-dataset.md
 slug: csatzo-com
 tags:
 - Customer Feedback

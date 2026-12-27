@@ -8,19 +8,21 @@ access_model:
   source:
   - plans
   - authentication
+  - scopes
   - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    cli: na
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -40,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.5
-  scored_at: '2026-12-20'
+  score: 42.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -61,10 +65,15 @@ api_count: 1
 apis:
 - baseURL: https://clouderrorreporting.googleapis.com
   baseurl_source: declared
-  description: The Cloud Error Reporting Projects API from Google Cloud Error Reporting — 7 operation(s) for cloud error reporting projects.
+  description: The Cloud Error Reporting API (clouderrorreporting.googleapis.com) lets applications report error events to Google Cloud and lets tools list error groups, read and update group metadata such as resolu
   name: Google Cloud Error Reporting Cloud Error Reporting Projects API
   slug: google-cloud-error-reporting-projects-api
-artifact_total: 18
+- baseURL: https://clouderrorreporting.googleapis.com
+  baseurl_source: declared
+  description: The V1beta1 API from Google Cloud Error Reporting, for v1beta1.
+  name: Google Cloud Error Reporting V1beta1 API
+  slug: google-cloud-error-reporting-v1beta1-api
+artifact_total: 20
 collections:
 - collection_type: postman
   name: Google Cloud Error Reporting V1beta1 API
@@ -76,6 +85,39 @@ collections:
   name: Google Cloud Error Reporting API
   slug: open-openapi
 common:
+- group: build
+  href: https://artifacts.apis.io/google-cloud-error-reporting/cli/google-cloud-error-reporting-cli.yml
+  title: ''
+  type: CLI
+  url: cli/google-cloud-error-reporting-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://cloud.google.com/compliance
+- group: design
+  href: https://artifacts.apis.io/google-cloud-error-reporting/errors/google-cloud-error-reporting-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-error-reporting-error-codes.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-error-reporting/overlays/google-cloud-error-reporting-projects-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/google-cloud-error-reporting-projects-api-overlay.yaml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-error-reporting/integrations/google-cloud-error-reporting-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/google-cloud-error-reporting-integration-edges.yml
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-error-reporting/security/google-cloud-error-reporting-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/google-cloud-error-reporting-trust-center.yml
 - group: design
   href: https://artifacts.apis.io/google-cloud-error-reporting/rules/google-cloud-error-reporting-rules.yml
   title: ''
@@ -139,7 +181,7 @@ common:
 - group: build
   href: https://artifacts.apis.io/google-cloud-error-reporting/mcp/google-cloud-error-reporting-tool-crosswalk.yml
   title: ''
-  type: ToolCrosswalk
+  type: X-ToolCrosswalk
   url: mcp/google-cloud-error-reporting-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/google-cloud-error-reporting/mcp/google-cloud-error-reporting-mcp.yml
@@ -159,7 +201,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/google-cloud-error-reporting/hosts/google-cloud-error-reporting-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/google-cloud-error-reporting-hosts.yml
 - group: build
   href: https://artifacts.apis.io/google-cloud-error-reporting/packages/google-cloud-error-reporting-packages.yml
@@ -174,15 +216,15 @@ common:
 - group: auth
   title: ''
   type: Security
-  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
-- group: start
-  title: ''
-  type: Sandbox
-  url: https://play.google.com/console/about/
+  url: https://cloud.google.com/security
 - group: start
   title: ''
   type: Login
-  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S86639944:1794450182896277
+  url: https://console.cloud.google.com/errors
+- group: start
+  title: ''
+  type: SignUp
+  url: https://cloud.google.com/free
 - group: auth
   href: https://artifacts.apis.io/google-cloud-error-reporting/scopes/google-cloud-error-reporting-scopes.yml
   title: ''
@@ -211,12 +253,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/google-cloud-error-reporting/capabilities/google-cloud-error-reporting-capability-edges.yml
   title: Google Cloud Error Reporting Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/google-cloud-error-reporting-capability-edges.yml
 - group: company
   title: ''
   type: Website
-  url: https://www.google.com/
+  url: https://cloud.google.com/error-reporting
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -252,6 +294,26 @@ common:
   title: ''
   type: Authentication
   url: https://cloud.google.com/docs/authentication
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.cloud.google.com/error-reporting/reference/rest
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.cloud.google.com/error-reporting/docs/setup
+- group: operate
+  title: ''
+  type: Support
+  url: https://cloud.google.com/support
+- group: company
+  title: ''
+  type: Blog
+  url: https://cloud.google.com/blog/products/devops-sre
+- group: build
+  title: ''
+  type: ClientLibraries
+  url: https://docs.cloud.google.com/error-reporting/docs/reference/libraries
 - group: commercial
   title: ''
   type: Pricing
@@ -322,17 +384,17 @@ mcp_servers:
 - description: Remote MCP server at clouderrorreporting.googleapis.com requiring OAuth; 1 tool listed.
   name: Google Cloud Error Reporting MCP server
   slug: google-cloud-error-reporting-mcp-server
-modified: '2026-05-19'
+modified: '2026-12-24'
 name: Google Cloud Error Reporting
 nav: Providers
 network: true
-overview: 'Google Cloud Error Reporting is listed with 1 API on the [APIs.io](https://apis.io/) network: Cloud Error Reporting Projects API. Tagged areas include Debugging, Developer Tools, Error Reporting, Errors, and Exceptions.
+overview: 'Google Cloud Error Reporting publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Cloud Error Reporting Projects API and V1beta1 API. Tagged areas include Debugging, Developer Tools, Error Reporting, Errors, and Exceptions.
 
 
   The Google Cloud Error Reporting catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Error Reporting''s developer surface includes changelog, sandbox, authentication, developer portal, documentation, pricing, and 42 more developer resources.'
+  Google Cloud Error Reporting''s developer surface includes CLI, sandbox, changelog, signup flow, authentication, developer portal, documentation, and 53 more developer resources.'
 plans:
 - name: Google Cloud Error Reporting Plans Pricing
   plan_count: 1
@@ -355,16 +417,16 @@ rules:
     warn: 4
   slug: google-cloud-error-reporting-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 106
+  effective_rule_count: 103
   extends:
   - spectral:oas
   name: Google Cloud Error Reporting API Rules
-  rule_count: 65
+  rule_count: 62
   severity_counts:
-    error: 63
+    error: 54
     hint: 0
-    info: 1
-    warn: 1
+    info: 2
+    warn: 6
   slug: google-cloud-error-reporting-rules
 scopes:
 - name: Google Cloud Error Reporting Scopes
@@ -372,15 +434,15 @@ scopes:
   slug: google-cloud-error-reporting-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: strong
-  composite: 66.5
+  band: exemplar
+  composite: 71.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.93
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 41.3
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -388,33 +450,33 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.28
+    base: 68.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.5
+    uncapped: 71.94
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 43
     catalog_earned: 79.2
     catalog_earned_first_party: 20.0
     catalog_gap: 35.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 5.4
   facets:
-    access_clarity: 63.8
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 80.3
-    developer_ergonomics: 50.1
-    discoverability: 85.0
+    contract_quality: 76.9
+    developer_ergonomics: 70.3
+    discoverability: 75.0
     operational_transparency: 71.4
-  previous_composite: 66.3
+  previous_composite: 66.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 1
+      marker_coverage: 50.0
+      total: 2
     mcp: first-party
     skills: derived
   regulatory:
@@ -422,10 +484,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 45.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -443,12 +505,18 @@ security:
   name: Google Cloud Error Reporting Vulnerability Disclosure
   slug: google-cloud-error-reporting-vulnerability-disclosure
   summary_line: security.txt · contact published
+- kind: trust-center
+  name: Google Cloud Error Reporting Trust Center
+  slug: google-cloud-error-reporting-trust-center
+  summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 skill_count: 2
 skills:
 - name: report-error-event
   slug: google-cloud-error-reporting-report-error-event
+  url: https://artifacts.apis.io/google-cloud-error-reporting/skills/google-cloud-error-reporting-report-error-event.md
 - name: triage-recurring-errors
   slug: google-cloud-error-reporting-triage-recurring-errors
+  url: https://artifacts.apis.io/google-cloud-error-reporting/skills/google-cloud-error-reporting-triage-recurring-errors.md
 slug: google-cloud-error-reporting
 tags:
 - Debugging
@@ -459,5 +527,5 @@ tags:
 - Google Cloud
 - Observability
 - Reliability
-website: https://www.google.com/
+website: https://cloud.google.com/error-reporting
 ---

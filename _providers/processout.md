@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -534,7 +536,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 31.8
@@ -542,7 +544,7 @@ score:
     developer_ergonomics: 58.7
     discoverability: 71.7
     operational_transparency: 54.8
-  previous_composite: 56.3
+  previous_composite: 56.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -563,8 +565,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 44.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -587,12 +589,16 @@ skill_count: 4
 skills:
 - name: Accept a card payment
   slug: processout-accept-card-payment
+  url: https://artifacts.apis.io/processout/skills/processout-accept-card-payment.md
 - name: Handle a webhook event
   slug: processout-handle-webhook-event
+  url: https://artifacts.apis.io/processout/skills/processout-handle-webhook-event.md
 - name: Reconcile payouts and reports
   slug: processout-reconcile-payouts
+  url: https://artifacts.apis.io/processout/skills/processout-reconcile-payouts.md
 - name: Save a token and charge for future payments
   slug: processout-save-token-and-charge
+  url: https://artifacts.apis.io/processout/skills/processout-save-token-and-charge.md
 slug: processout
 tags:
 - Payments

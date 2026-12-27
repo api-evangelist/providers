@@ -33,8 +33,8 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
-    mcp_registry_listing: listed
-    mcp_server: false
+    mcp_registry_listing: hosted
+    mcp_server: verified
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.9
-  scored_at: '2026-12-20'
+  score: 47.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 567
   human_in_the_loop: 10
@@ -3547,7 +3549,7 @@ arazzos:
 - description: Read an existing issue, comment on it, then transition it to a triaged status.
   name: Atlassian Jira Triage Issue
   slug: atlassian-triage-issue-workflow
-artifact_total: 3564
+artifact_total: 3565
 asyncapis:
 - description: ''
   name: Atlassian Webhooks
@@ -5211,6 +5213,11 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/atlassian-vocabulary.yaml
+- group: agent
+  href: https://artifacts.apis.io/atlassian/mcp/atlassian-rovo-mcp.yml
+  title: Atlassian Rovo MCP Server
+  type: MCPServer
+  url: mcp/atlassian-rovo-mcp.yml
 - group: agent
   title: MCP Server
   type: MCPServer
@@ -13944,6 +13951,9 @@ jsonld:
   slug: atlassian-context
 layout: provider
 mcp_servers:
+- description: The official Atlassian Model Context Protocol server. It is a cloud-hosted bridge between an Atlassian Cloud site and an MCP client, and Atlassian's own README lists Compass among the supported produc
+  name: Atlassian Rovo MCP Server
+  slug: atlassian-rovo-mcp-server
 - description: ''
   name: MCP Server
   slug: mcp-server
@@ -13957,7 +13967,7 @@ overview: 'Atlassian publishes 124 API contracts, indexed on the [APIs.io](https
   The Atlassian catalog on APIs.io includes 1 event-driven AsyncAPI specification, 22 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Atlassian''s developer surface includes pricing, documentation, authentication, developer portal, getting-started guide, changelog, support, and 75 more developer resources.'
+  Atlassian''s developer surface includes pricing, documentation, authentication, developer portal, getting-started guide, changelog, support, and 76 more developer resources.'
 plans:
 - name: Atlassian Plans Pricing
   plan_count: 4
@@ -14013,7 +14023,7 @@ scopes:
   summary_line: 288 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 80.8
+  composite: 80.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -14028,11 +14038,11 @@ score:
       mean: 7.06
       score: 100.0
       weight: 0.1
-    base: 66.86
+    base: 66.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 80.77
+    uncapped: 80.89
   coverage:
-    artifact_dirs: 47
+    artifact_dirs: 49
     catalog_earned: 70.0
     catalog_earned_first_party: 12.0
     catalog_gap: 45.0
@@ -14044,7 +14054,7 @@ score:
     contract_governance: 31.8
     contract_quality: 67.4
     developer_ergonomics: 63.4
-    discoverability: 82.1
+    discoverability: 83.3
     operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -14053,7 +14063,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 80.7
+  previous_composite: 80.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -14070,8 +14080,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

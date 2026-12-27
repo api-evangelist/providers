@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -12,13 +12,14 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: true
 agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -42,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-12-20'
+  score: 30.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -59,7 +62,7 @@ agentic_access:
   operation_count: 25
   slug: dryad-agentic-access
   summary_line: 25 operations · 9 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://datadryad.org/api/v2
   baseurl_source: declared
@@ -102,7 +105,7 @@ apis:
   description: Operations on individual versions of a dataset
   name: Dryad Versions API
   slug: dryad-versions-api
-artifact_total: 73
+artifact_total: 76
 collections:
 - collection_type: open
   name: Dryad datasets API
@@ -126,6 +129,53 @@ collections:
   name: Dryad datasets versions API
   slug: open-dryad-versions-api
 common:
+- group: design
+  href: https://artifacts.apis.io/dryad/rules/dryad-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/dryad-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/dryad/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/dryad/data-model/dryad-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/dryad-data-model.yml
+- group: start
+  href: https://artifacts.apis.io/dryad/sandbox/dryad-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/dryad-sandbox.yml
+- group: design
+  href: https://artifacts.apis.io/dryad/errors/dryad-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/dryad-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/dryad/hosts/dryad-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/dryad-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/dryad/integrations/dryad-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/dryad-integration-edges.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://datadryad.org/help
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://sandbox.datadryad.org/sandbox
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://dev.datadryad.org/
 - group: commercial
   href: https://artifacts.apis.io/dryad/plans/plans.yml
   title: ''
@@ -148,7 +198,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/dryad/capabilities/dryad-capability-edges.yml
   title: Dryad Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/dryad-capability-edges.yml
 - group: operate
   title: ''
@@ -233,6 +283,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/dryad-data-license.yml
+coverage:
+  checked: '2026-12-21'
+  detail: Homepage provides no machine‑readable API specification.
+  evidence:
+  - status: 200
+    url: https://datadryad.org
+  reason: no-machine-readable-spec
+  state: unreadable
 description: Dryad is a nonprofit open data publishing platform and repository that enables researchers to publish, preserve, and access research datasets. It provides a REST API for submitting, updating, and retrieving datasets associated with peer-reviewed publications in biology, ecology, and related disciplines.
 examples:
 - key_count: 1
@@ -409,20 +467,20 @@ modified: '2026-06-13'
 name: Dryad
 nav: Providers
 network: true
-overview: 'Dryad publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Datasets API, Files API, Internal API, and 4 more. Tagged areas include Research Data, Open Science, Research Repository, Datasets, and Biology.
+overview: 'Dryad publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Datasets API, Files API, Internal API, and 4 more. Tagged areas include Research Data, Open Science, Research Repository, Datasets, and Biology.
 
 
   The Dryad catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  Dryad''s developer surface includes authentication, pricing, engineering blog, GitHub presence, signup flow, and 19 more developer resources.'
+  Dryad''s developer surface includes sandbox, support, documentation, authentication, pricing, engineering blog, GitHub presence, and 27 more developer resources.'
 plans:
 - name: Plans
   plan_count: 4
   slug: plans
 random_paper: 12
 rate_limits:
-- limit_count: 0
+- limit_count: 5
   name: Rate Limits
   slug: rate-limits
 rules:
@@ -439,7 +497,7 @@ rules:
   slug: dryad-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 44.6
+  composite: 47.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -449,7 +507,7 @@ score:
       score: 20.9
       weight: 0.15
     - against: base
-      contribution: -2.04
+      contribution: -2.37
       facet: open_source
       score: 25.0
       weight: 0.1
@@ -459,43 +517,46 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 45.36
+    base: 48.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.59
+    uncapped: 47.65
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 61.2
+    artifact_dirs: 38
+    catalog_earned: 64.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 53.9
+    catalog_gap: 50.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 3.0
   facets:
     access_clarity: 55.3
     contract_governance: 23.5
-    contract_quality: 74.7
-    developer_ergonomics: 18.6
+    contract_quality: 73.8
+    developer_ergonomics: 32.0
     discoverability: 66.1
-    operational_transparency: 19.0
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 44.2
+  previous_composite: 44.6
   provenance:
     agentic_access: derived
+    conformance: unknown
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 85.7
       total: 7
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -510,6 +571,17 @@ security:
   name: Dryad Domain Security
   slug: dryad-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: dryad-create-and-retrieve-dataset
+  slug: dryad-create-and-retrieve-dataset
+  url: https://artifacts.apis.io/dryad/skills/dryad-create-and-retrieve-dataset.md
+- name: dryad-create-and-retrieve-processor-results
+  slug: dryad-create-and-retrieve-processor-results
+  url: https://artifacts.apis.io/dryad/skills/dryad-create-and-retrieve-processor-results.md
+- name: dryad-upload-and-download-file
+  slug: dryad-upload-and-download-file
+  url: https://artifacts.apis.io/dryad/skills/dryad-upload-and-download-file.md
 slug: dryad
 tags:
 - Research Data

@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 47.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -62,61 +64,265 @@ apis:
   baseurl_source: declared
   description: The Availability API from Rezdy — 2 operation(s) for availability.
   name: Rezdy Availability API
+  phrasing_intents:
+  - id: get_availability
+    intent: Check product availability for a date range
+    question: Is a product available for a given date and time range?
+  - id: get_v1_availability
+    intent: Check product availability (legacy v1)
+    question: Is there a legacy v1 endpoint for checking product availability?
+  phrasing_ops: 2
   slug: rezdy-availability-api
 - baseURL: https://api.rezdy.com
   baseurl_source: declared
   description: The Bookings API from Rezdy — 3 operation(s) for bookings.
   name: Rezdy Bookings API
+  phrasing_intents:
+  - id: delete_bookings
+    intent: Cancel a booking
+    question: How do I cancel a booking I no longer need?
+  - id: get_bookings
+    intent: Search bookings
+    question: How do I find all the bookings for a product?
+  - id: post_bookings
+    intent: Create a booking with payment
+    question: How do I book a tour and pay for it in one step?
+  - id: put_bookings
+    intent: Amend an existing booking
+    question: How do I change the status of a booking I already made?
+  - id: post_bookings_quote
+    intent: Get a booking quote
+    question: How do I get a price quote for a booking before paying?
+  - id: delete_bookings_ordernumber
+    intent: Cancel a booking by order number
+    question: How do I cancel a booking when I only have its order number?
+  - id: get_bookings_ordernumber
+    intent: Get a booking by order number
+    question: How do I look up one booking by its order number?
+  - id: put_bookings_ordernumber
+    intent: Update a booking by order number
+    question: How do I change the status of a booking using its order number?
+  phrasing_ops: 8
   slug: rezdy-bookings-api
 - baseURL: https://api.rezdy.com
   baseurl_source: declared
   description: The Categories API from Rezdy — 2 operation(s) for categories.
   name: Rezdy Categories API
+  phrasing_intents:
+  - id: get_categories
+    intent: List product categories
+    question: What categories are available for booking products?
+  - id: get_categories_categoryid
+    intent: Get a product category
+    question: What is the name and description of a specific category?
+  phrasing_ops: 2
   slug: rezdy-categories-api
 - baseURL: https://api.rezdy.com
   baseurl_source: declared
   description: The Companies API from Rezdy — 1 operation(s) for companies.
   name: Rezdy Companies API
+  phrasing_intents:
+  - id: get_companies_companyalias
+    intent: Get a company by alias
+    question: How do I look up a company's details from its alias?
+  phrasing_ops: 1
   slug: rezdy-companies-api
 - baseURL: https://api.rezdy.com
   baseurl_source: declared
   description: The Manifest API from Rezdy — 1 operation(s) for manifest.
   name: Rezdy Manifest API
+  phrasing_intents:
+  - id: delete_manifest_manifestid
+    intent: Remove an order item check-in
+    question: How do I undo a check-in on an order item?
+  - id: put_manifest_manifestid
+    intent: Check in an order item
+    question: How do I check a guest into an order item?
+  phrasing_ops: 2
   slug: rezdy-manifest-api
 - baseURL: https://api.rezdy.com
   baseurl_source: declared
   description: The Products API from Rezdy — 5 operation(s) for products.
   name: Rezdy Products API
+  phrasing_intents:
+  - id: get_products
+    intent: Search products
+    question: How do I find products by name or category?
+  - id: post_products
+    intent: Create a product
+    question: How do I create a new product with a product code?
+  - id: delete_products_productcode
+    intent: Delete a product
+    question: How do I delete a product?
+  - id: post_products_productcode
+    intent: Create a product with a product code
+    question: Can I create a product by specifying its product code?
+  - id: put_products_productcode
+    intent: Update an existing product
+    question: How do I change the name or description of a product I already have?
+  - id: post_products_productcode_images
+    intent: Add an image to a product
+    question: How do I upload an image to a product?
+  - id: delete_products_productcode_images_imageid
+    intent: Remove a product image
+    question: How do I remove an image from a product?
+  - id: get_products_productcode_pickups
+    intent: List a product's pickup points
+    question: Where are the pickup points for a product?
+  phrasing_ops: 8
   slug: rezdy-products-api
 - baseURL: https://api.rezdy.com
   baseurl_source: declared
   description: The Resources API from Rezdy — 4 operation(s) for resources.
   name: Rezdy Resources API
+  phrasing_intents:
+  - id: get_resources
+    intent: List resources
+    question: What resources are available to list?
+  - id: get_resources_session
+    intent: Get my session resources
+    question: Which resources does my current session have?
+  - id: delete_resources_resourceid_session_sessionid
+    intent: Remove a session from a resource
+    question: How do I detach a session from a resource?
+  - id: put_resources_resourceid_session_sessionid
+    intent: Add a session to a resource
+    question: How do I add a session to a resource?
+  - id: get_resources_resourceid_sessions
+    intent: List a resource's sessions
+    question: What sessions are scheduled on a resource?
+  phrasing_ops: 5
   slug: rezdy-resources-api
 - baseURL: https://api.rezdy.com
   baseurl_source: declared
   description: The Vouchers API from Rezdy — 1 operation(s) for vouchers.
   name: Rezdy Vouchers API
+  phrasing_intents:
+  - id: get_vouchers
+    intent: Search vouchers
+    question: How do I find vouchers that have been issued for a booking?
+  phrasing_ops: 1
   slug: rezdy-vouchers-api
 - baseURL: https://api.rezdy.com
   baseurl_source: declared
   description: The Rezdy API for suppliers (tour, activity and attraction operators) - manage products, sessions and availability, rates, bookings and customers, and run day-of-tour operations including manifest che
   name: Rezdy Supplier API
+  phrasing_intents:
+  - id: checkAvailability
+    intent: Check session availability for a date range
+    question: How many seats are still available on a tour for a given date?
+  - id: createAvailability
+    intent: Create a session with a start time
+    question: How do I add a new tour session for a product?
+  - id: batchUpdateAvailability
+    intent: Update availability for a time period
+    question: How do I blackout a whole day by setting availability to zero?
+  - id: updateAvailabilityStartingAt
+    intent: Update a session starting at a local time
+    question: How do I change the number of seats on a session that starts at a specific local time?
+  - id: deleteSessionStartingAt
+    intent: Delete a session starting at a local time
+    question: How do I remove a tour session that starts at a specific local time?
+  - id: searchBookings
+    intent: Search bookings
+    question: How do I find bookings for a specific product?
+  - id: createBooking
+    intent: Create a booking
+    question: How do I book a customer for a tour?
+  - id: quoteBooking
+    intent: Get a quote for a booking
+    question: How do I check the total and taxes for a booking before creating it?
+  phrasing_ops: 57
   slug: rezdy-supplier-api
 - baseURL: https://api.rezdy.com
   baseurl_source: declared
   description: The Rezdy API for agents and resellers - search marketplace products, check availability, quote and create bookings, and manage customers, categories, rates and vouchers on behalf of the suppliers the
   name: Rezdy Agent API
+  phrasing_intents:
+  - id: checkAvailability
+    intent: Check availability for a product
+    question: How many seats are still available on a tour for a given date?
+  - id: searchBookings
+    intent: Search my bookings
+    question: Which bookings have I made for a particular product?
+  - id: createBooking
+    intent: Book a tour for a customer
+    question: How do I book a customer on a tour and charge them?
+  - id: quoteBooking
+    intent: Get a quote for a booking
+    question: Can I check the total and payment options for a booking before creating it?
+  - id: getBooking
+    intent: Get a booking by order number
+    question: What are the details of a booking I already made?
+  - id: updateBooking
+    intent: Update an existing booking
+    question: Can I change the status of a booking I already made?
+  - id: cancelBooking
+    intent: Cancel a booking and refund it
+    question: Does cancelling a booking also refund the customer?
+  - id: searchCategories
+    intent: Search my company's categories
+    question: Which categories are set up for my company?
+  phrasing_ops: 21
   slug: rezdy-agent-api
 - baseURL: https://rc-stub.rezdy.com
   baseurl_source: declared
   description: RezdyConnect is the contract a supplier's own reservation system implements so Rezdy can read its products and availability and push reservations and cancellations into it in real time; Rezdy calls th
   name: RezdyConnect
+  phrasing_intents:
+  - id: getAvailability
+    intent: Synchronise availability for a product
+    question: How do I send availability for a product to Rezdy?
+  - id: putBooking
+    intent: Confirm a booking
+    question: How do I confirm a booking that was reserved?
+  - id: putCancellation
+    intent: Cancel a booking
+    question: How do I cancel a booking that was confirmed?
+  - id: updateAvailabilityNotification
+    intent: Notify Rezdy of an availability change
+    question: How do I tell Rezdy that an event's availability changed?
+  - id: updateProductNotification
+    intent: Notify Rezdy of a product change
+    question: How do I tell Rezdy that a product's details changed?
+  - id: getProducts
+    intent: Synchronise products
+    question: How do I send my products to Rezdy for import?
+  - id: postReservation
+    intent: Reserve a booking
+    question: How do I reserve a booking without confirming it yet?
+  - id: syncAvailability
+    intent: Update availability in real time
+    question: Can I update availability for a product right now instead of waiting for a refresh?
+  phrasing_ops: 9
   slug: rezdyconnect
 - baseURL: https://YourConfiguredWebhookEndpoint.com
   baseurl_source: declared
   description: Webhook notifications Rezdy sends to an endpoint the operator configures in the Rezdy UI when bookings and other records are created, updated or cancelled.
   name: Rezdy Webhooks
+  phrasing_intents:
+  - id: newContact
+    intent: Notify on a new contact created
+    question: Does a new contact record fire a webhook when created by a new order?
+  - id: newOrder
+    intent: Create a booking from a new order
+    question: How do I create a booking when a new order is placed?
+  - id: newProduct
+    intent: Create a product from a new product webhook
+    question: How do I create a product when a new product is created?
+  - id: updateOrder
+    intent: Update a booking from an order update
+    question: How do I update an existing booking when an order is updated?
+  - id: updateProduct
+    intent: Notify on a product update
+    question: Does a webhook fire whenever any product is updated?
+  - id: cancelOrder
+    intent: Notify on a cancelled order
+    question: How do I get notified when a customer cancels an order?
+  - id: deleteProduct
+    intent: Notify on a deleted product
+    question: How do I get notified when a product is deleted?
+  phrasing_ops: 7
   slug: rezdy-webhooks
 artifact_total: 48
 asyncapis:
@@ -450,7 +656,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 52.94
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 80.8
     catalog_earned_first_party: 12.0
     catalog_gap: 34.3
@@ -481,8 +687,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -501,8 +707,10 @@ skill_count: 2
 skills:
 - name: rezdy-create-product
   slug: rezdy-create-product
+  url: https://artifacts.apis.io/rezdy/skills/rezdy-create-product.md
 - name: rezdy-run-tour-day-operations
   slug: rezdy-run-tour-day-operations
+  url: https://artifacts.apis.io/rezdy/skills/rezdy-run-tour-day-operations.md
 slug: rezdy
 tags:
 - Company

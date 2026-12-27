@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -29,7 +29,7 @@ agent_readiness:
     idempotency: false
     markdown_negotiation: na
     mcp_registry_listing: na
-    mcp_server: false
+    mcp_server: verified
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
@@ -38,18 +38,24 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 21.1
-  scored_at: '2026-12-20'
-api_count: 0
-artifact_total: 2
+  score: 29.6
+  scored_at: '2026-12-26'
+api_count: 1
+apis:
+- description: Remote Model Context Protocol server (Streamable HTTP, OAuth) that lets an AI assistant plan a season, write episode scripts, tick fact-check items, split scripts into scenes, render narrated episodes
+  name: vidagent.org MCP Server
+  slug: vidagent-mcp-server
+artifact_total: 4
 common:
 - group: commercial
   href: https://artifacts.apis.io/vidagent-org/plans/vidagent-org-plans-pricing.yml
@@ -69,12 +75,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/vidagent-org/hosts/vidagent-org-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/vidagent-org-hosts.yml
 - group: other
   href: https://artifacts.apis.io/vidagent-org/vendors/vidagent-org-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/vidagent-org-vendors.yml
 - group: commercial
   title: ''
@@ -105,27 +111,19 @@ common:
   title: ''
   type: Pricing
   url: https://vidagent.org/pricing
-coverage:
-  checked: '2026-12-13'
-  detail: The provider's website returns HTML and no machine‑readable API docs; attempts to fetch OpenAPI files and well‑known documents all return 404.
-  evidence:
-  - status: 200
-    url: https://vidagent.org/
-  - status: 404
-    url: https://vidagent.org/openapi.json
-  - status: 404
-    url: https://vidagent.org/.well-known/agent-card.json
-  reason: js-rendered-docs
-  state: unreadable
 created: '2026-12-13'
-description: vidagent.org provides an AI‑powered video automation platform designed for faceless YouTube channels. It offers a remote MCP (Media Control Protocol) server at https://vidagent.org/mcp where developers can initialize sessions via OAuth 2.1 and API keys. The service enables automated season runs using Claude or ChatGPT, targeting video creation, editing, and publishing workflows without human presenters. Documentation and setup guides are available on the site, and the platform aims to simplify content generation for creators seeking scalable, AI‑driven video production.
+description: vidagent.org is a browser-based AI video agent for faceless YouTube explainer channels. From a channel brief it plans a season of episodes, writes outlines, narration scripts and fact-check lists, splits scripts into illustrated, motion and data-card scenes, and renders narrated 1080p episodes with chapters, SRT captions, vertical Shorts cutdowns and thumbnails. Developers and AI assistants (Claude, ChatGPT, Codex, Cursor, VS Code, Windsurf) reach it through a remote Model Context Protocol server at https://vidagent.org/mcp, secured with OAuth sign-in (API keys are not offered), and work is paid for with plan or pack credits.
 image: https://vidagent.org/og.jpg
 layout: provider
-modified: '2026-12-13'
+mcp_servers:
+- description: Remote MCP server at vidagent.org requiring OAuth; 11 tools listed.
+  name: vidagent.org MCP server
+  slug: vidagent-org-mcp-server
+modified: '2026-12-21'
 name: vidagent.org
 nav: Providers
 network: true
-overview: 'vidagent.org is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Video, Automation, and YouTube.
+overview: 'vidagent.org is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Video, Automation, and YouTube.
 
 
   vidagent.org''s developer surface includes support, documentation, pricing, and 9 more developer resources.'
@@ -136,31 +134,32 @@ plans:
 random_paper: 23
 score:
   band: emerging
-  composite: 18.5
+  composite: 20.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: -0.15
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 14.1
       weight: 0.15
-    base: 18.56
+    base: 20.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.5
+    uncapped: 20.37
   coverage:
     artifact_dirs: 9
-    catalog_earned: 39.0
+    catalog_earned: 49.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 76.0
+    catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.9
   facets:
     access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 14.0
-    discoverability: 55.4
+    discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -168,16 +167,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 18.5
   provenance:
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 14.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

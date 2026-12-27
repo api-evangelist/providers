@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: OpenAI-style Chat/Research API. POST /responses with a surf-2.0 or surf-2.0-instant model and a natural-language crypto question; returns synthesized answers with inline citations drawn from live mark
@@ -399,8 +401,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 14.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -419,10 +421,13 @@ skill_count: 3
 skills:
 - name: Build a market snapshot for an asset
   slug: surf-market-snapshot
+  url: https://artifacts.apis.io/surf/skills/surf-market-snapshot.md
 - name: Query on-chain data with SQL
   slug: surf-onchain-sql
+  url: https://artifacts.apis.io/surf/skills/surf-onchain-sql.md
 - name: Analyze a crypto wallet
   slug: surf-wallet-intelligence
+  url: https://artifacts.apis.io/surf/skills/surf-wallet-intelligence.md
 slug: surf
 tags:
 - Company

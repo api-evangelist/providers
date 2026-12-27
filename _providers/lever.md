@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 64
   human_in_the_loop: 0
@@ -730,8 +732,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 53.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -758,16 +760,22 @@ skill_count: 6
 skills:
 - name: lever-create-opportunity
   slug: lever-create-opportunity
+  url: https://artifacts.apis.io/lever/skills/lever-create-opportunity.md
 - name: lever-interview-feedback
   slug: lever-interview-feedback
+  url: https://artifacts.apis.io/lever/skills/lever-interview-feedback.md
 - name: lever-list-opportunities
   slug: lever-list-opportunities
+  url: https://artifacts.apis.io/lever/skills/lever-list-opportunities.md
 - name: lever-postings-and-applications
   slug: lever-postings-and-applications
+  url: https://artifacts.apis.io/lever/skills/lever-postings-and-applications.md
 - name: lever-requisitions
   slug: lever-requisitions
+  url: https://artifacts.apis.io/lever/skills/lever-requisitions.md
 - name: lever-webhooks
   slug: lever-webhooks
+  url: https://artifacts.apis.io/lever/skills/lever-webhooks.md
 slug: lever
 tags:
 - Human Resources

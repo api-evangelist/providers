@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -63,26 +65,111 @@ apis:
   baseurl_source: declared
   description: Query practice data using FHIR resources.
   name: Best Practice Software FHIR API
+  phrasing_intents:
+  - id: getFhirQuery
+    intent: Search FHIR resources via GET
+    question: How do I search a desktop site's FHIR resources with a long query string?
+  - id: postFhirSearch
+    intent: Search FHIR resources with a POST body
+    question: Is there a POST endpoint for FHIR searches that keeps PII out of the URL?
+  - id: getIntegratorSitesBySiteIdFhirR4ByFhirParameters
+    intent: Search FHIR resources via GET (integrator)
+    question: Can I search FHIR resources on an integrator site with a GET request?
+  - id: postIntegratorSitesBySiteIdFhirR4ByResourceSearch
+    intent: Search FHIR resources with a POST body (integrator)
+    question: Is there a POST FHIR search for integrator sites?
+  phrasing_ops: 4
   slug: best-practice-fhir-api
 - baseURL: https://api.haloconnect.io
   baseurl_source: declared
   description: The Registered Queries API from Best Practice Software — 6 operation(s) for registered queries.
   name: Best Practice Software Registered Queries API
+  phrasing_intents:
+  - id: createRegisteredQuery
+    intent: Create a registered query
+    question: How do I schedule a command to run on a desktop site at a set frequency?
+  - id: getRegisteredQueries
+    intent: List a site's registered queries
+    question: Which queries are queued and active on a desktop site?
+  - id: getRegisteredQuery
+    intent: Get a registered query
+    question: What frequency and duration does a registered query run at?
+  - id: cancelRegisteredQuery
+    intent: Cancel a registered query
+    question: How do I stop a registered query that's still queued?
+  - id: getRegisteredQueryResult
+    intent: Get a registered query's results
+    question: Where do I fetch the output of a registered query that already ran?
+  - id: postIntegratorSitesBySiteIdQueriesRegistered
+    intent: Create a registered query (integrator)
+    question: How do I schedule a command to run on a site from the integrator API?
+  - id: getIntegratorSitesBySiteIdQueriesRegistered
+    intent: List a site's registered queries (integrator)
+    question: Which queries are queued and active on a site from the integrator perspective?
+  - id: getIntegratorSitesBySiteIdQueriesRegisteredByQueryId
+    intent: Get a registered query (integrator)
+    question: What frequency and duration does a registered query run at from the integrator API?
+  phrasing_ops: 10
   slug: best-practice-registered-queries-api
 - baseURL: https://api.haloconnect.io
   baseurl_source: declared
   description: Endpoints for practice onboarding and site metadata.
   name: Best Practice Software Sites API
+  phrasing_intents:
+  - id: Integrator_PairSite
+    intent: Pair an integrator with a site
+    question: How do I connect my integrator to a practice management site?
+  - id: pairSite
+    intent: Pair with a site (legacy)
+    question: Is the older pairSite endpoint still supported?
+  - id: getSites
+    intent: Find sites by PMS ID
+    question: How do I get Halo GUIDs for sites matching a PMS ID?
+  - id: getSite
+    intent: Check a site's status
+    question: Is a site paired and ready for API access?
+  phrasing_ops: 4
   slug: best-practice-sites-api
 - baseURL: https://api.haloconnect.io
   baseurl_source: declared
   description: Send SQL queries to practices as immediate, async or registered queries. **Immediate queries** are small, time-sensitive queries that return a result in seconds. Response size is limited to 8MB. **Asy
   name: Best Practice Software SQL Passthrough API
+  phrasing_intents:
+  - id: createImmediateQuery
+    intent: Run a SQL query and return results right away
+    question: How do I run a SQL query on a site and get the results back immediately?
+  - id: createAsyncQuery
+    intent: Queue a SQL query to run later
+    question: Can I queue a long-running SQL query and check on it later?
+  - id: getQuery
+    intent: Check the status of a SQL query
+    question: Has my queued SQL query finished yet?
+  - id: getResultPage
+    intent: Get one page of results from an async query
+    question: How do I fetch the next page of results from a long SQL query?
+  - id: postIntegratorSitesBySiteIdQueriesImmediate
+    intent: Run a SQL query through the integrator API
+    question: Can an integrator run a SQL query on a site and get results back right away?
+  - id: postIntegratorSitesBySiteIdQueriesAsync
+    intent: Queue a SQL query through the integrator API
+    question: Can an integrator queue a SQL query for a site to run later?
+  - id: getIntegratorSitesBySiteIdQueriesByQueryId
+    intent: Check an integrator query's status
+    question: Has the integrator-run SQL query finished?
+  - id: getQueryStatusBatch
+    intent: Check status of several queries at once
+    question: Can I check the status of many queries in one integrator request?
+  phrasing_ops: 10
   slug: best-practice-sql-passthrough-api
 - baseURL: https://api.haloconnect.io
   baseurl_source: declared
   description: Obtain authorization tokens for desktop applications to authenticate API requests.
   name: Best Practice Software Tokens API
+  phrasing_intents:
+  - id: obtainToken
+    intent: Get an authorization token for a desktop app
+    question: How do I get an authorization token for a desktop application?
+  phrasing_ops: 1
   slug: best-practice-tokens-api
 artifact_total: 15
 asyncapis:
@@ -314,7 +401,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 0.0
   facets:
     access_clarity: 31.9
     contract_governance: 31.8
@@ -329,7 +416,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 51.7
+  previous_composite: 51.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -346,8 +433,8 @@ score:
     regime: Health
     regime_id: health
     score: 16.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -366,10 +453,13 @@ skill_count: 3
 skills:
 - name: Run an async SQL Passthrough query and page results
   slug: best-practice-async-sql-query
+  url: https://artifacts.apis.io/best-practice/skills/best-practice-async-sql-query.md
 - name: FHIR patient lookup and summary (Bp Premier)
   slug: best-practice-fhir-patient-lookup
+  url: https://artifacts.apis.io/best-practice/skills/best-practice-fhir-patient-lookup.md
 - name: Register a recurring query and receive webhook notifications
   slug: best-practice-registered-query-webhook
+  url: https://artifacts.apis.io/best-practice/skills/best-practice-registered-query-webhook.md
 slug: best-practice
 tags:
 - Healthcare

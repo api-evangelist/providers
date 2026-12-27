@@ -24,7 +24,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     cli: half
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: true
@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 65.1
-  scored_at: '2026-12-20'
+  score: 66.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 111
   human_in_the_loop: 3
@@ -1701,7 +1703,7 @@ score:
     catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 45.5
@@ -1709,7 +1711,7 @@ score:
     developer_ergonomics: 96.5
     discoverability: 71.7
     operational_transparency: 52.4
-  previous_composite: 69.6
+  previous_composite: 69.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1734,8 +1736,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 11.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1754,10 +1756,13 @@ skill_count: 3
 skills:
 - name: knock-app-fetch-messages
   slug: knock-app-fetch-messages
+  url: https://artifacts.apis.io/knock-app/skills/knock-app-fetch-messages.md
 - name: knock-app-manage-audience-members
   slug: knock-app-manage-audience-members
+  url: https://artifacts.apis.io/knock-app/skills/knock-app-manage-audience-members.md
 - name: knock-app-set-and-get-object
   slug: knock-app-set-and-get-object
+  url: https://artifacts.apis.io/knock-app/skills/knock-app-set-and-get-object.md
 slug: knock-app
 tags:
 - Notification

@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 54.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://api.use2.usertesting.com
@@ -484,8 +486,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -513,10 +515,13 @@ skill_count: 3
 skills:
 - name: Download session videos, transcripts, and clips
   slug: usertesting-download-session-media
+  url: https://artifacts.apis.io/usertesting/skills/usertesting-download-session-media.md
 - name: Pull all session results for a test
   slug: usertesting-pull-test-session-results
+  url: https://artifacts.apis.io/usertesting/skills/usertesting-pull-test-session-results.md
 - name: Track QXscore and export highlight reels
   slug: usertesting-qxscore-and-highlight-reels
+  url: https://artifacts.apis.io/usertesting/skills/usertesting-qxscore-and-highlight-reels.md
 slug: usertesting
 tags:
 - Company

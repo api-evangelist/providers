@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -68,22 +70,54 @@ apis:
   baseurl_source: declared
   description: List, retrieve, import and download meetings
   name: tl;dv Meetings API
+  phrasing_intents:
+  - id: getMeetings
+    intent: List meetings
+    question: Which meetings have been recorded for my account?
+  - id: importMeeting
+    intent: Import a meeting recording
+    question: How do I import a Zoom recording so it gets transcribed?
+  - id: getMeeting
+    intent: Retrieve a meeting
+    question: What are the details of one meeting?
+  - id: downloadRecording
+    intent: Download a meeting recording
+    question: How do I download the recording of a meeting?
+  phrasing_ops: 4
   slug: tl-dv-meetings-api
 - baseURL: https://pasta.tldv.io
   baseurl_source: declared
   description: Retrieve AI-generated meeting notes
   name: tl;dv Notes API
+  phrasing_intents:
+  - id: getNotes
+    intent: Get the AI notes for a meeting
+    question: Can I pull the AI-generated notes for a meeting?
+  - id: getHighlights
+    intent: Get the highlights of a meeting
+    question: What were the key highlights of a meeting?
+  phrasing_ops: 2
   slug: tl-dv-notes-api
 - baseURL: https://pasta.tldv.io
   baseurl_source: declared
   conformant_ops: 0
   description: Service health
   name: tl;dv System API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check the API service health
+    question: Is the tl;dv API up and responding?
+  phrasing_ops: 1
   slug: tl-dv-system-api
 - baseURL: https://pasta.tldv.io
   baseurl_source: declared
   description: Retrieve meeting transcripts
   name: tl;dv Transcripts API
+  phrasing_intents:
+  - id: getTranscript
+    intent: Get a meeting's transcript
+    question: Can I pull the full transcript of a recorded meeting?
+  phrasing_ops: 1
   slug: tl-dv-transcripts-api
 artifact_total: 22
 asyncapis:
@@ -351,7 +385,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 18.2
@@ -359,7 +393,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 21.4
-  previous_composite: 51.7
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -376,8 +410,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -400,8 +434,10 @@ skill_count: 2
 skills:
 - name: Import a recording into tl;dv and retrieve results
   slug: tl-dv-import-and-retrieve
+  url: https://artifacts.apis.io/tl-dv/skills/tl-dv-import-and-retrieve.md
 - name: Pull meeting intelligence from tl;dv
   slug: tl-dv-pull-meeting-intelligence
+  url: https://artifacts.apis.io/tl-dv/skills/tl-dv-pull-meeting-intelligence.md
 slug: tl-dv
 tags:
 - Company

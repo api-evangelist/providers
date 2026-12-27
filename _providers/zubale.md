@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -25,7 +25,7 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: documented
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
@@ -39,16 +39,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-12-20'
+  score: 29.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -130,9 +132,101 @@ collections:
   slug: open-zubale-webhook-payload-structure-for-order-notification-api
 common:
 - group: other
+  href: https://artifacts.apis.io/zubale/vendors/zubale-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/zubale-vendors.yml
+- group: design
+  href: https://artifacts.apis.io/zubale/rules/zubale-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/zubale-rules.yml
+- group: design
+  href: https://artifacts.apis.io/zubale/vocabulary/zubale-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/zubale-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/zubale/asyncapi/zubale-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/zubale-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/zubale/data-model/zubale-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/zubale-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/zubale/conventions/zubale-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/zubale-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/zubale/sandbox/zubale-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/zubale-sandbox.yml
+- group: auth
+  href: https://artifacts.apis.io/zubale/security/zubale-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/zubale-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/zubale/lifecycle/zubale-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/zubale-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/zubale/errors/zubale-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/zubale-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/zubale/conformance/zubale-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/zubale-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/zubale/hosts/zubale-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/zubale-hosts.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.zubale.com/terminos-y-condiciones/
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.zubale.com/help/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.zubale.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.zubale.com/category/security/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.zubale.com/privacidad/
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.zubale.com/blog/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.zubale.com/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Zubale
+- group: other
   href: https://artifacts.apis.io/zubale/capabilities/zubale-capability-edges.yml
   title: Zubale Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/zubale-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/zubale/mcp/zubale-mcp.yml
@@ -160,11 +254,6 @@ common:
   type: AgenticAccess
   url: agentic-access/zubale-agentic-access.yml
 - group: auth
-  href: https://artifacts.apis.io/zubale/scopes/zubale-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/zubale-scopes.yml
-- group: auth
   href: https://artifacts.apis.io/zubale/authentication/zubale-authentication.yml
   title: ''
   type: Authentication
@@ -172,22 +261,22 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://zubale.com
+  url: https://www.zubale.com
 created: '2026-07-17'
-description: 'Zubale is a company surfaced as a portfolio company of felicis, qed-investors and added to the API Evangelist network as a stub for enrichment. Sector: ecommerce. This profile is a lead awaiting the enrichment pipeline.'
+description: Zubale is a Latin American e‑commerce solutions ecosystem founded in 2018 by Harvard MBA alumni. It offers a suite of tools that empower retailers to increase sales, improve customer experience, and scale across markets such as Mexico, Brazil, Chile, Colombia, Costa Rica and Peru. The platform integrates specialized technology for product catalog, order management, delivery, live tracking and analytics, supporting thousands of merchants across the region.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/zubale.png
 layout: provider
 modified: '2026-09-16'
 name: Zubale
 nav: Providers
 network: true
-overview: 'Zubale publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including API Documentation for External Notification Handler API, Cancel tasks API, Delivery API, and 5 more. Tagged areas include Company and E-Commerce.
+overview: 'Zubale publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including API Documentation for External Notification Handler API, Cancel tasks API, Delivery API, and 5 more. Tagged areas include Company, E-Commerce, Retail, Latin America, and Software-as-a-Service.
 
 
   The Zubale catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Zubale''s developer surface includes authentication and 8 more developer resources.'
+  Zubale''s developer surface includes sandbox, support, engineering blog, documentation, authentication, and 23 more developer resources.'
 random_paper: 3
 rules:
 - authorship: generated
@@ -208,15 +297,15 @@ scopes:
   slug: zubale-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 12.7
+  band: thin
+  composite: 30.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.99
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 21.7
+      score: 44.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -224,25 +313,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 12.45
+    base: 26.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.73
+    uncapped: 30.26
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 26.5
+    artifact_dirs: 32
+    catalog_earned: 32.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 88.5
+    catalog_gap: 82.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 17.6
   facets:
-    access_clarity: 6.4
-    contract_governance: 18.2
+    access_clarity: 23.4
+    contract_governance: 22.0
     contract_quality: 8.1
-    developer_ergonomics: 11.6
-    discoverability: 46.4
-    operational_transparency: 0.0
-  previous_composite: 12.6
+    developer_ergonomics: 34.9
+    discoverability: 55.4
+    operational_transparency: 35.7
+  previous_composite: 12.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -257,10 +346,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 44.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -273,7 +362,7 @@ security:
 - kind: domain-security
   name: Zubale Domain Security
   slug: zubale-domain-security
-  summary_line: TLSv1.2 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Zubale Vulnerability Disclosure
   slug: zubale-vulnerability-disclosure
@@ -281,10 +370,13 @@ security:
 - kind: trust-center
   name: Zubale Trust Center
   slug: zubale-trust-center
-  summary_line: ISO 27001, SOC 3, CAIQ
+  summary_line: trust center published
 slug: zubale
 tags:
 - Company
 - E-Commerce
-website: https://zubale.com
+- Retail
+- Latin America
+- Software-as-a-Service
+website: https://www.zubale.com
 ---

@@ -4,7 +4,7 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Paid (free trial) · Self-serve signup
+  label: Paid · Self-serve signup
   onboarding: self-serve
   pricing: paid
   public: false
@@ -13,17 +13,19 @@ access_model:
   - authentication
   - rate-limits
   - security
-  trial: true
-  try_now: true
+  - sandbox
+  trial: false
+  try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    cli: half
+    auth_clarity: negotiable
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,7 +36,7 @@ agent_readiness:
     idempotency: false
     markdown_negotiation: na
     mcp_registry_listing: na
-    mcp_server: documented
+    mcp_server: false
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
@@ -42,17 +44,19 @@ agent_readiness:
     operation_distinctiveness: mostly
     oss_agent_tooling: true
     oss_license_coverage: most
-    pagination_ratio: false
+    pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-12-20'
+  score: 39.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 122
   human_in_the_loop: 6
@@ -60,7 +64,7 @@ agentic_access:
   operation_count: 268
   slug: wso2-agentic-access
   summary_line: 268 operations · 122 acting · 6 human-in-the-loop
-api_count: 7
+api_count: 9
 apis:
 - baseURL: https://apis.wso2.com
   baseurl_source: declared
@@ -204,22 +208,6 @@ apis:
   slug: wso2-api-chat-api
 - baseURL: https://apis.wso2.com
   baseurl_source: declared
-  description: The API Documents API from WSO2 — 3 operation(s) for api documents.
-  name: WSO2 API Documents API
-  phrasing_intents:
-  - id: getApisByApiIdDocuments
-    intent: List documents of an API
-    question: What documentation is attached to my API?
-  - id: getApisByApiIdDocumentsByDocumentId
-    intent: Get a document's metadata on an API
-    question: Can I see the metadata of a single API document?
-  - id: getApisByApiIdDocumentsByDocumentIdContent
-    intent: Get an API document's content
-    question: Can I read the actual text or file behind an API document?
-  phrasing_ops: 3
-  slug: wso2-api-documents-api
-- baseURL: https://apis.wso2.com
-  baseurl_source: declared
   description: The API Monetization API from WSO2 — 1 operation(s) for api monetization.
   name: WSO2 API Monetization API
   phrasing_intents:
@@ -238,37 +226,6 @@ apis:
     question: How do I transfer an API to a different provider user?
   phrasing_ops: 1
   slug: wso2-api-provider-change-api
-- baseURL: https://apis.wso2.com
-  baseurl_source: declared
-  description: The APIs API from WSO2 — 9 operation(s) for apis.
-  name: WSO2 APIs API
-  phrasing_intents:
-  - id: getAllAPIs
-    intent: Search APIs in the admin portal
-    question: Which APIs exist across the admin portal?
-  - id: getApisByApiId
-    intent: Get full details of an API
-    question: What's the full configuration of one of my APIs, including endpoints and policies?
-  - id: getApisByApiIdSwagger
-    intent: Get an API's OpenAPI definition
-    question: How do I download the Swagger or OpenAPI definition of one of my APIs?
-  - id: getApisByApiIdAsyncApiSpecification
-    intent: Get an API's AsyncAPI definition
-    question: Where can I download the AsyncAPI specification of an event-driven API?
-  - id: getApisByApiIdGraphqlSchema
-    intent: Get a GraphQL API's schema
-    question: How do I download the SDL schema of a GraphQL API?
-  - id: getWSDLOfAPI
-    intent: Get an API's WSDL definition
-    question: How do I download the WSDL for a SOAP API?
-  - id: getApisByApiIdThumbnail
-    intent: Download an API's thumbnail
-    question: How do I download the thumbnail image shown for an API?
-  - id: getApisByApiIdSubscriptionPolicies
-    intent: Get an API's subscription throttling tiers
-    question: Which subscription throttling tiers are attached to my API?
-  phrasing_ops: 9
-  slug: wso2-apis-api
 - baseURL: https://apis.wso2.com
   baseurl_source: declared
   description: The Application API from WSO2 — 2 operation(s) for application.
@@ -381,31 +338,6 @@ apis:
     question: Can I generate a token from one specific key manager mapping?
   phrasing_ops: 2
   slug: wso2-application-tokens-api
-- baseURL: https://apis.wso2.com
-  baseurl_source: declared
-  description: The Applications API from WSO2 — 3 operation(s) for applications.
-  name: WSO2 Applications API
-  phrasing_intents:
-  - id: getApplicationsByApplicationId
-    intent: Get an application's details
-    question: What are the settings of one of my applications?
-  - id: deleteApplicationsByApplicationId
-    intent: Delete an application
-    question: Can I delete an application I no longer use?
-  - id: putApplicationsByApplicationId
-    intent: Update an application
-    question: Can I rename one of my applications or change its tier?
-  - id: getApplications
-    intent: List or search my applications
-    question: Which applications do I have in the developer portal?
-  - id: postApplications
-    intent: Create a new application
-    question: How do I create a new application to subscribe to APIs?
-  - id: postApplicationsByApplicationIdResetThrottlePolicy
-    intent: Reset an app's throttle for a user
-    question: Can I reset the application-level throttle counter for a specific user?
-  phrasing_ops: 6
-  slug: wso2-applications-api
 - baseURL: https://apis.wso2.com
   baseurl_source: declared
   description: for accessing artifact compliance.
@@ -687,25 +619,6 @@ apis:
   slug: wso2-graphql-policies-api
 - baseURL: https://apis.wso2.com
   baseurl_source: declared
-  description: The Import Export API from WSO2 — 4 operation(s) for import export.
-  name: WSO2 Import Export API
-  phrasing_intents:
-  - id: exportThrottlingPolicy
-    intent: Export a throttling policy
-    question: How do I export a throttling policy to move it to another environment?
-  - id: importThrottlingPolicy
-    intent: Import a throttling policy
-    question: How do I import a throttling policy from a JSON file?
-  - id: getApplicationsExport
-    intent: Export an application as a zip
-    question: Can I export an application and its details to a zip file?
-  - id: postApplicationsImport
-    intent: Import an application from a file
-    question: Can I import an application archive and keep its original owner?
-  phrasing_ops: 4
-  slug: wso2-import-export-api
-- baseURL: https://apis.wso2.com
-  baseurl_source: declared
   description: The Key Manager (Collection) API from WSO2 — 2 operation(s) for key manager (collection).
   name: WSO2 Key Manager (Collection) API
   phrasing_intents:
@@ -874,28 +787,6 @@ apis:
     question: How do I make an uploaded theme live on the developer portal?
   phrasing_ops: 5
   slug: wso2-org-themes-api
-- baseURL: https://apis.wso2.com
-  baseurl_source: declared
-  description: The Organizations API from WSO2 — 2 operation(s) for organizations.
-  name: WSO2 Organizations API
-  phrasing_intents:
-  - id: getOrganizations
-    intent: List organizations
-    question: Which organizations are registered?
-  - id: postOrganizations
-    intent: Add an organization
-    question: Can I register a new organization linked to an external ID?
-  - id: getOrganizationsByOrganizationId
-    intent: Get an organization
-    question: What details are stored for one organization?
-  - id: putOrganizationsByOrganizationId
-    intent: Update an organization
-    question: Can I rename an existing organization?
-  - id: deleteOrganizationsByOrganizationId
-    intent: Delete an organization
-    question: Can I delete an organization?
-  phrasing_ops: 5
-  slug: wso2-organizations-api
 - baseURL: https://apis.wso2.com
   baseurl_source: declared
   description: The Platform Gateways API from WSO2 — 3 operation(s) for platform gateways.
@@ -1099,19 +990,6 @@ apis:
   slug: wso2-services-api
 - baseURL: https://apis.wso2.com
   baseurl_source: declared
-  description: The Settings API from WSO2 — 2 operation(s) for settings.
-  name: WSO2 Settings API
-  phrasing_intents:
-  - id: getSettings
-    intent: Get publisher settings
-    question: What settings is the publisher portal running with?
-  - id: getSettingsApplicationAttributes
-    intent: List configured application attributes
-    question: Which custom attributes can an application have in the developer portal?
-  phrasing_ops: 2
-  slug: wso2-settings-api
-- baseURL: https://apis.wso2.com
-  baseurl_source: declared
   description: The Subscription Policy (Collection) API from WSO2 — 1 operation(s) for subscription policy (collection).
   name: WSO2 Subscription Policy (Collection) API
   phrasing_intents:
@@ -1139,34 +1017,6 @@ apis:
     question: Can I delete a subscription tier?
   phrasing_ops: 3
   slug: wso2-subscription-policy-individual-api
-- baseURL: https://apis.wso2.com
-  baseurl_source: declared
-  description: The Subscriptions API from WSO2 — 4 operation(s) for subscriptions.
-  name: WSO2 Subscriptions API
-  phrasing_intents:
-  - id: getSubscriptions
-    intent: List subscriptions to my APIs
-    question: Which applications have subscribed to my APIs?
-  - id: postSubscriptions
-    intent: Subscribe an application to an API
-    question: Can I subscribe one of my applications to an API from the developer portal?
-  - id: postSubscriptionsMultiple
-    intent: Subscribe to several APIs at once
-    question: Is there a way to create many API subscriptions in a single request?
-  - id: getAdditionalInfoOfAPISubscriptions
-    intent: Get extra info on an API's subscriptions
-    question: What additional information is attached to the subscriptions on an API?
-  - id: getSubscriptionsBySubscriptionId
-    intent: Get one subscription's details
-    question: What tier and status does one particular subscription have?
-  - id: putSubscriptionsBySubscriptionId
-    intent: Change an existing subscription
-    question: Can I move an existing subscription to a different throttling tier?
-  - id: deleteSubscriptionsBySubscriptionId
-    intent: Unsubscribe from an API
-    question: How do I unsubscribe my application from an API?
-  phrasing_ops: 7
-  slug: wso2-subscriptions-api
 - baseURL: https://apis.wso2.com
   baseurl_source: declared
   description: The System Scopes API from WSO2 — 3 operation(s) for system scopes.
@@ -1253,22 +1103,6 @@ apis:
   slug: wso2-tenant-theme-api
 - baseURL: https://apis.wso2.com
   baseurl_source: declared
-  description: The Tenants API from WSO2 — 3 operation(s) for tenants.
-  name: WSO2 Tenants API
-  phrasing_intents:
-  - id: getTenantInfoByUsername
-    intent: Look up a user's tenant
-    question: Which tenant does a given user belong to?
-  - id: getCustomUrlInfoByTenantDomain
-    intent: Get custom URL info for a tenant domain
-    question: What custom URLs are configured for a tenant domain?
-  - id: getTenants
-    intent: List tenants by state
-    question: Which tenants are currently active?
-  phrasing_ops: 3
-  slug: wso2-tenants-api
-- baseURL: https://apis.wso2.com
-  baseurl_source: declared
   description: The Throttling Policies API from WSO2 — 2 operation(s) for throttling policies.
   name: WSO2 Throttling Policies API
   phrasing_intents:
@@ -1310,32 +1144,6 @@ apis:
     question: How do I take an API off the gateway?
   phrasing_ops: 1
   slug: wso2-undeploy-api-api
-- baseURL: https://apis.wso2.com
-  baseurl_source: declared
-  description: The Unified Search API from WSO2 — 2 operation(s) for unified search.
-  name: WSO2 Unified Search API
-  phrasing_intents:
-  - id: throttlingPolicySearch
-    intent: Search throttling policies
-    question: How do I find a throttling policy by name?
-  - id: getSearch
-    intent: Search APIs and their documents by content
-    question: Can I search across both APIs and their documentation content at once?
-  phrasing_ops: 2
-  slug: wso2-unified-search-api
-- baseURL: https://apis.wso2.com
-  baseurl_source: declared
-  description: The Users API from WSO2 — 2 operation(s) for users.
-  name: WSO2 Users API
-  phrasing_intents:
-  - id: organizationInformation
-    intent: Get my organization information
-    question: Which organization does my logged-in account belong to?
-  - id: changeUserPassword
-    intent: Change my password
-    question: How do I change my password while logged in?
-  phrasing_ops: 2
-  slug: wso2-users-api
 - baseURL: https://apis.wso2.com
   baseurl_source: declared
   description: The Webhooks API from WSO2 — 1 operation(s) for webhooks.
@@ -1402,18 +1210,252 @@ apis:
   slug: wso2-api-keys-api
 - baseURL: https://apis.wso2.com
   baseurl_source: declared
-  description: The Endpoints API from WSO2 — 1 operation(s) for endpoints.
-  name: WSO2 Endpoints API
+  description: The LLM Providers API from WSO2 — 1 operation(s) for llm providers.
+  name: WSO2 LLM Providers API
+  phrasing_intents:
+  - id: createLLMProvider
+    intent: Add an LLM provider
+    question: How do I register a new LLM provider?
+  - id: listLLMProviders
+    intent: List LLM providers
+    question: Which LLM providers are configured in API Manager?
+  phrasing_ops: 2
+  slug: wso2-llm-providers-api
+- baseURL: https://api.platform.com/api/v0.9
+  baseurl_source: declared
+  description: Transient A2A Agent Card retrieval for authoring and display. Nothing is persisted.
+  name: Choreo Labs (formerly WSO2) Agent Cards API
+  slug: wso2-agent-cards-api
+- baseURL: https://api.platform.com/api/v0.9
+  baseurl_source: declared
+  description: Agent proxy management operations
+  name: Choreo Labs (formerly WSO2) Agent Proxies API
+  slug: wso2-agent-proxies-api
+- baseURL: https://api.platform.com/api/v0.9
+  baseurl_source: declared
+  description: Agent proxy deployment operations
+  name: Choreo Labs (formerly WSO2) Agent Proxy Deployments API
+  slug: wso2-agent-proxy-deployments-api
+- baseURL: https://api.platform.com/api/v0.9
+  baseurl_source: declared
+  description: API Portal registration and management
+  name: Choreo Labs (formerly WSO2) API Portals API
+  slug: wso2-api-portals-api
+- baseURL: https://api.platform.com/api/v0.9
+  baseurl_source: declared
+  description: Publishing, unpublishing and deprecating an API on an API Portal, and the per-portal draft and live listing that feed those actions
+  name: Choreo Labs (formerly WSO2) API Publications API
+  slug: wso2-api-publications-api
+- baseURL: https://api.platform.com/api/v0.9
+  baseurl_source: declared
+  description: The API Thumbnail API from Choreo Labs (formerly WSO2), for api thumbnail.
+  name: Choreo Labs (formerly WSO2) API Thumbnail API
+  slug: wso2-api-thumbnail-api
+- baseURL: https://api.platform.com/api/v0.9
+  baseurl_source: declared
+  description: Deployment operations for various artifact types
+  name: Choreo Labs (formerly WSO2) Deployments API
+  slug: wso2-deployments-api
+- baseURL: https://api.platform.com/api/v0.9
+  baseurl_source: declared
+  description: Custom gateway policy management operations
+  name: Choreo Labs (formerly WSO2) Gateway Policies API
+  slug: wso2-gateway-policies-api
+- baseURL: https://api.platform.com/api/v0.9
+  baseurl_source: declared
+  description: Gateway token rotation and revocation operations
+  name: Choreo Labs (formerly WSO2) Gateway Tokens API
+  slug: wso2-gateway-tokens-api
+- baseURL: https://api.platform.com/api/v0.9
+  baseurl_source: declared
+  description: Gateway registration and management operations
+  name: Choreo Labs (formerly WSO2) Gateways API
+  slug: wso2-gateways-api
+- baseURL: https://api.platform.com/api/v0.9
+  baseurl_source: declared
+  description: GraphQL API deployment artifact management and lifecycle operations
+  name: Choreo Labs (formerly WSO2) GraphQL API Deployments API
+  slug: wso2-graphql-api-deployments-api
+- baseURL: https://api.platform.com/api/v0.9
+  baseurl_source: declared
+  description: GraphQL API management operations
+  name: Choreo Labs (formerly WSO2) GraphQL APIs API
+  slug: wso2-graphql-apis-api
+- baseURL: https://api.platform.com/api/v0.9
+  baseurl_source: declared
+  description: LLM provider deployment operations
+  name: Choreo Labs (formerly WSO2) LLM Provider Deployments API
+  slug: wso2-llm-provider-deployments-api
+- baseURL: https://api.platform.com/api/v0.9
+  baseurl_source: declared
+  description: LLM provider template management operations
+  name: Choreo Labs (formerly WSO2) LLM Provider Templates API
+  slug: wso2-llm-provider-templates-api
+- baseURL: https://api.platform.com/api/v0.9
+  baseurl_source: declared
+  description: LLM proxy management operations
+  name: Choreo Labs (formerly WSO2) LLM Proxies API
+  slug: wso2-llm-proxies-api
+- baseURL: https://api.platform.com/api/v0.9
+  baseurl_source: declared
+  description: LLM proxy deployment operations
+  name: Choreo Labs (formerly WSO2) LLM Proxy Deployments API
+  slug: wso2-llm-proxy-deployments-api
+- baseURL: https://api.platform.com/api/v0.9
+  baseurl_source: declared
+  description: MCP proxy management operations
+  name: Choreo Labs (formerly WSO2) MCP Proxies API
+  slug: wso2-mcp-proxies-api
+- baseURL: https://api.platform.com/api/v0.9
+  baseurl_source: declared
+  description: MCP proxy deployment operations
+  name: Choreo Labs (formerly WSO2) MCP Proxy Deployments API
+  slug: wso2-mcp-proxy-deployments-api
+- baseURL: https://api.platform.com/api/v0.9
+  baseurl_source: declared
+  description: What paid subscription plans charge for. Kept here and sent to an API Portal with the plans published there, as subscription plans are.
+  name: Choreo Labs (formerly WSO2) Meters API
+  slug: wso2-meters-api
+- baseURL: https://api.platform.com/api/v0.9
+  baseurl_source: declared
+  description: Project management operations
+  name: Choreo Labs (formerly WSO2) Projects API
+  slug: wso2-projects-api
+- baseURL: https://api.platform.com/api/v0.9
+  baseurl_source: declared
+  description: API deployment artifact management and lifecycle operations
+  name: Choreo Labs (formerly WSO2) REST API Deployments API
+  slug: wso2-rest-api-deployments-api
+- baseURL: https://api.platform.com/api/v0.9
+  baseurl_source: declared
+  description: API management operations
+  name: Choreo Labs (formerly WSO2) REST APIs API
+  slug: wso2-rest-apis-api
+- baseURL: https://api.platform.com/api/v0.9
+  baseurl_source: declared
+  description: Encrypted secret management — create, rotate, and delete organization-scoped secrets referenced via {{ secret "name" }} placeholders
+  name: Choreo Labs (formerly WSO2) Secrets API
+  slug: wso2-secrets-api
+- baseURL: https://api.platform.com/api/v0.9
+  baseurl_source: declared
+  description: Non-human identities that exchange OAuth2 client credentials for a short-lived platform token
+  name: Choreo Labs (formerly WSO2) Service Accounts API
+  slug: wso2-service-accounts-api
+- baseURL: https://api.platform.com/api/v0.9
+  baseurl_source: declared
+  description: Subscription plan management operations — rate-limit tiers that subscriptions are created against
+  name: Choreo Labs (formerly WSO2) Subscription Plans API
+  slug: wso2-subscriptionplans-api
+- baseURL: https://api.platform.com/api/v0.9
+  baseurl_source: declared
+  description: The Webhook Secrets API from Choreo Labs (formerly WSO2), for webhook secrets.
+  name: Choreo Labs (formerly WSO2) Webhook Secrets API
+  slug: wso2-webhook-secrets-api
+- baseURL: https://apis.wso2.com/api/am/devportal/v3
+  baseurl_source: declared
+  description: User-authored documents (how-to, support/public forum, other) attached to any API artifact
+  name: Choreo Labs (formerly WSO2) API Documents API
+  phrasing_intents:
+  - id: getApisByApiIdDocuments
+    intent: List documents of an API
+    question: What documentation is attached to my API?
+  - id: getApisByApiIdDocumentsByDocumentId
+    intent: Get a document's metadata on an API
+    question: Can I see the metadata of a single API document?
+  - id: getApisByApiIdDocumentsByDocumentIdContent
+    intent: Get an API document's content
+    question: Can I read the actual text or file behind an API document?
+  phrasing_ops: 3
+  slug: wso2-api-documents-api
+- baseURL: https://apis.wso2.com/api/am/admin/v4
+  baseurl_source: declared
+  description: The APIs API from Choreo Labs (formerly WSO2), for apis.
+  name: Choreo Labs (formerly WSO2) APIs API
+  phrasing_intents:
+  - id: getAllAPIs
+    intent: Search APIs in the admin portal
+    question: Which APIs exist across the admin portal?
+  - id: getApisByApiId
+    intent: Get full details of an API
+    question: What's the full configuration of one of my APIs, including endpoints and policies?
+  - id: getApisByApiIdSwagger
+    intent: Get an API's OpenAPI definition
+    question: How do I download the Swagger or OpenAPI definition of one of my APIs?
+  - id: getApisByApiIdAsyncApiSpecification
+    intent: Get an API's AsyncAPI definition
+    question: Where can I download the AsyncAPI specification of an event-driven API?
+  - id: getApisByApiIdGraphqlSchema
+    intent: Get a GraphQL API's schema
+    question: How do I download the SDL schema of a GraphQL API?
+  - id: getWSDLOfAPI
+    intent: Get an API's WSDL definition
+    question: How do I download the WSDL for a SOAP API?
+  - id: getApisByApiIdThumbnail
+    intent: Download an API's thumbnail
+    question: How do I download the thumbnail image shown for an API?
+  - id: getApisByApiIdSubscriptionPolicies
+    intent: Get an API's subscription throttling tiers
+    question: Which subscription throttling tiers are attached to my API?
+  phrasing_ops: 9
+  slug: wso2-apis-api
+- baseURL: https://apis.wso2.com/api/am/admin/v4
+  baseurl_source: declared
+  description: The Applications API from Choreo Labs (formerly WSO2), for applications.
+  name: Choreo Labs (formerly WSO2) Applications API
+  phrasing_intents:
+  - id: getApplicationsByApplicationId
+    intent: Get an application's details
+    question: What are the settings of one of my applications?
+  - id: deleteApplicationsByApplicationId
+    intent: Delete an application
+    question: Can I delete an application I no longer use?
+  - id: putApplicationsByApplicationId
+    intent: Update an application
+    question: Can I rename one of my applications or change its tier?
+  - id: getApplications
+    intent: List or search my applications
+    question: Which applications do I have in the developer portal?
+  - id: postApplications
+    intent: Create a new application
+    question: How do I create a new application to subscribe to APIs?
+  - id: postApplicationsByApplicationIdResetThrottlePolicy
+    intent: Reset an app's throttle for a user
+    question: Can I reset the application-level throttle counter for a specific user?
+  phrasing_ops: 6
+  slug: wso2-applications-api
+- baseURL: https://apis.wso2.com/api/am/gateway/v2
+  baseurl_source: declared
+  description: The Endpoints API from Choreo Labs (formerly WSO2), for endpoints.
+  name: Choreo Labs (formerly WSO2) Endpoints API
   phrasing_intents:
   - id: getEndpoints
     intent: Get an API's stored endpoints
     question: Where can I see the endpoints stored for a deployed API?
   phrasing_ops: 1
   slug: wso2-endpoints-api
-- baseURL: https://apis.wso2.com
+- baseURL: https://apis.wso2.com/api/am/admin/v4
   baseurl_source: declared
-  description: The LLM Provider API from WSO2 — 1 operation(s) for llm provider.
-  name: WSO2 LLM Provider API
+  description: The Import Export API from Choreo Labs (formerly WSO2), for import export.
+  name: Choreo Labs (formerly WSO2) Import Export API
+  phrasing_intents:
+  - id: exportThrottlingPolicy
+    intent: Export a throttling policy
+    question: How do I export a throttling policy to move it to another environment?
+  - id: importThrottlingPolicy
+    intent: Import a throttling policy
+    question: How do I import a throttling policy from a JSON file?
+  - id: getApplicationsExport
+    intent: Export an application as a zip
+    question: Can I export an application and its details to a zip file?
+  - id: postApplicationsImport
+    intent: Import an application from a file
+    question: Can I import an application archive and keep its original owner?
+  phrasing_ops: 4
+  slug: wso2-import-export-api
+- baseURL: https://apis.wso2.com/api/am/admin/v4
+  baseurl_source: declared
+  description: The LLM Provider API from Choreo Labs (formerly WSO2), for llm provider.
+  name: Choreo Labs (formerly WSO2) LLM Provider API
   phrasing_intents:
   - id: updateLLMProvider
     intent: Update an LLM provider
@@ -1426,20 +1468,112 @@ apis:
     question: How do I see the configuration of one LLM provider?
   phrasing_ops: 3
   slug: wso2-llm-provider-api
-- baseURL: https://apis.wso2.com
+- baseURL: https://apis.wso2.com/api/am/admin/v4
   baseurl_source: declared
-  description: The LLM Providers API from WSO2 — 1 operation(s) for llm providers.
-  name: WSO2 LLM Providers API
+  description: The Organizations API from Choreo Labs (formerly WSO2), for organizations.
+  name: Choreo Labs (formerly WSO2) Organizations API
   phrasing_intents:
-  - id: getLLMProviders
-    intent: List LLM providers
-    question: Which LLM providers are configured in API Manager?
-  - id: addLLMProvider
-    intent: Add an LLM provider
-    question: How do I register a new LLM provider?
+  - id: getOrganizations
+    intent: List organizations
+    question: Which organizations are registered?
+  - id: postOrganizations
+    intent: Add an organization
+    question: Can I register a new organization linked to an external ID?
+  - id: getOrganizationsByOrganizationId
+    intent: Get an organization
+    question: What details are stored for one organization?
+  - id: putOrganizationsByOrganizationId
+    intent: Update an organization
+    question: Can I rename an existing organization?
+  - id: deleteOrganizationsByOrganizationId
+    intent: Delete an organization
+    question: Can I delete an organization?
+  phrasing_ops: 5
+  slug: wso2-organizations-api
+- baseURL: https://apis.wso2.com/api/am/admin/v4
+  baseurl_source: declared
+  description: The Settings API from Choreo Labs (formerly WSO2), for settings.
+  name: Choreo Labs (formerly WSO2) Settings API
+  phrasing_intents:
+  - id: getSettings
+    intent: Get publisher settings
+    question: What settings is the publisher portal running with?
+  - id: getSettingsApplicationAttributes
+    intent: List configured application attributes
+    question: Which custom attributes can an application have in the developer portal?
   phrasing_ops: 2
-  slug: wso2-llm-providers-api
-artifact_total: 1343
+  slug: wso2-settings-api
+- baseURL: https://apis.wso2.com/api/am/devportal/v3
+  baseurl_source: declared
+  description: Subscription management operations linking applications to APIs under a subscription plan
+  name: Choreo Labs (formerly WSO2) Subscriptions API
+  phrasing_intents:
+  - id: getSubscriptions
+    intent: List subscriptions to my APIs
+    question: Which applications have subscribed to my APIs?
+  - id: postSubscriptions
+    intent: Subscribe an application to an API
+    question: Can I subscribe one of my applications to an API from the developer portal?
+  - id: postSubscriptionsMultiple
+    intent: Subscribe to several APIs at once
+    question: Is there a way to create many API subscriptions in a single request?
+  - id: getAdditionalInfoOfAPISubscriptions
+    intent: Get extra info on an API's subscriptions
+    question: What additional information is attached to the subscriptions on an API?
+  - id: getSubscriptionsBySubscriptionId
+    intent: Get one subscription's details
+    question: What tier and status does one particular subscription have?
+  - id: putSubscriptionsBySubscriptionId
+    intent: Change an existing subscription
+    question: Can I move an existing subscription to a different throttling tier?
+  - id: deleteSubscriptionsBySubscriptionId
+    intent: Unsubscribe from an API
+    question: How do I unsubscribe my application from an API?
+  phrasing_ops: 7
+  slug: wso2-subscriptions-api
+- baseURL: https://apis.wso2.com/api/am/admin/v4
+  baseurl_source: declared
+  description: The Tenants API from Choreo Labs (formerly WSO2), for tenants.
+  name: Choreo Labs (formerly WSO2) Tenants API
+  phrasing_intents:
+  - id: getTenantInfoByUsername
+    intent: Look up a user's tenant
+    question: Which tenant does a given user belong to?
+  - id: getCustomUrlInfoByTenantDomain
+    intent: Get custom URL info for a tenant domain
+    question: What custom URLs are configured for a tenant domain?
+  - id: getTenants
+    intent: List tenants by state
+    question: Which tenants are currently active?
+  phrasing_ops: 3
+  slug: wso2-tenants-api
+- baseURL: https://apis.wso2.com/api/am/admin/v4
+  baseurl_source: declared
+  description: The Unified Search API from Choreo Labs (formerly WSO2), for unified search.
+  name: Choreo Labs (formerly WSO2) Unified Search API
+  phrasing_intents:
+  - id: throttlingPolicySearch
+    intent: Search throttling policies
+    question: How do I find a throttling policy by name?
+  - id: getSearch
+    intent: Search APIs and their documents by content
+    question: Can I search across both APIs and their documentation content at once?
+  phrasing_ops: 2
+  slug: wso2-unified-search-api
+- baseURL: https://apis.wso2.com/api/am/admin/v4
+  baseurl_source: declared
+  description: The Users API from Choreo Labs (formerly WSO2), for users.
+  name: Choreo Labs (formerly WSO2) Users API
+  phrasing_intents:
+  - id: organizationInformation
+    intent: Get my organization information
+    question: Which organization does my logged-in account belong to?
+  - id: changeUserPassword
+    intent: Change my password
+    question: How do I change my password while logged in?
+  phrasing_ops: 2
+  slug: wso2-users-api
+artifact_total: 1377
 collections:
 - collection_type: postman
   name: WSO2 API Manager - Admin Advanced Policy (Collection) Advanced Policy (Collection) Advanced Policy (Collection) API
@@ -1982,16 +2116,70 @@ collections:
   name: WSO2 API Manager - Admin Advanced Policy (Collection) Advanced Policy (Collection) Workflows (Individual) API
   slug: open-wso2-workflows-individual-api
 common:
+- group: design
+  href: https://artifacts.apis.io/wso2/rules/wso2-agent-skills-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/wso2-agent-skills-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/wso2/conventions/wso2-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/wso2-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/wso2/sandbox/wso2-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/wso2-sandbox.yml
+- group: operate
+  href: https://artifacts.apis.io/wso2/lifecycle/wso2-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/wso2-lifecycle.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.bijira.dev/
+- group: design
+  href: https://artifacts.apis.io/wso2/lifecycle/wso2-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/wso2-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/wso2/errors/wso2-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/wso2-error-codes.yml
+- group: other
+  href: https://artifacts.apis.io/wso2/overlays/wso2-advanced-policy-collection-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/wso2-advanced-policy-collection-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/wso2/well-known/wso2-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/wso2-well-known.yml
+- group: build
+  href: https://artifacts.apis.io/wso2/integrations/wso2-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/wso2-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/wso2/packages/wso2-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/wso2-packages.yml
+- group: build
+  href: https://artifacts.apis.io/wso2/packages/wso2-packages.yml
+  title: ''
+  type: Packages
+  url: packages/wso2-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/wso2/finops/wso2-finops.yml
   title: ''
   type: FinOps
   url: finops/wso2-finops.yml
-- group: design
-  href: https://artifacts.apis.io/wso2/rules/wso2-rules.yml
-  title: ''
-  type: Spectral
-  url: rules/wso2-rules.yml
 - group: design
   href: https://artifacts.apis.io/wso2/rules/wso2-jsonschema-spectral-rules.yml
   title: ''
@@ -2025,7 +2213,7 @@ common:
 - group: auth
   title: ''
   type: Compliance
-  url: https://wso2.com/security
+  url: https://choreolabs.com/security
 - group: design
   href: https://artifacts.apis.io/wso2/errors/wso2-problem-types.yml
   title: ''
@@ -2049,37 +2237,37 @@ common:
 - group: other
   href: https://artifacts.apis.io/wso2/hosts/wso2-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/wso2-hosts.yml
 - group: other
   href: https://artifacts.apis.io/wso2/vendors/wso2-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/wso2-vendors.yml
 - group: design
   title: ''
   type: Webhooks
-  url: http://wso2.com/identity-platform/capabilities/webhooks/
+  url: https://choreolabs.com/capabilities/webhooks/
 - group: company
   title: ''
   type: Newsroom
-  url: https://wso2.com/about/news
+  url: https://choreolabs.com/news
 - group: start
   title: ''
   type: Login
-  url: https://wso2.com/user/login
+  url: https://choreolabs.com/user/login
 - group: other
   title: ''
   type: Leadership
-  url: https://wso2.com/team/
+  url: https://choreolabs.com/team/
 - group: docs
   title: ''
   type: APIReference
-  url: https://wso2.com/api-platform/docs/tools/cli/reference/
+  url: https://choreolabs.com/api-platform/docs/tools/cli/reference/
 - group: other
   href: https://artifacts.apis.io/wso2/vendor-facets/wso2-vendor-facets.yml
   title: ''
-  type: VendorFacets
+  type: X-VendorFacets
   url: vendor-facets/wso2-vendor-facets.yml
 - group: operate
   href: https://artifacts.apis.io/wso2/rate-limits/wso2-rate-limits.yml
@@ -2094,7 +2282,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/wso2/capabilities/wso2-capability-edges.yml
   title: WSO2 Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/wso2-capability-edges.yml
 - group: operate
   title: ''
@@ -2123,15 +2311,15 @@ common:
 - group: build
   title: ''
   type: CLI
-  url: https://apim.docs.wso2.com/en/latest/apiops/cli/cicd-using-cli/
+  url: https://apim.docs.choreolabs.com/en/latest/apiops/cli/cicd-using-cli/
 - group: auth
   title: ''
   type: Security
-  url: https://wso2.com/security
+  url: https://choreolabs.com/security
 - group: start
   title: ''
   type: Signup
-  url: https://wso2.com/user/register
+  url: https://choreolabs.com/user/register
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -2169,7 +2357,7 @@ common:
 - group: company
   title: ''
   type: LinkedIn
-  url: https://www.linkedin.com/company/wso2
+  url: https://www.linkedin.com/company/choreolabs
 - group: company
   title: Choreo Labs
   type: Website
@@ -2177,27 +2365,27 @@ common:
 - group: company
   title: WSO2 API Manager
   type: Website
-  url: https://wso2.com/api-manager/
+  url: https://choreolabs.com/api-manager/
 - group: docs
   title: Documentation
   type: Documentation
-  url: https://apim.docs.wso2.com/en/latest/
+  url: https://apim.docs.choreolabs.com/en/latest/
 - group: start
   title: Quick Start Guide
   type: GettingStarted
-  url: https://apim.docs.wso2.com/en/latest/get-started/api-manager-quick-start-guide/
+  url: https://apim.docs.choreolabs.com/en/latest/get-started/api-manager-quick-start-guide/
 - group: company
   title: Blog
   type: Blog
-  url: https://wso2.com/library/blogs/
+  url: https://choreolabs.com/blogs/
 - group: commercial
   title: Pricing
   type: Pricing
-  url: https://wso2.com/api-platform/pricing/
+  url: https://choreolabs.com/pricing/
 - group: company
   title: About WSO2
   type: About
-  url: https://wso2.com/about/
+  url: https://choreolabs.com/about
 - group: build
   title: GitHub
   type: GitHubOrg
@@ -2205,27 +2393,23 @@ common:
 - group: commercial
   title: Terms of Use
   type: TermsOfService
-  url: https://wso2.com/terms-of-use/
+  url: https://choreolabs.com/terms-of-use/
 - group: commercial
   title: Privacy Policy
   type: PrivacyPolicy
-  url: https://wso2.com/privacy-policy/
+  url: https://choreolabs.com/privacy-policy
 - group: operate
   title: FAQ
   type: Support
-  url: https://apim.docs.wso2.com/en/latest/reference/faq/
+  url: https://apim.docs.choreolabs.com/en/latest/reference/faq/
 - group: auth
   title: Authentication Overview
   type: Authentication
-  url: https://apim.docs.wso2.com/en/latest/api-security/
+  url: https://apim.docs.choreolabs.com/en/latest/api-security/
 - group: operate
   title: What's New
   type: ChangeLog
-  url: https://apim.docs.wso2.com/en/latest/get-started/overview/whats-new/
-- group: operate
-  title: WSO2 Status Page
-  type: StatusPage
-  url: https://status.wso2.com/
+  url: https://apim.docs.choreolabs.com/en/latest/get-started/overview/whats-new/
 - group: operate
   title: WSO2 Community Forum
   type: Community
@@ -2241,7 +2425,7 @@ common:
 - group: agent
   title: ''
   type: LlmsText
-  url: https://wso2.com/llms.txt
+  url: https://choreolabs.com/llms.txt
 - group: design
   title: ''
   type: SpectralRules
@@ -2279,15 +2463,31 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://wso2.com/choreo/
+  url: https://choreolabs.com/engineering-platform/developer-platform/
 - group: start
   title: ''
   type: DeveloperPortal
   url: https://devportal.choreo.dev/
 - group: docs
+  title: Choreo Labs Documentation
+  type: Documentation
+  url: https://choreolabs.com/documentation/
+- group: docs
+  title: API Platform Documentation
+  type: Documentation
+  url: https://choreolabs.com/api-platform/docs/
+- group: start
+  title: API Platform Get Started
+  type: GettingStarted
+  url: https://choreolabs.com/api-platform/docs/get-started/
+- group: start
+  title: Identity and Access Management for Developers
+  type: DeveloperPortal
+  url: https://choreolabs.com/identity-and-access-management/developer/
+- group: docs
   title: ''
   type: Documentation
-  url: https://wso2.com/choreo/docs/
+  url: https://choreolabs.com/engineering-platform/developer-platform/docs/
 - group: company
   title: ''
   type: Blog
@@ -3930,6 +4130,12 @@ json_schemas:
 - name: Gateway Response With Token
   property_count: 11
   slug: wso2-gateway-response-with-token
+- name: GraphQL API object
+  property_count: 19
+  slug: wso2-graph-qlapi
+- name: GraphQL API detail (without sdl)
+  property_count: 17
+  slug: wso2-graph-qlapidetail
 - name: GraphQL Query Complexity Info
   property_count: 1
   slug: wso2-graph-qlquery-complexity-info
@@ -3966,9 +4172,15 @@ json_schemas:
 - name: LLMProviderResponse
   property_count: 8
   slug: wso2-llmprovider-response
+- name: LLMProvider
+  property_count: 22
+  slug: wso2-llmprovider
 - name: LLMProviderSummaryResponseList
   property_count: 2
   slug: wso2-llmprovider-summary-response-list
+- name: LLMProxy
+  property_count: 22
+  slug: wso2-llmproxy
 - name: LocalEntry Response
   property_count: 1
   slug: wso2-local-entry
@@ -3987,6 +4199,9 @@ json_schemas:
 - name: MarketplaceAssistantResponse
   property_count: 2
   slug: wso2-marketplace-assistant-response
+- name: MCPProxy
+  property_count: 21
+  slug: wso2-mcpproxy
 - name: Usage publish status
   property_count: 4
   slug: wso2-monetization-usage-publish-info
@@ -4074,6 +4289,9 @@ json_schemas:
 - name: Subscription List
   property_count: 3
   slug: wso2-subscription-list
+- name: SubscriptionPlan
+  property_count: 17
+  slug: wso2-subscription-plan
 - name: Subscription
   property_count: 5
   slug: wso2-subscription
@@ -5462,23 +5680,23 @@ jsonld:
   slug: wso2-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at apis.wso2.com requiring OAuth.
-  name: Choreo Labs (formerly WSO2) MCP Server
-  slug: wso2-mcp-yml
-modified: '2026-09-16'
+- description: ''
+  name: Choreo Labs (formerly WSO2) MCP
+  slug: choreo-labs-formerly-wso2-mcp
+modified: '2026-12-24'
 name: Choreo Labs (formerly WSO2)
 nav: Providers
 network: true
-overview: 'Choreo Labs (formerly WSO2) publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 90 APIs, including WSO2 Advanced Policy (Collection) API, WSO2 Advanced Policy (Individual) API, WSO2 AIServiceProvider API, and 87 more. Tagged areas include API Management, Gateways, Open Source, API Lifecycle, and GraphQL.
+overview: 'Choreo Labs (formerly WSO2) publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 116 APIs, including WSO2 Advanced Policy (Collection) API, WSO2 Advanced Policy (Individual) API, WSO2 AIServiceProvider API, and 113 more. Tagged areas include API Management, Gateways, Open Source, API Lifecycle, and GraphQL.
 
 
   The Choreo Labs (formerly WSO2) catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Choreo Labs (formerly WSO2)''s developer surface includes CLI, API reference, signup flow, authentication, documentation, getting-started guide, engineering blog, and 69 more developer resources.'
+  Choreo Labs (formerly WSO2)''s developer surface includes sandbox, CLI, API reference, signup flow, authentication, documentation, getting-started guide, and 83 more developer resources.'
 plans:
 - name: Choreo Labs (formerly WSO2) Plans Pricing
-  plan_count: 3
+  plan_count: 4
   slug: wso2-plans-pricing
 - name: Choreo Labs (formerly WSO2) Price Estimates
   plan_count: 0
@@ -5526,24 +5744,24 @@ rules:
   slug: wso2-rules
 scopes:
 - name: Choreo Labs (formerly WSO2) Scopes
-  scope_count: 51
+  scope_count: 256
   slug: wso2-scopes
-  summary_line: 51 scopes · password
+  summary_line: 256 scopes · password/clientCredentials
 score:
   band: exemplar
-  composite: 86.6
+  composite: 90.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.95
+      contribution: 4.78
       facet: regulatory
       mean: 15.1
-      score: 48.1
+      score: 47.0
       weight: 0.15
     - against: base
-      contribution: 1.68
+      contribution: 1.03
       facet: open_source
-      score: 94.1
+      score: 92.3
       weight: 0.1
     - against: peer mean
       contribution: 2.62
@@ -5551,24 +5769,24 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 77.35
+    base: 81.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 86.6
+    uncapped: 90.42
   coverage:
-    artifact_dirs: 48
+    artifact_dirs: 55
     catalog_earned: 106.3
     catalog_earned_first_party: 42.0
     catalog_gap: 8.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 3.8
   facets:
     access_clarity: 100.0
     contract_governance: 62.9
-    contract_quality: 70.6
-    developer_ergonomics: 68.0
-    discoverability: 83.3
-    operational_transparency: 78.6
+    contract_quality: 74.7
+    developer_ergonomics: 82.0
+    discoverability: 82.1
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -5576,16 +5794,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
   open_source:
     applies: true
-    score: 94.1
-  previous_composite: 86.2
+    score: 92.3
+  previous_composite: 86.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 78.0
-      total: 91
+      marker_coverage: 80.3
+      total: 117
     mcp: derived
     skills: derived
   regulatory:
@@ -5593,9 +5811,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 48.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 47.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -5605,7 +5823,7 @@ security:
 - kind: authentication
   name: Choreo Labs (formerly WSO2) Authentication
   slug: wso2-authentication
-  summary_line: oauth2 · 1 scheme
+  summary_line: oauth2 · 2 schemes
 - kind: domain-security
   name: Choreo Labs (formerly WSO2) Domain Security
   slug: wso2-domain-security
@@ -5618,16 +5836,26 @@ security:
   name: Choreo Labs (formerly WSO2) Trust Center
   slug: wso2-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
-skill_count: 4
+skill_count: 6
 skills:
 - name: wso2-generate-and-associate-api-key
   slug: wso2-generate-and-associate-api-key
+  url: https://artifacts.apis.io/wso2/skills/wso2-generate-and-associate-api-key.md
 - name: wso2-generate-application-token
   slug: wso2-generate-application-token
+  url: https://artifacts.apis.io/wso2/skills/wso2-generate-application-token.md
 - name: wso2-get-api-definition
   slug: wso2-get-api-definition
+  url: https://artifacts.apis.io/wso2/skills/wso2-get-api-definition.md
 - name: wso2-modify-application
   slug: wso2-modify-application
+  url: https://artifacts.apis.io/wso2/skills/wso2-modify-application.md
+- name: wso2-platform-deploy-rest-api
+  slug: wso2-platform-deploy-rest-api
+  url: https://artifacts.apis.io/wso2/skills/wso2-platform-deploy-rest-api.md
+- name: wso2-platform-publish-mcp-proxy
+  slug: wso2-platform-publish-mcp-proxy
+  url: https://artifacts.apis.io/wso2/skills/wso2-platform-publish-mcp-proxy.md
 slug: wso2
 tags:
 - API Management

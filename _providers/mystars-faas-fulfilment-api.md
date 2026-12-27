@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.mystars.tg
@@ -60,16 +62,49 @@ apis:
   baseurl_source: declared
   description: Create, inspect, list and cancel fulfilment orders.
   name: MyStars FaaS — Fulfilment API Orders API
+  phrasing_intents:
+  - id: createOrder
+    intent: Buy Telegram Stars or Premium
+    question: How do I buy Telegram Stars for a username?
+  - id: listOrders
+    intent: List my fulfilment orders
+    question: Which Telegram Stars and Premium orders have I placed?
+  - id: getOrder
+    intent: Get a fulfilment order
+    question: Has my Telegram Stars order been paid?
+  - id: cancelOrder
+    intent: Cancel an unpaid fulfilment order
+    question: Can I cancel a Telegram Stars order before it's paid?
+  phrasing_ops: 4
   slug: mystars-faas-fulfilment-api-orders-api
 - baseURL: https://api.mystars.tg
   baseurl_source: declared
   description: Quote a price; list supported payment currencies and products.
   name: MyStars FaaS — Fulfilment API Pricing API
+  phrasing_intents:
+  - id: getPricing
+    intent: Quote a price for Stars or Premium
+    question: How many Stars can I buy for a given amount of GRAM?
+  - id: getPricingBatch
+    intent: Quote many Stars quantities at once
+    question: Can I price a whole pack of Stars quantities in one request?
+  - id: listCurrencies
+    intent: List payment currencies
+    question: Which on-chain currencies can I pay in?
+  - id: listProducts
+    intent: List available products
+    question: What products can I sell, and what are their bounds?
+  phrasing_ops: 4
   slug: mystars-faas-fulfilment-api-pricing-api
 - baseURL: https://api.mystars.tg
   baseurl_source: declared
   description: Resolve a recipient and check delivery eligibility before ordering.
   name: MyStars FaaS — Fulfilment API Recipients API
+  phrasing_intents:
+  - id: checkRecipient
+    intent: Check whether a Telegram user can receive Stars or Premium
+    question: Can I check a Telegram username before ordering Stars to that user?
+  phrasing_ops: 1
   slug: mystars-faas-fulfilment-api-recipients-api
 artifact_total: 15
 asyncapis:
@@ -304,7 +339,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 0.0
   facets:
     access_clarity: 40.4
     contract_governance: 18.2
@@ -312,7 +347,7 @@ score:
     developer_ergonomics: 52.9
     discoverability: 73.2
     operational_transparency: 59.5
-  previous_composite: 54.3
+  previous_composite: 53.8
   provenance:
     conformance: derived
     contracts:
@@ -328,8 +363,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 29.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -352,10 +387,13 @@ skill_count: 3
 skills:
 - name: Buy Telegram Stars or Premium for a username
   slug: mystars-faas-fulfilment-api-buy-stars-or-premium
+  url: https://artifacts.apis.io/mystars-faas-fulfilment-api/skills/mystars-faas-fulfilment-api-buy-stars-or-premium.md
 - name: Manage and reverse MyStars orders
   slug: mystars-faas-fulfilment-api-order-lifecycle
+  url: https://artifacts.apis.io/mystars-faas-fulfilment-api/skills/mystars-faas-fulfilment-api-order-lifecycle.md
 - name: Receive and verify MyStars order-status webhooks
   slug: mystars-faas-fulfilment-api-verify-webhooks
+  url: https://artifacts.apis.io/mystars-faas-fulfilment-api/skills/mystars-faas-fulfilment-api-verify-webhooks.md
 slug: mystars-faas-fulfilment-api
 tags:
 - Telegram

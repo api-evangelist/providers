@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Hosted Model Context Protocol server exposing SegmentStream's marketing measurement, attribution, budget-optimization, and BigQuery query capabilities as agent-callable tools (read-only reporting by d
@@ -289,7 +291,7 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 87.2
     contract_governance: 18.2
@@ -297,7 +299,7 @@ score:
     developer_ergonomics: 37.2
     discoverability: 75.0
     operational_transparency: 26.2
-  previous_composite: 39.2
+  previous_composite: 39.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -312,8 +314,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -337,12 +339,16 @@ skill_count: 4
 skills:
 - name: Configure conversions and query performance
   slug: segmentstream-configure-conversions
+  url: https://artifacts.apis.io/segmentstream/skills/segmentstream-configure-conversions.md
 - name: Measure attribution and optimize ad spend
   slug: segmentstream-measure-and-optimize-spend
+  url: https://artifacts.apis.io/segmentstream/skills/segmentstream-measure-and-optimize-spend.md
 - name: Segmentstream
   slug: segmentstream-provider-skill
+  url: https://artifacts.apis.io/segmentstream/skills/segmentstream-provider-skill.md
 - name: Read geo-incrementality experiment results
   slug: segmentstream-run-geo-incrementality-test
+  url: https://artifacts.apis.io/segmentstream/skills/segmentstream-run-geo-incrementality-test.md
 slug: segmentstream
 tags:
 - Company

@@ -37,16 +37,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.5
-  scored_at: '2026-12-20'
+  score: 26.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -54,13 +56,8 @@ agentic_access:
   operation_count: 122
   slug: reactome-agentic-access
   summary_line: 122 operations · 7 acting
-api_count: 2
+api_count: 3
 apis:
-- baseURL: https://reactome.org/ContentService
-  baseurl_source: declared
-  description: Database info queries
-  name: Reactome Database API
-  slug: reactome-database-api
 - baseURL: https://reactome.org/ContentService
   baseurl_source: declared
   description: 'Reactome Data: Search engines discovery schema'
@@ -113,11 +110,6 @@ apis:
   slug: reactome-interactors-api
 - baseURL: https://reactome.org/ContentService
   baseurl_source: declared
-  description: Identifiers mapping methods
-  name: Reactome Mapping API
-  slug: reactome-mapping-api
-- baseURL: https://reactome.org/ContentService
-  baseurl_source: declared
   description: 'Reactome Data: Orthology related queries'
   name: Reactome Orthology API
   slug: reactome-orthology-api
@@ -163,15 +155,45 @@ apis:
   slug: reactome-search-api
 - baseURL: https://reactome.org/ContentService
   baseurl_source: declared
-  description: Species comparison
-  name: Reactome Species API
-  slug: reactome-species-api
-- baseURL: https://reactome.org/ContentService
-  baseurl_source: declared
   description: Previous queries filter
   name: Reactome Token API
   slug: reactome-token-api
-artifact_total: 121
+- baseURL: https://reactome.org/ContentService
+  baseurl_source: declared
+  description: The contact-controller API from Reactome, for contact-controller.
+  name: Reactome Contact Controller API
+  slug: reactome-contact-controller-api
+- baseURL: https://reactome.org/ContentService
+  baseurl_source: declared
+  description: 'Reactome Data: Content page queries (TOC, DOI, Contributors)'
+  name: Reactome Content API
+  slug: reactome-content-api
+- baseURL: https://reactome.org/ContentService
+  baseurl_source: declared
+  description: The expression API from Reactome, for expression.
+  name: Reactome Expression API
+  slug: reactome-expression-api
+- baseURL: https://reactome.org/ContentService
+  baseurl_source: declared
+  description: The Content Service API from Reactome, for content service.
+  name: Reactome Content Service API
+  slug: reactome-content-service-api
+- baseURL: https://reactome.org/ContentService
+  baseurl_source: declared
+  description: Database info queries
+  name: Reactome Database API
+  slug: reactome-database-api
+- baseURL: https://reactome.org/ContentService
+  baseurl_source: declared
+  description: Identifiers mapping methods
+  name: Reactome Mapping API
+  slug: reactome-mapping-api
+- baseURL: https://reactome.org/ContentService
+  baseurl_source: declared
+  description: Species comparison
+  name: Reactome Species API
+  slug: reactome-species-api
+artifact_total: 136
 collections:
 - collection_type: open
   name: Pathway Analysis Service database API
@@ -243,6 +265,75 @@ collections:
   name: Pathway Analysis Service database token API
   slug: open-reactome-token-api
 common:
+- group: design
+  href: https://artifacts.apis.io/reactome/rules/reactome-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/reactome-rules.yml
+- group: design
+  href: https://artifacts.apis.io/reactome/rules/reactome-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/reactome-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/reactome/json-ld/reactome-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/reactome-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/reactome/vocabulary/reactome-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/reactome-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/reactome/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/reactome/data-model/reactome-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/reactome-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/reactome/changelog/reactome-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/reactome-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/reactome/errors/reactome-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/reactome-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/reactome/conformance/reactome-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/reactome-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/reactome/hosts/reactome-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/reactome-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/reactome/vendors/reactome-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/reactome-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/reactome/packages/reactome-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/reactome-packages.yml
+- group: build
+  href: https://artifacts.apis.io/reactome/packages/reactome-packages.yml
+  title: ''
+  type: Packages
+  url: packages/reactome-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.reactome.org/
 - group: agent
   href: https://artifacts.apis.io/reactome/agentic-access/reactome-agentic-access.yml
   title: ''
@@ -524,6 +615,27 @@ json_schemas:
 - name: TupleResult
   property_count: 2
   slug: content-service-tupleresult
+- name: AnalysisResult
+  property_count: 8
+  slug: reactome-analysis-result
+- name: DatabaseObject
+  property_count: 8
+  slug: reactome-database-object
+- name: DiagramOccurrencesResult
+  property_count: 4
+  slug: reactome-diagram-occurrences-result
+- name: DiagramResult
+  property_count: 3
+  slug: reactome-diagram-result
+- name: Entry
+  property_count: 47
+  slug: reactome-entry
+- name: FireworksOccurrencesResult
+  property_count: 2
+  slug: reactome-fireworks-occurrences-result
+- name: FireworksResult
+  property_count: 4
+  slug: reactome-fireworks-result
 jsonld:
 - class_count: 0
   name: Reactome Context
@@ -534,13 +646,13 @@ modified: '2026-06-13'
 name: Reactome
 nav: Providers
 network: true
-overview: 'Reactome publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Database API, Discover API, Diseases API, and 20 more. Tagged areas include Biological Pathways, Bioinformatics, Life Sciences, Pathway Analysis, and Gene Enrichment.
+overview: 'Reactome publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Discover API, Diseases API, Download API, and 24 more. Tagged areas include Biological Pathways, Bioinformatics, Life Sciences, Pathway Analysis, and Gene Enrichment.
 
 
-  The Reactome catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Reactome catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Reactome''s developer surface includes documentation, FAQ, GitHub presence, engineering blog, and 11 more developer resources.'
+  Reactome''s developer surface includes changelog, documentation, FAQ, GitHub presence, engineering blog, and 24 more developer resources.'
 random_paper: 8
 rules:
 - authorship: generated
@@ -554,9 +666,21 @@ rules:
     info: 2
     warn: 3
   slug: reactome-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Reactome API Rules
+  rule_count: 59
+  severity_counts:
+    error: 29
+    hint: 0
+    info: 11
+    warn: 19
+  slug: reactome-rules
 score:
-  band: emerging
-  composite: 25.7
+  band: thin
+  composite: 34.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -571,41 +695,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 27.53
+    base: 36.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.7
+    uncapped: 34.62
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 48.3
+    artifact_dirs: 32
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 66.8
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 8.9
   facets:
     access_clarity: 6.4
-    contract_governance: 9.8
-    contract_quality: 49.6
-    developer_ergonomics: 27.2
-    discoverability: 66.1
-    operational_transparency: 4.8
-  previous_composite: 25.6
+    contract_governance: 22.0
+    contract_quality: 60.5
+    developer_ergonomics: 29.7
+    discoverability: 71.4
+    operational_transparency: 33.3
+  previous_composite: 25.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
-      total: 23
+      total: 27
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 4.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -615,6 +742,17 @@ security:
   name: Reactome Domain Security
   slug: reactome-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 3
+skills:
+- name: reactome-fetch-protein-info
+  slug: reactome-fetch-protein-info
+  url: https://artifacts.apis.io/reactome/skills/reactome-fetch-protein-info.md
+- name: reactome-get-enhanced-entry
+  slug: reactome-get-enhanced-entry
+  url: https://artifacts.apis.io/reactome/skills/reactome-get-enhanced-entry.md
+- name: reactome-get-references-and-cross-references
+  slug: reactome-get-references-and-cross-references
+  url: https://artifacts.apis.io/reactome/skills/reactome-get-references-and-cross-references.md
 slug: reactome
 tags:
 - Biological Pathways

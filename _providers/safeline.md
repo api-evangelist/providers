@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 1
@@ -472,14 +474,14 @@ rules:
   slug: safeline-rules
 score:
   band: developing
-  composite: 40.5
+  composite: 40.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.71
+      contribution: 0.79
       facet: regulatory
       mean: 15.1
-      score: 19.8
+      score: 20.4
       weight: 0.15
     - against: base
       contribution: -1.72
@@ -494,7 +496,7 @@ score:
       weight: 0.1
     base: 42.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.46
+    uncapped: 40.55
   coverage:
     artifact_dirs: 32
     catalog_earned: 64.0
@@ -502,7 +504,7 @@ score:
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.1
   facets:
     access_clarity: 34.0
     contract_governance: 31.8
@@ -513,7 +515,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 40.9
+  previous_composite: 40.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -529,9 +531,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 20.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -550,14 +552,19 @@ skill_count: 5
 skills:
 - name: safeline-create-and-enable-website
   slug: safeline-create-and-enable-website
+  url: https://artifacts.apis.io/safeline/skills/safeline-create-and-enable-website.md
 - name: safeline-create-and-list-policy-groups
   slug: safeline-create-and-list-policy-groups
+  url: https://artifacts.apis.io/safeline/skills/safeline-create-and-list-policy-groups.md
 - name: safeline-generate-and-fetch-report
   slug: safeline-generate-and-fetch-report
+  url: https://artifacts.apis.io/safeline/skills/safeline-generate-and-fetch-report.md
 - name: safeline-manage-acl-rules
   slug: safeline-manage-acl-rules
+  url: https://artifacts.apis.io/safeline/skills/safeline-manage-acl-rules.md
 - name: safeline-manage-users
   slug: safeline-manage-users
+  url: https://artifacts.apis.io/safeline/skills/safeline-manage-users.md
 slug: safeline
 tags:
 - Proxy

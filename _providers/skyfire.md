@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -65,27 +67,115 @@ apis:
   baseurl_source: declared
   description: The Agents API from Skyfire — 6 operation(s) for agents.
   name: Skyfire Agents API
+  phrasing_intents:
+  - id: get-agents-wallet-balance
+    intent: Check my agent wallet balance
+    question: How much money is in my agent wallet?
+  - id: get-agents-seller-services-all
+    intent: List my seller services
+    question: Which services have I listed as a seller agent?
+  - id: create-agents-service-1
+    intent: Create a seller service
+    question: How do I list my agent's services?
+  - id: get-agents-service
+    intent: Get one of my seller services
+    question: How do I look up a single service I offer?
+  - id: update-agents-service
+    intent: Update one of my seller services
+    question: Can I raise the price of a service I already offer?
+  - id: create-agents-service
+    intent: Activate a seller service
+    question: How do I turn on a service I've already listed?
+  - id: deactivate-agents-service
+    intent: Deactivate a seller service
+    question: Can I stop a service I'm already selling?
+  - id: get_apiv1agentsbalance-1
+    intent: List my agent source IPs
+    question: Which source IP addresses are configured for my agent?
+  phrasing_ops: 9
   slug: skyfire-agents-api
 - baseURL: https://api.skyfire.xyz
   baseurl_source: declared
   description: The Auth API from Skyfire — 1 operation(s) for auth.
   name: Skyfire Auth API
+  phrasing_intents:
+  - id: create-organization-user-session-token
+    intent: Create a short-lived session token for a user
+    question: How do I generate a session token for a user in my organization?
+  phrasing_ops: 1
   slug: skyfire-auth-api
 - baseURL: https://api.skyfire.xyz
   baseurl_source: declared
   conformant_ops: 3
   description: The Directory API from Skyfire — 5 operation(s) for directory.
   name: Skyfire Directory API
+  phrasing_intents:
+  - id: get-services-by-agent
+    intent: List an agent's services
+    question: Which services belong to a particular agent?
+  - id: get-all-services
+    intent: List all approved active services
+    question: What services are currently approved and active?
+  - id: get-services-by-tags
+    intent: Search services by tag
+    question: Which services carry a given tag?
+  - id: get-service
+    intent: Get a service's details
+    question: How do I look up one service by its ID?
+  - id: get-all-service-tags
+    intent: List all service tags
+    question: What tags can I search services by?
+  phrasing_ops: 5
   slug: skyfire-directory-api
 - baseURL: https://api.skyfire.xyz
   baseurl_source: declared
   description: The Organizations API from Skyfire — 10 operation(s) for organizations.
   name: Skyfire Organizations API
+  phrasing_intents:
+  - id: create-enterprise-user
+    intent: Create a user in the organization
+    question: How do I add a new employee to my organization?
+  - id: get_api-v1-organizations-users
+    intent: List users in the organization
+    question: Who are the users in my organization?
+  - id: get_api-v1-organizations-users-email
+    intent: Look up an organization user by email
+    question: How do I find a user in my organization by their email address?
+  - id: get_api-v1-organizations-users-userid
+    intent: Look up an organization user by ID
+    question: How do I fetch an organization user when I only have their user ID?
+  - id: patch_api-v1-organizations-users-userid-activate
+    intent: Reactivate a deactivated organization user
+    question: How do I bring a deactivated user back into my organization?
+  - id: create-enterprise-user-2
+    intent: Create a seller agent for a user
+    question: How do I create a seller agent for one of my organization users?
+  - id: post_api-v1-organizations-users-userid-agents-agentid-api-keys
+    intent: Create an API key for an agent
+    question: How do I generate a new API key for an agent?
+  - id: get_api-v1-organizations-users-userid-agents-agentid-api-keys
+    intent: List an agent's API keys
+    question: Which API keys does a user's agent have?
+  phrasing_ops: 12
   slug: skyfire-organizations-api
 - baseURL: https://api.skyfire.xyz
   baseurl_source: declared
   description: The Tokens API from Skyfire — 4 operation(s) for tokens.
   name: Skyfire Tokens API
+  phrasing_intents:
+  - id: create-token
+    intent: Create a buyer token
+    question: How do I create a kya-pay token for a buyer agent?
+  - id: charge-token
+    intent: Charge a pay or kya-pay token
+    question: How does a seller agent charge a buyer's pay or kya-pay token?
+  - id: introspect-token
+    intent: Check a buyer token's balance
+    question: Is a buyer's token still usable and how much is left?
+  - id: get-token-charges
+    intent: List charges on a buyer token
+    question: Which charges have been made against a buyer token?
+  phrasing_ops: 4
   slug: skyfire-tokens-api
 artifact_total: 17
 common:
@@ -353,13 +443,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 48.66
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 59.2
     catalog_earned_first_party: 0.0
     catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 29.8
     contract_governance: 35.6
@@ -367,7 +457,7 @@ score:
     developer_ergonomics: 60.5
     discoverability: 80.0
     operational_transparency: 4.8
-  previous_composite: 48.3
+  previous_composite: 48.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -384,8 +474,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 19.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -404,8 +494,10 @@ skill_count: 2
 skills:
 - name: skyfire
   slug: skyfire-AGENTS
+  url: https://artifacts.apis.io/skyfire/skills/skyfire-AGENTS.md
 - name: skyfire
   slug: skyfire-skyfire
+  url: https://artifacts.apis.io/skyfire/skills/skyfire-skyfire.md
 slug: skyfire
 tags:
 - Company

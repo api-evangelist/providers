@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -75,26 +77,90 @@ apis:
   baseurl_source: spec_template
   description: Collections of APIs bundled as products for developer consumption
   name: SAP API Management API Products API
+  phrasing_intents:
+  - id: listApiProducts
+    intent: List API products in the developer portal
+    question: Which API products are available to developers in the portal?
+  - id: createApiProduct
+    intent: Create an API product
+    question: How do I bundle API proxies into a product for developers?
+  - id: getApiProduct
+    intent: Get an API product
+    question: What proxies are included in a particular API product?
+  - id: deleteApiProduct
+    intent: Delete an API product
+    question: How do I remove an API product from the portal?
+  phrasing_ops: 4
   slug: sap-api-management-api-products-api
 - baseURL_template: https://{tenantUrl}/apiportal/api/1.0/Management.svc
   baseurl_source: spec_template
   description: Backend systems that provide APIs for SAP API Management
   name: SAP API Management API Providers API
+  phrasing_intents:
+  - id: listApiProviders
+    intent: List backend API providers
+    question: Which backend systems are registered as API providers?
+  - id: createApiProvider
+    intent: Register a backend API provider
+    question: How do I register a new backend system as an API provider?
+  - id: getApiProvider
+    intent: Get an API provider
+    question: What host and port does a given API provider use?
+  - id: updateApiProvider
+    intent: Update an API provider
+    question: How do I change the host of an existing API provider?
+  - id: deleteApiProvider
+    intent: Delete an API provider
+    question: How do I remove a backend API provider?
+  phrasing_ops: 5
   slug: sap-api-management-api-providers-api
 - baseURL_template: https://{tenantUrl}/apiportal/api/1.0/Management.svc
   baseurl_source: spec_template
   description: Managed API proxies fronting backend services
   name: SAP API Management API Proxies API
+  phrasing_intents:
+  - id: listApiProxies
+    intent: List API proxies
+    question: Which API proxies are available in my API Management tenant?
+  - id: createApiProxy
+    intent: Create an API proxy
+    question: How do I create a new API proxy to expose an external service?
+  - id: getApiProxy
+    intent: Get an API proxy
+    question: What base path and version does a given API proxy have?
+  - id: updateApiProxy
+    intent: Update an API proxy
+    question: How do I change the base path of an existing API proxy?
+  - id: deleteApiProxy
+    intent: Delete an API proxy
+    question: How do I remove an API proxy I no longer need?
+  phrasing_ops: 5
   slug: sap-api-management-api-proxies-api
 - baseURL_template: https://{tenantUrl}/apiportal/api/1.0/Management.svc
   baseurl_source: spec_template
   description: Developer applications consuming API products
   name: SAP API Management Applications API
+  phrasing_intents:
+  - id: listApplications
+    intent: List developer applications
+    question: Which developer applications are registered in API Management?
+  - id: createApplication
+    intent: Register a new developer application
+    question: How do I register a new developer application?
+  phrasing_ops: 2
   slug: sap-api-management-applications-api
 - baseURL_template: https://{tenantUrl}/apiportal/api/1.0/Management.svc
   baseurl_source: spec_template
   description: Configuration key-value stores for policy runtime use
   name: SAP API Management Key Value Maps API
+  phrasing_intents:
+  - id: listKeyValueMaps
+    intent: List key-value maps for policies
+    question: Which key-value maps are available for runtime policy use?
+  - id: createKeyValueMap
+    intent: Create a key-value map
+    question: How do I create a new key-value map to store configuration values?
+  phrasing_ops: 2
   slug: sap-api-management-key-value-maps-api
 artifact_total: 35
 collections:
@@ -456,7 +522,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 42.38
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 57.5
     catalog_earned_first_party: 0.0
     catalog_gap: 57.5
@@ -486,8 +552,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

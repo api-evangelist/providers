@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -71,16 +73,70 @@ apis:
   baseurl_source: declared
   description: Operations for running and managing cloud agents
   name: Warp Agent API
+  phrasing_intents:
+  - id: listAgents
+    intent: List available agents
+    question: Which agents (skills) can I use to run tasks?
+  - id: listConnectedSelfHostedWorkers
+    intent: List connected self-hosted workers
+    question: Which self-hosted workers are currently connected to my team?
+  - id: getRunTranscript
+    intent: Download a run's transcript
+    question: How do I download the conversation transcript for an agent run?
+  - id: runAgent
+    intent: Run an agent task
+    question: How do I spawn a cloud agent to execute a prompt?
+  - id: createRun
+    intent: Run a cloud agent
+    question: Can I start a cloud agent run with a prompt and config?
+  - id: listRuns
+    intent: List agent runs
+    question: What agent runs have I run recently?
+  - id: getRun
+    intent: Get an agent run's details
+    question: What prompt, session link and config did a specific agent run use?
+  - id: getRunTimeline
+    intent: Get an agent run's timeline
+    question: When did each setup and lifecycle event happen for a run?
+  phrasing_ops: 20
   slug: warp-agent-api
 - baseURL: https://app.warp.dev/api/v1
   baseurl_source: declared
   description: The harness-support API from Warp — 1 operation(s) for harness-support.
   name: Warp Harness Support API
+  phrasing_intents:
+  - id: getTranscriptDownload
+    intent: Download a harness transcript
+    question: How do I download the raw conversation transcript from a non-Oz harness?
+  phrasing_ops: 1
   slug: warp-harness-support-api
 - baseURL: https://app.warp.dev/api/v1
   baseurl_source: declared
   description: Operations for creating and managing scheduled agents
   name: Warp Schedules API
+  phrasing_intents:
+  - id: createScheduledAgent
+    intent: Schedule an agent to run on a cron schedule
+    question: How do I get an agent to run automatically on a schedule?
+  - id: listScheduledAgents
+    intent: List scheduled agents
+    question: Which Oz agents are scheduled to run automatically?
+  - id: getScheduledAgent
+    intent: Get a scheduled agent's details
+    question: When is a particular scheduled agent's next run?
+  - id: updateScheduledAgent
+    intent: Update a scheduled agent
+    question: Can I change the cron schedule of an agent I already scheduled?
+  - id: deleteScheduledAgent
+    intent: Delete a scheduled agent
+    question: How do I stop an agent from running on a schedule for good?
+  - id: pauseScheduledAgent
+    intent: Pause a scheduled agent
+    question: Can I stop an agent from running on its schedule without deleting it?
+  - id: resumeScheduledAgent
+    intent: Resume a paused scheduled agent
+    question: How do I get a paused agent back on its schedule?
+  phrasing_ops: 7
   slug: warp-schedules-api
 artifact_total: 27
 collections:
@@ -375,13 +431,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 51.2
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 23.5
@@ -389,7 +445,7 @@ score:
     developer_ergonomics: 42.3
     discoverability: 64.3
     operational_transparency: 40.5
-  previous_composite: 51.0
+  previous_composite: 51.2
   provenance:
     agentic_access: derived
     contracts:
@@ -403,8 +459,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

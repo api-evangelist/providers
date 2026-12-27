@@ -5,7 +5,8 @@ access_model:
   onboarding: unknown
   pricing: unknown
   public: false
-  source: []
+  source:
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -36,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -45,86 +48,113 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Data on all interactive items from The Legend of Zelda: BOTW'
   name: Hyrule Compendium
   slug: hyrule-compendium
-artifact_total: 1
+artifact_total: 2
 common:
+- group: other
+  href: https://artifacts.apis.io/hyrule-compendium/hosts/hyrule-compendium-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/hyrule-compendium-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/hyrule-compendium/vendors/hyrule-compendium-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/hyrule-compendium-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/hyrule-compendium/security/hyrule-compendium-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/hyrule-compendium-domain-security.yml
 - group: company
   title: ''
   type: Website
-  url: https://github.com/gadhagod/Hyrule-Compendium-API
+  url: http://hyrule-compendium.com/
 - group: other
   title: ''
   type: PublicAPIsListing
   url: https://github.com/public-apis/public-apis
+coverage:
+  checked: '2026-12-21'
+  detail: Documentation is a JavaScript-rendered SPA with no accessible OpenAPI or other machine-readable contract.
+  evidence:
+  - status: 404
+    url: https://api.hyrule-compendium.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-28'
-description: 'Data on all interactive items from The Legend of Zelda: BOTW'
+description: 'The Hyrule Compendium API provides comprehensive data on every interactive item, creature, location, and mechanic found in The Legend of Zelda: Breath of the Wild. It offers structured JSON endpoints for developers to query details such as item attributes, enemy stats, shrine puzzles, and collectible locations, enabling the creation of fan tools, guides, and game‑related applications. The API is maintained as an open‑source project and reflects the latest game updates and community contributions.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/hyrule-compendium.png
 layout: provider
 modified: '2026-05-28'
 name: Hyrule Compendium
 nav: Providers
 network: true
-overview: Hyrule Compendium is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Public APIs, Gaming, and Video Games.
+overview: Hyrule Compendium is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Public APIs, Gaming, Video Games, Zelda, and BotW.
 random_paper: 23
 score:
   band: minimal
-  composite: 4.2
+  composite: 7.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -2.1
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 1.1
       weight: 0.15
-    base: 6.5
+    base: 9.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 4.24
+    uncapped: 7.08
   coverage:
-    artifact_dirs: 2
-    catalog_earned: 22.0
+    artifact_dirs: 8
+    catalog_earned: 37.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 93.0
+    catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.9
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 9.3
-    discoverability: 46.4
+    discoverability: 73.2
     operational_transparency: 0.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: never_enriched
   previous_composite: 4.2
-  provenance: null
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 1.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/hyrule-compendium/hyrule-compendium-2026-06-20T183056.png
+security:
+- kind: domain-security
+  name: Hyrule Compendium Domain Security
+  slug: hyrule-compendium-domain-security
+  summary_line: TLSv1.3
 slug: hyrule-compendium
 tags:
 - Public APIs
 - Gaming
 - Video Games
+- Zelda
+- BotW
+- Game Data
+website: http://hyrule-compendium.com/
 ---

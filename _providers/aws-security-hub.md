@@ -16,7 +16,7 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -38,21 +38,23 @@ agent_readiness:
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: verified
-    operation_distinctiveness: distinct
+    openapi_examples: partial
+    operation_distinctiveness: false
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.8
-  scored_at: '2026-12-20'
+  score: 36.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 72
   human_in_the_loop: 11
@@ -330,12 +332,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/aws-security-hub/hosts/aws-security-hub-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/aws-security-hub-hosts.yml
 - group: other
   href: https://artifacts.apis.io/aws-security-hub/vendors/aws-security-hub-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/aws-security-hub-vendors.yml
 - group: commercial
   title: ''
@@ -380,7 +382,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/aws-security-hub/capabilities/aws-security-hub-capability-edges.yml
   title: AWS Security Hub Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/aws-security-hub-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/aws-security-hub/agentic-access/aws-security-hub-agentic-access.yml
@@ -433,7 +435,7 @@ common:
   type: Attestations
   url: compliance/aws-security-hub-compliance.yml
 created: '2026-05-11'
-description: AWS Security Hub is a cloud security posture management (CSPM) service that aggregates, organizes, and prioritizes security findings from AWS services like Amazon GuardDuty, Inspector, and Macie, as well as supported third-party products. It continuously assesses your AWS environment against security standards such as AWS Foundational Security Best Practices, CIS, PCI DSS, and NIST. The Security Hub API and AWS SDKs provide access to findings, controls, insights, and automation rules using AWS Signature Version 4 authentication.
+description: AWS Security Hub is a comprehensive cloud security posture management (CSPM) service that aggregates, organizes, and prioritizes security findings from a wide range of AWS services, including Amazon GuardDuty, Amazon Inspector, and Amazon Macie, as well as supported third‑party security products. It continuously evaluates your AWS environment against industry‑standard security frameworks such as the AWS Foundational Security Best Practices, the Center for Internet Security (CIS) benchmarks, PCI DSS, and NIST guidelines. Through the Security Hub API and AWS SDKs, developers can programmatically access findings, security controls, insights, automation rules, and member account configurations, all secured with AWS Signature Version 4 (SigV4) authentication. This enables automated security workflows, centralized compliance reporting, and rapid response to emerging threats across your cloud infrastructure.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/aws-security-hub.png
 json_schemas:
 - name: Finding
@@ -917,20 +919,20 @@ rate_limits:
   slug: aws-security-hub-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 102
+  effective_rule_count: 108
   extends:
   - spectral:oas
   name: AWS Security Hub API Rules
-  rule_count: 61
+  rule_count: 67
   severity_counts:
-    error: 55
+    error: 58
     hint: 0
     info: 1
-    warn: 5
+    warn: 8
   slug: aws-security-hub-rules
 score:
   band: exemplar
-  composite: 69.7
+  composite: 68.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -945,21 +947,21 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.37
+    base: 66.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.74
+    uncapped: 68.67
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.0
   facets:
     access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 83.7
+    contract_quality: 79.4
     developer_ergonomics: 66.9
     discoverability: 91.1
     operational_transparency: 42.9
@@ -968,9 +970,9 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 100.0
+      callable: 96.3
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 55.6
       total: 27
     mcp: derived
     skills: derived
@@ -980,8 +982,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1003,13 +1005,15 @@ security:
 - kind: trust-center
   name: AWS Security Hub Trust Center
   slug: aws-security-hub-trust-center
-  summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+  summary_line: trust center published
 skill_count: 2
 skills:
 - name: custom-insight
   slug: aws-security-hub-custom-insight
+  url: https://artifacts.apis.io/aws-security-hub/skills/aws-security-hub-custom-insight.md
 - name: triage-findings
   slug: aws-security-hub-triage-findings
+  url: https://artifacts.apis.io/aws-security-hub/skills/aws-security-hub-triage-findings.md
 slug: aws-security-hub
 tags:
 - Security

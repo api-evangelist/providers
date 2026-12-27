@@ -1,0 +1,203 @@
+---
+access_model:
+  confidence: low
+  label: Enterprise
+  onboarding: unknown
+  pricing: enterprise
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    cli: na
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    ratelimit_headers_declared: na
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: served
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 20.0
+  scored_at: '2026-12-26'
+api_count: 0
+artifact_total: 3
+common:
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://synaraops.com/company#security-compliance
+- group: auth
+  href: https://artifacts.apis.io/synara/security/synara-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/synara-trust-center.yml
+- group: design
+  href: https://artifacts.apis.io/synara/conformance/synara-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/synara-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/synara/llms/synara-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/synara-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/synara/well-known/synara-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/synara-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/synara/hosts/synara-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/synara-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/synara/vendors/synara-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/synara-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/synara/security/synara-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/synara-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://synaraops.com
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://synaraops.com/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://synaraops.com/sms/terms
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://synaraops.com/privacy
+coverage:
+  checked: '2026-12-24'
+  detail: Synara's site, sitemap and llms.txt describe a managed monitoring service sold through integrators and name no API, developer docs or SDK; the only other host, api.synaraops.com, is an undocumented customer-portal SPA (not exercised beyond its root).
+  evidence:
+  - status: 200
+    url: https://synaraops.com/llms.txt
+  - status: 200
+    url: https://synaraops.com/sitemap.xml
+  - status: 404
+    url: https://synaraops.com/docs
+  - status: 200
+    url: https://api.synaraops.com/
+  reason: no-developer-program
+  state: none
+created: '2026-12-23'
+description: 'Synara (Synara Ops, Inc.) is a San Francisco AI video monitoring station for commercial sites, founded in 2026 and backed by Y Combinator. It runs on the ONVIF cameras, RTSP streams and recorders a site already has: AI triages events 24/7 and trained operators verify flagged incidents on video, then respond with live talk-down, site-contact notification or a verified police dispatch request. Security integrators resell it white-label under their own brand. Synara publishes no public developer API; its customer portal is not documented for third-party use.'
+image: https://synaraops.com/assets/social-card.png
+layout: provider
+modified: '2026-12-24'
+name: Synara
+nav: Providers
+network: true
+overview: Synara is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Video Monitoring, Physical Security, Artificial Intelligence, and Computer Vision.
+plans:
+- name: Synara Plans Pricing
+  plan_count: 0
+  slug: synara-plans-pricing
+random_paper: 14
+score:
+  band: emerging
+  composite: 15.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.66
+      facet: regulatory
+      mean: 15.1
+      score: 26.2
+      weight: 0.15
+    base: 13.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.35
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 29.8
+    contract_governance: 18.2
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 55.4
+    operational_transparency: 0.0
+  provenance:
+    conformance: first-party
+  regulatory:
+    applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 26.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Synara Domain Security
+  slug: synara-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: trust-center
+  name: Synara Trust Center
+  slug: synara-trust-center
+  summary_line: SOC 2 Type II, ISO/IEC 27001
+slug: synara
+tags:
+- Company
+- Video Monitoring
+- Physical Security
+- Artificial Intelligence
+- Computer Vision
+- Security Integrators
+- Y Combinator
+website: https://synaraops.com
+---

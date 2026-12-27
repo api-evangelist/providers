@@ -247,8 +247,10 @@ skill_count: 2
 skills:
 - name: curtilo-com-explore-dataset
   slug: curtilo-com-explore-dataset
+  url: https://artifacts.apis.io/curtilo-com/skills/curtilo-com-explore-dataset.md
 - name: curtilo-com-rank-and-compare
   slug: curtilo-com-rank-and-compare
+  url: https://artifacts.apis.io/curtilo-com/skills/curtilo-com-rank-and-compare.md
 slug: curtilo-com
 tags:
 - Company

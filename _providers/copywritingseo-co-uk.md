@@ -234,6 +234,7 @@ skill_count: 1
 skills:
 - name: submit-copywriting-enquiry
   slug: copywritingseo-co-uk-submit-copywriting-enquiry
+  url: https://artifacts.apis.io/copywritingseo-co-uk/skills/copywritingseo-co-uk-submit-copywriting-enquiry.md
 slug: copywritingseo-co-uk
 tags:
 - Company

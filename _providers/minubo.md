@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -63,16 +65,46 @@ apis:
   baseurl_source: declared
   description: Auth endpoints
   name: Minubo Auth API
+  phrasing_intents:
+  - id: auth_authenticateToken
+    intent: Get a JWT bearer token
+    question: How do I get a bearer token to call the Minubo API?
+  phrasing_ops: 1
   slug: minubo-auth-api
 - baseURL: https://api.minubo.com
   baseurl_source: declared
   description: Data endpoints
   name: Minubo Data API
+  phrasing_intents:
+  - id: data_query
+    intent: Query data with attributes, measures and filters
+    question: How do I pull data from my account with a time filter?
+  - id: data_getSchema
+    intent: Get the data model schema
+    question: Which attributes and measures can I query against?
+  phrasing_ops: 2
   slug: minubo-data-api
 - baseURL: https://api.minubo.com
   baseurl_source: declared
   description: ETL endpoints
   name: Minubo ETL API
+  phrasing_intents:
+  - id: etl_processStart
+    intent: Start an ETL data load
+    question: How do I kick off a new ETL process to load my data?
+  - id: etl_getEtlDaysStatus
+    intent: Get ETL status for past days
+    question: What was the ETL status for each day over the last month?
+  - id: etl_getCurrentEtlDayStatus
+    intent: Get today's ETL status
+    question: Has today's ETL run finished?
+  - id: etl_getProcessStatus
+    intent: Check an ETL process by UUID
+    question: How do I check the status of an ETL process I started?
+  - id: etl_getProcessStatus_1
+    intent: Get the latest ETL process status
+    question: What is the status of the most recent ETL process?
+  phrasing_ops: 5
   slug: minubo-etl-api
 arazzos:
 - description: Authenticate, discover the tenant schema, and run a data query.
@@ -327,7 +359,7 @@ score:
     catalog_gap: 57.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 68.1
     contract_governance: 18.2
@@ -340,7 +372,7 @@ score:
     countries:
     - germany
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 54.5
+  previous_composite: 54.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -357,8 +389,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -377,8 +409,10 @@ skill_count: 2
 skills:
 - name: Query Minubo commerce data
   slug: minubo-query-commerce-data
+  url: https://artifacts.apis.io/minubo/skills/minubo-query-commerce-data.md
 - name: Trigger a Minubo ETL run and monitor it
   slug: minubo-trigger-etl-and-monitor
+  url: https://artifacts.apis.io/minubo/skills/minubo-trigger-etl-and-monitor.md
 slug: minubo
 tags:
 - Company

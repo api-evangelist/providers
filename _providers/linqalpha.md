@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,58 +52,210 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 54.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.linqalpha.com
   baseurl_source: declared
   description: Briefing Agent — automated market briefings with scheduling and delivery
   name: LinqAlpha Briefing API
+  phrasing_intents:
+  - id: briefingSse
+    intent: Stream a briefing from a prompt
+    question: Can I stream a briefing back as it's generated, not wait for the full result?
+  - id: briefingPreview
+    intent: Preview a briefing as a fire-and-forget job
+    question: Can I queue a briefing and check back later for the result instead of waiting?
+  - id: briefingRun
+    intent: Run an existing briefing by ID
+    question: Can I re-run one of my saved briefings on demand?
+  - id: listBriefings
+    intent: List my scheduled briefings
+    question: Which briefings do I have scheduled?
+  - id: createBriefing
+    intent: Create a scheduled briefing
+    question: How do I create a briefing that runs automatically every day?
+  - id: updateBriefing
+    intent: Update a briefing
+    question: Can I change the topic or schedule of an existing briefing?
+  - id: deleteBriefing
+    intent: Delete a briefing
+    question: Can I delete a briefing schedule I no longer need?
+  - id: listBriefingDeliveries
+    intent: List a briefing's delivery history
+    question: When was my briefing delivered in the past?
+  phrasing_ops: 10
   slug: linqalpha-briefing-api
 - baseURL: https://api.linqalpha.com
   baseurl_source: declared
   description: Customer Connectors — customer-owned MCP connector management
   name: LinqAlpha Connectors API
+  phrasing_intents:
+  - id: getV2Connectors
+    intent: List customer connectors
+    question: Which data connectors are set up for my organization?
+  - id: postV2Connectors
+    intent: Create a customer connector
+    question: How do I add a new data connector for my organization?
+  - id: getV2ConnectorsById
+    intent: Get a customer connector
+    question: What metadata is stored for one of my connectors?
+  - id: patchV2ConnectorsById
+    intent: Update a customer connector
+    question: Can I rename an existing connector?
+  - id: deleteV2ConnectorsById
+    intent: Delete a customer connector
+    question: How do I remove a data connector from my organization?
+  - id: postV2ConnectorsByIdTest
+    intent: Test a customer connector
+    question: How do I check that a connector is working?
+  phrasing_ops: 6
   slug: linqalpha-connectors-api
 - baseURL: https://api.linqalpha.com
   baseurl_source: declared
   description: Data retrieval and mapping
   name: LinqAlpha Data API
+  phrasing_intents:
+  - id: getV1ChatMessagesByChatMessageId
+    intent: Get a chat message by ID
+    question: How do I fetch a single chat message from the LinqAlpha chat API?
+  - id: getV1References
+    intent: Get the evidence references behind a chat message
+    question: Which source documents did the LinqAlpha model cite in a chat message?
+  - id: getV2ConversationsByConversationIdReferences
+    intent: Get citations used in a conversation
+    question: Which citations did the model use in a conversation?
+  - id: getV2AnalyticsConversationsByConversationIdReferences
+    intent: Get enriched citations for an analytics conversation
+    question: Can I get the citations from an analytics conversation in normalized format with enriched metadata?
+  - id: postV1Ttsql
+    intent: Convert a natural language question to SQL
+    question: How do I turn a plain-English question into SQL that I can run?
+  - id: getV1MapTickers
+    intent: Map ticker symbols to stock IDs
+    question: How do I get the Bloomberg stock ID for a ticker like AAPL?
+  - id: getV1DocumentsByDocumentIdPresignedUrl
+    intent: Get a presigned URL for a document
+    question: How do I download the original document file behind a reference?
+  - id: getV1DocumentsBatchPresignedUrls
+    intent: Get presigned URLs for many documents
+    question: Can I download several source documents in one request?
+  phrasing_ops: 10
   slug: linqalpha-data-api
 - baseURL: https://api.linqalpha.com
   baseurl_source: declared
   description: Conversation feedback
   name: LinqAlpha Feedback API
+  phrasing_intents:
+  - id: postV1ConversationsByConversationIdFeedback
+    intent: Rate a conversation's AI responses
+    question: Can I tell Linq whether an AI response was helpful or not?
+  - id: deleteV1ConversationsByConversationIdFeedback
+    intent: Remove feedback on a conversation
+    question: Can I delete my feedback on a conversation?
+  phrasing_ops: 2
   slug: linqalpha-feedback-api
 - baseURL: https://api.linqalpha.com
   baseurl_source: declared
   description: LinqAlpha MCP — Financial data tools for AI assistants via Model Context Protocol
   name: LinqAlpha MCP API
+  phrasing_intents:
+  - id: postV1Mcp
+    intent: Query financial data through MCP
+    question: How does an AI assistant get company fundamentals and earnings estimates over MCP?
+  phrasing_ops: 1
   slug: linqalpha-mcp-api
 - baseURL: https://api.linqalpha.com
   baseurl_source: declared
   description: Research Management System
   name: LinqAlpha RMS API
+  phrasing_intents:
+  - id: postV1Organizations
+    intent: Create an organization
+    question: How do I create a new organization in LinqAlpha?
+  - id: postV1RmsChat
+    intent: Chat with the Research Management System
+    question: How do I ask a streaming research question through the RMS chat?
+  - id: postV1RmsDeepResearch
+    intent: Run a deep research search
+    question: Can I run a deep research search that pulls from specific documents or stock IDs?
+  - id: postV1StopStream
+    intent: Pause an RMS chat stream
+    question: How do I pause a streaming RMS chat I started?
+  phrasing_ops: 4
   slug: linqalpha-rms-api
 - baseURL: https://api.linqalpha.com
   baseurl_source: declared
   description: Search and generate responses
   name: LinqAlpha Search API
+  phrasing_intents:
+  - id: postV2AnalyticsMessagesByChatMessageIdJudge
+    intent: Judge an Analytics answer's source grounding
+    question: How do I check whether an Analytics answer is supported by its cited sources?
+  - id: postV1Search
+    intent: Search documents without generating a response
+    question: Can I search only the documents Linq found for a query, without a generated answer?
+  - id: postV2ChatSse
+    intent: Generate a chat answer with search results
+    question: How do I get a generated answer to a question with its search results streamed?
+  - id: postV1AnalyticsSse
+    intent: Generate an agentic analytics answer
+    question: Can I get a multi-step analytics answer with reasoning and tool calls?
+  - id: postV2AnalyticsSse
+    intent: Generate an agentic analytics answer with filters
+    question: Can I choose which document sources an analytics answer uses?
+  phrasing_ops: 5
   slug: linqalpha-search-api
 - baseURL: https://api.linqalpha.com
   baseurl_source: declared
   description: Source batch and file management
   name: LinqAlpha Source Management API
+  phrasing_intents:
+  - id: postV1SourceBatches
+    intent: Create a batch for document sources
+    question: How do I group several documents into one source batch?
+  - id: postV1SourcesUploadUrl
+    intent: Get a presigned URL to upload a file
+    question: How do I upload a file to a source batch without staging it?
+  - id: postV1Sources
+    intent: Register an uploaded file as a source
+    question: How do I register a file that's already in S3 as a source?
+  - id: getV1SourcesBySourceId
+    intent: Check a source's processing status
+    question: Is my uploaded document ready to search yet?
+  phrasing_ops: 4
   slug: linqalpha-source-management-api
 - baseURL: https://api.linqalpha.com
   baseurl_source: declared
   description: Sync status — check organization, document, and container sync progress
   name: LinqAlpha Status API
+  phrasing_intents:
+  - id: getV1StatusSync
+    intent: Check the organization's sync status
+    question: How many searchable-aware documents does my organization have, and what is the sync status?
+  - id: getV1StatusDocuments
+    intent: Check per-document sync status
+    question: Which documents in my organization are still syncing?
+  - id: getV1StatusContainers
+    intent: Check per-container sync status
+    question: What is the sync status of each container and its children?
+  phrasing_ops: 3
   slug: linqalpha-status-api
 - baseURL: https://api.linqalpha.com
   baseurl_source: declared
   description: The Vault API from LinqAlpha — 3 operation(s) for vault.
   name: LinqAlpha Vault API
+  phrasing_intents:
+  - id: postV2VaultPresignedUrl
+    intent: Get a presigned upload URL for Vault
+    question: How do I upload a file into Vault before confirming it?
+  - id: postV2VaultConfirm
+    intent: Confirm a Vault file upload
+    question: How do I register a file I already uploaded to Vault?
+  - id: getV2VaultStatus
+    intent: Check Vault document processing status
+    question: Has my Vault document finished processing?
+  phrasing_ops: 3
   slug: linqalpha-vault-api
 artifact_total: 30
 collections:
@@ -377,8 +531,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 28.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -401,10 +555,13 @@ skill_count: 3
 skills:
 - name: Run grounded LinqAlpha analytics and verify the citations
   slug: linqalpha-grounded-research
+  url: https://artifacts.apis.io/linqalpha/skills/linqalpha-grounded-research.md
 - name: Schedule and retrieve a LinqAlpha research briefing
   slug: linqalpha-scheduled-briefing
+  url: https://artifacts.apis.io/linqalpha/skills/linqalpha-scheduled-briefing.md
 - name: Upload internal documents to LinqAlpha and make them searchable
   slug: linqalpha-vault-ingestion
+  url: https://artifacts.apis.io/linqalpha/skills/linqalpha-vault-ingestion.md
 slug: linqalpha
 tags:
 - Company

@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 2
@@ -455,7 +457,7 @@ score:
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 35.6
@@ -463,7 +465,7 @@ score:
     developer_ergonomics: 73.8
     discoverability: 73.2
     operational_transparency: 35.7
-  previous_composite: 51.2
+  previous_composite: 51.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -480,8 +482,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -500,18 +502,25 @@ skill_count: 7
 skills:
 - name: openeo-authenticate
   slug: openeo-authenticate
+  url: https://artifacts.apis.io/openeo/skills/openeo-authenticate.md
 - name: openeo-batch-job
   slug: openeo-batch-job
+  url: https://artifacts.apis.io/openeo/skills/openeo-batch-job.md
 - name: openeo-discover-backend
   slug: openeo-discover-backend
+  url: https://artifacts.apis.io/openeo/skills/openeo-discover-backend.md
 - name: openeo-file-workspace
   slug: openeo-file-workspace
+  url: https://artifacts.apis.io/openeo/skills/openeo-file-workspace.md
 - name: openeo-secondary-services
   slug: openeo-secondary-services
+  url: https://artifacts.apis.io/openeo/skills/openeo-secondary-services.md
 - name: openeo-synchronous-processing
   slug: openeo-synchronous-processing
+  url: https://artifacts.apis.io/openeo/skills/openeo-synchronous-processing.md
 - name: openeo-user-defined-processes
   slug: openeo-user-defined-processes
+  url: https://artifacts.apis.io/openeo/skills/openeo-user-defined-processes.md
 slug: openeo
 tags:
 - Company

@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 2
@@ -61,101 +63,354 @@ apis:
   baseurl_source: declared
   description: Administrative operations such as jobs can be run from this set of endpoints.
   name: HM Courts & Tribunals Service Admin API
+  phrasing_intents:
+  - id: getJobStatus
+    intent: Check a background job's status
+    question: Is my background job still running?
+  - id: enableDisableDatabaseJobByName
+    intent: Enable or disable a database job
+    question: How do I turn a database job on or off?
+  - id: getDatabaseJobRetentionPeriodByName
+    intent: Get a database job's retention period
+    question: How long are closed application lists kept before deletion?
+  - id: updateDatabaseJobRetentionPeriodByName
+    intent: Change a database job's retention period
+    question: Can I change how long a database job keeps its data?
+  - id: triggerCsdsIngress
+    intent: Run CSDS ingress on demand
+    question: Can I run the CSDS data import right now instead of waiting for the schedule?
+  phrasing_ops: 5
   slug: hmcts-admin-api
 - baseURL: https://api-cp-crime-hearing-results-document-subscription.net/{version}
   baseurl_source: declared
   description: 'Application Codes are reference data, not managed in App Reg. They are required to provide a set repeatable data that can be used by Application List Entries, such as the title, wording or whether an '
   name: HM Courts & Tribunals Service Application Codes API
+  phrasing_intents:
+  - id: getApplicationCodes
+    intent: List application codes
+    question: What application codes are available for a given date?
+  - id: getApplicationCodeByCodeAndDate
+    intent: Get an application code valid on a date
+    question: What does a specific application code mean on a given date?
+  phrasing_ops: 2
   slug: hmcts-application-codes-api
 - baseURL: https://api-cp-crime-hearing-results-document-subscription.net/{version}
   baseurl_source: declared
   description: An Application List Entry records all details of an individual Application. This will always belong to an Application List.
   name: HM Courts & Tribunals Service Application List Entries API
+  phrasing_intents:
+  - id: getEntries
+    intent: List application list entries across all lists
+    question: How do I pull every application list entry across all lists?
+  - id: bulkActionPreview
+    intent: Preview a global bulk action across all lists
+    question: Can I see which entries a global bulk action would affect before applying it?
+  - id: getApplicationListEntries
+    intent: List entries on one application list
+    question: How do I list the entries on a single application list?
+  - id: createApplicationListEntry
+    intent: Add an entry to an application list
+    question: How do I add a new application to an application list?
+  - id: applicationListEntryBulkActionPreview
+    intent: Preview a bulk action on one application list
+    question: Can I preview a bulk action on entries within a single application list?
+  - id: replaceApplicationListEntryOfficials
+    intent: Replace officials on several list entries
+    question: How do I set the deciding officials on multiple entries at once?
+  - id: bulkUpdateApplicationListEntryFees
+    intent: Append fee status rows to several list entries
+    question: How do I add new fee status rows to several application list entries in one go?
+  - id: deleteApplicationListEntry
+    intent: Delete an entry from an application list
+    question: How do I permanently remove an entry from an application list?
+  phrasing_ops: 15
   slug: hmcts-application-list-entries-api
 - baseURL: https://api-cp-crime-hearing-results-document-subscription.net/{version}
   baseurl_source: declared
   description: An Application List Entry Result records the result of an individual Application. Each Application can have multiple child Results and Results cannot exist without a parent Application.
   name: HM Courts & Tribunals Service Application List Entry Results API
+  phrasing_intents:
+  - id: bulkResultApplicationListEntries
+    intent: Result many entries on one list with the same result
+    question: How do I apply the same result code to several entries on one application list?
+  - id: bulkDeleteResultEntries
+    intent: Delete several application list entry results
+    question: How do I delete a batch of application list entry results?
+  - id: bulkResultEntries
+    intent: Result entries across several application lists
+    question: Can I apply the same result to entries on different application lists at once?
+  - id: getApplicationListEntryResults
+    intent: List results for an application list entry
+    question: What results have been recorded for an application list entry?
+  - id: createApplicationListEntryResult
+    intent: Record a result for an application list entry
+    question: How do I record a result code against an application list entry?
+  - id: updateApplicationListEntryResult
+    intent: Replace an application list entry result
+    question: How do I fully replace an existing result on an application list entry?
+  phrasing_ops: 6
   slug: hmcts-application-list-entry-results-api
 - baseURL: https://api-cp-crime-hearing-results-document-subscription.net/{version}
   baseurl_source: declared
   description: An Application List records the date, time and location at which one or more Applications is to be considered by a magistrate or delegated authority.
   name: HM Courts & Tribunals Service Application Lists API
+  phrasing_intents:
+  - id: getApplicationLists
+    intent: List application lists
+    question: Which application lists are scheduled for today?
+  - id: createApplicationList
+    intent: Create an application list
+    question: How do I schedule a new application list for a court hearing?
+  - id: printApplicationLists
+    intent: Print application lists
+    question: Can I print several application lists together for a hearing day?
+  - id: deleteApplicationList
+    intent: Delete an application list
+    question: How do I permanently remove an application list?
+  - id: getApplicationList
+    intent: Get an application list
+    question: What date, time and status does a specific application list have?
+  - id: updateApplicationList
+    intent: Update an application list
+    question: How do I reschedule an existing application list?
+  phrasing_ops: 6
   slug: hmcts-application-lists-api
 - baseURL: https://api-cp-crime-hearing-results-document-subscription.net/{version}
   baseurl_source: declared
   description: The Caseworkers API from HM Courts & Tribunals Service — 5 operation(s) for caseworkers.
   name: HM Courts & Tribunals Service Caseworkers API
+  phrasing_intents:
+  - id: getCaseworkersByUidProfile
+    intent: Get my caseworker profile
+    question: What user data does the caseworker profile return?
+  - id: getCaseworkersByUidJurisdictionsByJidCaseTypesByCtidInputs
+    intent: List search inputs for a case type
+    question: Which fields can I search on for a given case type?
+  - id: getCaseworkersByUidCases
+    intent: Search a caseworker's cases
+    question: How do I find the cases assigned to a caseworker?
+  - id: getCaseworkersByUidCasesByCid
+    intent: Fetch a case for display
+    question: How do I fetch a single case for display?
+  - id: getCaseworkersByUidCasesByCidEventTriggersByEtid
+    intent: Validate a case event trigger
+    question: Can I check the pre-state conditions for an event trigger on a case?
+  phrasing_ops: 5
   slug: hmcts-caseworkers-api
 - baseURL: https://api-cp-crime-hearing-results-document-subscription.net/{version}
   baseurl_source: declared
   description: Court Locations are reference data, not managed in App Reg. They are a consolidation of both crown and magistrates courts where an application will be heard and resulted.
   name: HM Courts & Tribunals Service Court Locations API
+  phrasing_intents:
+  - id: getCourtLocations
+    intent: List court locations
+    question: Which court locations are available for a given date?
+  - id: getCourtLocationByCodeAndDate
+    intent: Get a court location valid on a date
+    question: What are the details of a specific court location on a given date?
+  phrasing_ops: 2
   slug: hmcts-court-locations-api
 - baseURL: https://api-cp-crime-hearing-results-document-subscription.net/{version}
   baseurl_source: declared
   description: Criminal Justice Areas are reference data, not managed in App Reg. They are officially recognized justice regions and used to classify records by jurisdiction.
   name: HM Courts & Tribunals Service Criminal Justice Areas API
+  phrasing_intents:
+  - id: getCriminalJusticeAreas
+    intent: List criminal justice areas
+    question: Which criminal justice areas exist in the applications register?
+  - id: getCriminalJusticeAreaByCode
+    intent: Get a criminal justice area
+    question: What is the description of a criminal justice area?
+  phrasing_ops: 2
   slug: hmcts-criminal-justice-areas-api
 - baseURL: https://api-cp-crime-hearing-results-document-subscription.net/{version}
   baseurl_source: declared
   description: The Data API from HM Courts & Tribunals Service — 2 operation(s) for data.
   name: HM Courts & Tribunals Service Data API
+  phrasing_intents:
+  - id: getDataCaseTypeById
+    intent: Get a case type's schema
+    question: What does the schema of a case type look like?
+  - id: getDataJurisdictionsByJurisdictionIdCaseType
+    intent: List case types in a jurisdiction
+    question: Which case types exist in a given jurisdiction?
+  - id: postDataJurisdictionsByJurisdictionIdCaseType
+    intent: Create a case type in a jurisdiction
+    question: How do I add a new case type to a jurisdiction?
+  phrasing_ops: 3
   slug: hmcts-data-api
 - baseURL: https://api-cp-crime-hearing-results-document-subscription.net/{version}
   baseurl_source: declared
   description: The Display API from HM Courts & Tribunals Service — 4 operation(s) for display.
   name: HM Courts & Tribunals Service Display API
+  phrasing_intents:
+  - id: getDisplayTabStructureById
+    intent: Get a case type's tab layout
+    question: How do I see the tab structure for a case type?
+  - id: getDisplayWorkBasketDefinitionById
+    intent: Get a case type's work basket UI
+    question: How do I see the work basket layout for a case type?
+  - id: getDisplaySearchInputDefinitionById
+    intent: Get a case type's search input fields
+    question: How do I see the search input fields for a case type?
+  - id: getDisplaySearchResultDefinitionById
+    intent: Get a case type's search result fields
+    question: How do I see the search result fields for a case type?
+  phrasing_ops: 4
   slug: hmcts-display-api
 - baseURL: https://api-cp-crime-hearing-results-document-subscription.net/{version}
   baseurl_source: declared
   description: The Internal API from HM Courts & Tribunals Service — 1 operation(s) for internal.
   name: HM Courts & Tribunals Service Internal API
+  phrasing_intents:
+  - id: createNotification
+    intent: Notify me when a hearing result document is ready
+    question: How do I get notified when a verdict or sentence notes are published for a hearing?
+  phrasing_ops: 1
   slug: hmcts-internal-api
 - baseURL: https://api-cp-crime-hearing-results-document-subscription.net/{version}
   baseurl_source: declared
   description: Background job operations for asynchronous tasks (polling status across all job types).
   name: HM Courts & Tribunals Service Jobs API
+  phrasing_intents:
+  - id: getJobStatusById
+    intent: Check a background job's status
+    question: Has my background job finished?
+  phrasing_ops: 1
   slug: hmcts-jobs-api
 - baseURL: https://api-cp-crime-hearing-results-document-subscription.net/{version}
   baseurl_source: declared
   description: The Notification API from HM Courts & Tribunals Service — 1 operation(s) for notification.
   name: HM Courts & Tribunals Service Notification API
+  phrasing_intents:
+  - id: getDocument
+    intent: Download a crime hearing result document
+    question: How do I download the PDF of a crime hearing result document?
+  phrasing_ops: 1
   slug: hmcts-notification-api
 - baseURL: https://api-cp-crime-hearing-results-document-subscription.net/{version}
   baseurl_source: declared
   description: Endpoints to generate and retrieve CSV reports asynchronously.
   name: HM Courts & Tribunals Service Reports API
+  phrasing_intents:
+  - id: createActivityAuditReport
+    intent: Audit user activity in the register
+    question: Who logged in and out of the register over a date range?
+  - id: createFeesReport
+    intent: Report applications that incurred a fee
+    question: Which applications attracted a fee over a date range?
+  - id: createListMaintenanceReport
+    intent: Report open application lists by date
+    question: Which application lists were open within a date range?
+  - id: createSearchWarrantsReport
+    intent: Report search warrants by date and location
+    question: Which search warrants were issued over a date range?
+  - id: createWorkloadReport
+    intent: Report processed applications by date and location
+    question: How many applications were processed over a date range?
+  - id: createDurationReport
+    intent: Report duration of closed application lists
+    question: How long did closed application lists take to process?
+  - id: createPrivateProsecutorsIndexReport
+    intent: Report private prosecution applications
+    question: Which applications commenced a private prosecution?
+  - id: downloadReport
+    intent: Download a completed report
+    question: Where do I download the CSV once a report job completes?
+  phrasing_ops: 8
   slug: hmcts-reports-api
 - baseURL: https://api-cp-crime-hearing-results-document-subscription.net/{version}
   baseurl_source: declared
   description: Result codes are reference data, not managed in App Reg. They are required to provide a set of ways an Application List Entry can be resulted. e.g. Approved/Denied.
   name: HM Courts & Tribunals Service Result Codes API
+  phrasing_intents:
+  - id: getResultCodes
+    intent: List result codes
+    question: What result codes are available for a given code or title?
+  - id: getResultCodeByCodeAndDate
+    intent: Get a result code valid on a date
+    question: Which result code was in effect for a given code on a specific date?
+  phrasing_ops: 2
   slug: hmcts-result-codes-api
 - baseURL: https://api-cp-crime-hearing-results-document-subscription.net/{version}
   baseurl_source: declared
   description: The root API from HM Courts & Tribunals Service — 1 operation(s) for root.
   name: HM Courts & Tribunals Service Root API
+  phrasing_intents:
+  - id: getRoot
+    intent: Get the root of the results validation service
+    question: What is the root endpoint of the results validation service?
+  phrasing_ops: 1
   slug: hmcts-root-api
 - baseURL: https://api-cp-crime-hearing-results-document-subscription.net/{version}
   baseurl_source: declared
   description: Standard Applicants are reference data, not managed in App Reg. Only code, name and usage dates are exposed by reference-data endpoints and exports. Personal and contact details are excluded, includin
   name: HM Courts & Tribunals Service Standard Applicants API
+  phrasing_intents:
+  - id: getStandardApplicants
+    intent: List standard applicants
+    question: Which standard applicants match a code or name?
+  - id: printStandardApplicants
+    intent: Print standard applicants
+    question: How do I get a print-ready list of standard applicants?
+  - id: getStandardApplicantByCode
+    intent: Get a standard applicant
+    question: What details are stored for one standard applicant code?
+  - id: standardApplicantsExport
+    intent: Export active standard applicants
+    question: Can I export all currently active standard applicants to CSV?
+  phrasing_ops: 4
   slug: hmcts-standard-applicants-api
 - baseURL: https://api-cp-crime-hearing-results-document-subscription.net/{version}
   baseurl_source: declared
   description: The Subscription API from HM Courts & Tribunals Service — 4 operation(s) for subscription.
   name: HM Courts & Tribunals Service Subscription API
+  phrasing_intents:
+  - id: GetEventTypes
+    intent: List event types for hearing result notifications
+    question: Which event types can I subscribe to for crime hearing results?
+  - id: createClientSubscription
+    intent: Subscribe to hearing result events
+    question: How do I get notified when a crime hearing result is published?
+  - id: getClientSubscription
+    intent: Get a hearing result subscription
+    question: What callback and event types does my hearing result subscription use?
+  - id: updateClientSubscription
+    intent: Replace a hearing result subscription
+    question: How do I change the callback URL on an existing hearing result subscription?
+  - id: deleteClientSubscription
+    intent: Delete a hearing result subscription
+    question: How do I stop hearing result notifications for good?
+  - id: rotateClientSubscriptionSecret
+    intent: Rotate a hearing result subscription's HMAC secret
+    question: How do I rotate the HMAC secret on a hearing result subscription?
+  phrasing_ops: 6
   slug: hmcts-subscription-api
 - baseURL: https://api-cp-crime-hearing-results-document-subscription.net/{version}
   baseurl_source: declared
   description: The validation API from HM Courts & Tribunals Service — 1 operation(s) for validation.
   name: HM Courts & Tribunals Service Validation API
+  phrasing_intents:
+  - id: validateDraftResults
+    intent: Validate draft hearing results
+    question: Can I check a draft verdict for errors before submitting it?
+  phrasing_ops: 1
   slug: hmcts-validation-api
 - baseURL: https://api-cp-crime-hearing-results-document-subscription.net/{version}
   baseurl_source: declared
   description: The validation-rules API from HM Courts & Tribunals Service — 2 operation(s) for validation-rules.
   name: HM Courts & Tribunals Service Validation Rules API
+  phrasing_intents:
+  - id: listValidationRules
+    intent: List all registered validation rules
+    question: What validation rules are registered for draft hearing results?
+  - id: getValidationRuleById
+    intent: Get a validation rule
+    question: What does a specific validation rule check, and is it enabled?
+  - id: updateValidationRule
+    intent: Enable, disable or change a validation rule's severity
+    question: How do I turn a validation rule on or off?
+  phrasing_ops: 3
   slug: hmcts-validation-rules-api
 artifact_total: 84
 asyncapis:
@@ -609,7 +864,7 @@ score:
     catalog_gap: 51.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 40.4
     contract_governance: 28.0
@@ -625,7 +880,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 50.7
+  previous_composite: 50.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -642,8 +897,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 30.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -666,12 +921,16 @@ skill_count: 4
 skills:
 - name: hmcts-record-application-list-entries
   slug: hmcts-record-application-list-entries
+  url: https://artifacts.apis.io/hmcts/skills/hmcts-record-application-list-entries.md
 - name: hmcts-run-applications-register-report
   slug: hmcts-run-applications-register-report
+  url: https://artifacts.apis.io/hmcts/skills/hmcts-run-applications-register-report.md
 - name: hmcts-subscribe-to-hearing-result-documents
   slug: hmcts-subscribe-to-hearing-result-documents
+  url: https://artifacts.apis.io/hmcts/skills/hmcts-subscribe-to-hearing-result-documents.md
 - name: hmcts-validate-draft-hearing-results
   slug: hmcts-validate-draft-hearing-results
+  url: https://artifacts.apis.io/hmcts/skills/hmcts-validate-draft-hearing-results.md
 slug: hmcts
 tags:
 - Company

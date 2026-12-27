@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 30
 apis:
 - baseURL: https://{sensors_data_url}/api/v3/analytics/v1
@@ -576,8 +578,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -600,12 +602,16 @@ skill_count: 4
 skills:
 - name: sensors-data-build-and-evaluate-a-segment
   slug: sensors-data-build-and-evaluate-a-segment
+  url: https://artifacts.apis.io/sensors-data/skills/sensors-data-build-and-evaluate-a-segment.md
 - name: sensors-data-provision-account-access
   slug: sensors-data-provision-account-access
+  url: https://artifacts.apis.io/sensors-data/skills/sensors-data-provision-account-access.md
 - name: sensors-data-receive-focus-webhooks
   slug: sensors-data-receive-focus-webhooks
+  url: https://artifacts.apis.io/sensors-data/skills/sensors-data-receive-focus-webhooks.md
 - name: sensors-data-run-funnel-analysis
   slug: sensors-data-run-funnel-analysis
+  url: https://artifacts.apis.io/sensors-data/skills/sensors-data-run-funnel-analysis.md
 slug: sensors-data
 tags:
 - Company

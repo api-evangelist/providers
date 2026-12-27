@@ -16,9 +16,10 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
@@ -29,7 +30,7 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_registry_listing: na
@@ -42,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.1
-  scored_at: '2026-12-20'
+  score: 39.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 113
   human_in_the_loop: 0
@@ -59,7 +62,7 @@ agentic_access:
   operation_count: 155
   slug: zoho-cliq-agentic-access
   summary_line: 155 operations · 113 acting
-api_count: 22
+api_count: 52
 apis:
 - baseURL: https://cliq.zoho.com/api/v3
   baseurl_source: declared
@@ -523,6 +526,51 @@ apis:
   slug: zoho-cliq-threads-api
 - baseURL: https://cliq.zoho.com/api/v3
   baseurl_source: declared
+  description: Attachments Module
+  name: Zoho Cliq Attachments API
+  slug: zoho-cliq-attachments-api
+- baseURL: https://cliq.zoho.com/api/v3
+  baseurl_source: declared
+  description: Auto Responses Module
+  name: Zoho Cliq Autoresponses API
+  slug: zoho-cliq-autoresponses-api
+- baseURL: https://cliq.zoho.com/api/v3
+  baseurl_source: declared
+  description: Buttons Module
+  name: Zoho Cliq Buttons API
+  slug: zoho-cliq-buttons-api
+- baseURL: https://cliq.zoho.com/api/v3
+  baseurl_source: declared
+  description: Channels Module
+  name: Zoho Cliq Channels API
+  slug: zoho-cliq-channels-api
+- baseURL: https://cliq.zoho.com/adminapi/v3
+  baseurl_source: declared
+  description: Custom Domain Module
+  name: Zoho Cliq Customdomain API
+  slug: zoho-cliq-customdomain-api
+- baseURL: https://cliq.zoho.com/adminapi/v3
+  baseurl_source: declared
+  description: Custom Email Module
+  name: Zoho Cliq Customemail API
+  slug: zoho-cliq-customemail-api
+- baseURL: https://cliq.zoho.com/api/v3
+  baseurl_source: declared
+  description: Schedulers Module
+  name: Zoho Cliq Schedulers API
+  slug: zoho-cliq-schedulers-api
+- baseURL: https://cliq.zoho.com/api/v3
+  baseurl_source: declared
+  description: Hashtags Module
+  name: Zoho Cliq Tags API
+  slug: zoho-cliq-tags-api
+- baseURL: https://cliq.zoho.com/api/v3
+  baseurl_source: declared
+  description: Teams Module
+  name: Zoho Cliq Teams API
+  slug: zoho-cliq-teams-api
+- baseURL: https://cliq.zoho.com/api/v3
+  baseurl_source: declared
   description: Scheduled Messages Module
   name: Zoho Cliq Scheduled Messages API
   phrasing_intents:
@@ -562,7 +610,11 @@ apis:
     question: How do I turn on dark mode for the interface?
   phrasing_ops: 2
   slug: zoho-cliq-user-preferences-api
-artifact_total: 99
+artifact_total: 114
+asyncapis:
+- description: ''
+  name: Zoho Cliq Webhooks
+  slug: zoho-cliq-webhooks
 collections:
 - collection_type: open
   name: Bots API
@@ -631,6 +683,16 @@ collections:
   name: Bots userpreferences API
   slug: open-zoho-cliq-userpreferences-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/zoho-cliq/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-cliq/asyncapi/zoho-cliq-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/zoho-cliq-webhooks.yml
 - group: start
   title: ''
   type: DeveloperPortal
@@ -711,17 +773,17 @@ common:
 - group: other
   href: https://artifacts.apis.io/zoho-cliq/hosts/zoho-cliq-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/zoho-cliq-hosts.yml
 - group: build
   href: https://artifacts.apis.io/zoho-cliq/integrations/zoho-cliq-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/zoho-cliq-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/zoho-cliq/vendors/zoho-cliq-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/zoho-cliq-vendors.yml
 - group: commercial
   title: ''
@@ -950,6 +1012,15 @@ json_schemas:
 - name: Zoho Cliq Userpreferences Schemas
   property_count: 0
   slug: userpreferences
+- name: NoResponse
+  property_count: 1
+  slug: zoho-cliq-no-response
+- name: update-user-preferences-request
+  property_count: 18
+  slug: zoho-cliq-update-user-preferences-request
+- name: user-preferences-response
+  property_count: 1
+  slug: zoho-cliq-user-preferences-response
 jsonld:
 - class_count: 120
   name: Zoho Cliq Context
@@ -968,13 +1039,13 @@ modified: '2026-11-25'
 name: Zoho Cliq
 nav: Providers
 network: true
-overview: 'Zoho Cliq publishes 22 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Bots API, Chats API, Dndsettings API, and 18 more. Tagged areas include Messaging, Team Collaboration, Chat, Bots, and Webhook.
+overview: 'Zoho Cliq publishes 52 API contracts, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Bots API, Chats API, Dndsettings API, and 27 more. Tagged areas include Messaging, Team Collaboration, Chat, Bots, and Webhook.
 
 
-  The Zoho Cliq catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Zoho Cliq catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  Zoho Cliq''s developer surface includes getting-started guide, support, signup flow, authentication, documentation, engineering blog, pricing, and 32 more developer resources.'
+  Zoho Cliq''s developer surface includes getting-started guide, support, signup flow, authentication, documentation, engineering blog, pricing, and 34 more developer resources.'
 plans:
 - name: Zoho Cliq Plans Pricing
   plan_count: 20
@@ -1000,15 +1071,15 @@ rules:
     warn: 4
   slug: zoho-cliq-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 106
+  effective_rule_count: 105
   extends:
   - spectral:oas
   name: Zoho Cliq API Rules
-  rule_count: 65
+  rule_count: 64
   severity_counts:
     error: 41
     hint: 0
-    info: 4
+    info: 3
     warn: 20
   slug: zoho-cliq-rules
 scopes:
@@ -1018,7 +1089,7 @@ scopes:
   summary_line: 61 scopes · implicit/authorizationCode
 score:
   band: strong
-  composite: 64.2
+  composite: 66.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1033,25 +1104,25 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 57.67
+    base: 59.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.22
+    uncapped: 66.13
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 39
     catalog_earned: 82.8
     catalog_earned_first_party: 12.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 1.9
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 72.1
-    developer_ergonomics: 48.8
-    discoverability: 86.7
-    operational_transparency: 38.1
-  previous_composite: 64.1
+    contract_quality: 73.3
+    developer_ergonomics: 50.6
+    discoverability: 90.0
+    operational_transparency: 45.2
+  previous_composite: 64.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1059,16 +1130,17 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 21
+      total: 30
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1087,6 +1159,14 @@ security:
   name: Zoho Cliq Vulnerability Disclosure
   slug: zoho-cliq-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: zoho-cliq-create-function-with-handler
+  slug: zoho-cliq-create-function-with-handler
+  url: https://artifacts.apis.io/zoho-cliq/skills/zoho-cliq-create-function-with-handler.md
+- name: zoho-cliq-messageactions-create-and-list
+  slug: zoho-cliq-messageactions-create-and-list
+  url: https://artifacts.apis.io/zoho-cliq/skills/zoho-cliq-messageactions-create-and-list.md
 slug: zoho-cliq
 tags:
 - Messaging

@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -62,26 +64,72 @@ apis:
   baseurl_source: declared
   description: Availability calendar.
   name: Withlocals Availability API
+  phrasing_intents:
+  - id: availabilityCalendar
+    intent: Get day-by-day availability for a product
+    question: Which dates are still available for a product?
+  phrasing_ops: 1
   slug: withlocals-availability-api
 - baseURL: https://test-api.withlocals.com/v1/partner
   baseurl_source: declared
   description: Reserve, confirm, amend, cancel, and read bookings.
   name: Withlocals Bookings API
+  phrasing_intents:
+  - id: listBookings
+    intent: List bookings
+    question: How do I see all the bookings made for a product?
+  - id: createBooking
+    intent: Create a confirmed booking
+    question: How do I book a tour for a guest?
+  - id: getBooking
+    intent: Get a booking
+    question: What are the details of one booking?
+  - id: amendBooking
+    intent: Change a booking's date, time or party size
+    question: Can I move a booking to a different date or time?
+  - id: cancelBooking
+    intent: Cancel a booking
+    question: How do I cancel a guest's booking?
+  phrasing_ops: 5
   slug: withlocals-bookings-api
 - baseURL: https://test-api.withlocals.com/v1/partner
   baseurl_source: declared
   description: Bookable products.
   name: Withlocals Products API
+  phrasing_intents:
+  - id: listProducts
+    intent: List bookable products
+    question: What products can I book through the partner API?
+  - id: getProduct
+    intent: Get a single product
+    question: How do I fetch one product by id?
+  phrasing_ops: 2
   slug: withlocals-products-api
 - baseURL: https://test-api.withlocals.com/v1/partner
   baseurl_source: declared
   description: Self-describing supplier metadata.
   name: Withlocals Supplier API
+  phrasing_intents:
+  - id: getSupplier
+    intent: Get the supplier's self-description
+    question: What is the name of the supplier I'm connected to?
+  phrasing_ops: 1
   slug: withlocals-supplier-api
 - baseURL: https://test-api.withlocals.com/v1/partner
   baseurl_source: declared
   description: Out-of-band events delivered by Withlocals to a partner-registered URL. Register at `PUT /webhooks`. See the *Webhooks* section for the delivery contract and the events Withlocals sends.
   name: Withlocals Webhooks API
+  phrasing_intents:
+  - id: getWebhook
+    intent: Get the registered webhook URL
+    question: Which webhook URL is my partner account currently registered for events?
+  - id: setWebhook
+    intent: Register or update the webhook URL
+    question: How do I register a webhook URL for booking events?
+  - id: deleteWebhook
+    intent: Remove the webhook registration
+    question: How do I stop receiving webhook events?
+  phrasing_ops: 3
   slug: withlocals-webhooks-api
 artifact_total: 24
 asyncapis:
@@ -394,7 +442,7 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 40.4
     contract_governance: 12.1
@@ -402,7 +450,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 83.9
     operational_transparency: 21.4
-  previous_composite: 55.6
+  previous_composite: 55.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -419,8 +467,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -443,10 +491,13 @@ skill_count: 3
 skills:
 - name: withlocals-book-experience
   slug: withlocals-book-experience
+  url: https://artifacts.apis.io/withlocals/skills/withlocals-book-experience.md
 - name: withlocals-manage-booking
   slug: withlocals-manage-booking
+  url: https://artifacts.apis.io/withlocals/skills/withlocals-manage-booking.md
 - name: withlocals-webhooks
   slug: withlocals-webhooks
+  url: https://artifacts.apis.io/withlocals/skills/withlocals-webhooks.md
 slug: withlocals
 tags:
 - Company

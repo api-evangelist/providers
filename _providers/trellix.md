@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -104,66 +106,155 @@ apis:
   baseurl_source: declared
   description: Retrieve the history of response actions executed on managed endpoints through the EDR platform.
   name: Trellix Action History API
+  phrasing_intents:
+  - id: listActionHistory
+    intent: List EDR response actions
+    question: Which response actions have been executed on endpoints?
+  phrasing_ops: 1
   slug: trellix-action-history-api
 - baseURL: https://api.manage.trellix.com
   baseurl_source: declared
   description: Query detection counts, severity rankings, and first detection timestamps for systems affected by threats.
   name: Trellix Affected Hosts API
+  phrasing_intents:
+  - id: listAffectedHosts
+    intent: List hosts affected by threats
+    question: Which hosts were affected by a particular threat?
+  phrasing_ops: 1
   slug: trellix-affected-hosts-api
 - baseURL: https://api.manage.trellix.com
   baseurl_source: declared
   description: Access discrete detection alerts containing process, user, and host context with trace identifiers and severity scores.
   name: Trellix Alerts API
+  phrasing_intents:
+  - id: listAlerts
+    intent: List EDR detection alerts
+    question: What detections has EDR raised on my endpoints?
+  phrasing_ops: 1
   slug: trellix-alerts-api
 - baseURL: https://api.manage.trellix.com
   baseurl_source: declared
   description: Retrieve individual detection events with process names, command lines, hash identifiers, and domain information.
   name: Trellix Detections API
+  phrasing_intents:
+  - id: listDetections
+    intent: List detections across endpoints
+    question: Which detections have been raised across my managed endpoints?
+  phrasing_ops: 1
   slug: trellix-detections-api
 - baseURL: https://api.manage.trellix.com
   baseurl_source: declared
   description: Manage and query endpoint devices registered in ePO SaaS, including device attributes, agent status, and system information.
   name: Trellix Devices API
+  phrasing_intents:
+  - id: listDevices
+    intent: List managed endpoint devices
+    question: Which endpoints are registered and managed in ePO SaaS?
+  - id: getDevice
+    intent: Get a managed device's details
+    question: What hardware and agent status does a specific endpoint have?
+  phrasing_ops: 2
   slug: trellix-devices-api
 - baseURL: https://api.manage.trellix.com
   baseurl_source: declared
   description: The Epo API from Trellix — 2 operation(s) for epo.
   name: Trellix Epo API
+  phrasing_intents:
+  - id: listTags
+    intent: List tags in ePO SaaS
+    question: What tags are configured in my ePO SaaS tenant?
+  - id: createTag
+    intent: Create a tag
+    question: How do I create a tag to group devices?
+  - id: getTag
+    intent: Get a tag's details
+    question: What criteria does a particular tag use for automatic assignment?
+  - id: deleteTag
+    intent: Delete a tag
+    question: How do I remove a tag I no longer use?
+  phrasing_ops: 4
   slug: trellix-epo-api
 - baseURL: https://api.manage.trellix.com
   baseurl_source: declared
   description: Retrieve threat events and security incidents detected across managed endpoints. Events have a 3-day retention period.
   name: Trellix Events API
+  phrasing_intents:
+  - id: listEvents
+    intent: List threat events across endpoints
+    question: What malware detections and policy violations have been reported across my endpoints?
+  phrasing_ops: 1
   slug: trellix-events-api
 - baseURL: https://api.manage.trellix.com
   baseurl_source: declared
   description: Manage device groups and organizational hierarchy within the ePO SaaS console.
   name: Trellix Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List device groups
+    question: What device groups are configured in my ePO SaaS tenant?
+  phrasing_ops: 1
   slug: trellix-groups-api
 - baseURL: https://api.manage.trellix.com
   baseurl_source: declared
   description: Execute and manage saved queries against the ePO SaaS data store for reporting and analysis.
   name: Trellix Queries API
+  phrasing_intents:
+  - id: listQueries
+    intent: List saved queries
+    question: Which saved queries are available in ePO SaaS?
+  - id: executeQuery
+    intent: Run a saved query
+    question: How do I run a saved query against the data store?
+  phrasing_ops: 2
   slug: trellix-queries-api
 - baseURL: https://api.manage.trellix.com
   baseurl_source: declared
   description: Execute response actions on endpoints such as killing processes, quarantining files, or isolating hosts.
   name: Trellix Reactions API
+  phrasing_intents:
+  - id: createReaction
+    intent: Run a response reaction on an endpoint
+    question: How do I kill a malicious process on a host?
+  phrasing_ops: 1
   slug: trellix-reactions-api
 - baseURL: https://api.manage.trellix.com
   baseurl_source: declared
   description: Trigger automated response actions on managed endpoints, including policy enforcement and remediation tasks.
   name: Trellix Response Actions API
+  phrasing_intents:
+  - id: createResponseAction
+    intent: Trigger a response action on devices
+    question: How do I trigger a policy enforcement or scan on several endpoints at once?
+  phrasing_ops: 1
   slug: trellix-response-actions-api
 - baseURL: https://api.manage.trellix.com
   baseurl_source: declared
   description: Execute real-time searches across managed endpoints to hunt for indicators of compromise and suspicious activity.
   name: Trellix Searches API
+  phrasing_intents:
+  - id: createSearch
+    intent: Start a real-time hunt across endpoints
+    question: How do I hunt for a file hash across all my endpoints right now?
+  - id: listSearches
+    intent: List real-time searches
+    question: Which real-time hunts are currently running across my endpoints?
+  - id: getSearch
+    intent: Get a hunt's results
+    question: Where do I see the results of a hunt I started?
+  phrasing_ops: 3
   slug: trellix-searches-api
 - baseURL: https://api.manage.trellix.com
   baseurl_source: declared
   description: Query aggregated threat intelligence including threat names, severity rankings, SHA256 hashes, and MITRE ATT&CK mappings.
   name: Trellix Threats API
+  phrasing_intents:
+  - id: listThreats
+    intent: List detected threats
+    question: Which threats have been detected across my endpoints?
+  - id: getThreat
+    intent: Get a threat's details
+    question: What alerts and hosts are associated with a detected threat?
+  phrasing_ops: 2
   slug: trellix-threats-api
 artifact_total: 97
 collections:
@@ -686,13 +777,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 48.19
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 63.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.8
+  delta: 0.0
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
@@ -700,7 +791,7 @@ score:
     developer_ergonomics: 29.7
     discoverability: 83.9
     operational_transparency: 47.6
-  previous_composite: 41.4
+  previous_composite: 48.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -717,9 +808,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -737,10 +828,13 @@ skill_count: 3
 skills:
 - name: trellix-manage-tags
   slug: trellix-manage-tags
+  url: https://artifacts.apis.io/trellix/skills/trellix-manage-tags.md
 - name: trellix-queries-run
   slug: trellix-queries-run
+  url: https://artifacts.apis.io/trellix/skills/trellix-queries-run.md
 - name: trellix-search-create-get-list
   slug: trellix-search-create-get-list
+  url: https://artifacts.apis.io/trellix/skills/trellix-search-create-get-list.md
 slug: trellix
 tags:
 - Cloud Security

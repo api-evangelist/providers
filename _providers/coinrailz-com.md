@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.1
-  scored_at: '2026-12-20'
+  score: 44.8
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: 'Remote MCP server on the primary domain: POST https://coinrailz.com/mcp (JSON-RPC 2.0). tools/list is open and returns 80 tools with input and output schemas; tool calls are metered (X-API-KEY prepaid'
@@ -797,7 +799,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 55.3
     contract_governance: 31.8
@@ -805,7 +807,7 @@ score:
     developer_ergonomics: 45.9
     discoverability: 75.0
     operational_transparency: 42.9
-  previous_composite: 52.5
+  previous_composite: 52.6
   provenance:
     conformance: first-party
     contracts:
@@ -821,8 +823,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 21.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -845,12 +847,16 @@ skill_count: 4
 skills:
 - name: Buy prepaid credits by card (hosted checkout)
   slug: coinrailz-com-buy-credits-by-card
+  url: https://artifacts.apis.io/coinrailz-com/skills/coinrailz-com-buy-credits-by-card.md
 - name: Onboard an agent with the free trial key
   slug: coinrailz-com-onboard-with-trial-key
+  url: https://artifacts.apis.io/coinrailz-com/skills/coinrailz-com-onboard-with-trial-key.md
 - name: Park idle USDC in the yield vault
   slug: coinrailz-com-park-usdc-in-yield-vault
+  url: https://artifacts.apis.io/coinrailz-com/skills/coinrailz-com-park-usdc-in-yield-vault.md
 - name: Pay for a single call with x402 USDC
   slug: coinrailz-com-pay-per-call-with-x402
+  url: https://artifacts.apis.io/coinrailz-com/skills/coinrailz-com-pay-per-call-with-x402.md
 slug: coinrailz-com
 tags:
 - Company

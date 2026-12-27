@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 60.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://blazefeed.clipro.tv
@@ -344,8 +346,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -365,8 +367,10 @@ skill_count: 2
 skills:
 - name: wsc-sports-sync-content-catalog
   slug: wsc-sports-sync-content-catalog
+  url: https://artifacts.apis.io/wsc-sports/skills/wsc-sports-sync-content-catalog.md
 - name: wsc-sports-trending-content
   slug: wsc-sports-trending-content
+  url: https://artifacts.apis.io/wsc-sports/skills/wsc-sports-trending-content.md
 slug: wsc-sports
 tags:
 - Company

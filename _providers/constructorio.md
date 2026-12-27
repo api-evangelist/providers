@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 17
 apis:
 - description: Remote, anonymously reachable Model Context Protocol server published by Constructor that exposes documentation search/fetch and OpenAPI endpoint discovery tools to AI coding tools such as Claude, Cur
@@ -1206,8 +1208,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1230,14 +1232,19 @@ skill_count: 5
 skills:
 - name: constructorio-ai-shopping-agent
   slug: constructorio-ai-shopping-agent
+  url: https://artifacts.apis.io/constructorio/skills/constructorio-ai-shopping-agent.md
 - name: constructorio-catalog-ingestion
   slug: constructorio-catalog-ingestion
+  url: https://artifacts.apis.io/constructorio/skills/constructorio-catalog-ingestion.md
 - name: constructorio-merchandising-rules
   slug: constructorio-merchandising-rules
+  url: https://artifacts.apis.io/constructorio/skills/constructorio-merchandising-rules.md
 - name: constructorio-search-and-browse
   slug: constructorio-search-and-browse
+  url: https://artifacts.apis.io/constructorio/skills/constructorio-search-and-browse.md
 - name: constructorio-search-configuration
   slug: constructorio-search-configuration
+  url: https://artifacts.apis.io/constructorio/skills/constructorio-search-configuration.md
 slug: constructorio
 tags:
 - Company

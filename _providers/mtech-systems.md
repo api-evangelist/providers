@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: MTech Systems supply chain data management platform with AI and BI capabilities for poultry and animal protein producers.
@@ -55,6 +57,19 @@ apis:
   slug: mtech-systems
 artifact_total: 6
 common:
+- group: other
+  href: https://artifacts.apis.io/mtech-systems/hosts/mtech-systems-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/mtech-systems-hosts.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://mtechsystems.io/help-center/
+- group: auth
+  title: ''
+  type: Security
+  url: https://mtechsystems.io/p-2/swine/mtech-plus/se-deck/security/
 - group: commercial
   href: https://artifacts.apis.io/mtech-systems/plans/mtech-systems-plans-pricing.yml
   title: ''
@@ -101,6 +116,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/mtech-systems-compliance.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://mtechsystems.io/legal/privacy-policy/
 created: '2025-02-24'
 description: MTech Systems provides full supply chain data management with artificial intelligence and business intelligence functionality for poultry and animal protein producers, including the Amino, Sonar, Proline, and Axis products.
 finops:
@@ -120,7 +139,7 @@ network: true
 overview: 'MTech Systems is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Agriculture, Business Intelligence, Data Management, and Poultry.
 
 
-  MTech Systems'' developer surface includes engineering blog and 9 more developer resources.'
+  MTech Systems'' developer surface includes support, engineering blog, and 12 more developer resources.'
 plans:
 - name: MTech Systems Plans Pricing
   plan_count: 3
@@ -132,43 +151,44 @@ rate_limits:
   slug: mtech-systems-rate-limits
 score:
   band: emerging
-  composite: 11.8
+  composite: 16.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.47
+      contribution: -0.16
       facet: regulatory
       mean: 15.1
-      score: 5.3
+      score: 14.0
       weight: 0.15
-    base: 13.29
+    base: 16.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.82
+    uncapped: 16.08
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 15
     catalog_earned: 38.0
     catalog_earned_first_party: 0.0
     catalog_gap: 77.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 4.3
   facets:
-    access_clarity: 17.0
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.3
     discoverability: 57.1
-    operational_transparency: 7.1
-  previous_composite: 11.7
-  provenance: null
+    operational_transparency: 16.7
+  previous_composite: 11.8
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 14.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -183,7 +203,7 @@ security:
 - kind: trust-center
   name: MTech Systems Trust Center
   slug: mtech-systems-trust-center
-  summary_line: SOC 2
+  summary_line: trust center published
 slug: mtech-systems
 tags:
 - Artificial Intelligence

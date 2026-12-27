@@ -36,8 +36,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 0
 common:
@@ -53,6 +55,14 @@ common:
   title: SuccessFactors
   type: ParentCompany
   url: https://apis.io/providers/successfactors/
+coverage:
+  checked: '2026-12-21'
+  detail: 'Marked dead 2026-12-21: CubeTree was acquired by SuccessFactors in 2010 and the product was folded in; cubetree.com no longer resolves to a live site.'
+  evidence:
+  - status: unreachable
+    url: https://www.cubetree.com
+  reason: defunct
+  state: none
 created: '2026-07-17'
 description: 'CubeTree was an enterprise social collaboration software startup (founded 2008, Redwood City, California) offering a business social network with wikis, blogs, file sharing, and activity feeds. It was acquired by SuccessFactors in 2010 (deal valued up to $50M) and folded into the SuccessFactors Business Alignment suite; SAP subsequently acquired SuccessFactors in 2012 and the product was absorbed into SAP SuccessFactors / SAP Jam. CubeTree no longer operates as an independent company: the cubetree.com domain is parked under SAP nameservers with no live web presence, developer portal, documentation, or API. Surfaced as a trinity-ventures portfolio company; retained as a historical/defunct network record with no enrichable API surface.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cubetree.png
@@ -67,7 +77,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 0
+    artifact_dirs: 3
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,8 +108,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 0.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

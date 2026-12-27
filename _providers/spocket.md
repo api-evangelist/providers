@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Hosted MCP server (Streamable HTTP) with ~20 tools for deploying and managing always-on apps. Uses OAuth 2.1 with PKCE and dynamic client registration; usable by any account holder from Claude Code, C
@@ -251,8 +253,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -272,12 +274,16 @@ skill_count: 4
 skills:
 - name: Put a Spocket app on a custom domain
   slug: spocket-custom-domain
+  url: https://artifacts.apis.io/spocket/skills/spocket-custom-domain.md
 - name: Deploy an app to Spocket and verify it is healthy
   slug: spocket-deploy-and-verify
+  url: https://artifacts.apis.io/spocket/skills/spocket-deploy-and-verify.md
 - name: Diagnose a failing Spocket app and get it running again
   slug: spocket-diagnose-and-recover
+  url: https://artifacts.apis.io/spocket/skills/spocket-diagnose-and-recover.md
 - name: Provision hosting for your own customers over the Spocket Platform API
   slug: spocket-reseller-provisioning
+  url: https://artifacts.apis.io/spocket/skills/spocket-reseller-provisioning.md
 slug: spocket
 tags:
 - Platform-as-a-Service

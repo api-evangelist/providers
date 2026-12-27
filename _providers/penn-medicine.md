@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -74,22 +76,78 @@ apis:
   baseurl_source: declared
   description: HL7 FHIR Bulk Data Access (Flat FHIR) Group-level export.
   name: Penn Medicine Bulk Data API
+  phrasing_intents:
+  - id: exportGroup
+    intent: Export a group of patients as flat FHIR
+    question: How do I export a group of patients as flat FHIR files?
+  phrasing_ops: 1
   slug: penn-medicine-bulk-data-api
 - baseURL: https://ssproxy.pennhealth.com/PRD-FHIR/api/FHIR/R4
   baseurl_source: declared
   description: Patient-mediated clinical and claims data resources required under CMS-9115-F.
   name: Penn Medicine Patient Access API
+  phrasing_intents:
+  - id: readPatient
+    intent: Get a patient record
+    question: How do I look up a patient's demographic and contact details by ID?
+  - id: searchPatient
+    intent: Find a patient by ID
+    question: How do I find a patient when I only know their patient ID?
+  - id: searchAllergyIntolerance
+    intent: List a patient's allergies
+    question: What allergies does a patient have on file?
+  - id: searchCondition
+    intent: List a patient's diagnoses
+    question: What diagnoses are recorded for a patient?
+  - id: searchObservation
+    intent: List a patient's vitals and lab results
+    question: What vital signs and lab results are on file for a patient?
+  - id: searchMedicationRequest
+    intent: List a patient's medication orders
+    question: What medications has a patient been prescribed?
+  - id: searchImmunization
+    intent: List a patient's immunizations
+    question: Which vaccines has a patient received?
+  - id: searchProcedure
+    intent: List a patient's procedures
+    question: What procedures has a patient undergone?
+  phrasing_ops: 14
   slug: penn-medicine-patient-access-api
 - baseURL: https://ssproxy.pennhealth.com/PRD-FHIR/api/FHIR/R4
   baseurl_source: declared
   description: Public provider, organization, location, and endpoint resources required under CMS-9115-F.
   name: Penn Medicine Provider Directory API
+  phrasing_intents:
+  - id: searchPractitioner
+    intent: Find a practitioner by name
+    question: How do I look up a doctor by name in the provider directory?
+  - id: searchPractitionerRole
+    intent: Find a practitioner's role or specialty
+    question: Which practitioner role has a given specialty?
+  - id: searchOrganization
+    intent: Find an organization
+    question: How do I find a hospital or practice by name?
+  - id: searchLocation
+    intent: Find a care location
+    question: How do I find a clinic location by address?
+  - id: searchEndpoint
+    intent: Find a service endpoint
+    question: How do I find a service endpoint by ID?
+  phrasing_ops: 5
   slug: penn-medicine-provider-directory-api
 - baseURL: https://ssproxy.pennhealth.com/PRD-FHIR/api/FHIR/R4
   baseurl_source: declared
   conformant_ops: 0
   description: SMART on FHIR launch and discovery endpoints.
   name: Penn Medicine SMART API
+  phrasing_intents:
+  - id: getCapabilityStatement
+    intent: Read the FHIR capability statement
+    question: Which FHIR resources and interactions does the server support?
+  - id: getSmartConfiguration
+    intent: Read the SMART on FHIR configuration
+    question: Where are the OAuth endpoints for SMART on FHIR apps?
+  phrasing_ops: 2
   slug: penn-medicine-smart-api
 artifact_total: 54
 collections:
@@ -380,13 +438,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 42.35
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 64.0
     catalog_earned_first_party: 0.0
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 14.9
     contract_governance: 27.3
@@ -394,7 +452,7 @@ score:
     developer_ergonomics: 36.0
     discoverability: 64.3
     operational_transparency: 21.4
-  previous_composite: 42.2
+  previous_composite: 42.3
   provenance:
     agentic_access: derived
     contracts:
@@ -408,8 +466,8 @@ score:
     regime: Health
     regime_id: health
     score: 27.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

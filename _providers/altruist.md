@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 1
@@ -1262,8 +1264,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 39.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1286,12 +1288,16 @@ skill_count: 4
 skills:
 - name: altruist-cash-transfer-create-and-list
   slug: altruist-cash-transfer-create-and-list
+  url: https://artifacts.apis.io/altruist/skills/altruist-cash-transfer-create-and-list.md
 - name: altruist-create-and-retrieve-funding-account
   slug: altruist-create-and-retrieve-funding-account
+  url: https://artifacts.apis.io/altruist/skills/altruist-create-and-retrieve-funding-account.md
 - name: altruist-create-and-retrieve-transfer
   slug: altruist-create-and-retrieve-transfer
+  url: https://artifacts.apis.io/altruist/skills/altruist-create-and-retrieve-transfer.md
 - name: altruist-create-bundle-with-drafts
   slug: altruist-create-bundle-with-drafts
+  url: https://artifacts.apis.io/altruist/skills/altruist-create-bundle-with-drafts.md
 slug: altruist
 tags:
 - Company

@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -475,8 +477,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 21.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -495,10 +497,13 @@ skill_count: 3
 skills:
 - name: Manage contacts and groups
   slug: sendhub-manage-contacts-groups
+  url: https://artifacts.apis.io/sendhub/skills/sendhub-manage-contacts-groups.md
 - name: Read the two-way texting inbox
   slug: sendhub-read-inbox
+  url: https://artifacts.apis.io/sendhub/skills/sendhub-read-inbox.md
 - name: Send an SMS to contacts or groups
   slug: sendhub-send-message
+  url: https://artifacts.apis.io/sendhub/skills/sendhub-send-message.md
 slug: sendhub
 tags:
 - Company

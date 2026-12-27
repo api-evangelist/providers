@@ -39,22 +39,24 @@ agent_readiness:
     mcp_server: verified
     mcp_tool_quality: na
     model_metadata: na
-    onboarding_descriptor: false
+    onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
     oss_license_coverage: na
-    pagination_ratio: na
+    pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
-    rate_limit_signal: documented
+    rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 70.0
-  scored_at: '2026-12-20'
+  score: 71.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -62,7 +64,7 @@ agentic_access:
   operation_count: 22
   slug: carsxe-agentic-access
   summary_line: 22 operations · 3 acting
-api_count: 1
+api_count: 2
 apis:
 - description: VIN decoding and comprehensive vehicle specification lookup. Returns year, make, model, trim, engine, drivetrain, body style, and detailed feature and option data for a given North American VIN.
   name: CarsXE Vehicle Specifications API
@@ -96,6 +98,7 @@ apis:
   slug: obd-codes-decoder-api
 - baseURL: https://api.carsxe.com
   baseurl_source: declared
+  conformant_ops: 2
   description: VIN decoding for North American and international vehicles — 2 operations (getVehicleSpecs, getInternationalVinDecoder) returning year, make, model, trim, engine, drivetrain, body style, dimensions, e
   name: CarsXE Specifications API
   phrasing_intents:
@@ -122,6 +125,7 @@ apis:
   slug: carsxe-market-value-api
 - baseURL: https://api.carsxe.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Safety recall lookup — 6 operations covering single-VIN recalls, recalls by year/make/model, and the asynchronous Recalls Batch surface (submit up to 10,000 VINs, poll status, retrieve or download res
   name: CarsXE Recalls API
   phrasing_intents:
@@ -157,6 +161,7 @@ apis:
   slug: carsxe-history-api
 - baseURL: https://api.carsxe.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Vehicle imagery search — 1 operation (getVehicleImages) returning photo links, thumbnails, sources and dimensions filtered by make, model, year, trim, colour, angle, photo type and transparent-backgro
   name: CarsXE Images API
   phrasing_intents:
@@ -180,6 +185,7 @@ apis:
   slug: carsxe-recognition-api
 - baseURL: https://api.carsxe.com
   baseurl_source: declared
+  conformant_ops: 3
   description: Vehicle lookup without a VIN — 3 operations (getYearMakeModel, getYearMakeModelOptions, decodeObdCode) returning trims, features and option packages by year/make/model, dropdown population data, and O
   name: CarsXE Year Make Model API
   phrasing_intents:
@@ -233,7 +239,22 @@ apis:
     question: Can I decode a South African or Australian registration number into vehicle details?
   phrasing_ops: 3
   slug: carsxe-plate-decoder-api
-artifact_total: 44
+- baseURL: https://api.carsxe.com
+  baseurl_source: declared
+  description: Lender collateral risk assessment by VIN, single and batch
+  name: CarsXE Collateral Score API
+  slug: carsxe-collateral-score-api
+- baseURL: https://api.carsxe.com
+  baseurl_source: declared
+  description: Vehicle total cost of ownership projections
+  name: CarsXE Vehicle TCO API
+  slug: carsxe-vehicle-tco-api
+- baseURL: https://api.carsxe.com
+  baseurl_source: declared
+  description: Monitor VINs and receive signed recall and retail-value webhooks
+  name: CarsXE VIN Watchlist API
+  slug: carsxe-vin-watchlist-api
+artifact_total: 49
 asyncapis:
 - description: ''
   name: Carsxe Recalls Batch Webhooks
@@ -258,6 +279,25 @@ collections:
   name: CarsXE Vehicle Data API
   slug: open-carsxe
 common:
+- group: start
+  href: https://artifacts.apis.io/carsxe/well-known/carsxe-api-onboarding.json
+  title: API Onboarding Descriptor (derived from a recorded agent onboarding, 2026-12-23)
+  type: APIOnboarding
+  url: well-known/carsxe-api-onboarding.json
+- group: auth
+  title: Operation Certification (live-call conformance, 7 operations, 2026-12-23)
+  type: Certification
+  url: https://artifacts.apis.io/carsxe/certification/status.yml
+- group: design
+  href: https://artifacts.apis.io/carsxe/json-ld/carsxe-agent-onboarding-howto.jsonld
+  title: 'HowTo: read a VIN from a photo with CarsXE as an AI agent'
+  type: JSONLD
+  url: json-ld/carsxe-agent-onboarding-howto.jsonld
+- group: design
+  href: https://artifacts.apis.io/carsxe/json-ld/carsxe-agent-onboarding-faq.jsonld
+  title: 'FAQ: agent onboarding with CarsXE'
+  type: JSONLD
+  url: json-ld/carsxe-agent-onboarding-faq.jsonld
 - group: other
   href: https://artifacts.apis.io/carsxe/capabilities/carsxe-capability-edges.yml
   title: CarsXE Business Capability Map
@@ -548,6 +588,14 @@ finops:
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/carsxe.png
 jsonld:
 - class_count: 0
+  name: Carsxe Agent Onboarding Faq Context
+  property_count: 0
+  slug: carsxe-agent-onboarding-faq
+- class_count: 0
+  name: Carsxe Agent Onboarding Howto Context
+  property_count: 0
+  slug: carsxe-agent-onboarding-howto
+- class_count: 0
   name: Carsxe Context
   property_count: 8
   slug: carsxe-context
@@ -560,13 +608,13 @@ modified: '2026-09-05'
 name: CarsXE
 nav: Providers
 network: true
-overview: 'CarsXE publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Specifications API, Market Value API, Recalls API, and 18 more. Tagged areas include Automotive, Vehicles, VIN, Vehicle Data, and License Plate.
+overview: 'CarsXE publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Specifications API, Market Value API, Recalls API, and 21 more. Tagged areas include Automotive, Vehicles, VIN, Vehicle Data, and License Plate.
 
 
-  The CarsXE catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The CarsXE catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 1 Spectral governance ruleset.
 
 
-  CarsXE''s developer surface includes CLI, authentication, code examples, sandbox, developer portal, documentation, API reference, and 54 more developer resources.'
+  CarsXE''s developer surface includes CLI, authentication, code examples, sandbox, developer portal, documentation, API reference, and 58 more developer resources.'
 plans:
 - name: CarsXE Plans Pricing
   plan_count: 4
@@ -593,8 +641,8 @@ rules:
     warn: 14
   slug: carsxe-rules
 score:
-  band: exemplar
-  composite: 76.2
+  band: strong
+  composite: 66.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -609,9 +657,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 75.67
+    base: 65.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.2
+    uncapped: 66.32
   coverage:
     artifact_dirs: 45
     catalog_earned: 78.0
@@ -619,11 +667,11 @@ score:
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -9.9
   facets:
     access_clarity: 97.9
     contract_governance: 45.5
-    contract_quality: 69.2
+    contract_quality: 29.7
     developer_ergonomics: 80.8
     discoverability: 85.0
     operational_transparency: 66.7
@@ -633,9 +681,9 @@ score:
     conformance: first-party
     contracts:
       callable: 100.0
-      derived: 0
-      marker_coverage: 90.0
-      total: 10
+      derived: 13
+      marker_coverage: 100.0
+      total: 13
     mcp: first-party
     skills: derived
   regulatory:
@@ -644,9 +692,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: falling
   upsert:
     applies: true
     score: 0.0
@@ -668,14 +716,19 @@ skill_count: 5
 skills:
 - name: agent-onboarding
   slug: carsxe-agent-onboarding
+  url: https://artifacts.apis.io/carsxe/skills/carsxe-agent-onboarding.md
 - name: carsxe-bulk-recall-sweep
   slug: carsxe-bulk-recall-sweep
+  url: https://artifacts.apis.io/carsxe/skills/carsxe-bulk-recall-sweep.md
 - name: carsxe-plate-photo-to-vehicle
   slug: carsxe-plate-photo-to-vehicle
+  url: https://artifacts.apis.io/carsxe/skills/carsxe-plate-photo-to-vehicle.md
 - name: carsxe-vin-due-diligence
   slug: carsxe-vin-due-diligence
+  url: https://artifacts.apis.io/carsxe/skills/carsxe-vin-due-diligence.md
 - name: carsxe-vin-ocr-intake
   slug: carsxe-vin-ocr-intake
+  url: https://artifacts.apis.io/carsxe/skills/carsxe-vin-ocr-intake.md
 slug: carsxe
 tags:
 - Automotive

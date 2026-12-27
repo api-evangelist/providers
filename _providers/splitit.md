@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -81,21 +83,80 @@ apis:
   baseurl_source: declared
   description: Obtain access tokens
   name: Splitit Authentication API
+  phrasing_intents:
+  - id: getToken
+    intent: Get an access token for the Splitit API
+    question: How do I get a bearer token to call the Splitit API?
+  phrasing_ops: 1
   slug: splitit-authentication-api
 - baseURL: https://webapi.production.splitit.com
   baseurl_source: declared
   description: Check shopper eligibility for installment plans
   name: Splitit Eligibility API
+  phrasing_intents:
+  - id: checkEligibility
+    intent: Check a shopper's eligibility for installments
+    question: Is this shopper eligible for a Splitit installment plan?
+  phrasing_ops: 1
   slug: splitit-eligibility-api
 - baseURL: https://webapi.production.splitit.com
   baseurl_source: declared
   description: Create, initiate, fetch, update, refund, and cancel installment plans
   name: Splitit Installment Plans API
+  phrasing_intents:
+  - id: createInstallmentPlan
+    intent: Create an installment plan with immediate authorization
+    question: How do I create an installment plan and authorize the card in one call?
+  - id: initiateInstallmentPlan
+    intent: Initiate an installment plan without finalizing it
+    question: Can I start an installment plan and finalize it later?
+  - id: verifyAuthorization
+    intent: Verify an installment plan was authorized
+    question: Has the installment plan been authorized after the customer checked out?
+  - id: fetchPlanByNumber
+    intent: Get an installment plan by its number
+    question: What are the details of a specific installment plan?
+  - id: updatePlanByNumber
+    intent: Update an installment plan after authorization
+    question: Can I change the shipping address on an installment plan after authorization?
+  - id: fetchPlansByAlternateField
+    intent: Find installment plans by order number or extended params
+    question: Can I find installment plans by my own order number?
+  - id: updatePlanByAlternateField
+    intent: Update an installment plan by alternate identifier
+    question: Can I update an installment plan without its plan number?
+  - id: refundPlan
+    intent: Refund an installment plan
+    question: Can I refund only part of an installment plan?
+  phrasing_ops: 8
   slug: splitit-installment-plans-api
 - baseURL: https://webapi.production.splitit.com
   baseurl_source: declared
   description: Onboard and manage merchant partners
   name: Splitit Merchant Management API
+  phrasing_intents:
+  - id: getMerchantPartnerStructure
+    intent: See the fields needed to add a merchant partner
+    question: What fields does a new merchant partner request need?
+  - id: addMerchantPartner
+    intent: Onboard a new sub-merchant partner
+    question: How do I add a new sub-merchant to Splitit?
+  - id: uploadDocuments
+    intent: Upload KYC or compliance documents for a merchant
+    question: How do I submit KYC documents for a merchant partner?
+  - id: sendInviteEmail
+    intent: Email a merchant partner a prefilled onboarding form
+    question: How do I send a merchant partner a link to complete their onboarding?
+  - id: getOnboardingStatus
+    intent: Check a merchant partner's onboarding approval progress
+    question: Has a merchant partner been approved yet?
+  - id: getPendingAccounts
+    intent: List merchant accounts still pending approval
+    question: Which merchant partners are still waiting for Splitit approval?
+  - id: generateDirectLoginLink
+    intent: Generate a time-limited login link for a merchant
+    question: How do I give a merchant partner a secure link to the Merchant Hub?
+  phrasing_ops: 7
   slug: splitit-merchant-management-api
 artifact_total: 32
 collections:
@@ -331,13 +392,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 44.06
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 66.3
     catalog_earned_first_party: 12.0
     catalog_gap: 48.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
     access_clarity: 40.4
     contract_governance: 9.8
@@ -345,7 +406,7 @@ score:
     developer_ergonomics: 61.6
     discoverability: 75.0
     operational_transparency: 14.3
-  previous_composite: 43.5
+  previous_composite: 44.1
   provenance:
     agentic_access: derived
     contracts:
@@ -360,8 +421,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 11.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

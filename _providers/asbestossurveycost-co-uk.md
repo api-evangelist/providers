@@ -203,6 +203,7 @@ skill_count: 1
 skills:
 - name: dataset-search
   slug: asbestossurveycost-co-uk-dataset-search
+  url: https://artifacts.apis.io/asbestossurveycost-co-uk/skills/asbestossurveycost-co-uk-dataset-search.md
 slug: asbestossurveycost-co-uk
 tags:
 - Asbestos

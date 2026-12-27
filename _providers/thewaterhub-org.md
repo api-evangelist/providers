@@ -160,8 +160,10 @@ skill_count: 2
 skills:
 - name: dataset
   slug: thewaterhub-org-dataset
+  url: https://artifacts.apis.io/thewaterhub-org/skills/thewaterhub-org-dataset.md
 - name: enquiry
   slug: thewaterhub-org-enquiry
+  url: https://artifacts.apis.io/thewaterhub-org/skills/thewaterhub-org-enquiry.md
 slug: thewaterhub-org
 tags:
 - Company

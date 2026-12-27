@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,39 +48,34 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Hexa3D
 - group: other
   href: https://artifacts.apis.io/hexa3d/hosts/hexa3d-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/hexa3d-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/hexa3d/vendors/hexa3d-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/hexa3d-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/hexa3d/security/hexa3d-domain-security.yml
   title: ''
   type: DomainSecurity
   url: security/hexa3d-domain-security.yml
-- group: company
-  title: ''
-  type: Website
-  url: https://equityzen.com/company/hexa3d
 coverage:
-  checked: '2026-12-03'
-  detail: Hexa3d has no identifiable developer portal or API documentation on its own domain.
+  checked: '2026-12-23'
+  detail: 'Marked dead 2026-12-23: a secondary-market stub with no company website; hexa3d.io is a parked lander and hexa3d.com is listed for sale.'
   evidence:
-  - status: 403
-    url: https://equityzen.com/company/hexa3d
-  reason: no-developer-program
+  - status: parked lander
+    url: https://hexa3d.io
+  reason: defunct
   state: none
 created: '2026-12-03'
-description: Hexa3d is a stub entry in the API Evangelist catalog representing a company for which no public website or detailed information could be located during profiling. The entry was generated from secondary-market harvest data and serves as a placeholder for future enrichment when authoritative sources become available. No official domain, documentation, or API endpoints were identified, and attempts to resolve a corporate website resulted in a domain-for-sale page, indicating the lack of an active online presence for Hexa3d at this time.
+description: Hexa3d is currently listed in the API Evangelist catalog with minimal publicly available information. Extensive attempts to locate an official corporate website, developer portal, or API documentation have been unsuccessful. The domain hexa3d.io redirects to a generic landing page that appears to be a domain parking service rather than an active company site. No verifiable online presence, documentation, or API endpoints could be identified, suggesting that Hexa3d does not maintain a public developer program or accessible APIs at this time.
 layout: provider
 modified: '2026-12-03'
 name: Hexa3d
@@ -88,7 +85,7 @@ overview: Hexa3d is profiled on the [APIs.io](https://apis.io/) network. Tagged 
 random_paper: 13
 score:
   band: minimal
-  composite: 2.5
+  composite: 3.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -97,24 +94,24 @@ score:
       mean: 15.1
       score: 2.2
       weight: 0.15
-    base: 4.46
+    base: 5.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 2.53
+    uncapped: 3.87
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 7
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 1.4
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 44.6
-    operational_transparency: 0.0
+    discoverability: 51.8
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -122,8 +119,8 @@ score:
     - owner: catalog
       reason: not_a_repo
     - owner: catalog
-      reason: venue_as_website
-  previous_composite: 2.2
+      reason: no_resolvable_host
+  previous_composite: 2.5
   provenance: null
   regulatory:
     applies: true
@@ -131,8 +128,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 2.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -151,5 +148,4 @@ tags:
 - Modeling
 - Technology
 - Placeholder
-website: https://equityzen.com/company/hexa3d
 ---

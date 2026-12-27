@@ -36,8 +36,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Show random image of car from Forza
@@ -53,14 +55,23 @@ apis:
   slug: forza
 artifact_total: 1
 common:
-- group: company
+- group: other
+  href: https://artifacts.apis.io/forza/hosts/forza-hosts.yml
   title: ''
-  type: Website
-  url: https://docs.forza-api.tk
+  type: X-Hosts
+  url: hosts/forza-hosts.yml
 - group: other
   title: ''
   type: PublicAPIsListing
   url: https://github.com/public-apis/public-apis
+coverage:
+  checked: '2026-12-23'
+  detail: 'Marked dead 2026-12-23: a bulk-registered public-apis entry for an unofficial Forza car-image API; its only host, docs.forza-api.tk, does not resolve.'
+  evidence:
+  - status: domain does not resolve
+    url: https://docs.forza-api.tk
+  reason: defunct
+  state: none
 created: '2026-05-28'
 description: Show random image of car from Forza
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/forza.png
@@ -86,7 +97,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 3.5
   coverage:
-    artifact_dirs: 2
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -100,12 +111,6 @@ score:
     developer_ergonomics: 4.7
     discoverability: 48.2
     operational_transparency: 0.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: never_enriched
   previous_composite: 3.5
   provenance: null
   regulatory:
@@ -114,8 +119,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

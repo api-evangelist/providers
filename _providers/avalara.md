@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 208
   human_in_the_loop: 8
@@ -4361,7 +4363,7 @@ score:
     catalog_gap: 41.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 95.7
     contract_governance: 31.8
@@ -4369,7 +4371,7 @@ score:
     developer_ergonomics: 80.7
     discoverability: 73.3
     operational_transparency: 45.2
-  previous_composite: 73.5
+  previous_composite: 73.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -4386,8 +4388,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -4410,14 +4412,19 @@ skill_count: 5
 skills:
 - name: avalara-create-and-commit-transaction
   slug: avalara-create-and-commit-transaction
+  url: https://artifacts.apis.io/avalara/skills/avalara-create-and-commit-transaction.md
 - name: avalara-create-and-get-order
   slug: avalara-create-and-get-order
+  url: https://artifacts.apis.io/avalara/skills/avalara-create-and-get-order.md
 - name: avalara-create-and-retrieve-account
   slug: avalara-create-and-retrieve-account
+  url: https://artifacts.apis.io/avalara/skills/avalara-create-and-retrieve-account.md
 - name: avalara-create-and-retrieve-customer
   slug: avalara-create-and-retrieve-customer
+  url: https://artifacts.apis.io/avalara/skills/avalara-create-and-retrieve-customer.md
 - name: avalara-process-batch
   slug: avalara-process-batch
+  url: https://artifacts.apis.io/avalara/skills/avalara-process-batch.md
 slug: avalara
 tags:
 - Tax

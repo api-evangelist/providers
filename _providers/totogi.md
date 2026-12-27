@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Totogi Charging-as-a-Service is a serverless, multi-tenant 5G Standalone and 5G Advanced converged charging system delivered as SaaS on AWS, with built-in policy control. Its account-management surfac
@@ -289,7 +291,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.5
+  delta: 0.0
   facets:
     access_clarity: 38.3
     contract_governance: 18.2
@@ -304,7 +306,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 51.5
+  previous_composite: 50.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -315,8 +317,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 28.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -336,14 +338,19 @@ skill_count: 5
 skills:
 - name: Design, deploy and make a Totogi rate plan assignable
   slug: totogi-design-and-deploy-plan
+  url: https://artifacts.apis.io/totogi/skills/totogi-design-and-deploy-plan.md
 - name: Manage Totogi API client credentials
   slug: totogi-manage-api-clients
+  url: https://artifacts.apis.io/totogi/skills/totogi-manage-api-clients.md
 - name: Top up and adjust Totogi account balances idempotently
   slug: totogi-manage-balances
+  url: https://artifacts.apis.io/totogi/skills/totogi-manage-balances.md
 - name: Page through Totogi event data records (EDRs)
   slug: totogi-page-usage-records
+  url: https://artifacts.apis.io/totogi/skills/totogi-page-usage-records.md
 - name: Provision a Totogi subscriber and put them on a plan
   slug: totogi-provision-subscriber
+  url: https://artifacts.apis.io/totogi/skills/totogi-provision-subscriber.md
 slug: totogi
 tags:
 - Telecommunications

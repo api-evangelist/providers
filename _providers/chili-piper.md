@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 58.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 52
   human_in_the_loop: 0
@@ -700,7 +702,7 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 95.7
     contract_governance: 18.2
@@ -713,7 +715,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 68.5
+  previous_composite: 68.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -730,8 +732,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -758,42 +760,61 @@ skill_count: 19
 skills:
 - name: availability-inspector
   slug: chili-piper-availability-inspector
+  url: https://artifacts.apis.io/chili-piper/skills/chili-piper-availability-inspector.md
 - name: chat-conversation-inspector
   slug: chili-piper-chat-conversation-inspector
+  url: https://artifacts.apis.io/chili-piper/skills/chili-piper-chat-conversation-inspector.md
 - name: concierge-debugger
   slug: chili-piper-concierge-debugger
+  url: https://artifacts.apis.io/chili-piper/skills/chili-piper-concierge-debugger.md
 - name: concierge-router-builder
   slug: chili-piper-concierge-router-builder
+  url: https://artifacts.apis.io/chili-piper/skills/chili-piper-concierge-router-builder.md
 - name: concierge-router-configuration
   slug: chili-piper-concierge-router-configuration
+  url: https://artifacts.apis.io/chili-piper/skills/chili-piper-concierge-router-configuration.md
 - name: distribution-analysis
   slug: chili-piper-distribution-analysis
+  url: https://artifacts.apis.io/chili-piper/skills/chili-piper-distribution-analysis.md
 - name: distro-debugger
   slug: chili-piper-distro-debugger
+  url: https://artifacts.apis.io/chili-piper/skills/chili-piper-distro-debugger.md
 - name: distro-router-configuration
   slug: chili-piper-distro-router-configuration
+  url: https://artifacts.apis.io/chili-piper/skills/chili-piper-distro-router-configuration.md
 - name: handoff-router-configuration
   slug: chili-piper-handoff-router-configuration
+  url: https://artifacts.apis.io/chili-piper/skills/chili-piper-handoff-router-configuration.md
 - name: meeting-inspector
   slug: chili-piper-meeting-inspector
+  url: https://artifacts.apis.io/chili-piper/skills/chili-piper-meeting-inspector.md
 - name: meeting-type-management
   slug: chili-piper-meeting-type-management
+  url: https://artifacts.apis.io/chili-piper/skills/chili-piper-meeting-type-management.md
 - name: no-show-analyzer
   slug: chili-piper-no-show-analyzer
+  url: https://artifacts.apis.io/chili-piper/skills/chili-piper-no-show-analyzer.md
 - name: org-meeting
   slug: chili-piper-org-meeting
+  url: https://artifacts.apis.io/chili-piper/skills/chili-piper-org-meeting.md
 - name: routing-audit
   slug: chili-piper-routing-audit
+  url: https://artifacts.apis.io/chili-piper/skills/chili-piper-routing-audit.md
 - name: scheduling-link-management
   slug: chili-piper-scheduling-link-management
+  url: https://artifacts.apis.io/chili-piper/skills/chili-piper-scheduling-link-management.md
 - name: user-copy
   slug: chili-piper-user-copy
+  url: https://artifacts.apis.io/chili-piper/skills/chili-piper-user-copy.md
 - name: user-details
   slug: chili-piper-user-details
+  url: https://artifacts.apis.io/chili-piper/skills/chili-piper-user-details.md
 - name: user-meetings
   slug: chili-piper-user-meetings
+  url: https://artifacts.apis.io/chili-piper/skills/chili-piper-user-meetings.md
 - name: user-offboarding
   slug: chili-piper-user-offboarding
+  url: https://artifacts.apis.io/chili-piper/skills/chili-piper-user-offboarding.md
 slug: chili-piper
 tags:
 - Scheduling

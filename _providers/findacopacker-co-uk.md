@@ -194,6 +194,7 @@ skill_count: 1
 skills:
 - name: findacopacker-co-uk-enquiry-process
   slug: findacopacker-co-uk-enquiry-process
+  url: https://artifacts.apis.io/findacopacker-co-uk/skills/findacopacker-co-uk-enquiry-process.md
 slug: findacopacker-co-uk
 tags:
 - Food

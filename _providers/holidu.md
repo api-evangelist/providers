@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -62,116 +64,327 @@ apis:
   baseurl_source: declared
   description: The Apartment API from Holidu — 5 operation(s) for apartment.
   name: Holidu Apartment API
+  phrasing_intents:
+  - id: deactivateApartment
+    intent: Deactivate an apartment
+    question: How do I take an apartment off the market for a provider?
+  - id: activateApartment
+    intent: Reactivate an apartment
+    question: How do I bring an apartment back online?
+  - id: getApartment
+    intent: Get an apartment
+    question: What are the details of a provider's apartment?
+  - id: upsertApartment
+    intent: Create or update an apartment
+    question: How do I add a new rental apartment with its address and capacity rules?
+  - id: getAllApartmentInformation
+    intent: List basic information for all apartments
+    question: What basic information is available for every apartment?
+  - id: getApartmentValidation
+    intent: Check an apartment's validation
+    question: Why is an apartment not showing up on the marketplace?
+  phrasing_ops: 6
   slug: holidu-apartment-api
 - baseURL: https://external-api.holidu.com
   baseurl_source: declared
   description: The Availabilities API from Holidu — 1 operation(s) for availabilities.
   name: Holidu Availabilities API
+  phrasing_intents:
+  - id: availabilities
+    intent: Check real-time availability and prices for offers
+    question: Is a property available for my dates and number of guests?
+  phrasing_ops: 1
   slug: holidu-availabilities-api
 - baseURL: https://external-api.holidu.com
   baseurl_source: declared
   description: The Availability API from Holidu — 1 operation(s) for availability.
   name: Holidu Availability API
+  phrasing_intents:
+  - id: getAvailability
+    intent: Get an apartment's availability
+    question: Is a particular apartment available on certain dates?
+  - id: updateAvailability
+    intent: Update an apartment's availability
+    question: How do I mark days as booked or available for an apartment?
+  phrasing_ops: 2
   slug: holidu-availability-api
 - baseURL: https://external-api.holidu.com
   baseurl_source: declared
   description: The Booking Terms API from Holidu — 5 operation(s) for booking terms.
   name: Holidu Booking Terms API
+  phrasing_intents:
+  - id: getTermsAndConditions
+    intent: Get an apartment's terms and conditions
+    question: What terms and conditions apply to a vacation rental?
+  - id: updateTermsAndConditions
+    intent: Update an apartment's terms and conditions
+    question: How do I change the terms and conditions of a rental?
+  - id: getPaymentConfiguration
+    intent: Get an apartment's payment configuration
+    question: What payment schedule and methods are set for a rental?
+  - id: updatePaymentConfiguration
+    intent: Set an apartment's payment schedule and methods
+    question: How do I change how a rental is paid?
+  - id: deletePaymentConfiguration
+    intent: Delete an apartment's payment configuration
+    question: How do I remove the payment schedule from a rental?
+  - id: getCancellationPolicy
+    intent: Get an apartment's cancellation conditions
+    question: What are the cancellation conditions for a vacation rental?
+  - id: updateCancellationConditions
+    intent: Set an apartment's cancellation conditions
+    question: How do I change the cancellation conditions of a rental?
+  - id: deleteCancellationPolicy
+    intent: Delete an apartment's cancellation policy
+    question: How do I remove the cancellation policy from a rental?
+  phrasing_ops: 10
   slug: holidu-booking-terms-api
 - baseURL: https://external-api.holidu.com
   baseurl_source: declared
   description: The Bookings API from Holidu — 3 operation(s) for bookings.
   name: Holidu Bookings API
+  phrasing_intents:
+  - id: updateBooking
+    intent: Update a booking's dates and price
+    question: How do I change the arrival and departure dates of a booking?
+  - id: cancelBooking
+    intent: Cancel a booking
+    question: How do I cancel a booking with a provider?
+  - id: getBookingDetails
+    intent: Get a booking's details
+    question: What are the dates and price of a booking?
+  phrasing_ops: 3
   slug: holidu-bookings-api
 - baseURL: https://external-api.holidu.com
   baseurl_source: declared
   description: The Changed API from Holidu — 1 operation(s) for changed.
   name: Holidu Changed API
+  phrasing_intents:
+  - id: changed
+    intent: List property IDs with changed data
+    question: Which property IDs have had their data changed since a given time?
+  phrasing_ops: 1
   slug: holidu-changed-api
 - baseURL: https://external-api.holidu.com
   baseurl_source: declared
   description: The Descriptions API from Holidu — 1 operation(s) for descriptions.
   name: Holidu Descriptions API
+  phrasing_intents:
+  - id: getApartmentDescriptions
+    intent: Get an apartment's description
+    question: What description is stored for a given apartment?
+  - id: upsertApartmentDescriptions
+    intent: Create or update an apartment's description
+    question: How do I create a description for a new apartment?
+  phrasing_ops: 2
   slug: holidu-descriptions-api
 - baseURL: https://external-api.holidu.com
   baseurl_source: declared
   description: The Details API from Holidu — 1 operation(s) for details.
   name: Holidu Details API
+  phrasing_intents:
+  - id: details
+    intent: Get detailed information about offers
+    question: What is the description, facilities and photos for a list of properties?
+  phrasing_ops: 1
   slug: holidu-details-api
 - baseURL: https://external-api.holidu.com
   baseurl_source: declared
   description: The Discounts API from Holidu — 2 operation(s) for discounts.
   name: Holidu Discounts API
+  phrasing_intents:
+  - id: getDiscountById
+    intent: Get one discount for an apartment
+    question: How do I look up a single discount by its ID?
+  - id: upsertDiscount
+    intent: Create or update a discount for an apartment
+    question: How do I create a discount for an apartment?
+  - id: getDiscounts
+    intent: List discounts for an apartment
+    question: What discounts are set up for an apartment?
+  phrasing_ops: 3
   slug: holidu-discounts-api
 - baseURL: https://external-api.holidu.com
   baseurl_source: declared
   description: The Extra Costs API from Holidu — 1 operation(s) for extra costs.
   name: Holidu Extra Costs API
+  phrasing_intents:
+  - id: getExtraCosts
+    intent: List an apartment's extra costs
+    question: What extra costs are set for an apartment?
+  - id: updateExtraCosts
+    intent: Set an apartment's extra costs
+    question: How do I set the cleaning or service fees for an apartment?
+  phrasing_ops: 2
   slug: holidu-extra-costs-api
 - baseURL: https://external-api.holidu.com
   baseurl_source: declared
   description: The Facilities API from Holidu — 3 operation(s) for facilities.
   name: Holidu Facilities API
+  phrasing_intents:
+  - id: getFacilities
+    intent: Get an apartment's facilities
+    question: What facilities are available in an apartment?
+  - id: updateFacilities
+    intent: Update an apartment's facilities
+    question: How do I add or remove facilities from an apartment?
+  - id: getFacilityTypes
+    intent: List facility types
+    question: Which facility types can I set on an apartment?
+  - id: getFacilityLocations
+    intent: List facility locations
+    question: Where can I place facilities in an apartment?
+  phrasing_ops: 4
   slug: holidu-facilities-api
 - baseURL: https://external-api.holidu.com
   baseurl_source: declared
   description: The LOS API from Holidu — 2 operation(s) for los.
   name: Holidu LOS API
+  phrasing_intents:
+  - id: getLos
+    intent: Get length of stay for an apartment
+    question: What length of stay is set for a rental apartment?
+  - id: upsertLos
+    intent: Set or update an apartment's length of stay
+    question: How do I set the length of stay for an apartment?
+  - id: deleteLos
+    intent: Delete an apartment's length of stay
+    question: How do I remove the length of stay from an apartment?
+  - id: getLosRateIds
+    intent: List length of stay rate IDs for an apartment
+    question: Which rate IDs have length of stay set for an apartment?
+  phrasing_ops: 4
   slug: holidu-los-api
 - baseURL: https://external-api.holidu.com
   baseurl_source: declared
   description: Length of Stay pricing push operations.
   name: Holidu LOS Push API
+  phrasing_intents:
+  - id: upsertLos
+    intent: Push length-of-stay pricing for an apartment
+    question: How do I push full LOS pricing data for an apartment?
+  phrasing_ops: 1
   slug: holidu-los-push-api-api
 - baseURL: https://external-api.holidu.com
   baseurl_source: declared
   description: The MultiUnit API from Holidu — 1 operation(s) for multiunit.
   name: Holidu MultiUnit API
+  phrasing_intents:
+  - id: getMultiUnit
+    intent: Get a parent apartment in a multi-unit structure
+    question: What is the parent apartment for a multi-unit property?
+  - id: upsertMultiUnit
+    intent: Create or update a parent apartment in a multi-unit
+    question: How do I register a parent property like an apartment in a multi-unit structure?
+  phrasing_ops: 2
   slug: holidu-multiunit-api
 - baseURL: https://external-api.holidu.com
   baseurl_source: declared
   description: The MultiUnit Facility API from Holidu — 1 operation(s) for multiunit facility.
   name: Holidu MultiUnit Facility API
+  phrasing_intents:
+  - id: getMultiUnitFacilities
+    intent: List facilities for a multi-unit
+    question: What facilities are available for a multi-unit property?
+  - id: updateMultiUnitFacilities
+    intent: Update facilities for a multi-unit
+    question: How do I change the facilities of a multi-unit property?
+  phrasing_ops: 2
   slug: holidu-multiunit-facility-api
 - baseURL: https://external-api.holidu.com
   baseurl_source: declared
   description: The MultiUnit Localization API from Holidu — 1 operation(s) for multiunit localization.
   name: Holidu MultiUnit Localization API
+  phrasing_intents:
+  - id: getMultiUnitDescriptions
+    intent: Get a multi-unit's descriptions
+    question: What descriptions are stored for a multi-unit?
+  - id: updateMultiUnitDescriptions
+    intent: Update a multi-unit's descriptions
+    question: How do I update the descriptions of a multi-unit?
+  phrasing_ops: 2
   slug: holidu-multiunit-localization-api
 - baseURL: https://external-api.holidu.com
   baseurl_source: declared
   description: The MultiUnit Photo API from Holidu — 1 operation(s) for multiunit photo.
   name: Holidu MultiUnit Photo API
+  phrasing_intents:
+  - id: getMultiUnitPhotos
+    intent: Get photos for a multi-unit
+    question: What photos are stored for a multi-unit?
+  - id: updateMultiUnitPhotos
+    intent: Update photos for a multi-unit
+    question: How do I upload new photos for a multi-unit?
+  phrasing_ops: 2
   slug: holidu-multiunit-photo-api
 - baseURL: https://external-api.holidu.com
   baseurl_source: declared
   description: The Photos API from Holidu — 1 operation(s) for photos.
   name: Holidu Photos API
+  phrasing_intents:
+  - id: getPhotos
+    intent: Get photos for an apartment
+    question: What photos are stored for an apartment?
+  - id: updatePhotos
+    intent: Update an apartment's photos
+    question: How do I upload new photos for an apartment?
+  phrasing_ops: 2
   slug: holidu-photos-api
 - baseURL: https://external-api.holidu.com
   baseurl_source: declared
   description: The Rates API from Holidu — 1 operation(s) for rates.
   name: Holidu Rates API
+  phrasing_intents:
+  - id: getRates
+    intent: Get an apartment's rate plans
+    question: What nightly and weekly rates are set for my apartment?
+  - id: setRates
+    intent: Update an apartment's rate plans
+    question: How do I change the nightly and weekly rates for my apartment?
+  phrasing_ops: 2
   slug: holidu-rates-api
 - baseURL: https://external-api.holidu.com
   baseurl_source: declared
   description: The Reviews API from Holidu — 1 operation(s) for reviews.
   name: Holidu Reviews API
+  phrasing_intents:
+  - id: getCustomerReviews
+    intent: Get customer reviews for an apartment
+    question: What reviews have guests left for my apartment?
+  - id: updateCustomerReviews
+    intent: Post customer reviews for an apartment
+    question: How do I send guest reviews to Holidu for an apartment?
+  phrasing_ops: 2
   slug: holidu-reviews-api
 - baseURL: https://external-api.holidu.com
   baseurl_source: declared
   description: The Search API from Holidu — 1 operation(s) for search.
   name: Holidu Search API
+  phrasing_intents:
+  - id: search
+    intent: Search vacation offers by dates and guests
+    question: How do I find vacation rentals available for a check-in and check-out date?
+  phrasing_ops: 1
   slug: holidu-search-api
 - baseURL: https://external-api.holidu.com
   baseurl_source: declared
   description: The Test API from Holidu — 1 operation(s) for test.
   name: Holidu Test API
+  phrasing_intents:
+  - id: get-an-apartment
+    intent: Get a test apartment
+    question: Can I fetch a sample apartment for testing?
+  phrasing_ops: 1
   slug: holidu-test-api
 - baseURL: https://external-api.holidu.com
   baseurl_source: declared
   description: The Testa API from Holidu — 1 operation(s) for testa.
   name: Holidu Testa API
+  phrasing_intents:
+  - id: get-access_token-using-refresh_token
+    intent: Exchange a refresh token for an access token
+    question: How do I get a new access token when my old one expires?
+  phrasing_ops: 1
   slug: holidu-testa-api
 artifact_total: 54
 asyncapis:
@@ -470,7 +683,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
@@ -486,7 +699,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 47.6
+  previous_composite: 47.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -503,8 +716,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -527,10 +740,13 @@ skill_count: 3
 skills:
 - name: Manage Holidu rates, availability and length-of-stay pricing
   slug: holidu-manage-rates-availability
+  url: https://artifacts.apis.io/holidu/skills/holidu-manage-rates-availability.md
 - name: Onboard an apartment to Holidu
   slug: holidu-onboard-apartment
+  url: https://artifacts.apis.io/holidu/skills/holidu-onboard-apartment.md
 - name: Search Holidu offers and retrieve details
   slug: holidu-search-and-details
+  url: https://artifacts.apis.io/holidu/skills/holidu-search-and-details.md
 slug: holidu
 tags:
 - Company

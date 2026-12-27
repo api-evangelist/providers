@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 210
   human_in_the_loop: 9
@@ -2255,8 +2257,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2283,6 +2285,7 @@ skill_count: 1
 skills:
 - name: publish-and-alarm-on-metric
   slug: amazon-cloudwatch-publish-and-alarm-on-metric
+  url: https://artifacts.apis.io/amazon-cloudwatch/skills/amazon-cloudwatch-publish-and-alarm-on-metric.md
 slug: amazon-cloudwatch
 tags:
 - Amazon Web Services

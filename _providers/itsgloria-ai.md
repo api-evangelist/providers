@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 1
@@ -72,51 +74,131 @@ apis:
   baseurl_source: declared
   description: Manage long-lived API tokens
   name: Gloria API Keys API
+  phrasing_intents:
+  - id: createApiToken
+    intent: Create an API token for feed categories
+    question: How do I generate a long-lived API token for specific news categories?
+  - id: listApiTokens
+    intent: List my API tokens
+    question: Which long-lived API tokens do I have active?
+  - id: revokeApiToken
+    intent: Revoke an API token
+    question: How do I revoke an API token I no longer use?
+  phrasing_ops: 3
   slug: itsgloria-ai-api-keys-api
 - baseURL: https://ai-hub.cryptobriefing.com
   baseurl_source: declared
   description: Long-form articles generated from news events
   name: Gloria Articles API
+  phrasing_intents:
+  - id: getArticles
+    intent: List crypto intelligence articles
+    question: What crypto news articles are in the latest market narrative?
+  - id: getArticleById
+    intent: Get a single crypto article
+    question: Can I read one article by its ID?
+  phrasing_ops: 2
   slug: itsgloria-ai-articles-api
 - baseURL: https://ai-hub.cryptobriefing.com
   baseurl_source: declared
   description: Wallet-based authentication (SIWE) and token management
   name: Gloria Authentication API
+  phrasing_intents:
+  - id: getNonce
+    intent: Get a nonce for SIWE authentication
+    question: How do I get a one-time nonce to sign a SIWE message?
+  - id: verifySignature
+    intent: Sign in with a wallet and get a JWT
+    question: How do I sign in to Gloria with my wallet and get an access token?
+  - id: getPublicToken
+    intent: Get an anonymous token for public categories
+    question: Can I get a JWT to read public feed categories without signing in?
+  phrasing_ops: 3
   slug: itsgloria-ai-authentication-api
 - baseURL: https://ai-hub.cryptobriefing.com
   baseurl_source: declared
   description: Social platform bot registration (Telegram, Discord)
   name: Gloria Bots API
+  phrasing_intents:
+  - id: registerBot
+    intent: Register a bot to receive news
+    question: How do I get news updates sent to my Telegram or Discord bot?
+  - id: listBots
+    intent: List my social platform bots
+    question: Which bots have I registered to receive news updates?
+  - id: deleteBot
+    intent: Delete a registered bot
+    question: How do I stop a bot from receiving news updates?
+  phrasing_ops: 3
   slug: itsgloria-ai-bots-api
 - baseURL: https://ai-hub.cryptobriefing.com
   baseurl_source: declared
   description: Available feed categories
   name: Gloria Categories API
+  phrasing_intents:
+  - id: getAvailableFeedCategories
+    intent: List feed categories
+    question: Which categories can I filter or subscribe to?
+  phrasing_ops: 1
   slug: itsgloria-ai-categories-api
 - baseURL: https://ai-hub.cryptobriefing.com
   baseurl_source: declared
   description: Service health checks
   name: Gloria Health API
+  phrasing_intents:
+  - id: healthCheck
+    intent: Check the API health
+    question: Is the Gloria Terminal API up and responding?
+  phrasing_ops: 1
   slug: itsgloria-ai-health-api
 - baseURL: https://ai-hub.cryptobriefing.com
   baseurl_source: declared
   description: Market narrative threads grouping related news
   name: Gloria Narratives API
+  phrasing_intents:
+  - id: getNarratives
+    intent: List active market narratives
+    question: What market narratives are active right now?
+  - id: getNarrativeById
+    intent: Get a single narrative thread
+    question: Can I read one narrative thread by its ID?
+  phrasing_ops: 2
   slug: itsgloria-ai-narratives-api
 - baseURL: https://ai-hub.cryptobriefing.com
   baseurl_source: declared
   description: Real-time crypto news feed with sentiment analysis
   name: Gloria News API
+  phrasing_intents:
+  - id: getNews
+    intent: List crypto and macro news items
+    question: What crypto and macro news has come out today?
+  - id: getNewsById
+    intent: Get a single news item
+    question: What does a specific news item say?
+  - id: getTickerSummary
+    intent: Summarize 24-hour news for a token
+    question: What happened to a token in the last 24 hours?
+  phrasing_ops: 3
   slug: itsgloria-ai-news-api
 - baseURL: https://ai-hub.cryptobriefing.com
   baseurl_source: declared
   description: Periodic summaries per feed category
   name: Gloria Recaps API
+  phrasing_intents:
+  - id: getRecaps
+    intent: Get an AI recap of news for a category
+    question: Can I get a summary of recent crypto news for the last 24 hours?
+  phrasing_ops: 1
   slug: itsgloria-ai-recaps-api
 - baseURL: https://ai-hub.cryptobriefing.com
   baseurl_source: declared
   description: Real-time news feed via WebSocket
   name: Gloria WebSocket API
+  phrasing_intents:
+  - id: websocketFeed
+    intent: Stream real-time crypto news over a WebSocket
+    question: How do I get live crypto news with sentiment pushed to me as it happens?
+  phrasing_ops: 1
   slug: itsgloria-ai-websocket-api
 artifact_total: 26
 asyncapis:
@@ -383,7 +465,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 72.3
     contract_governance: 31.8
@@ -391,7 +473,7 @@ score:
     developer_ergonomics: 55.2
     discoverability: 68.3
     operational_transparency: 28.6
-  previous_composite: 53.1
+  previous_composite: 53.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -408,8 +490,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -428,12 +510,16 @@ skill_count: 4
 skills:
 - name: Read the latest curated news
   slug: itsgloria-ai-read-latest-news
+  url: https://artifacts.apis.io/itsgloria-ai/skills/itsgloria-ai-read-latest-news.md
 - name: Get a category recap and a ticker summary
   slug: itsgloria-ai-recap-and-ticker-summary
+  url: https://artifacts.apis.io/itsgloria-ai/skills/itsgloria-ai-recap-and-ticker-summary.md
 - name: Stream news in real time over WebSocket
   slug: itsgloria-ai-stream-news-websocket
+  url: https://artifacts.apis.io/itsgloria-ai/skills/itsgloria-ai-stream-news-websocket.md
 - name: Authenticate with a wallet and manage API tokens
   slug: itsgloria-ai-wallet-auth-and-api-tokens
+  url: https://artifacts.apis.io/itsgloria-ai/skills/itsgloria-ai-wallet-auth-and-api-tokens.md
 slug: itsgloria-ai
 tags:
 - Company

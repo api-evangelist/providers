@@ -46,8 +46,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: full
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -55,7 +57,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 47.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: 'The Buf Schema Registry (BSR) is a centralized repository for managing, distributing, and documenting Protobuf schemas. It provides dependency management, generated SDKs in multiple languages, remote '
@@ -406,7 +408,7 @@ scopes:
   summary_line: 1 scope · authorization_code
 score:
   band: exemplar
-  composite: 67.4
+  composite: 67.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -416,13 +418,13 @@ score:
       score: 45.9
       weight: 0.15
     - against: base
-      contribution: -1.61
+      contribution: -1.13
       facet: open_source
-      score: 48.3
+      score: 53.1
       weight: 0.1
     base: 64.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.4
+    uncapped: 67.88
   coverage:
     artifact_dirs: 34
     catalog_earned: 59.0
@@ -430,7 +432,7 @@ score:
     catalog_gap: 56.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 0.5
   facets:
     access_clarity: 87.2
     contract_governance: 18.2
@@ -440,8 +442,8 @@ score:
     operational_transparency: 85.7
   open_source:
     applies: true
-    score: 48.3
-  previous_composite: 67.9
+    score: 53.1
+  previous_composite: 67.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -452,8 +454,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -477,8 +479,10 @@ skill_count: 2
 skills:
 - name: buf-bsr-api
   slug: buf-bsr-api
+  url: https://artifacts.apis.io/buf/skills/buf-bsr-api.md
 - name: protobuf
   slug: buf-protobuf
+  url: https://artifacts.apis.io/buf/skills/buf-protobuf.md
 slug: buf
 tags:
 - Code Generation

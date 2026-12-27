@@ -25,7 +25,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     cli: three_quarters
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: true
@@ -44,16 +44,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.9
-  scored_at: '2026-12-20'
+  score: 48.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 291
   human_in_the_loop: 11
@@ -10856,7 +10858,7 @@ score:
     catalog_gap: 27.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 76.6
     contract_governance: 45.5
@@ -10878,7 +10880,7 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 84.9
+  previous_composite: 85.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -10895,8 +10897,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 42.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -10923,12 +10925,16 @@ skill_count: 4
 skills:
 - name: auth0-create-and-retrieve-user
   slug: auth0-create-and-retrieve-user
+  url: https://artifacts.apis.io/auth0/skills/auth0-create-and-retrieve-user.md
 - name: auth0-create-client-and-rotate-secret
   slug: auth0-create-client-and-rotate-secret
+  url: https://artifacts.apis.io/auth0/skills/auth0-create-client-and-rotate-secret.md
 - name: auth0-create-org-and-add-connection
   slug: auth0-create-org-and-add-connection
+  url: https://artifacts.apis.io/auth0/skills/auth0-create-org-and-add-connection.md
 - name: auth0-manage-role-permissions
   slug: auth0-manage-role-permissions
+  url: https://artifacts.apis.io/auth0/skills/auth0-manage-role-permissions.md
 slug: auth0
 solutions:
 - description: Comprehensive CIAM solution for customer-facing applications with self-service registration, social login, and adaptive MFA.

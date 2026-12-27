@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -175,7 +177,7 @@ rules:
   slug: urltoprice-com-rules
 score:
   band: emerging
-  composite: 20.7
+  composite: 21.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -184,9 +186,9 @@ score:
       mean: 15.1
       score: 15.0
       weight: 0.15
-    base: 20.71
+    base: 21.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.7
+    uncapped: 21.37
   coverage:
     artifact_dirs: 15
     catalog_earned: 47.8
@@ -200,9 +202,9 @@ score:
     contract_governance: 22.0
     contract_quality: 0.0
     developer_ergonomics: 14.0
-    discoverability: 63.3
+    discoverability: 70.0
     operational_transparency: 0.0
-  previous_composite: 20.7
+  previous_composite: 21.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -213,8 +215,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 233
   human_in_the_loop: 1
@@ -2698,7 +2700,7 @@ score:
     catalog_gap: 27.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 93.6
     contract_governance: 24.2
@@ -2717,7 +2719,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 78.3
+  previous_composite: 78.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2734,8 +2736,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 32.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2762,16 +2764,22 @@ skill_count: 6
 skills:
 - name: mailchimp-bulk-sync-with-batches
   slug: mailchimp-bulk-sync-with-batches
+  url: https://artifacts.apis.io/mailchimp/skills/mailchimp-bulk-sync-with-batches.md
 - name: mailchimp-create-and-send-campaign
   slug: mailchimp-create-and-send-campaign
+  url: https://artifacts.apis.io/mailchimp/skills/mailchimp-create-and-send-campaign.md
 - name: mailchimp-pull-campaign-report
   slug: mailchimp-pull-campaign-report
+  url: https://artifacts.apis.io/mailchimp/skills/mailchimp-pull-campaign-report.md
 - name: mailchimp-send-transactional-message
   slug: mailchimp-send-transactional-message
+  url: https://artifacts.apis.io/mailchimp/skills/mailchimp-send-transactional-message.md
 - name: mailchimp-sync-audience-with-webhooks
   slug: mailchimp-sync-audience-with-webhooks
+  url: https://artifacts.apis.io/mailchimp/skills/mailchimp-sync-audience-with-webhooks.md
 - name: mailchimp-upsert-audience-member
   slug: mailchimp-upsert-audience-member
+  url: https://artifacts.apis.io/mailchimp/skills/mailchimp-upsert-audience-member.md
 slug: mailchimp
 tags:
 - Campaigns

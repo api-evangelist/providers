@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -62,6 +64,17 @@ apis:
   baseurl_source: spec
   description: Entity management operations for reading, filtering, and updating the backup status of Google Workspace, Microsoft 365, and Salesforce entities such as users, groups, and shared drives
   name: Spin.AI Entities API
+  phrasing_intents:
+  - id: getAllEntities
+    intent: List all backed-up users and groups
+    question: Which users, groups and shared drives are currently managed by SpinOne backup?
+  - id: filterEntities
+    intent: Find backup entities matching criteria
+    question: How do I find all users whose backup is disabled?
+  - id: updateEntityStatus
+    intent: Change the backup status of entities
+    question: How do I stop backing up a user's data?
+  phrasing_ops: 3
   slug: spin-ai-entities-api
 artifact_total: 20
 collections:
@@ -308,7 +321,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 52.8
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 67.0
     catalog_earned_first_party: 12.0
     catalog_gap: 48.0
@@ -336,8 +349,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

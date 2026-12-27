@@ -15,7 +15,7 @@ agent_readiness:
     agent_card: false
     agent_skills: false
     agentic_access: false
-    agentic_commerce: false
+    agentic_commerce: platform
     auth_clarity: false
     cli: na
     consent_identity: false
@@ -37,29 +37,52 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-12-20'
+  score: 4.4
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: agent
+  href: https://artifacts.apis.io/heygears/llms/heygears-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/heygears-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/heygears/well-known/heygears-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/heygears-well-known.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.heygears.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.heygears.com/privacyPolicy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.heygears.com/news/500
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.heygears.com/
 - group: other
   href: https://artifacts.apis.io/heygears/hosts/heygears-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/heygears-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/heygears/vendors/heygears-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/heygears-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/heygears/security/heygears-domain-security.yml
   title: ''
@@ -68,52 +91,58 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/heygears
+  url: https://www.heygears.com
 coverage:
-  checked: '2026-12-03'
-  detail: The provider's website contains no machine‑readable API specification or developer documentation.
+  checked: '2026-12-23'
+  detail: All attempted OpenAPI URLs returned 404 and the documented API reference page https://store.heygears.com/api also returned a 404 page.
   evidence:
-  - status: 200
-    url: https://www.heygears.com
+  - status: 404
+    url: https://api.heygears.com/openapi.json
+  - status: 404
+    url: https://store.heygears.com/api
   reason: no-machine-readable-spec
   state: unreadable
 created: '2026-12-03'
-description: 'Heygears is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: HeyGears is a professional online 3D printing service provider specializing in rapid prototyping, low‑volume production, and custom material solutions. The company offers a web‑based platform where users can upload 3D models, select from a range of printable materials, and receive quoted pricing with fast turnaround. Services include design assistance, quality assurance, and worldwide shipping, catering to engineers, designers, and hobbyists seeking reliable manufacturing for functional parts and prototypes.
+image: https://static3-uswest2.heygears.com/production_static/images/index/banner-250603/EN/banner-pc.webp
 layout: provider
 modified: '2026-12-03'
 name: Heygears
 nav: Providers
 network: true
-overview: Heygears is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: 'Heygears is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, 3D Printing, Prototyping, Manufacturing, and Online Service.
+
+
+  Heygears'' developer surface includes support, documentation, and 7 more developer resources.'
 random_paper: 16
 score:
   band: minimal
-  composite: 0.7
+  composite: 8.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.93
+      contribution: -1.55
       facet: regulatory
       mean: 15.1
-      score: 2.2
+      score: 4.8
       weight: 0.15
-    base: 2.68
+    base: 10.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.75
+    uncapped: 8.67
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 15.0
+    artifact_dirs: 9
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 8.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 26.8
+    developer_ergonomics: 14.0
+    discoverability: 57.1
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -121,9 +150,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 0.4
+  previous_composite: 0.7
   provenance:
     mcp: unknown
   regulatory:
@@ -131,10 +158,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 2.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 4.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -148,5 +175,9 @@ security:
 slug: heygears
 tags:
 - Company
-website: https://equityzen.com/company/heygears
+- 3D Printing
+- Prototyping
+- Manufacturing
+- Online Service
+website: https://www.heygears.com
 ---

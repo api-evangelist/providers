@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 67.2
-  scored_at: '2026-12-20'
+  score: 67.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -71,6 +73,26 @@ apis:
   baseurl_source: declared
   description: OpenAI-compatible inference API for open-weight language, embedding, image and speech models running on GPUs operated in India, billed in rupees from a prepaid balance with a GST invoice. Authenticate
   name: BookMyHost AI Inference API
+  phrasing_intents:
+  - id: listModels
+    intent: List models available to my key
+    question: Which language and embedding models can I call with my API key?
+  - id: createChatCompletion
+    intent: Chat with a language model
+    question: How do I send a conversation to a chat model and get a reply?
+  - id: createEmbedding
+    intent: Create vector embeddings
+    question: How do I turn text into vector embeddings?
+  - id: createImage
+    intent: Generate an image from a prompt
+    question: How do I generate an image from a text prompt?
+  - id: createTranscription
+    intent: Transcribe audio to text
+    question: How do I turn an audio recording into text?
+  - id: createSpeech
+    intent: Generate speech from text
+    question: How do I turn text into spoken audio?
+  phrasing_ops: 6
   slug: bookmyhost-ai-api
 artifact_total: 197
 asyncapis:
@@ -896,7 +918,7 @@ score:
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 0.0
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
@@ -911,7 +933,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 59.7
+  previous_composite: 57.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -928,8 +950,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -948,14 +970,19 @@ skill_count: 5
 skills:
 - name: chat-completion
   slug: bookmyhost-chat-completion
+  url: https://artifacts.apis.io/bookmyhost/skills/bookmyhost-chat-completion.md
 - name: embeddings
   slug: bookmyhost-embeddings
+  url: https://artifacts.apis.io/bookmyhost/skills/bookmyhost-embeddings.md
 - name: image-generation
   slug: bookmyhost-image-generation
+  url: https://artifacts.apis.io/bookmyhost/skills/bookmyhost-image-generation.md
 - name: model-list
   slug: bookmyhost-model-list
+  url: https://artifacts.apis.io/bookmyhost/skills/bookmyhost-model-list.md
 - name: speech
   slug: bookmyhost-speech
+  url: https://artifacts.apis.io/bookmyhost/skills/bookmyhost-speech.md
 slug: bookmyhost
 tags:
 - Company

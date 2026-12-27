@@ -190,6 +190,7 @@ skill_count: 1
 skills:
 - name: cyberinsurancecost-co-uk-enquiry-process
   slug: cyberinsurancecost-co-uk-enquiry-process
+  url: https://artifacts.apis.io/cyberinsurancecost-co-uk/skills/cyberinsurancecost-co-uk-enquiry-process.md
 slug: cyberinsurancecost-co-uk
 tags:
 - Cyber Insurance

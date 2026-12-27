@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 47.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 0
@@ -829,8 +831,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -857,16 +859,22 @@ skill_count: 6
 skills:
 - name: quickbase-build-an-app
   slug: quickbase-build-an-app
+  url: https://artifacts.apis.io/quickbase/skills/quickbase-build-an-app.md
 - name: quickbase-manage-group-membership
   slug: quickbase-manage-group-membership
+  url: https://artifacts.apis.io/quickbase/skills/quickbase-manage-group-membership.md
 - name: quickbase-query-records
   slug: quickbase-query-records
+  url: https://artifacts.apis.io/quickbase/skills/quickbase-query-records.md
 - name: quickbase-run-a-report
   slug: quickbase-run-a-report
+  url: https://artifacts.apis.io/quickbase/skills/quickbase-run-a-report.md
 - name: quickbase-sync-changed-records
   slug: quickbase-sync-changed-records
+  url: https://artifacts.apis.io/quickbase/skills/quickbase-sync-changed-records.md
 - name: quickbase-upsert-records
   slug: quickbase-upsert-records
+  url: https://artifacts.apis.io/quickbase/skills/quickbase-upsert-records.md
 slug: quickbase
 tags:
 - Company

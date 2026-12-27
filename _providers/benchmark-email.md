@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 146
   human_in_the_loop: 3
@@ -1335,13 +1337,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 62.22
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 47
     catalog_earned: 66.3
     catalog_earned_first_party: 12.0
     catalog_gap: 48.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 78.7
     contract_governance: 14.4
@@ -1349,7 +1351,7 @@ score:
     developer_ergonomics: 74.4
     discoverability: 75.0
     operational_transparency: 26.2
-  previous_composite: 62.3
+  previous_composite: 62.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1366,8 +1368,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1386,14 +1388,19 @@ skill_count: 5
 skills:
 - name: Benchmarkinternetgroup
   slug: benchmark-email-benchmarkinternetgroup
+  url: https://artifacts.apis.io/benchmark-email/skills/benchmark-email-benchmarkinternetgroup.md
 - name: benchmark-email-create-campaign
   slug: benchmark-email-create-campaign
+  url: https://artifacts.apis.io/benchmark-email/skills/benchmark-email-create-campaign.md
 - name: benchmark-email-pull-reports
   slug: benchmark-email-pull-reports
+  url: https://artifacts.apis.io/benchmark-email/skills/benchmark-email-pull-reports.md
 - name: benchmark-email-search-and-segment
   slug: benchmark-email-search-and-segment
+  url: https://artifacts.apis.io/benchmark-email/skills/benchmark-email-search-and-segment.md
 - name: benchmark-email-sync-contacts
   slug: benchmark-email-sync-contacts
+  url: https://artifacts.apis.io/benchmark-email/skills/benchmark-email-sync-contacts.md
 slug: benchmark-email
 tags:
 - Email Marketing

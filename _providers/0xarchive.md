@@ -1,6 +1,9 @@
 ---
 access_model:
   confidence: high
+  gated: none
+  gated_source:
+  - onboarding
   label: Freemium · Self-serve signup
   onboarding: self-serve
   pricing: freemium
@@ -42,16 +45,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 79.6
-  scored_at: '2026-12-20'
+  score: 79.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 56
   human_in_the_loop: 3
@@ -61,7 +66,7 @@ agentic_access:
   summary_line: 711 operations · 56 acting · 3 human-in-the-loop
 api_count: 4
 apis:
-- description: Real-time subscriptions for supported Hyperliquid channels and historical replay for Hyperliquid and Lighter. Clients authenticate during the handshake with a bearer API key.
+- description: Real-time subscriptions for supported Hyperliquid and Lighter channels and historical replay for Hyperliquid and Lighter. Clients authenticate during the handshake with a bearer API key.
   name: 0xArchive WebSocket API
   slug: 0xarchive-websocket-api
 - description: Read-only market-data discovery and retrieval for MCP clients. Hosted MCP uses client-managed OAuth and requires no 0xArchive API key.
@@ -227,7 +232,7 @@ apis:
   slug: 0xarchive-hip-3-builder-perps-open-interest-api
 - baseURL: https://api.0xarchive.io
   baseurl_source: declared
-  description: The HIP-3 Builder Perps - Oracle API from 0xArchive — 2 operation(s) for hip-3 builder perps - oracle.
+  description: 'HIP-3 oracle data: the latest deployer-pushed external reference price and mark price, and the instantaneous discovery bounds for a market.'
   name: 0xArchive HIP-3 Builder Perps - Oracle API
   phrasing_intents:
   - id: getHip3OracleExternalPrice
@@ -282,7 +287,7 @@ apis:
   slug: 0xarchive-hip-3-builder-perps-trades-api
 - baseURL: https://api.0xarchive.io
   baseurl_source: declared
-  description: The HIP-3 Builder Perps - Wallets API from 0xArchive — 1 operation(s) for hip-3 builder perps - wallets.
+  description: 'Behavioral metrics for wallets trading HIP-3 markets: daily wallet classification with filtering and sorting, and a profile for one wallet covering order mix, sizes, cancel speed, maker share, fees an'
   name: 0xArchive HIP-3 Builder Perps - Wallets API
   phrasing_intents:
   - id: classifyHip3Wallets
@@ -292,7 +297,7 @@ apis:
   slug: 0xarchive-hip-3-builder-perps-wallets-api
 - baseURL: https://api.0xarchive.io
   baseurl_source: declared
-  description: The HIP-3 - Liquidations API from 0xArchive — 2 operation(s) for hip-3 - liquidations.
+  description: Projected HIP-3 forced-liquidation levels computed from clearinghouse positions and margin state, bucketed by price around the mark, with snapshot history.
   name: 0xArchive HIP-3 - Liquidations API
   phrasing_intents:
   - id: getHip3LiquidationLevels
@@ -305,7 +310,7 @@ apis:
   slug: 0xarchive-hip-3-liquidations-api
 - baseURL: https://api.0xarchive.io
   baseurl_source: declared
-  description: The HIP-3 - Orders API from 0xArchive — 2 operation(s) for hip-3 - orders.
+  description: 'HIP-3 trigger levels: pending stop-loss and take-profit orders grouped into price buckets near the current price, with snapshot history.'
   name: 0xArchive HIP-3 - Orders API
   phrasing_intents:
   - id: getHip3TriggerLevels
@@ -424,7 +429,7 @@ apis:
   slug: 0xarchive-hip-4-outcomes-outcomes-api
 - baseURL: https://api.0xarchive.io
   baseurl_source: declared
-  description: The HIP-4 Outcomes - Questions API from 0xArchive — 2 operation(s) for hip-4 outcomes - questions.
+  description: HIP-4 question groupings, each collecting one or more binary outcome markets, listed with cursor pagination or read by question ID.
   name: 0xArchive HIP-4 Outcomes - Questions API
   phrasing_intents:
   - id: listHip4Questions
@@ -648,7 +653,7 @@ apis:
   slug: 0xarchive-hyperliquid-spot-candles-api
 - baseURL: https://api.0xarchive.io
   baseurl_source: declared
-  description: The Hyperliquid Spot - Order Book API from 0xArchive — 1 operation(s) for hyperliquid spot - order book.
+  description: Historical L2 order book snapshots for Hyperliquid Spot pairs such as HYPE-USDC.
   name: 0xArchive Hyperliquid Spot - Order Book API
   phrasing_intents:
   - id: getHyperliquidSpotOrderbookHistory
@@ -668,7 +673,7 @@ apis:
   slug: 0xarchive-hyperliquid-trades-api
 - baseURL: https://api.0xarchive.io
   baseurl_source: declared
-  description: The Hyperliquid - Wallets API from 0xArchive — 1 operation(s) for hyperliquid - wallets.
+  description: 'Behavioral metrics for wallets trading Hyperliquid perpetuals: daily wallet classification with filtering and sorting, and a profile for one wallet covering order mix, sizes, cancel speed, maker share'
   name: 0xArchive Hyperliquid - Wallets API
   phrasing_intents:
   - id: classifyHyperliquidWallets
@@ -774,7 +779,7 @@ apis:
   slug: 0xarchive-lighter-l3-order-book-api
 - baseURL: https://api.0xarchive.io
   baseurl_source: declared
-  description: The Lighter - Liquidations API from 0xArchive — 2 operation(s) for lighter - liquidations.
+  description: Lighter liquidation events over a bounded time range with cursor pagination, and aggregated liquidation volume by interval. Available from the start of live capture.
   name: 0xArchive Lighter - Liquidations API
   phrasing_intents:
   - id: getLighterLiquidations
@@ -1255,7 +1260,12 @@ apis:
   description: Main-line sports odds (moneyline, spread and total) for canonical events matched across venues such as Kalshi, Polymarket and HIP-4, with each venue's own price, implied probability, decimal and Ameri
   name: 0xArchive Sports Odds API
   slug: 0xarchive-sports-odds-api
-artifact_total: 204
+- baseURL: https://api.0xarchive.io
+  baseurl_source: declared
+  description: SEC EDGAR filings with acceptance times, the text of each filing's documents, companies' point-in-time XBRL financial facts, and, for companies with a HIP-3 market, what the perp's order book did afte
+  name: 0xArchive SEC Filings API
+  slug: 0xarchive-sec-filings-api
+artifact_total: 211
 asyncapis:
 - description: Live subscriptions and historical replay for Hyperliquid (core perps, HIP-3, HIP-4, spot), Lighter and Lighter on Robinhood Chain over one WebSocket connection, plus signed webhook deliveries. **Endpo
   name: 0xArchive WebSocket API
@@ -1611,9 +1621,16 @@ common:
   title: Agent Skills Index
   type: AgentSkills
   url: https://0xarchive.io/.well-known/agent-skills/index.json
+- group: commercial
+  title: ''
+  type: GlobalPrivacyControl
+  url: https://0xarchive.io/privacy
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://0xarchive.io/privacy
 created: '2026-08-30'
-description: '0xArchive is a replayable market-data archive for two decentralised perpetuals venues, Hyperliquid and Lighter, delivered as one REST API, one WebSocket API that carries both live subscriptions and historical replay on a single connection, bulk Parquet export, and a hosted MCP server. Hyperliquid coverage is split into four route families - core perpetuals, Spot, HIP-3 builder perps and HIP-4 binary outcome markets - each with its own symbol format and its own set of available data types. Beyond order books, trades, candles, funding, open interest and liquidations, the archive reconstructs order-level depth that the venues do not serve directly: L4 for the Hyperliquid families and L3 for Lighter. Access is unusually flat - every plan including Free reaches every route family, schema and served depth, and plans gate capacity and Free''s rolling 30-day history window rather than route access. An agent can buy its own 30-day Build or Pro access with an x402 USDC payment on Base
-  and receive an API key on settlement, with no human signup step.'
+description: 0xArchive provides real-time and historical crypto trading data for Hyperliquid and Lighter through one REST API, a WebSocket API that carries live subscriptions and historical replay, bulk Parquet exports, and a hosted MCP server. Hyperliquid coverage spans core perpetuals, Spot, HIP-3 builder perps and HIP-4 outcome markets, and Lighter coverage spans mainnet and Lighter on Robinhood Chain. Datasets include order books, trades, candles, funding, open interest, liquidations, order lifecycle events and account positions, with order-level depth at L4 for Hyperliquid and L3 for Lighter mainnet. Related datasets cover SEC EDGAR filings and sports odds, and webhook alerts push market and wallet events. A Free plan covers the most recent 30 days, paid plans open the full archive, and an agent can buy 30-day Build or Pro access with an x402 USDC payment on Base.
 finops:
 - has_sources: true
   method: derived
@@ -1876,12 +1893,30 @@ json_schemas:
 - name: FeedbackSubmissionResponse
   property_count: 4
   slug: 0xarchive-feedback-submission-response
+- name: Hip3FilingsResponse
+  property_count: 3
+  slug: 0xarchive-hip3-filings-response
 - name: Incident
   property_count: 15
   slug: 0xarchive-incident
 - name: ResponseMeta
   property_count: 14
   slug: 0xarchive-response-meta
+- name: SecCompaniesResponse
+  property_count: 3
+  slug: 0xarchive-sec-companies-response
+- name: SecDocumentTextResponse
+  property_count: 3
+  slug: 0xarchive-sec-document-text-response
+- name: SecDocumentsResponse
+  property_count: 3
+  slug: 0xarchive-sec-documents-response
+- name: SecFactsResponse
+  property_count: 3
+  slug: 0xarchive-sec-facts-response
+- name: SecFilingsResponse
+  property_count: 3
+  slug: 0xarchive-sec-filings-response
 - name: SportsCoverageResponse
   property_count: 3
   slug: 0xarchive-sports-coverage-response
@@ -1940,27 +1975,27 @@ mcp_servers:
 - description: ''
   name: 0xArchive MCP Server
   slug: mcp
-modified: '2026-09-16'
+modified: '2026-12-24'
 name: 0xArchive
 nav: Providers
 network: true
-overview: '0xArchive publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 82 APIs, including Data Quality API, HIP-3 Builder Perps - Breadth API, HIP-3 Builder Perps - Candles API, and 79 more. Tagged areas include Market Data, Historical Data, Cryptocurrency, DeFi, and Perpetuals.
+overview: '0xArchive publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 83 APIs, including Data Quality API, HIP-3 Builder Perps - Breadth API, HIP-3 Builder Perps - Candles API, and 80 more. Tagged areas include Market Data, Historical Data, Cryptocurrency, DeFi, and Perpetuals.
 
 
   The 0xArchive catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  0xArchive''s developer surface includes developer portal, pricing, status page, changelog, support, authentication, CLI, and 68 more developer resources.'
+  0xArchive''s developer surface includes developer portal, pricing, status page, changelog, support, authentication, CLI, and 70 more developer resources.'
 plans:
 - name: 0xArchive Plans Pricing
-  plan_count: 12
+  plan_count: 13
   slug: 0xarchive-plans-pricing
 - name: 0xArchive Price Estimates
   plan_count: 0
   slug: 0xarchive-price-estimates
 random_paper: 26
 rate_limits:
-- limit_count: 6
+- limit_count: 7
   name: 0xArchive Rate Limits
   slug: 0xarchive-rate-limits
 rules:
@@ -1978,19 +2013,19 @@ rules:
   slug: 0xarchive-rules
 scopes:
 - name: 0xArchive Scopes
-  scope_count: 6
+  scope_count: 12
   slug: 0xarchive-scopes
-  summary_line: 6 scopes
+  summary_line: 12 scopes
 score:
   band: exemplar
-  composite: 80.5
+  composite: 83.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.4
+      contribution: 4.47
       facet: regulatory
       mean: 20.6
-      score: 43.3
+      score: 50.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1998,9 +2033,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 77.81
+    base: 79.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 80.51
+    uncapped: 83.19
   coverage:
     artifact_dirs: 51
     catalog_earned: 92.8
@@ -2008,12 +2043,12 @@ score:
     catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.5
+  delta: 2.7
   facets:
     access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 78.7
-    developer_ergonomics: 85.3
+    contract_quality: 84.6
+    developer_ergonomics: 86.0
     discoverability: 96.7
     operational_transparency: 81.0
   needs_work:
@@ -2022,25 +2057,25 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 82.0
+  previous_composite: 80.5
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 80
+      marker_coverage: 100.0
+      total: 81
     mcp: first-party
-    skills: unknown
+    skills: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 43.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 50.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2063,14 +2098,19 @@ skill_count: 5
 skills:
 - name: get-instruments
   slug: 0xarchive-get-instruments-skill
+  url: https://artifacts.apis.io/0xarchive/skills/0xarchive-get-instruments-skill.md
 - name: 0xarchive-market-data
   slug: 0xarchive-market-data
+  url: https://artifacts.apis.io/0xarchive/skills/0xarchive-market-data.md
 - name: 0xarchive-openapi
   slug: 0xarchive-openapi
+  url: https://artifacts.apis.io/0xarchive/skills/0xarchive-openapi.md
 - name: 0xarchive
   slug: 0xarchive-query
+  url: https://artifacts.apis.io/0xarchive/skills/0xarchive-query.md
 - name: 0xarchive-websocket
   slug: 0xarchive-websocket
+  url: https://artifacts.apis.io/0xarchive/skills/0xarchive-websocket.md
 slug: 0xarchive
 tags:
 - Market Data

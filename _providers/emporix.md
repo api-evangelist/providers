@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 47.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 400
   human_in_the_loop: 4
@@ -3999,7 +4001,7 @@ score:
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 44.7
     contract_governance: 35.6
@@ -4018,7 +4020,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 68.4
+  previous_composite: 68.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -4035,8 +4037,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -4059,26 +4061,37 @@ skill_count: 11
 skills:
 - name: emporix-authenticate
   slug: emporix-authenticate
+  url: https://artifacts.apis.io/emporix/skills/emporix-authenticate.md
 - name: emporix-create-and-manage-order
   slug: emporix-create-and-manage-order
+  url: https://artifacts.apis.io/emporix/skills/emporix-create-and-manage-order.md
 - name: emporix-create-update-customer-profile
   slug: emporix-create-update-customer-profile
+  url: https://artifacts.apis.io/emporix/skills/emporix-create-update-customer-profile.md
 - name: emporix-custom-entities
   slug: emporix-custom-entities
+  url: https://artifacts.apis.io/emporix/skills/emporix-custom-entities.md
 - name: emporix-import-run
   slug: emporix-import-run
+  url: https://artifacts.apis.io/emporix/skills/emporix-import-run.md
 - name: emporix-manage-customer-address
   slug: emporix-manage-customer-address
+  url: https://artifacts.apis.io/emporix/skills/emporix-manage-customer-address.md
 - name: emporix-manage-customer-segment-assignments
   slug: emporix-manage-customer-segment-assignments
+  url: https://artifacts.apis.io/emporix/skills/emporix-manage-customer-segment-assignments.md
 - name: emporix-product-onboarding
   slug: emporix-product-onboarding
+  url: https://artifacts.apis.io/emporix/skills/emporix-product-onboarding.md
 - name: emporix-retrieve-and-update-order-status
   slug: emporix-retrieve-and-update-order-status
+  url: https://artifacts.apis.io/emporix/skills/emporix-retrieve-and-update-order-status.md
 - name: emporix-returns
   slug: emporix-returns
+  url: https://artifacts.apis.io/emporix/skills/emporix-returns.md
 - name: emporix-storefront-checkout
   slug: emporix-storefront-checkout
+  url: https://artifacts.apis.io/emporix/skills/emporix-storefront-checkout.md
 slug: emporix
 tags:
 - Company

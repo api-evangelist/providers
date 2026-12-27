@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: The ONC-certified § 170.315(g)(10) Standardized API for Patient and Population Services. A HL7 FHIR R4 (4.0.1) RESTful server conforming to the US Core Implementation Guide v3.1.1, exposing 24 resourc
@@ -276,7 +278,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 29.8
     contract_governance: 18.2
@@ -284,7 +286,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 42.2
+  previous_composite: 42.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -299,8 +301,8 @@ score:
     regime: Health
     regime_id: health
     score: 32.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -320,8 +322,10 @@ skill_count: 2
 skills:
 - name: carefluence-smart-app-authorization
   slug: carefluence-smart-app-authorization
+  url: https://artifacts.apis.io/carefluence/skills/carefluence-smart-app-authorization.md
 - name: carefluence-uscdi-patient-record-retrieval
   slug: carefluence-uscdi-patient-record-retrieval
+  url: https://artifacts.apis.io/carefluence/skills/carefluence-uscdi-patient-record-retrieval.md
 slug: carefluence
 tags:
 - Company

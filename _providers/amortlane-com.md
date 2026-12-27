@@ -174,6 +174,7 @@ skill_count: 1
 skills:
 - name: dataset
   slug: amortlane-com-dataset
+  url: https://artifacts.apis.io/amortlane-com/skills/amortlane-com-dataset.md
 slug: amortlane-com
 tags:
 - Finance

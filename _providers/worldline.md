@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 415
   human_in_the_loop: 25
@@ -2597,7 +2599,7 @@ score:
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
     access_clarity: 44.7
     contract_governance: 22.0
@@ -2616,7 +2618,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.2
+  previous_composite: 52.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2633,8 +2635,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2653,14 +2655,19 @@ skill_count: 5
 skills:
 - name: worldline-create-and-retrieve-customer
   slug: worldline-create-and-retrieve-customer
+  url: https://artifacts.apis.io/worldline/skills/worldline-create-and-retrieve-customer.md
 - name: worldline-direct-debit-workflow
   slug: worldline-direct-debit-workflow
+  url: https://artifacts.apis.io/worldline/skills/worldline-direct-debit-workflow.md
 - name: worldline-get-account-full-info
   slug: worldline-get-account-full-info
+  url: https://artifacts.apis.io/worldline/skills/worldline-get-account-full-info.md
 - name: worldline-payment-initiation-flow
   slug: worldline-payment-initiation-flow
+  url: https://artifacts.apis.io/worldline/skills/worldline-payment-initiation-flow.md
 - name: worldline-transaction-dispute
   slug: worldline-transaction-dispute
+  url: https://artifacts.apis.io/worldline/skills/worldline-transaction-dispute.md
 slug: worldline
 tags:
 - Payments

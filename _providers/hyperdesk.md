@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 55.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - baseURL: https://platform.hyperdesk.com/api/v1
@@ -332,7 +334,7 @@ score:
     catalog_gap: 34.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
@@ -340,7 +342,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 80.0
     operational_transparency: 71.4
-  previous_composite: 50.6
+  previous_composite: 50.7
   provenance:
     conformance: derived
     contracts:
@@ -356,8 +358,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 29.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -376,12 +378,16 @@ skill_count: 4
 skills:
 - name: hyperdesk
   slug: hyperdesk-connect-an-agent
+  url: https://artifacts.apis.io/hyperdesk/skills/hyperdesk-connect-an-agent.md
 - name: hyperdesk-make-and-approve-an-offer
   slug: hyperdesk-make-and-approve-an-offer
+  url: https://artifacts.apis.io/hyperdesk/skills/hyperdesk-make-and-approve-an-offer.md
 - name: hyperdesk-move-candidate-through-pipeline
   slug: hyperdesk-move-candidate-through-pipeline
+  url: https://artifacts.apis.io/hyperdesk/skills/hyperdesk-move-candidate-through-pipeline.md
 - name: hyperdesk-schedule-an-interview
   slug: hyperdesk-schedule-an-interview
+  url: https://artifacts.apis.io/hyperdesk/skills/hyperdesk-schedule-an-interview.md
 slug: hyperdesk
 tags:
 - Applicant Tracking

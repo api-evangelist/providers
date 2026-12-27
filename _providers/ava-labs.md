@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: most
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -63,135 +65,517 @@ apis:
   conformant_ops: 0
   description: Find information about AVAX supply.
   name: Ava Labs AVAX Supply API
+  phrasing_intents:
+  - id: getAvaxSupply
+    intent: Get AVAX supply information
+    question: What is the total AVAX supply and how much is staked?
+  phrasing_ops: 1
   slug: ava-labs-avax-supply-api
 - baseURL: https://metrics.avax.network
   baseurl_source: contract
   description: Get network level staking and usage metrics.
   name: Ava Labs Chain Metrics API
+  phrasing_intents:
+  - id: getEvmChainMetrics
+    intent: Get on-chain metrics for an EVM chain
+    question: How many transactions happened on a given EVM chain last week?
+  - id: getEvmChainRollingWindowMetrics
+    intent: Get rolling window metrics for an EVM chain
+    question: What were the active addresses on a chain over the last hour, day and week?
+  - id: getTeleporterMetricsByChain
+    intent: Get teleporter metrics for an EVM chain
+    question: How many cross-chain teleporter messages went through a chain?
+  - id: getICMTimeseries
+    intent: Get ICM message counts over time
+    question: How many ICM messages went from one blockchain to another each day?
+  - id: getICMSummary
+    intent: Get ICM message volume rolling metrics
+    question: How many ICM messages went from one blockchain to another over the last day?
+  - id: getStakingMetrics
+    intent: Get staking metrics for a subnet
+    question: What is the staking yield on a subnet?
+  phrasing_ops: 6
   slug: ava-labs-chain-metrics-api
 - baseURL: https://metrics.avax.network
   baseurl_source: contract
   description: Get throughput metrics for a given chain.
   name: Ava Labs Chain Throughput API
+  phrasing_intents:
+  - id: getActiveSenders
+    intent: Count addresses that sent transactions
+    question: How many unique senders sent transactions on a chain last month?
+  - id: getActiveAddresses
+    intent: Count active addresses
+    question: How many addresses were active on a chain over a period?
+  - id: getGasUsed
+    intent: Get total gas consumed
+    question: How much gas has been consumed on a chain?
+  - id: getTxCount
+    intent: Count transactions
+    question: How many transactions happened on a chain?
+  - id: getAvgGps
+    intent: Get average gas per second
+    question: How much average gas per second is my chain consuming?
+  - id: getMaxGps
+    intent: Get maximum gas per second
+    question: What is the highest gas per second my chain hit?
+  - id: getAvgTps
+    intent: Get average transactions per second
+    question: How many transactions per second is my chain averaging?
+  - id: getMaxTps
+    intent: Get maximum transactions per second
+    question: What was the highest transaction per second my chain achieved?
+  phrasing_ops: 18
   slug: ava-labs-chain-throughput-api
 - baseURL: https://metrics.avax.network
   baseurl_source: contract
   description: Get cumulative metrics for a given chain.
   name: Ava Labs Cumulative API
+  phrasing_intents:
+  - id: getCumulativeAddresses
+    intent: Get cumulative addresses on a chain
+    question: How many addresses have been created on a chain since a date?
+  - id: getCumulativeContracts
+    intent: Get cumulative contracts on a chain
+    question: How many contracts have been deployed on a chain over time?
+  - id: getCumulativeTxCount
+    intent: Get cumulative transaction count on a chain
+    question: How many transactions have happened on a chain cumulatively?
+  - id: getCumulativeDeployers
+    intent: Get cumulative deployers on a chain
+    question: How many unique deployers have created contracts on a chain?
+  phrasing_ops: 4
   slug: ava-labs-cumulative-api
 - baseURL: https://glacier-api.avax.network
   baseurl_source: declared
   description: Usage metrics and logs for the Data API.
   name: Ava Labs Data API Usage Metrics API
+  phrasing_intents:
+  - id: getApiUsageMetrics
+    intent: Get Data API usage metrics
+    question: How many requests has my organization made to the Data API this month?
+  - id: getApiLogs
+    intent: Get logs for client requests
+    question: Where can I see the actual requests my client made to the Data API?
+  - id: getSubnetRpcUsageMetrics
+    intent: Get Subnet RPC usage metrics
+    question: How do I see how much Subnet RPC was used over a time period?
+  - id: getRpcUsageMetrics
+    intent: Get legacy public Subnet RPC usage metrics
+    question: Is the old rpcUsageMetrics endpoint still around, or has it been replaced?
+  - id: getPrimaryNetworkRpcUsageMetrics
+    intent: Get Primary Network RPC usage metrics
+    question: How much RPC usage did the mainnet Primary Network have?
+  phrasing_ops: 5
   slug: ava-labs-data-api-usage-metrics-api
 - baseURL: https://glacier-api.avax.network
   baseurl_source: declared
   description: Find information about balances on EVM-compatible chains, such as the Avalanche C-Chain.
   name: Ava Labs EVM Balances API
+  phrasing_intents:
+  - id: getNativeBalance
+    intent: Get a wallet's native token balance
+    question: How much native AVAX or ETH does a wallet hold?
+  - id: listErc20Balances
+    intent: List a wallet's ERC-20 token balances
+    question: Which ERC-20 tokens does a wallet hold and how much of each?
+  - id: listErc721Balances
+    intent: List a wallet's ERC-721 balances
+    question: Which NFTs does a wallet own?
+  - id: listErc1155Balances
+    intent: List a wallet's ERC-1155 balances
+    question: Which multi-token (ERC-1155) balances does a wallet hold?
+  - id: listCollectibleBalances
+    intent: List a wallet's NFT and multi-token balances
+    question: What NFTs and multi-token balances does a wallet hold?
+  phrasing_ops: 5
   slug: ava-labs-evm-balances-api
 - baseURL: https://glacier-api.avax.network
   baseurl_source: declared
   conformant_ops: 2
   description: Find information about blocks on EVM-compatible chains, such as the Avalanche C-Chain.
   name: Ava Labs EVM Blocks API
+  phrasing_intents:
+  - id: listLatestBlocksAllChains
+    intent: List the latest blocks across all EVM chains
+    question: What is the most recent block across every EVM chain I can query?
+  - id: getLatestBlocks
+    intent: List the latest blocks on one EVM chain
+    question: How do I see the most recent blocks on a single EVM chain?
+  - id: getBlock
+    intent: Get details of one block on an EVM chain
+    question: What are the details of a specific block on an EVM chain?
+  phrasing_ops: 3
   slug: ava-labs-evm-blocks-api
 - baseURL: https://glacier-api.avax.network
   baseurl_source: declared
   conformant_ops: 4
   description: Find information about indexed EVM-compatible chains, such as the Avalanche C-Chain.
   name: Ava Labs EVM Chains API
+  phrasing_intents:
+  - id: listAddressChains
+    intent: List chains an address participated in
+    question: On which EVM chains has a given address sent or received transactions?
+  - id: supportedChains
+    intent: List supported EVM chains
+    question: Which EVM-compatible chains does AvaCloud support?
+  - id: getChainInfo
+    intent: Get information about an EVM chain
+    question: What is the name and chain ID of a supported EVM chain?
+  - id: getAddressChains
+    intent: Get chains for an address (deprecated)
+    question: Is the older endpoint for chains an address participated in still supported?
+  - id: listAllLatestTransactions
+    intent: List latest transactions across all chains (deprecated)
+    question: Is there a deprecated way to see the latest transactions across every supported EVM chain?
+  - id: listAllLatestBlocks
+    intent: List latest blocks across all chains (deprecated)
+    question: Is there a deprecated way to see the latest blocks across every supported EVM chain?
+  - id: listChains
+    intent: List supported blockchains (Metrics API)
+    question: Which blockchains are supported by the Metrics API?
+  - id: getChain
+    intent: Get information for a supported blockchain (Metrics API)
+    question: What details does the Metrics API return for a supported blockchain?
+  phrasing_ops: 14
   slug: ava-labs-evm-chains-api
 - baseURL: https://glacier-api.avax.network
   baseurl_source: declared
   description: Find information about contracts on EVM-compatible chains, such as the Avalanche C-Chain.
   name: Ava Labs EVM Contracts API
+  phrasing_intents:
+  - id: getContractMetadata
+    intent: Get metadata for a contract address
+    question: What is the name, symbol and decimals of a token contract?
+  phrasing_ops: 1
   slug: ava-labs-evm-contracts-api
 - baseURL: https://glacier-api.avax.network
   baseurl_source: declared
   conformant_ops: 2
   description: Find information about transactions on EVM-compatible chains, such as the Avalanche C-Chain.
   name: Ava Labs EVM Transactions API
+  phrasing_intents:
+  - id: listLatestTransactionsAllChains
+    intent: List the latest EVM transactions across all chains
+    question: What were the most recent transactions across every EVM chain?
+  - id: getDeploymentTransaction
+    intent: Find the deployment transaction of a smart contract
+    question: Which transaction deployed a particular smart contract?
+  - id: listContractDeployments
+    intent: List contracts deployed by an address
+    question: Which smart contracts has a given wallet address deployed?
+  - id: listTransfers
+    intent: List ERC transfers for a token contract
+    question: Which ERC-20, ERC-721 or ERC-1155 transfers happened for a token contract?
+  - id: listTransactions
+    intent: List all transactions for an address
+    question: What transactions has a wallet address had on a chain?
+  - id: listNativeTransactions
+    intent: List native token transactions for an address
+    question: Which native token transfers has an address made on a chain?
+  - id: listErc20Transactions
+    intent: List ERC-20 transfers for an address
+    question: Which ERC-20 token transfers has an address made?
+  - id: listErc721Transactions
+    intent: List an address's ERC-721 NFT transfers
+    question: What NFTs has a wallet received or sent on a chain?
+  phrasing_ops: 13
   slug: ava-labs-evm-transactions-api
 - baseURL: https://glacier-api.avax.network
   baseurl_source: declared
   conformant_ops: 1
   description: The Health Check API from Ava Labs — 2 operation(s) for health check.
   name: Ava Labs Health Check API
+  phrasing_intents:
+  - id: data-health-check
+    intent: Check the v1 data service health
+    question: Is the v1 data service up and responding?
+  - id: metrics-health-check
+    intent: Check the v2 metrics service health
+    question: Is the v2 metrics service up?
+  phrasing_ops: 2
   slug: ava-labs-health-check-api
 - baseURL: https://glacier-api.avax.network
   baseurl_source: declared
   description: Find information about Interchain Messaging transactions.
   name: Ava Labs Interchain Messaging API
+  phrasing_intents:
+  - id: getIcmMessage
+    intent: Get an interchain message by ID
+    question: How do I look up one interchain message by its teleporter message ID?
+  - id: listIcmMessages
+    intent: List interchain messages
+    question: Which interchain messages were sent from a particular chain?
+  - id: listIcmMessagesByAddress
+    intent: List interchain messages sent to or from an address
+    question: What interchain messages were sent to a given address?
+  phrasing_ops: 3
   slug: ava-labs-interchain-messaging-api
 - baseURL: https://metrics.avax.network
   baseurl_source: contract
   description: Get network level l1 validator metrics.
   name: Ava Labs L1 Validator Metrics API
+  phrasing_intents:
+  - id: getTotalL1ValidatorMetrics
+    intent: Get a validator metric across all validators
+    question: What is the network-wide value of a validator metric?
+  - id: getMetricsByValidationId
+    intent: Get a validator metric for one validation
+    question: How do I see a validator metric for a single validation?
+  - id: getMetricsByNodeId
+    intent: Get a validator metric for one node
+    question: What does a validator node report for a metric?
+  - id: getMetricsBySubnetId
+    intent: Get a validator metric for one subnet
+    question: How do I see a validator metric for a subnet?
+  phrasing_ops: 4
   slug: ava-labs-l1-validator-metrics-api
 - baseURL: https://metrics.avax.network
   baseurl_source: contract
   description: Looking Glass is a tool that allows users to look up information for future airdrops.
   name: Ava Labs Looking Glass API
+  phrasing_intents:
+  - id: getNftHoldersByContractAddress
+    intent: List holders of an NFT contract
+    question: Who owns an NFT contract on a given chain?
+  - id: getAddressesByBalanceOverTime
+    intent: List addresses that held a token above a threshold
+    question: Which addresses held more than a certain amount of a token over a time range?
+  - id: getAddressesByBtcbBridged
+    intent: List addresses that bridged BTCb over a threshold
+    question: Which addresses have bridged more than 100 BTCb on Avalanche?
+  - id: getValidatorsByDateRange
+    intent: List validator addresses in a subnet
+    question: Who ran validators on a subnet during a given time frame?
+  - id: compositeQueryV1
+    intent: Combine multiple Looking Glass queries
+    question: Can I combine several Looking Glass queries into one result?
+  - id: compositeQueryV2
+    intent: Combine Looking Glass queries (v2)
+    question: Is there a v2 endpoint for combining Looking Glass queries?
+  phrasing_ops: 6
   slug: ava-labs-looking-glass-api
 - baseURL: https://glacier-api.avax.network
   baseurl_source: declared
   description: The Operations API from Ava Labs — 2 operation(s) for operations.
   name: Ava Labs Operations API
+  phrasing_intents:
+  - id: getOperationResult
+    intent: Check a background operation
+    question: Has my transaction export job finished?
+  - id: postTransactionExportJob
+    intent: Export transactions to a file
+    question: How do I export transaction data for a date range?
+  phrasing_ops: 2
   slug: ava-labs-operations-api
 - baseURL: https://glacier-api.avax.network
   baseurl_source: declared
   description: The Primary Network API from Ava Labs — 11 operation(s) for primary network.
   name: Ava Labs Primary Network API
+  phrasing_intents:
+  - id: getAssetDetails
+    intent: Get details of an asset on the X-Chain
+    question: What is the name and symbol of an asset on the X-Chain?
+  - id: getChainIdsForAddresses
+    intent: Find which chains an address has touched
+    question: Which chains has a given X-Chain address interacted with?
+  - id: getNetworkDetails
+    intent: Get validator and delegator stats for a network
+    question: What are the validator and delegator statistics for the mainnet?
+  - id: listBlockchains
+    intent: List blockchains registered on the network
+    question: Which blockchains are registered on the network?
+  - id: getBlockchainById
+    intent: Get details of a registered blockchain
+    question: What are the details of a blockchain registered on the network?
+  - id: listSubnets
+    intent: List subnets registered on the network
+    question: Which subnets are registered on the network?
+  - id: getSubnetById
+    intent: Get details of a registered subnet
+    question: What are the details of a subnet registered on the network?
+  - id: listValidators
+    intent: List validators on the network
+    question: Who are the validators on the network?
+  phrasing_ops: 11
   slug: ava-labs-primary-network-api
 - baseURL: https://glacier-api.avax.network
   baseurl_source: declared
   description: Find information about balances on Avalanche's Primary Network Chains - the P-Chain, the X-Chain, and the C-Chain.
   name: Ava Labs Primary Network Balances API
+  phrasing_intents:
+  - id: getBalancesByAddresses
+    intent: Get balances on a primary network chain
+    question: How do I check the balances of several addresses on the C-Chain?
+  phrasing_ops: 1
   slug: ava-labs-primary-network-balances-api
 - baseURL: https://glacier-api.avax.network
   baseurl_source: declared
   description: Find information about blocks on Avalanche's Primary Network Chains - the P-Chain, the X-Chain, and the C-Chain.
   name: Ava Labs Primary Network Blocks API
+  phrasing_intents:
+  - id: getBlockById
+    intent: Get a block by height or hash
+    question: How do I fetch a block's details by its height on the Primary Network?
+  - id: listPrimaryNetworkBlocksByNodeId
+    intent: List blocks proposed by a node
+    question: Which blocks has a specific node proposed on the Primary Network?
+  - id: listLatestPrimaryNetworkBlocks
+    intent: List the latest blocks on a Primary Network chain
+    question: What are the most recent blocks on the Primary Network?
+  phrasing_ops: 3
   slug: ava-labs-primary-network-blocks-api
 - baseURL: https://glacier-api.avax.network
   baseurl_source: declared
   description: Find information about rewards on Avalanche's Primary Network.
   name: Ava Labs Primary Network Rewards API
+  phrasing_intents:
+  - id: listPendingPrimaryNetworkRewards
+    intent: List pending Primary Network rewards
+    question: Which staking rewards are still pending on the Primary Network?
+  - id: listHistoricalPrimaryNetworkRewards
+    intent: List historical Primary Network rewards
+    question: How much staking rewards have I earned on the Primary Network over time?
+  phrasing_ops: 2
   slug: ava-labs-primary-network-rewards-api
 - baseURL: https://glacier-api.avax.network
   baseurl_source: declared
   description: Find information about transactions on Avalanche's Primary Network Chains - the P-Chain, the X-Chain, and the C-Chain.
   name: Ava Labs Primary Network Transactions API
+  phrasing_intents:
+  - id: getTxByHash
+    intent: Get a transaction on the Primary Network
+    question: How do I look up a single P-Chain or X-Chain transaction by hash?
+  - id: listLatestPrimaryNetworkTransactions
+    intent: List latest transactions on a Primary Network chain
+    question: What were the latest transactions on the P-Chain or X-Chain?
+  - id: listActivePrimaryNetworkStakingTransactions
+    intent: List active staking transactions on P-Chain
+    question: Which staking transactions are active on the P-Chain for my addresses?
+  - id: listAssetTransactions
+    intent: List transactions for an asset on the X-Chain
+    question: How do I see all transactions for a specific asset on the X-Chain?
+  phrasing_ops: 4
   slug: ava-labs-primary-network-transactions-api
 - baseURL: https://glacier-api.avax.network
   baseurl_source: declared
   description: Find information about utxos on Avalanche's Primary Network Chains - the P-Chain, the X-Chain, and the C-Chain.
   name: Ava Labs Primary Network UTXOs API
+  phrasing_intents:
+  - id: getUtxosByAddresses
+    intent: List UTXOs on a Primary Network chain
+    question: Which UTXOs are held by a set of X-Chain or P-Chain addresses on the mainnet?
+  - id: getUtxosByAddressesV2
+    intent: List UTXOs for many addresses (v2)
+    question: Can I query UTXOs for a large number of addresses in one request?
+  phrasing_ops: 2
   slug: ava-labs-primary-network-utxos-api
 - baseURL: https://glacier-api.avax.network
   baseurl_source: declared
   description: Find information about vertices on Avalanche's X-Chain.
   name: Ava Labs Primary Network Vertices API
+  phrasing_intents:
+  - id: listLatestXChainVertices
+    intent: List the latest vertices on the X-Chain
+    question: What are the most recent vertices on the X-Chain?
+  - id: getVertexByHash
+    intent: Get a vertex by hash on the X-Chain
+    question: How do I look up a single vertex on the X-Chain by its hash?
+  - id: getVertexByHeight
+    intent: List vertices at a height on the X-Chain
+    question: Which vertices sit at a given height on the X-Chain?
+  phrasing_ops: 3
   slug: ava-labs-primary-network-vertices-api
 - baseURL: https://glacier-api.avax.network
   baseurl_source: declared
   description: Request signatures for a Warp message from Subnet validators
   name: Ava Labs Signature Aggregator API
+  phrasing_intents:
+  - id: aggregateSignatures
+    intent: Aggregate signatures for a Warp message
+    question: How do I get a Warp message from a subnet signed off by validators?
+  - id: getAggregatedSignatures
+    intent: Get aggregated signatures for a Warp message
+    question: What signatures were collected for a Warp message on the P-Chain?
+  phrasing_ops: 2
   slug: ava-labs-signature-aggregator-api
 - baseURL: https://metrics.avax.network
   baseurl_source: contract
   description: Get staking information for a given chain.
   name: Ava Labs Staking Information API
+  phrasing_intents:
+  - id: getValidatorCount
+    intent: Count validators on a subnet
+    question: How many validators are on a subnet right now?
+  - id: getValidatorWeight
+    intent: Get validator weight on a subnet
+    question: What is the total validator weight on a subnet?
+  - id: getDelegatorCount
+    intent: Count delegators on a subnet
+    question: How many delegators are on a subnet?
+  - id: getDelegatorWeight
+    intent: Get delegator weight on a subnet
+    question: What is the total delegator weight on a subnet?
+  - id: getSubnetValidationPeriod
+    intent: Get a subnet's validation period
+    question: How long does a subnet validate for?
+  - id: getNodeValidationPeriod
+    intent: Get a node's validation period
+    question: How long is a specific node validating?
+  - id: getValidatorCountBySubnetId
+    intent: Count validators on a subnet (short path)
+    question: Can I get validator count for a subnet using only its ID?
+  - id: getValidatorWeightBySubnetId
+    intent: Get validator weight on a subnet (short path)
+    question: Can I get validator weight for a subnet using only its ID?
+  phrasing_ops: 10
   slug: ava-labs-staking-information-api
 - baseURL: https://glacier-api.avax.network
   baseurl_source: declared
   description: Find information about Teleporter transactions.
   name: Ava Labs Teleporter API
+  phrasing_intents:
+  - id: getTeleporterMessage
+    intent: Get a deprecated teleporter message
+    question: How do I look up a teleporter message by its ID?
+  - id: listTeleporterMessages
+    intent: List deprecated teleporter messages
+    question: Which teleporter messages have been sent from a given chain?
+  - id: listTeleporterMessagesByAddress
+    intent: List deprecated teleporter messages by address
+    question: What teleporter messages were sent to or from a given address?
+  phrasing_ops: 3
   slug: ava-labs-teleporter-api
 - baseURL: https://glacier-api.avax.network
   baseurl_source: declared
   description: Manage webhooks and get notified for various onchain activities.
   name: Ava Labs Webhooks API
+  phrasing_intents:
+  - id: createWebhook
+    intent: Create an EVM activity webhook
+    question: How do I get notified when a specific Ethereum address receives funds on C-Chain?
+  - id: listWebhooks
+    intent: List my webhooks
+    question: Which webhooks have I configured for EVM activity?
+  - id: getWebhook
+    intent: Get a webhook
+    question: What URL and status does a particular webhook have?
+  - id: deactivateWebhook
+    intent: Deactivate a webhook
+    question: How do I stop a webhook from sending notifications?
+  - id: updateWebhook
+    intent: Update a webhook
+    question: Can I change the URL a webhook posts to?
+  - id: generateOrRotateSharedSecret
+    intent: Generate or rotate a webhook shared secret
+    question: How do I rotate the shared secret on a webhook?
+  - id: getSharedSecret
+    intent: Get a webhook shared secret
+    question: Where can I read the shared secret a webhook uses?
+  - id: addAddressesToWebhook
+    intent: Add addresses to an EVM activity webhook
+    question: How do I start an EVM activity webhook watching a new address?
+  phrasing_ops: 10
   slug: ava-labs-webhooks-api
 - baseURL: https://api.avax.network/ext/bc
   baseurl_source: declared
@@ -202,6 +586,17 @@ apis:
   baseurl_source: declared
   description: The NFTs API from Ava Labs — 3 operation(s) for nfts.
   name: Ava Labs NF Ts API
+  phrasing_intents:
+  - id: reindexNft
+    intent: Reindex an NFT token's metadata
+    question: How do I force a refresh of metadata for one NFT token?
+  - id: listTokens
+    intent: List tokens on an NFT contract
+    question: What tokens are in an NFT collection?
+  - id: getTokenDetails
+    intent: Get details for one NFT token
+    question: What are the attributes of a specific NFT token?
+  phrasing_ops: 3
   slug: ava-labs-nfts-api
 artifact_total: 64
 asyncapis:
@@ -494,7 +889,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
     access_clarity: 10.6
     contract_governance: 18.2
@@ -508,7 +903,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.6
+  previous_composite: 47.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -525,8 +920,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -545,10 +940,13 @@ skill_count: 3
 skills:
 - name: Monitor addresses with AvaCloud webhooks
   slug: ava-labs-address-webhooks
+  url: https://artifacts.apis.io/ava-labs/skills/ava-labs-address-webhooks.md
 - name: Pull chain and staking metrics
   slug: ava-labs-chain-metrics
+  url: https://artifacts.apis.io/ava-labs/skills/ava-labs-chain-metrics.md
 - name: Look up an address's wallet portfolio and history
   slug: ava-labs-wallet-portfolio
+  url: https://artifacts.apis.io/ava-labs/skills/ava-labs-wallet-portfolio.md
 slug: ava-labs
 tags:
 - Company

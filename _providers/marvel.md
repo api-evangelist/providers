@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -311,14 +313,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.01
+      contribution: 0.03
       facet: regulatory
       mean: 15.1
-      score: 15.0
+      score: 15.3
       weight: 0.15
     base: 45.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.1
+    uncapped: 45.15
   coverage:
     artifact_dirs: 27
     catalog_earned: 65.8
@@ -349,9 +351,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 15.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

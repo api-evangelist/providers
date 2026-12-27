@@ -15,10 +15,10 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -29,7 +29,7 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_registry_listing: na
@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.6
-  scored_at: '2026-12-20'
+  score: 29.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -111,7 +113,11 @@ apis:
   description: Webhook configuration for event notifications
   name: Tratta Webhooks API
   slug: tratta-webhooks-api
-artifact_total: 35
+artifact_total: 40
+asyncapis:
+- description: ''
+  name: Tratta Webhooks
+  slug: tratta-webhooks
 collections:
 - collection_type: open
   name: Tratta Bulk Operations API
@@ -147,6 +153,71 @@ collections:
   name: Tratta API
   slug: open-tratta
 common:
+- group: design
+  href: https://artifacts.apis.io/tratta/rules/tratta-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tratta-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tratta/rules/tratta-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tratta-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/tratta/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/tratta/asyncapi/tratta-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/tratta-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/tratta/data-model/tratta-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/tratta-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/tratta/errors/tratta-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/tratta-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/tratta/conformance/tratta-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tratta-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/tratta/hosts/tratta-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/tratta-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/tratta/vendors/tratta-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/tratta-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://tratta.io/legal/terms
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.tratta.io/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://tratta.io/legal/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.tratta.io/pricing
+- group: start
+  title: ''
+  type: Login
+  url: https://app.tratta.io/login
 - group: commercial
   href: https://artifacts.apis.io/tratta/plans/tratta-plans-pricing.yml
   title: ''
@@ -165,7 +236,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/tratta/capabilities/tratta-capability-edges.yml
   title: Tratta Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/tratta-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/tratta/agentic-access/tratta-agentic-access.yml
@@ -248,10 +319,10 @@ network: true
 overview: 'Tratta publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Bulk Operations API, Charges API, Customer Sessions API, and 7 more. Tagged areas include Billing, Collection, Payments, Debt Collection, and Fintech.
 
 
-  The Tratta catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Tratta catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Tratta''s developer surface includes authentication, documentation, signup flow, engineering blog, and 9 more developer resources.'
+  Tratta''s developer surface includes pricing, authentication, documentation, signup flow, engineering blog, and 22 more developer resources.'
 plans:
 - name: Tratta Plans Pricing
   plan_count: 3
@@ -286,15 +357,15 @@ rules:
     warn: 8
   slug: tratta-rules
 score:
-  band: thin
-  composite: 35.2
+  band: developing
+  composite: 45.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.72
+      contribution: 0.3
       facet: regulatory
       mean: 19.5
-      score: 14.7
+      score: 21.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -302,41 +373,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.64
+    base: 45.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.22
+    uncapped: 45.42
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 33
     catalog_earned: 69.0
     catalog_earned_first_party: 0.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 10.2
   facets:
-    access_clarity: 17.0
-    contract_governance: 27.3
-    contract_quality: 68.6
-    developer_ergonomics: 23.3
+    access_clarity: 42.6
+    contract_governance: 31.8
+    contract_quality: 70.2
+    developer_ergonomics: 25.0
     discoverability: 66.1
-    operational_transparency: 11.9
-  previous_composite: 35.0
+    operational_transparency: 33.3
+  previous_composite: 35.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 10
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 14.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 21.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -350,6 +424,20 @@ security:
   name: Tratta Domain Security
   slug: tratta-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: tratta-create-and-retrieve-charge
+  slug: tratta-create-and-retrieve-charge
+  url: https://artifacts.apis.io/tratta/skills/tratta-create-and-retrieve-charge.md
+- name: tratta-debt-accounts-create-and-retrieve
+  slug: tratta-debt-accounts-create-and-retrieve
+  url: https://artifacts.apis.io/tratta/skills/tratta-debt-accounts-create-and-retrieve.md
+- name: tratta-manage-payment-methods
+  slug: tratta-manage-payment-methods
+  url: https://artifacts.apis.io/tratta/skills/tratta-manage-payment-methods.md
+- name: tratta-webhook-lifecycle
+  slug: tratta-webhook-lifecycle
+  url: https://artifacts.apis.io/tratta/skills/tratta-webhook-lifecycle.md
 slug: tratta
 tags:
 - Billing

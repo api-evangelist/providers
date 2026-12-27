@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -68,31 +70,64 @@ apis:
   baseurl_source: declared
   description: The Accounts API from Yoti — 1 operation(s) for accounts.
   name: Yoti Accounts API
+  phrasing_intents:
+  - id: post_accounts_accountid_moderations
+    intent: Request moderation of a resource
+    question: How do I get a resource uploaded to an account reviewed by a moderator?
+  phrasing_ops: 1
   slug: yoti-accounts-api
 - baseURL: https://auth.api.yoti.com
   baseurl_source: declared
   description: The Ai API from Yoti — 1 operation(s) for ai.
   name: Yoti AI API
+  phrasing_intents:
+  - id: post_ai_v1_v1id
+    intent: Estimate a face's age
+    question: Can I estimate a person's age from a photo?
+  phrasing_ops: 1
   slug: yoti-ai-api
 - baseURL: https://auth.api.yoti.com
   baseurl_source: declared
   description: The Oauth API from Yoti — 1 operation(s) for oauth.
   name: Yoti OAuth API
+  phrasing_intents:
+  - id: post_v1_oauth_token
+    intent: Exchange an OAuth code for a token
+    question: How do I exchange an OAuth authorization code for a token?
+  phrasing_ops: 1
   slug: yoti-oauth-api
 - baseURL: https://auth.api.yoti.com
   baseurl_source: declared
   description: The Path API from Yoti — 1 operation(s) for path.
   name: Yoti Path API
+  phrasing_intents:
+  - id: post_path_to_resource
+    intent: Send a path to a resource
+    question: How do I send a path to a resource?
+  phrasing_ops: 1
   slug: yoti-path-api
 - baseURL: https://auth.api.yoti.com
   baseurl_source: declared
   description: The Poa API from Yoti — 1 operation(s) for poa.
   name: Yoti Poa API
+  phrasing_intents:
+  - id: post_poa_v1_verify
+    intent: Verify a Proof of Age QR code
+    question: How do I check whether a customer is over 18 using their Proof of Age QR code?
+  phrasing_ops: 1
   slug: yoti-poa-api
 - baseURL: https://auth.api.yoti.com
   baseurl_source: declared
   description: The Sessions API from Yoti — 2 operation(s) for sessions.
   name: Yoti Sessions API
+  phrasing_intents:
+  - id: post_api_v1_sessions
+    intent: Create a session for a consumer
+    question: How do I create a session so a consumer can start a verification?
+  - id: get_api_v1_sessions_sessionid
+    intent: Get a session
+    question: How do I check the status of a session I created?
+  phrasing_ops: 2
   slug: yoti-sessions-api
 artifact_total: 21
 common:
@@ -347,13 +382,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 47.54
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 35.6
@@ -361,7 +396,7 @@ score:
     developer_ergonomics: 58.1
     discoverability: 83.3
     operational_transparency: 23.8
-  previous_composite: 47.4
+  previous_composite: 47.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -381,8 +416,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

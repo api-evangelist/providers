@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -66,56 +68,129 @@ apis:
   baseurl_source: declared
   description: Solar and lunar astronomical data including sunrise, sunset, moon phases
   name: Stormglass Astronomy API
+  phrasing_intents:
+  - id: getAstronomyPoint
+    intent: Get sunrise, sunset and moon data for a location
+    question: When does the sun rise and set at a given latitude and longitude?
+  phrasing_ops: 1
   slug: stormglass-astronomy-api
 - baseURL: https://api.stormglass.io/v2
   baseurl_source: declared
   description: Biological and oceanographic data including chlorophyll and nutrients
   name: Stormglass Bio API
+  phrasing_intents:
+  - id: getBioPoint
+    intent: Get biological oceanographic data for a point
+    question: What chlorophyll, oxygen and salinity values are forecast for a spot?
+  phrasing_ops: 1
   slug: stormglass-bio-api
 - baseURL: https://api.stormglass.io/v2
   baseurl_source: declared
   description: Global elevation and bathymetry data
   name: Stormglass Elevation API
+  phrasing_intents:
+  - id: getElevationPoint
+    intent: Get elevation for a coordinate
+    question: What is the elevation of a point on land or sea?
+  phrasing_ops: 1
   slug: stormglass-elevation-api
 - baseURL: https://api.stormglass.io/v2
   baseurl_source: declared
   description: Marine environment data including waves, currents, and water temperature
   name: Stormglass Marine API
+  phrasing_intents:
+  - id: getMarinePoint
+    intent: Get hourly marine data for a point
+    question: What wave height and water temperature will a boat see at a point over the next 24 hours?
+  phrasing_ops: 1
   slug: stormglass-marine-api
 - baseURL: https://api.stormglass.io/v2
   baseurl_source: declared
   description: Solar radiation and UV index data
   name: Stormglass Solar API
+  phrasing_intents:
+  - id: getSolarPoint
+    intent: Get solar radiation for a point
+    question: What UV index and solar radiation will a location get today?
+  phrasing_ops: 1
   slug: stormglass-solar-api
 - baseURL: https://api.stormglass.io/v2
   baseurl_source: declared
   description: Tidal data including extremes, sea level, and tide station listings
   name: Stormglass Tides API
+  phrasing_intents:
+  - id: getTideExtremes
+    intent: Get high and low tide extremes
+    question: When will the highest and lowest tides be at a location?
+  - id: getTideSeaLevel
+    intent: Get hourly sea level
+    question: What is the sea level at a location hour by hour?
+  - id: getTideStations
+    intent: List all tide stations
+    question: Which tide stations are available worldwide?
+  - id: getTideStationsArea
+    intent: List tide stations in a bounding box
+    question: Which tide stations are in a given area?
+  phrasing_ops: 4
   slug: stormglass-tides-api
 - baseURL: https://api.stormglass.io/v2
   baseurl_source: declared
   description: Point weather forecasts and historical weather data
   name: Stormglass Weather API
+  phrasing_intents:
+  - id: getWeatherPoint
+    intent: Get an hourly weather forecast for a point
+    question: What will the wind and waves be like at a marina over the next 24 hours?
+  phrasing_ops: 1
   slug: stormglass-weather-api
 - baseURL: https://api.stormglass.io/v2
   baseurl_source: declared
   description: The Elevation & Bathymetry API from Stormglass, for elevation & bathymetry.
   name: Stormglass Elevation & Bathymetry API
+  phrasing_intents:
+  - id: getElevationPoint
+    intent: Get elevation or ocean depth at a point
+    question: What is the elevation of a point on land?
+  phrasing_ops: 1
   slug: stormglass-elevation-bathymetry-api
 - baseURL: https://api.stormglass.io/v2
   baseurl_source: declared
   description: The Historical Weather API from Stormglass, for historical weather.
   name: Stormglass Historical Weather API
+  phrasing_intents:
+  - id: getHistoricalPoint
+    intent: Get historical weather for a point
+    question: What was the wind speed and wave height at a location last month?
+  phrasing_ops: 1
   slug: stormglass-historical-weather-api
 - baseURL: https://api.stormglass.io/v2
   baseurl_source: declared
   description: The Tide API from Stormglass, for tide.
   name: Stormglass Tide API
+  phrasing_intents:
+  - id: getTideExtremesPoint
+    intent: Get high and low tide times and heights
+    question: When will the next high and low tide be at a given latitude and longitude?
+  - id: getTideExtremesSeaLevelPoint
+    intent: Get hourly sea level for a point
+    question: What is the sea level at a point hour by hour?
+  - id: getTideStations
+    intent: List all tide stations
+    question: Which tide stations are available?
+  - id: getTideStationsArea
+    intent: List tide stations in a bounding box
+    question: Which tide stations lie within a given area?
+  phrasing_ops: 4
   slug: stormglass-tide-api
 - baseURL: https://api.stormglass.io/v2
   baseurl_source: declared
   description: The Weather Forecast API from Stormglass, for weather forecast.
   name: Stormglass Weather Forecast API
+  phrasing_intents:
+  - id: getWeatherPoint
+    intent: Get a weather forecast for a point
+    question: What is the forecast for a single coordinate on land or at sea?
+  phrasing_ops: 1
   slug: stormglass-weather-forecast-api
 artifact_total: 50
 collections:
@@ -452,13 +527,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 57.86
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 66.0
     contract_governance: 22.0
@@ -466,7 +541,7 @@ score:
     developer_ergonomics: 52.3
     discoverability: 73.2
     operational_transparency: 33.3
-  previous_composite: 57.8
+  previous_composite: 57.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -482,8 +557,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

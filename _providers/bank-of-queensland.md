@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -63,36 +65,107 @@ apis:
   baseurl_source: spec
   description: Banking Account Balance endpoints
   name: Bank of Queensland Banking Account Balances API
+  phrasing_intents:
+  - id: listBankingBalancesBulk
+    intent: Get balances for many accounts
+    question: How do I get the balances of all my accounts in one call?
+  - id: listBankingBalancesSpecificAccounts
+    intent: Get balances for a list of accounts
+    question: How do I fetch balances for a specific set of account IDs?
+  - id: getBankingBalance
+    intent: Get one account's balance
+    question: What is the current balance of a single bank account?
+  phrasing_ops: 3
   slug: bank-of-queensland-banking-account-balances-api
 - baseURL: https://mtls.dh.example.com/cds-au/v1
   baseurl_source: spec
   description: Banking Account Direct Debit endpoints
   name: Bank of Queensland Banking Account Direct Debits API
+  phrasing_intents:
+  - id: listDirectDebits
+    intent: List direct debit authorisations for one account
+    question: Which direct debit authorisations are set up on a single bank account?
+  - id: listDirectDebitsBulk
+    intent: List direct debits across several accounts
+    question: What direct debit authorisations exist across all my accounts?
+  - id: listDirectDebitsSpecificAccounts
+    intent: List direct debits for a list of accounts
+    question: Can I fetch direct debit authorisations for a specific set of accounts in one request?
+  phrasing_ops: 3
   slug: bank-of-queensland-banking-account-direct-debits-api
 - baseURL: https://mtls.dh.example.com/cds-au/v1
   baseurl_source: spec
   description: Banking Account Scheduled Payment endpoints
   name: Bank of Queensland Banking Account Scheduled Payments API
+  phrasing_intents:
+  - id: listScheduledPayments
+    intent: List scheduled payments for an account
+    question: Which payments are scheduled to leave my account?
+  - id: listScheduledPaymentsBulk
+    intent: List scheduled payments across accounts
+    question: What payments are scheduled across all my accounts?
+  - id: listScheduledPaymentsSpecificAccounts
+    intent: List scheduled payments for a list of accounts
+    question: Can I get scheduled payments for a specific set of accounts?
+  - id: listInstalmentPlans
+    intent: List instalment plans for an account
+    question: What instalment plans does my account have?
+  - id: listInstalmentPlansBulk
+    intent: List instalment plans across accounts
+    question: What instalment plans exist across all my accounts?
+  phrasing_ops: 5
   slug: bank-of-queensland-banking-account-scheduled-payments-api
 - baseURL: https://mtls.dh.example.com/cds-au/v1
   baseurl_source: spec
   description: Banking Account Transaction endpoints
   name: Bank of Queensland Banking Account Transactions API
+  phrasing_intents:
+  - id: listBankingTransactions
+    intent: List transactions for an account
+    question: How do I pull all transactions for a bank account?
+  - id: getBankingTransactionDetail
+    intent: Get a transaction's details
+    question: How do I see the full details of one transaction?
+  phrasing_ops: 2
   slug: bank-of-queensland-banking-account-transactions-api
 - baseURL: https://mtls.dh.example.com/cds-au/v1
   baseurl_source: spec
   description: Banking Account endpoints
   name: Bank of Queensland Banking Accounts API
+  phrasing_intents:
+  - id: listBankingAccounts
+    intent: List a customer's bank accounts
+    question: Which bank accounts does a customer have?
+  - id: getBankingAccountDetail
+    intent: Get a single bank account's details
+    question: What are the details of one specific bank account?
+  phrasing_ops: 2
   slug: bank-of-queensland-banking-accounts-api
 - baseURL: https://mtls.dh.example.com/cds-au/v1
   baseurl_source: spec
   description: Banking Payee endpoints
   name: Bank of Queensland Banking Payees API
+  phrasing_intents:
+  - id: listBankingPayees
+    intent: List registered payees
+    question: Which payees have I registered for future payments?
+  - id: getBankingPayeeDetail
+    intent: Get a payee's details
+    question: What are the details of one payee I've registered?
+  phrasing_ops: 2
   slug: bank-of-queensland-banking-payees-api
 - baseURL: https://api.cds.boq.com.au/cds-au/v1
   baseurl_source: declared
   description: Banking Product endpoints
   name: Bank of Queensland Banking Products API
+  phrasing_intents:
+  - id: listBankingProducts
+    intent: List bank products openly offered to the market
+    question: Which bank accounts and cards are currently on offer?
+  - id: getBankingProductDetail
+    intent: Get details of one bank product
+    question: What are the features and fees of a specific bank product?
+  phrasing_ops: 2
   slug: bank-of-queensland-banking-products-api
 artifact_total: 37
 collections:
@@ -376,7 +449,7 @@ score:
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 0.0
   facets:
     access_clarity: 38.3
     contract_governance: 35.6
@@ -391,7 +464,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 52.0
+  previous_composite: 51.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -412,8 +485,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 38.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -433,8 +506,10 @@ skill_count: 2
 skills:
 - name: bank-of-queensland-cdr-account-data
   slug: bank-of-queensland-cdr-account-data
+  url: https://artifacts.apis.io/bank-of-queensland/skills/bank-of-queensland-cdr-account-data.md
 - name: bank-of-queensland-product-reference
   slug: bank-of-queensland-product-reference
+  url: https://artifacts.apis.io/bank-of-queensland/skills/bank-of-queensland-product-reference.md
 slug: bank-of-queensland
 tags:
 - Finance

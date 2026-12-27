@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 57.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -120,6 +122,12 @@ apis:
     question: How do I send a chat message to any model through the Vercel AI Gateway?
   phrasing_ops: 1
   slug: vercel-chat-completions-api
+- description: 'Spoiler-aware fan answers with sources, watch orders and release status across anime, manga, film and series. Unofficial fan reference. OpenAPI: https://nerdsfandom.vercel.app/api/v1/openapi.json'
+  listing_surface: platform-site
+  name: NerdsFandom
+  provenance: marketplace-listing
+  publisher: NerdsFandom
+  slug: nerdsfandom
 arazzos:
 - description: Attempt a chat completion with a provider fallback chain, retrying on rate limit.
   name: Vercel AI Gateway Chat Completion With Provider Fallback
@@ -154,7 +162,7 @@ arazzos:
 - description: Fetch an existing chat to confirm it exists, then continue it with a refinement.
   name: Vercel v0 Resume And Refine Chat
   slug: vercel-resume-and-refine-chat-workflow
-artifact_total: 76
+artifact_total: 77
 asyncapis:
 - description: AsyncAPI definition for Vercel's webhook surface. Vercel webhooks are HTTP POST deliveries from Vercel to a subscriber-configured endpoint URL registered either as an Account Webhook (Team Settings ->
   name: Vercel Webhooks
@@ -705,7 +713,7 @@ modified: '2026-05-30'
 name: Vercel
 nav: Providers
 network: true
-overview: 'Vercel publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Webhooks, Chats API, Embeddings API, and 4 more. Tagged areas include AI Gateway, Gateways, Observability, Webhook, and Serverless.
+overview: 'Vercel publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Webhooks, Chats API, Embeddings API, and 5 more. Tagged areas include AI Gateway, Gateways, Observability, Webhook, and Serverless.
 
 
   The Vercel catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
@@ -787,7 +795,7 @@ score:
     catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.6
+  delta: 0.0
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
@@ -800,7 +808,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 65.3
+  previous_composite: 70.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -817,9 +825,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -845,6 +853,7 @@ skill_count: 1
 skills:
 - name: vercel-chat-session
   slug: vercel-chat-session
+  url: https://artifacts.apis.io/vercel/skills/vercel-chat-session.md
 slug: vercel
 tags:
 - AI Gateway

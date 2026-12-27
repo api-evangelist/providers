@@ -17,7 +17,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
@@ -37,20 +37,22 @@ agent_readiness:
     model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: mostly
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-12-20'
+  score: 35.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 110
   human_in_the_loop: 2
@@ -58,179 +60,169 @@ agentic_access:
   operation_count: 177
   slug: google-admin-sdk-agentic-access
   summary_line: 177 operations · 110 acting · 2 human-in-the-loop
-api_count: 34
+api_count: 32
 apis:
 - baseURL: https://admin.googleapis.com
   baseurl_source: declared
-  description: The Admin Sdk Admin Datatransfer Applications API from Google Admin SDK — 2 operation(s) for admin sdk admin datatransfer applications.
-  name: Google Admin SDK Admin Sdk Admin Datatransfer Applications API
-  slug: google-admin-sdk-admin-datatransfer-applications-api
+  description: The Activities API from Google Admin SDK, for activities.
+  name: Google Admin SDK Activities API
+  slug: google-admin-sdk-activities-api
 - baseURL: https://admin.googleapis.com
   baseurl_source: declared
-  description: The Admin Sdk Admin Datatransfer Transfers API from Google Admin SDK — 2 operation(s) for admin sdk admin datatransfer transfers.
-  name: Google Admin SDK Admin Sdk Admin Datatransfer Transfers API
-  slug: google-admin-sdk-admin-datatransfer-transfers-api
-- baseURL: https://admin.googleapis.com
-  baseurl_source: declared
-  description: The Admin Sdk Admin Directory Asps API from Google Admin SDK — 2 operation(s) for admin sdk admin directory asps.
-  name: Google Admin SDK Admin Sdk Admin Directory Asps API
-  slug: google-admin-sdk-admin-directory-asps-api
-- baseURL: https://admin.googleapis.com
-  baseurl_source: declared
-  description: The Admin Sdk Admin Directory Channels API from Google Admin SDK — 1 operation(s) for admin sdk admin directory channels.
-  name: Google Admin SDK Admin Sdk Admin Directory Channels API
-  slug: google-admin-sdk-admin-directory-channels-api
-- baseURL: https://admin.googleapis.com
-  baseurl_source: declared
-  description: The Admin Sdk Admin Directory Chromeosdevices API from Google Admin SDK — 4 operation(s) for admin sdk admin directory chromeosdevices.
-  name: Google Admin SDK Admin Sdk Admin Directory Chromeosdevices API
-  slug: google-admin-sdk-admin-directory-chromeosdevices-api
-- baseURL: https://admin.googleapis.com
-  baseurl_source: declared
-  description: The Admin Sdk Admin Directory Customer API from Google Admin SDK — 4 operation(s) for admin sdk admin directory customer.
-  name: Google Admin SDK Admin Sdk Admin Directory Customer API
-  slug: google-admin-sdk-admin-directory-customer-api
-- baseURL: https://admin.googleapis.com
-  baseurl_source: declared
-  description: The Admin Sdk Admin Directory Customers API from Google Admin SDK — 10 operation(s) for admin sdk admin directory customers.
-  name: Google Admin SDK Admin Sdk Admin Directory Customers API
-  slug: google-admin-sdk-admin-directory-customers-api
-- baseURL: https://admin.googleapis.com
-  baseurl_source: declared
-  description: The Admin Sdk Admin Directory Domain Aliases API from Google Admin SDK — 2 operation(s) for admin sdk admin directory domain aliases.
-  name: Google Admin SDK Admin Sdk Admin Directory Domain Aliases API
-  slug: google-admin-sdk-admin-directory-domain-aliases-api
-- baseURL: https://admin.googleapis.com
-  baseurl_source: declared
-  description: The Admin Sdk Admin Directory Domains API from Google Admin SDK — 2 operation(s) for admin sdk admin directory domains.
-  name: Google Admin SDK Admin Sdk Admin Directory Domains API
-  slug: google-admin-sdk-admin-directory-domains-api
-- baseURL: https://admin.googleapis.com
-  baseurl_source: declared
-  description: The Admin Sdk Admin Directory Groups API from Google Admin SDK — 4 operation(s) for admin sdk admin directory groups.
-  name: Google Admin SDK Admin Sdk Admin Directory Groups API
-  slug: google-admin-sdk-admin-directory-groups-api
-- baseURL: https://admin.googleapis.com
-  baseurl_source: declared
-  description: The Admin Sdk Admin Directory Members API from Google Admin SDK — 3 operation(s) for admin sdk admin directory members.
-  name: Google Admin SDK Admin Sdk Admin Directory Members API
-  slug: google-admin-sdk-admin-directory-members-api
-- baseURL: https://admin.googleapis.com
-  baseurl_source: declared
-  description: The Admin Sdk Admin Directory Mobiledevices API from Google Admin SDK — 3 operation(s) for admin sdk admin directory mobiledevices.
-  name: Google Admin SDK Admin Sdk Admin Directory Mobiledevices API
-  slug: google-admin-sdk-admin-directory-mobiledevices-api
-- baseURL: https://admin.googleapis.com
-  baseurl_source: declared
-  description: The Admin Sdk Admin Directory Orgunits API from Google Admin SDK — 2 operation(s) for admin sdk admin directory orgunits.
-  name: Google Admin SDK Admin Sdk Admin Directory Orgunits API
-  slug: google-admin-sdk-admin-directory-orgunits-api
-- baseURL: https://admin.googleapis.com
-  baseurl_source: declared
-  description: The Admin Sdk Admin Directory Privileges API from Google Admin SDK — 1 operation(s) for admin sdk admin directory privileges.
-  name: Google Admin SDK Admin Sdk Admin Directory Privileges API
-  slug: google-admin-sdk-admin-directory-privileges-api
-- baseURL: https://admin.googleapis.com
-  baseurl_source: declared
-  description: The Admin Sdk Admin Directory Resources API from Google Admin SDK — 7 operation(s) for admin sdk admin directory resources.
-  name: Google Admin SDK Admin Sdk Admin Directory Resources API
-  slug: google-admin-sdk-admin-directory-resources-api
-- baseURL: https://admin.googleapis.com
-  baseurl_source: declared
-  description: The Admin Sdk Admin Directory Role Assignments API from Google Admin SDK — 2 operation(s) for admin sdk admin directory role assignments.
-  name: Google Admin SDK Admin Sdk Admin Directory Role Assignments API
-  slug: google-admin-sdk-admin-directory-role-assignments-api
-- baseURL: https://admin.googleapis.com
-  baseurl_source: declared
-  description: The Admin Sdk Admin Directory Roles API from Google Admin SDK — 2 operation(s) for admin sdk admin directory roles.
-  name: Google Admin SDK Admin Sdk Admin Directory Roles API
-  slug: google-admin-sdk-admin-directory-roles-api
-- baseURL: https://admin.googleapis.com
-  baseurl_source: declared
-  description: The Admin Sdk Admin Directory Schemas API from Google Admin SDK — 2 operation(s) for admin sdk admin directory schemas.
-  name: Google Admin SDK Admin Sdk Admin Directory Schemas API
-  slug: google-admin-sdk-admin-directory-schemas-api
-- baseURL: https://admin.googleapis.com
-  baseurl_source: declared
-  description: The Admin Sdk Admin Directory Tokens API from Google Admin SDK — 2 operation(s) for admin sdk admin directory tokens.
-  name: Google Admin SDK Admin Sdk Admin Directory Tokens API
-  slug: google-admin-sdk-admin-directory-tokens-api
-- baseURL: https://admin.googleapis.com
-  baseurl_source: declared
-  description: The Admin Sdk Admin Directory Two Step Verification API from Google Admin SDK — 1 operation(s) for admin sdk admin directory two step verification.
-  name: Google Admin SDK Admin Sdk Admin Directory Two Step Verification API
-  slug: google-admin-sdk-admin-directory-two-step-verification-api
-- baseURL: https://admin.googleapis.com
-  baseurl_source: declared
-  description: The Admin Sdk Admin Directory Users API from Google Admin SDK — 11 operation(s) for admin sdk admin directory users.
-  name: Google Admin SDK Admin Sdk Admin Directory Users API
-  slug: google-admin-sdk-admin-directory-users-api
-- baseURL: https://admin.googleapis.com
-  baseurl_source: declared
-  description: The Admin Sdk Admin Directory Verification Codes API from Google Admin SDK — 3 operation(s) for admin sdk admin directory verification codes.
-  name: Google Admin SDK Admin Sdk Admin Directory Verification Codes API
-  slug: google-admin-sdk-admin-directory-verification-codes-api
-- baseURL: https://admin.googleapis.com
-  baseurl_source: declared
-  description: The Admin Sdk Admin Reports Activities API from Google Admin SDK — 2 operation(s) for admin sdk admin reports activities.
-  name: Google Admin SDK Admin Sdk Admin Reports Activities API
-  slug: google-admin-sdk-admin-reports-activities-api
-- baseURL: https://admin.googleapis.com
-  baseurl_source: declared
-  description: The Admin Sdk Admin Reports Channels API from Google Admin SDK — 1 operation(s) for admin sdk admin reports channels.
-  name: Google Admin SDK Admin Sdk Admin Reports Channels API
-  slug: google-admin-sdk-admin-reports-channels-api
-- baseURL: https://admin.googleapis.com
-  baseurl_source: declared
-  description: The Admin Sdk Admin Reports Customer Usage Reports API from Google Admin SDK — 1 operation(s) for admin sdk admin reports customer usage reports.
-  name: Google Admin SDK Admin Sdk Admin Reports Customer Usage Reports API
-  slug: google-admin-sdk-admin-reports-customer-usage-reports-api
-- baseURL: https://admin.googleapis.com
-  baseurl_source: declared
-  description: The Admin Sdk Admin Reports Entity Usage Reports API from Google Admin SDK — 1 operation(s) for admin sdk admin reports entity usage reports.
-  name: Google Admin SDK Admin Sdk Admin Reports Entity Usage Reports API
-  slug: google-admin-sdk-admin-reports-entity-usage-reports-api
-- baseURL: https://admin.googleapis.com
-  baseurl_source: declared
-  description: The Admin Sdk Admin Reports User Usage Report API from Google Admin SDK — 1 operation(s) for admin sdk admin reports user usage report.
-  name: Google Admin SDK Admin Sdk Admin Reports User Usage Report API
-  slug: google-admin-sdk-admin-reports-user-usage-report-api
+  description: The Admin API from Google Admin SDK, for admin.
+  name: Google Admin SDK Admin API
+  slug: google-admin-sdk-admin-api
 - baseURL: https://alertcenter.googleapis.com
   baseurl_source: declared
-  description: The Admin Sdk Alertcenter Alerts API from Google Admin SDK — 7 operation(s) for admin sdk alertcenter alerts.
-  name: Google Admin SDK Admin Sdk Alertcenter Alerts API
-  slug: google-admin-sdk-alertcenter-alerts-api
-- baseURL: https://alertcenter.googleapis.com
+  description: The Alerts API from Google Admin SDK, for alerts.
+  name: Google Admin SDK Alerts API
+  slug: google-admin-sdk-alerts-api
+- baseURL: https://admin.googleapis.com
   baseurl_source: declared
-  description: The Admin Sdk Alertcenter V1Beta1 API from Google Admin SDK — 1 operation(s) for admin sdk alertcenter v1beta1.
-  name: Google Admin SDK Admin Sdk Alertcenter V1Beta1 API
-  slug: google-admin-sdk-alertcenter-v1beta1-api
-- baseURL: https://www.googleapis.com
+  description: The Applications API from Google Admin SDK, for applications.
+  name: Google Admin SDK Applications API
+  slug: google-admin-sdk-applications-api
+- baseURL: https://admin.googleapis.com
   baseurl_source: declared
-  description: The Admin Sdk Groupssettings Groups API from Google Admin SDK — 1 operation(s) for admin sdk groupssettings groups.
-  name: Google Admin SDK Admin Sdk Groupssettings Groups API
-  slug: google-admin-sdk-groupssettings-groups-api
+  description: The Asps API from Google Admin SDK, for asps.
+  name: Google Admin SDK Asps API
+  slug: google-admin-sdk-asps-api
+- baseURL: https://admin.googleapis.com
+  baseurl_source: declared
+  description: The Channels API from Google Admin SDK, for channels.
+  name: Google Admin SDK Channels API
+  slug: google-admin-sdk-channels-api
+- baseURL: https://admin.googleapis.com
+  baseurl_source: declared
+  description: The Chromeosdevices API from Google Admin SDK, for chromeosdevices.
+  name: Google Admin SDK Chromeosdevices API
+  slug: google-admin-sdk-chromeosdevices-api
+- baseURL: https://admin.googleapis.com
+  baseurl_source: declared
+  description: The Customer API from Google Admin SDK, for customer.
+  name: Google Admin SDK Customer API
+  slug: google-admin-sdk-customer-api
+- baseURL: https://admin.googleapis.com
+  baseurl_source: declared
+  description: The Customers API from Google Admin SDK, for customers.
+  name: Google Admin SDK Customers API
+  slug: google-admin-sdk-customers-api
+- baseURL: https://admin.googleapis.com
+  baseurl_source: declared
+  description: The CustomerUsageReports API from Google Admin SDK, for customerusagereports.
+  name: Google Admin SDK Customer Usage Reports API
+  slug: google-admin-sdk-customerusagereports-api
+- baseURL: https://admin.googleapis.com
+  baseurl_source: declared
+  description: The DomainAliases API from Google Admin SDK, for domainaliases.
+  name: Google Admin SDK Domain Aliases API
+  slug: google-admin-sdk-domainaliases-api
+- baseURL: https://admin.googleapis.com
+  baseurl_source: declared
+  description: The Domains API from Google Admin SDK, for domains.
+  name: Google Admin SDK Domains API
+  slug: google-admin-sdk-domains-api
+- baseURL: https://admin.googleapis.com
+  baseurl_source: declared
+  description: The EntityUsageReports API from Google Admin SDK, for entityusagereports.
+  name: Google Admin SDK Entity Usage Reports API
+  slug: google-admin-sdk-entityusagereports-api
+- baseURL: https://admin.googleapis.com
+  baseurl_source: declared
+  description: The Groups API from Google Admin SDK, for groups.
+  name: Google Admin SDK Groups API
+  slug: google-admin-sdk-groups-api
 - baseURL: https://licensing.googleapis.com
   baseurl_source: declared
-  description: The Admin Sdk Licensing License Assignments API from Google Admin SDK — 4 operation(s) for admin sdk licensing license assignments.
-  name: Google Admin SDK Admin Sdk Licensing License Assignments API
-  slug: google-admin-sdk-licensing-license-assignments-api
+  description: The LicenseAssignments API from Google Admin SDK, for licenseassignments.
+  name: Google Admin SDK License Assignments API
+  slug: google-admin-sdk-licenseassignments-api
+- baseURL: https://admin.googleapis.com
+  baseurl_source: declared
+  description: The Members API from Google Admin SDK, for members.
+  name: Google Admin SDK Members API
+  slug: google-admin-sdk-members-api
+- baseURL: https://admin.googleapis.com
+  baseurl_source: declared
+  description: The Mobiledevices API from Google Admin SDK, for mobiledevices.
+  name: Google Admin SDK Mobiledevices API
+  slug: google-admin-sdk-mobiledevices-api
+- baseURL: https://admin.googleapis.com
+  baseurl_source: declared
+  description: The Orgunits API from Google Admin SDK, for orgunits.
+  name: Google Admin SDK Orgunits API
+  slug: google-admin-sdk-orgunits-api
+- baseURL: https://admin.googleapis.com
+  baseurl_source: declared
+  description: The Privileges API from Google Admin SDK, for privileges.
+  name: Google Admin SDK Privileges API
+  slug: google-admin-sdk-privileges-api
 - baseURL: https://reseller.googleapis.com
   baseurl_source: declared
-  description: The Admin Sdk Reseller Customers API from Google Admin SDK — 2 operation(s) for admin sdk reseller customers.
-  name: Google Admin SDK Admin Sdk Reseller Customers API
-  slug: google-admin-sdk-reseller-customers-api
+  description: The Resellernotify API from Google Admin SDK, for resellernotify.
+  name: Google Admin SDK Resellernotify API
+  slug: google-admin-sdk-resellernotify-api
+- baseURL: https://admin.googleapis.com
+  baseurl_source: declared
+  description: The Resources API from Google Admin SDK, for resources.
+  name: Google Admin SDK Resources API
+  slug: google-admin-sdk-resources-api
+- baseURL: https://admin.googleapis.com
+  baseurl_source: declared
+  description: The Roles API from Google Admin SDK, for roles.
+  name: Google Admin SDK Roles API
+  slug: google-admin-sdk-roles-api
+- baseURL: https://admin.googleapis.com
+  baseurl_source: declared
+  description: The Schemas API from Google Admin SDK, for schemas.
+  name: Google Admin SDK Schemas API
+  slug: google-admin-sdk-schemas-api
 - baseURL: https://reseller.googleapis.com
   baseurl_source: declared
-  description: The Admin Sdk Reseller Resellernotify API from Google Admin SDK — 3 operation(s) for admin sdk reseller resellernotify.
-  name: Google Admin SDK Admin Sdk Reseller Resellernotify API
-  slug: google-admin-sdk-reseller-resellernotify-api
-- baseURL: https://reseller.googleapis.com
+  description: The Subscriptions API from Google Admin SDK, for subscriptions.
+  name: Google Admin SDK Subscriptions API
+  slug: google-admin-sdk-subscriptions-api
+- baseURL: https://admin.googleapis.com
   baseurl_source: declared
-  description: The Admin Sdk Reseller Subscriptions API from Google Admin SDK — 9 operation(s) for admin sdk reseller subscriptions.
-  name: Google Admin SDK Admin Sdk Reseller Subscriptions API
-  slug: google-admin-sdk-reseller-subscriptions-api
-artifact_total: 48
+  description: The Tokens API from Google Admin SDK, for tokens.
+  name: Google Admin SDK Tokens API
+  slug: google-admin-sdk-tokens-api
+- baseURL: https://admin.googleapis.com
+  baseurl_source: declared
+  description: The Transfers API from Google Admin SDK, for transfers.
+  name: Google Admin SDK Transfers API
+  slug: google-admin-sdk-transfers-api
+- baseURL: https://admin.googleapis.com
+  baseurl_source: declared
+  description: The TwoStepVerification API from Google Admin SDK, for twostepverification.
+  name: Google Admin SDK Two Step Verification API
+  slug: google-admin-sdk-twostepverification-api
+- baseURL: https://admin.googleapis.com
+  baseurl_source: declared
+  description: The Users API from Google Admin SDK, for users.
+  name: Google Admin SDK Users API
+  slug: google-admin-sdk-users-api
+- baseURL: https://admin.googleapis.com
+  baseurl_source: declared
+  description: The UserUsageReport API from Google Admin SDK, for userusagereport.
+  name: Google Admin SDK User Usage Report API
+  slug: google-admin-sdk-userusagereport-api
+- baseURL: https://alertcenter.googleapis.com
+  baseurl_source: declared
+  description: The V1beta1 API from Google Admin SDK, for v1beta1.
+  name: Google Admin SDK V1beta1 API
+  slug: google-admin-sdk-v1beta1-api
+- baseURL: https://admin.googleapis.com
+  baseurl_source: declared
+  description: The VerificationCodes API from Google Admin SDK, for verificationcodes.
+  name: Google Admin SDK Verification Codes API
+  slug: google-admin-sdk-verificationcodes-api
+- baseURL: https://admin.googleapis.com
+  baseurl_source: declared
+  description: The Role Assignments API from Google Admin SDK, for role assignments.
+  name: Google Admin SDK Role Assignments API
+  slug: google-admin-sdk-role-assignments-api
+artifact_total: 50
 collections:
 - collection_type: open
   name: Google SDK Directory Admin API
@@ -239,6 +231,21 @@ collections:
   name: Google Admin SDK Directory API
   slug: open-openapi
 common:
+- group: agent
+  href: https://artifacts.apis.io/google-admin-sdk/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/google-admin-sdk/overlays/google-admin-sdk-admin-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/google-admin-sdk-admin-api-certification-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/google-admin-sdk/well-known/google-admin-sdk-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-admin-sdk-www-security.txt
 - group: design
   href: https://artifacts.apis.io/google-admin-sdk/rules/google-admin-sdk-rules.yml
   title: ''
@@ -315,7 +322,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/google-admin-sdk/hosts/google-admin-sdk-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/google-admin-sdk-hosts.yml
 - group: build
   href: https://artifacts.apis.io/google-admin-sdk/packages/google-admin-sdk-packages.yml
@@ -367,12 +374,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/google-admin-sdk/capabilities/google-admin-sdk-capability-edges.yml
   title: Google Admin SDK Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/google-admin-sdk-capability-edges.yml
 - group: company
   title: ''
   type: Website
-  url: https://www.google.com/
+  url: https://developers.google.com/workspace/admin/overview
 - group: agent
   href: https://artifacts.apis.io/google-admin-sdk/agentic-access/google-admin-sdk-agentic-access.yml
   title: ''
@@ -459,13 +466,13 @@ modified: '2026-05-19'
 name: Google Admin SDK
 nav: Providers
 network: true
-overview: 'Google Admin SDK is listed with 34 APIs on the [APIs.io](https://apis.io/) network, including Admin Sdk Admin Datatransfer Applications API, Admin Sdk Admin Datatransfer Transfers API, Admin Sdk Admin Directory Asps API, and 31 more. Tagged areas include Administration, Devices, Directory, Enterprise, and Google.
+overview: 'Google Admin SDK is listed with 32 APIs on the [APIs.io](https://apis.io/) network, including Activities API, Admin API, Alerts API, and 29 more. Tagged areas include Administration, Devices, Directory, Enterprise, and Google.
 
 
   The Google Admin SDK catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Google Admin SDK''s developer surface includes changelog, sandbox, authentication, getting-started guide, pricing, documentation, API reference, and 35 more developer resources.'
+  Google Admin SDK''s developer surface includes changelog, sandbox, authentication, getting-started guide, pricing, documentation, API reference, and 38 more developer resources.'
 plans:
 - name: Google Admin SDK Plans Pricing
   plan_count: 4
@@ -506,7 +513,7 @@ scopes:
   summary_line: 38 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 69.2
+  composite: 70.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -521,42 +528,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.94
+    base: 67.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.16
+    uncapped: 70.23
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 37
     catalog_earned: 86.2
     catalog_earned_first_party: 24.0
     catalog_gap: 28.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 1.3
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 77.0
-    developer_ergonomics: 62.8
+    contract_quality: 79.9
+    developer_ergonomics: 64.5
     discoverability: 89.3
     operational_transparency: 78.6
-  previous_composite: 69.0
+  previous_composite: 68.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 34
+      marker_coverage: 87.5
+      total: 32
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -575,6 +583,20 @@ security:
   name: Google Admin SDK Vulnerability Disclosure
   slug: google-admin-sdk-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 4
+skills:
+- name: google-admin-sdk-alerts-list-and-get
+  slug: google-admin-sdk-alerts-list-and-get
+  url: https://artifacts.apis.io/google-admin-sdk/skills/google-admin-sdk-alerts-list-and-get.md
+- name: google-admin-sdk-create-and-admin-user
+  slug: google-admin-sdk-create-and-admin-user
+  url: https://artifacts.apis.io/google-admin-sdk/skills/google-admin-sdk-create-and-admin-user.md
+- name: google-admin-sdk-subscriptions-change-plan
+  slug: google-admin-sdk-subscriptions-change-plan
+  url: https://artifacts.apis.io/google-admin-sdk/skills/google-admin-sdk-subscriptions-change-plan.md
+- name: google-admin-sdk-update-customer
+  slug: google-admin-sdk-update-customer
+  url: https://artifacts.apis.io/google-admin-sdk/skills/google-admin-sdk-update-customer.md
 slug: google-admin-sdk
 tags:
 - Administration
@@ -585,5 +607,5 @@ tags:
 - Google Workspace
 - Group
 - User
-website: https://www.google.com/
+website: https://developers.google.com/workspace/admin/overview
 ---

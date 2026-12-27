@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -26,11 +26,11 @@ agent_readiness:
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
-    dry_run_mode: false
+    dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
-    idempotency: false
+    error_semantics: verified
+    event_surface_described: verified
+    idempotency: verified
     markdown_negotiation: na
     mcp_registry_listing: na
     mcp_server: false
@@ -42,20 +42,22 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: verified
+    ratelimit_headers_declared: partial
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-12-20'
+  score: 49.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 3
-  name: Brightfield Software Agentic Access
+  name: Distyra Agentic Access
   operation_count: 50
   slug: distyra-agentic-access
   summary_line: 50 operations · 26 acting · 3 human-in-the-loop
@@ -63,8 +65,8 @@ api_count: 1
 apis:
 - baseURL: https://api.distyra.com
   baseurl_source: declared
-  description: The authentication API from Brightfield Software — 1 operation(s) for authentication.
-  name: Brightfield Software Authentication API
+  description: Distyra API authentication, exchanging credentials for access to the Enrichment, Connect and Underwriting products.
+  name: Distyra Authentication API
   phrasing_intents:
   - id: rotateApiKey
     intent: Rotate the current API key
@@ -73,8 +75,8 @@ apis:
   slug: distyra-authentication-api
 - baseURL: https://api.distyra.com
   baseurl_source: declared
-  description: The billing API from Brightfield Software — 2 operation(s) for billing.
-  name: Brightfield Software Billing API
+  description: Distyra billing and usage for an organization's Enrichment, Connect and Underwriting subscriptions.
+  name: Distyra Billing API
   phrasing_intents:
   - id: getBillingInvoicePdf
     intent: Download an invoice or credit note PDF
@@ -87,7 +89,7 @@ apis:
 - baseURL: https://api.distyra.com
   baseurl_source: declared
   description: Read access to merchant catalog + taxonomy
-  name: Brightfield Software Catalog API
+  name: Distyra Catalog API
   phrasing_intents:
   - id: getMerchant
     intent: Look up a merchant by catalog id
@@ -101,7 +103,7 @@ apis:
   baseurl_source: declared
   conformant_ops: 1
   description: 'Live PSD2/AIS bank connections (Distyra Connect). Fetch normalized transactions from a bank account on demand. Nothing is stored. `mode` says whose account it is: `own` (your organization’s), `end_use'
-  name: Brightfield Software Connect API
+  name: Distyra Connect API
   phrasing_intents:
   - id: connectCoverage
     intent: List the banks Connect covers
@@ -132,7 +134,7 @@ apis:
 - baseURL: https://api.distyra.com
   baseurl_source: declared
   description: Single + batch enrichment
-  name: Brightfield Software Enrichment API
+  name: Distyra Enrichment API
   phrasing_intents:
   - id: enrichSingle
     intent: Enrich one bank transaction descriptor
@@ -151,7 +153,7 @@ apis:
 - baseURL: https://api.distyra.com
   baseurl_source: declared
   description: Customer corrections + confirmations
-  name: Brightfield Software Feedback API
+  name: Distyra Feedback API
   phrasing_intents:
   - id: submitCorrection
     intent: Submit a correction to a transaction enrichment
@@ -165,7 +167,7 @@ apis:
   baseurl_source: declared
   conformant_ops: 1
   description: Health, version, status
-  name: Brightfield Software System API
+  name: Distyra System API
   phrasing_intents:
   - id: getHealth
     intent: Check liveness and dependency health
@@ -175,7 +177,7 @@ apis:
 - baseURL: https://api.distyra.com
   baseurl_source: declared
   description: 'Applicant-level underwriting feature layer: turnover, recurring revenue, debt service, customer concentration, tax payments, statutory contributions. Lender-side persistence only (7-day re-fetch windo'
-  name: Brightfield Software Underwriting API
+  name: Distyra Underwriting API
   phrasing_intents:
   - id: analyzeApplicant
     intent: Run underwriting on pre-enriched transactions
@@ -206,7 +208,7 @@ apis:
 - baseURL: https://api.distyra.com
   baseurl_source: declared
   description: 'Webhook endpoint management (register, list, rotate signing secret). What arrives at your URL is the `WebhookDelivery` schema: the envelope, the fields on each event, the retry schedule, and how to ve'
-  name: Brightfield Software Webhooks API
+  name: Distyra Webhooks API
   phrasing_intents:
   - id: createWebhookEndpoint
     intent: Register a webhook endpoint
@@ -231,12 +233,50 @@ apis:
     question: Did my webhook endpoint receive any deliveries, and did they succeed?
   phrasing_ops: 7
   slug: distyra-webhooks-api
-artifact_total: 20
+artifact_total: 21
+asyncapis:
+- description: ''
+  name: Distyra Webhooks
+  slug: distyra-webhooks
 common:
+- group: commercial
+  href: https://artifacts.apis.io/distyra/finops/distyra-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/distyra-finops.yml
+- group: design
+  href: https://artifacts.apis.io/distyra/asyncapi/distyra-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/distyra-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/distyra/conventions/distyra-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/distyra-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/distyra/conventions/distyra-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/distyra-conventions.yml
+- group: other
+  href: https://artifacts.apis.io/distyra/overlays/distyra-authentication-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/distyra-authentication-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/distyra/llms/distyra-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/distyra-llms.txt
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Distyra
 - group: other
   href: https://artifacts.apis.io/distyra/capabilities/distyra-capability-edges.yml
-  title: Brightfield Software Business Capability Map
-  type: CapabilityMap
+  title: Distyra Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/distyra-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/distyra/agentic-access/distyra-agentic-access.yml
@@ -316,7 +356,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/distyra/hosts/distyra-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/distyra-hosts.yml
 - group: build
   href: https://artifacts.apis.io/distyra/packages/distyra-packages.yml
@@ -408,11 +448,11 @@ common:
   type: DataLicense
   url: data-license/distyra-data-license.yml
 created: '2026-10-16'
-description: Brightfield Software, operating under the Distyra brand, provides European bank data APIs that deliver raw transaction information distilled into actionable signals. Their platform offers products for data enrichment, underwriting, and compliance, tailored to European payment formats and regulations. Built in the EU, Distyra ensures data residency and privacy, supporting developers with comprehensive documentation, pricing plans, and a status page. The service aims to simplify access to bank data for fintech applications, offering a free tier and enterprise options.
+description: Distyra is the EU bank-data API product of Brightfield Software, a company in the Netherlands. It ships three products. Enrichment resolves bank transactions to merchants, logos and categories. Connect retrieves PSD2 account data through Enable Banking's licensed account-information service (Distyra is not itself an AISP). Underwriting turns statements or Connect data into lender features and is priced per applicant. EU-hosted, with every sub-processor established in the EU or the EEA.
 finops:
 - has_sources: true
   method: derived
-  name: Brightfield Software Finops
+  name: Distyra Finops
   primary_unit: ''
   service_category: ''
   slug: distyra-finops
@@ -424,48 +464,48 @@ jsonld:
   property_count: 27
   slug: distyra-context
 layout: provider
-modified: '2026-10-16'
-name: Brightfield Software
+modified: '2026-12-23'
+name: Distyra
 nav: Providers
 network: true
-overview: 'Brightfield Software publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Authentication API, Billing API, Catalog API, and 6 more. Tagged areas include Company, Banking, Fintech, and European.
+overview: 'Distyra publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Authentication API, Billing API, Catalog API, and 6 more. Tagged areas include Company, Banking, Fintech, European, and Open Banking.
 
 
-  The Brightfield Software catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Distyra catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Brightfield Software''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, support, and 30 more developer resources.'
+  Distyra''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, support, and 37 more developer resources.'
 plans:
-- name: Brightfield Software Plans Pricing
+- name: Distyra Plans Pricing
   plan_count: 7
   slug: distyra-plans-pricing
-- name: Brightfield Software Price Estimates
+- name: Distyra Price Estimates
   plan_count: 0
   slug: distyra-price-estimates
 random_paper: 8
 rules:
 - authorship: generated
-  effective_rule_count: 59
+  effective_rule_count: 113
   extends:
   - spectral:oas
-  name: Brightfield Software API Rules
-  rule_count: 18
+  name: Distyra API Rules
+  rule_count: 72
   severity_counts:
-    error: 13
+    error: 57
     hint: 0
     info: 1
-    warn: 4
+    warn: 14
   slug: distyra-rules
 score:
   band: strong
-  composite: 57.2
+  composite: 60.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.95
+      contribution: 0.98
       facet: regulatory
       mean: 20.4
-      score: 26.7
+      score: 26.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -473,24 +513,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.95
+    base: 60.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.19
+    uncapped: 60.81
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 57.8
+    artifact_dirs: 38
+    catalog_earned: 62.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 57.3
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 3.6
   facets:
     access_clarity: 63.8
     contract_governance: 35.6
-    contract_quality: 61.0
+    contract_quality: 65.6
     developer_ergonomics: 52.9
-    discoverability: 82.1
-    operational_transparency: 45.2
+    discoverability: 91.1
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -498,7 +538,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 57.7
+  previous_composite: 57.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -520,9 +560,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 26.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 26.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -530,28 +570,33 @@ score:
 screenshot: https://apis.io/screenshots/distyra/distyra-2026-11-03T130806.png
 security:
 - kind: authentication
-  name: Brightfield Software Authentication
+  name: Distyra Authentication
   slug: distyra-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Brightfield Software Domain Security
+  name: Distyra Domain Security
   slug: distyra-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Brightfield Software Vulnerability Disclosure
+  name: Distyra Vulnerability Disclosure
   slug: distyra-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2
 skills:
 - name: distyra-connect-open-and-fetch-accounts
   slug: distyra-connect-open-and-fetch-accounts
+  url: https://artifacts.apis.io/distyra/skills/distyra-connect-open-and-fetch-accounts.md
 - name: distyra-feedback-submit-correction-and-confirmation
   slug: distyra-feedback-submit-correction-and-confirmation
+  url: https://artifacts.apis.io/distyra/skills/distyra-feedback-submit-correction-and-confirmation.md
 slug: distyra
 tags:
 - Company
 - Banking
 - Fintech
 - European
+- Open Banking
+- PSD2
+- Transaction Enrichment
 website: https://distyra.eu/
 ---

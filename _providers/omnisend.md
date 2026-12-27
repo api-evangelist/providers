@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 61.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 54
   human_in_the_loop: 2
@@ -1055,8 +1057,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1079,16 +1081,22 @@ skill_count: 6
 skills:
 - name: omnisend-automation-webhook
   slug: omnisend-automation-webhook
+  url: https://artifacts.apis.io/omnisend/skills/omnisend-automation-webhook.md
 - name: omnisend-build-segment
   slug: omnisend-build-segment
+  url: https://artifacts.apis.io/omnisend/skills/omnisend-build-segment.md
 - name: omnisend-send-email-campaign
   slug: omnisend-send-email-campaign
+  url: https://artifacts.apis.io/omnisend/skills/omnisend-send-email-campaign.md
 - name: omnisend-sync-contact
   slug: omnisend-sync-contact
+  url: https://artifacts.apis.io/omnisend/skills/omnisend-sync-contact.md
 - name: omnisend-sync-product-catalog
   slug: omnisend-sync-product-catalog
+  url: https://artifacts.apis.io/omnisend/skills/omnisend-sync-product-catalog.md
 - name: omnisend-track-ecommerce-events
   slug: omnisend-track-ecommerce-events
+  url: https://artifacts.apis.io/omnisend/skills/omnisend-track-ecommerce-events.md
 slug: omnisend
 tags:
 - Email Marketing

@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 40.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -64,27 +66,67 @@ apis:
   conformant_ops: 1
   description: Optional same-origin helpers that use a crob.at browser session.
   name: crob.at Account API
+  phrasing_intents:
+  - id: getCurrentUser
+    intent: Get the signed-in user
+    question: Who am I signed in as on crob.at?
+  - id: createShowdownAssertion
+    intent: Start a Showdown challenge assertion
+    question: How do I generate a Pokemon Showdown assertion from my own browser?
+  phrasing_ops: 2
   slug: crob-at-account-api
 - baseURL: https://crob.at
   baseurl_source: spec
   description: Send product feedback to the crob.at team.
   name: crob.at Feedback API
+  phrasing_intents:
+  - id: sendFeedback
+    intent: Send feedback
+    question: How do I send feedback to crob.at?
+  phrasing_ops: 1
   slug: crob-at-feedback-api
 - baseURL: https://crob.at
   baseurl_source: spec
   description: Generate and optionally save competitive random teams.
   name: crob.at Generation API
+  phrasing_intents:
+  - id: generateRandomTeam
+    intent: Generate a random competitive team
+    question: Can I get a random team for a Showdown format?
+  - id: saveRandomTeam
+    intent: Save a generated team as a permanent link
+    question: How do I save a team I generated so I can share it?
+  phrasing_ops: 2
   slug: crob-at-generation-api
 - baseURL: https://crob.at
   baseurl_source: spec
   conformant_ops: 0
   description: Read sample teams and Pokemon reference data.
   name: crob.at Reference API
+  phrasing_intents:
+  - id: listSampleTeams
+    intent: List Smogon sample teams for a tier
+    question: What sample teams does Smogon publish for a competitive tier?
+  - id: getTypeChartData
+    intent: Get Pokemon types for the type chart
+    question: Which Pokemon types are used in the interactive type chart?
+  phrasing_ops: 2
   slug: crob-at-reference-api
 - baseURL: https://crob.at
   baseurl_source: spec
   description: Create and retrieve shareable Pokemon Showdown teams.
   name: crob.at Teams API
+  phrasing_intents:
+  - id: getTeamBySlug
+    intent: Get a saved Showdown team by slug
+    question: How do I load a single team I saved to crob.at?
+  - id: getTeamInPasteBySlug
+    intent: Get one team from a multi-team paste
+    question: How do I pull a specific team out of a multi-team paste?
+  - id: createTeam
+    intent: Create and share a Showdown team
+    question: How do I create a shareable Pokemon Showdown team from exports?
+  phrasing_ops: 3
   slug: crob-at-teams-api
 artifact_total: 16
 common:
@@ -306,7 +348,7 @@ score:
     catalog_gap: 63.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
@@ -314,7 +356,7 @@ score:
     developer_ergonomics: 43.6
     discoverability: 67.9
     operational_transparency: 38.1
-  previous_composite: 53.1
+  previous_composite: 53.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -331,8 +373,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -355,10 +397,13 @@ skill_count: 3
 skills:
 - name: Generate and save a random competitive team
   slug: crob-at-generate-random-team
+  url: https://artifacts.apis.io/crob-at/skills/crob-at-generate-random-team.md
 - name: Look up sample teams and type data
   slug: crob-at-lookup-reference-data
+  url: https://artifacts.apis.io/crob-at/skills/crob-at-lookup-reference-data.md
 - name: Share a Pokemon Showdown team as a visual page
   slug: crob-at-share-showdown-team
+  url: https://artifacts.apis.io/crob-at/skills/crob-at-share-showdown-team.md
 slug: crob-at
 tags:
 - Gaming

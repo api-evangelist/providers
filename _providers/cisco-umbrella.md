@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 79
   human_in_the_loop: 3
@@ -2227,7 +2229,7 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
@@ -2235,7 +2237,7 @@ score:
     developer_ergonomics: 69.2
     discoverability: 78.6
     operational_transparency: 78.6
-  previous_composite: 67.4
+  previous_composite: 67.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2256,8 +2258,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2284,14 +2286,19 @@ skill_count: 5
 skills:
 - name: cisco-umbrella-authenticate
   slug: cisco-umbrella-authenticate
+  url: https://artifacts.apis.io/cisco-umbrella/skills/cisco-umbrella-authenticate.md
 - name: cisco-umbrella-investigate-a-domain
   slug: cisco-umbrella-investigate-a-domain
+  url: https://artifacts.apis.io/cisco-umbrella/skills/cisco-umbrella-investigate-a-domain.md
 - name: cisco-umbrella-manage-destination-lists
   slug: cisco-umbrella-manage-destination-lists
+  url: https://artifacts.apis.io/cisco-umbrella/skills/cisco-umbrella-manage-destination-lists.md
 - name: cisco-umbrella-provision-network-tunnels
   slug: cisco-umbrella-provision-network-tunnels
+  url: https://artifacts.apis.io/cisco-umbrella/skills/cisco-umbrella-provision-network-tunnels.md
 - name: cisco-umbrella-pull-activity-reports
   slug: cisco-umbrella-pull-activity-reports
+  url: https://artifacts.apis.io/cisco-umbrella/skills/cisco-umbrella-pull-activity-reports.md
 slug: cisco-umbrella
 tags:
 - Security

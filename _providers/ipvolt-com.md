@@ -1,4 +1,16 @@
 ---
+access_model:
+  confidence: medium
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - authentication
+  - security
+  trial: false
+  try_now: false
 agent_readiness:
   band: agent-native
   dimensions:
@@ -27,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -36,7 +50,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 74.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 1
@@ -338,7 +352,7 @@ score:
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.7
+  delta: 0.0
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
@@ -352,7 +366,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.2
+  previous_composite: 58.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -368,8 +382,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -392,12 +406,16 @@ skill_count: 4
 skills:
 - name: ipvolt-customer-api
   slug: ipvolt-com-ipvolt-customer-api
+  url: https://artifacts.apis.io/ipvolt-com/skills/ipvolt-com-ipvolt-customer-api.md
 - name: ipvolt-docs-markdown
   slug: ipvolt-com-ipvolt-docs-markdown
+  url: https://artifacts.apis.io/ipvolt-com/skills/ipvolt-com-ipvolt-docs-markdown.md
 - name: ipvolt-proxy-toolkit-mcp
   slug: ipvolt-com-ipvolt-proxy-toolkit-mcp
+  url: https://artifacts.apis.io/ipvolt-com/skills/ipvolt-com-ipvolt-proxy-toolkit-mcp.md
 - name: proxy-client-setup
   slug: ipvolt-com-proxy-client-setup
+  url: https://artifacts.apis.io/ipvolt-com/skills/ipvolt-com-proxy-client-setup.md
 slug: ipvolt-com
 tags:
 - Proxy

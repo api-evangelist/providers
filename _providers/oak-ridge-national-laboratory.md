@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,10 +48,29 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
-api_count: 0
-artifact_total: 1
+  scored_at: '2026-12-26'
+api_count: 1
+apis:
+- description: gRPC API for Briar service provided by Oak Ridge National Laboratory.
+  name: ORNL Briar API
+  slug: ornl-briar-api
+artifact_total: 2
 common:
+- group: other
+  href: https://artifacts.apis.io/oak-ridge-national-laboratory/hosts/oak-ridge-national-laboratory-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/oak-ridge-national-laboratory-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/oak-ridge-national-laboratory/integrations/oak-ridge-national-laboratory-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/oak-ridge-national-laboratory-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/oak-ridge-national-laboratory/vendors/oak-ridge-national-laboratory-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/oak-ridge-national-laboratory-vendors.yml
 - group: company
   title: ''
   type: Blog
@@ -96,21 +117,21 @@ common:
   type: ContactInformation
   url: https://www.ornl.gov/contact-us
 created: '2024-12-25'
-description: Oak Ridge National Laboratory (ORNL) is the largest US Department of Energy science and energy laboratory. ORNL provides public data and scientific computing resources for research including neutron science, materials science, computing, energy, and national security.
+description: Oak Ridge National Laboratory (ORNL) is the United States Department of Energy's premier multi-disciplinary research facility, delivering cutting‑edge scientific computing, advanced materials, neutron science, and energy innovations. It operates world‑class user facilities, provides extensive data services, and supports national security research, fostering collaborations across academia, industry, and government.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/oak-ridge-national-laboratory.png
 layout: provider
 modified: '2026-10-06'
 name: Oak Ridge National Laboratory
 nav: Providers
 network: true
-overview: 'Oak Ridge National Laboratory is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include DOE, Energy, Government, National Laboratory, and Research.
+overview: 'Oak Ridge National Laboratory is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include DOE, Energy, Government, National Laboratory, and Research.
 
 
-  Oak Ridge National Laboratory''s developer surface includes engineering blog, product news, and 9 more developer resources.'
+  Oak Ridge National Laboratory''s developer surface includes engineering blog, product news, and 12 more developer resources.'
 random_paper: 34
 score:
   band: minimal
-  composite: 4.7
+  composite: 5.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -119,25 +140,25 @@ score:
       mean: 13.2
       score: 3.8
       weight: 0.15
-    base: 6.08
+    base: 6.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 4.67
+    uncapped: 5.56
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 27.0
+    artifact_dirs: 10
+    catalog_earned: 32.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 88.0
+    catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.9
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.3
-    discoverability: 50.0
+    discoverability: 58.9
     operational_transparency: 4.8
-  previous_composite: 4.1
+  previous_composite: 4.7
   provenance: null
   regulatory:
     applies: true
@@ -145,8 +166,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 3.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

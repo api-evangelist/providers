@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://api.optimyzee.com
@@ -476,8 +478,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -496,10 +498,13 @@ skill_count: 3
 skills:
 - name: optimyzee-audit-and-optimize-account
   slug: optimyzee-audit-and-optimize-account
+  url: https://artifacts.apis.io/optimyzee/skills/optimyzee-audit-and-optimize-account.md
 - name: optimyzee-build-ai-search-campaign
   slug: optimyzee-build-ai-search-campaign
+  url: https://artifacts.apis.io/optimyzee/skills/optimyzee-build-ai-search-campaign.md
 - name: optimyzee-link-google-ads-account
   slug: optimyzee-link-google-ads-account
+  url: https://artifacts.apis.io/optimyzee/skills/optimyzee-link-google-ads-account.md
 slug: optimyzee
 tags:
 - Company

@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -64,61 +66,226 @@ apis:
   baseurl_source: declared
   description: Endpoints for AISP/PISP.
   name: Fipto AISP/PISP API
+  phrasing_intents:
+  - id: listAISPPISP
+    intent: List all AISP/PISP access
+    question: Which AISP and PISP access does my company have?
+  - id: createCompanyAISPPISP
+    intent: Create an AISP/PISP API user
+    question: How do I create a new API user for an AISP/PISP?
+  - id: listCompanyAISPPISP
+    intent: List AISP/PISP access for a company
+    question: Which AISP/PISP access does a specific company have?
+  - id: getCompanyAISPPISP
+    intent: Get a company's AISP/PISP access
+    question: What are the details of one AISP/PISP access for a company?
+  - id: deleteCompanyAISPPISP
+    intent: Remove a company's AISP/PISP access
+    question: How do I revoke a company's access to an AISP/PISP?
+  - id: initiatePayoutAISPPISP
+    intent: Send a payout from a company wallet
+    question: How do I send money from my company's wallet to a beneficiary?
+  - id: listWalletAISPPISP
+    intent: List a company's wallets
+    question: Which wallets are linked to my company through an AISP/PISP?
+  - id: getWalletAISPPISP
+    intent: Get a company wallet
+    question: What are the details of one wallet linked to a company?
+  phrasing_ops: 12
   slug: fipto-aisp-pisp-api
 - baseURL: https://api.fipto.app
   baseurl_source: declared
   description: Retrieve information about assets supported by Fipto.
   name: Fipto Assets API
+  phrasing_intents:
+  - id: listAssets
+    intent: List supported assets
+    question: Which assets does a company support?
+  - id: requestUsdOnboarding
+    intent: Request USD onboarding
+    question: How do I get a company onboarded in USD?
+  phrasing_ops: 2
   slug: fipto-assets-api
 - baseURL: https://api.fipto.app
   baseurl_source: declared
   description: The Automations API from Fipto — 2 operation(s) for automations.
   name: Fipto Automations API
+  phrasing_intents:
+  - id: listAutomations
+    intent: List a company's automation rules
+    question: Which automatic conversion and payout rules are set up for my company?
+  - id: createAutomation
+    intent: Create an automation rule
+    question: How do I set up automatic conversions or payouts for my company?
+  - id: getAutomation
+    intent: Get an automation rule
+    question: What are the settings of one automation rule?
+  - id: updateAutomation
+    intent: Update an automation rule
+    question: Can I change the settings of an existing automation rule?
+  - id: deleteAutomation
+    intent: Delete an automation rule
+    question: How do I remove an automation rule?
+  phrasing_ops: 5
   slug: fipto-automations-api
 - baseURL: https://api.fipto.app
   baseurl_source: declared
   description: Manage your beneficiaries to whitelist addresses for payout.
   name: Fipto Beneficiaries API
+  phrasing_intents:
+  - id: validateBatchBeneficiary
+    intent: Validate a batch of beneficiary records
+    question: Can I check a CSV of beneficiaries for errors before creating them?
+  - id: createBatchBeneficiaries
+    intent: Create a batch of beneficiaries
+    question: How do I bulk add beneficiaries to my company?
+  - id: createBeneficiary
+    intent: Create one beneficiary
+    question: How do I add a single beneficiary to my company?
+  - id: listBeneficiaries
+    intent: List a company's beneficiaries
+    question: Which beneficiaries have I set up for payouts?
+  - id: searchBeneficiaries
+    intent: Get a beneficiary
+    question: What are the details of one beneficiary?
+  - id: deleteBeneficiary
+    intent: Delete a beneficiary
+    question: How do I remove a beneficiary I no longer pay?
+  - id: verifyBeneficiary
+    intent: Verify a euro beneficiary
+    question: Can I verify a euro beneficiary with VOP?
+  phrasing_ops: 7
   slug: fipto-beneficiaries-api
 - baseURL: https://api.fipto.app
   baseurl_source: declared
   description: Manage information and settings of a company.
   name: Fipto Companies API
+  phrasing_intents:
+  - id: listCompaniesByUser
+    intent: List companies linked to me
+    question: Which companies are linked to my user account?
+  - id: getCompany
+    intent: Get one company
+    question: How do I look up a single company by its ID?
+  phrasing_ops: 2
   slug: fipto-companies-api
 - baseURL: https://api.fipto.app
   baseurl_source: declared
   description: Manage conversions.
   name: Fipto Conversions API
+  phrasing_intents:
+  - id: createAQuote
+    intent: Create an automated quote
+    question: How do I create a quote for a customer through the API?
+  - id: confirmQuoteStatus
+    intent: Confirm a quote
+    question: How do I confirm a quote so it can be converted?
+  - id: getPairs
+    intent: Get conversion pairs configuration
+    question: What conversion pairs are configured for my company?
+  - id: getConversion
+    intent: Retrieve a conversion
+    question: How do I look up one conversion by its ID?
+  phrasing_ops: 4
   slug: fipto-conversions-api
 - baseURL: https://api.fipto.app
   baseurl_source: declared
   description: The Internal Transfers API from Fipto — 1 operation(s) for internal transfers.
   name: Fipto Internal Transfers API
+  phrasing_intents:
+  - id: createInternalTransfer
+    intent: Transfer money between company wallets
+    question: How do I move money from one wallet to another within a company?
+  phrasing_ops: 1
   slug: fipto-internal-transfers-api
 - baseURL: https://api.fipto.app
   baseurl_source: declared
   description: The Payin Simulation API from Fipto — 1 operation(s) for payin simulation.
   name: Fipto Payin Simulation API
+  phrasing_intents:
+  - id: simulatePayin
+    intent: Simulate a payin into a wallet
+    question: How do I simulate a deposit into a company's wallet for testing?
+  phrasing_ops: 1
   slug: fipto-payin-simulation-api
 - baseURL: https://api.fipto.app
   baseurl_source: declared
   description: Manage payment links.
   name: Fipto Payment links API
+  phrasing_intents:
+  - id: getPaymentLink
+    intent: Get a payment link
+    question: How do I look up one payment link by its ID?
+  - id: updatePaymentLink
+    intent: Update a payment link
+    question: Can I change the amount or expiry on a payment link?
+  - id: listPaymentLinks
+    intent: List a company's payment links
+    question: Which payment links have I created for my company?
+  - id: createPaymentLinks
+    intent: Create a payment link
+    question: How do I create a new payment link for a customer?
+  phrasing_ops: 4
   slug: fipto-payment-links-api
 - baseURL: https://api.fipto.app
   baseurl_source: declared
   description: Initiate payout and retrieve information about ongoing and completed transactions.
   name: Fipto Transactions API
+  phrasing_intents:
+  - id: searchTransactionsByCompanyId
+    intent: List a company's transactions
+    question: Which transactions has my company made in a given period?
+  - id: listOperationByOperationIds
+    intent: Get operations by ID
+    question: Can I fetch several operations by their IDs at once?
+  - id: getCompanyTransaction
+    intent: Get a company transaction
+    question: How do I look up one transaction by its ID?
+  - id: initiatePayout
+    intent: Send a payout from a wallet
+    question: How do I pay a beneficiary from my company's wallet?
+  phrasing_ops: 4
   slug: fipto-transactions-api
 - baseURL: https://api.fipto.app
   baseurl_source: declared
   description: The Travel Rule API from Fipto — 1 operation(s) for travel rule.
   name: Fipto Travel Rule API
+  phrasing_intents:
+  - id: updateBeneficiaryTravelRule
+    intent: Update a beneficiary's travel rule
+    question: How do I change the travel rule on a beneficiary's wallet?
+  phrasing_ops: 1
   slug: fipto-travel-rule-api
 - baseURL: https://api.fipto.app
   baseurl_source: declared
   description: Manage wallets and their related wallet details.
   name: Fipto Wallets API
+  phrasing_intents:
+  - id: createWalletByCompanyId
+    intent: Create a wallet
+    question: How do I create a new wallet for my company?
+  - id: listWallets
+    intent: List a company's wallets
+    question: Which wallets exist in my company?
+  - id: getWallet
+    intent: Get a wallet
+    question: What are the details of one wallet in my company?
+  - id: updateWalletName
+    intent: Rename a wallet
+    question: How do I rename a wallet?
+  - id: createWalletDetailsByWalletId
+    intent: Add a detail to a wallet
+    question: How do I record a detail on a wallet?
+  - id: getWalletDetailsByWalletId
+    intent: List a wallet's details
+    question: What details are recorded for a wallet?
+  - id: getWalletDetails
+    intent: Get one wallet detail
+    question: What does a specific wallet detail say?
+  - id: updateWalletDetails
+    intent: Rename a wallet detail
+    question: How do I rename a detail on a wallet?
+  phrasing_ops: 9
   slug: fipto-wallets-api
 artifact_total: 27
 asyncapis:
@@ -378,7 +545,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 55.3
     contract_governance: 31.8
@@ -394,7 +561,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 51.1
+  previous_composite: 51.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -419,8 +586,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 34.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -443,14 +610,19 @@ skill_count: 5
 skills:
 - name: Automate conversions and payouts on Fipto
   slug: fipto-automate-treasury
+  url: https://artifacts.apis.io/fipto/skills/fipto-automate-treasury.md
 - name: Collect a stablecoin payment with a Fipto payment link
   slug: fipto-collect-with-a-payment-link
+  url: https://artifacts.apis.io/fipto/skills/fipto-collect-with-a-payment-link.md
 - name: Convert between fiat and digital currency on Fipto
   slug: fipto-convert-currency
+  url: https://artifacts.apis.io/fipto/skills/fipto-convert-currency.md
 - name: Pay a beneficiary from a Fipto wallet
   slug: fipto-pay-a-beneficiary
+  url: https://artifacts.apis.io/fipto/skills/fipto-pay-a-beneficiary.md
 - name: Receive a payment into a Fipto wallet
   slug: fipto-receive-a-payment
+  url: https://artifacts.apis.io/fipto/skills/fipto-receive-a-payment.md
 slug: fipto
 tags:
 - Company

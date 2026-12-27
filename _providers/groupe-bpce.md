@@ -46,8 +46,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -55,7 +57,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -626,8 +628,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 38.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -650,14 +652,19 @@ skill_count: 5
 skills:
 - name: groupe-bpce-open-finance-transfer
   slug: groupe-bpce-open-finance-transfer
+  url: https://artifacts.apis.io/groupe-bpce/skills/groupe-bpce-open-finance-transfer.md
 - name: groupe-bpce-psd2-account-information
   slug: groupe-bpce-psd2-account-information
+  url: https://artifacts.apis.io/groupe-bpce/skills/groupe-bpce-psd2-account-information.md
 - name: groupe-bpce-psd2-funds-confirmation
   slug: groupe-bpce-psd2-funds-confirmation
+  url: https://artifacts.apis.io/groupe-bpce/skills/groupe-bpce-psd2-funds-confirmation.md
 - name: groupe-bpce-psd2-payment-initiation
   slug: groupe-bpce-psd2-payment-initiation
+  url: https://artifacts.apis.io/groupe-bpce/skills/groupe-bpce-psd2-payment-initiation.md
 - name: groupe-bpce-psd2-tpp-registration
   slug: groupe-bpce-psd2-tpp-registration
+  url: https://artifacts.apis.io/groupe-bpce/skills/groupe-bpce-psd2-tpp-registration.md
 slug: groupe-bpce
 tags:
 - Company

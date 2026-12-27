@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: partial
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.3
-  scored_at: '2026-12-20'
+  score: 42.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 63
   human_in_the_loop: 1
@@ -938,14 +940,14 @@ rules:
   slug: authlete-rules
 score:
   band: exemplar
-  composite: 70.7
+  composite: 70.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.37
+      contribution: 2.46
       facet: regulatory
       mean: 15.1
-      score: 30.9
+      score: 31.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -955,7 +957,7 @@ score:
       weight: 0.1
     base: 69.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.71
+    uncapped: 70.8
   coverage:
     artifact_dirs: 47
     catalog_earned: 92.8
@@ -971,7 +973,7 @@ score:
     developer_ergonomics: 73.8
     discoverability: 75.0
     operational_transparency: 88.1
-  previous_composite: 70.6
+  previous_composite: 70.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -987,9 +989,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 31.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1012,12 +1014,16 @@ skill_count: 4
 skills:
 - name: drive-an-authorization-code-flow-at-the-runtime-endpoints
   slug: authlete-authorization-code-flow
+  url: https://artifacts.apis.io/authlete/skills/authlete-authorization-code-flow.md
 - name: issue-a-verifiable-credential-oid4vci
   slug: authlete-issue-verifiable-credential
+  url: https://artifacts.apis.io/authlete/skills/authlete-issue-verifiable-credential.md
 - name: provision-a-service-and-register-a-client
   slug: authlete-provision-service-and-client
+  url: https://artifacts.apis.io/authlete/skills/authlete-provision-service-and-client.md
 - name: service-list
   slug: authlete-service-list-skill
+  url: https://artifacts.apis.io/authlete/skills/authlete-service-list-skill.md
 slug: authlete
 tags:
 - Company

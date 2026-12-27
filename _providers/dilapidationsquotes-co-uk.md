@@ -231,6 +231,7 @@ skill_count: 1
 skills:
 - name: dilapidationsquotes-submit-enquiry
   slug: dilapidationsquotes-co-uk-submit-enquiry
+  url: https://artifacts.apis.io/dilapidationsquotes-co-uk/skills/dilapidationsquotes-co-uk-submit-enquiry.md
 slug: dilapidationsquotes-co-uk
 tags:
 - Company

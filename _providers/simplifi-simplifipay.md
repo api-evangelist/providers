@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 0
@@ -62,41 +64,183 @@ apis:
   baseurl_source: declared
   description: The Auth API from Simplifi/Simplifipay — 2 operation(s) for auth.
   name: Simplifi/Simplifipay Auth API
+  phrasing_intents:
+  - id: loginToGenerateJwtToken
+    intent: Generate a company access token
+    question: How do I get an access token to call the SimpliFi APIs?
+  - id: loginToGenerateSdkAdminJwtToken
+    intent: Generate an SDK admin token
+    question: How do I get an SDK admin token for the SimpliFi SDK?
+  phrasing_ops: 2
   slug: simplifi-simplifipay-auth-api
 - baseURL: https://uat-lb.simplifipay.com
   baseurl_source: declared
   description: The Card API from Simplifi/Simplifipay — 12 operation(s) for card.
   name: Simplifi/Simplifipay Card API
+  phrasing_intents:
+  - id: listAllCards
+    intent: List all cards
+    question: Which cards exist under my company?
+  - id: createACard
+    intent: Issue a card to a user
+    question: How do I issue a card to a user under a card program?
+  - id: getCardDetails
+    intent: Get a card's details
+    question: What are the details of a specific card?
+  - id: retrieveBalanceOnTheCard
+    intent: Check a card's remaining balance
+    question: How much money is left on a card?
+  - id: activateACard
+    intent: Activate an issued card
+    question: How do I activate a card that has been issued but not yet activated?
+  - id: manageCardStatus
+    intent: Lock, disable or reissue a card
+    question: How do I lock a card temporarily or disable it?
+  - id: loadACard
+    intent: Load funds onto an active card
+    question: How do I add money to an active card?
+  - id: unloadACard
+    intent: Remove funds from a card back to its funding source
+    question: How do I take money off a card and send it back to the funding source?
+  phrasing_ops: 17
   slug: simplifi-simplifipay-card-api
 - baseURL: https://uat-lb.simplifipay.com
   baseurl_source: declared
   description: The Card Program API from Simplifi/Simplifipay — 9 operation(s) for card program.
   name: Simplifi/Simplifipay Card Program API
+  phrasing_intents:
+  - id: createCardProgram
+    intent: Create a card program
+    question: How do I create a card program for issuing virtual and physical cards?
+  - id: getCardProgram
+    intent: Get a card program's details
+    question: What are the details of a card program?
+  - id: changeCardProgramStatus
+    intent: Activate or suspend a card program
+    question: How do I suspend a card program?
+  - id: linkFundingSourceToCardProgram
+    intent: Link a funding source to a card program
+    question: How do I fund a card program with a bank account?
+  - id: getBalanceOfFundingSource
+    intent: Check a card program's funding source balance
+    question: How much money is left in a card program's funding source?
+  - id: transferFundsFromOneCardProgramToOther
+    intent: Transfer funds between card programs
+    question: Can I move funds from one card program to another?
+  - id: raiseFundingDocumentUpload
+    intent: Upload a proof-of-funds document
+    question: How do I upload a proof of funds document before raising funding?
+  - id: raiseFunding
+    intent: Raise funding for a card program
+    question: How do I request funds for a card program?
+  phrasing_ops: 9
   slug: simplifi-simplifipay-card-program-api
 - baseURL: https://uat-lb.simplifipay.com
   baseurl_source: declared
   description: The Fee API from Simplifi/Simplifipay — 5 operation(s) for fee.
   name: Simplifi/Simplifipay Fee API
+  phrasing_intents:
+  - id: addFeeConfiguration
+    intent: Configure fees for a card program
+    question: How do I charge a fee for a transaction type on a card program?
+  - id: fetchFeeConfig
+    intent: Get a fee configuration
+    question: What fees are configured for a card program?
+  - id: changeTheStatusOfFeeConfig
+    intent: Activate or deactivate a fee configuration
+    question: How do I turn a fee configuration on or off?
+  - id: addFeeEventAgainstCardUuidInQueue
+    intent: Queue a fee event on a card
+    question: How do I queue a fee for a card?
+  - id: applyFeeAgainstCardUuidPresentInQueue
+    intent: Apply queued fees to a card
+    question: How do I apply the fees that are queued on a card?
+  phrasing_ops: 5
   slug: simplifi-simplifipay-fee-api
 - baseURL: https://uat-lb.simplifipay.com
   baseurl_source: declared
   description: The Funding Source API from Simplifi/Simplifipay — 6 operation(s) for funding source.
   name: Simplifi/Simplifipay Funding Source API
+  phrasing_intents:
+  - id: createRuleGroupOnFundingAccount
+    intent: Create a rule group on a funding account
+    question: How do I set up a new rule group with transaction limits on a funding source?
+  - id: updateRuleGroupOnFundingAccount
+    intent: Update a rule group on a funding account
+    question: How do I change the transaction limits on a funding account's rule group?
+  - id: deleteRuleGroupOnFundingAccount
+    intent: Delete a rule group from a funding account
+    question: How do I remove a rule group from a funding source?
+  - id: getRuleGroupsOnFundingAccount
+    intent: List rule groups on a funding account
+    question: Which rule groups are configured on a funding source?
+  - id: appplyRuleGroupOnFundingAccount
+    intent: Apply a rule group to a funding account
+    question: How do I apply an existing rule group to a funding source?
+  - id: removeRuleGroupOnFundingAccount
+    intent: Remove a rule group from a funding account
+    question: How do I detach a rule group from a funding source?
+  phrasing_ops: 6
   slug: simplifi-simplifipay-funding-source-api
 - baseURL: https://uat-lb.simplifipay.com
   baseurl_source: declared
   description: The Transaction API from Simplifi/Simplifipay — 3 operation(s) for transaction.
   name: Simplifi/Simplifipay Transaction API
+  phrasing_intents:
+  - id: listAllTransactions
+    intent: List transactions over the last 90 days
+    question: What transactions have been carried out on my card programs in the last 90 days?
+  phrasing_ops: 1
   slug: simplifi-simplifipay-transaction-api
 - baseURL: https://uat-lb.simplifipay.com
   baseurl_source: declared
   description: The User API from Simplifi/Simplifipay — 4 operation(s) for user.
   name: Simplifi/Simplifipay User API
+  phrasing_intents:
+  - id: listAllUsers
+    intent: List company users
+    question: Which users exist in my company's SimpliFi account?
+  - id: createAUser
+    intent: Create a company user
+    question: How do I add a new employee to the company card program?
+  - id: uploadDocument
+    intent: Upload KYC documents for a user
+    question: How do I upload an ID photo for a cardholder?
+  - id: retrieveAUser
+    intent: Get a user's details
+    question: What are the details of a specific user?
+  - id: updateAUser
+    intent: Update a user's details
+    question: How do I correct a user's name or address?
+  - id: deleteAUser
+    intent: Deactivate a user
+    question: How do I deactivate a user without deleting their data?
+  - id: addUpdateAddressOfUser
+    intent: Add or update a user's address
+    question: How do I set a user's primary or delivery address?
+  phrasing_ops: 7
   slug: simplifi-simplifipay-user-api
 - baseURL: https://uat-lb.simplifipay.com
   baseurl_source: declared
   description: The Webhook API from Simplifi/Simplifipay — 4 operation(s) for webhook.
   name: Simplifi/Simplifipay Webhook API
+  phrasing_intents:
+  - id: getAllEvents
+    intent: List webhook events
+    question: Which webhook events have been fired for my account?
+  - id: createAWebhook
+    intent: Create a webhook
+    question: How do I get webhook events posted to my own endpoint?
+  - id: updateAWebhook
+    intent: Update an existing webhook
+    question: Can I change the endpoint or event types of a webhook I already created?
+  - id: deleteAWebhook
+    intent: Delete a webhook
+    question: How do I stop webhook events from being sent to an endpoint?
+  - id: updatesTheStatusOfWebhook
+    intent: Enable or disable a webhook
+    question: How do I pause a webhook without deleting it?
+  phrasing_ops: 5
   slug: simplifi-simplifipay-webhook-api
 artifact_total: 25
 asyncapis:
@@ -364,8 +508,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 32.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -384,10 +528,13 @@ skill_count: 3
 skills:
 - name: Apply spend controls to a SimpliFi card
   slug: simplifi-simplifipay-apply-card-controls
+  url: https://artifacts.apis.io/simplifi-simplifipay/skills/simplifi-simplifipay-apply-card-controls.md
 - name: Create and fund a SimpliFi card program
   slug: simplifi-simplifipay-fund-card-program
+  url: https://artifacts.apis.io/simplifi-simplifipay/skills/simplifi-simplifipay-fund-card-program.md
 - name: Issue and activate a SimpliFi card
   slug: simplifi-simplifipay-issue-and-activate-card
+  url: https://artifacts.apis.io/simplifi-simplifipay/skills/simplifi-simplifipay-issue-and-activate-card.md
 slug: simplifi-simplifipay
 tags:
 - Company

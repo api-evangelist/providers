@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 110
   human_in_the_loop: 1
@@ -63,6 +65,11 @@ apis:
   baseurl_source: declared
   description: The Audit API from Siro — 1 operation(s) for audit.
   name: Siro Audit API
+  phrasing_intents:
+  - id: getV1AuditLogs
+    intent: List audit log entries
+    question: Who changed what in my organization and when?
+  phrasing_ops: 1
   slug: siro-audit-api
 - baseURL: https://functions.siro.ai/api-externalApi
   baseurl_source: declared
@@ -73,72 +80,232 @@ apis:
   baseurl_source: contract
   description: The Folders API from Siro — 2 operation(s) for folders.
   name: Siro Folders API
+  phrasing_intents:
+  - id: getV1Folders
+    intent: List a user's folders
+    question: What folders does a user have in Siro?
+  - id: postV1Folders
+    intent: Create a folder
+    question: How do I create a folder to organize recordings?
+  - id: deleteV1Folders
+    intent: Delete a folder and its items
+    question: How do I delete a folder and everything in it?
+  - id: getV1FoldersByIdItems
+    intent: List the items in a folder
+    question: What recordings are in a particular folder?
+  - id: postV1FoldersByIdItems
+    intent: Add a recording to a folder
+    question: How do I put a recording into a folder?
+  - id: deleteV1FoldersByIdItems
+    intent: Remove an item from a folder
+    question: How do I take a recording out of a folder?
+  phrasing_ops: 6
   slug: siro-folders-api
 - baseURL: https://functions.siro.ai/api-externalApi
   baseurl_source: declared
   description: The Integrations API from Siro — 21 operation(s) for integrations.
   name: Siro Integrations API
+  phrasing_intents:
+  - id: getV1IntegrationsAccountsById
+    intent: Get an account
+    question: How do I look up one account by ID?
+  - id: putV1IntegrationsAccountsById
+    intent: Update an account
+    question: Can I change an account's latitude and longitude?
+  - id: deleteV1IntegrationsAccountsById
+    intent: Delete an account
+    question: How do I delete an account?
+  - id: getV1IntegrationsAccounts
+    intent: List accounts
+    question: Which accounts have been synced?
+  - id: postV1IntegrationsAccounts
+    intent: Create an account
+    question: How do I create an account from an external system ID?
+  - id: getV1IntegrationsOpportunitiesById
+    intent: Get an opportunity
+    question: How do I look up one opportunity by ID?
+  - id: deleteV1IntegrationsOpportunitiesById
+    intent: Delete an opportunity
+    question: How do I delete an opportunity?
+  - id: getV1IntegrationsOpportunities
+    intent: List opportunities
+    question: Which opportunities have been synced?
+  phrasing_ops: 32
   slug: siro-integrations-api
 - baseURL: https://api.siro.ai
   baseurl_source: contract
   description: The Agents API from Siro — 3 operation(s) for agents.
   name: Siro Agents API
+  phrasing_intents:
+  - id: postV1AgentsRun
+    intent: Run an AI agent query
+    question: How do I ask an AI agent a question over the API?
+  - id: getV1Agents
+    intent: List AI agents
+    question: Which AI agents are available on the platform?
+  - id: getV1AgentsModels
+    intent: List LLM models for agents
+    question: Which large language models can I choose for an agent?
+  phrasing_ops: 3
   slug: siro-agents-api
 - baseURL: https://api.siro.ai
   baseurl_source: contract
   description: The Billing Graph API from Siro — 10 operation(s) for billing graph.
   name: Siro Billing Graph API
+  phrasing_intents:
+  - id: postV1BillingGraphAccounts
+    intent: Create a billing account from a customer
+    question: How do I create a billing account for a customer's Stripe subscription?
+  - id: getV1BillingGraphMeOrganizationBillingAccounts
+    intent: List my organization's billing links
+    question: Which billing accounts are linked to the organizations I administer?
+  - id: getV1BillingGraphMeAccounts
+    intent: List billing accounts I can see
+    question: What billing accounts am I allowed to view?
+  - id: getV1BillingGraphAccountsById
+    intent: Get a billing account
+    question: How do I look up one billing account by id?
+  - id: patchV1BillingGraphAccountsById
+    intent: Update a billing account's seats or dates
+    question: How do I change the seat capacity on an existing billing account?
+  - id: deleteV1BillingGraphAccountsById
+    intent: Cancel a billing account
+    question: How do I cancel a billing account so its teams lose their seats?
+  - id: postV1BillingGraphAccountsByIdReactivate
+    intent: Reactivate a cancelled billing account
+    question: How do I bring back a billing account I cancelled earlier?
+  - id: putV1BillingGraphAccountsByIdOrganizationsByOrganizationId
+    intent: Link an organization to a billing account
+    question: How do I attach an organization to a billing account and give it seats?
+  phrasing_ops: 14
   slug: siro-billing-graph-api
 - baseURL: https://api.siro.ai
   baseurl_source: contract
   conformant_ops: 0
   description: The Docs API from Siro — 1 operation(s) for docs.
   name: Siro Docs API
+  phrasing_intents:
+  - id: getV1DocsSwaggerJson
+    intent: Get the OpenAPI specification
+    question: Where can I download the OpenAPI specification as JSON?
+  phrasing_ops: 1
   slug: siro-docs-api
 - baseURL: https://api.siro.ai
   baseurl_source: contract
   description: The Halftime API from Siro — 1 operation(s) for halftime.
   name: Siro Halftime API
+  phrasing_intents:
+  - id: postV1HalftimeReports
+    intent: Generate a halftime report for a recording
+    question: Can I get a halftime summary of a call while it's still in progress?
+  phrasing_ops: 1
   slug: siro-halftime-api
 - baseURL: https://api.siro.ai
   baseurl_source: contract
   description: The Intercom API from Siro — 1 operation(s) for intercom.
   name: Siro Intercom API
+  phrasing_intents:
+  - id: postV1IntercomHash
+    intent: Generate an Intercom identity hash
+    question: How do I verify a user's identity in Intercom with a hash?
+  phrasing_ops: 1
   slug: siro-intercom-api
 - baseURL: https://api.siro.ai
   baseurl_source: contract
   description: The Invoices API from Siro — 1 operation(s) for invoices.
   name: Siro Invoices API
+  phrasing_intents:
+  - id: getV1InvoicesLineItems
+    intent: Get invoice line item quantities and amounts
+    question: How many units of each line item are on every invoice?
+  phrasing_ops: 1
   slug: siro-invoices-api
 - baseURL: https://api.siro.ai
   baseurl_source: contract
   description: The Jobs API from Siro — 3 operation(s) for jobs.
   name: Siro Jobs API
+  phrasing_intents:
+  - id: getV1JobsSiroNoticedResults
+    intent: List my SiroNoticed results
+    question: What SiroNoticed results has my account generated most recently?
+  - id: getV1JobsSiroNoticed
+    intent: List my SiroNoticed jobs
+    question: Which SiroNoticed jobs have I scheduled?
+  - id: postV1JobsSiroNoticed
+    intent: Schedule a SiroNoticed job
+    question: How do I schedule a SiroNoticed job that runs on a cron schedule?
+  - id: patchV1JobsSiroNoticedById
+    intent: Update a SiroNoticed job
+    question: How do I change the cron schedule of an existing SiroNoticed job?
+  - id: deleteV1JobsSiroNoticedById
+    intent: Delete a SiroNoticed job
+    question: Can I delete a SiroNoticed job I no longer need?
+  phrasing_ops: 5
   slug: siro-jobs-api
 - baseURL: https://api.siro.ai
   baseurl_source: contract
   description: The Licenses API from Siro — 1 operation(s) for licenses.
   name: Siro Licenses API
+  phrasing_intents:
+  - id: getV1LicensesRemaining
+    intent: Count remaining licenses
+    question: How many licenses are left in my organization?
+  phrasing_ops: 1
   slug: siro-licenses-api
 - baseURL: https://api.siro.ai
   baseurl_source: contract
   description: The Portal API from Siro — 1 operation(s) for portal.
   name: Siro Portal API
+  phrasing_intents:
+  - id: postV1PortalSession
+    intent: Open a customer's billing portal
+    question: How does a customer change their subscription or payment method?
+  phrasing_ops: 1
   slug: siro-portal-api
 - baseURL: https://api.siro.ai
   baseurl_source: contract
   description: The Sessions API from Siro — 4 operation(s) for sessions.
   name: Siro Sessions API
+  phrasing_intents:
+  - id: getV1Sessions
+    intent: List my chat sessions
+    question: Which of my past chat sessions exist?
+  - id: getV1SessionsBySessionId
+    intent: Get the full message history of a session
+    question: How do I see every question and answer in a chat session?
+  - id: patchV1SessionsBySessionId
+    intent: Rename a chat session
+    question: How do I rename a chat session?
+  - id: deleteV1SessionsBySessionId
+    intent: Delete a chat session
+    question: Can I delete a chat session I no longer need?
+  - id: patchV1SessionsBySessionIdInvocationsByInvocationIdFeedback
+    intent: Give thumbs feedback on an ADK turn
+    question: How do I thumbs-up or thumbs-down an ADK invocation?
+  - id: patchV1SessionsBySessionIdMessagesByMessageIdFeedback
+    intent: Give thumbs feedback on a chat message
+    question: Can I thumbs-up or thumbs-down a specific chat message?
+  phrasing_ops: 6
   slug: siro-sessions-api
 - baseURL: https://api.siro.ai
   baseurl_source: contract
   description: The Subscription API from Siro — 1 operation(s) for subscription.
   name: Siro Subscription API
+  phrasing_intents:
+  - id: putV1Subscription
+    intent: Change a subscription's license quantity
+    question: How do I increase the number of licenses on a subscription?
+  phrasing_ops: 1
   slug: siro-subscription-api
 - baseURL: https://api.siro.ai
   baseurl_source: contract
   description: The Suggested Questions API from Siro — 1 operation(s) for suggested questions.
   name: Siro Suggested Questions API
+  phrasing_intents:
+  - id: postV1SuggestedQuestions
+    intent: Generate suggested questions for an entrypoint
+    question: How do I get suggested questions for a given entrypoint?
+  phrasing_ops: 1
   slug: siro-suggested-questions-api
 artifact_total: 31
 collections:
@@ -431,7 +598,7 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
@@ -445,7 +612,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 60.4
+  previous_composite: 60.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -462,8 +629,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -486,10 +653,13 @@ skill_count: 3
 skills:
 - name: Pull recording summaries and AI entity extractions
   slug: siro-pull-conversation-insights
+  url: https://artifacts.apis.io/siro/skills/siro-pull-conversation-insights.md
 - name: Siro
   slug: siro-siro-skill
+  url: https://artifacts.apis.io/siro/skills/siro-siro-skill.md
 - name: Sync CRM engagements and link Siro recordings
   slug: siro-sync-crm-and-link-recordings
+  url: https://artifacts.apis.io/siro/skills/siro-sync-crm-and-link-recordings.md
 slug: siro
 tags:
 - Company

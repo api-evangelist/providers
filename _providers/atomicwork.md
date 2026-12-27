@@ -1,9 +1,9 @@
 ---
 access_model:
-  confidence: medium
-  label: Paid
+  confidence: low
+  label: Unknown
   onboarding: unknown
-  pricing: paid
+  pricing: unknown
   public: false
   source:
   - plans
@@ -16,7 +16,7 @@ agent_readiness:
   dimensions:
     agent_card: false
     agent_skills: documented
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     cli: na
@@ -28,7 +28,7 @@ agent_readiness:
     error_semantics: documented
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: true
+    markdown_negotiation: na
     mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
@@ -39,16 +39,25 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-12-20'
+  score: 27.4
+  scored_at: '2026-12-26'
+agentic_access:
+- acting_count: 65
+  human_in_the_loop: 1
+  name: Atomicwork Agentic Access
+  operation_count: 152
+  slug: atomicwork-agentic-access
+  summary_line: 152 operations · 65 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://{tenant}.atomicwork.com/api/v1
@@ -332,7 +341,7 @@ apis:
   slug: atomicwork-importjobs-api
 - baseURL: https://{tenant}.atomicwork.com/api/v1
   baseurl_source: declared
-  description: The Access Management API from Atomicwork — 8 operation(s) for access management.
+  description: The Access Management API from Atomicwork, for access management.
   name: Atomicwork Access Management API
   phrasing_intents:
   - id: accessManagement_postapi_v1_iga_grants
@@ -363,7 +372,7 @@ apis:
   slug: atomicwork-access-management-api
 - baseURL: https://{tenant}.atomicwork.com/api/v1
   baseurl_source: declared
-  description: The Agent Groups API from Atomicwork — 3 operation(s) for agent groups.
+  description: The Agent Groups API from Atomicwork, for agent groups.
   name: Atomicwork Agent Groups API
   phrasing_intents:
   - id: agentGroups_getapi_v1_workspaces__workspace_id__agent_groups
@@ -382,7 +391,7 @@ apis:
   slug: atomicwork-agent-groups-api
 - baseURL: https://{tenant}.atomicwork.com/api/v1
   baseurl_source: declared
-  description: The Audit Logs API from Atomicwork — 2 operation(s) for audit logs.
+  description: The Audit Logs API from Atomicwork, for audit logs.
   name: Atomicwork Audit Logs API
   phrasing_intents:
   - id: auditLogs_getapi_v1_audit_logs
@@ -395,7 +404,7 @@ apis:
   slug: atomicwork-audit-logs-api
 - baseURL: https://{tenant}.atomicwork.com/api/v1
   baseurl_source: declared
-  description: The Change Management API from Atomicwork — 7 operation(s) for change management.
+  description: The Change Management API from Atomicwork, for change management.
   name: Atomicwork Change Management API
   phrasing_intents:
   - id: changeManagement_getapi_v1_agent_change_management_change_templates
@@ -426,7 +435,7 @@ apis:
   slug: atomicwork-change-management-api
 - baseURL: https://{tenant}.atomicwork.com/api/v1
   baseurl_source: declared
-  description: The Custom Objects API from Atomicwork — 7 operation(s) for custom objects.
+  description: The Custom Objects API from Atomicwork, for custom objects.
   name: Atomicwork Custom Objects API
   phrasing_intents:
   - id: customObjects_getapi_v1_custom_objects_view_fields
@@ -457,7 +466,7 @@ apis:
   slug: atomicwork-custom-objects-api
 - baseURL: https://{tenant}.atomicwork.com/api/v1
   baseurl_source: declared
-  description: The Service Catalog API from Atomicwork — 8 operation(s) for service catalog.
+  description: The Service Catalog API from Atomicwork, for service catalog.
   name: Atomicwork Service Catalog API
   phrasing_intents:
   - id: serviceCatalog_getapi_v1_catalogue_items__item_id__fields
@@ -486,7 +495,7 @@ apis:
     question: Which catalogue items exist in my workspace?
   phrasing_ops: 11
   slug: atomicwork-service-catalog-api
-artifact_total: 46
+artifact_total: 136
 collections:
 - collection_type: open
   name: Atomicwork Public accessManagement API
@@ -537,6 +546,55 @@ collections:
   name: Atomicwork Public accessManagement workspaces API
   slug: open-atomicwork-workspaces-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/atomicwork/agentic-access/atomicwork-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/atomicwork-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/atomicwork/finops/atomicwork-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/atomicwork-finops.yml
+- group: design
+  href: https://artifacts.apis.io/atomicwork/rules/atomicwork-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/atomicwork-rules.yml
+- group: design
+  href: https://artifacts.apis.io/atomicwork/json-ld/atomicwork-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/atomicwork-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/atomicwork/vocabulary/atomicwork-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/atomicwork-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/atomicwork/mcp/atomicwork-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/atomicwork-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/atomicwork/hosts/atomicwork-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/atomicwork-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/atomicwork/integrations/atomicwork-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/atomicwork-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/atomicwork/vendors/atomicwork-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/atomicwork-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.atomicwork.com/company/newsroom
 - group: commercial
   href: https://artifacts.apis.io/atomicwork/plans/atomicwork-plans-pricing.yml
   title: ''
@@ -545,7 +603,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/atomicwork/capabilities/atomicwork-capability-edges.yml
   title: Atomicwork Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/atomicwork-capability-edges.yml
 - group: company
   title: ''
@@ -613,10 +671,6 @@ common:
   type: Overlay
   url: overlays/atomicwork-public-api-overlay.yaml
 - group: agent
-  title: ''
-  type: MCPServer
-  url: https://developers.atomicwork.com/_mcp/server
-- group: agent
   href: https://artifacts.apis.io/atomicwork/llms/atomicwork-llms.txt
   title: ''
   type: LLMsTxt
@@ -675,11 +729,6 @@ common:
   title: ''
   type: TrustCenter
   url: security/atomicwork-trust-center.yml
-- group: agent
-  href: https://artifacts.apis.io/atomicwork/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
 - group: commercial
   href: https://artifacts.apis.io/atomicwork/terms/atomicwork-terms-of-service.yml
   title: ''
@@ -721,11 +770,281 @@ finops:
   slug: atomicwork-finops
   template: false
 image: https://cdn.prod.website-files.com/64f08da4e7effe6dcb06d456/6a101caaa06c458154ef693c_Logomark.png
+json_schemas:
+- name: Agent Groups_deleteapi_v1_workspaces__workspace_id__agent_groups__agent_group_id__members__member_id_Response_200
+  property_count: 0
+  slug: atomicwork-agent-groups-deleteapi-v1-workspaces-workspace-id-agent-groups-agent-group-id-members-member-id-response-200
+- name: Agent Groups_getapi_v1_workspaces__workspace_id__agent_groups__agent_group_id__members_Response_200
+  property_count: 0
+  slug: atomicwork-agent-groups-getapi-v1-workspaces-workspace-id-agent-groups-agent-group-id-members-response-200
+- name: Agent Groups_getapi_v1_workspaces__workspace_id__agent_groups_Response_200
+  property_count: 0
+  slug: atomicwork-agent-groups-getapi-v1-workspaces-workspace-id-agent-groups-response-200
+- name: Agent Groups_postapi_v1_workspaces__workspace_id__agent_groups__agent_group_id__members_Response_200
+  property_count: 0
+  slug: atomicwork-agent-groups-postapi-v1-workspaces-workspace-id-agent-groups-agent-group-id-members-response-200
+- name: ApiV1AssetsListPostRequestBodyContentApplicationJsonSchemaItems
+  property_count: 3
+  slug: atomicwork-api-v1-assets-list-post-request-body-content-application-json-schema-items
+- name: ApiV1AuditLogsListPostRequestBodyContentApplicationJsonSchemaFiltersItems
+  property_count: 3
+  slug: atomicwork-api-v1-audit-logs-list-post-request-body-content-application-json-schema-filters-items
+- name: ApiV1AuditLogsListPostRequestBodyContentApplicationJsonSchemaSortOrder
+  property_count: 0
+  slug: atomicwork-api-v1-audit-logs-list-post-request-body-content-application-json-schema-sort-order
+- name: ApiV1CatalogueItemsItemIdFieldsBulkPostRequestBodyContentApplicationJsonSchemaItems
+  property_count: 0
+  slug: atomicwork-api-v1-catalogue-items-item-id-fields-bulk-post-request-body-content-application-json-schema-items
+- name: ApiV1ChangeManagementChangesDisplayIdNotesPostRequestBodyContentApplicationJsonSchemaSource
+  property_count: 0
+  slug: atomicwork-api-v1-change-management-changes-display-id-notes-post-request-body-content-application-json-schema-source
+- name: ApiV1ChangeManagementChangesDisplayIdNotesPostRequestBodyContentApplicationJsonSchemaTransition
+  property_count: 0
+  slug: atomicwork-api-v1-change-management-changes-display-id-notes-post-request-body-content-application-json-schema-transition
+- name: ApiV1ChangeManagementChangesPostRequestBodyContentApplicationJsonSchemaConversationInfo
+  property_count: 3
+  slug: atomicwork-api-v1-change-management-changes-post-request-body-content-application-json-schema-conversation-info
+- name: ApiV1ChangeManagementChangesPostRequestBodyContentApplicationJsonSchemaExternalSystemEntityReference
+  property_count: 0
+  slug: atomicwork-api-v1-change-management-changes-post-request-body-content-application-json-schema-external-system-entity-reference
+- name: ApiV1ChangeManagementChangesPostRequestBodyContentApplicationJsonSchemaNotesItems
+  property_count: 8
+  slug: atomicwork-api-v1-change-management-changes-post-request-body-content-application-json-schema-notes-items
+- name: ApiV1CustomObjectsByIdIdPatchRequestBodyContentApplicationJsonSchemaFormFields
+  property_count: 0
+  slug: atomicwork-api-v1-custom-objects-by-id-id-patch-request-body-content-application-json-schema-form-fields
+- name: ApiV1CustomObjectsByIdIdPutRequestBodyContentApplicationJsonSchemaFormFields
+  property_count: 0
+  slug: atomicwork-api-v1-custom-objects-by-id-id-put-request-body-content-application-json-schema-form-fields
+- name: ApiV1CustomObjectsObjectTypeIdListPostRequestBodyContentApplicationJsonSchemaFiltersItems
+  property_count: 3
+  slug: atomicwork-api-v1-custom-objects-object-type-id-list-post-request-body-content-application-json-schema-filters-items
+- name: ApiV1CustomObjectsObjectTypeIdListPostRequestBodyContentApplicationJsonSchemaScope
+  property_count: 0
+  slug: atomicwork-api-v1-custom-objects-object-type-id-list-post-request-body-content-application-json-schema-scope
+- name: ApiV1CustomObjectsObjectTypeIdListPostRequestBodyContentApplicationJsonSchemaSort
+  property_count: 0
+  slug: atomicwork-api-v1-custom-objects-object-type-id-list-post-request-body-content-application-json-schema-sort
+- name: ApiV1CustomObjectsPostRequestBodyContentApplicationJsonSchemaFormFields
+  property_count: 0
+  slug: atomicwork-api-v1-custom-objects-post-request-body-content-application-json-schema-form-fields
+- name: ApiV1EntitiesEntityTypeDisplayIdLinksPostRequestBodyContentApplicationJsonSchemaEntitiesItems
+  property_count: 2
+  slug: atomicwork-api-v1-entities-entity-type-display-id-links-post-request-body-content-application-json-schema-entities-items
+- name: ApiV1IgaEntitlementsPostRequestBodyContentApplicationJsonSchemaDeprovisioningConfig
+  property_count: 3
+  slug: atomicwork-api-v1-iga-entitlements-post-request-body-content-application-json-schema-deprovisioning-config
+- name: ApiV1IgaEntitlementsPostRequestBodyContentApplicationJsonSchemaProvisioningConfig
+  property_count: 3
+  slug: atomicwork-api-v1-iga-entitlements-post-request-body-content-application-json-schema-provisioning-config
+- name: ApiV1IgaGrantsListPostRequestBodyContentApplicationJsonSchemaItems
+  property_count: 3
+  slug: atomicwork-api-v1-iga-grants-list-post-request-body-content-application-json-schema-items
+- name: ApiV1IgaPoliciesPostRequestBodyContentApplicationJsonSchemaApprovals
+  property_count: 0
+  slug: atomicwork-api-v1-iga-policies-post-request-body-content-application-json-schema-approvals
+- name: ApiV1ImportJobsValidateMappingPostRequestBodyContentApplicationJsonSchemaAdapterConfig
+  property_count: 0
+  slug: atomicwork-api-v1-import-jobs-validate-mapping-post-request-body-content-application-json-schema-adapter-config
+- name: ApiV1ImportJobsValidateMappingPostRequestBodyContentApplicationJsonSchemaValidation
+  property_count: 0
+  slug: atomicwork-api-v1-import-jobs-validate-mapping-post-request-body-content-application-json-schema-validation
+- name: ApiV1ProblemsDisplayIdTasksTaskIdPutRequestBodyContentApplicationJsonSchemaStatus
+  property_count: 0
+  slug: atomicwork-api-v1-problems-display-id-tasks-task-id-put-request-body-content-application-json-schema-status
+- name: ApiV1ProblemsPostRequestBodyContentApplicationJsonSchemaConversationInfo
+  property_count: 3
+  slug: atomicwork-api-v1-problems-post-request-body-content-application-json-schema-conversation-info
+- name: ApiV1ProblemsPostRequestBodyContentApplicationJsonSchemaNotesItems
+  property_count: 17
+  slug: atomicwork-api-v1-problems-post-request-body-content-application-json-schema-notes-items
+- name: ApiV1ProblemsPostRequestBodyContentApplicationJsonSchemaRequestCreatedFrom
+  property_count: 2
+  slug: atomicwork-api-v1-problems-post-request-body-content-application-json-schema-request-created-from
+- name: ApiV1ProblemsPostRequestBodyContentApplicationJsonSchemaRequestSource
+  property_count: 0
+  slug: atomicwork-api-v1-problems-post-request-body-content-application-json-schema-request-source
+- name: ApiV1RequestsItemsItemIdPostRequestBodyContentApplicationJsonSchemaNotesItems
+  property_count: 17
+  slug: atomicwork-api-v1-requests-items-item-id-post-request-body-content-application-json-schema-notes-items
+- name: ApiV1RequestsPostRequestBodyContentApplicationJsonSchemaNotesItems
+  property_count: 17
+  slug: atomicwork-api-v1-requests-post-request-body-content-application-json-schema-notes-items
+- name: ApiV1RequestsRequestIdMovePostRequestBodyContentApplicationJsonSchemaData
+  property_count: 0
+  slug: atomicwork-api-v1-requests-request-id-move-post-request-body-content-application-json-schema-data
+- name: ApiV1RequestsRequestIdMovePostRequestBodyContentApplicationJsonSchemaWorkflowRequestNote
+  property_count: 17
+  slug: atomicwork-api-v1-requests-request-id-move-post-request-body-content-application-json-schema-workflow-request-note
+- name: ApiV1RequestsV2RequestIdPatchRequestBodyContentMultipartFormDataSchemaDataJson
+  property_count: 2
+  slug: atomicwork-api-v1-requests-v2-request-id-patch-request-body-content-multipart-form-data-schema-data-json
+- name: ApiV1TagsIdPutRequestBodyContentApplicationJsonSchemaContextType
+  property_count: 0
+  slug: atomicwork-api-v1-tags-id-put-request-body-content-application-json-schema-context-type
+- name: ApiV1TagsPostRequestBodyContentApplicationJsonSchemaContextType
+  property_count: 0
+  slug: atomicwork-api-v1-tags-post-request-body-content-application-json-schema-context-type
+- name: ApiV1UsersInvitePostRequestBodyContentApplicationJsonSchemaWorkspacesItems
+  property_count: 2
+  slug: atomicwork-api-v1-users-invite-post-request-body-content-application-json-schema-workspaces-items
+- name: ApiV1UsersPostRequestBodyContentApplicationJsonSchemaExternalAppType
+  property_count: 0
+  slug: atomicwork-api-v1-users-post-request-body-content-application-json-schema-external-app-type
+- name: ApiV1UsersPostRequestBodyContentApplicationJsonSchemaWorkspacesItems
+  property_count: 2
+  slug: atomicwork-api-v1-users-post-request-body-content-application-json-schema-workspaces-items
+- name: ApiV1UsersUserIdPutRequestBodyContentApplicationJsonSchemaExternalAppType
+  property_count: 0
+  slug: atomicwork-api-v1-users-user-id-put-request-body-content-application-json-schema-external-app-type
+- name: ApiV1UsersWorkspacesInvitePostRequestBodyContentApplicationJsonSchemaType
+  property_count: 0
+  slug: atomicwork-api-v1-users-workspaces-invite-post-request-body-content-application-json-schema-type
+- name: ApiV1UsersWorkspacesInvitePostRequestBodyContentApplicationJsonSchemaWorkspacesItems
+  property_count: 2
+  slug: atomicwork-api-v1-users-workspaces-invite-post-request-body-content-application-json-schema-workspaces-items
+- name: ApiV1WorkspacesWorkspaceIdAgentGroupsAgentGroupIdMembersPostRequestBodyContentApplicationJsonSchemaType
+  property_count: 0
+  slug: atomicwork-api-v1-workspaces-workspace-id-agent-groups-agent-group-id-members-post-request-body-content-application-json-schema-type
+- name: ApiV1WorkspacesWorkspaceIdAgentGroupsAgentGroupIdMembersPostRequestBodyContentApplicationJsonSchemaWorkspacesItems
+  property_count: 2
+  slug: atomicwork-api-v1-workspaces-workspace-id-agent-groups-agent-group-id-members-post-request-body-content-application-json-schema-workspaces-items
+- name: ApiV1WorkspacesWorkspaceIdChangeManagementChangesListPostRequestBodyContentApplicationJsonSchemaItems
+  property_count: 3
+  slug: atomicwork-api-v1-workspaces-workspace-id-change-management-changes-list-post-request-body-content-application-json-schema-items
+- name: ApiV1WorkspacesWorkspaceIdRequestsListPostRequestBodyContentApplicationJsonSchemaItems
+  property_count: 3
+  slug: atomicwork-api-v1-workspaces-workspace-id-requests-list-post-request-body-content-application-json-schema-items
+- name: Assets_deleteapi_v1_assets__asset_id_Response_200
+  property_count: 0
+  slug: atomicwork-assets-deleteapi-v1-assets-asset-id-response-200
+- name: Assets_getapi_v1_assets__asset_id__activities_Response_200
+  property_count: 0
+  slug: atomicwork-assets-getapi-v1-assets-asset-id-activities-response-200
+- name: Assets_getapi_v1_assets_types__asset_type_id__form_fields_Response_200
+  property_count: 0
+  slug: atomicwork-assets-getapi-v1-assets-types-asset-type-id-form-fields-response-200
+- name: Assets_getapi_v1_assets_users__user_id__list_Response_200
+  property_count: 0
+  slug: atomicwork-assets-getapi-v1-assets-users-user-id-list-response-200
+- name: Assets_patchapi_v1_assets__asset_id_Response_200
+  property_count: 0
+  slug: atomicwork-assets-patchapi-v1-assets-asset-id-response-200
+- name: Assignees_getapi_v1_assignees_Response_200
+  property_count: 0
+  slug: atomicwork-assignees-getapi-v1-assignees-response-200
+- name: Audit Logs_getapi_v1_audit_logs_Response_200
+  property_count: 0
+  slug: atomicwork-audit-logs-getapi-v1-audit-logs-response-200
+- name: Audit Logs_postapi_v1_audit_logs_list_Response_200
+  property_count: 0
+  slug: atomicwork-audit-logs-postapi-v1-audit-logs-list-response-200
+- name: Business Hour Config_getapi_v1_workspaces__workspace_id__business_hour_config__id_Response_200
+  property_count: 0
+  slug: atomicwork-business-hour-config-getapi-v1-workspaces-workspace-id-business-hour-config-id-response-200
+- name: Business Hour Config_getapi_v1_workspaces__workspace_id__business_hour_config_Response_200
+  property_count: 0
+  slug: atomicwork-business-hour-config-getapi-v1-workspaces-workspace-id-business-hour-config-response-200
+- name: Entities_getapi_v1_entities__entity_type___display_id__links_Response_200
+  property_count: 0
+  slug: atomicwork-entities-getapi-v1-entities-entity-type-display-id-links-response-200
+- name: Entities_postapi_v1_entities__entity_type___display_id__links_Response_200
+  property_count: 0
+  slug: atomicwork-entities-postapi-v1-entities-entity-type-display-id-links-response-200
+- name: Forms_getapi_v1_forms_changes_Response_200
+  property_count: 0
+  slug: atomicwork-forms-getapi-v1-forms-changes-response-200
+- name: Forms_getapi_v1_forms_custom_form_template__form_id_Response_200
+  property_count: 0
+  slug: atomicwork-forms-getapi-v1-forms-custom-form-template-form-id-response-200
+- name: Forms_getapi_v1_forms__entity_type___reference_key__entities_Response_200
+  property_count: 0
+  slug: atomicwork-forms-getapi-v1-forms-entity-type-reference-key-entities-response-200
+- name: Forms_getapi_v1_forms__entity_type___reference_key__options_Response_200
+  property_count: 0
+  slug: atomicwork-forms-getapi-v1-forms-entity-type-reference-key-options-response-200
+- name: Forms_getapi_v1_forms_requests_Response_200
+  property_count: 0
+  slug: atomicwork-forms-getapi-v1-forms-requests-response-200
+- name: Import Jobs_getapi_v1_import_jobs__id__dry_run_result_file_Response_200
+  property_count: 0
+  slug: atomicwork-import-jobs-getapi-v1-import-jobs-id-dry-run-result-file-response-200
+- name: Import Jobs_getapi_v1_import_jobs__id__execution_error_file_Response_200
+  property_count: 0
+  slug: atomicwork-import-jobs-getapi-v1-import-jobs-id-execution-error-file-response-200
+- name: Import Jobs_getapi_v1_import_jobs__id__execution_result_file_Response_200
+  property_count: 0
+  slug: atomicwork-import-jobs-getapi-v1-import-jobs-id-execution-result-file-response-200
+- name: Import Jobs_getapi_v1_import_jobs__id__validation_error_file_Response_200
+  property_count: 0
+  slug: atomicwork-import-jobs-getapi-v1-import-jobs-id-validation-error-file-response-200
+- name: Problems_postapi_v1_problems__display_id__assessment_form_Response_200
+  property_count: 0
+  slug: atomicwork-problems-postapi-v1-problems-display-id-assessment-form-response-200
+- name: Service Catalog_getapi_v1_workspaces__workspaceId__service_catalog__categoryId__items_Response_200
+  property_count: 0
+  slug: atomicwork-service-catalog-getapi-v1-workspaces-workspace-id-service-catalog-category-id-items-response-200
+- name: Service Catalog_getapi_v1_workspaces__workspaceId__service_catalog__categoryId__items__serviceItemId_Response_200
+  property_count: 0
+  slug: atomicwork-service-catalog-getapi-v1-workspaces-workspace-id-service-catalog-category-id-items-service-item-id-response-200
+- name: Service Catalog_patchapi_v1_workspaces__workspaceId__catalogue_categories__categoryId_Response_200
+  property_count: 0
+  slug: atomicwork-service-catalog-patchapi-v1-workspaces-workspace-id-catalogue-categories-category-id-response-200
+- name: Service Catalog_patchapi_v1_workspaces__workspaceId__catalogue_items__itemId_Response_200
+  property_count: 0
+  slug: atomicwork-service-catalog-patchapi-v1-workspaces-workspace-id-catalogue-items-item-id-response-200
+- name: Service Catalog_postapi_v1_workspaces__workspaceId__catalogue_categories_Request
+  property_count: 7
+  slug: atomicwork-service-catalog-postapi-v1-workspaces-workspace-id-catalogue-categories-request
+- name: Tags_deleteapi_v1_tags__id_Response_200
+  property_count: 0
+  slug: atomicwork-tags-deleteapi-v1-tags-id-response-200
+- name: Tags_getapi_v1_tags__id_Response_200
+  property_count: 0
+  slug: atomicwork-tags-getapi-v1-tags-id-response-200
+- name: Tags_postapi_v1_tags_Response_200
+  property_count: 0
+  slug: atomicwork-tags-postapi-v1-tags-response-200
+- name: Tags_putapi_v1_tags__id_Response_200
+  property_count: 0
+  slug: atomicwork-tags-putapi-v1-tags-id-response-200
+- name: Workflows_getapi_v1_workspaces__workspaceId__request_automations__request_entity_type__actions__action_type__output_fields__field_name__options_Response_200
+  property_count: 0
+  slug: atomicwork-workflows-getapi-v1-workspaces-workspace-id-request-automations-request-entity-type-actions-action-type-output-fields-field-name-options-response-200
+- name: Workflows_getapi_v1_workspaces__workspaceId__request_automations__request_entity_type__actions__action_type__output_fields_Response_200
+  property_count: 0
+  slug: atomicwork-workflows-getapi-v1-workspaces-workspace-id-request-automations-request-entity-type-actions-action-type-output-fields-response-200
+- name: Workflows_getapi_v1_workspaces__workspaceId__request_automations__request_entity_type__placeholders_Response_200
+  property_count: 0
+  slug: atomicwork-workflows-getapi-v1-workspaces-workspace-id-request-automations-request-entity-type-placeholders-response-200
+- name: Workflows_getapi_v1_workspaces__workspaceId__request_automations__request_entity_type__previous_actions_with_output_fields_Response_200
+  property_count: 0
+  slug: atomicwork-workflows-getapi-v1-workspaces-workspace-id-request-automations-request-entity-type-previous-actions-with-output-fields-response-200
+- name: Workflows_getapi_v1_workspaces__workspace_id__request_automations__type___automation_key__versions__current_version_id__diff_of_workflows_version_Response_200
+  property_count: 0
+  slug: atomicwork-workflows-getapi-v1-workspaces-workspace-id-request-automations-type-automation-key-versions-current-version-id-diff-of-workflows-version-response-200
+- name: Workflows_getapi_v1_workspaces__workspace_id__request_automations__type___automation_key__versions__version_id_Response_200
+  property_count: 0
+  slug: atomicwork-workflows-getapi-v1-workspaces-workspace-id-request-automations-type-automation-key-versions-version-id-response-200
+- name: Workspaces_getapi_v1_workspaces__id__members_Response_200
+  property_count: 0
+  slug: atomicwork-workspaces-getapi-v1-workspaces-id-members-response-200
+- name: Workspaces_getapi_v1_workspaces__id_Response_200
+  property_count: 0
+  slug: atomicwork-workspaces-getapi-v1-workspaces-id-response-200
+- name: Workspaces_getapi_v1_workspaces_Response_200
+  property_count: 0
+  slug: atomicwork-workspaces-getapi-v1-workspaces-response-200
+jsonld:
+- class_count: 120
+  name: Atomicwork Context
+  property_count: 82
+  slug: atomicwork-context
 layout: provider
 mcp_servers:
-- description: ''
+- description: Remote MCP server at developers.atomicwork.com over HTTP.
   name: Atomicwork MCP Server
-  slug: server
+  slug: atomicwork
 modified: '2026-07-18'
 name: Atomicwork
 nav: Providers
@@ -733,13 +1052,13 @@ network: true
 overview: 'Atomicwork publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Assets API, Business Hour Config API, Entities API, and 15 more. Tagged areas include Company, Service Management, ITSM, ESM, and IT Service Desk.
 
 
-  The Atomicwork catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Atomicwork catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Atomicwork''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 31 more developer resources.'
+  Atomicwork''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 39 more developer resources.'
 plans:
 - name: Atomicwork Plans Pricing
-  plan_count: 8
+  plan_count: 3
   slug: atomicwork-plans-pricing
 - name: Atomicwork Price Estimates
   plan_count: 0
@@ -753,14 +1072,14 @@ rules:
   name: Atomicwork API Rules
   rule_count: 49
   severity_counts:
-    error: 43
+    error: 45
     hint: 0
-    info: 2
-    warn: 4
+    info: 1
+    warn: 3
   slug: atomicwork-rules
 score:
   band: strong
-  composite: 61.7
+  composite: 64.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -775,23 +1094,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.15
+    base: 61.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.69
+    uncapped: 63.97
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 56.5
+    artifact_dirs: 42
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 2.3
   facets:
-    access_clarity: 100.0
-    contract_governance: 31.8
-    contract_quality: 57.9
-    developer_ergonomics: 52.9
-    discoverability: 75.0
+    access_clarity: 91.5
+    contract_governance: 35.6
+    contract_quality: 72.7
+    developer_ergonomics: 51.2
+    discoverability: 76.7
     operational_transparency: 21.4
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -799,8 +1118,9 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 64.3
+  previous_composite: 61.7
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
@@ -821,8 +1141,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -840,19 +1160,22 @@ security:
 - kind: vulnerability-disclosure
   name: Atomicwork Vulnerability Disclosure
   slug: atomicwork-vulnerability-disclosure
-  summary_line: contact published
+  summary_line: no policy recorded
 - kind: trust-center
   name: Atomicwork Trust Center
   slug: atomicwork-trust-center
-  summary_line: SOC 2 Type 1, SOC 2 Type 2, ISO 27001, ISO 27017, ISO 27018, ISO 27701, ISO 42001, HIPAA, GDPR, CCPA, CSA STAR Level 1, Microsoft 365 Certification, CASA Tier 3
+  summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, HIPAA, GDPR, CSA STAR
 skill_count: 3
 skills:
-- name: Create and track an incident
+- name: create-and-track-an-incident
   slug: atomicwork-create-and-track-incident
-- name: Create and update an asset
+  url: https://artifacts.apis.io/atomicwork/skills/atomicwork-create-and-track-incident.md
+- name: create-and-update-an-asset
   slug: atomicwork-manage-asset
-- name: Provision an identity access grant (IGA)
+  url: https://artifacts.apis.io/atomicwork/skills/atomicwork-manage-asset.md
+- name: provision-an-identity-access-grant-iga
   slug: atomicwork-provision-access-grant
+  url: https://artifacts.apis.io/atomicwork/skills/atomicwork-provision-access-grant.md
 slug: atomicwork
 tags:
 - Company

@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://api.bevz.com/integrator-service
@@ -400,8 +402,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -420,12 +422,16 @@ skill_count: 4
 skills:
 - name: bevz-manage-menu-and-products
   slug: bevz-manage-menu-and-products
+  url: https://artifacts.apis.io/bevz/skills/bevz-manage-menu-and-products.md
 - name: bevz-onboard-store
   slug: bevz-onboard-store
+  url: https://artifacts.apis.io/bevz/skills/bevz-onboard-store.md
 - name: bevz-onboard-ubereats
   slug: bevz-onboard-ubereats
+  url: https://artifacts.apis.io/bevz/skills/bevz-onboard-ubereats.md
 - name: bevz-process-orders
   slug: bevz-process-orders
+  url: https://artifacts.apis.io/bevz/skills/bevz-process-orders.md
 slug: bevz
 tags:
 - Company

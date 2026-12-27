@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 51.8
-  scored_at: '2026-12-20'
+  score: 52.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 52
   human_in_the_loop: 3
@@ -432,7 +434,7 @@ score:
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
     access_clarity: 68.1
     contract_governance: 35.6
@@ -446,7 +448,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 67.1
+  previous_composite: 67.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -463,8 +465,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -482,16 +484,22 @@ skill_count: 6
 skills:
 - name: broker-secrets
   slug: superserve-ai-broker-secrets
+  url: https://artifacts.apis.io/superserve-ai/skills/superserve-ai-broker-secrets.md
 - name: build-template
   slug: superserve-ai-build-template
+  url: https://artifacts.apis.io/superserve-ai/skills/superserve-ai-build-template.md
 - name: preview-a-port
   slug: superserve-ai-preview-a-port
+  url: https://artifacts.apis.io/superserve-ai/skills/superserve-ai-preview-a-port.md
 - name: run-code-in-sandbox
   slug: superserve-ai-run-code-in-sandbox
+  url: https://artifacts.apis.io/superserve-ai/skills/superserve-ai-run-code-in-sandbox.md
 - name: snapshot-and-fork
   slug: superserve-ai-snapshot-and-fork
+  url: https://artifacts.apis.io/superserve-ai/skills/superserve-ai-snapshot-and-fork.md
 - name: superserve
   slug: superserve-ai-superserve-provider-skill
+  url: https://artifacts.apis.io/superserve-ai/skills/superserve-ai-superserve-provider-skill.md
 slug: superserve-ai
 tags:
 - Company

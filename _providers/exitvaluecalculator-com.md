@@ -182,8 +182,10 @@ skill_count: 2
 skills:
 - name: exitvaluecalculator-com-calculator-workflow
   slug: exitvaluecalculator-com-calculator-workflow
+  url: https://artifacts.apis.io/exitvaluecalculator-com/skills/exitvaluecalculator-com-calculator-workflow.md
 - name: exitvaluecalculator-com-enquiry-create
   slug: exitvaluecalculator-com-enquiry-create
+  url: https://artifacts.apis.io/exitvaluecalculator-com/skills/exitvaluecalculator-com-enquiry-create.md
 slug: exitvaluecalculator-com
 tags:
 - Company

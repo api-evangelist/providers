@@ -16,16 +16,16 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    cli: na
+    auth_clarity: served
+    cli: three_quarters
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
@@ -33,86 +33,131 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
-    mcp_registry_listing: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.5
-  scored_at: '2026-12-20'
+  score: 49.3
+  scored_at: '2026-12-26'
+agentic_access:
+- acting_count: 22
+  human_in_the_loop: 18
+  name: Vehicles.dev Agentic Access
+  operation_count: 56
+  slug: vehicles-dev-api-agentic-access
+  summary_line: 56 operations · 22 acting · 18 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.vehicles.dev
   baseurl_source: declared
-  description: The Control API from Vehicles.dev — 23 operation(s) for control.
+  description: The main public API. Search current US car listings, decode a VIN, and look up specifications, recalls, photos, market value, depreciation and ownership costs. Price checks rate an asking price and re
+  name: Vehicles.dev Vehicles API
+  slug: vehicles-dev-api-vehicles-api
+- description: Hosted MCP server that gives AI agents the vehicle data lookups and the history report workflow as typed tools. It uses Streamable HTTP and needs a Vehicles.dev API key as a Bearer token. The same too
+  name: Vehicles.dev MCP Server
+  slug: vehicles-dev-api-mcp
+- baseURL: https://api.vehicles.dev
+  baseurl_source: declared
+  description: 'Account management behind the Vehicles.dev dashboard: API keys, members, invitations, billing and dashboard report orders. It needs a dashboard session token and rejects a normal API key, so it is not'
   name: Vehicles.dev Control API
   slug: vehicles-dev-api-control-api
 - baseURL: https://api.vehicles.dev
   baseurl_source: declared
-  description: The Employment API from Vehicles.dev — 2 operation(s) for employment.
-  name: Vehicles.dev Employment API
-  slug: vehicles-dev-api-employment-api
-- baseURL: https://api.vehicles.dev
-  baseurl_source: declared
   conformant_ops: 2
-  description: The operations API from Vehicles.dev — 3 operation(s) for operations.
+  description: Unauthenticated service routes for liveness, readiness and the OpenAPI document. These report on the service and return no vehicle data.
   name: Vehicles.dev Operations API
   slug: vehicles-dev-api-operations-api
-- baseURL: https://api.vehicles.dev
-  baseurl_source: declared
-  description: The Operator API from Vehicles.dev — 11 operation(s) for operator.
-  name: Vehicles.dev Operator API
-  slug: vehicles-dev-api-operator-api
-- baseURL: https://api.vehicles.dev
-  baseurl_source: declared
-  description: The Vehicles API from Vehicles.dev — 14 operation(s) for vehicles.
-  name: Vehicles.dev Vehicles API
-  slug: vehicles-dev-api-vehicles-api
-- baseURL: https://api.vehicles.dev
-  baseurl_source: declared
-  description: The Webhooks API from Vehicles.dev — 1 operation(s) for webhooks.
-  name: Vehicles.dev Webhooks API
-  slug: vehicles-dev-api-webhooks-api
-artifact_total: 18
+artifact_total: 20
 common:
+- group: agent
+  href: https://artifacts.apis.io/vehicles-dev-api/well-known/vehicles-dev-api-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/vehicles-dev-api-well-known.yml
+- group: agent
+  href: https://artifacts.apis.io/vehicles-dev-api/agentic-access/vehicles-dev-api-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/vehicles-dev-api-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/vehicles-dev-api/finops/vehicles-dev-api-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/vehicles-dev-api-finops.yml
+- group: design
+  href: https://artifacts.apis.io/vehicles-dev-api/rules/vehicles-dev-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/vehicles-dev-api-rules.yml
+- group: design
+  href: https://artifacts.apis.io/vehicles-dev-api/json-ld/vehicles-dev-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/vehicles-dev-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/vehicles-dev-api/vocabulary/vehicles-dev-api-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/vehicles-dev-api-vocabulary.yml
+- group: build
+  href: https://artifacts.apis.io/vehicles-dev-api/cli/vehicles-dev-api-cli.yml
+  title: ''
+  type: CLI
+  url: cli/vehicles-dev-api-cli.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://github.com/vehicles-dev/cli/blob/main/SECURITY.md
+- group: auth
+  href: https://artifacts.apis.io/vehicles-dev-api/security/vehicles-dev-api-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/vehicles-dev-api-vulnerability-disclosure.yml
+- group: operate
+  href: https://artifacts.apis.io/vehicles-dev-api/lifecycle/vehicles-dev-api-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/vehicles-dev-api-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/vehicles-dev-api/hosts/vehicles-dev-api-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/vehicles-dev-api-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/vehicles-dev-api/integrations/vehicles-dev-api-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/vehicles-dev-api-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/vehicles-dev-api/vendors/vehicles-dev-api-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/vehicles-dev-api-vendors.yml
+- group: operate
+  title: Python SDK releases (the API itself has no changelog)
+  type: ChangeLog
+  url: https://github.com/vehicles-dev/python-sdk/releases
 - group: other
   href: https://artifacts.apis.io/vehicles-dev-api/capabilities/vehicles-dev-api-capability-edges.yml
   title: Vehicles.dev Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/vehicles-dev-api-capability-edges.yml
-- group: other
-  href: https://artifacts.apis.io/vehicles-dev-api/overlays/vehicles-dev-api-admin-api-overlay.yaml
-  title: ''
-  type: Overlay
-  url: overlays/vehicles-dev-api-admin-api-overlay.yaml
-- group: other
-  href: https://artifacts.apis.io/vehicles-dev-api/overlays/vehicles-dev-api-billing-api-overlay.yaml
-  title: ''
-  type: Overlay
-  url: overlays/vehicles-dev-api-billing-api-overlay.yaml
-- group: other
-  href: https://artifacts.apis.io/vehicles-dev-api/overlays/vehicles-dev-api-data-api-overlay.yaml
-  title: ''
-  type: Overlay
-  url: overlays/vehicles-dev-api-data-api-overlay.yaml
-- group: other
-  href: https://artifacts.apis.io/vehicles-dev-api/overlays/vehicles-dev-api-reports-api-overlay.yaml
-  title: ''
-  type: Overlay
-  url: overlays/vehicles-dev-api-reports-api-overlay.yaml
 - group: auth
   href: https://artifacts.apis.io/vehicles-dev-api/security/vehicles-dev-api-domain-security.yml
   title: ''
@@ -159,10 +204,6 @@ common:
   title: ''
   type: Login
   url: https://vehicles.dev/auth/sign-in
-- group: commercial
-  title: ''
-  type: UsageTerms
-  url: https://vehicles.dev/docs#support-terms
 - group: commercial
   href: https://artifacts.apis.io/vehicles-dev-api/plans/vehicles-dev-api-plans-pricing.yml
   title: ''
@@ -216,20 +257,43 @@ common:
 - group: build
   href: https://artifacts.apis.io/vehicles-dev-api/mcp/vehicles-dev-api-tool-crosswalk.yml
   title: ''
-  type: ToolCrosswalk
+  type: X-ToolCrosswalk
   url: mcp/vehicles-dev-api-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/vehicles-dev-api/skills/_index.yml
   title: ''
   type: AgentSkill
   url: skills/_index.yml
-- group: agent
-  href: https://artifacts.apis.io/vehicles-dev-api/llms/vehicles-dev-api-llms.txt
+- group: commercial
   title: ''
-  type: LLMsTxt
-  url: llms/vehicles-dev-api-llms.txt
+  type: TermsOfService
+  url: https://vehicles.dev/terms
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/vehicles-dev
+- group: build
+  title: TypeScript SDK
+  type: SDKs
+  url: https://github.com/vehicles-dev/typescript-sdk
+- group: build
+  title: Python SDK
+  type: SDKs
+  url: https://github.com/vehicles-dev/python-sdk
+- group: build
+  title: ''
+  type: CodeExamples
+  url: https://github.com/vehicles-dev/examples
+- group: docs
+  title: Vehicle history reports
+  type: Documentation
+  url: https://vehicles.dev/vehicle-history-report
+- group: docs
+  title: Listing alerts
+  type: Documentation
+  url: https://vehicles.dev/car-listing-alerts-api
 created: '2026-08-15'
-description: Automotive vehicle data platform offering a live REST API for VIN decoding, specifications, recalls, market valuation, depreciation, ownership costs, listings, price history, and photos, backed by federal sources (NHTSA vPIC, NHTSA recalls, EPA) and a continuously crawled US dealer-listings store. Ships an OpenAPI 3.1 contract and a local MCP server exposing all ten endpoints as read-only tools.
+description: Vehicles.dev is a US vehicle data API covering car listings, market values, price checks with price history, specifications, recalls, VIN decoding, depreciation and ownership costs. It also offers vehicle history reports and daily listing alerts. Data comes from a continuously crawled US listings store and from NHTSA and EPA sources. The REST API has a public OpenAPI contract, and the same data is available to AI agents through a hosted MCP server.
 finops:
 - has_sources: true
   method: derived
@@ -238,57 +302,62 @@ finops:
   service_category: ''
   slug: vehicles-dev-api-finops
   template: false
+jsonld:
+- class_count: 1
+  name: Vehicles Dev Api Context
+  property_count: 9
+  slug: vehicles-dev-api-context
 layout: provider
 mcp_servers:
-- description: Local (stdio) MCP server requiring an API key; 10 tools listed.
+- description: Remote MCP server at mcp.vehicles.dev requiring an API key; 16 tools listed.
   name: Vehicles.dev MCP Server
   slug: vehicles-dev
-modified: '2026-08-16'
+modified: '2026-12-25'
 name: Vehicles.dev
 nav: Providers
 network: true
-overview: 'Vehicles.dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Control API, Employment API, Operations API, and 3 more. Tagged areas include Automotive, Vehicle Data, VIN Decoding, Vehicle Valuation, and Market Value.
+overview: 'Vehicles.dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Vehicles API, Control API, Operations API, and 1 more. Tagged areas include Automotive, Vehicle Data, VIN Decoding, Vehicle Valuation, and Market Value.
 
 
-  The Vehicles.dev catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Vehicles.dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Vehicles.dev''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, signup flow, and 23 more developer resources.'
+  Vehicles.dev''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, support, and 38 more developer resources.'
 plans:
 - name: Vehicles.dev Plans Pricing
-  plan_count: 3
+  plan_count: 4
   slug: vehicles-dev-api-plans-pricing
 - name: Vehicles.dev Price Estimates
   plan_count: 0
   slug: vehicles-dev-api-price-estimates
 random_paper: 14
 rate_limits:
-- limit_count: 3
+- limit_count: 4
   name: Vehicles.dev Rate Limits
   slug: vehicles-dev-api-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 104
+  effective_rule_count: 99
   extends:
   - spectral:oas
   name: Vehicles.dev API Rules
-  rule_count: 63
+  rule_count: 58
   severity_counts:
-    error: 53
+    error: 47
     hint: 0
-    info: 3
-    warn: 7
+    info: 1
+    warn: 10
   slug: vehicles-dev-api-rules
 score:
-  band: developing
-  composite: 44.7
+  band: strong
+  composite: 57.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.69
+      contribution: 1.38
       facet: regulatory
       mean: 15.1
-      score: 10.5
+      score: 24.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -296,32 +365,33 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.13
+    base: 56.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.74
+    uncapped: 57.03
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 66.5
+    artifact_dirs: 35
+    catalog_earned: 72.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 48.5
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 12.3
   facets:
-    access_clarity: 51.1
-    contract_governance: 18.2
-    contract_quality: 51.2
-    developer_ergonomics: 55.2
-    discoverability: 61.7
-    operational_transparency: 28.6
+    access_clarity: 55.3
+    contract_governance: 22.0
+    contract_quality: 54.0
+    developer_ergonomics: 71.5
+    discoverability: 65.0
+    operational_transparency: 64.3
   previous_composite: 44.7
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 6
+      total: 3
     mcp: first-party
     skills: derived
   regulatory:
@@ -329,10 +399,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 24.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -346,16 +416,27 @@ security:
   name: Vehicles.dev Domain Security
   slug: vehicles-dev-api-domain-security
   summary_line: TLSv1.3 · HSTS
-skill_count: 4
+- kind: vulnerability-disclosure
+  name: Vehicles.dev Vulnerability Disclosure
+  slug: vehicles-dev-api-vulnerability-disclosure
+  summary_line: contact published
+skill_count: 5
 skills:
-- name: Check safety recalls and running costs
+- name: check-safety-and-running-costs
   slug: vehicles-dev-api-check-safety-and-running-costs
-- name: Identify and value a VIN
+  url: https://artifacts.apis.io/vehicles-dev-api/skills/vehicles-dev-api-check-safety-and-running-costs.md
+- name: identify-and-value-a-vin
   slug: vehicles-dev-api-identify-and-value-a-vin
-- name: Order a vehicle history report
+  url: https://artifacts.apis.io/vehicles-dev-api/skills/vehicles-dev-api-identify-and-value-a-vin.md
+- name: order-a-vehicle-history-report
   slug: vehicles-dev-api-order-a-vehicle-history-report
+  url: https://artifacts.apis.io/vehicles-dev-api/skills/vehicles-dev-api-order-a-vehicle-history-report.md
 - name: Search dealer listings and read price history
   slug: vehicles-dev-api-search-listings-and-price-history
+  url: https://artifacts.apis.io/vehicles-dev-api/skills/vehicles-dev-api-search-listings-and-price-history.md
+- name: search-listings-and-set-alerts
+  slug: vehicles-dev-api-search-listings-and-set-alerts
+  url: https://artifacts.apis.io/vehicles-dev-api/skills/vehicles-dev-api-search-listings-and-set-alerts.md
 slug: vehicles-dev-api
 tags:
 - Automotive
@@ -370,8 +451,6 @@ tags:
 - Vehicle Specifications
 - Depreciation
 - Ownership Costs
-- Job
-- Labor Market Data
 - REST
 - OpenAPI
 - Vehicle Safety
@@ -383,5 +462,7 @@ tags:
 - MCP
 - Agent Tools
 - Machine Learning
+- Price History
+- Vehicle History Reports
 website: https://vehicles.dev/
 ---

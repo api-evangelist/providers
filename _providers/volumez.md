@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.dev.volumez.com
@@ -438,7 +440,7 @@ score:
     catalog_gap: 68.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.0
   facets:
     access_clarity: 34.0
     contract_governance: 18.2
@@ -446,7 +448,7 @@ score:
     developer_ergonomics: 34.3
     discoverability: 66.1
     operational_transparency: 33.3
-  previous_composite: 43.6
+  previous_composite: 41.1
   provenance:
     conformance: derived
     contracts:
@@ -462,8 +464,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -482,14 +484,19 @@ skill_count: 5
 skills:
 - name: Attach a volume to a node
   slug: volumez-attach-a-volume-to-a-node
+  url: https://artifacts.apis.io/volumez/skills/volumez-attach-a-volume-to-a-node.md
 - name: Onboard a node and assign media
   slug: volumez-onboard-a-node-and-assign-media
+  url: https://artifacts.apis.io/volumez/skills/volumez-onboard-a-node-and-assign-media.md
 - name: Plan and price infrastructure before provisioning
   slug: volumez-plan-and-price-before-provisioning
+  url: https://artifacts.apis.io/volumez/skills/volumez-plan-and-price-before-provisioning.md
 - name: Provision a volume from a policy
   slug: volumez-provision-a-volume-from-a-policy
+  url: https://artifacts.apis.io/volumez/skills/volumez-provision-a-volume-from-a-policy.md
 - name: Snapshot and roll back a volume
   slug: volumez-snapshot-and-roll-back-a-volume
+  url: https://artifacts.apis.io/volumez/skills/volumez-snapshot-and-roll-back-a-volume.md
 slug: volumez
 tags:
 - Storage

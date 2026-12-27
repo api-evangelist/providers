@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 36.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -62,81 +64,287 @@ apis:
   baseurl_source: declared
   description: The attributions API from Kard — 1 operation(s) for attributions.
   name: Kard Attributions API
+  phrasing_intents:
+  - id: create-attribution-events
+    intent: Send rewards attribution events
+    question: How do I send the attribution events from enrolled users to Kard?
+  phrasing_ops: 1
   slug: kard-attributions-api
 - baseURL: https://rewards-api.getkard.com
   baseurl_source: declared
   description: The Files API from Kard — 2 operation(s) for files.
   name: Kard Files API
+  phrasing_intents:
+  - id: get-metadata
+    intent: List files for an issuer
+    question: Which files has an issuer received?
+  - id: list
+    intent: Get download links for eligibility or reconciliation files
+    question: Where do I find download URLs for my users' eligibility files?
+  phrasing_ops: 2
   slug: kard-files-api
 - baseURL: https://rewards-api.getkard.com
   baseurl_source: declared
   description: The notifications > Notifications API from Kard — 2 operation(s) for notifications > notifications.
   name: Kard notifications > Notifications API
+  phrasing_intents:
+  - id: list
+    intent: List previously dispatched notifications
+    question: Which notifications has Kard dispatched to my issuer?
+  - id: replay
+    intent: Re-deliver a dispatched notification
+    question: How do I resend a notification that failed to deliver?
+  phrasing_ops: 2
   slug: kard-notifications-notifications-api
 - baseURL: https://rewards-api.getkard.com
   baseurl_source: declared
   description: The notifications > Subscriptions API from Kard — 2 operation(s) for notifications > subscriptions.
   name: Kard notifications > Subscriptions API
+  phrasing_intents:
+  - id: get
+    intent: List an issuer's notification subscriptions
+    question: Which notification events is my issuer subscribed to?
+  - id: create
+    intent: Subscribe an issuer to notification events
+    question: How do I get my issuer notified when certain events happen?
+  - id: update
+    intent: Update an issuer's notification subscription
+    question: Can I change the endpoint or events of an existing subscription?
+  phrasing_ops: 3
   slug: kard-notifications-subscriptions-api
 - baseURL: https://rewards-api.getkard.com
   baseurl_source: declared
   description: The Organizations API from Kard — 1 operation(s) for organizations.
   name: Kard Organizations API
+  phrasing_intents:
+  - id: get
+    intent: Get the authenticated issuer's organization
+    question: What are the details of the organization I'm authenticated as?
+  phrasing_ops: 1
   slug: kard-organizations-api
 - baseURL: https://rewards-api.getkard.com
   baseurl_source: declared
   description: The Organizations > Children API from Kard — 2 operation(s) for organizations > children.
   name: Kard Organizations > Children API
+  phrasing_intents:
+  - id: list
+    intent: List child organizations
+    question: Which child organizations belong to my issuer?
+  - id: create
+    intent: Create a child organization
+    question: How do I create a child organization by cloning my issuer?
+  - id: get
+    intent: Get a child organization
+    question: What details are stored for one child organization?
+  - id: update
+    intent: Rename a child organization
+    question: Can I change the name of a child organization?
+  - id: delete
+    intent: Delete a child organization
+    question: How do I delete a child organization?
+  phrasing_ops: 5
   slug: kard-organizations-children-api
 - baseURL: https://rewards-api.getkard.com
   baseurl_source: declared
   description: The Organizations > ContentStrategies API from Kard — 2 operation(s) for organizations > contentstrategies.
   name: Kard Organizations > ContentStrategies API
+  phrasing_intents:
+  - id: create
+    intent: Create a content strategy
+    question: How do I add a new content strategy to my organization?
+  - id: list
+    intent: List content strategies
+    question: Which content strategies does my organization have?
+  - id: get
+    intent: Get a content strategy
+    question: What are the details of one content strategy?
+  - id: update
+    intent: Replace a content strategy
+    question: How do I overwrite a content strategy's fields?
+  - id: delete
+    intent: Delete a content strategy
+    question: How do I delete a content strategy?
+  phrasing_ops: 5
   slug: kard-organizations-contentstrategies-api
 - baseURL: https://rewards-api.getkard.com
   baseurl_source: declared
   description: The Organizations > Placements API from Kard — 2 operation(s) for organizations > placements.
   name: Kard Organizations > Placements API
+  phrasing_intents:
+  - id: create
+    intent: Create a placement
+    question: How do I create a standard placement with a name and slot count?
+  - id: list
+    intent: List an organization's placements
+    question: Which placements does my organization have?
+  - id: get
+    intent: Get a placement
+    question: What type and slots does a specific placement have?
+  - id: update
+    intent: Replace a placement
+    question: How do I change the type of an existing placement?
+  - id: delete
+    intent: Delete a placement
+    question: How do I remove a placement from my organization?
+  phrasing_ops: 5
   slug: kard-organizations-placements-api
 - baseURL: https://rewards-api.getkard.com
   baseurl_source: declared
   description: The Ping API from Kard — 1 operation(s) for ping.
   name: Kard Ping API
+  phrasing_intents:
+  - id: ping
+    intent: Check service connectivity
+    question: Is the service up and reachable?
+  phrasing_ops: 1
   slug: kard-ping-api
 - baseURL: https://rewards-api.getkard.com
   baseurl_source: declared
   description: The rewards API from Kard — 9 operation(s) for rewards.
   name: Kard Rewards API
+  phrasing_intents:
+  - id: get-merchants-by-user
+    intent: List national merchants a user is eligible for
+    question: Which national merchants does a particular user have eligible offers at?
+  - id: get-merchant-by-id
+    intent: Get a national merchant's details
+    question: What are the details of one national merchant?
+  - id: get-merchants
+    intent: List all national and local merchants (legacy)
+    question: Is there a legacy endpoint that returns every national and local merchant regardless of eligibility?
+  - id: get-offers-by-user
+    intent: List national offers a user is eligible for
+    question: Which national offers is a specific user eligible for?
+  - id: get-offers
+    intent: List all national and local offers (legacy)
+    question: Is there a legacy endpoint that returns every national and local offer regardless of eligibility?
+  - id: get-locations-by-user
+    intent: List offer-eligible merchant locations for a user
+    question: Which store locations does a user have eligible in-store rewards offers at?
+  - id: get-location-by-id
+    intent: Get a store location's details
+    question: What are the details of one store location?
+  - id: get-locations-by-merchant-id
+    intent: List all locations for a merchant
+    question: Which store locations are associated with a given merchant?
+  phrasing_ops: 9
   slug: kard-rewards-api
 - baseURL: https://rewards-api.getkard.com
   baseurl_source: declared
   description: The transactions API from Kard — 7 operation(s) for transactions.
   name: Kard Transactions API
+  phrasing_intents:
+  - id: create
+    intent: Submit incoming transactions for a rewards program
+    question: How do I send my enrolled users' transactions into Kard for matching?
+  - id: create-bulk-transactions-upload-url
+    intent: Get presigned URLs for bulk transaction uploads
+    question: How do I upload a large file of transaction history to Kard?
+  - id: create-audits
+    intent: Request a transaction audit
+    question: How do I open a system audit on a missing cashback claim?
+  - id: get-earned-rewards
+    intent: Get a user's earned rewards transactions
+    question: How much cashback has a user earned in the last year?
+  - id: create-incoming-transaction
+    intent: Submit an incoming transaction
+    question: How do I send an incoming transaction into Kard for matching?
+  - id: create-audit
+    intent: Request an audit of a transaction
+    question: How do I report a transaction with the wrong cashback amount?
+  - id: get-audit-by-id
+    intent: Check a transaction audit's status
+    question: Has my transaction audit been resolved yet?
+  phrasing_ops: 7
   slug: kard-transactions-api
 - baseURL: https://rewards-api.getkard.com
   baseurl_source: declared
   description: The users API from Kard — 5 operation(s) for users.
   name: Kard Users API
+  phrasing_intents:
+  - id: create
+    intent: Enroll a user into the rewards program (v2)
+    question: How do I enroll a new user into my rewards program through the v2 API?
+  - id: update
+    intent: Update a user's rewards profile (v2)
+    question: Can I change an existing user's details in the v2 API?
+  - id: delete
+    intent: Delete a user from the rewards program (v2)
+    question: How do I remove a user from the rewards program through the v2 API?
+  - id: get
+    intent: Get a user's rewards profile (v2)
+    question: Can I look up a user's profile by their ID in the v2 API?
+  - id: create-user
+    intent: Enroll a user into the rewards program (legacy)
+    question: How do I enroll a new user into the rewards program through the legacy endpoint?
+  - id: create-user-card
+    intent: Add a card to an enrolled user
+    question: How do I give a rewards card to a user who is already enrolled?
+  - id: update-user
+    intent: Update a linked cardholder's details
+    question: How do I change a cardholder's phone number when they move?
+  - id: delete-user-by-id
+    intent: Delete a user from the rewards program (legacy)
+    question: How do I remove a user from the rewards program through the legacy endpoint?
+  phrasing_ops: 8
   slug: kard-users-api
 - baseURL: https://rewards-api.getkard.com
   baseurl_source: declared
   description: The users > attributions API from Kard — 4 operation(s) for users > attributions.
   name: Kard users > attributions API
+  phrasing_intents:
+  - id: create
+    intent: Send attribution events for a user
+    question: How do I record a user's attribution events for an offer?
+  - id: activate
+    intent: Record a user activating an offer
+    question: How do I record that a user clicked on an offer?
+  - id: boost
+    intent: Record a user boosting an offer
+    question: How do I record that a user boosted an offer?
+  - id: activate-placement-slot
+    intent: Activate a batch-activation placement slot
+    question: How do I record a user activating a batch-activation slot?
+  phrasing_ops: 4
   slug: kard-users-attributions-api
 - baseURL: https://rewards-api.getkard.com
   baseurl_source: declared
   description: The users > Rewards API from Kard — 2 operation(s) for users > rewards.
   name: Kard users > Rewards API
+  phrasing_intents:
+  - id: offers
+    intent: List national offers a user is eligible for
+    question: Which national brand offers is a user eligible for?
+  - id: locations
+    intent: List locations with offers for a user
+    question: Where can a user redeem offers in-store?
+  phrasing_ops: 2
   slug: kard-users-rewards-api
 - baseURL: https://rewards-api.getkard.com
   baseurl_source: declared
   description: The users > uploads API from Kard — 3 operation(s) for users > uploads.
   name: Kard users > uploads API
+  phrasing_intents:
+  - id: create
+    intent: Create a historical transaction upload
+    question: How do I start a bulk upload of a user's historical transactions?
+  - id: create-part
+    intent: Add parts to a transaction upload
+    question: How do I add historical transactions to an upload I already started?
+  - id: update
+    intent: Complete or update a transaction upload
+    question: How do I mark a transaction upload as complete?
+  phrasing_ops: 3
   slug: kard-users-uploads-api
 - baseURL: https://rewards-api.getkard.com
   baseurl_source: declared
   description: The users > WebView API from Kard — 1 operation(s) for users > webview.
   name: Kard users > WebView API
+  phrasing_intents:
+  - id: get-web-view-token
+    intent: Get a WebView token for a user
+    question: How do I get a web view token for a user?
+  phrasing_ops: 1
   slug: kard-users-webview-api
 - baseURL: https://rewards-api.getkard.com
   baseurl_source: declared
@@ -434,7 +642,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.8
+  delta: 0.0
   facets:
     access_clarity: 23.4
     contract_governance: 18.2
@@ -442,7 +650,7 @@ score:
     developer_ergonomics: 69.2
     discoverability: 71.7
     operational_transparency: 47.6
-  previous_composite: 52.9
+  previous_composite: 50.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -459,8 +667,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 33.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -483,12 +691,16 @@ skill_count: 4
 skills:
 - name: Embed the Kard WebView
   slug: kard-embed-webview
+  url: https://artifacts.apis.io/kard/skills/kard-embed-webview.md
 - name: Enroll a user and fetch their live offers
   slug: kard-enroll-user-and-fetch-offers
+  url: https://artifacts.apis.io/kard/skills/kard-enroll-user-and-fetch-offers.md
 - name: Submit transactions for reward matching
   slug: kard-submit-transactions
+  url: https://artifacts.apis.io/kard/skills/kard-submit-transactions.md
 - name: Subscribe to reward notifications
   slug: kard-subscribe-webhooks
+  url: https://artifacts.apis.io/kard/skills/kard-subscribe-webhooks.md
 slug: kard
 tags:
 - Company

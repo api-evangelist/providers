@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,58 +51,156 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 52.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.askmiso.com
   baseurl_source: declared
   description: 'Miso''s new Ask API is the next generation of question answering APIs. It is designed to provide accurate and concise answers to your questions based on your existing product documents. Ask API offers '
   name: miso.ai Ask APIs API
+  phrasing_intents:
+  - id: questions_v1_ask_questions_post
+    intent: Ask a question and get a question ID
+    question: How do I submit a question to Miso Ask and get a question ID back?
+  - id: questions_answer_v1_ask_questions__question_id__answer_get
+    intent: Get the answer to a submitted question
+    question: Has my submitted question been answered yet?
+  phrasing_ops: 2
   slug: misoai-ask-apis-api
 - baseURL: https://api.askmiso.com
   baseurl_source: declared
   description: The Bulk API provides an efficient interface for making multiple Search / Recommendations / Q&A requests in one API call. These requests will be executed concurrently at the Miso side, and returned at
   name: miso.ai Bulk API
+  phrasing_intents:
+  - id: bulk_v1_bulk_post
+    intent: Send a batch of requests
+    question: How do I send many requests in one call?
+  phrasing_ops: 1
   slug: misoai-bulk-api-api
 - baseURL: https://api.askmiso.com
   baseurl_source: declared
   description: 'Miso''s experiment APIs let you do the A/B testing of your current result with Miso. ### Start an experiment in Dojo. Login to the [dojo](https://dojo.askmiso.com) platform. Create an experiment event '
   name: miso.ai Experiment APIs API
+  phrasing_intents:
+  - id: send_experiment_event_v1_experiments__experiment_id_or_slug__events_post
+    intent: Record a user's interaction with an experiment
+    question: How do I record a user's click or view in an experiment?
+  phrasing_ops: 1
   slug: misoai-experiment-apis-api
 - baseURL: https://api.askmiso.com
   baseurl_source: declared
   description: 'Miso’s Interaction APIs let you manage your Interaction records stored with Miso. ### Interaction records Your Interaction records tell Miso about user interactions with products and content on your s'
   name: miso.ai Interaction APIs API
+  phrasing_intents:
+  - id: interaction_upload_api_v1_interactions_post
+    intent: Upload user interaction data
+    question: How do I send user interactions so Miso can train its engines?
+  - id: interaction_delete_api_v1_interactions_delete
+    intent: Delete user interaction data
+    question: How do I erase a user's interactions from Miso?
+  phrasing_ops: 2
   slug: misoai-interaction-apis-api
 - baseURL: https://api.askmiso.com
   baseurl_source: declared
   description: 'Miso''s Product / Content APIs let you upload, read, and delete Product / Content records that represent your site''s catalog. ### Product / Content records Miso analyzes your Product / Content records '
   name: miso.ai Product / Content APIs API
+  phrasing_intents:
+  - id: content_write_api_v1_products_post
+    intent: Upload or replace product records
+    question: How do I bulk insert or replace product records?
+  - id: content_read_api_v1_products__product_id__get
+    intent: Get a product's details
+    question: What title and price does a product have?
+  - id: content_delete_api_v1_products__product_id__delete
+    intent: Delete one product
+    question: Can I delete a single product by its product_id?
+  - id: content_read_ids_api_v1_products__ids_get
+    intent: List all product IDs
+    question: Which product IDs are in the system?
+  - id: content_bulk_delete_api_v1_products__delete_post
+    intent: Delete many products at once
+    question: Can I delete several products in one request?
+  phrasing_ops: 5
   slug: misoai-product-content-apis-api
 - baseURL: https://api.askmiso.com
   baseurl_source: declared
   description: APIs for recommending related products based on a given product.
   name: miso.ai Product Recommendations API
+  phrasing_intents:
+  - id: product_to_products_v1_recommendation_product_to_products_post
+    intent: Recommend products similar to an anchor product
+    question: How do I show related products on a product detail page?
+  phrasing_ops: 1
   slug: misoai-product-recommendations-api
 - baseURL: https://api.askmiso.com
   baseurl_source: declared
   description: The Q&A APIs API from miso.ai — 3 operation(s) for q&a apis.
   name: miso.ai Q&A APIs API
+  phrasing_intents:
+  - id: question_and_answer_v1_qa_question_answering_post
+    intent: Answer a user's question from product HTML
+    question: How does Miso find the answer to a user's question in product pages?
+  - id: post_questions_v1_qa_questions_post
+    intent: Replace the question bank
+    question: How do I upload a new set of questions for autocomplete?
+  - id: post_autocomplete_v1_qa_question_autocomplete_post
+    intent: Suggest questions while typing
+    question: How do I suggest questions as a user types?
+  phrasing_ops: 3
   slug: misoai-q-a-apis-api
 - baseURL: https://api.askmiso.com
   baseurl_source: declared
   description: The Search APIs API from miso.ai — 3 operation(s) for search apis.
   name: miso.ai Search APIs API
+  phrasing_intents:
+  - id: search_v1_search_search_post
+    intent: Search products with typo correction and personalization
+    question: How do I search my product catalog with typo correction and personalization?
+  - id: autocomplete_v1_search_autocomplete_post
+    intent: Get search autocompletions
+    question: How do I build a typeahead search bar with Miso?
+  - id: mget_v1_search_mget_post
+    intent: Fetch products by product ID
+    question: How do I fetch several products by their product IDs in one call?
+  phrasing_ops: 3
   slug: misoai-search-apis-api
 - baseURL: https://api.askmiso.com
   baseurl_source: declared
   description: 'Miso’s User APIs let you upload, read, and delete User records that tell Miso about your site’s unique users and visitors. ### User records User records specify relatively static attributes for a give'
   name: miso.ai User APIs API
+  phrasing_intents:
+  - id: user_write_api_v1_users_post
+    intent: Upload a batch of user records
+    question: How do I bulk insert new users into the dataset?
+  - id: user_read_api_v1_users__user_id__get
+    intent: Get a user's profile
+    question: What age and city does a given user have?
+  - id: user_delete_api_v1_users__user_id__delete
+    intent: Delete a single user
+    question: How do I remove one user from the dataset?
+  - id: user_bulk_delete_api_v1_users__delete_post
+    intent: Delete many users at once
+    question: Can I delete a list of users in one request?
+  phrasing_ops: 4
   slug: misoai-user-apis-api
 - baseURL: https://api.askmiso.com
   baseurl_source: declared
   description: APIs for recommending products and content to users based on their interests.
   name: miso.ai User Recommendations API
+  phrasing_intents:
+  - id: user_to_products_v1_recommendation_user_to_products_post
+    intent: Recommend products likely to convert a user
+    question: Which products are most likely to convert a given user?
+  - id: user_to_categories_v1_recommendation_user_to_categories_post
+    intent: Recommend product categories and their products
+    question: What product categories are most likely to convert a user?
+  - id: user_to_attributes_v1_recommendation_user_to_attributes_post
+    intent: Recommend values of a product attribute
+    question: Which brand values are most likely to convert a user?
+  - id: trending_items_v1_recommendation_user_to_trending_post
+    intent: Recommend trending products a user might like
+    question: What products are trending and likely to interest a user?
+  phrasing_ops: 4
   slug: misoai-user-recommendations-api
 artifact_total: 29
 collections:
@@ -381,7 +481,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 59.6
     contract_governance: 18.2
@@ -389,7 +489,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 75.0
     operational_transparency: 4.8
-  previous_composite: 50.5
+  previous_composite: 50.8
   provenance:
     conformance: derived
     contracts:
@@ -405,8 +505,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -425,12 +525,16 @@ skill_count: 4
 skills:
 - name: Answer questions from your content (Ask)
   slug: misoai-ask-answers
+  url: https://artifacts.apis.io/misoai/skills/misoai-ask-answers.md
 - name: Ingest your catalog, users, and interactions
   slug: misoai-ingest-catalog
+  url: https://artifacts.apis.io/misoai/skills/misoai-ingest-catalog.md
 - name: Add personalized search and autocomplete
   slug: misoai-personalized-search
+  url: https://artifacts.apis.io/misoai/skills/misoai-personalized-search.md
 - name: Serve personalized recommendations
   slug: misoai-recommendations
+  url: https://artifacts.apis.io/misoai/skills/misoai-recommendations.md
 slug: misoai
 tags:
 - Company

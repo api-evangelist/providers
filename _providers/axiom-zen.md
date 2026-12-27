@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: ZenHub API provides endpoints for managing issues, pipelines, and analytics within GitHub repositories.
@@ -184,6 +186,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/axiom-zen-data-license.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.zenhub.com/
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -221,7 +227,7 @@ overview: 'ZenHub is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The ZenHub catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  ZenHub''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 20 more developer resources.'
+  ZenHub''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 21 more developer resources.'
 plans:
 - name: ZenHub Plans Pricing
   plan_count: 3
@@ -236,18 +242,18 @@ rate_limits:
   slug: axiom-zen-rate-limits
 score:
   band: developing
-  composite: 47.4
+  composite: 47.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.34
+      contribution: 0.16
       facet: regulatory
       mean: 15.1
-      score: 17.4
+      score: 16.2
       weight: 0.15
     base: 47.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.39
+    uncapped: 47.21
   coverage:
     artifact_dirs: 25
     catalog_earned: 55.0
@@ -255,7 +261,7 @@ score:
     catalog_gap: 60.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: -0.2
   facets:
     access_clarity: 70.2
     contract_governance: 0.0
@@ -263,7 +269,7 @@ score:
     developer_ergonomics: 46.5
     discoverability: 68.3
     operational_transparency: 54.8
-  previous_composite: 46.8
+  previous_composite: 47.4
   provenance:
     mcp: first-party
   regulatory:
@@ -271,9 +277,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 16.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -296,5 +302,9 @@ tags:
 - GitHub Integration
 - AI Automation
 - Enterprise
+- Agile
+- AI
+- On-Premise
+- Slack Integration
 website: https://www.zenhub.com
 ---

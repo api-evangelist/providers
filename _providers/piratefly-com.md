@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 12.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -291,8 +293,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -312,12 +314,16 @@ skill_count: 4
 skills:
 - name: cheapest-months
   slug: piratefly-com-cheapest-months
+  url: https://artifacts.apis.io/piratefly-com/skills/piratefly-com-cheapest-months.md
 - name: flight-price-verdict
   slug: piratefly-com-flight-price-verdict
+  url: https://artifacts.apis.io/piratefly-com/skills/piratefly-com-flight-price-verdict.md
 - name: watched-routes
   slug: piratefly-com-watched-routes
+  url: https://artifacts.apis.io/piratefly-com/skills/piratefly-com-watched-routes.md
 - name: when-to-book
   slug: piratefly-com-when-to-book
+  url: https://artifacts.apis.io/piratefly-com/skills/piratefly-com-when-to-book.md
 slug: piratefly-com
 tags:
 - Travel

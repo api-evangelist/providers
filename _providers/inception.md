@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 34.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -63,27 +65,61 @@ apis:
   baseurl_source: declared
   description: Code edit completion endpoints.
   name: Inception Edit API
+  phrasing_intents:
+  - id: createEditCompletion
+    intent: Edit a code region with a model
+    question: How do I get a model to fix a broken code region?
+  phrasing_ops: 1
   slug: inception-edit-api
 - baseURL: https://api.inceptionlabs.ai
   baseurl_source: declared
   description: Fill-in-the-middle code completion endpoints.
   name: Inception FIM API
+  phrasing_intents:
+  - id: createFimCompletion
+    intent: Complete a code prefix with a suffix
+    question: How do I get an IDE-style inline code completion for a prefix?
+  phrasing_ops: 1
   slug: inception-fim-api
 - baseURL: https://api.inceptionlabs.ai
   baseurl_source: declared
   conformant_ops: 4
   description: List available models.
   name: Inception Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List all available models
+    question: Which models can I call through the Inception API?
+  - id: listChatModels
+    intent: List models for chat completions
+    question: Which models support chat completions?
+  - id: listFIMModels
+    intent: List models for fill-in-the-middle
+    question: Which models support fill-in-the-middle completions?
+  - id: listEditModels
+    intent: List models for edit completions
+    question: Which models support edit completions?
+  phrasing_ops: 4
   slug: inception-models-api
 - baseURL: https://api.inceptionlabs.ai
   baseurl_source: declared
   description: Structured decisions with Mercury Decide.
   name: Inception Decisions API
+  phrasing_intents:
+  - id: createDecision
+    intent: Evaluate questions against shared state
+    question: How do I get answers to a set of questions over a shared state?
+  phrasing_ops: 1
   slug: inception-decisions-api
 - baseURL: https://api.inceptionlabs.ai
   baseurl_source: declared
   description: Chat completion endpoints (OpenAI-compatible).
   name: Inception Chat Completions API
+  phrasing_intents:
+  - id: createChatCompletion
+    intent: Generate a chat completion from messages
+    question: How do I get a model to reply to a sequence of chat messages?
+  phrasing_ops: 1
   slug: inception-chat-completions-api
 arazzos:
 - description: List the available Mercury chat models, then send a chat completion.
@@ -424,14 +460,14 @@ rules:
   slug: inception-rules
 score:
   band: strong
-  composite: 64.9
+  composite: 65.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.74
+      contribution: 0.81
       facet: regulatory
       mean: 17.9
-      score: 22.8
+      score: 23.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -441,7 +477,7 @@ score:
       weight: 0.1
     base: 64.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.88
+    uncapped: 64.95
   coverage:
     artifact_dirs: 47
     catalog_earned: 89.8
@@ -449,7 +485,7 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.1
   facets:
     access_clarity: 77.7
     contract_governance: 22.0
@@ -457,7 +493,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 78.6
     operational_transparency: 47.6
-  previous_composite: 64.2
+  previous_composite: 64.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -473,9 +509,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 23.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -494,10 +530,13 @@ skill_count: 3
 skills:
 - name: generate-a-chat-completion-with-mercury-2
   slug: inception-chat-completion
+  url: https://artifacts.apis.io/inception/skills/inception-chat-completion.md
 - name: inline-code-autocomplete-and-next-edit-with-mercury-edit-2
   slug: inception-code-autocomplete
+  url: https://artifacts.apis.io/inception/skills/inception-code-autocomplete.md
 - name: run-a-tool-calling-agent-turn-with-mercury-2
   slug: inception-tool-calling-agent
+  url: https://artifacts.apis.io/inception/skills/inception-tool-calling-agent.md
 slug: inception
 tags:
 - Company

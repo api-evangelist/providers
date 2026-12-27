@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Hearth provides a business‑management platform for residential home‑improvement contractors. Public documentation is available but no machine‑readable contract was found.
@@ -175,18 +177,18 @@ overview: 'Hearth is listed with 1 API on the [APIs.io](https://apis.io/) networ
 random_paper: 36
 score:
   band: emerging
-  composite: 25.2
+  composite: 25.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.08
+      contribution: 0.0
       facet: regulatory
       mean: 19.5
-      score: 19.0
+      score: 19.5
       weight: 0.15
     base: 25.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.25
+    uncapped: 25.32
   coverage:
     artifact_dirs: 21
     catalog_earned: 32.0
@@ -202,7 +204,7 @@ score:
     developer_ergonomics: 27.9
     discoverability: 64.3
     operational_transparency: 23.8
-  previous_composite: 25.1
+  previous_composite: 25.2
   provenance:
     mcp: unknown
   regulatory:
@@ -210,9 +212,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 19.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 19.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

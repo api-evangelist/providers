@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.starkbank.com
@@ -1017,7 +1019,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.0
   facets:
     access_clarity: 53.2
     contract_governance: 31.8
@@ -1032,7 +1034,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 54.7
+  previous_composite: 52.2
   provenance:
     conformance: first-party
     contracts:
@@ -1048,8 +1050,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 14.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1072,12 +1074,16 @@ skill_count: 4
 skills:
 - name: Subscribe to and process Stark Bank webhook events
   slug: stark-bank-handle-webhooks
+  url: https://artifacts.apis.io/stark-bank/skills/stark-bank-handle-webhooks.md
 - name: Pay a Pix BR Code or Boleto with Stark Bank
   slug: stark-bank-pay-brcode-boleto
+  url: https://artifacts.apis.io/stark-bank/skills/stark-bank-pay-brcode-boleto.md
 - name: Receive a Pix payment with a Stark Bank Invoice
   slug: stark-bank-receive-pix-invoice
+  url: https://artifacts.apis.io/stark-bank/skills/stark-bank-receive-pix-invoice.md
 - name: Send money with a Stark Bank Transfer
   slug: stark-bank-send-transfer
+  url: https://artifacts.apis.io/stark-bank/skills/stark-bank-send-transfer.md
 slug: stark-bank
 tags:
 - Company

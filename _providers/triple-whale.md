@@ -44,16 +44,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.5
-  scored_at: '2026-12-20'
+  score: 57.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -512,7 +514,7 @@ score:
     catalog_gap: 33.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 0.0
   facets:
     access_clarity: 78.7
     contract_governance: 14.4
@@ -520,7 +522,7 @@ score:
     developer_ergonomics: 75.0
     discoverability: 75.0
     operational_transparency: 61.9
-  previous_composite: 69.7
+  previous_composite: 67.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -541,8 +543,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -565,10 +567,13 @@ skill_count: 3
 skills:
 - name: Ingest orders from a custom sales platform into Triple Whale
   slug: triple-whale-ingest-custom-sales-platform
+  url: https://artifacts.apis.io/triple-whale/skills/triple-whale-ingest-custom-sales-platform.md
 - name: Send offline pixel events and handle PII deletion requests
   slug: triple-whale-offline-events-and-compliance
+  url: https://artifacts.apis.io/triple-whale/skills/triple-whale-offline-events-and-compliance.md
 - name: Query Triple Whale analytics with SQL, Moby or the Summary Page
   slug: triple-whale-query-analytics
+  url: https://artifacts.apis.io/triple-whale/skills/triple-whale-query-analytics.md
 slug: triple-whale
 tags:
 - E-Commerce

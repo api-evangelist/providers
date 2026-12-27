@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 48.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -65,16 +67,52 @@ apis:
   baseurl_source: declared
   description: The Meetings API from Samu — 4 operation(s) for meetings.
   name: Samu Meetings API
+  phrasing_intents:
+  - id: postApiMeeting
+    intent: Create a meeting from a call
+    question: How do I create a meeting from a call I already had?
+  - id: putApiMeetingById
+    intent: Update a meeting
+    question: Can I change the date or host of an existing meeting?
+  - id: getApiMeetingById
+    intent: Get a meeting
+    question: What are the details of one meeting?
+  - id: getApiMeetingByIdTranscription
+    intent: Get a meeting's transcription
+    question: Can I read the transcription of a meeting?
+  - id: getApiMeetings
+    intent: List meetings in a date range
+    question: Which meetings happened between two dates?
+  phrasing_ops: 5
   slug: samu-meetings-api
 - baseURL: https://api.samu.ai
   baseurl_source: declared
   description: Conversaciones (threads/messages/interactions) de WhatsApp y otros providers
   name: Samu Threads API
+  phrasing_intents:
+  - id: getApiChatThreads
+    intent: List chat threads
+    question: Which chat threads have I been in?
+  - id: getApiChatThreadsByThreadId
+    intent: Get a chat thread
+    question: What are the details of one chat thread?
+  - id: getApiChatThreadsByThreadIdMessages
+    intent: List messages in a thread
+    question: What messages are in a chat thread?
+  - id: getApiChatThreadsByThreadIdInteractions
+    intent: List daily interactions of a thread
+    question: What daily summaries and extractors exist for a thread?
+  phrasing_ops: 4
   slug: samu-threads-api
 - baseURL: https://api.samu.ai
   baseurl_source: declared
   description: The Usuarios API from Samu — 1 operation(s) for usuarios.
   name: Samu Usuarios API
+  phrasing_intents:
+  - id: getApiUsers
+    intent: List users for my account
+    question: Who are the users on my Samu account?
+  phrasing_ops: 1
   slug: samu-usuarios-api
 artifact_total: 18
 collections:
@@ -346,8 +384,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -370,10 +408,13 @@ skill_count: 3
 skills:
 - name: Export a date range of Samu meetings
   slug: samu-export-meetings
+  url: https://artifacts.apis.io/samu/skills/samu-export-meetings.md
 - name: Ingest an externally recorded call into Samu
   slug: samu-ingest-external-call
+  url: https://artifacts.apis.io/samu/skills/samu-ingest-external-call.md
 - name: Read Samu WhatsApp and chat conversation threads
   slug: samu-read-chat-threads
+  url: https://artifacts.apis.io/samu/skills/samu-read-chat-threads.md
 slug: samu
 tags:
 - Company

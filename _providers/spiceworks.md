@@ -18,7 +18,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-12-20'
+  score: 26.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -81,7 +83,7 @@ apis:
   description: User management operations for accessing Spiceworks user and technician profiles
   name: Spiceworks Users API
   slug: spiceworks-users-api
-artifact_total: 28
+artifact_total: 37
 collections:
 - collection_type: postman
   name: Spiceworks Cloud Apps Comments API
@@ -111,6 +113,63 @@ collections:
   name: Spiceworks Cloud Apps Comments Users API
   slug: open-spiceworks-users-api
 common:
+- group: design
+  href: https://artifacts.apis.io/spiceworks/rules/spiceworks-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/spiceworks-rules.yml
+- group: design
+  href: https://artifacts.apis.io/spiceworks/rules/spiceworks-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/spiceworks-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/spiceworks/json-ld/spiceworks-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/spiceworks-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/spiceworks/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/spiceworks/data-model/spiceworks-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/spiceworks-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/spiceworks/errors/spiceworks-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/spiceworks-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/spiceworks/conformance/spiceworks-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/spiceworks-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/spiceworks/hosts/spiceworks-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/spiceworks-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/spiceworks/vendors/spiceworks-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/spiceworks-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.spiceworks.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://community.spiceworks.com/t/security/3074
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://community.spiceworks.com/t/changelog/2096
 - group: commercial
   href: https://artifacts.apis.io/spiceworks/plans/spiceworks-plans-pricing.yml
   title: ''
@@ -129,7 +188,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/spiceworks/capabilities/spiceworks-capability-edges.yml
   title: Spiceworks Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/spiceworks-capability-edges.yml
 - group: build
   title: ''
@@ -159,6 +218,10 @@ common:
   title: Spiceworks Community Website
   type: Website
   url: https://community.spiceworks.com/
+- group: company
+  title: Spiceworks Website
+  type: Website
+  url: https://www.spiceworks.com/
 - group: start
   title: Sign Up
   type: Signup
@@ -231,7 +294,7 @@ common:
   type: Vocabulary
   url: vocabulary/spiceworks-vocabulary.yml
 created: '2024-01-01'
-description: Spiceworks is an online community and marketplace where IT professionals can find advice, manage their networks, and discover and purchase IT products and services. The Spiceworks Cloud Apps API enables developers to build integrated applications within the Spiceworks platform, accessing Help Desk ticketing, device inventory, and user management data through a JavaScript SDK with OAuth-based authentication.
+description: Spiceworks is a global technology marketplace and community founded in 2006 that connects IT professionals with tech vendors. It offers free IT management tools, a vibrant community forum, research reports, and a marketplace where buyers and sellers meet. Through its platform, millions of IT pros manage networks, discover solutions, and engage with brands, while vendors reach targeted audiences via advertising and AI‑driven insights. The company provides cloud‑based help desk, remote support, inventory, and other tools, all accessible via a JavaScript SDK with OAuth authentication.rchase IT products and services. The Spiceworks Cloud Apps API enables developers to build integrated applications within the Spiceworks platform, accessing Help Desk ticketing, device inventory, and user management data through a JavaScript SDK with OAuth-based authentication.
 examples:
 - key_count: 2
   name: Spiceworks Get Device Example
@@ -249,12 +312,36 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/spiceworks.png
 json_schemas:
+- name: CommentCreate
+  property_count: 2
+  slug: spiceworks-comment-create
+- name: Comment
+  property_count: 5
+  slug: spiceworks-comment
+- name: DeviceDetail
+  property_count: 16
+  slug: spiceworks-device-detail
 - name: Spiceworks Inventory Device
   property_count: 16
   slug: spiceworks-device
+- name: PaginationMeta
+  property_count: 4
+  slug: spiceworks-pagination-meta
+- name: TicketCreate
+  property_count: 5
+  slug: spiceworks-ticket-create
+- name: TicketDetail
+  property_count: 12
+  slug: spiceworks-ticket-detail
 - name: Spiceworks Help Desk Ticket
   property_count: 12
   slug: spiceworks-ticket
+- name: TicketUpdate
+  property_count: 5
+  slug: spiceworks-ticket-update
+- name: User
+  property_count: 8
+  slug: spiceworks-user
 json_structures:
 - name: Spiceworks Ticket Structure
   property_count: 0
@@ -269,13 +356,13 @@ modified: '2026-05-19'
 name: Spiceworks
 nav: Providers
 network: true
-overview: 'Spiceworks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Comments API, Devices API, Tickets API, and 1 more. Tagged areas include Community, Enterprise IT, and IT Management.
+overview: 'Spiceworks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Comments API, Devices API, Tickets API, and 1 more. Tagged areas include Community, Enterprise IT, IT Management, IT, and Technology Professionals.
 
 
   The Spiceworks catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Spiceworks'' developer surface includes authentication, signup flow, developer portal, documentation, support, engineering blog, YouTube channel, and 20 more developer resources.'
+  Spiceworks'' developer surface includes changelog, authentication, signup flow, developer portal, documentation, support, engineering blog, and 33 more developer resources.'
 plans:
 - name: Spiceworks Plans Pricing
   plan_count: 3
@@ -316,14 +403,14 @@ scopes:
   summary_line: 3 scopes · implicit
 score:
   band: developing
-  composite: 42.3
+  composite: 51.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.43
+      contribution: 3.09
       facet: regulatory
       mean: 15.1
-      score: 31.3
+      score: 35.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -331,41 +418,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.54
+    base: 48.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.27
+    uncapped: 51.35
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 53.0
+    artifact_dirs: 35
+    catalog_earned: 67.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 62.0
+    catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 9.0
   facets:
     access_clarity: 34.0
-    contract_governance: 27.3
-    contract_quality: 67.6
-    developer_ergonomics: 36.0
-    discoverability: 48.2
-    operational_transparency: 11.9
-  previous_composite: 41.8
+    contract_governance: 31.8
+    contract_quality: 74.3
+    developer_ergonomics: 37.8
+    discoverability: 57.1
+    operational_transparency: 50.0
+  previous_composite: 42.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 35.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -379,10 +469,17 @@ security:
   name: Spiceworks Domain Security
   slug: spiceworks-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: spiceworks-add-and-list-ticket-comments
+  slug: spiceworks-add-and-list-ticket-comments
+  url: https://artifacts.apis.io/spiceworks/skills/spiceworks-add-and-list-ticket-comments.md
 slug: spiceworks
 tags:
 - Community
 - Enterprise IT
 - IT Management
+- IT
+- Technology Professionals
 website: https://community.spiceworks.com/
 ---

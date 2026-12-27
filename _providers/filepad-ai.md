@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 49.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Filepad API as documented publicly: 16 operations. Contract generated from the documentation by API Evangelist (2026-11-07); not the provider''s own document.'
@@ -320,8 +322,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -344,10 +346,13 @@ skill_count: 3
 skills:
 - name: assistant-threads
   slug: filepad-ai-assistant-threads
+  url: https://artifacts.apis.io/filepad-ai/skills/filepad-ai-assistant-threads.md
 - name: external-agent-activity
   slug: filepad-ai-external-agent-activity
+  url: https://artifacts.apis.io/filepad-ai/skills/filepad-ai-external-agent-activity.md
 - name: governed-approvals
   slug: filepad-ai-governed-approvals
+  url: https://artifacts.apis.io/filepad-ai/skills/filepad-ai-governed-approvals.md
 slug: filepad-ai
 tags:
 - Low-Code

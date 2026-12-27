@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -74,36 +76,98 @@ apis:
   baseurl_source: declared
   description: Manage customer-specific translation segments
   name: SimpleLocalize Customers API
+  phrasing_intents:
+  - id: listCustomers
+    intent: List customers in the project
+    question: Which customers have their own translation keys in the project?
+  - id: createCustomer
+    intent: Create a customer record
+    question: How do I add a new customer to the project?
+  - id: getCustomer
+    intent: Get a customer's details
+    question: What details are stored for a customer?
+  - id: updateCustomer
+    intent: Update a customer's key or description
+    question: Can I rename an existing customer?
+  - id: deleteCustomer
+    intent: Delete a customer
+    question: How do I remove a customer from the project?
+  phrasing_ops: 5
   slug: simplelocalize-customers-api
 - baseURL: https://api.simplelocalize.io
   baseurl_source: declared
   description: Export translation files in various formats
   name: SimpleLocalize Export API
+  phrasing_intents:
+  - id: exportTranslations
+    intent: Export translation files
+    question: How do I download all translations as a file?
+  phrasing_ops: 1
   slug: simplelocalize-export-api
 - baseURL: https://api.simplelocalize.io
   baseurl_source: declared
   description: Import translation files in various formats
   name: SimpleLocalize Import API
+  phrasing_intents:
+  - id: importTranslations
+    intent: Import translation files
+    question: How do I upload a JSON or YAML file of translations into SimpleLocalize?
+  phrasing_ops: 1
   slug: simplelocalize-import-api
 - baseURL: https://api.simplelocalize.io
   baseurl_source: declared
   description: Manage project languages
   name: SimpleLocalize Languages API
+  phrasing_intents:
+  - id: listLanguages
+    intent: List languages in the project
+    question: Which languages are configured in my SimpleLocalize project?
+  - id: createLanguage
+    intent: Add a new language to the project
+    question: How do I add a new language, like French, to my project?
+  - id: updateLanguage
+    intent: Rename or change a language key
+    question: Can I change an existing language's key?
+  - id: deleteLanguage
+    intent: Delete a language from the project
+    question: What happens to translations when I delete a language?
+  phrasing_ops: 4
   slug: simplelocalize-languages-api
 - baseURL: https://api.simplelocalize.io
   baseurl_source: declared
   description: Manage translation projects
   name: SimpleLocalize Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List translation projects
+    question: Which translation projects do I have set up?
+  - id: createProject
+    intent: Create a translation project
+    question: How do I create a new project to translate my app?
+  phrasing_ops: 2
   slug: simplelocalize-projects-api
 - baseURL: https://api.simplelocalize.io
   baseurl_source: declared
   description: Publish translations to CDN environments
   name: SimpleLocalize Publication API
+  phrasing_intents:
+  - id: publishTranslations
+    intent: Publish translations to CDN
+    question: How do I push my translations to the production CDN?
+  phrasing_ops: 1
   slug: simplelocalize-publication-api
 - baseURL: https://api.simplelocalize.io
   baseurl_source: declared
   description: Manage translation strings across languages and namespaces
   name: SimpleLocalize Translations API
+  phrasing_intents:
+  - id: listTranslations
+    intent: List translations
+    question: Which translations are missing a review?
+  - id: createOrUpdateTranslation
+    intent: Create or update a translation
+    question: How do I add a new translation for a language?
+  phrasing_ops: 2
   slug: simplelocalize-translations-api
 artifact_total: 41
 collections:
@@ -359,13 +423,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 51.99
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 61.3
     catalog_earned_first_party: 12.0
     catalog_gap: 53.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 53.2
     contract_governance: 9.8
@@ -373,7 +437,7 @@ score:
     developer_ergonomics: 47.0
     discoverability: 64.3
     operational_transparency: 21.4
-  previous_composite: 51.9
+  previous_composite: 52.0
   provenance:
     agentic_access: derived
     contracts:
@@ -387,8 +451,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

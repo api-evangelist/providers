@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 62
   human_in_the_loop: 2
@@ -65,66 +67,284 @@ apis:
   baseurl_source: declared
   description: The alert API from Blues — 1 operation(s) for alert.
   name: Blues Alert API
+  phrasing_intents:
+  - id: GetAlerts
+    intent: List alert definitions for a monitor
+    question: What alert definitions are configured for a monitor?
+  phrasing_ops: 1
   slug: blues-wireless-alert-api
 - baseURL: https://api.notefile.net
   baseurl_source: declared
   description: Authorization operations
   name: Blues Authorization API
+  phrasing_intents:
+  - id: Login
+    intent: Get an API key from username and password
+    question: How do I get an API key for Notehub using my username and password?
+  - id: OAuth2ClientCredentials
+    intent: Issue an OAuth 2.0 access token
+    question: How do I get an OAuth 2.0 access token for a client application?
+  phrasing_ops: 2
   slug: blues-wireless-authorization-api
 - baseURL: https://api.notefile.net
   baseurl_source: declared
   description: Billing Account operations
   name: Blues Billing Account API
+  phrasing_intents:
+  - id: GetBillingAccounts
+    intent: List billing accounts
+    question: Which billing accounts can my API key access?
+  - id: GetBillingAccount
+    intent: Get a billing account
+    question: What are the details of a specific billing account?
+  - id: GetBillingAccountBalanceHistory
+    intent: Get a billing account's balance history
+    question: How has a billing account's balance changed over time?
+  phrasing_ops: 3
   slug: blues-wireless-billing-account-api
 - baseURL: https://api.notefile.net
   baseurl_source: declared
   description: Device operations
   name: Blues Device API
+  phrasing_intents:
+  - id: GetDeviceEnvironmentVariablesByPin
+    intent: Read a device's environment variables with a pin
+    question: How do I read a device's environment variables using its device pin?
+  - id: SetDeviceEnvironmentVariablesByPin
+    intent: Set a device's environment variables with a pin
+    question: How do I set a device's environment variables using its device pin?
+  - id: GetDevices
+    intent: List devices in a project
+    question: Which devices are in my project?
+  - id: DeleteDevice
+    intent: Delete a device
+    question: How do I permanently delete a device from my project?
+  - id: GetDevice
+    intent: Get a device's details
+    question: What are the details of a specific device?
+  - id: DisableDevice
+    intent: Disable a device
+    question: How do I disable a device so it stops sending data?
+  - id: EnableDevice
+    intent: Enable a disabled device
+    question: How do I turn a disabled device back on?
+  - id: GetDeviceEnvironmentHierarchy
+    intent: Get a device's environment variable hierarchy
+    question: What is the hierarchy of environment variables for a device?
+  phrasing_ops: 31
   slug: blues-wireless-device-api
 - baseURL: https://api.notefile.net
   baseurl_source: declared
   description: Event retrieval operations
   name: Blues Event API
+  phrasing_intents:
+  - id: GetEvents
+    intent: List events for a project
+    question: How do I see all the events captured by a project?
+  - id: GetEventsByCursor
+    intent: List project events with a cursor
+    question: How do I paginate project events with a cursor?
+  - id: GetRouteLogsByEvent
+    intent: Get route logs for an event
+    question: How do I see where a specific event was routed?
+  - id: GetFleetEvents
+    intent: Download events from a fleet
+    question: What events has a fleet collected recently?
+  - id: GetFleetEventsByCursor
+    intent: List fleet events with a cursor
+    question: How do I paginate a fleet's events with a cursor?
+  phrasing_ops: 5
   slug: blues-wireless-event-api
 - baseURL: https://api.notefile.net
   baseurl_source: declared
   description: APIs for events and sessions for external devices
   name: Blues external devices API
+  phrasing_intents:
+  - id: CreateEventExtDevice
+    intent: Send an event to an external device
+    question: How do I send a GPS or signal strength event to an external device?
+  - id: ExtDeviceSessionClose
+    intent: Close an external device session
+    question: How do I close an external device session that is still open?
+  - id: ExtDeviceSessionOpen
+    intent: Open a session on an external device
+    question: How do I open a new session on an external device?
+  phrasing_ops: 3
   slug: blues-wireless-external-devices-api
 - baseURL: https://api.notefile.net
   baseurl_source: declared
   description: Batch job operations
   name: Blues Jobs API
+  phrasing_intents:
+  - id: GetJobs
+    intent: List batch jobs for a project
+    question: What batch jobs have been run on my Notehub project?
+  - id: CreateJob
+    intent: Create a batch job
+    question: How do I create a batch job that runs on certain devices?
+  - id: DeleteJob
+    intent: Delete a batch job
+    question: How do I delete a batch job I no longer need?
+  - id: GetJob
+    intent: Get a batch job definition
+    question: What operations does a specific batch job contain?
+  - id: RunJob
+    intent: Run a batch job
+    question: How do I execute a batch job on my devices?
+  - id: GetJobRuns
+    intent: List runs of a batch job
+    question: Which runs of a batch job succeeded or failed?
+  - id: DeleteJobRun
+    intent: Delete a batch job run result
+    question: How do I clear the results of a job run?
+  - id: GetJobRun
+    intent: Get a batch job run result
+    question: What was the outcome of a specific batch job run?
+  phrasing_ops: 9
   slug: blues-wireless-jobs-api
 - baseURL: https://api.notefile.net
   baseurl_source: declared
   description: The monitor API from Blues — 2 operation(s) for monitor.
   name: Blues Monitor API
+  phrasing_intents:
+  - id: GetMonitors
+    intent: List monitors in a project
+    question: Which monitors are defined in my project?
+  - id: CreateMonitor
+    intent: Create a monitor
+    question: How do I alert when a device's battery drops below a threshold?
+  - id: DeleteMonitor
+    intent: Delete a monitor
+    question: How do I remove a monitor I no longer need?
+  - id: GetMonitor
+    intent: Get a monitor
+    question: What condition and threshold does one monitor use?
+  - id: UpdateMonitor
+    intent: Update a monitor
+    question: How do I change the threshold on an existing monitor?
+  phrasing_ops: 5
   slug: blues-wireless-monitor-api
 - baseURL: https://api.notefile.net
   baseurl_source: declared
   description: Organization operations
   name: Blues Organization API
+  phrasing_intents:
+  - id: GetOrganizations
+    intent: List organizations accessible to my key
+    question: Which Notehub organizations can my API key access?
+  - id: GetOrganization
+    intent: Get an organization's details
+    question: What are the details of a specific organization?
+  - id: GetOrganizationBalanceHistory
+    intent: Get an organization's balance history
+    question: How has an organization's balance changed over time?
+  phrasing_ops: 3
   slug: blues-wireless-organization-api
 - baseURL: https://api.notefile.net
   baseurl_source: declared
   description: Project operations
   name: Blues Project API
+  phrasing_intents:
+  - id: GetProjectByProduct
+    intent: Get the project for a product
+    question: Which Notehub project is a given product UID attached to?
+  - id: GetProjects
+    intent: List projects
+    question: What projects can my API key access?
+  - id: CreateProject
+    intent: Create a project
+    question: How do I create a new project under a billing account?
+  - id: DeleteProject
+    intent: Delete a project
+    question: How do I delete a project?
+  - id: GetProject
+    intent: Get a project
+    question: How do I look up a project by its UID?
+  - id: GetAWSRoleConfig
+    intent: Get AWS role config for a project
+    question: What AWS account and external ID do I need to trust an IAM role for a project?
+  - id: CloneProject
+    intent: Clone a project
+    question: How do I copy a project into a new billing account?
+  - id: GetDeviceDfuHistory
+    intent: Get a device's firmware update history
+    question: What firmware updates has a device received?
+  phrasing_ops: 45
   slug: blues-wireless-project-api
 - baseURL: https://api.notefile.net
   baseurl_source: declared
   description: Route operations
   name: Blues Route API
+  phrasing_intents:
+  - id: GetRoutes
+    intent: List routes in a project
+    question: Which data routing destinations are set up in my Notehub project?
+  - id: CreateRoute
+    intent: Create a data route
+    question: How do I send device data to a cloud storage destination like AWS or Google Cloud?
+  - id: DeleteRoute
+    intent: Delete a route
+    question: How do I remove a data route I no longer use?
+  - id: GetRoute
+    intent: Get one route
+    question: What destination and settings does a specific route use?
+  - id: UpdateRoute
+    intent: Update a route
+    question: How do I change the destination of an existing route?
+  - id: GetRouteLogsByRoute
+    intent: Get logs for a route
+    question: What did a specific route log for a device over a date range?
+  phrasing_ops: 6
   slug: blues-wireless-route-api
 - baseURL: https://api.notefile.net
   baseurl_source: declared
   description: Project Usage information related to events, route logs, sessions, and data usage
   name: Blues Usage API
+  phrasing_intents:
+  - id: GetDataUsage
+    intent: Get data usage for a project
+    question: How many bytes did my devices send in a project last month?
+  - id: GetEventsUsage
+    intent: Get events usage for a project
+    question: How many events has my project received over a time period?
+  - id: GetRouteLogsUsage
+    intent: Get route logs usage for a project
+    question: How much route log data has a route generated?
+  - id: GetSessionsUsage
+    intent: Get sessions usage for a project
+    question: How many sessions has a device had in a time range?
+  phrasing_ops: 4
   slug: blues-wireless-usage-api
 - baseURL: https://api.notefile.net
   baseurl_source: declared
   description: Webhook APIs for non-notecard event ingestion
   name: Blues Webhook API
+  phrasing_intents:
+  - id: CreateLegacyWebhookEvent
+    intent: Send a legacy webhook event from a device
+    question: How do I send a legacy webhook event from a device through the older endpoint?
+  - id: UpdateLegacyWebhookSession
+    intent: Open or update a legacy webhook session
+    question: How do I open a legacy webhook session for a device?
+  - id: CreateWebhookDeviceEventByProduct
+    intent: Send a webhook event to a device via a webhook
+    question: How do I send an event to a specific device through a webhook?
+  - id: CreateWebhookEventByProduct
+    intent: Send a webhook event to a webhook
+    question: How do I send an event to a webhook without targeting a specific device?
+  - id: GetWebhookSettingsByProduct
+    intent: Get a webhook's settings
+    question: What are the configuration settings of a webhook in a product?
+  - id: UpdateWebhookSettingsByProduct
+    intent: Update a webhook's settings
+    question: How do I disable a webhook in a product?
+  - id: GetWebhooks
+    intent: List webhooks in a project
+    question: Which webhooks exist in my project?
+  - id: DeleteWebhook
+    intent: Delete a webhook
+    question: How do I delete a webhook?
+  phrasing_ops: 11
   slug: blues-wireless-webhook-api
 artifact_total: 61
 collections:
@@ -410,13 +630,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 50.57
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 75.3
     catalog_earned_first_party: 12.0
     catalog_gap: 39.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 40.4
     contract_governance: 9.8
@@ -424,7 +644,7 @@ score:
     developer_ergonomics: 50.5
     discoverability: 73.2
     operational_transparency: 40.5
-  previous_composite: 50.3
+  previous_composite: 50.6
   provenance:
     agentic_access: derived
     contracts:
@@ -438,8 +658,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: full
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
     usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 63.5
-  scored_at: '2026-12-20'
+  score: 64.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 0
@@ -754,7 +756,7 @@ scopes:
   summary_line: 8 scopes · authorizationCode/deviceCode
 score:
   band: exemplar
-  composite: 73.7
+  composite: 74.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -769,9 +771,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 70.27
+    base: 70.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.66
+    uncapped: 74.33
   coverage:
     artifact_dirs: 50
     catalog_earned: 82.2
@@ -785,9 +787,9 @@ score:
     contract_governance: 35.6
     contract_quality: 71.9
     developer_ergonomics: 69.8
-    discoverability: 90.0
+    discoverability: 96.7
     operational_transparency: 61.9
-  previous_composite: 73.7
+  previous_composite: 74.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -804,8 +806,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 46.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -832,26 +834,37 @@ skill_count: 11
 skills:
 - name: fodda-brand-intelligence
   slug: fodda-ai-brand-intelligence
+  url: https://artifacts.apis.io/fodda-ai/skills/fodda-ai-brand-intelligence.md
 - name: fodda-category-trend-watch
   slug: fodda-ai-category-trend-watch
+  url: https://artifacts.apis.io/fodda-ai/skills/fodda-ai-category-trend-watch.md
 - name: fodda-commission-expert-deliverable
   slug: fodda-ai-commission-expert-deliverable
+  url: https://artifacts.apis.io/fodda-ai/skills/fodda-ai-commission-expert-deliverable.md
 - name: fodda-competitive-landscape-brief
   slug: fodda-ai-competitive-landscape-brief
+  url: https://artifacts.apis.io/fodda-ai/skills/fodda-ai-competitive-landscape-brief.md
 - name: fodda-deep-research
   slug: fodda-ai-deep-research
+  url: https://artifacts.apis.io/fodda-ai/skills/fodda-ai-deep-research.md
 - name: fodda-earnings-divergence-read
   slug: fodda-ai-earnings-divergence-read
+  url: https://artifacts.apis.io/fodda-ai/skills/fodda-ai-earnings-divergence-read.md
 - name: fodda-fit-discovery
   slug: fodda-ai-fodda-fit-discovery
+  url: https://artifacts.apis.io/fodda-ai/skills/fodda-ai-fodda-fit-discovery.md
 - name: fodda-pitch-prep
   slug: fodda-ai-pitch-prep-pressure-test
+  url: https://artifacts.apis.io/fodda-ai/skills/fodda-ai-pitch-prep-pressure-test.md
 - name: search-graph
   slug: fodda-ai-search_graph
+  url: https://artifacts.apis.io/fodda-ai/skills/fodda-ai-search_graph.md
 - name: fodda-synthetic-consultant
   slug: fodda-ai-synthetic-consultant
+  url: https://artifacts.apis.io/fodda-ai/skills/fodda-ai-synthetic-consultant.md
 - name: fodda-ai-topic-brief
   slug: fodda-ai-topic-brief
+  url: https://artifacts.apis.io/fodda-ai/skills/fodda-ai-topic-brief.md
 slug: fodda-ai
 tags:
 - Market Intelligence

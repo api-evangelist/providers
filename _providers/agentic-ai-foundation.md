@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -80,36 +82,128 @@ apis:
   baseurl_source: declared
   description: Authentication operations for obtaining tokens to publish servers
   name: Agentic AI Foundation Auth API
+  phrasing_intents:
+  - id: exchange-dns-token-v0.1
+    intent: Exchange a DNS TXT signature for a Registry JWT
+    question: How do I get a Registry JWT using a DNS TXT record and a signed timestamp?
+  - id: exchange-github-token-v0.1
+    intent: Exchange a GitHub OAuth token for a Registry JWT
+    question: How do I get a Registry JWT from a GitHub OAuth access token?
+  - id: exchange-github-oidc-token-v0.1
+    intent: Exchange a GitHub Actions OIDC token for a Registry JWT
+    question: How do I get a Registry JWT from a GitHub Actions OIDC token?
+  - id: exchange-http-token-v0.1
+    intent: Get a JWT from an HTTP-hosted public key
+    question: How do I trade an HTTP signature and timestamp for a Registry JWT?
+  - id: exchange-oidc-token-v0.1
+    intent: Exchange an OIDC ID token for a Registry JWT
+    question: How do I get a Registry JWT from any OIDC ID token?
+  - id: exchange-dns-token-v0
+    intent: Exchange a DNS TXT signature for a Registry JWT (v0)
+    question: Can I still use the v0 DNS TXT signature exchange to get a Registry JWT?
+  - id: exchange-github-token-v0
+    intent: Exchange a GitHub OAuth token for a Registry JWT (v0)
+    question: Is there a v0 endpoint for exchanging a GitHub OAuth token for a Registry JWT?
+  - id: exchange-github-oidc-token-v0
+    intent: Exchange a GitHub Actions OIDC token for a Registry JWT (v0)
+    question: Can I still use the v0 GitHub Actions OIDC exchange to get a Registry JWT?
+  phrasing_ops: 10
   slug: agentic-ai-foundation-auth-api
 - baseURL: https://modelcontextprotocol.io/mcp
   baseurl_source: declared
   description: Health check endpoint for monitoring service availability
   name: Agentic AI Foundation Health API
+  phrasing_intents:
+  - id: get-health-v0.1
+    intent: Check the v0.1 API health
+    question: Is the v0.1 MCP registry API up?
+  - id: get-health-v0
+    intent: Check the v0 API health
+    question: Is the v0 MCP registry API up?
+  phrasing_ops: 2
   slug: agentic-ai-foundation-health-api
 - baseURL: https://modelcontextprotocol.io/mcp
   baseurl_source: declared
   description: Simple ping endpoint for testing connectivity
   name: Agentic AI Foundation Ping API
+  phrasing_intents:
+  - id: ping-v0.1
+    intent: Ping the v0.1 registry
+    question: Is the v0.1 MCP registry up?
+  - id: ping-v0
+    intent: Ping the v0 registry
+    question: Is the v0 MCP registry up?
+  phrasing_ops: 2
   slug: agentic-ai-foundation-ping-api
 - baseURL: https://modelcontextprotocol.io/mcp
   baseurl_source: declared
   description: Operations for publishing MCP servers to the registry
   name: Agentic AI Foundation Publish API
+  phrasing_intents:
+  - id: publish-server-v0.1
+    intent: Publish an MCP server (v0.1)
+    question: How do I publish my MCP server to the registry?
+  - id: publish-server-v0
+    intent: Publish an MCP server (v0)
+    question: Can I publish an MCP server using the v0 registry endpoint?
+  phrasing_ops: 2
   slug: agentic-ai-foundation-publish-api
 - baseURL: https://modelcontextprotocol.io/mcp
   baseurl_source: declared
   description: Operations for discovering and retrieving MCP servers
   name: Agentic AI Foundation Servers API
+  phrasing_intents:
+  - id: list-servers-v0.1
+    intent: List MCP servers (v0.1)
+    question: Which MCP servers are registered in the v0.1 registry?
+  - id: update-server-all-versions-status-v0.1
+    intent: Set the status of all versions of a server (v0.1)
+    question: Can I retire every version of an MCP server in one call?
+  - id: get-server-versions-v0.1
+    intent: List versions of an MCP server (v0.1)
+    question: What versions exist for an MCP server in v0.1?
+  - id: get-server-version-v0.1
+    intent: Get one MCP server version (v0.1)
+    question: What does the v0.1 registry say about a specific version of an MCP server?
+  - id: edit-server-v0.1
+    intent: Edit an MCP server version (v0.1)
+    question: How do I change the configuration of a v0.1 MCP server version?
+  - id: update-server-status-v0.1
+    intent: Set the status of one server version (v0.1)
+    question: Can I mark a single v0.1 server version as deprecated?
+  - id: list-servers-v0
+    intent: List MCP servers (v0)
+    question: Which MCP servers are in the v0 registry?
+  - id: update-server-all-versions-status-v0
+    intent: Set the status of all versions of a server (v0)
+    question: Can I retire every version of an MCP server in v0 in one call?
+  phrasing_ops: 12
   slug: agentic-ai-foundation-servers-api
 - baseURL: https://modelcontextprotocol.io/mcp
   baseurl_source: declared
   description: The validate API from Agentic AI Foundation — 2 operation(s) for validate.
   name: Agentic AI Foundation Validate API
+  phrasing_intents:
+  - id: validate-server-v0.1
+    intent: Validate an MCP server.json file (v0.1)
+    question: Can I check a server.json file for the v0.1 registry before publishing it?
+  - id: validate-server-v0
+    intent: Validate an MCP server.json file (v0)
+    question: Is there a v0 validator for MCP server.json files?
+  phrasing_ops: 2
   slug: agentic-ai-foundation-validate-api
 - baseURL: https://modelcontextprotocol.io/mcp
   baseurl_source: declared
   description: Version information endpoint for retrieving build and version details
   name: Agentic AI Foundation Version API
+  phrasing_intents:
+  - id: get-version-v0.1
+    intent: Get the registry version
+    question: Which git commit and build time is the registry running?
+  - id: get-version-v0
+    intent: Get the v0 registry version
+    question: What version and commit does the v0 registry return?
+  phrasing_ops: 2
   slug: agentic-ai-foundation-version-api
 artifact_total: 61
 common:
@@ -555,7 +649,7 @@ score:
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 17.0
     contract_governance: 31.8
@@ -563,7 +657,7 @@ score:
     developer_ergonomics: 79.1
     discoverability: 68.3
     operational_transparency: 40.5
-  previous_composite: 54.6
+  previous_composite: 54.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -580,8 +674,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -604,8 +698,10 @@ skill_count: 2
 skills:
 - name: draft-sep
   slug: agentic-ai-foundation-draft-sep
+  url: https://artifacts.apis.io/agentic-ai-foundation/skills/agentic-ai-foundation-draft-sep.md
 - name: search-mcp-github
   slug: agentic-ai-foundation-search-mcp-github
+  url: https://artifacts.apis.io/agentic-ai-foundation/skills/agentic-ai-foundation-search-mcp-github.md
 slug: agentic-ai-foundation
 tags:
 - AI Agents

@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -62,6 +64,32 @@ apis:
   baseurl_source: declared
   description: The Evari Quotes microservice - the internal broker and underwriter quoting surface at /api/quotes/** plus a customer-facing mirror at /api/quotes/public/**. 49 paths, 56 operations and 70 definitions
   name: Evari Quotes API
+  phrasing_intents:
+  - id: HealthDiagnostics
+    intent: Run a detailed system diagnostics check
+    question: Can I get a full diagnostic report of the quotes service?
+  - id: HealthHealthCheck
+    intent: Check the quotes service is up
+    question: Is the quotes service responding?
+  - id: QuoteSearch
+    intent: Search quotes by keyword
+    question: How do I find quotes matching a keyword?
+  - id: QuoteCount
+    intent: Count quotes for a product
+    question: How many quotes exist for a product?
+  - id: QuoteGet
+    intent: Get a quote
+    question: How do I fetch one quote by id?
+  - id: QuotePatch
+    intent: Update a quote
+    question: How do I change the customer or dates on a quote?
+  - id: QuoteGetAll
+    intent: List all quotes
+    question: Can I list every quote in the system?
+  - id: QuotePost
+    intent: Create a quote
+    question: How do I create a new quote for a customer?
+  phrasing_ops: 56
   slug: evari-quotes-api
 artifact_total: 16
 collections:
@@ -335,7 +363,7 @@ score:
     catalog_gap: 53.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 76.6
     contract_governance: 31.8
@@ -350,7 +378,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 50.4
+  previous_composite: 50.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -367,8 +395,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 25.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -395,12 +423,16 @@ skill_count: 4
 skills:
 - name: Evari broker quote lifecycle
   slug: evari-broker-quote-lifecycle
+  url: https://artifacts.apis.io/evari/skills/evari-broker-quote-lifecycle.md
 - name: Evari price a mid-term endorsement
   slug: evari-price-an-endorsement
+  url: https://artifacts.apis.io/evari/skills/evari-price-an-endorsement.md
 - name: Evari public quote to confirmation
   slug: evari-public-quote-to-confirmation
+  url: https://artifacts.apis.io/evari/skills/evari-public-quote-to-confirmation.md
 - name: Evari refer a quote to an underwriter
   slug: evari-refer-quote-to-underwriter
+  url: https://artifacts.apis.io/evari/skills/evari-refer-quote-to-underwriter.md
 slug: evari
 tags:
 - Insurance

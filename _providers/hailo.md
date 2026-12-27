@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: HailoRT is Hailo's production runtime library for the Hailo-8, Hailo-10 and Hailo-15 device families. It is a host-side, user-space C/C++ library with a Python binding (pyHailoRT), a hailortcli comman
@@ -221,7 +223,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 17.0
     contract_governance: 4.5
@@ -237,7 +239,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 33.4
+  previous_composite: 33.9
   provenance:
     conformance: derived
     mcp: derived
@@ -248,8 +250,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 20.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -268,28 +270,40 @@ skill_count: 12
 skills:
 - name: add-overlay
   slug: hailo-add-overlay
+  url: https://artifacts.apis.io/hailo/skills/hailo-add-overlay.md
 - name: add-stream
   slug: hailo-add-stream
+  url: https://artifacts.apis.io/hailo/skills/hailo-add-stream.md
 - name: board-status
   slug: hailo-board-status
+  url: https://artifacts.apis.io/hailo/skills/hailo-board-status.md
 - name: connect
   slug: hailo-connect
+  url: https://artifacts.apis.io/hailo/skills/hailo-connect.md
 - name: cross-compile
   slug: hailo-cross-compile
+  url: https://artifacts.apis.io/hailo/skills/hailo-cross-compile.md
 - name: deploy
   slug: hailo-deploy
+  url: https://artifacts.apis.io/hailo/skills/hailo-deploy.md
 - name: edit-pipeline
   slug: hailo-edit-pipeline
+  url: https://artifacts.apis.io/hailo/skills/hailo-edit-pipeline.md
 - name: explain-pipeline
   slug: hailo-explain-pipeline
+  url: https://artifacts.apis.io/hailo/skills/hailo-explain-pipeline.md
 - name: get-model
   slug: hailo-get-model
+  url: https://artifacts.apis.io/hailo/skills/hailo-get-model.md
 - name: run-app
   slug: hailo-run-app
+  url: https://artifacts.apis.io/hailo/skills/hailo-run-app.md
 - name: swap-model
   slug: hailo-swap-model
+  url: https://artifacts.apis.io/hailo/skills/hailo-swap-model.md
 - name: update-h15-agentic-coding
   slug: hailo-update-h15-agentic-coding
+  url: https://artifacts.apis.io/hailo/skills/hailo-update-h15-agentic-coding.md
 slug: hailo
 tags:
 - Artificial Intelligence

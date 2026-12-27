@@ -38,16 +38,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 69.8
-  scored_at: '2026-12-20'
+  score: 70.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -416,7 +418,7 @@ score:
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.8
+  delta: 0.0
   facets:
     access_clarity: 25.5
     contract_governance: 22.0
@@ -430,7 +432,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.0
+  previous_composite: 44.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -447,8 +449,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 26.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -466,12 +468,16 @@ skill_count: 4
 skills:
 - name: valjeanspecialty-bind-quote
   slug: valjeanspecialty-bind-quote
+  url: https://artifacts.apis.io/valjeanspecialty/skills/valjeanspecialty-bind-quote.md
 - name: valjeanspecialty-create-and-send-submission
   slug: valjeanspecialty-create-and-send-submission
+  url: https://artifacts.apis.io/valjeanspecialty/skills/valjeanspecialty-create-and-send-submission.md
 - name: valjeanspecialty-manage-webhooks
   slug: valjeanspecialty-manage-webhooks
+  url: https://artifacts.apis.io/valjeanspecialty/skills/valjeanspecialty-manage-webhooks.md
 - name: valjeanspecialty-upload-document
   slug: valjeanspecialty-upload-document
+  url: https://artifacts.apis.io/valjeanspecialty/skills/valjeanspecialty-upload-document.md
 slug: valjeanspecialty
 tags:
 - Insurance

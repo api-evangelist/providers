@@ -1,0 +1,320 @@
+---
+access_model:
+  confidence: low
+  label: Free
+  onboarding: unknown
+  pricing: free
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  dimensions:
+    agent_card: false
+    agent_skills: documented
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: signal
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: na
+    dynamic_client_registration: false
+    error_semantics: verified
+    event_surface_described: false
+    idempotency: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: paginated
+    per_operation_cost_declared: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    ratelimit_headers_declared: na
+    reversibility_documented: na
+    spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 31.4
+  scored_at: '2026-12-26'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: GStars Agentic Access
+  operation_count: 4
+  slug: gstars-dev-agentic-access
+  summary_line: 4 operations
+api_count: 1
+apis:
+- baseURL: https://www.gstars.dev
+  baseurl_source: declared
+  description: The Categories API from GStars, for categories.
+  name: GStars Categories API
+  slug: gstars-dev-categories-api
+- baseURL: https://www.gstars.dev
+  baseurl_source: declared
+  description: The Repo API from GStars, for repo.
+  name: GStars Repo API
+  slug: gstars-dev-repo-api
+- baseURL: https://www.gstars.dev
+  baseurl_source: declared
+  description: The Repositories API from GStars, for repositories.
+  name: GStars Repositories API
+  slug: gstars-dev-repositories-api
+- baseURL: https://www.gstars.dev
+  baseurl_source: declared
+  description: The Trending API from GStars, for trending.
+  name: GStars Trending API
+  slug: gstars-dev-trending-api
+artifact_total: 10
+common:
+- group: agent
+  href: https://artifacts.apis.io/gstars-dev/agentic-access/gstars-dev-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/gstars-dev-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/gstars-dev/plans/gstars-dev-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/gstars-dev-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/gstars-dev/rules/gstars-dev-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/gstars-dev-rules.yml
+- group: design
+  href: https://artifacts.apis.io/gstars-dev/json-ld/gstars-dev-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/gstars-dev-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/gstars-dev/vocabulary/gstars-dev-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/gstars-dev-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/gstars-dev/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/gstars-dev/data-model/gstars-dev-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/gstars-dev-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/gstars-dev/errors/gstars-dev-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/gstars-dev-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/gstars-dev/conformance/gstars-dev-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/gstars-dev-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/gstars-dev/llms/gstars-dev-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/gstars-dev-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/gstars-dev/well-known/gstars-dev-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/gstars-dev-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/gstars-dev/hosts/gstars-dev-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/gstars-dev-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/gstars-dev/vendors/gstars-dev-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/gstars-dev-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.gstars.dev/c/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://www.gstars.dev/c/sandbox
+- group: build
+  title: ''
+  type: SDKs
+  url: https://www.gstars.dev/c/sdk
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://www.gstars.dev/c/roadmap
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.gstars.dev/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.gstars.dev/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.gstars.dev/c/media
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.gstars.dev/c/docs
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://www.gstars.dev/developers
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.gstars.dev/c/blog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.gstars.dev/c/swagger
+- group: auth
+  href: https://artifacts.apis.io/gstars-dev/security/gstars-dev-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/gstars-dev-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://gstars.dev/
+created: '2026-12-24'
+description: GStars.dev provides an independent index of GitHub repositories, ranking them by recent momentum, star‑growth, and practical adoption signals. The platform offers real‑time analytics, health scores, and trend visualizations across use‑cases such as AI agents, DevOps tools, and web frameworks, helping developers discover emerging open‑source projects and assess their popularity.
+image: https://www.gstars.dev/og-image.png
+jsonld:
+- class_count: 1
+  name: Gstars Dev Context
+  property_count: 6
+  slug: gstars-dev-context
+layout: provider
+modified: '2026-12-24'
+name: GStars
+nav: Providers
+network: true
+overview: 'GStars publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Categories API, Repo API, Repositories API, and 1 more. Tagged areas include Company, GitHub, Analytics, Open Source, and Trends.
+
+
+  The GStars catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  GStars'' developer surface includes sandbox, pricing, documentation, engineering blog, API reference, and 21 more developer resources.'
+plans:
+- name: GStars Plans Pricing
+  plan_count: 1
+  slug: gstars-dev-plans-pricing
+random_paper: 24
+rules:
+- authorship: generated
+  effective_rule_count: 83
+  extends:
+  - spectral:oas
+  name: GStars API Rules
+  rule_count: 42
+  severity_counts:
+    error: 40
+    hint: 0
+    info: 1
+    warn: 1
+  slug: gstars-dev-rules
+score:
+  band: developing
+  composite: 44.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 15.1
+      score: 16.1
+      weight: 0.15
+    base: 43.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.97
+  coverage:
+    artifact_dirs: 18
+    catalog_earned: 55.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 59.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 34.0
+    contract_governance: 35.6
+    contract_quality: 54.4
+    developer_ergonomics: 43.6
+    discoverability: 85.7
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    agentic_access: derived
+    conformance: first-party
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 4
+    mcp: unknown
+    skills: derived
+  regulatory:
+    applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa
+    jurisdictions_satisfied: 2
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 16.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  upsert:
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
+security:
+- kind: domain-security
+  name: GStars Domain Security
+  slug: gstars-dev-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: get-repos
+  slug: gstars-dev-get-repos
+  url: https://artifacts.apis.io/gstars-dev/skills/gstars-dev-get-repos.md
+slug: gstars-dev
+tags:
+- Company
+- GitHub
+- Analytics
+- Open Source
+- Trends
+website: https://gstars.dev/
+---

@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 26
 apis:
 - baseURL: https://access.api.cotality.com.au
@@ -440,7 +442,7 @@ score:
     catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
@@ -455,7 +457,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 32.4
+  previous_composite: 32.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -466,8 +468,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -491,12 +493,16 @@ skill_count: 4
 skills:
 - name: resolve-an-australian-address-to-a-corelogic-property-record
   slug: corelogic-au-address-to-property-record
+  url: https://artifacts.apis.io/corelogic-au/skills/corelogic-au-address-to-property-record.md
 - name: pull-australian-auction-clearance-rates-and-suburb-market-trends
   slug: corelogic-au-auction-clearance-and-market-trends
+  url: https://artifacts.apis.io/corelogic-au/skills/corelogic-au-auction-clearance-and-market-trends.md
 - name: authenticate-against-the-cotality-australia-apis-and-make-a-firs
   slug: corelogic-au-authenticate-and-call
+  url: https://artifacts.apis.io/corelogic-au/skills/corelogic-au-authenticate-and-call.md
 - name: value-an-australian-property-with-intellival-and-back-it-with-co
   slug: corelogic-au-value-a-property
+  url: https://artifacts.apis.io/corelogic-au/skills/corelogic-au-value-a-property.md
 slug: corelogic-au
 tags:
 - Real Estate

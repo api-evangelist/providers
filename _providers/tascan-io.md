@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 51.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 129
   human_in_the_loop: 6
@@ -476,7 +478,7 @@ score:
     catalog_gap: 58.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
@@ -490,7 +492,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 36.6
+  previous_composite: 33.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -507,8 +509,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -530,12 +532,16 @@ skill_count: 4
 skills:
 - name: tascan-io-create-integration
   slug: tascan-io-create-integration
+  url: https://artifacts.apis.io/tascan-io/skills/tascan-io-create-integration.md
 - name: tascan-io-create-invoice
   slug: tascan-io-create-invoice
+  url: https://artifacts.apis.io/tascan-io/skills/tascan-io-create-invoice.md
 - name: tascan-io-payments-list-create
   slug: tascan-io-payments-list-create
+  url: https://artifacts.apis.io/tascan-io/skills/tascan-io-payments-list-create.md
 - name: tascan-io-verify-and-publish-receipt
   slug: tascan-io-verify-and-publish-receipt
+  url: https://artifacts.apis.io/tascan-io/skills/tascan-io-verify-and-publish-receipt.md
 slug: tascan-io
 tags:
 - Company

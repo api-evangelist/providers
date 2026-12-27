@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 47.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Cledara's public SaaS and AI market dataset — market share, adoption, rank movement and spend benchmarks across 9,300+ software products, built from aggregated anonymized purchasing signals from compa
@@ -351,7 +353,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
@@ -359,7 +361,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 75.0
     operational_transparency: 50.0
-  previous_composite: 61.2
+  previous_composite: 61.7
   provenance:
     conformance: first-party
     contracts:
@@ -375,8 +377,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 38.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -404,12 +406,16 @@ skill_count: 4
 skills:
 - name: Build a renewal and upcoming-payment calendar
   slug: cledara-build-a-renewal-calendar
+  url: https://artifacts.apis.io/cledara/skills/cledara-build-a-renewal-calendar.md
 - name: Collect invoices for a period
   slug: cledara-collect-invoices-for-a-period
+  url: https://artifacts.apis.io/cledara/skills/cledara-collect-invoices-for-a-period.md
 - name: Export the software subscription inventory
   slug: cledara-export-the-software-inventory
+  url: https://artifacts.apis.io/cledara/skills/cledara-export-the-software-inventory.md
 - name: Pull the transaction ledger for a period
   slug: cledara-pull-the-transaction-ledger
+  url: https://artifacts.apis.io/cledara/skills/cledara-pull-the-transaction-ledger.md
 slug: cledara
 tags:
 - Finance

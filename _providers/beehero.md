@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -226,7 +228,7 @@ modified: '2026-08-02'
 name: BeeHero
 nav: Providers
 network: true
-overview: 'BeeHero publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Audio API, Auth API, Gateways API, and 1 more. Tagged areas include Company, Agriculture, AgTech, Pollination, and beekeeping.
+overview: 'BeeHero publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Audio API, Auth API, Gateways API, and 1 more. Tagged areas include Company, Agriculture, AgTech, Pollination, and Beekeeping.
 
 
   The BeeHero catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -299,8 +301,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -319,19 +321,23 @@ skill_count: 4
 skills:
 - name: Inspect and configure a BeeHero gateway
   slug: beehero-configure-gateway
+  url: https://artifacts.apis.io/beehero/skills/beehero-configure-gateway.md
 - name: Pull BeeHero in-hive audio samples
   slug: beehero-pull-in-hive-audio
+  url: https://artifacts.apis.io/beehero/skills/beehero-pull-in-hive-audio.md
 - name: Query BeeHero platform entities over MCP
   slug: beehero-query-platform-entities-mcp
+  url: https://artifacts.apis.io/beehero/skills/beehero-query-platform-entities-mcp.md
 - name: Read BeeHero hive telemetry
   slug: beehero-read-hive-telemetry
+  url: https://artifacts.apis.io/beehero/skills/beehero-read-hive-telemetry.md
 slug: beehero
 tags:
 - Company
 - Agriculture
 - AgTech
 - Pollination
-- beekeeping
+- Beekeeping
 - Precision Agriculture
 - IoT
 - Sensors

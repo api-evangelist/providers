@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,33 +54,88 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.vault.tesseract.fi
   baseurl_source: declared
   description: The clients API from Tesseract — 3 operation(s) for clients.
   name: Tesseract Clients API
+  phrasing_intents:
+  - id: ClientsController_getClientSummary
+    intent: Get a client's portfolio summary
+    question: What is the weighted average APY of a client's portfolio?
+  - id: ClientsController_getClientVaults
+    intent: List a client's vaults
+    question: Which vaults does a particular client have?
+  - id: ClientsController_getClientTransactions
+    intent: List a client's transactions
+    question: What transactions has a client initiated?
+  phrasing_ops: 3
   slug: tesseract-clients-api
 - baseURL: https://api.vault.tesseract.fi
   baseurl_source: declared
   description: The health API from Tesseract — 1 operation(s) for health.
   name: Tesseract Health API
+  phrasing_intents:
+  - id: HealthController_checkHealth
+    intent: Check the service health
+    question: Is the Tesseract service up and responding?
+  phrasing_ops: 1
   slug: tesseract-health-api
 - baseURL: https://api.vault.tesseract.fi
   baseurl_source: declared
   description: The insights API from Tesseract — 5 operation(s) for insights.
   name: Tesseract Insights API
+  phrasing_intents:
+  - id: InsightsController_getAllocations
+    intent: Get a vault's allocation history
+    question: How has a vault's allocation changed over time?
+  - id: InsightsController_getAllocationsLatest
+    intent: Get a vault's current allocation
+    question: What is a vault's current allocation breakdown?
+  - id: InsightsController_getPerformance
+    intent: Get a vault's APY/APR history
+    question: How has a vault's APY changed over time?
+  - id: InsightsController_getTvl
+    intent: Get a vault's TVL and share price history
+    question: How has a vault's TVL and share price changed over time?
+  - id: InsightsController_getSummary
+    intent: Get a vault's KPI dashboard summary
+    question: What are the key performance indicators for a vault?
+  phrasing_ops: 5
   slug: tesseract-insights-api
 - baseURL: https://api.vault.tesseract.fi
   baseurl_source: declared
   description: The strategies API from Tesseract — 2 operation(s) for strategies.
   name: Tesseract Strategies API
+  phrasing_intents:
+  - id: StrategiesController_getStrategies
+    intent: List all strategies
+    question: Which strategies are available to me?
+  - id: StrategiesController_getStrategy
+    intent: Get a strategy by ID
+    question: How do I look up one strategy by its ID?
+  phrasing_ops: 2
   slug: tesseract-strategies-api
 - baseURL: https://api.vault.tesseract.fi
   baseurl_source: declared
   description: The vaults API from Tesseract — 4 operation(s) for vaults.
   name: Tesseract Vaults API
+  phrasing_intents:
+  - id: VaultsController_queryVaultsByAddresses
+    intent: List vaults for client addresses
+    question: Which vaults hold deposits for a set of client wallet addresses?
+  - id: VaultsController_getVaultDetail
+    intent: Get vault details
+    question: What are the details of a vault contract?
+  - id: VaultsController_getVaultTransactions
+    intent: List a vault's transactions
+    question: What deposits and withdrawals has a vault made?
+  - id: VaultsController_setStrategy
+    intent: Set a vault's strategy
+    question: How do I change the strategy a vault uses?
+  phrasing_ops: 4
   slug: tesseract-vaults-api
 artifact_total: 18
 collections:
@@ -316,7 +373,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
@@ -329,7 +386,7 @@ score:
     countries:
     - finland
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 52.9
+  previous_composite: 53.0
   provenance:
     conformance: first-party
     contracts:
@@ -345,8 +402,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -365,8 +422,10 @@ skill_count: 2
 skills:
 - name: Assign a yield strategy to a vault (EIP-712 signed)
   slug: tesseract-assign-vault-strategy
+  url: https://artifacts.apis.io/tesseract/skills/tesseract-assign-vault-strategy.md
 - name: Read a client's vault portfolio and performance
   slug: tesseract-read-vault-portfolio
+  url: https://artifacts.apis.io/tesseract/skills/tesseract-read-vault-portfolio.md
 slug: tesseract
 tags:
 - Company

@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 36.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 4
@@ -674,7 +676,7 @@ rules:
   slug: daily-co-rules
 score:
   band: strong
-  composite: 66.0
+  composite: 66.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -684,9 +686,9 @@ score:
       score: 30.0
       weight: 0.15
     - against: base
-      contribution: 2.39
+      contribution: 2.44
       facet: open_source
-      score: 86.4
+      score: 86.9
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -696,7 +698,7 @@ score:
       weight: 0.1
     base: 62.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.0
+    uncapped: 66.05
   coverage:
     artifact_dirs: 41
     catalog_earned: 73.8
@@ -704,7 +706,7 @@ score:
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.1
   facets:
     access_clarity: 70.2
     contract_governance: 35.6
@@ -714,8 +716,8 @@ score:
     operational_transparency: 57.1
   open_source:
     applies: true
-    score: 86.4
-  previous_composite: 65.8
+    score: 86.9
+  previous_composite: 66.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -736,8 +738,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 30.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -760,12 +762,16 @@ skill_count: 4
 skills:
 - name: daily-co-buy-phone-number
   slug: daily-co-buy-phone-number
+  url: https://artifacts.apis.io/daily-co/skills/daily-co-buy-phone-number.md
 - name: daily-co-create-room-and-start-recording
   slug: daily-co-create-room-and-start-recording
+  url: https://artifacts.apis.io/daily-co/skills/daily-co-create-room-and-start-recording.md
 - name: daily-co-manage-webhooks
   slug: daily-co-manage-webhooks
+  url: https://artifacts.apis.io/daily-co/skills/daily-co-manage-webhooks.md
 - name: daily-co-meeting-token-workflow
   slug: daily-co-meeting-token-workflow
+  url: https://artifacts.apis.io/daily-co/skills/daily-co-meeting-token-workflow.md
 slug: daily-co
 tags:
 - Daily

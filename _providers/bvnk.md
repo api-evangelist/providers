@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 51.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -707,8 +709,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 30.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -731,16 +733,22 @@ skill_count: 6
 skills:
 - name: Create a BVNK wallet and read its balance
   slug: bvnk-create-wallet-and-check-balance
+  url: https://artifacts.apis.io/bvnk/skills/bvnk-create-wallet-and-check-balance.md
 - name: Review and action a held Layer1 transfer
   slug: bvnk-layer1-action-held-screening
+  url: https://artifacts.apis.io/bvnk/skills/bvnk-layer1-action-held-screening.md
 - name: Manage a Layer1 asset pool
   slug: bvnk-layer1-manage-asset-pool
+  url: https://artifacts.apis.io/bvnk/skills/bvnk-layer1-manage-asset-pool.md
 - name: Send a digital asset with Layer1
   slug: bvnk-layer1-send-digital-asset
+  url: https://artifacts.apis.io/bvnk/skills/bvnk-layer1-send-digital-asset.md
 - name: Set up a BVNK merchant and pull a transaction report
   slug: bvnk-onboard-merchant-and-report
+  url: https://artifacts.apis.io/bvnk/skills/bvnk-onboard-merchant-and-report.md
 - name: Quote and convert currency on BVNK
   slug: bvnk-quote-and-convert
+  url: https://artifacts.apis.io/bvnk/skills/bvnk-quote-and-convert.md
 slug: bvnk
 tags:
 - Company

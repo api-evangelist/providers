@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 47.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -68,37 +70,72 @@ apis:
   baseurl_source: declared
   description: The Audit API from Phos Labs — 1 operation(s) for audit.
   name: Phos Labs Audit API
+  phrasing_intents:
+  - id: audit
+    intent: Run a full behavioral science audit
+    question: How do I get a behavioral science audit of my product?
+  phrasing_ops: 1
   slug: phoslabs-io-audit-api
 - baseURL: https://phoslabs.io/api/v1
   baseurl_source: declared
   description: The Copy API from Phos Labs — 1 operation(s) for copy.
   name: Phos Labs Copy API
+  phrasing_intents:
+  - id: copy
+    intent: Rewrite copy with behavioral principles
+    question: How do I make my product's copy more persuasive with social proof?
+  phrasing_ops: 1
   slug: phoslabs-io-copy-api
 - baseURL: https://phoslabs.io/api/v1
   baseurl_source: declared
   description: The Detect Biases API from Phos Labs — 1 operation(s) for detect biases.
   name: Phos Labs Detect Biases API
+  phrasing_intents:
+  - id: detectBiases
+    intent: Detect cognitive biases in text
+    question: Does this product description contain cognitive biases?
+  phrasing_ops: 1
   slug: phoslabs-io-detect-biases-api
 - baseURL: https://phoslabs.io/api/v1
   baseurl_source: declared
   description: The Diagnose API from Phos Labs — 1 operation(s) for diagnose.
   name: Phos Labs Diagnose API
+  phrasing_intents:
+  - id: diagnose
+    intent: Diagnose funnel dropoff
+    question: Why are people dropping out of my signup funnel?
+  phrasing_ops: 1
   slug: phoslabs-io-diagnose-api
 - baseURL: https://phoslabs.io/api/v1
   baseurl_source: declared
   description: The Fix Checkout API from Phos Labs — 1 operation(s) for fix checkout.
   name: Phos Labs Fix Checkout API
+  phrasing_intents:
+  - id: fixCheckout
+    intent: Redesign a checkout flow with behavioral science
+    question: How do I redesign a checkout flow using behavioral science?
+  phrasing_ops: 1
   slug: phoslabs-io-fix-checkout-api
 - baseURL: https://phoslabs.io/api/v1
   baseurl_source: declared
   description: The Pricing API from Phos Labs — 1 operation(s) for pricing.
   name: Phos Labs Pricing API
+  phrasing_intents:
+  - id: pricing
+    intent: Optimize pricing with behavioral science
+    question: How do I apply anchoring and decoy effects to my product's pricing?
+  phrasing_ops: 1
   slug: phoslabs-io-pricing-api
 - baseURL: https://phoslabs.io/api/v1
   baseurl_source: declared
   conformant_ops: 0
   description: The Tools API from Phos Labs — 1 operation(s) for tools.
   name: Phos Labs Tools API
+  phrasing_intents:
+  - id: listTools
+    intent: List behavioral science tools
+    question: What tools does the behavioral science API offer?
+  phrasing_ops: 1
   slug: phoslabs-io-tools-api
 artifact_total: 20
 common:
@@ -372,7 +409,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 72.3
     contract_governance: 31.8
@@ -380,7 +417,7 @@ score:
     developer_ergonomics: 45.9
     discoverability: 75.0
     operational_transparency: 4.8
-  previous_composite: 53.8
+  previous_composite: 54.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -397,8 +434,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -417,8 +454,10 @@ skill_count: 2
 skills:
 - name: Diagnose a funnel drop-off and redesign the checkout
   slug: phoslabs-io-diagnose-and-fix-a-funnel
+  url: https://artifacts.apis.io/phoslabs-io/skills/phoslabs-io-diagnose-and-fix-a-funnel.md
 - name: Price an offer and write the copy for it
   slug: phoslabs-io-price-and-write-an-offer
+  url: https://artifacts.apis.io/phoslabs-io/skills/phoslabs-io-price-and-write-an-offer.md
 slug: phoslabs-io
 tags:
 - Company

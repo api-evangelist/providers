@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 51.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -72,47 +74,98 @@ apis:
   baseurl_source: declared
   description: Single-stock concentration risk
   name: OptionsAhoy Concentration API
+  phrasing_intents:
+  - id: calculateConcentration
+    intent: Quantify single-stock concentration risk
+    question: How much drawdown would my concentrated stock take in a 30/50/70% market drop?
+  phrasing_ops: 1
   slug: optionsahoy-com-concentration-api
 - baseURL: https://optionsahoy.com/api/v1
   baseurl_source: declared
   conformant_ops: 3
   description: API inventory
   name: OptionsAhoy Discovery API
+  phrasing_intents:
+  - id: discover
+    intent: Discover the API
+    question: What endpoints does the OptionsAhoy API expose?
+  - id: stats
+    intent: Summarize MCP usage
+    question: How many tool calls has MCP made in the last 24 hours?
+  - id: badge
+    intent: Get an MCP usage badge
+    question: Can I show MCP usage as a shields.io badge?
+  phrasing_ops: 3
   slug: optionsahoy-com-discovery-api
 - baseURL: https://optionsahoy.com/api/v1
   baseurl_source: declared
   description: Goal-funded equity-to-cash liquidation planning
   name: OptionsAhoy Equity Funding API
+  phrasing_intents:
+  - id: planEquityFunding
+    intent: Compare equity-funding plans
+    question: Which equity-funding plan maximizes my wealth at target?
+  phrasing_ops: 1
   slug: optionsahoy-com-equityfunding-api
 - baseURL: https://optionsahoy.com/api/v1
   baseurl_source: declared
   description: Protective put, collar, and put spread pricing
   name: OptionsAhoy Hedging API
+  phrasing_intents:
+  - id: priceProtectivePut
+    intent: Price a protective put or collar
+    question: How much would a protective put cost on my stock position?
+  phrasing_ops: 1
   slug: optionsahoy-com-hedging-api
 - baseURL: https://optionsahoy.com/api/v1
   baseurl_source: declared
   description: Incentive stock options
   name: OptionsAhoy ISO API
+  phrasing_intents:
+  - id: optimizeAmtIso
+    intent: Optimize an ISO exercise schedule
+    question: How do I maximize my after-tax value from exercising Incentive Stock Options?
+  phrasing_ops: 1
   slug: optionsahoy-com-iso-api
 - baseURL: https://optionsahoy.com/api/v1
   baseurl_source: declared
   description: Non-qualified stock options
   name: OptionsAhoy NSO API
+  phrasing_intents:
+  - id: calculateNso
+    intent: Compare selling vs holding after an NSO exercise
+    question: What would my after-tax payout be if I exercised NSO shares at strike and sold immediately?
+  phrasing_ops: 1
   slug: optionsahoy-com-nso-api
 - baseURL: https://optionsahoy.com/api/v1
   baseurl_source: declared
   description: Section 1202 qualification
   name: OptionsAhoy QSBS API
+  phrasing_intents:
+  - id: checkQsbs
+    intent: Check QSBS qualification under Section 1202
+    question: Can I qualify for Section 1202 QSBS exclusion on a sale?
+  phrasing_ops: 1
   slug: optionsahoy-com-qsbs-api
 - baseURL: https://optionsahoy.com/api/v1
   baseurl_source: declared
   description: Restricted stock units
   name: OptionsAhoy RSU API
+  phrasing_intents:
+  - id: calculateRsu
+    intent: Sell RSUs at vest or hold for LTCG?
+    question: Should I sell my RSUs at vest or hold for long-term capital gains?
+  phrasing_ops: 1
   slug: optionsahoy-com-rsu-api
 - baseURL: https://optionsahoy.com/api/v1
   baseurl_source: declared
   description: The RsuLotOptimize API from OptionsAhoy — 1 operation(s) for rsulotoptimize.
   name: OptionsAhoy Rsu Lot Optimize API
+  phrasing_intents:
+  - id: optimizeRsuLotOrder
+    intent: Optimize the order to sell RSU lots
+    question: Which RSU lots should I sell to minimize my tax bill?
+  phrasing_ops: 1
   slug: optionsahoy-com-rsulotoptimize-api
 artifact_total: 24
 common:
@@ -417,7 +470,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 40.4
     contract_governance: 31.8
@@ -432,7 +485,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 57.7
+  previous_composite: 58.0
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -449,8 +502,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -473,12 +526,16 @@ skill_count: 4
 skills:
 - name: equity-comp-tax
   slug: optionsahoy-com-equity-comp-tax-skill
+  url: https://artifacts.apis.io/optionsahoy-com/skills/optionsahoy-com-equity-comp-tax-skill.md
 - name: equity-comp-tax
   slug: optionsahoy-com-equity-comp-tax-subagent
+  url: https://artifacts.apis.io/optionsahoy-com/skills/optionsahoy-com-equity-comp-tax-subagent.md
 - name: equity-plan
   slug: optionsahoy-com-equity-plan-skill
+  url: https://artifacts.apis.io/optionsahoy-com/skills/optionsahoy-com-equity-plan-skill.md
 - name: plan-equity-portfolio
   slug: optionsahoy-com-plan-equity-portfolio-skill
+  url: https://artifacts.apis.io/optionsahoy-com/skills/optionsahoy-com-plan-equity-portfolio-skill.md
 slug: optionsahoy-com
 tags:
 - Equity Compensation

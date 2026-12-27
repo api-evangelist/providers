@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -398,8 +400,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -419,10 +421,13 @@ skill_count: 3
 skills:
 - name: Export and erase Limitless data
   slug: limitless-ai-export-and-erase
+  url: https://artifacts.apis.io/limitless-ai/skills/limitless-ai-export-and-erase.md
 - name: Review Limitless Ask AI chats
   slug: limitless-ai-review-ask-ai-chats
+  url: https://artifacts.apis.io/limitless-ai/skills/limitless-ai-review-ask-ai-chats.md
 - name: Search and read Limitless lifelogs
   slug: limitless-ai-search-lifelogs
+  url: https://artifacts.apis.io/limitless-ai/skills/limitless-ai-search-lifelogs.md
 slug: limitless-ai
 tags:
 - Artificial Intelligence

@@ -249,8 +249,10 @@ skill_count: 2
 skills:
 - name: check-cqc-registration
   slug: cqcregistrationchecker-co-uk-check-cqc-registration
+  url: https://artifacts.apis.io/cqcregistrationchecker-co-uk/skills/cqcregistrationchecker-co-uk-check-cqc-registration.md
 - name: submit-enquiry
   slug: cqcregistrationchecker-co-uk-submit-enquiry
+  url: https://artifacts.apis.io/cqcregistrationchecker-co-uk/skills/cqcregistrationchecker-co-uk-submit-enquiry.md
 slug: cqcregistrationchecker-co-uk
 tags:
 - Company

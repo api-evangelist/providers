@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -68,81 +70,233 @@ apis:
   baseurl_source: declared
   description: Administrator account management
   name: Cisco Expressway Admin Account API
+  phrasing_intents:
+  - id: changeAdminPassword
+    intent: Change the administrator password
+    question: How do I reset the admin password on Expressway?
+  phrasing_ops: 1
   slug: cisco-expressway-admin-account-api
 - baseURL: https://expressway.example.com/api/provisioning
   baseurl_source: declared
   description: Active system alarms and warnings
   name: Cisco Expressway Alarms API
+  phrasing_intents:
+  - id: listAlarms
+    intent: List active alarms on Expressway
+    question: What alarms are currently active on my Expressway?
+  phrasing_ops: 1
   slug: cisco-expressway-alarms-api
 - baseURL: https://expressway.example.com/api/provisioning
   baseurl_source: declared
   description: Active and historical call information
   name: Cisco Expressway Calls API
+  phrasing_intents:
+  - id: listActiveCalls
+    intent: List active calls on Expressway
+    question: Which calls are currently active on my Expressway?
+  - id: getCallHistory
+    intent: Get Expressway call history
+    question: What was the status of my last 500 Expressway calls?
+  phrasing_ops: 2
   slug: cisco-expressway-calls-api
 - baseURL: https://expressway.example.com/api/provisioning
   baseurl_source: declared
   description: DNS server configuration management
   name: Cisco Expressway DNS API
+  phrasing_intents:
+  - id: listDnsServers
+    intent: List configured DNS servers
+    question: Which DNS servers are configured on my Expressway?
+  - id: createDnsServer
+    intent: Add a DNS server
+    question: How do I add a new DNS server to Expressway?
+  - id: updateDnsServer
+    intent: Update a DNS server
+    question: How do I change an existing DNS server address?
+  - id: deleteDnsServer
+    intent: Delete a DNS server
+    question: How do I remove a DNS server from Expressway?
+  phrasing_ops: 4
   slug: cisco-expressway-dns-api
 - baseURL: https://expressway.example.com/api/provisioning
   baseurl_source: declared
   description: Smart licensing status and usage
   name: Cisco Expressway Licensing API
+  phrasing_intents:
+  - id: getSmartLicensingStatus
+    intent: Get smart licensing status
+    question: Is my Expressway registered for smart licensing?
+  phrasing_ops: 1
   slug: cisco-expressway-licensing-api
 - baseURL: https://expressway.example.com/api/provisioning
   baseurl_source: declared
   description: NTP server configuration for time synchronization
   name: Cisco Expressway NTP API
+  phrasing_intents:
+  - id: listNtpServers
+    intent: List NTP servers configured for time sync
+    question: Which NTP servers are configured on my Expressway for time synchronization?
+  - id: createNtpServer
+    intent: Add a new NTP server
+    question: How do I add a new NTP server for time synchronization?
+  - id: updateNtpServer
+    intent: Update an existing NTP server
+    question: How do I change the address of an NTP server already configured on the Expressway?
+  - id: deleteNtpServer
+    intent: Remove an NTP server
+    question: How do I remove an NTP server from the Expressway configuration?
+  phrasing_ops: 4
   slug: cisco-expressway-ntp-api
 - baseURL: https://expressway.example.com/api/provisioning
   baseurl_source: declared
   description: Device registration status and details
   name: Cisco Expressway Registrations API
+  phrasing_intents:
+  - id: listRegistrations
+    intent: List devices currently registered with Expressway
+    question: Which endpoints are currently registered with my Expressway?
+  phrasing_ops: 1
   slug: cisco-expressway-registrations-api
 - baseURL: https://expressway.example.com/api/provisioning
   baseurl_source: declared
   description: System resource utilization metrics
   name: Cisco Expressway Resource Usage API
+  phrasing_intents:
+  - id: getResourceUsage
+    intent: Get Expressway system resource usage
+    question: How many rich media sessions is my Expressway handling right now?
+  - id: listTurnRelays
+    intent: List active TURN relay allocations
+    question: Which clients are currently using TURN relays on the Expressway?
+  phrasing_ops: 2
   slug: cisco-expressway-resource-usage-api
 - baseURL: https://expressway.example.com/api/provisioning
   baseurl_source: declared
   description: Search rule configuration for call routing decisions
   name: Cisco Expressway Search Rules API
+  phrasing_intents:
+  - id: listSearchRules
+    intent: List search rules
+    question: Which search rules are configured on my Expressway?
+  - id: createSearchRule
+    intent: Create a search rule
+    question: How do I route incoming calls to a target zone based on an alias pattern?
+  - id: updateSearchRule
+    intent: Update a search rule
+    question: How do I change the priority of an existing search rule?
+  - id: deleteSearchRule
+    intent: Delete a search rule
+    question: How do I remove a search rule from Expressway?
+  phrasing_ops: 4
   slug: cisco-expressway-search-rules-api
 - baseURL: https://expressway.example.com/api/provisioning
   baseurl_source: declared
   description: SFTP configuration for system upgrades
   name: Cisco Expressway SFTP API
+  phrasing_intents:
+  - id: getSftpConfig
+    intent: Get the SFTP upgrade server settings
+    question: Which SFTP server and path does Expressway use for system upgrades?
+  - id: updateSftpConfig
+    intent: Change the SFTP upgrade server settings
+    question: How do I point Expressway upgrades at a new SFTP server?
+  phrasing_ops: 2
   slug: cisco-expressway-sftp-api
 - baseURL: https://expressway.example.com/api/provisioning
   baseurl_source: declared
   description: SIP protocol configuration
   name: Cisco Expressway SIP API
+  phrasing_intents:
+  - id: getSipConfiguration
+    intent: Get SIP protocol settings
+    question: Which SIP ports and transport protocols does the Expressway listen on?
+  - id: updateSipConfiguration
+    intent: Update SIP protocol settings
+    question: How do I change the SIP session refresh interval?
+  phrasing_ops: 2
   slug: cisco-expressway-sip-api
 - baseURL: https://expressway.example.com/api/provisioning
   baseurl_source: declared
   description: System-level configuration and information
   name: Cisco Expressway System API
+  phrasing_intents:
+  - id: getSystemInfo
+    intent: Get Expressway system information
+    question: What software version and hardware is my Expressway running?
+  phrasing_ops: 1
   slug: cisco-expressway-system-api
 - baseURL: https://expressway.example.com/api/provisioning
   baseurl_source: declared
   description: System overview and health information
   name: Cisco Expressway System Status API
+  phrasing_intents:
+  - id: getSystemStatus
+    intent: Get the Expressway system status overview
+    question: What software version and uptime does my Expressway node report?
+  phrasing_ops: 1
   slug: cisco-expressway-system-status-api
 - baseURL: https://expressway.example.com/api/provisioning
   baseurl_source: declared
   description: Pre-search transform configuration for alias modification
   name: Cisco Expressway Transforms API
+  phrasing_intents:
+  - id: listTransforms
+    intent: List pre-search transforms
+    question: Which pre-search transforms are configured on my Expressway?
+  - id: createTransform
+    intent: Create a pre-search transform
+    question: How do I add a new alias rewrite rule before external searches?
+  - id: updateTransform
+    intent: Update a pre-search transform
+    question: How do I change the pattern or replacement of an existing pre-search transform?
+  - id: deleteTransform
+    intent: Delete a pre-search transform
+    question: How do I remove a pre-search transform from Expressway?
+  phrasing_ops: 4
   slug: cisco-expressway-transforms-api
 - baseURL: snmp://expressway.example.com:161
   baseurl_source: declared
   description: System upgrade operations
   name: Cisco Expressway Upgrade API
+  phrasing_intents:
+  - id: triggerUpgrade
+    intent: Start a system software upgrade
+    question: How do I upgrade the Expressway software over SFTP?
+  - id: getUpgradeStatus
+    intent: Check the system upgrade progress
+    question: Has the Expressway upgrade finished downloading?
+  phrasing_ops: 2
   slug: cisco-expressway-upgrade-api
 - baseURL: snmp://expressway.example.com:161
   baseurl_source: declared
   description: Zone configuration for call routing and firewall traversal
   name: Cisco Expressway Zones API
+  phrasing_intents:
+  - id: listEdgeTraversalServerZones
+    intent: List traversal server zones on Expressway-E
+    question: Which traversal server zones are configured on my Expressway-E?
+  - id: createEdgeTraversalServerZone
+    intent: Create an Expressway-E traversal server zone
+    question: How do I create a traversal server zone on Expressway-E for Expressway-C?
+  - id: updateEdgeTraversalServerZone
+    intent: Update an Expressway-E traversal server zone
+    question: How do I change the H.323 or SIP settings of an Expressway-E traversal server zone?
+  - id: deleteEdgeTraversalServerZone
+    intent: Delete an Expressway-E traversal server zone
+    question: How do I remove a traversal server zone from Expressway-E?
+  - id: listControllerTraversalClientZones
+    intent: List traversal client zones on Expressway-C
+    question: Which traversal client zones are configured on my Expressway-C?
+  - id: createControllerTraversalClientZone
+    intent: Create an Expressway-C traversal client zone
+    question: How do I create a traversal client zone on Expressway-C to reach Expressway-E?
+  - id: updateControllerTraversalClientZone
+    intent: Update an Expressway-C traversal client zone
+    question: How do I change the retry interval of an Expressway-C traversal client zone?
+  - id: deleteControllerTraversalClientZone
+    intent: Delete an Expressway-C traversal client zone
+    question: How do I remove a traversal client zone from Expressway-C?
+  phrasing_ops: 15
   slug: cisco-expressway-zones-api
 arazzos:
 - description: List active calls, active TURN relays, and recent call history for media diagnosis.
@@ -637,13 +791,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 59.24
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 63.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
@@ -651,7 +805,7 @@ score:
     developer_ergonomics: 57.0
     discoverability: 83.9
     operational_transparency: 47.6
-  previous_composite: 58.8
+  previous_composite: 59.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -667,8 +821,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

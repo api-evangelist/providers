@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,20 +48,23 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: start
+  title: ''
+  type: Login
+  url: https://flaimsystems.com/web/login
+- group: company
+  title: ''
+  type: Blog
+  url: https://flaimsystems.com/blog
 - group: other
   href: https://artifacts.apis.io/flaimsystems/hosts/flaimsystems-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/flaimsystems-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/flaimsystems/vendors/flaimsystems-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/flaimsystems-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/flaimsystems/security/flaimsystems-domain-security.yml
   title: ''
@@ -68,19 +73,30 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/flaimsystems
+  url: https://flaimsystems.com
+coverage:
+  detail: the company's own front door answers a browser with an anti-bot challenge, so nothing behind it is reachable by any reader
+  evidence:
+  - status: 403
+    url: https://equityzen.com/company/flaimsystems
+  reason: not-a-software-company
+  state: none
 created: '2026-12-02'
-description: 'Flaimsystems is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Flaim Systems designs, develops, and deploys immersive technology training systems that use virtual reality and multisensory simulation to replicate real‑world emergency conditions. It provides XR training solutions for firefighters, emergency responders, defense personnel, explosive ordnance disposal teams, and industrial workforces to develop operational readiness and safety skills. The company also offers a web‑based analytics platform, Capture, to record performance and competency data.
+image: https://flaimsystems.com/web/image/website/1/logo?unique=c141573
 layout: provider
 modified: '2026-12-02'
 name: Flaimsystems
 nav: Providers
 network: true
-overview: Flaimsystems is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: 'Flaimsystems is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Virtual Reality Training, Firefighter Training, Defense Training, Explosive Ordnance Disposal, and Workplace Safety.
+
+
+  Flaimsystems'' developer surface includes engineering blog and 4 more developer resources.'
 random_paper: 33
 score:
   band: minimal
-  composite: 0.7
+  composite: 5.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -89,31 +105,25 @@ score:
       mean: 15.1
       score: 2.2
       weight: 0.15
-    base: 2.68
+    base: 7.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.75
+    uncapped: 5.47
   coverage:
     artifact_dirs: 7
-    catalog_earned: 15.0
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 4.8
   facets:
-    access_clarity: 0.0
+    access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 26.8
+    developer_ergonomics: 2.3
+    discoverability: 48.2
     operational_transparency: 0.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 0.4
+  previous_composite: 0.7
   provenance:
     mcp: unknown
   regulatory:
@@ -122,8 +132,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 2.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -133,9 +143,15 @@ security:
 - kind: domain-security
   name: Flaimsystems Domain Security
   slug: flaimsystems-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: flaimsystems
 tags:
-- Company
-website: https://equityzen.com/company/flaimsystems
+- Virtual Reality Training
+- Firefighter Training
+- Defense Training
+- Explosive Ordnance Disposal
+- Workplace Safety
+- XR Training
+- Training Analytics
+website: https://flaimsystems.com
 ---

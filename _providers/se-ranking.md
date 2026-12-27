@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -603,7 +605,7 @@ score:
     catalog_gap: 39.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 14.4
@@ -611,7 +613,7 @@ score:
     developer_ergonomics: 65.1
     discoverability: 68.3
     operational_transparency: 66.7
-  previous_composite: 64.2
+  previous_composite: 64.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -628,8 +630,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -648,52 +650,76 @@ skill_count: 32
 skills:
 - name: ai-search-gaps-to-social-campaign
   slug: se-ranking-ai-search-gaps-to-social-campaign
+  url: https://artifacts.apis.io/se-ranking/skills/se-ranking-ai-search-gaps-to-social-campaign.md
 - name: client-onboarding-proposal
   slug: se-ranking-client-onboarding-proposal
+  url: https://artifacts.apis.io/se-ranking/skills/se-ranking-client-onboarding-proposal.md
 - name: local-gmb-visibility
   slug: se-ranking-local-gmb-visibility
+  url: https://artifacts.apis.io/se-ranking/skills/se-ranking-local-gmb-visibility.md
 - name: seo-ads
   slug: se-ranking-seo-ads
+  url: https://artifacts.apis.io/se-ranking/skills/se-ranking-seo-ads.md
 - name: seo-agency-landing-page
   slug: se-ranking-seo-agency-landing-page
+  url: https://artifacts.apis.io/se-ranking/skills/se-ranking-seo-agency-landing-page.md
 - name: seo-ai-search-share-of-voice
   slug: se-ranking-seo-ai-search-share-of-voice
+  url: https://artifacts.apis.io/se-ranking/skills/se-ranking-seo-ai-search-share-of-voice.md
 - name: seo-ai-social-report
   slug: se-ranking-seo-ai-social-report
+  url: https://artifacts.apis.io/se-ranking/skills/se-ranking-seo-ai-social-report.md
 - name: seo-api
   slug: se-ranking-seo-api
+  url: https://artifacts.apis.io/se-ranking/skills/se-ranking-seo-api.md
 - name: seo-backlink-gap
   slug: se-ranking-seo-backlink-gap
+  url: https://artifacts.apis.io/se-ranking/skills/se-ranking-seo-backlink-gap.md
 - name: seo-backlinks-profile
   slug: se-ranking-seo-backlinks-profile
+  url: https://artifacts.apis.io/se-ranking/skills/se-ranking-seo-backlinks-profile.md
 - name: seo-competitor-gap-analysis
   slug: se-ranking-seo-competitor-gap-analysis
+  url: https://artifacts.apis.io/se-ranking/skills/se-ranking-seo-competitor-gap-analysis.md
 - name: seo-competitor-pages
   slug: se-ranking-seo-competitor-pages
+  url: https://artifacts.apis.io/se-ranking/skills/se-ranking-seo-competitor-pages.md
 - name: seo-content-audit
   slug: se-ranking-seo-content-audit
+  url: https://artifacts.apis.io/se-ranking/skills/se-ranking-seo-content-audit.md
 - name: seo-content-brief
   slug: se-ranking-seo-content-brief
+  url: https://artifacts.apis.io/se-ranking/skills/se-ranking-seo-content-brief.md
 - name: seo-drift
   slug: se-ranking-seo-drift
+  url: https://artifacts.apis.io/se-ranking/skills/se-ranking-seo-drift.md
 - name: seo-firecrawl
   slug: se-ranking-seo-firecrawl
+  url: https://artifacts.apis.io/se-ranking/skills/se-ranking-seo-firecrawl.md
 - name: seo-gaps-to-social-campaign
   slug: se-ranking-seo-gaps-to-social-campaign
+  url: https://artifacts.apis.io/se-ranking/skills/se-ranking-seo-gaps-to-social-campaign.md
 - name: seo-geo
   slug: se-ranking-seo-geo
+  url: https://artifacts.apis.io/se-ranking/skills/se-ranking-seo-geo.md
 - name: seo-google
   slug: se-ranking-seo-google
+  url: https://artifacts.apis.io/se-ranking/skills/se-ranking-seo-google.md
 - name: seo-hreflang
   slug: se-ranking-seo-hreflang
+  url: https://artifacts.apis.io/se-ranking/skills/se-ranking-seo-hreflang.md
 - name: seo-images
   slug: se-ranking-seo-images
+  url: https://artifacts.apis.io/se-ranking/skills/se-ranking-seo-images.md
 - name: seo-keyword-cluster
   slug: se-ranking-seo-keyword-cluster
+  url: https://artifacts.apis.io/se-ranking/skills/se-ranking-seo-keyword-cluster.md
 - name: seo-keyword-niche
   slug: se-ranking-seo-keyword-niche
+  url: https://artifacts.apis.io/se-ranking/skills/se-ranking-seo-keyword-niche.md
 - name: seo-local
   slug: se-ranking-seo-local
+  url: https://artifacts.apis.io/se-ranking/skills/se-ranking-seo-local.md
 slug: se-ranking
 tags:
 - SEO

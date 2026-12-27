@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 1
@@ -338,7 +340,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.3
+  delta: 0.0
   facets:
     access_clarity: 46.8
     contract_governance: 18.2
@@ -359,7 +361,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.8
+  previous_composite: 44.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -376,8 +378,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 16.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -396,14 +398,19 @@ skill_count: 5
 skills:
 - name: Build and maintain a Reposit power station
   slug: reposit-power-build-power-station
+  url: https://artifacts.apis.io/reposit-power/skills/reposit-power-build-power-station.md
 - name: Dispatch a Reposit power station for grid support
   slug: reposit-power-dispatch-fleet-support
+  url: https://artifacts.apis.io/reposit-power/skills/reposit-power-dispatch-fleet-support.md
 - name: Read Reposit fleet and power station telemetry
   slug: reposit-power-read-fleet-telemetry
+  url: https://artifacts.apis.io/reposit-power/skills/reposit-power-read-fleet-telemetry.md
 - name: Read a Reposit household's own energy data
   slug: reposit-power-read-household-energy
+  url: https://artifacts.apis.io/reposit-power/skills/reposit-power-read-household-energy.md
 - name: Run an export curtailment against a Reposit power station
   slug: reposit-power-run-export-curtailment
+  url: https://artifacts.apis.io/reposit-power/skills/reposit-power-run-export-curtailment.md
 slug: reposit-power
 tags:
 - Energy

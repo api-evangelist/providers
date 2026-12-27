@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'First-party hosted Model Context Protocol server that exposes the same ad index to AI assistants (Claude, Codex, Cursor, Gemini). Streamable HTTP at https://api.adsmom.com/mcp, protected by OAuth 2.0 '
@@ -371,7 +373,7 @@ score:
     catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
@@ -384,7 +386,7 @@ score:
     countries:
     - latvia
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 44.5
+  previous_composite: 44.6
   provenance:
     conformance: first-party
     contracts:
@@ -400,8 +402,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -420,12 +422,16 @@ skill_count: 4
 skills:
 - name: Analyze TikTok creative strategy
   slug: adsmom-inc-analyze-tiktok-creative-strategy
+  url: https://artifacts.apis.io/adsmom-inc/skills/adsmom-inc-analyze-tiktok-creative-strategy.md
 - name: Pull a competitor's ads and their reach
   slug: adsmom-inc-pull-a-competitors-ads-and-reach
+  url: https://artifacts.apis.io/adsmom-inc/skills/adsmom-inc-pull-a-competitors-ads-and-reach.md
 - name: Start tracking a competitor
   slug: adsmom-inc-start-tracking-a-competitor
+  url: https://artifacts.apis.io/adsmom-inc/skills/adsmom-inc-start-tracking-a-competitor.md
 - name: Build a weekly competitive briefing
   slug: adsmom-inc-weekly-competitive-briefing
+  url: https://artifacts.apis.io/adsmom-inc/skills/adsmom-inc-weekly-competitive-briefing.md
 slug: adsmom-inc
 tags:
 - Company

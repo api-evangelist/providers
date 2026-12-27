@@ -4,26 +4,27 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
   - authentication
   - rate-limits
   - security
-  trial: false
+  trial: true
   try_now: true
 agent_readiness:
-  band: agent-native
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    cli: half
+    cli: full
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,10 +32,10 @@ agent_readiness:
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
-    idempotency: verified
+    idempotency: false
     markdown_negotiation: true
     mcp_registry_listing: na
-    mcp_server: documented
+    mcp_server: verified
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
@@ -43,29 +44,31 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.5
-  scored_at: '2026-12-20'
+  score: 63.0
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 44
-  human_in_the_loop: 9
+- acting_count: 10
+  human_in_the_loop: 0
   name: FlashData Agentic Access
-  operation_count: 90
+  operation_count: 34
   slug: flashdata-dev-agentic-access
-  summary_line: 90 operations · 44 acting · 9 human-in-the-loop
+  summary_line: 34 operations · 10 acting
 api_count: 1
 apis:
 - baseURL: https://data.flashdata.dev
   baseurl_source: declared
   description: 'Run Google Search (web, images, news, shopping, videos, places) and YouTube Data (search, extended search, metadata, transcripts, captions, channels, suggestions, license labels) queries in realtime, '
-  name: FlashData Data Queries API
+  name: FlashData Google Search and YouTube Data API
   slug: flashdata-dev-data-queries-api
 - baseURL: https://api.flashdata.dev/v2
   baseurl_source: declared
@@ -102,47 +105,7 @@ apis:
   description: Public health and status endpoints.
   name: FlashData System API
   slug: flashdata-dev-system-api
-- baseURL: https://api.flashdata.dev/v2
-  baseurl_source: declared
-  description: The Account API from FlashData, for account.
-  name: FlashData Account API
-  slug: flashdata-dev-account-api
-- baseURL: https://api.flashdata.dev/v2
-  baseurl_source: declared
-  description: The Auth API from FlashData, for auth.
-  name: FlashData Auth API
-  slug: flashdata-dev-auth-api
-- baseURL: https://api.flashdata.dev/v2
-  baseurl_source: declared
-  description: The Billing API from FlashData, for billing.
-  name: FlashData Billing API
-  slug: flashdata-dev-billing-api
-- baseURL: https://api.flashdata.dev/v2
-  baseurl_source: declared
-  description: The Delivery API from FlashData, for delivery.
-  name: FlashData Delivery API
-  slug: flashdata-dev-delivery-api
-- baseURL: https://api.flashdata.dev/v2
-  baseurl_source: declared
-  description: The Onboarding API from FlashData, for onboarding.
-  name: FlashData Onboarding API
-  slug: flashdata-dev-onboarding-api
-- baseURL: https://api.flashdata.dev/v2
-  baseurl_source: declared
-  description: The Overview API from FlashData, for overview.
-  name: FlashData Overview API
-  slug: flashdata-dev-overview-api
-- baseURL: https://api.flashdata.dev/v2
-  baseurl_source: declared
-  description: The Playground API from FlashData, for playground.
-  name: FlashData Playground API
-  slug: flashdata-dev-playground-api
-- baseURL: https://api.flashdata.dev/v2
-  baseurl_source: declared
-  description: The Trial Credits API from FlashData, for trial credits.
-  name: FlashData Trial Credits API
-  slug: flashdata-dev-trial-credits-api
-artifact_total: 80
+artifact_total: 90
 asyncapis:
 - description: ''
   name: Flashdata Dev Webhooks
@@ -156,7 +119,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/flashdata-dev/capabilities/flashdata-dev-capability-edges.yml
   title: FlashData Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/flashdata-dev-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/flashdata-dev/rate-limits/flashdata-dev-rate-limits.yml
@@ -170,7 +133,7 @@ common:
 - group: build
   href: https://artifacts.apis.io/flashdata-dev/mcp/flashdata-dev-tool-crosswalk.yml
   title: ''
-  type: ToolCrosswalk
+  type: X-ToolCrosswalk
   url: mcp/flashdata-dev-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/flashdata-dev/mcp/flashdata-dev-mcp.yml
@@ -180,7 +143,7 @@ common:
 - group: build
   href: https://artifacts.apis.io/flashdata-dev/integrations/flashdata-dev-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/flashdata-dev-integration-edges.yml
 - group: auth
   href: https://artifacts.apis.io/flashdata-dev/security/flashdata-dev-trust-center.yml
@@ -235,11 +198,6 @@ common:
 - group: design
   href: https://artifacts.apis.io/flashdata-dev/conventions/flashdata-dev-conventions.yml
   title: ''
-  type: Idempotency
-  url: conventions/flashdata-dev-conventions.yml
-- group: design
-  href: https://artifacts.apis.io/flashdata-dev/conventions/flashdata-dev-conventions.yml
-  title: ''
   type: Conventions
   url: conventions/flashdata-dev-conventions.yml
 - group: auth
@@ -270,12 +228,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/flashdata-dev/hosts/flashdata-dev-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/flashdata-dev-hosts.yml
 - group: other
   href: https://artifacts.apis.io/flashdata-dev/vendors/flashdata-dev-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/flashdata-dev-vendors.yml
 - group: build
   href: https://artifacts.apis.io/flashdata-dev/packages/flashdata-dev-packages.yml
@@ -333,15 +291,31 @@ common:
   type: GettingStarted
   url: https://flashdata.dev/docs/guides/quickstart
 - group: operate
-  title: ''
+  title: Contact and support (support@flashdata.dev)
   type: Support
-  url: https://flashdata.dev/faq
+  url: https://flashdata.dev/contact
 - group: auth
   title: ''
   type: Security
   url: https://flashdata.dev/security
+- group: operate
+  title: ''
+  type: FAQ
+  url: https://flashdata.dev/faq
+- group: start
+  title: ''
+  type: Login
+  url: https://flashdata.dev/login
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://flashdata.dev/legal/privacy
+- group: agent
+  title: ''
+  type: MCPServer
+  url: https://flashdata.dev/mcp
 created: '2026-11-08'
-description: FlashData provides Google Search, YouTube Data and YouTube Download APIs. Retrieve structured Google web, image, news, shopping, video and places results; search YouTube, read video and channel metadata, existing transcripts and captions, suggestions and license-label metadata; or deliver YouTube video and audio files asynchronously to your own cloud storage. Use HTTPS requests with an API key, the hosted MCP server at data.flashdata.dev/mcp (or the local @flashdata-dev/mcp stdio package), or FlashData agent skills for coding agents. One shared Credits balance covers every product. Try the homepage playground without an account; eligible new accounts receive trial Credits after email verification with no credit card required, then continue pay-as-you-go or on a subscription.
+description: FlashData provides Google Search, YouTube Data and YouTube Download APIs. Retrieve structured Google web, image, news, shopping, video and places results; find videos and read video and channel metadata, existing transcripts and captions, suggestions and license labels; or deliver YouTube video and audio files to your own cloud storage. Call the APIs over HTTPS with an API key, connect through the hosted MCP server at data.flashdata.dev/mcp, or install FlashData skills for your coding agent. One shared Credits balance covers every product. Try the homepage playground without an account, then start with a free trial (no credit card required) after email verification. Continue on pay as you go with no monthly fee, or choose a subscription with included Credits and lower usage rates.
 image: https://flashdata.dev/opengraph-image
 json_schemas:
 - name: AccountDeletionRequest
@@ -504,26 +478,29 @@ json_schemas:
   property_count: 3
   slug: flashdata-dev-update-onboarding-request
 jsonld:
-- class_count: 115
+- class_count: 75
   name: Flashdata Dev Context
-  property_count: 249
+  property_count: 157
   slug: flashdata-dev-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at flashdata.dev requiring an API key.
+- description: Remote MCP server at data.flashdata.dev over streamable HTTP requiring an API key; 22 tools listed.
+  name: FlashData MCP — Google Search and YouTube
+  slug: flashdata-mcp-google-search-and-youtube
+- description: ''
   name: FlashData MCP Server
-  slug: flashdata-dev-mcp-yml
-modified: '2026-12-02'
+  slug: mcp
+modified: '2026-12-24'
 name: FlashData
 nav: Providers
 network: true
-overview: 'FlashData publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Data Queries API, Agent Connections API, API Keys API, and 13 more. Tagged areas include SERP, Video Metadata, Media Download, Cloud Storage, and Developer Tools.
+overview: 'FlashData publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Google Search and YouTube Data API, Agent Connections API, API Keys API, and 5 more. Tagged areas include SERP, Video Metadata, Media Download, Cloud Storage, and Developer Tools.
 
 
   The FlashData catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  FlashData''s developer surface includes CLI, changelog, authentication, documentation, engineering blog, pricing, signup flow, and 34 more developer resources.'
+  FlashData''s developer surface includes CLI, changelog, authentication, documentation, engineering blog, pricing, signup flow, and 37 more developer resources.'
 plans:
 - name: FlashData Plans Pricing
   plan_count: 6
@@ -535,27 +512,27 @@ rate_limits:
   slug: flashdata-dev-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 100
+  effective_rule_count: 101
   extends:
   - spectral:oas
   name: FlashData API Rules
-  rule_count: 59
+  rule_count: 60
   severity_counts:
-    error: 43
+    error: 46
     hint: 0
-    info: 3
-    warn: 13
+    info: 4
+    warn: 10
   slug: flashdata-dev-rules
 score:
   band: strong
-  composite: 65.9
+  composite: 66.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.24
+      contribution: 2.79
       facet: regulatory
       mean: 15.1
-      score: 30.0
+      score: 33.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -563,9 +540,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.36
+    base: 64.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.89
+    uncapped: 66.53
   coverage:
     artifact_dirs: 30
     catalog_earned: 82.8
@@ -573,12 +550,12 @@ score:
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.6
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 76.0
-    developer_ergonomics: 69.1
+    contract_quality: 75.8
+    developer_ergonomics: 69.8
     discoverability: 75.0
     operational_transparency: 50.0
   needs_work:
@@ -587,25 +564,25 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 64.6
+  previous_composite: 65.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
-      total: 16
+      marker_coverage: 0.0
+      total: 8
     mcp: first-party
-    skills: unknown
+    skills: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 33.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -623,10 +600,62 @@ security:
   name: FlashData Trust Center
   slug: flashdata-dev-trust-center
   summary_line: ISO 27001, GDPR
-skill_count: 1
+skill_count: 18
 skills:
 - name: get-health
   slug: flashdata-dev-get-health
+  url: https://artifacts.apis.io/flashdata-dev/skills/flashdata-dev-get-health.md
+- name: flashdata-mcp
+  slug: flashdata-mcp
+  url: https://artifacts.apis.io/flashdata-dev/skills/flashdata-mcp.md
+- name: flashdata
+  slug: flashdata
+  url: https://artifacts.apis.io/flashdata-dev/skills/flashdata.md
+- name: google-image-search
+  slug: google-image-search
+  url: https://artifacts.apis.io/flashdata-dev/skills/google-image-search.md
+- name: google-news
+  slug: google-news
+  url: https://artifacts.apis.io/flashdata-dev/skills/google-news.md
+- name: google-places
+  slug: google-places
+  url: https://artifacts.apis.io/flashdata-dev/skills/google-places.md
+- name: google-search
+  slug: google-search
+  url: https://artifacts.apis.io/flashdata-dev/skills/google-search.md
+- name: google-shopping
+  slug: google-shopping
+  url: https://artifacts.apis.io/flashdata-dev/skills/google-shopping.md
+- name: google-video-search
+  slug: google-video-search
+  url: https://artifacts.apis.io/flashdata-dev/skills/google-video-search.md
+- name: youtube-autocomplete
+  slug: youtube-autocomplete
+  url: https://artifacts.apis.io/flashdata-dev/skills/youtube-autocomplete.md
+- name: youtube-captions
+  slug: youtube-captions
+  url: https://artifacts.apis.io/flashdata-dev/skills/youtube-captions.md
+- name: youtube-channel
+  slug: youtube-channel
+  url: https://artifacts.apis.io/flashdata-dev/skills/youtube-channel.md
+- name: youtube-download
+  slug: youtube-download
+  url: https://artifacts.apis.io/flashdata-dev/skills/youtube-download.md
+- name: youtube-extended-search
+  slug: youtube-extended-search
+  url: https://artifacts.apis.io/flashdata-dev/skills/youtube-extended-search.md
+- name: youtube-license-check
+  slug: youtube-license-check
+  url: https://artifacts.apis.io/flashdata-dev/skills/youtube-license-check.md
+- name: youtube-metadata
+  slug: youtube-metadata
+  url: https://artifacts.apis.io/flashdata-dev/skills/youtube-metadata.md
+- name: youtube-search
+  slug: youtube-search
+  url: https://artifacts.apis.io/flashdata-dev/skills/youtube-search.md
+- name: youtube-transcript
+  slug: youtube-transcript
+  url: https://artifacts.apis.io/flashdata-dev/skills/youtube-transcript.md
 slug: flashdata-dev
 tags:
 - SERP

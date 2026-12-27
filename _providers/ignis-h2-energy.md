@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,20 +48,19 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://ignisenergy.com/news/
 - group: other
   href: https://artifacts.apis.io/ignis-h2-energy/hosts/ignis-h2-energy-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/ignis-h2-energy-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/ignis-h2-energy/vendors/ignis-h2-energy-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/ignis-h2-energy-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/ignis-h2-energy/security/ignis-h2-energy-domain-security.yml
   title: ''
@@ -68,52 +69,52 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.nasdaqprivatemarket.com/
+  url: https://ignisenergy.com
 coverage:
-  checked: '2026-12-04'
-  detail: Nasdaq Private Market hosts no developer API for Ignis H2 Energy and provides only a web portal.
+  checked: '2026-12-23'
+  detail: Company website provides no developer documentation or API specifications
   evidence:
   - status: 200
-    url: https://www.nasdaqprivatemarket.com/
-  reason: not-a-software-company
+    url: https://ignisenergy.com
+  reason: no-developer-program
   state: none
 created: '2026-12-03'
-description: 'Ignis H2 Energy is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Ignis H2 Energy is a sustainable geothermal energy company focused on developing hydrogen‑based power solutions. Their platform leverages proprietary AI/ML prospecting to screen over 775 million acres, with more than 1,200 megaton‑scale stations completed and four drill‑ready assets advanced in 2025. The business model deploys capital in stages, retiring subsurface risk early and funding construction for long‑term carbon‑free baseload power. Ignis H2 Energy aims to provide 24/7 carbon‑free electricity through innovative geothermal‑hydrogen integration.
 layout: provider
 modified: '2026-12-03'
 name: Ignis H2 Energy
 nav: Providers
 network: true
-overview: Ignis H2 Energy is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: Ignis H2 Energy is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Geothermal, Hydrogen, and Sustainable.
 random_paper: 32
 score:
   band: minimal
-  composite: 0.9
+  composite: 2.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.77
+      contribution: -1.69
       facet: regulatory
-      mean: 15.1
-      score: 3.3
+      mean: 13.2
+      score: 1.9
       weight: 0.15
-    base: 2.68
+    base: 4.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.91
+    uncapped: 2.95
   coverage:
-    artifact_dirs: 5
-    catalog_earned: 15.0
+    artifact_dirs: 7
+    catalog_earned: 25.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 2.0
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
+    discoverability: 46.4
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -121,18 +122,17 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 0.4
-  provenance: null
+  previous_composite: 0.9
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 3.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    matched_via: tags
+    regime: Energy & Utilities
+    regime_id: energy_utilities
+    score: 1.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -143,9 +143,13 @@ security:
 - kind: domain-security
   name: Ignis H2 Energy Domain Security
   slug: ignis-h2-energy-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: ignis-h2-energy
 tags:
 - Company
-website: https://www.nasdaqprivatemarket.com/
+- Energy
+- Geothermal
+- Hydrogen
+- Sustainable
+website: https://ignisenergy.com
 ---

@@ -10,19 +10,19 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
@@ -37,29 +37,43 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-12-20'
+  score: 18.3
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: agent
+  href: https://artifacts.apis.io/fibrecoatgmbh/well-known/fibrecoatgmbh-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/fibrecoatgmbh-well-known.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://fibrecoat.de/terms-and-conditions/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://fibrecoat.de/wp-content/uploads/2025/08/Datenschutzerklarung-Fibrecoat-25-07-2025.pdf
+- group: company
+  title: ''
+  type: Blog
+  url: https://fibrecoat.de/category/blog/
 - group: other
   href: https://artifacts.apis.io/fibrecoatgmbh/hosts/fibrecoatgmbh-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/fibrecoatgmbh-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/fibrecoatgmbh/vendors/fibrecoatgmbh-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/fibrecoatgmbh-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/fibrecoatgmbh/security/fibrecoatgmbh-domain-security.yml
   title: ''
@@ -68,44 +82,56 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/fibrecoatgmbh
+  url: https://fibrecoat.de
+coverage:
+  checked: '2026-12-22'
+  detail: the company's website is reachable but provides no machine‑readable API specification
+  evidence:
+  - status: 200
+    url: https://fibrecoat.de
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-12-01'
-description: 'Fibrecoatgmbh is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: FibreCoat GmbH develops and produces fibre‑based materials, offering metal‑coated bi‑component multi‑filament yarns with basalt or glass cores and a metallic sheath, and polymer‑coated yarns with an E‑glass core and polypropylene sheath. The company supplies these reinforced composites for automotive, space, defence and construction applications.
+image: https://fibrecoat.de/wp-content/uploads/2022/04/FC-logo-BW.png
 layout: provider
 modified: '2026-12-01'
 name: Fibrecoatgmbh
 nav: Providers
 network: true
-overview: Fibrecoatgmbh is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: 'Fibrecoatgmbh is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Fibre Materials, Metal‑Coated Fibres, Polymer‑Coated Fibres, Defence, and Automotive.
+
+
+  Fibrecoatgmbh''s developer surface includes engineering blog and 6 more developer resources.'
 random_paper: 37
 score:
   band: minimal
-  composite: 0.7
+  composite: 8.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.93
+      contribution: 0.01
       facet: regulatory
       mean: 15.1
-      score: 2.2
+      score: 15.2
       weight: 0.15
-    base: 2.68
+    base: 8.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.75
+    uncapped: 8.7
   coverage:
-    artifact_dirs: 4
-    catalog_earned: 15.0
+    artifact_dirs: 7
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 8.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 26.8
+    developer_ergonomics: 2.3
+    discoverability: 48.2
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -113,19 +139,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 0.4
-  provenance: null
+  previous_composite: 0.7
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 2.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 15.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -137,6 +162,12 @@ security:
   summary_line: TLSv1.3 · DMARC
 slug: fibrecoatgmbh
 tags:
-- Company
-website: https://equityzen.com/company/fibrecoatgmbh
+- Fibre Materials
+- Metal‑Coated Fibres
+- Polymer‑Coated Fibres
+- Defence
+- Automotive
+- Construction
+- Composite Materials
+website: https://fibrecoat.de
 ---

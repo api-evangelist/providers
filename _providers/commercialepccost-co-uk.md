@@ -258,6 +258,7 @@ skill_count: 1
 skills:
 - name: submit-a-commercial-epc-enquiry
   slug: commercialepccost-co-uk-submit-a-commercial-epc-enquiry
+  url: https://artifacts.apis.io/commercialepccost-co-uk/skills/commercialepccost-co-uk-submit-a-commercial-epc-enquiry.md
 slug: commercialepccost-co-uk
 tags:
 - Company

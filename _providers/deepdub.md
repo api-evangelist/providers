@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -63,41 +65,132 @@ apis:
   baseurl_source: contract
   description: The Dubbing API from Deepdub — 4 operation(s) for dubbing.
   name: Deepdub Dubbing API
+  phrasing_intents:
+  - id: create_dubbing_job_dubbing_job_post
+    intent: Submit a video for AI dubbing
+    question: How do I submit a video to be dubbed into another language?
+  - id: get_dubbing_job_dubbing_job__request_id__get
+    intent: Check a dubbing job's status
+    question: Has my dubbed video finished processing yet?
+  - id: update_request_handler_dubbing_job__request_id__put
+    intent: Change a dubbing job's need-by date
+    question: Can I move a dubbing job's need-by date?
+  - id: cancel_request_handler_dubbing_job__request_id__delete
+    intent: Cancel a dubbing job
+    question: Can I cancel a dubbing job that hasn't finished?
+  - id: create_redubbing_job_handler_dubbing_job__request_id__patch
+    intent: Submit redubbing feedback
+    question: How do I report timing issues in a finished dub?
+  - id: list_dubbing_jobs_dubbing_jobs_get
+    intent: List my dubbing jobs
+    question: Which dubbing jobs have I submitted?
+  - id: add_source_handler_dubbing_job__request_id__sources_post
+    intent: Attach an extra source to a dubbing job
+    question: Can I add subtitles or audio hints to a dubbing job after submitting it?
+  phrasing_ops: 7
   slug: deepdub-dubbing-api
 - baseURL: https://restapi.deepdub.ai/api/v1
   baseurl_source: declared
   description: The Gender Detection API from Deepdub — 2 operation(s) for gender detection.
   name: Deepdub Gender Detection API
+  phrasing_intents:
+  - id: classifyGender
+    intent: Classify the gender of a speaker from an audio URL
+    question: Can I classify the gender of a speaker from an audio file hosted on S3?
+  - id: classifyGenderUpload
+    intent: Classify the gender of a speaker from an uploaded audio file
+    question: How do I classify a speaker's gender from an audio file I upload?
+  phrasing_ops: 2
   slug: deepdub-gender-detection-api
 - baseURL: https://restapi.deepdub.ai/api/v1
   baseurl_source: declared
   description: The Infrastructure API from Deepdub — 2 operation(s) for infrastructure.
   name: Deepdub Infrastructure API
+  phrasing_intents:
+  - id: getConcurrentConnectionsBatch
+    intent: Get autoscaling connections for several models
+    question: How many machines and connections are available across several models at once?
+  - id: getConcurrentConnections
+    intent: Get a model's autoscaling connections
+    question: How many machines and connections does one model currently have?
+  - id: updateConcurrentConnections
+    intent: Change a model's autoscaling group size
+    question: How do I scale up or down the machines behind a model?
+  phrasing_ops: 3
   slug: deepdub-infrastructure-api
 - baseURL: https://restapi.deepdub.ai/api/v1
   baseurl_source: declared
   description: The Issues API from Deepdub — 2 operation(s) for issues.
   name: Deepdub Issues API
+  phrasing_intents:
+  - id: createIssue
+    intent: Report a problem with a TTS generation
+    question: How do I report a bad word in a generated TTS audio?
+  - id: getIssue
+    intent: Get a TTS issue
+    question: Has my TTS issue been resolved?
+  - id: updateIssue
+    intent: Update a TTS issue
+    question: Can I change the problem word on an existing TTS issue?
+  - id: deleteIssue
+    intent: Archive a TTS issue
+    question: How do I archive a TTS issue I reported?
+  phrasing_ops: 4
   slug: deepdub-issues-api
 - baseURL: https://restapi.deepdub.ai/api/v1
   baseurl_source: declared
   description: The TTS API from Deepdub — 1 operation(s) for tts.
   name: Deepdub TTS API
+  phrasing_intents:
+  - id: generateTTS
+    intent: Generate and stream TTS audio
+    question: How do I turn a script into streaming speech?
+  phrasing_ops: 1
   slug: deepdub-tts-api
 - baseURL: https://restapi.deepdub.ai/api/v1
   baseurl_source: declared
   description: The Usage API from Deepdub — 2 operation(s) for usage.
   name: Deepdub Usage API
+  phrasing_intents:
+  - id: getUsageConcurrent
+    intent: Get daily concurrent capacity usage
+    question: How many concurrent capacity units did I use each day?
+  - id: getUsageConcurrentByModel
+    intent: Get concurrent usage per model
+    question: What is my total concurrent capacity usage per model?
+  phrasing_ops: 2
   slug: deepdub-usage-api
 - baseURL: https://restapi.deepdub.ai/api/v1
   baseurl_source: declared
   description: The Voice API from Deepdub — 2 operation(s) for voice.
   name: Deepdub Voice API
+  phrasing_intents:
+  - id: getVoicePrompts
+    intent: List my voice prompts
+    question: Which voice prompts do I have in my account?
+  - id: createVoicePrompt
+    intent: Upload a voice sample to the voice bank
+    question: How do I add a new voice to my voice bank?
+  - id: updateVoicePrompt
+    intent: Update a voice prompt's metadata
+    question: Can I change the gender or age on a voice prompt I already have?
+  - id: getVoicePromptById
+    intent: Get a voice prompt by ID
+    question: What gender and age is a particular voice prompt?
+  - id: deleteVoicePrompt
+    intent: Delete a voice prompt
+    question: Can I permanently remove a voice prompt?
+  phrasing_ops: 5
   slug: deepdub-voice-api
 - baseURL: https://dubbing.deepdub.app
   baseurl_source: contract
   description: The Provenance API from Deepdub — 1 operation(s) for provenance.
   name: Deepdub Provenance API
+  phrasing_intents:
+  - id: verifyContentProvenance
+    intent: Check a delivered video's C2PA provenance
+    question: Did the delivered video carry a C2PA manifest when it was produced?
+  phrasing_ops: 1
   slug: deepdub-provenance-api
 artifact_total: 24
 collections:
@@ -380,7 +473,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 31.9
     contract_governance: 18.2
@@ -394,7 +487,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.9
+  previous_composite: 49.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -411,8 +504,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -431,8 +524,10 @@ skill_count: 2
 skills:
 - name: Generate expressive TTS audio with Deepdub
   slug: deepdub-generate-tts
+  url: https://artifacts.apis.io/deepdub/skills/deepdub-generate-tts.md
 - name: Submit and track a Deepdub dubbing job
   slug: deepdub-submit-dubbing-job
+  url: https://artifacts.apis.io/deepdub/skills/deepdub-submit-dubbing-job.md
 slug: deepdub
 tags:
 - Company

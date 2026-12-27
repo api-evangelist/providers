@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 48.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 56
   human_in_the_loop: 0
@@ -66,151 +68,556 @@ apis:
   baseurl_source: declared
   description: Access execution history and run details
   name: Activepieces Flow Runs API
+  phrasing_intents:
+  - id: getV1FlowRuns
+    intent: List flow runs
+    question: How do I see the runs of a flow?
+  - id: getV1FlowRunsCountByStatus
+    intent: Count flow runs by status
+    question: How many flow runs are in each status?
+  - id: getV1FlowRunsById
+    intent: Get a flow run
+    question: How do I look up one flow run by its ID?
+  - id: postV1FlowRunsCancel
+    intent: Cancel paused or queued flow runs
+    question: How do I cancel several paused flow runs at once?
+  phrasing_ops: 4
   slug: activepieces-flow-runs-api
 - baseURL: https://cloud.activepieces.com/api/v1
   baseurl_source: declared
   description: Manage automation workflows
   name: Activepieces Flows API
+  phrasing_intents:
+  - id: postV1Flows
+    intent: Create a flow
+    question: How do I create a new flow from a template?
+  - id: getV1Flows
+    intent: List flows in a project
+    question: Which flows are in my project?
+  - id: postV1FlowsById
+    intent: Apply an operation to a flow
+    question: How do I trigger a flow by its id?
+  - id: getV1FlowsById
+    intent: Get a flow
+    question: What steps and settings does a flow have?
+  - id: deleteV1FlowsById
+    intent: Delete a flow
+    question: How do I delete a flow?
+  - id: getV1FlowsByIdTemplate
+    intent: Export a flow as a template
+    question: How do I export a flow as a template?
+  phrasing_ops: 6
   slug: activepieces-flows-api
 - baseURL: https://cloud.activepieces.com/api/v1
   baseurl_source: declared
   description: Organize flows with folders
   name: Activepieces Folders API
+  phrasing_intents:
+  - id: postV1Folders
+    intent: Create a folder
+    question: How do I create a new folder in a project?
+  - id: getV1Folders
+    intent: List project folders
+    question: What folders exist in my project?
+  - id: postV1FoldersById
+    intent: Rename a folder
+    question: Can I rename an existing folder?
+  - id: getV1FoldersById
+    intent: Get a folder
+    question: How do I look up one folder by id?
+  - id: deleteV1FoldersById
+    intent: Delete a folder
+    question: How do I delete a folder?
+  phrasing_ops: 5
   slug: activepieces-folders-api
 - baseURL: https://cloud.activepieces.com/api/v1
   baseurl_source: declared
   description: Manage integration pieces
   name: Activepieces Pieces API
+  phrasing_intents:
+  - id: postV1Pieces
+    intent: Add a piece to a platform
+    question: How do I add a new piece to my ActivePieces platform?
+  phrasing_ops: 1
   slug: activepieces-pieces-api
 - baseURL: https://cloud.activepieces.com/api/v1
   baseurl_source: declared
   description: Project management
   name: Activepieces Projects API
+  phrasing_intents:
+  - id: postV1Projects
+    intent: Create a project
+    question: How do I create a new project?
+  - id: getV1Projects
+    intent: List projects
+    question: Which projects exist in my workspace?
+  - id: postV1ProjectsById
+    intent: Create or update a project by ID
+    question: Can I create a project using a specific ID?
+  - id: deleteV1ProjectsById
+    intent: Delete a project
+    question: How do I delete a project?
+  phrasing_ops: 4
   slug: activepieces-projects-api
 - baseURL: https://cloud.activepieces.com/api/v1
   baseurl_source: declared
   description: Flow templates
   name: Activepieces Templates API
+  phrasing_intents:
+  - id: getV1TemplatesById
+    intent: Get a template
+    question: How do I fetch one template by its ID?
+  - id: postV1TemplatesById
+    intent: Update a template
+    question: How do I rename or retag an existing template?
+  - id: deleteV1TemplatesById
+    intent: Delete a template
+    question: How do I delete a template I no longer use?
+  - id: getV1TemplatesCategories
+    intent: List template categories
+    question: What categories are templates grouped into?
+  - id: getV1Templates
+    intent: List templates
+    question: How do I find templates that use a particular piece?
+  - id: postV1Templates
+    intent: Create a template
+    question: How do I create a new template from flows?
+  phrasing_ops: 6
   slug: activepieces-templates-api
 - baseURL: https://cloud.activepieces.com/api/v1
   baseurl_source: declared
   description: User management
   name: Activepieces Users API
+  phrasing_intents:
+  - id: getV1Users
+    intent: List users
+    question: Who are the users in my ActivePieces account?
+  - id: postV1UsersById
+    intent: Update a user's role or status
+    question: How do I change a user's role?
+  - id: deleteV1UsersById
+    intent: Delete a user
+    question: How do I remove a user from my account?
+  - id: getV1UsersById
+    intent: Get a user
+    question: What role does a particular user have?
+  phrasing_ops: 4
   slug: activepieces-users-api
 - baseURL: https://cloud.activepieces.com/api/v1
   baseurl_source: declared
   description: Worker queue metrics
   name: Activepieces Worker Machines API
+  phrasing_intents:
+  - id: getV1WorkerMachinesQueueMetrics
+    intent: Get worker machine queue metrics
+    question: How many worker machines are in the queue right now?
+  phrasing_ops: 1
   slug: activepieces-worker-machines-api
 - baseURL: https://cloud.activepieces.com/api
   baseurl_source: declared
   description: The agent API from Activepieces — 5 operation(s) for agent.
   name: Activepieces Agent API
+  phrasing_intents:
+  - id: postV1ProjectsByProjectIdAgentToolsMcpValidate
+    intent: Probe an MCP server configured as an agent tool
+    question: How do I check that an MCP server my agent tool calls is reachable?
+  - id: postV1AgentsConversations
+    intent: Start a new agent conversation
+    question: How do I start a new conversation with an agent?
+  - id: getV1AgentsConversations
+    intent: List agent conversations
+    question: What conversations have my agents had?
+  - id: getV1AgentsConversationsById
+    intent: Get an agent conversation
+    question: What is in one agent conversation?
+  - id: postV1AgentsConversationsById
+    intent: Rename or retarget an existing agent conversation
+    question: Can I rename an agent conversation I already started?
+  - id: deleteV1AgentsConversationsById
+    intent: Delete an agent conversation
+    question: How do I delete an agent conversation?
+  - id: getV1AgentsConversationsByIdMessages
+    intent: List messages in an agent conversation
+    question: What messages have been exchanged in an agent conversation?
+  - id: postV1AgentsConversationsByIdMessages
+    intent: Send a message to an agent conversation
+    question: How do I send a message to an agent conversation?
+  phrasing_ops: 9
   slug: activepieces-agent-api
 - baseURL: https://cloud.activepieces.com/api
   baseurl_source: declared
   description: The app-connections API from Activepieces — 5 operation(s) for app-connections.
   name: Activepieces App Connections API
+  phrasing_intents:
+  - id: postV1AppConnections
+    intent: Create or refresh an app connection
+    question: How do I connect a new account to a piece like Slack or Google Sheets?
+  - id: getV1AppConnections
+    intent: List app connections
+    question: Which app connections are set up in my project?
+  - id: getV1AppConnectionsById
+    intent: Get an app connection
+    question: How do I look up one app connection by its ID?
+  - id: postV1AppConnectionsById
+    intent: Rename or update an existing app connection
+    question: How do I rename an app connection I already created?
+  - id: deleteV1AppConnectionsById
+    intent: Delete an app connection
+    question: How do I disconnect a piece and remove its saved credentials?
+  - id: getV1AppConnectionsOwners
+    intent: List owners of app connections
+    question: Who is the owner of each app connection in my project?
+  - id: postV1AppConnectionsReplace
+    intent: Replace one app connection with another
+    question: How do I swap one app connection for another?
+  - id: postV1AppConnectionsOauth2AuthorizationUrl
+    intent: Get an OAuth2 authorization URL
+    question: How do I get the OAuth2 URL to connect a piece?
+  phrasing_ops: 8
   slug: activepieces-app-connections-api
 - baseURL: https://cloud.activepieces.com/api
   baseurl_source: declared
   description: The embedding API from Activepieces — 1 operation(s) for embedding.
   name: Activepieces Embedding API
+  phrasing_intents:
+  - id: postV1EmbedSubdomainAllowedEmbedOrigins
+    intent: Allow origins to embed the platform
+    question: How do I let my own domains embed the platform in an iframe?
+  phrasing_ops: 1
   slug: activepieces-embedding-api
 - baseURL: https://cloud.activepieces.com/api
   baseurl_source: declared
   description: The event-destinations API from Activepieces — 1 operation(s) for event-destinations.
   name: Activepieces Event Destinations API
+  phrasing_intents:
+  - id: getV1EventDestinations
+    intent: List event destinations
+    question: Which event destinations are configured for my workflows?
+  phrasing_ops: 1
   slug: activepieces-event-destinations-api
 - baseURL: https://cloud.activepieces.com/api
   baseurl_source: declared
   description: The git-repos API from Activepieces — 1 operation(s) for git-repos.
   name: Activepieces Git Repos API
+  phrasing_intents:
+  - id: postV1GitRepos
+    intent: Set up a git repository for a project
+    question: How do I connect a git repo to a project?
+  phrasing_ops: 1
   slug: activepieces-git-repos-api
 - baseURL: https://cloud.activepieces.com/api
   baseurl_source: declared
   description: The global-connections API from Activepieces — 2 operation(s) for global-connections.
   name: Activepieces Global Connections API
+  phrasing_intents:
+  - id: postV1GlobalConnections
+    intent: Create a global connection
+    question: How do I create a global connection that new projects can pick from?
+  - id: getV1GlobalConnections
+    intent: List global connections
+    question: Which global connections are available across my projects?
+  - id: postV1GlobalConnectionsById
+    intent: Create a global connection with a specific ID
+    question: Can I create a global connection with a particular ID?
+  - id: deleteV1GlobalConnectionsById
+    intent: Delete a global connection
+    question: How do I remove a global connection that no app uses anymore?
+  phrasing_ops: 4
   slug: activepieces-global-connections-api
 - baseURL: https://cloud.activepieces.com/api
   baseurl_source: declared
   description: The knowledge-base API from Activepieces — 8 operation(s) for knowledge-base.
   name: Activepieces Knowledge Base API
+  phrasing_intents:
+  - id: postV1KnowledgeBaseFiles
+    intent: Register a file for knowledge base ingestion
+    question: How do I register a file so it can be ingested into the knowledge base?
+  - id: getV1KnowledgeBaseFiles
+    intent: List knowledge base files
+    question: Which files have been registered for knowledge base ingestion?
+  - id: postV1KnowledgeBaseFilesUpload
+    intent: Upload a file and register it for knowledge base ingestion
+    question: Can I upload a file and create a knowledge base file record in one step?
+  - id: deleteV1KnowledgeBaseFilesById
+    intent: Delete a knowledge base file and its chunks
+    question: How do I remove a knowledge base file and all its chunks?
+  - id: getV1KnowledgeBaseFilesByIdChunksCount
+    intent: Count the chunks of a knowledge base file
+    question: How many chunks does a knowledge base file have?
+  - id: postV1KnowledgeBaseFilesByIdExtractChunks
+    intent: Extract text chunks from a knowledge base file
+    question: Can I extract text chunks from a knowledge base file?
+  - id: postV1KnowledgeBaseFilesByIdStoreChunks
+    intent: Store or update chunks for a knowledge base file
+    question: How do I store chunks for a knowledge base file?
+  - id: getV1KnowledgeBaseFilesByIdChunks
+    intent: List chunks of a knowledge base file
+    question: What text chunks are in a knowledge base file?
+  phrasing_ops: 9
   slug: activepieces-knowledge-base-api
 - baseURL: https://cloud.activepieces.com/api
   baseurl_source: declared
   description: The mcp API from Activepieces — 4 operation(s) for mcp.
   name: Activepieces MCP API
+  phrasing_intents:
+  - id: getV1ProjectsByProjectIdMcpServer
+    intent: Get a project's MCP server configuration
+    question: What MCP server is a project configured to use?
+  - id: postV1ProjectsByProjectIdMcpServer
+    intent: Update a project's MCP server settings
+    question: How do I disable tools on the MCP server for one project?
+  - id: postV1ProjectsByProjectIdMcpServerRotate
+    intent: Rotate a project's MCP server token
+    question: How do I rotate the MCP server token for a single project?
+  - id: getV1McpServer
+    intent: Get the platform MCP server configuration
+    question: What tools are disabled on the platform MCP server?
+  - id: postV1McpServer
+    intent: Update the platform MCP server settings
+    question: How do I disable tools on the platform MCP server?
+  - id: postV1McpServerRotate
+    intent: Rotate the platform MCP server token
+    question: How do I rotate the platform MCP server token?
+  phrasing_ops: 6
   slug: activepieces-mcp-api
 - baseURL: https://cloud.activepieces.com/api
   baseurl_source: declared
   description: The mcp-oauth API from Activepieces — 1 operation(s) for mcp-oauth.
   name: Activepieces MCP OAUTH API
+  phrasing_intents:
+  - id: postV1McpOauthApprove
+    intent: Approve an MCP OAuth request
+    question: How do I approve an MCP OAuth authorization request?
+  phrasing_ops: 1
   slug: activepieces-mcp-oauth-api
 - baseURL: https://cloud.activepieces.com/api
   baseurl_source: declared
   description: The platforms API from Activepieces — 1 operation(s) for platforms.
   name: Activepieces Platforms API
+  phrasing_intents:
+  - id: getV1PlatformsById
+    intent: Get a platform by ID
+    question: How do I look up a platform when I know its ID?
+  phrasing_ops: 1
   slug: activepieces-platforms-api
 - baseURL: https://cloud.activepieces.com/api
   baseurl_source: declared
   description: The project-members API from Activepieces — 3 operation(s) for project-members.
   name: Activepieces Project Members API
+  phrasing_intents:
+  - id: getV1ProjectMembers
+    intent: List members of a project
+    question: Who are the members of a given project?
+  - id: deleteV1ProjectMembersById
+    intent: Remove a project member
+    question: How do I remove someone from a project?
+  - id: getV1ProjectRolesByIdProjectMembers
+    intent: List members of a project role
+    question: Which users hold a particular project role?
+  phrasing_ops: 3
   slug: activepieces-project-members-api
 - baseURL: https://cloud.activepieces.com/api
   baseurl_source: declared
   description: The project-releases API from Activepieces — 1 operation(s) for project-releases.
   name: Activepieces Project Releases API
+  phrasing_intents:
+  - id: postV1ProjectReleases
+    intent: Release a project to another project
+    question: How do I export my flows to another project?
+  phrasing_ops: 1
   slug: activepieces-project-releases-api
 - baseURL: https://cloud.activepieces.com/api
   baseurl_source: declared
   description: The records API from Activepieces — 2 operation(s) for records.
   name: Activepieces Records API
+  phrasing_intents:
+  - id: postV1RecordsById
+    intent: Update a record by id
+    question: How do I update a record in a table by its id?
+  - id: deleteV1Records
+    intent: Delete records by id
+    question: How do I delete records from a table?
+  - id: getV1Records
+    intent: List records in a table
+    question: What records are in a table?
+  phrasing_ops: 3
   slug: activepieces-records-api
 - baseURL: https://cloud.activepieces.com/api
   baseurl_source: declared
   description: The sample-data API from Activepieces — 2 operation(s) for sample-data.
   name: Activepieces Sample Data API
+  phrasing_intents:
+  - id: postV1SampleDataTestStep
+    intent: Create a test step sample
+    question: How do I generate sample data for a test step in a flow version?
+  - id: getV1SampleData
+    intent: Get sample data for a step
+    question: What sample data was generated for a step in a flow version?
+  phrasing_ops: 2
   slug: activepieces-sample-data-api
 - baseURL: https://cloud.activepieces.com/api
   baseurl_source: declared
   description: The tables API from Activepieces — 8 operation(s) for tables.
   name: Activepieces Tables API
+  phrasing_intents:
+  - id: postV1TablesById
+    intent: Update a table
+    question: Can I rename a table or change its status?
+  - id: deleteV1TablesById
+    intent: Delete a table
+    question: How do I delete a table I no longer use?
+  - id: getV1TablesById
+    intent: Get a table
+    question: How do I look up a table by its ID?
+  - id: getV1Tables
+    intent: List tables in a project
+    question: Which tables exist in my project?
+  - id: getV1TablesByIdTemplate
+    intent: Export a table as a template
+    question: How do I export a table as a reusable template?
+  - id: getV1TablesCount
+    intent: Count tables in a project
+    question: How many tables are in my project?
+  - id: getV1TablesByIdExport
+    intent: Export a table's records
+    question: How do I download all records from a table?
+  - id: postV1TablesByIdWebhooks
+    intent: Create a webhook on a table
+    question: How do I get notified when records change in a table?
+  phrasing_ops: 10
   slug: activepieces-tables-api
 - baseURL: https://cloud.activepieces.com/api
   baseurl_source: declared
   description: The user-invitations API from Activepieces — 2 operation(s) for user-invitations.
   name: Activepieces User Invitations API
+  phrasing_intents:
+  - id: postV1UserInvitations
+    intent: Invite a user to a project
+    question: How do I invite a teammate to a project?
+  - id: getV1UserInvitations
+    intent: List user invitations
+    question: Which user invitations have been sent for a project?
+  - id: deleteV1UserInvitationsById
+    intent: Revoke a user invitation
+    question: Can I withdraw an invitation I sent by mistake?
+  phrasing_ops: 3
   slug: activepieces-user-invitations-api
 - baseURL: https://cloud.activepieces.com/api
   baseurl_source: declared
   description: The variables API from Activepieces — 2 operation(s) for variables.
   name: Activepieces Variables API
+  phrasing_intents:
+  - id: postV1Variables
+    intent: Create a project variable
+    question: How do I add a new variable to a project?
+  - id: getV1Variables
+    intent: List project variables
+    question: Which variables are defined in my project?
+  - id: postV1VariablesById
+    intent: Update a project variable
+    question: Can I change the value of an existing variable?
+  - id: deleteV1VariablesById
+    intent: Delete a project variable
+    question: How do I remove a variable from my project?
+  phrasing_ops: 4
   slug: activepieces-variables-api
 - baseURL: https://cloud.activepieces.com/api
   baseurl_source: declared
   description: The ai-capabilities API from Activepieces — 2 operation(s) for ai-capabilities.
   name: Activepieces AI Capabilities API
+  phrasing_intents:
+  - id: getV1AiTools
+    intent: List configured AI capabilities
+    question: Which AI capabilities are configured in ActivePieces?
+  - id: postV1AiTools
+    intent: Set up an AI capability
+    question: How do I add a web search capability with my own API key?
+  - id: postV1AiToolsById
+    intent: Update an AI capability
+    question: Can I re-enable an AI capability with its saved key?
+  - id: deleteV1AiToolsById
+    intent: Reset an AI capability
+    question: How do I reset an AI capability back to the default provider?
+  phrasing_ops: 4
   slug: activepieces-ai-capabilities-api
 - baseURL: https://cloud.activepieces.com/api
   baseurl_source: declared
   description: The ai-model-tiers API from Activepieces — 4 operation(s) for ai-model-tiers.
   name: Activepieces AI Model Tiers API
+  phrasing_intents:
+  - id: getV1PlatformModelTiersAdmin
+    intent: List platform model tiers
+    question: Which model tiers are available to builders?
+  - id: postV1PlatformModelTiers
+    intent: Create a platform model tier
+    question: How do I add a new model tier with fallbacks for builders?
+  - id: postV1PlatformModelTiersReorder
+    intent: Set the model tier order
+    question: How do I change the order model tiers appear in for builders?
+  - id: postV1PlatformModelTiersById
+    intent: Update a platform model tier
+    question: How do I rename a model tier or change its default flag?
+  - id: deleteV1PlatformModelTiersById
+    intent: Delete a platform model tier
+    question: How do I delete a model tier?
+  phrasing_ops: 5
   slug: activepieces-ai-model-tiers-api
 - baseURL: https://cloud.activepieces.com/api
   baseurl_source: declared
   description: The ai-providers API from Activepieces — 7 operation(s) for ai-providers.
   name: Activepieces AI Providers API
+  phrasing_intents:
+  - id: getV1AiProvidersConfigs
+    intent: List connected AI provider keys
+    question: Which AI provider keys are connected to my platform?
+  - id: getV1AiProvidersConfigsByIdModels
+    intent: List models an AI provider key can run
+    question: Which models can a connected AI provider key run?
+  - id: getV1AiProvidersConfigsByIdSuggestedModels
+    intent: Suggest model IDs for a key with no model list
+    question: Can the platform suggest model IDs for a provider that has no model list?
+  - id: getV1AiProvidersModelOptionsPlatform
+    intent: List models the platform can offer
+    question: Which models can the platform offer for chat or flows?
+  - id: postV1AiProviders
+    intent: Connect a new AI provider key
+    question: How do I connect a new AI provider key to the platform?
+  - id: postV1AiProvidersByIdRecheck
+    intent: Recheck an AI provider key's status
+    question: How do I verify a connected AI provider key still works?
+  - id: postV1AiProvidersById
+    intent: Update an AI provider key
+    question: How do I change the model scope or project access of an existing AI provider key?
+  - id: deleteV1AiProvidersById
+    intent: Delete an AI provider key
+    question: How do I disconnect an AI provider key from the platform?
+  phrasing_ops: 8
   slug: activepieces-ai-providers-api
 - baseURL: https://cloud.activepieces.com/api
   baseurl_source: declared
   description: The ai-usage API from Activepieces — 3 operation(s) for ai-usage.
   name: Activepieces AI Usage API
+  phrasing_intents:
+  - id: getV1AiUsageOverview
+    intent: Get an AI spend overview for a period
+    question: How much have I spent on AI calls this month?
+  - id: getV1AiUsageItems
+    intent: Break down AI spend by dimension
+    question: Which of my flows or agents cost the most in AI?
+  - id: getV1AiUsageItemsByDimensionById
+    intent: Get AI spend for one item
+    question: How much did one specific flow cost in AI?
+  phrasing_ops: 3
   slug: activepieces-ai-usage-api
 - baseURL: https://cloud.activepieces.com/api
   baseurl_source: declared
   description: The platform-configuration API from Activepieces — 1 operation(s) for platform-configuration.
   name: Activepieces Platform Configuration API
+  phrasing_intents:
+  - id: postV1PlatformConfigurations
+    intent: Update platform-wide AI and telemetry settings
+    question: How do I change the default chat model for builders?
+  phrasing_ops: 1
   slug: activepieces-platform-configuration-api
 artifact_total: 178
 collections:
@@ -884,7 +1291,7 @@ score:
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 80.9
     contract_governance: 45.5
@@ -898,7 +1305,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 71.2
+  previous_composite: 71.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -915,8 +1322,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -939,12 +1346,16 @@ skill_count: 4
 skills:
 - name: activepieces-cancel-flow-run
   slug: activepieces-cancel-flow-run
+  url: https://artifacts.apis.io/activepieces/skills/activepieces-cancel-flow-run.md
 - name: activepieces-create-and-retrieve-table
   slug: activepieces-create-and-retrieve-table
+  url: https://artifacts.apis.io/activepieces/skills/activepieces-create-and-retrieve-table.md
 - name: activepieces-create-flow
   slug: activepieces-create-flow
+  url: https://artifacts.apis.io/activepieces/skills/activepieces-create-flow.md
 - name: activepieces-records-manage
   slug: activepieces-records-manage
+  url: https://artifacts.apis.io/activepieces/skills/activepieces-records-manage.md
 slug: activepieces
 solutions:
 - description: Free, open-source self-hosted deployment with unlimited flows and no task limits.

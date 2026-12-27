@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -62,22 +64,78 @@ apis:
   conformant_ops: 0
   description: Asset information, discovery, and supported asset pairs
   name: Halliday Assets API
+  phrasing_intents:
+  - id: getAssets
+    intent: Get details about supported assets
+    question: What metadata and chain information does each supported asset have?
+  - id: getInputAssets
+    intent: Find assets I can pay with for an output
+    question: Which assets can I use to pay for a given output asset?
+  - id: getOutputAssets
+    intent: Find assets I can receive for an input
+    question: What outputs can I receive for a given input asset?
+  phrasing_ops: 3
   slug: halliday-assets-api
 - baseURL: https://v2.prod.halliday.xyz
   baseurl_source: declared
   conformant_ops: 0
   description: Blockchain network information and configuration
   name: Halliday Chains API
+  phrasing_intents:
+  - id: getChains
+    intent: List supported blockchain networks
+    question: Which blockchain networks does Halliday support for payments?
+  phrasing_ops: 1
   slug: halliday-chains-api
 - baseURL: https://v2.prod.halliday.xyz
   baseurl_source: declared
   description: Core payment operations including quotes, confirmation, and status tracking
   name: Halliday Payments API
+  phrasing_intents:
+  - id: getPaymentStatus
+    intent: Check a payment's status
+    question: Has my payment gone through yet?
+  - id: getPaymentHistory
+    intent: List a user's payment history
+    question: Which payments has a given owner address made?
+  - id: getPaymentQuotes
+    intent: Get quotes for a payment
+    question: How much will it cost to send a fixed amount of crypto to a recipient?
+  - id: confirmPayment
+    intent: Confirm a payment and get funding instructions
+    question: How do I confirm a quoted payment and get deposit instructions?
+  - id: withdrawPayment
+    intent: Request a payment withdrawal
+    question: How do I return funds to the owner when a payment fails?
+  - id: withdrawPaymentConfirm
+    intent: Confirm a withdrawal request
+    question: How do I actually execute a withdrawal request once it's signed?
+  - id: getPaymentBalances
+    intent: Get wallet balances for a payment
+    question: What balances do the wallets tied to a payment hold?
+  phrasing_ops: 7
   slug: halliday-payments-api
 - baseURL: https://v2.prod.halliday.xyz
   baseurl_source: declared
   description: Register HTTPS endpoints to receive signed notifications when a workflow reaches a terminal state, instead of polling for status. You subscribe to one or more event types per webhook. | Event type | F
   name: Halliday Webhooks API
+  phrasing_intents:
+  - id: registerWebhook
+    intent: Register a webhook for terminal events
+    question: How do I get notified when a workflow reaches a terminal state?
+  - id: listWebhooks
+    intent: List my webhook endpoints
+    question: Which webhook URLs have I registered for event notifications?
+  - id: updateWebhook
+    intent: Update a webhook's URL or auth header
+    question: Can I change the receiver URL of an existing webhook?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I stop receiving events for a webhook?
+  - id: rotateWebhookSecret
+    intent: Rotate a webhook's signing secret
+    question: How do I rotate the signing secret on a webhook?
+  phrasing_ops: 5
   slug: halliday-webhooks-api
 artifact_total: 14
 asyncapis:
@@ -358,8 +416,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 21.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -378,6 +436,7 @@ skill_count: 1
 skills:
 - name: halliday
   slug: halliday-payments
+  url: https://artifacts.apis.io/halliday/skills/halliday-payments.md
 slug: halliday
 tags:
 - Company

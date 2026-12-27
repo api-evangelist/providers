@@ -13,20 +13,21 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: documented
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
     mcp_registry_listing: na
@@ -39,16 +40,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 35.4
-  scored_at: '2026-12-20'
+  score: 52.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 1
@@ -67,6 +70,17 @@ apis:
 - description: API for embedding a white-labeled reward storefront into existing applications via SSO/SAML. Enables end-users to browse and redeem rewards from a branded marketplace without leaving the host applicat
   name: Xoxoday Storefront Integration API
   slug: storefront-integration-api
+- description: Token generation, validation, and refresh
+  name: Xoxoday Authentication API
+  slug: REDACTED_SLACK_TOKEN
+- baseURL: https://accounts.xoxoday.com/chef
+  baseurl_source: declared
+  description: Browse and order gift card vouchers
+  name: Xoxoday Gift Cards API
+  slug: xoxoday-gift-cards-api
+- description: Generate and send personalized reward links
+  name: Xoxoday Reward Links API
+  slug: REDACTED_SLACK_TOKEN
 - baseURL: https://accounts.xoxoday.com/chef
   baseurl_source: declared
   description: Token generation, validation, and refresh
@@ -74,15 +88,14 @@ apis:
   slug: xoxoday-authentication-api
 - baseURL: https://accounts.xoxoday.com/chef
   baseurl_source: declared
-  description: Browse and order gift card vouchers
-  name: Xoxoday Gift Cards API
-  slug: xoxoday-gift-cards-api
-- baseURL: https://accounts.xoxoday.com/chef
-  baseurl_source: declared
   description: Generate and send personalized reward links
   name: Xoxoday Reward Links API
   slug: xoxoday-reward-links-api
-artifact_total: 24
+artifact_total: 32
+asyncapis:
+- description: ''
+  name: Xoxoday Webhooks
+  slug: xoxoday-webhooks
 collections:
 - collection_type: open
   name: Xoxoday Plum Rewards Authentication API
@@ -131,6 +144,103 @@ common:
   title: ''
   type: Authentication
   url: authentication/xoxoday-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/xoxoday/errors/xoxoday-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/xoxoday-problem-types.yml
+- group: build
+  href: https://artifacts.apis.io/xoxoday/integrations/xoxoday-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/xoxoday-integration-edges.yml
+- group: design
+  href: https://artifacts.apis.io/xoxoday/rules/xoxoday-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/xoxoday-rules.yml
+- group: design
+  href: https://artifacts.apis.io/xoxoday/json-ld/xoxoday-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/xoxoday-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/xoxoday/vocabulary/xoxoday-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/xoxoday-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/xoxoday/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/xoxoday/asyncapi/xoxoday-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/xoxoday-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/xoxoday/data-model/xoxoday-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/xoxoday-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.xoxoday.com/
+- group: design
+  href: https://artifacts.apis.io/xoxoday/conformance/xoxoday-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/xoxoday-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/xoxoday/llms/xoxoday-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/xoxoday-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/xoxoday/well-known/xoxoday-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/xoxoday-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/xoxoday/hosts/xoxoday-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/xoxoday-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/xoxoday/vendors/xoxoday-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/xoxoday-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.xoxoday.com/terms
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.xoxoday.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.xoxoday.com/privacy
+- group: start
+  title: ''
+  type: Login
+  url: https://api-docs.xoxoday.com/login
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.xoxoday.com
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.xoxoday.com/reference
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.xoxoday.com/docs/storefront-integrations
 - group: auth
   href: https://artifacts.apis.io/xoxoday/scopes/xoxoday-scopes.yml
   title: ''
@@ -169,16 +279,6 @@ common:
   type: X
   url: https://twitter.com/thexoxoday
 - group: commercial
-  href: https://artifacts.apis.io/xoxoday/plans/xoxoday-plans-pricing.yml
-  title: ''
-  type: Plans
-  url: plans/xoxoday-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/xoxoday/rate-limits/xoxoday-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/xoxoday-rate-limits.yml
-- group: commercial
   href: https://artifacts.apis.io/xoxoday/finops/xoxoday-finops.yml
   title: ''
   type: FinOps
@@ -188,6 +288,14 @@ common:
   title: ''
   type: Attestations
   url: compliance/xoxoday-compliance.yml
+coverage:
+  checked: '2026-12-23'
+  detail: Access to OpenAPI spec at https://api.xoxoday.com/openapi.json returns 403 Forbidden, indicating the API is behind authentication.
+  evidence:
+  - status: 403
+    url: https://api.xoxoday.com/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-06-13'
 description: Xoxoday is an AI-powered enterprise platform for rewards, loyalty, and incentive operations. Its Plum Rewards API enables organizations to programmatically distribute digital rewards including gift cards, merchandise, experiences, travel, mobile top-ups, and charitable donations across 150+ countries. The platform supports employee recognition workflows, sales incentive programs, customer loyalty campaigns, and channel partner rewards through REST APIs, webhook integrations, and a white-labeled storefront.
 finops:
@@ -199,7 +307,21 @@ finops:
   slug: xoxoday-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/xoxoday.png
+json_schemas:
+- name: PlumRequest
+  property_count: 3
+  slug: xoxoday-plum-request
+- name: PlumResponse
+  property_count: 1
+  slug: xoxoday-plum-response
+- name: TokenResponse
+  property_count: 3
+  slug: xoxoday-token-response
 jsonld:
+- class_count: 14
+  name: Xoxoday Context
+  property_count: 35
+  slug: xoxoday-context
 - class_count: 16
   name: Xoxoday Context
   property_count: 0
@@ -209,13 +331,13 @@ modified: '2026-06-13'
 name: Xoxoday
 nav: Providers
 network: true
-overview: 'Xoxoday publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Authentication API, Gift Cards API, Reward Links API, and 3 more. Tagged areas include Rewards, Employee Engagement, Gift Cards, Incentives, and Loyalty.
+overview: 'Xoxoday publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Gift Cards API, Authentication API, Reward Links API, and 5 more. Tagged areas include Rewards, Employee Engagement, Gift Cards, Incentives, and Loyalty.
 
 
-  The Xoxoday catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Xoxoday catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 1 Spectral governance ruleset.
 
 
-  Xoxoday''s developer surface includes authentication, documentation, engineering blog, pricing, and 14 more developer resources.'
+  Xoxoday''s developer surface includes authentication, API reference, getting-started guide, documentation, engineering blog, pricing, and 31 more developer resources.'
 plans:
 - name: Xoxoday Plans Pricing
   plan_count: 0
@@ -244,15 +366,15 @@ scopes:
   slug: xoxoday-scopes
   summary_line: 2 scopes · clientCredentials
 score:
-  band: thin
-  composite: 39.2
+  band: strong
+  composite: 57.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.52
+      contribution: 3.54
       facet: regulatory
       mean: 19.5
-      score: 36.3
+      score: 43.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -260,41 +382,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.42
+    base: 54.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.23
+    uncapped: 57.62
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 49.5
+    artifact_dirs: 32
+    catalog_earned: 53.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 65.5
+    catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 18.4
   facets:
-    access_clarity: 19.1
-    contract_governance: 13.6
-    contract_quality: 57.7
-    developer_ergonomics: 27.9
-    discoverability: 73.2
+    access_clarity: 53.2
+    contract_governance: 22.0
+    contract_quality: 67.8
+    developer_ergonomics: 57.6
+    discoverability: 83.9
     operational_transparency: 35.7
-  previous_composite: 38.9
+  previous_composite: 39.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 36.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 43.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -315,7 +440,12 @@ security:
 - kind: trust-center
   name: Xoxoday Trust Center
   slug: xoxoday-trust-center
-  summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
+  summary_line: SOC 2, ISO 27001, GDPR
+skill_count: 1
+skills:
+- name: xoxoday-authenticate
+  slug: xoxoday-authenticate
+  url: https://artifacts.apis.io/xoxoday/skills/xoxoday-authenticate.md
 slug: xoxoday
 tags:
 - Rewards

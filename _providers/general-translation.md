@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
@@ -182,7 +184,7 @@ apis:
     question: What is the name of a given context group?
   phrasing_ops: 24
   slug: general-translation-context-management-api
-artifact_total: 30
+artifact_total: 31
 asyncapis:
 - description: ''
   name: General Translation Webhooks
@@ -540,8 +542,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -556,14 +558,21 @@ security:
   name: General Translation Domain Security
   slug: general-translation-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: trust-center
+  name: General Translation Trust Center
+  slug: general-translation-trust-center
+  summary_line: SOC 2, ISO 27001, GDPR
 skill_count: 3
 skills:
 - name: Generate translation context for a project
   slug: general-translation-generate-context
+  url: https://artifacts.apis.io/general-translation/skills/general-translation-generate-context.md
 - name: Translate content at runtime
   slug: general-translation-runtime-translate
+  url: https://artifacts.apis.io/general-translation/skills/general-translation-runtime-translate.md
 - name: Translate a project's source files
   slug: general-translation-translate-files
+  url: https://artifacts.apis.io/general-translation/skills/general-translation-translate-files.md
 slug: general-translation
 tags:
 - Company

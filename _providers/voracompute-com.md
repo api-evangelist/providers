@@ -17,6 +17,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -32,7 +33,7 @@ agent_readiness:
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
@@ -43,16 +44,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.3
-  scored_at: '2026-12-20'
+  score: 38.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -69,6 +72,15 @@ apis:
   slug: inference-api
 artifact_total: 15
 common:
+- group: build
+  href: https://artifacts.apis.io/voracompute-com/integrations/voracompute-com-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/voracompute-com-integration-edges.yml
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.voracompute.com`
 - group: agent
   href: https://artifacts.apis.io/voracompute-com/skills/_index.yml
   title: ''
@@ -147,7 +159,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/voracompute-com/hosts/voracompute-com-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/voracompute-com-hosts.yml
 - group: build
   href: https://artifacts.apis.io/voracompute-com/packages/voracompute-com-packages.yml
@@ -230,7 +242,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/voracompute
 created: '2026-12-16'
-description: Vora Compute is a European company that runs open-weight language models (currently Qwen4 35B-A3B) on GPUs in the European Union and sells access through Chat, a desktop app, the Vora CLI and an Inference API under one flat-rate per-person subscription. The Inference API offers OpenAI-compatible Chat Completions, a stateless OpenAI Responses endpoint and an Anthropic-compatible Messages endpoint at api.voracompute.com, with zero retention of prompts and completions and concurrency-based rather than token-based limits.
+description: Vora Compute is a European company that runs open-weight language models (Qwen4 and Glimmer) on GPUs in the European Union and sells access through Chat, the Inference API and the Vora CLI under one flat-rate per-person subscription (EUR 29.90/month or EUR 299/year per person plus tax), with a separate API-only Cyber subscription for verified EU/EEA companies (EUR 289/month per person plus tax). The Inference API offers OpenAI-compatible Chat Completions, a stateless OpenAI Responses endpoint and an Anthropic-compatible Messages endpoint at api.voracompute.com, with zero retention of prompts and completions and concurrency-based rather than token-based limits.
 image: https://voracompute.com/favicon.ico
 json_schemas:
 - name: AnthropicMessagesRequest
@@ -257,7 +269,7 @@ jsonld:
   property_count: 80
   slug: voracompute-com-context
 layout: provider
-modified: '2026-12-18'
+modified: '2026-12-23'
 name: Vora Compute
 nav: Providers
 network: true
@@ -267,14 +279,14 @@ overview: 'Vora Compute publishes 1 API contract indexed on the [APIs.io](https:
   The Vora Compute catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Vora Compute''s developer surface includes CLI, authentication, documentation, getting-started guide, pricing, engineering blog, support, and 28 more developer resources.'
+  Vora Compute''s developer surface includes CLI, authentication, documentation, getting-started guide, pricing, engineering blog, support, and 30 more developer resources.'
 plans:
 - name: Vora Compute Plans Pricing
   plan_count: 5
   slug: voracompute-com-plans-pricing
 random_paper: 9
 rate_limits:
-- limit_count: 3
+- limit_count: 2
   name: Vora Compute Rate Limits
   slug: voracompute-com-rate-limits
 rules:
@@ -292,14 +304,14 @@ rules:
   slug: voracompute-com-rules
 score:
   band: strong
-  composite: 63.0
+  composite: 63.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.78
+      contribution: 0.66
       facet: regulatory
       mean: 15.1
-      score: 20.3
+      score: 19.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -307,29 +319,36 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.96
+    base: 63.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.03
+    uncapped: 63.54
   coverage:
     artifact_dirs: 25
-    catalog_earned: 86.8
-    catalog_earned_first_party: 24.0
-    catalog_gap: 28.3
+    catalog_earned: 82.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.5
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 82.0
-    developer_ergonomics: 64.5
+    developer_ergonomics: 73.8
     discoverability: 83.9
-    operational_transparency: 47.6
+    operational_transparency: 38.1
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - europe
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 63.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -345,9 +364,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 19.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -364,6 +384,7 @@ skill_count: 1
 skills:
 - name: voracompute-chat-completion
   slug: voracompute-com-chat-completion
+  url: https://artifacts.apis.io/voracompute-com/skills/voracompute-com-chat-completion.md
 slug: voracompute-com
 tags:
 - Artificial Intelligence

@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 63
   human_in_the_loop: 4
@@ -411,8 +413,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -431,12 +433,16 @@ skill_count: 4
 skills:
 - name: lyricpatch-com-agent-stripe-checkout
   slug: lyricpatch-com-agent-stripe-checkout
+  url: https://artifacts.apis.io/lyricpatch-com/skills/lyricpatch-com-agent-stripe-checkout.md
 - name: lyricpatch-com-create-and-pay-agent-payment
   slug: lyricpatch-com-create-and-pay-agent-payment
+  url: https://artifacts.apis.io/lyricpatch-com/skills/lyricpatch-com-create-and-pay-agent-payment.md
 - name: lyricpatch-com-mpp-payment-flow
   slug: lyricpatch-com-mpp-payment-flow
+  url: https://artifacts.apis.io/lyricpatch-com/skills/lyricpatch-com-mpp-payment-flow.md
 - name: lyricpatch-com-pro-checkout-flow
   slug: lyricpatch-com-pro-checkout-flow
+  url: https://artifacts.apis.io/lyricpatch-com/skills/lyricpatch-com-pro-checkout-flow.md
 slug: lyricpatch-com
 tags:
 - AI Music

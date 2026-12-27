@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -62,61 +64,166 @@ apis:
   baseurl_source: declared
   description: Outreach campaigns
   name: PersistIQ Campaigns API
+  phrasing_intents:
+  - id: getV1Campaigns
+    intent: List campaigns
+    question: Which campaigns do I have in PersistIQ?
+  - id: postV1Campaigns
+    intent: Create a campaign
+    question: How do I create a new campaign?
+  - id: postV1CampaignsDuplicate
+    intent: Duplicate a campaign
+    question: Can I copy an existing campaign to a different owner?
+  - id: addLeadsToCampaign
+    intent: Add leads to a campaign
+    question: How do I add leads to a campaign?
+  - id: removeLeadFromCampaign
+    intent: Remove a lead from a campaign
+    question: How do I take a lead out of a campaign?
+  phrasing_ops: 5
   slug: persistiq-campaigns-api
 - baseURL: https://api.persistiq.com
   baseurl_source: declared
   description: Suppressed domains
   name: PersistIQ Do Not Contact Domains API
+  phrasing_intents:
+  - id: listDncDomains
+    intent: List Do Not Contact domains
+    question: Which domains are on my Do Not Contact list?
+  - id: createDncDomain
+    intent: Add a Do Not Contact domain
+    question: How do I stop emails going out to a whole domain?
+  phrasing_ops: 2
   slug: persistiq-do-not-contact-domains-api
 - baseURL: https://api.persistiq.com
   baseurl_source: declared
   description: Activity events
   name: PersistIQ Events API
+  phrasing_intents:
+  - id: getV1Events
+    intent: List campaign events
+    question: What happened in a campaign, like opens and clicks?
+  phrasing_ops: 1
   slug: persistiq-events-api
 - baseURL: https://api.persistiq.com
   baseurl_source: declared
   description: Lead field definitions
   name: PersistIQ Lead Fields API
+  phrasing_intents:
+  - id: getV1LeadFields
+    intent: List lead fields
+    question: What lead fields are defined for my account?
+  phrasing_ops: 1
   slug: persistiq-lead-fields-api
 - baseURL: https://api.persistiq.com
   baseurl_source: declared
   description: Lead status definitions
   name: PersistIQ Lead Statuses API
+  phrasing_intents:
+  - id: getV1LeadStatuses
+    intent: List lead statuses
+    question: What lead statuses can I use for my leads?
+  phrasing_ops: 1
   slug: persistiq-lead-statuses-api
 - baseURL: https://api.persistiq.com
   baseurl_source: declared
   description: Leads (prospects)
   name: PersistIQ Leads API
+  phrasing_intents:
+  - id: getV1Leads
+    intent: List leads
+    question: Which leads are still open or in progress?
+  - id: postV1Leads
+    intent: Create a lead
+    question: How do I add a new prospect to my lead list?
+  - id: getV1LeadsById
+    intent: Get a lead by ID
+    question: What are the details of a lead with a given ID?
+  - id: patchV1LeadsById
+    intent: Update a lead
+    question: How do I change a lead's status or owner?
+  - id: getLead
+    intent: View a single lead
+    question: What does one lead record contain?
+  - id: updateLead
+    intent: Replace a lead's data
+    question: How do I overwrite a lead's attributes in full?
+  phrasing_ops: 6
   slug: persistiq-leads-api
 - baseURL: https://api.persistiq.com
   baseurl_source: declared
   description: Company users
   name: PersistIQ Users API
+  phrasing_intents:
+  - id: getV1Users
+    intent: List all users
+    question: Who are all the users in the account?
+  phrasing_ops: 1
   slug: persistiq-users-api
 - baseURL: https://api.persistiq.com
   baseurl_source: declared
   description: The Campaign Leads API from PersistIQ — 2 operation(s) for campaign leads.
   name: PersistIQ Campaign Leads API
+  phrasing_intents:
+  - id: getV1CampaignsByCampaignIdLeads
+    intent: List leads in a campaign
+    question: Which leads are in a particular campaign?
+  - id: postV1CampaignsByCampaignIdLeads
+    intent: Add a lead to a campaign
+    question: How do I add a lead to a campaign?
+  - id: deleteV1CampaignsByCampaignIdLeadsById
+    intent: Remove a lead from a campaign
+    question: How do I take a lead out of a campaign?
+  phrasing_ops: 3
   slug: persistiq-campaign-leads-api
 - baseURL: https://api.persistiq.com
   baseurl_source: declared
   description: The DNC Domains API from PersistIQ — 1 operation(s) for dnc domains.
   name: PersistIQ DNC Domains API
+  phrasing_intents:
+  - id: getV1DncDomains
+    intent: List do-not-contact domains
+    question: Which domains are on my do-not-contact list?
+  - id: postV1DncDomains
+    intent: Add a do-not-contact domain
+    question: How do I stop emails going to a particular domain?
+  phrasing_ops: 2
   slug: persistiq-dnc-domains-api
 - baseURL: https://api.persistiq.com
   baseurl_source: declared
   description: The Replies API from PersistIQ — 1 operation(s) for replies.
   name: PersistIQ Replies API
+  phrasing_intents:
+  - id: getV1CampaignsByCampaignIdReplies
+    intent: List replies in a campaign
+    question: What replies have been sent in a campaign?
+  - id: postV1CampaignsByCampaignIdReplies
+    intent: Reply to an inbox message in a campaign
+    question: How do I reply to an inbox message a lead sent to a campaign?
+  phrasing_ops: 2
   slug: persistiq-replies-api
 - baseURL: https://api.persistiq.com
   baseurl_source: declared
   description: The Tags API from PersistIQ — 1 operation(s) for tags.
   name: PersistIQ Tags API
+  phrasing_intents:
+  - id: getV1Tags
+    intent: List contact tags
+    question: What tags are available for contacts?
+  phrasing_ops: 1
   slug: persistiq-tags-api
 - baseURL: https://api.persistiq.com
   baseurl_source: declared
   description: The Webhook Plugin API from PersistIQ — 1 operation(s) for webhook plugin.
   name: PersistIQ Webhook Plugin API
+  phrasing_intents:
+  - id: getV1WebhookPlugin
+    intent: Get webhook plugin settings
+    question: What webhook events and URLs are currently configured?
+  - id: putV1WebhookPlugin
+    intent: Update webhook plugin settings
+    question: How do I send new prospect events to my own webhook URL?
+  phrasing_ops: 2
   slug: persistiq-webhook-plugin-api
 artifact_total: 31
 asyncapis:
@@ -404,7 +511,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 18.2
@@ -412,7 +519,7 @@ score:
     developer_ergonomics: 39.0
     discoverability: 73.2
     operational_transparency: 45.2
-  previous_composite: 49.1
+  previous_composite: 49.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -429,8 +536,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -449,12 +556,16 @@ skill_count: 4
 skills:
 - name: Handle campaign replies and wire up webhooks
   slug: persistiq-handle-campaign-replies
+  url: https://artifacts.apis.io/persistiq/skills/persistiq-handle-campaign-replies.md
 - name: Import leads and enroll them in a campaign
   slug: persistiq-import-and-enroll-leads
+  url: https://artifacts.apis.io/persistiq/skills/persistiq-import-and-enroll-leads.md
 - name: Manage Do Not Contact suppression
   slug: persistiq-manage-suppression
+  url: https://artifacts.apis.io/persistiq/skills/persistiq-manage-suppression.md
 - name: Sync lead activity and update statuses
   slug: persistiq-sync-lead-activity
+  url: https://artifacts.apis.io/persistiq/skills/persistiq-sync-lead-activity.md
 slug: persistiq
 tags:
 - Company

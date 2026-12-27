@@ -19,7 +19,7 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
@@ -30,7 +30,7 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
     mcp_registry_listing: na
@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.5
-  scored_at: '2026-12-20'
+  score: 54.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 1
@@ -92,7 +94,11 @@ apis:
   description: Identity and diagnostic endpoints.
   name: LoyaltyLion Utility API
   slug: loyaltylion-utility-api
-artifact_total: 21
+artifact_total: 37
+asyncapis:
+- description: ''
+  name: Loyaltylion Webhooks
+  slug: loyaltylion-webhooks
 collections:
 - collection_type: open
   name: LoyaltyLion Activities API
@@ -116,6 +122,141 @@ collections:
   name: LoyaltyLion API
   slug: open-loyaltylion
 common:
+- group: design
+  href: https://artifacts.apis.io/loyaltylion/rules/loyaltylion-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/loyaltylion-rules.yml
+- group: design
+  href: https://artifacts.apis.io/loyaltylion/json-ld/loyaltylion-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/loyaltylion-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/loyaltylion/vocabulary/loyaltylion-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/loyaltylion-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/loyaltylion/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/loyaltylion/asyncapi/loyaltylion-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/loyaltylion-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/loyaltylion/data-model/loyaltylion-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/loyaltylion-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/loyaltylion/changelog/loyaltylion-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/loyaltylion-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/loyaltylion/conventions/loyaltylion-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/loyaltylion-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/loyaltylion/errors/loyaltylion-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/loyaltylion-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/loyaltylion/conformance/loyaltylion-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/loyaltylion-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/loyaltylion/llms/loyaltylion-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/loyaltylion-llms.txt
+- group: other
+  href: https://artifacts.apis.io/loyaltylion/a2a/loyaltylion-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/loyaltylion-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/loyaltylion/mcp/loyaltylion-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/loyaltylion-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/loyaltylion/well-known/loyaltylion-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/loyaltylion-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/loyaltylion/hosts/loyaltylion-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/loyaltylion-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/loyaltylion/integrations/loyaltylion-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/loyaltylion-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/loyaltylion/vendors/loyaltylion-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/loyaltylion-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/loyaltylion/packages/loyaltylion-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/loyaltylion-packages.yml
+- group: build
+  href: https://artifacts.apis.io/loyaltylion/packages/loyaltylion-packages.yml
+  title: ''
+  type: Packages
+  url: packages/loyaltylion-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://loyaltylion.com/terms-of-service
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.loyaltylion.com
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.loyaltylion.com
+- group: auth
+  title: ''
+  type: Security
+  url: https://loyaltylion.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://loyaltylion.com/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://loyaltylion.com/pricing
+- group: start
+  title: ''
+  type: Login
+  url: https://app.loyaltylion.com/login
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.loyaltylion.com/sdk/webviews/advanced/setup
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.loyaltylion.com/llms.txt
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/loyaltylion
 - group: company
   title: ''
   type: Blog
@@ -123,7 +264,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/loyaltylion/capabilities/loyaltylion-capability-edges.yml
   title: LoyaltyLion Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/loyaltylion-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/loyaltylion/agentic-access/loyaltylion-agentic-access.yml
@@ -167,6 +308,14 @@ common:
   title: ''
   type: FinOps
   url: finops/loyaltylion-finops.yml
+coverage:
+  checked: '2026-12-21'
+  detail: Documentation is served via Mintlify SPA requiring JavaScript rendering.
+  evidence:
+  - status: 200
+    url: https://developers.loyaltylion.com/api-reference/introduction.md
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-10'
 description: LoyaltyLion is an e-commerce loyalty and rewards platform for Shopify, BigCommerce, and custom storefronts, letting merchants run points, referrals, VIP tiers, and reward programs. Its v2 REST API (base https://api.loyaltylion.com/v2) is split into an Admin API for moving data in and out of LoyaltyLion - retrieving customers and transactions, tracking orders, and adjusting points - and a Headless API for building custom shopper-facing loyalty experiences in web, mobile, and POS apps. Requests authenticate with a Program API key passed as a Bearer token (with scoped access), or the deprecated token/secret pair over HTTP Basic auth. All endpoints share a 20 requests-per-second rate limit.
 finops:
@@ -178,6 +327,45 @@ finops:
   slug: loyaltylion-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/loyaltylion.png
+json_schemas:
+- name: ActivityInput
+  property_count: 9
+  slug: loyaltylion-activity-input
+- name: Activity
+  property_count: 8
+  slug: loyaltylion-activity
+- name: ActivityUpdate
+  property_count: 1
+  slug: loyaltylion-activity-update
+- name: ClaimedReward
+  property_count: 6
+  slug: loyaltylion-claimed-reward
+- name: Cursors
+  property_count: 2
+  slug: loyaltylion-cursors
+- name: CustomerInput
+  property_count: 2
+  slug: loyaltylion-customer-input
+- name: Customer
+  property_count: 10
+  slug: loyaltylion-customer
+- name: PointsAdjustment
+  property_count: 2
+  slug: loyaltylion-points-adjustment
+- name: RedeemRewardInput
+  property_count: 6
+  slug: loyaltylion-redeem-reward-input
+- name: Reward
+  property_count: 5
+  slug: loyaltylion-reward
+- name: Transaction
+  property_count: 6
+  slug: loyaltylion-transaction
+jsonld:
+- class_count: 12
+  name: Loyaltylion Context
+  property_count: 36
+  slug: loyaltylion-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at api.loyaltylion.com over HTTP.
@@ -190,10 +378,10 @@ network: true
 overview: 'LoyaltyLion publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Activities API, Customers API, Points API, and 3 more. Tagged areas include Loyalty, Rewards, E-Commerce, Points, and Shopify.
 
 
-  The LoyaltyLion catalog on APIs.io includes 1 Spectral governance ruleset.
+  The LoyaltyLion catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  LoyaltyLion''s developer surface includes engineering blog, authentication, documentation, and 8 more developer resources.'
+  LoyaltyLion''s developer surface includes changelog, support, pricing, getting-started guide, API reference, engineering blog, authentication, and 33 more developer resources.'
 plans:
 - name: LoyaltyLion Plans Pricing
   plan_count: 4
@@ -217,15 +405,15 @@ rules:
     warn: 1
   slug: loyaltylion-rules
 score:
-  band: thin
-  composite: 26.7
+  band: developing
+  composite: 44.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.1
+      contribution: 1.54
       facet: regulatory
       mean: 15.1
-      score: 7.8
+      score: 25.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -233,42 +421,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 28.53
+    base: 43.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.73
+    uncapped: 44.67
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 46.5
+    artifact_dirs: 34
+    catalog_earned: 67.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.5
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 18.0
   facets:
-    access_clarity: 6.4
-    contract_governance: 13.6
-    contract_quality: 45.8
-    developer_ergonomics: 30.2
+    access_clarity: 42.6
+    contract_governance: 35.6
+    contract_quality: 21.5
+    developer_ergonomics: 55.2
     discoverability: 75.0
-    operational_transparency: 4.8
-  previous_composite: 26.4
+    operational_transparency: 54.8
+  previous_composite: 26.7
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 25.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -282,6 +472,17 @@ security:
   name: LoyaltyLion Domain Security
   slug: loyaltylion-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: loyaltylion-manage-activities
+  slug: loyaltylion-manage-activities
+  url: https://artifacts.apis.io/loyaltylion/skills/loyaltylion-manage-activities.md
+- name: loyaltylion-points-add-and-view
+  slug: loyaltylion-points-add-and-view
+  url: https://artifacts.apis.io/loyaltylion/skills/loyaltylion-points-add-and-view.md
+- name: loyaltylion-redeem-and-refund-reward
+  slug: loyaltylion-redeem-and-refund-reward
+  url: https://artifacts.apis.io/loyaltylion/skills/loyaltylion-redeem-and-refund-reward.md
 slug: loyaltylion
 tags:
 - Loyalty

@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,20 +48,23 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://fineheart.fr/fr/mentions-legales/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://fineheart.fr/category/news/
 - group: other
   href: https://artifacts.apis.io/fineheart/hosts/fineheart-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/fineheart-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/fineheart/vendors/fineheart-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/fineheart-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/fineheart/security/fineheart-domain-security.yml
   title: ''
@@ -68,17 +73,17 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/fineheart
+  url: https://fineheart.fr
 coverage:
-  checked: '2026-12-01'
-  detail: The site is a parked domain offering web development services with no API documentation or endpoints.
+  checked: '2026-12-22'
+  detail: OpenAPI spec endpoints on fineheart.fr returned 404, and no documentation host was discovered.
   evidence:
-  - status: 200
-    url: https://fineheart.com
-  reason: not-a-software-company
-  state: none
+  - status: 404
+    url: https://fineheart.fr/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-12-01'
-description: Fineheart appears to be a parked domain offering web development and branding services. The site presents generic marketing copy about domain availability, web packages, and contact forms, but provides no evidence of an operating company, product, or API. No official website, documentation, or corporate information is available.
+description: FineHeart S.A. is an innovative French startup focused on cardiac medical devices, based in Pessac, Bordeaux region. The company develops the ICOMS platform, a novel physiological approach to cardiac assistance, and offers related technologies and treatments. Their website provides information about technology, progress, team, investors, and career opportunities, but no public API documentation or endpoints are currently available.
 layout: provider
 modified: '2026-12-01'
 name: Fineheart
@@ -88,32 +93,32 @@ overview: Fineheart is profiled on the [APIs.io](https://apis.io/) network. Tagg
 random_paper: 30
 score:
   band: minimal
-  composite: 2.5
+  composite: 4.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.93
+      contribution: -1.55
       facet: regulatory
       mean: 15.1
-      score: 2.2
+      score: 4.8
       weight: 0.15
-    base: 4.46
+    base: 6.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 2.53
+    uncapped: 4.8
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 7
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 2.3
   facets:
-    access_clarity: 0.0
+    access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 44.6
+    discoverability: 46.4
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -121,18 +126,17 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 2.2
-  provenance: null
+  previous_composite: 2.5
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 2.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 4.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -142,7 +146,7 @@ security:
 - kind: domain-security
   name: Fineheart Domain Security
   slug: fineheart-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.2
 slug: fineheart
 tags:
 - Company
@@ -150,5 +154,5 @@ tags:
 - Web Development
 - Domain Services
 - Marketing
-website: https://equityzen.com/company/fineheart
+website: https://fineheart.fr
 ---

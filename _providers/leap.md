@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 7
@@ -62,56 +64,222 @@ apis:
   baseurl_source: declared
   description: The create meters API from Leap — 4 operation(s) for create meters.
   name: Leap create meters API
+  phrasing_intents:
+  - id: listMeterBatchJobs
+    intent: List meter upload jobs
+    question: Which meter upload jobs have I run and what is their status?
+  - id: createMeterBatchJob
+    intent: Create meters in bulk
+    question: How do I upload a batch of meters from a CSV or JSON file?
+  - id: listMeterBatchJobsFilters
+    intent: List filters for meter jobs
+    question: What filters can I use to search my meter upload jobs?
+  - id: getMeterBatchJob
+    intent: Check a meter upload job's status
+    question: Did my meter upload job succeed?
+  - id: createSingleMeter
+    intent: Create one meter
+    question: How do I create a single meter on the platform?
+  phrasing_ops: 5
   slug: leap-create-meters-api
 - baseURL: https://api.leap.energy
   baseurl_source: declared
   description: Endpoints for group dispatches
   name: Leap Group Dispatches API
+  phrasing_intents:
+  - id: searchGroupDispatches
+    intent: Search group dispatches
+    question: Which group dispatches were issued for a market group over a date range?
+  - id: deleteGroupDispatchWebhook
+    intent: Remove the group dispatch webhook
+    question: How do I stop dispatch notifications from being sent to a webhook?
+  - id: getGroupDispatchWebhook
+    intent: Get the group dispatch webhook URL
+    question: What URL is registered to receive group dispatch webhooks?
+  - id: createOrUpdateGroupDispatchWebhook
+    intent: Set the group dispatch webhook URL
+    question: How do I register a webhook to receive group dispatch notifications?
+  - id: triggerTestGroupDispatchNotification
+    intent: Send a test group dispatch notification
+    question: Can I test my dispatch webhook by sending it a sample dispatch?
+  phrasing_ops: 5
   slug: leap-group-dispatches-api
 - baseURL: https://api.leap.energy
   baseurl_source: declared
   description: The Meter Details API from Leap — 2 operation(s) for meter details.
   name: Leap Meter Details API
+  phrasing_intents:
+  - id: getMeterDetails
+    intent: Get a meter's customer, utility and site
+    question: Which customer and utility is a given meter assigned to?
+  - id: searchMeterDetails
+    intent: Search meters by customer, type or status
+    question: How do I find all meters for a customer group?
+  phrasing_ops: 2
   slug: leap-meter-details-api
 - baseURL: https://api.leap.energy
   baseurl_source: declared
   description: Endpoints for meter dispatches
   name: Leap Meter Dispatches API
+  phrasing_intents:
+  - id: searchMeterDispatches
+    intent: Search meter dispatches
+    question: Which meter dispatches happened between two dates?
+  - id: triggerCommunicationTestMeterDispatch
+    intent: Trigger a meter communication test
+    question: How do I test that my meters receive dispatches?
+  - id: deleteMeterDispatchWebhook
+    intent: Remove the meter dispatch webhook URL
+    question: How do I stop meter dispatches from being sent to my webhook?
+  - id: getMeterDispatchWebhook
+    intent: Get the meter dispatch webhook URL
+    question: Where is my webhook receiving meter dispatches?
+  - id: createOrUpdateMeterDispatchWebhook
+    intent: Set the meter dispatch webhook URL
+    question: How do I register a webhook for meter dispatches?
+  - id: triggerTestMeterDispatchNotification
+    intent: Send a test meter dispatch notification
+    question: How do I test that my webhook receives meter dispatches?
+  phrasing_ops: 6
   slug: leap-meter-dispatches-api
 - baseURL: https://api.leap.energy
   baseurl_source: declared
   description: The meter enrollment API from Leap — 2 operation(s) for meter enrollment.
   name: Leap meter enrollment API
+  phrasing_intents:
+  - id: getMeterEnrollment
+    intent: Get a meter's enrollment status
+    question: Is a specific meter enrolled in a program and what does it need to do?
+  - id: searchMeterEnrollments
+    intent: Search meter enrollments
+    question: Which meters in a transmission region are enrolled and need partner action?
+  phrasing_ops: 2
   slug: leap-meter-enrollment-api
 - baseURL: https://api.leap.energy
   baseurl_source: declared
   description: The nominations API from Leap — 5 operation(s) for nominations.
   name: Leap Nominations API
+  phrasing_intents:
+  - id: getMeterNominationSuggestions
+    intent: Get nomination suggestions for a meter
+    question: What nominations does Leap suggest for a meter?
+  - id: postMeterNominationSuggestions
+    intent: Suggest nominations for a meter
+    question: How do I suggest nominations for one meter?
+  - id: deleteMeterNominationSuggestion
+    intent: Delete a nomination suggestion
+    question: Can I remove a nomination suggestion I no longer need?
+  - id: postNominationSuggestions
+    intent: Suggest nominations for many meters
+    question: Can I suggest nominations for several meters at once?
+  - id: searchNominationSuggestions
+    intent: Search nomination suggestions
+    question: Which nomination suggestions have been made across all meters?
+  - id: searchNominations
+    intent: Search actual nominations
+    question: What nominations have been approved for my meters?
+  phrasing_ops: 6
   slug: leap-nominations-api
 - baseURL: https://api.leap.energy
   baseurl_source: declared
   description: The performance API from Leap — 1 operation(s) for performance.
   name: Leap Performance API
+  phrasing_intents:
+  - id: postMonthlyUnresponsiveMetersPerformance
+    intent: Diagnose unresponsive meters for a month
+    question: Which meters failed to report for a given month?
+  phrasing_ops: 1
   slug: leap-performance-api
 - baseURL: https://api.leap.energy
   baseurl_source: declared
   description: The provisional assets API from Leap — 2 operation(s) for provisional assets.
   name: Leap provisional assets API
+  phrasing_intents:
+  - id: listProvisionalAssets
+    intent: List provisional assets from meter batch jobs
+    question: Which provisional assets were created by my meter batch jobs?
+  - id: listProvisionalAssetsFilters
+    intent: List filters for provisional assets
+    question: What filters can I use to narrow provisional assets?
+  phrasing_ops: 2
   slug: leap-provisional-assets-api
 - baseURL: https://api.leap.energy
   baseurl_source: declared
   description: The revenue API from Leap — 8 operation(s) for revenue.
   name: Leap Revenue API
+  phrasing_intents:
+  - id: postCustomerSearchPeriodicAggregationSearch
+    intent: Get revenue by customer
+    question: How much revenue did each customer generate in a month?
+  - id: postLoadTypeSearchPeriodicAggregationSearch
+    intent: Get revenue by load type
+    question: How do I see revenue broken down by load type?
+  - id: postMarketGroupSearchPeriodicAggregationSearch
+    intent: Get revenue by market group
+    question: Which market groups made the most revenue?
+  - id: postMeterSearchPeriodicAggregationSearch
+    intent: Get revenue by meter
+    question: How much revenue did each meter generate?
+  - id: postUtilitySearchPeriodicAggregationSearch
+    intent: Get revenue by utility
+    question: Which utilities generated the most revenue?
+  - id: getPeriodicReports
+    intent: Get monthly revenue reports
+    question: What monthly revenue reports exist for a date range?
+  - id: getPeriodicReportVersions
+    intent: List versions of a monthly revenue report
+    question: What versions of a monthly revenue report exist?
+  - id: getYearlyOverview
+    intent: Get annual revenue data
+    question: What was the total revenue for a year?
+  phrasing_ops: 8
   slug: leap-revenue-api
 - baseURL: https://api.leap.energy
   baseurl_source: declared
   description: The webhooks API from Leap — 3 operation(s) for webhooks.
   name: Leap Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhooks
+    question: Which webhooks are configured for event notifications?
+  - id: createWebhook
+    intent: Create a webhook
+    question: How do I start receiving event notifications at my own URL?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I stop receiving event notifications for a webhook?
+  - id: updateWebhook
+    intent: Update a webhook
+    question: How do I change the URL or events of an existing webhook?
+  - id: testWebhook
+    intent: Send a test event to a webhook
+    question: Can I send a test event to my webhook to check it works?
+  phrasing_ops: 5
   slug: leap-webhooks-api
 - baseURL: https://api.leap.energy
   baseurl_source: declared
   description: The interval_data_upload API from Leap — 6 operation(s) for interval_data_upload.
   name: Leap Interval Data Upload API
+  phrasing_intents:
+  - id: listIntervalDataUploads
+    intent: List interval data upload statuses
+    question: Which interval data files have been uploaded to Leap?
+  - id: listIntervalDataUploadErrors
+    intent: List validation errors for an interval data upload
+    question: What validation errors did Leap find in an uploaded interval file?
+  - id: intervalDataPresignedUrl
+    intent: Get a download link for an interval data file
+    question: How do I download the interval data file I uploaded?
+  - id: intervalDataFilePreview
+    intent: Preview interval data from an upload
+    question: Can I preview the interval data that was processed in an upload?
+  - id: searchMissingIntervalData
+    intent: Find missing interval data for meters
+    question: Which intervals are missing for my meters in a given time window?
+  - id: uploadIntervalData
+    intent: Upload a load interval data file
+    question: How do I upload a file of load interval data?
+  phrasing_ops: 6
   slug: leap-interval-data-upload-api
 artifact_total: 80
 asyncapis:
@@ -604,7 +772,7 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
@@ -619,7 +787,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 55.7
+  previous_composite: 56.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -636,8 +804,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 18.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -656,14 +824,19 @@ skill_count: 5
 skills:
 - name: leap-manage-nominations
   slug: leap-manage-nominations
+  url: https://artifacts.apis.io/leap/skills/leap-manage-nominations.md
 - name: leap-onboard-meters
   slug: leap-onboard-meters
+  url: https://artifacts.apis.io/leap/skills/leap-onboard-meters.md
 - name: leap-process-dispatch
   slug: leap-process-dispatch
+  url: https://artifacts.apis.io/leap/skills/leap-process-dispatch.md
 - name: leap-revenue-reporting
   slug: leap-revenue-reporting
+  url: https://artifacts.apis.io/leap/skills/leap-revenue-reporting.md
 - name: leap-subscribe-webhooks
   slug: leap-subscribe-webhooks
+  url: https://artifacts.apis.io/leap/skills/leap-subscribe-webhooks.md
 slug: leap
 tags:
 - Company

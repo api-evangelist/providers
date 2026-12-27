@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -47,10 +49,37 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-20'
-api_count: 0
-artifact_total: 4
+  scored_at: '2026-12-26'
+api_count: 1
+apis:
+- description: APIs listed in the Schaeffler Developer Portal product catalog
+  name: Schaeffler API Catalog
+  slug: schaeffler-api-catalog
+artifact_total: 5
 common:
+- group: design
+  href: https://artifacts.apis.io/schaeffler/conformance/schaeffler-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/schaeffler-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/schaeffler/hosts/schaeffler-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/schaeffler-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/schaeffler/vendors/schaeffler-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/schaeffler-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.schaeffler.com/getting-started
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.schaeffler.com/
 - group: auth
   href: https://artifacts.apis.io/schaeffler/security/schaeffler-domain-security.yml
   title: ''
@@ -111,10 +140,10 @@ modified: '2026-05-06'
 name: Schaeffler
 nav: Providers
 network: true
-overview: 'Schaeffler is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Automotive, Industrial, Tier 1 Supplier, Bearings, and Powertrain.
+overview: 'Schaeffler is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Automotive, Industrial, Tier 1 Supplier, Bearings, and Powertrain.
 
 
-  Schaeffler''s developer surface includes engineering blog and 7 more developer resources.'
+  Schaeffler''s developer surface includes getting-started guide, documentation, engineering blog, and 10 more developer resources.'
 plans:
 - name: Schaeffler Plans Pricing
   plan_count: 1
@@ -125,50 +154,56 @@ rate_limits:
   name: Schaeffler Rate Limits
   slug: schaeffler-rate-limits
 score:
-  band: minimal
-  composite: 5.4
+  band: emerging
+  composite: 13.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.93
+      contribution: -1.23
       facet: regulatory
       mean: 15.1
-      score: 2.2
+      score: 6.9
       weight: 0.15
-    base: 7.38
+    base: 14.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 5.44
+    uncapped: 13.42
   coverage:
-    artifact_dirs: 7
-    catalog_earned: 31.0
+    artifact_dirs: 15
+    catalog_earned: 36.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 84.0
+    catalog_gap: 79.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 6.0
   facets:
     access_clarity: 4.3
-    contract_governance: 0.0
+    contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 2.3
-    discoverability: 48.2
+    developer_ergonomics: 23.3
+    discoverability: 57.1
     operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - germany
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 5.1
-  provenance: null
+  previous_composite: 7.4
+  provenance:
+    conformance: first-party
+    mcp: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 2.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 6.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

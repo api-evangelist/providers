@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 5.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 354
   human_in_the_loop: 0
@@ -258,8 +260,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -279,10 +281,13 @@ skill_count: 3
 skills:
 - name: Browse Ascend Elements careers and facilities
   slug: ascend-elements-browse-careers-and-facilities
+  url: https://artifacts.apis.io/ascend-elements/skills/ascend-elements-browse-careers-and-facilities.md
 - name: Monitor Ascend Elements news and press coverage
   slug: ascend-elements-monitor-news-and-coverage
+  url: https://artifacts.apis.io/ascend-elements/skills/ascend-elements-monitor-news-and-coverage.md
 - name: Track Ascend Elements supplier sourcing events
   slug: ascend-elements-track-sourcing-events
+  url: https://artifacts.apis.io/ascend-elements/skills/ascend-elements-track-sourcing-events.md
 slug: ascend-elements
 tags:
 - Company

@@ -1,0 +1,151 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    per_operation_cost_declared: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    ratelimit_headers_declared: na
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-26'
+api_count: 0
+artifact_total: 1
+common:
+- group: other
+  href: https://artifacts.apis.io/valtjapan/hosts/valtjapan-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/valtjapan-hosts.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.valt-japan.com/privacy
+- group: auth
+  href: https://artifacts.apis.io/valtjapan/security/valtjapan-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/valtjapan-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.valt-japan.com
+coverage:
+  detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
+  evidence:
+  - status: 200
+    url: https://www.valt-japan.com
+  reason: no-developer-program
+  state: none
+created: '2026-12-24'
+description: VALT JAPAN株式会社は、就労困難者に特化したBPOプラットフォームを提供する日本の企業です。障害を抱える人々の就業機会を創出し、社会参加を促進することをミッションとしています。独自のマッチングシステムと支援サービスにより、利用者と企業の双方に価値を提供し、持続可能な雇用環境の構築を目指しています。
+image: https://www.valt-japan.com/wp-content/themes/valt/ogp.png
+layout: provider
+modified: '2026-12-24'
+name: Valtjapan
+nav: Providers
+network: true
+overview: Valtjapan is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, BPO, Employment, Accessibility, and Japan.
+random_paper: 1
+score:
+  band: minimal
+  composite: 3.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.1
+      facet: regulatory
+      mean: 18.8
+      score: 4.8
+      weight: 0.15
+    base: 5.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.53
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 22.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 93.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 8.5
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 39.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: weak_tags
+    regime: Employment & Payroll
+    regime_id: employment_payroll
+    score: 4.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Valtjapan Domain Security
+  slug: valtjapan-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: valtjapan
+tags:
+- Company
+- BPO
+- Employment
+- Accessibility
+- Japan
+website: https://www.valt-japan.com
+---

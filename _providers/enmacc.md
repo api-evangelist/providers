@@ -6,6 +6,7 @@ access_model:
   pricing: unknown
   public: false
   source:
+  - authentication
   - security
   trial: false
   try_now: false
@@ -37,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -46,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: API for Enmacc's OTC energy trading platform, documented at the developer portal.
@@ -55,12 +58,17 @@ apis:
 - description: Enmacc API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-01); not the provider's own document.
   name: Enmacc API
   slug: enmacc-api
-artifact_total: 7
+artifact_total: 10
 common:
+- group: auth
+  href: https://artifacts.apis.io/enmacc/authentication/enmacc-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/enmacc-authentication.yml
 - group: other
   href: https://artifacts.apis.io/enmacc/vendors/enmacc-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/enmacc-vendors.yml
 - group: design
   href: https://artifacts.apis.io/enmacc/rules/enmacc-rules.yml
@@ -110,12 +118,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/enmacc/hosts/enmacc-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/enmacc-hosts.yml
 - group: auth
   title: ''
   type: TrustCenter
-  url: https://enmacc.com/company/trust/
+  url: https://enmacc.com//company/trust/
 - group: commercial
   title: ''
   type: TermsOfService
@@ -194,57 +202,66 @@ modified: '2026-12-01'
 name: Enmacc
 nav: Providers
 network: true
-overview: 'Enmacc is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Energy, Trading, OTC, and Platform.
+overview: 'Enmacc is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Energy, Trading, OTC, Platform, and Energy Trading.
 
 
   The Enmacc catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Enmacc''s developer surface includes changelog, signup flow, pricing, engineering blog, documentation, and 20 more developer resources.'
+  Enmacc''s developer surface includes authentication, changelog, signup flow, pricing, engineering blog, documentation, and 20 more developer resources.'
+plans:
+- name: Enmacc Plans Pricing
+  plan_count: 0
+  slug: enmacc-plans-pricing
 random_paper: 15
 rules:
 - authorship: generated
-  effective_rule_count: 76
+  effective_rule_count: 83
   extends:
   - spectral:oas
   name: Enmacc API Rules
-  rule_count: 35
+  rule_count: 42
   severity_counts:
-    error: 33
+    error: 40
     hint: 0
     info: 1
     warn: 1
   slug: enmacc-rules
+scopes:
+- name: Enmacc Scopes
+  scope_count: 0
+  slug: enmacc-scopes
+  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 32.3
+  composite: 36.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.66
+      contribution: 3.84
       facet: regulatory
       mean: 13.2
-      score: 30.9
+      score: 38.8
       weight: 0.15
-    base: 29.68
+    base: 33.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.34
+    uncapped: 36.89
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 41.2
+    artifact_dirs: 23
+    catalog_earned: 46.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.9
+    catalog_gap: 68.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 4.6
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 18.4
-    developer_ergonomics: 16.3
-    discoverability: 57.1
+    contract_quality: 19.0
+    developer_ergonomics: 27.9
+    discoverability: 66.1
     operational_transparency: 38.1
-  previous_composite: 32.1
+  previous_composite: 32.3
   provenance:
     conformance: derived
     contracts:
@@ -258,15 +275,19 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 30.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 38.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
+- kind: authentication
+  name: Enmacc Authentication
+  slug: enmacc-authentication
+  summary_line: 2 schemes
 - kind: domain-security
   name: Enmacc Domain Security
   slug: enmacc-domain-security
@@ -281,5 +302,6 @@ tags:
 - Trading
 - OTC
 - Platform
+- Energy Trading
 website: https://enmacc.com
 ---

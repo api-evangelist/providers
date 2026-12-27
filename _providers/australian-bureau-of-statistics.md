@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 42.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -70,11 +72,33 @@ apis:
   baseurl_source: declared
   description: The Get Data API from Australian Bureau of Statistics — 2 operation(s) for get data.
   name: Australian Bureau of Statistics Get Data API
+  phrasing_intents:
+  - id: GetData
+    intent: Get time series data from an ABS dataflow
+    question: How do I get a time series of job vacancies over Australia?
+  - id: getUserByName
+    intent: Request data for a dataflow
+    question: How do I request data for a dataflow by name?
+  phrasing_ops: 2
   slug: australian-bureau-of-statistics-get-data-api
 - baseURL: https://data.api.abs.gov.au/rest
   baseurl_source: declared
   description: The Get Metadata API from Australian Bureau of Statistics — 4 operation(s) for get metadata.
   name: Australian Bureau of Statistics Get Metadata API
+  phrasing_intents:
+  - id: GetStructuresByAgencyId
+    intent: List structures of a type for an agency
+    question: Which classifications or data structures does an agency publish?
+  - id: GetLatestStructure
+    intent: Get the latest version of a structure
+    question: How do I read the most recent version of a classification?
+  - id: GetStructures
+    intent: Get a version of a data structure
+    question: How do I get a specific version of an ABS data structure?
+  - id: getV1MetadataByDataflowIdentifierByFormat
+    intent: Get metadata for a dataflow in a format
+    question: How do I get metadata for a dataflow as JSON or XML?
+  phrasing_ops: 4
   slug: australian-bureau-of-statistics-get-metadata-api
 artifact_total: 16
 common:
@@ -328,7 +352,7 @@ score:
     catalog_gap: 53.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 53.2
     contract_governance: 35.6
@@ -349,7 +373,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.5
+  previous_composite: 53.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -366,8 +390,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 30.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -391,10 +415,13 @@ skill_count: 3
 skills:
 - name: fetch-structure-version
   slug: australian-bureau-of-statistics-fetch-structure-version
+  url: https://artifacts.apis.io/australian-bureau-of-statistics/skills/australian-bureau-of-statistics-fetch-structure-version.md
 - name: get-economic-indicator
   slug: australian-bureau-of-statistics-get-economic-indicator
+  url: https://artifacts.apis.io/australian-bureau-of-statistics/skills/australian-bureau-of-statistics-get-economic-indicator.md
 - name: query-sdmx-data
   slug: australian-bureau-of-statistics-query-sdmx-data
+  url: https://artifacts.apis.io/australian-bureau-of-statistics/skills/australian-bureau-of-statistics-query-sdmx-data.md
 slug: australian-bureau-of-statistics
 tags:
 - Company

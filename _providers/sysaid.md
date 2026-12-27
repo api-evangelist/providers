@@ -1,11 +1,12 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: medium
+  label: Paid
   onboarding: unknown
-  pricing: unknown
+  pricing: paid
   public: false
   source:
+  - plans
   - authentication
   - security
   trial: false
@@ -14,7 +15,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -25,9 +26,9 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
@@ -38,16 +39,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.6
-  scored_at: '2026-12-20'
+  score: 23.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 45
   human_in_the_loop: 0
@@ -127,20 +130,24 @@ apis:
   slug: sysaid-cis-api
 - baseURL: https://your-account.sysaidit.com
   baseurl_source: declared
-  description: The Action Items API from SysAid — 4 operation(s) for action items.
+  description: The Action Items API from SysAid, for action items.
   name: SysAid Action Items API
   slug: sysaid-action-items-api
 - baseURL: https://your-account.sysaidit.com
   baseurl_source: declared
-  description: The End Users API from SysAid — 8 operation(s) for end users.
+  description: The End Users API from SysAid, for end users.
   name: SysAid End Users API
   slug: sysaid-end-users-api
 - baseURL: https://your-account.sysaidit.com
   baseurl_source: declared
-  description: The Related Items API from SysAid — 3 operation(s) for related items.
+  description: The Related Items API from SysAid, for related items.
   name: SysAid Related Items API
   slug: sysaid-related-items-api
-artifact_total: 39
+artifact_total: 47
+asyncapis:
+- description: ''
+  name: Sysaid Webhooks
+  slug: sysaid-webhooks
 collections:
 - collection_type: open
   name: SysAid REST ActionItems API
@@ -194,10 +201,102 @@ collections:
   name: SysAid REST API
   slug: open-sysaid
 common:
+- group: commercial
+  href: https://artifacts.apis.io/sysaid/plans/sysaid-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/sysaid-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/sysaid/rules/sysaid-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sysaid-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sysaid/vocabulary/sysaid-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/sysaid-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/sysaid/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/sysaid/asyncapi/sysaid-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/sysaid-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/sysaid/conventions/sysaid-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/sysaid-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/sysaid/conformance/sysaid-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/sysaid-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/sysaid/llms/sysaid-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/sysaid-llms.txt
+- group: other
+  href: https://artifacts.apis.io/sysaid/hosts/sysaid-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/sysaid-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/sysaid/integrations/sysaid-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/sysaid-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/sysaid/vendors/sysaid-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/sysaid-vendors.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://www.sysaid.com/service-management/integrations/webhooks
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.sysaid.com/autonomous-it-engineer/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.sysaid.com/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.sysaid.com/news
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developers.sysaid.com/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://developers.sysaid.com/changelog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.sysaid.com/reference
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.sysaid.com/docs/sysaid-api-overview
+- group: auth
+  href: https://artifacts.apis.io/sysaid/security/sysaid-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/sysaid-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/sysaid/capabilities/sysaid-capability-edges.yml
   title: SysAid Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/sysaid-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/sysaid/agentic-access/sysaid-agentic-access.yml
@@ -266,10 +365,14 @@ network: true
 overview: 'SysAid publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Activities API, Agents API, Assets API, and 14 more. Tagged areas include ITSM, Help Desk, Asset Management, Ticketing, and Service Desk.
 
 
-  The SysAid catalog on APIs.io includes 1 Spectral governance ruleset.
+  The SysAid catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  SysAid''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, and 9 more developer resources.'
+  SysAid''s developer surface includes changelog, API reference, getting-started guide, authentication, documentation, pricing, signup flow, and 27 more developer resources.'
+plans:
+- name: SysAid Plans Pricing
+  plan_count: 2
+  slug: sysaid-plans-pricing
 random_paper: 13
 rules:
 - authorship: generated
@@ -285,15 +388,15 @@ rules:
     warn: 1
   slug: sysaid-rules
 score:
-  band: thin
-  composite: 32.2
+  band: developing
+  composite: 51.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.74
+      contribution: 2.68
       facet: regulatory
       mean: 15.1
-      score: 20.0
+      score: 33.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -301,41 +404,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.21
+    base: 49.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.24
+    uncapped: 51.38
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 41.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    artifact_dirs: 26
+    catalog_earned: 50.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 64.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 19.2
   facets:
-    access_clarity: 19.1
-    contract_governance: 13.6
-    contract_quality: 48.0
-    developer_ergonomics: 27.9
-    discoverability: 73.2
-    operational_transparency: 14.3
-  previous_composite: 31.9
+    access_clarity: 51.1
+    contract_governance: 22.0
+    contract_quality: 51.5
+    developer_ergonomics: 57.6
+    discoverability: 75.0
+    operational_transparency: 35.7
+  previous_composite: 32.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 16
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 33.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -353,6 +459,27 @@ security:
   name: SysAid Vulnerability Disclosure
   slug: sysaid-vulnerability-disclosure
   summary_line: Hackerone
+- kind: trust-center
+  name: SysAid Trust Center
+  slug: sysaid-trust-center
+  summary_line: trust center published
+skill_count: 5
+skills:
+- name: sysaid-create-agent-and-assign-groups
+  slug: sysaid-create-agent-and-assign-groups
+  url: https://artifacts.apis.io/sysaid/skills/sysaid-create-agent-and-assign-groups.md
+- name: sysaid-create-resolve-service-record
+  slug: sysaid-create-resolve-service-record
+  url: https://artifacts.apis.io/sysaid/skills/sysaid-create-resolve-service-record.md
+- name: sysaid-end-user-create-and-assign
+  slug: sysaid-end-user-create-and-assign
+  url: https://artifacts.apis.io/sysaid/skills/sysaid-end-user-create-and-assign.md
+- name: sysaid-manage-company
+  slug: sysaid-manage-company
+  url: https://artifacts.apis.io/sysaid/skills/sysaid-manage-company.md
+- name: sysaid-webhook-management
+  slug: sysaid-webhook-management
+  url: https://artifacts.apis.io/sysaid/skills/sysaid-webhook-management.md
 slug: sysaid
 tags:
 - ITSM

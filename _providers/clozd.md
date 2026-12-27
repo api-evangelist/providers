@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 60.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -67,36 +69,77 @@ apis:
   baseurl_source: declared
   description: The /programs API from Clozd — 1 operation(s) for /programs.
   name: Clozd /programs API
+  phrasing_intents:
+  - id: get-programs-op
+    intent: List data programs
+    question: Which data programs are available to my organization?
+  phrasing_ops: 1
   slug: clozd-programs-api
 - baseURL: https://app.clozd.com/public-api/v3
   baseurl_source: declared
   description: The /programs/:program_id/competitors API from Clozd — 1 operation(s) for /programs/:program_id/competitors.
   name: Clozd /programs/:program Id/competitors API
+  phrasing_intents:
+  - id: get-competitors-op
+    intent: List a program's competitors
+    question: Who are the competitors in a given program?
+  phrasing_ops: 1
   slug: clozd-programs-program-id-competitors-api
 - baseURL: https://app.clozd.com/public-api/v3
   baseurl_source: declared
   description: The /programs/:program_id/deals API from Clozd — 1 operation(s) for /programs/:program_id/deals.
   name: Clozd /programs/:program Id/deals API
+  phrasing_intents:
+  - id: get-deals-op
+    intent: List deals in a program
+    question: What deals are in a Clozd program?
+  - id: post-deals-op
+    intent: Create or update program deals and participants
+    question: How do I import deals and participant data into a program?
+  phrasing_ops: 2
   slug: clozd-programs-program-id-deals-api
 - baseURL: https://app.clozd.com/public-api/v3
   baseurl_source: declared
   description: The /programs/:program_id/deals/:deal_id API from Clozd — 1 operation(s) for /programs/:program_id/deals/:deal_id.
   name: Clozd /programs/:program Id/deals/:deal ID API
+  phrasing_intents:
+  - id: get-deal-op
+    intent: Get a deal with its details
+    question: What are the details of a specific deal in a program?
+  phrasing_ops: 1
   slug: clozd-programs-program-id-deals-deal-id-api
 - baseURL: https://app.clozd.com/public-api/v1
   baseurl_source: contract
   description: The /programs/:program_id/deals/import API from Clozd — 1 operation(s) for /programs/:program_id/deals/import.
   name: Clozd /programs/:program Id/deals/import API
+  phrasing_intents:
+  - id: post-deals-op
+    intent: Import deals and participants into a program
+    question: How do I import new deals and their participants into a Clozd program?
+  phrasing_ops: 1
   slug: clozd-programs-program-id-deals-import-api
 - baseURL: https://app.clozd.com/public-api/v3
   baseurl_source: declared
   description: The /programs/:program_id/touchpoints API from Clozd — 1 operation(s) for /programs/:program_id/touchpoints.
   name: Clozd /programs/:program Id/touchpoints API
+  phrasing_intents:
+  - id: get-touchpoints-op
+    intent: List a program's touchpoints
+    question: Which touchpoints exist in my Clozd program?
+  - id: post-touchpoints-op
+    intent: Create or update touchpoints and participants
+    question: How do I import new touchpoints and participants into a program?
+  phrasing_ops: 2
   slug: clozd-programs-program-id-touchpoints-api
 - baseURL: https://app.clozd.com/public-api/v3
   baseurl_source: declared
   description: The /programs/:program_id/touchpoints/:touchpoint_id API from Clozd — 1 operation(s) for /programs/:program_id/touchpoints/:touchpoint_id.
   name: Clozd /programs/:program Id/touchpoints/:touchpoint ID API
+  phrasing_intents:
+  - id: get-touchpoint-op
+    intent: Get a program touchpoint with feedback
+    question: How do I see the feedback transcript for one program touchpoint?
+  phrasing_ops: 1
   slug: clozd-programs-program-id-touchpoints-touchpoint-id-api
 artifact_total: 32
 collections:
@@ -421,7 +464,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
@@ -435,7 +478,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 57.2
+  previous_composite: 57.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -456,8 +499,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -484,16 +527,22 @@ skill_count: 6
 skills:
 - name: Build a competitive win-loss picture from the Clozd API
   slug: clozd-competitive-analysis
+  url: https://artifacts.apis.io/clozd/skills/clozd-competitive-analysis.md
 - name: Export published win-loss feedback and transcripts
   slug: clozd-export-win-loss-feedback
+  url: https://artifacts.apis.io/clozd/skills/clozd-export-win-loss-feedback.md
 - name: Import CRM deals and participants into Clozd
   slug: clozd-import-crm-deals
+  url: https://artifacts.apis.io/clozd/skills/clozd-import-crm-deals.md
 - name: Incrementally sync Clozd feedback without re-reading everything
   slug: clozd-incremental-sync
+  url: https://artifacts.apis.io/clozd/skills/clozd-incremental-sync.md
 - name: Query Clozd win-loss insights over the MCP server
   slug: clozd-query-insights-over-mcp
+  url: https://artifacts.apis.io/clozd/skills/clozd-query-insights-over-mcp.md
 - name: Import and read Clozd touchpoints (non-deal feedback)
   slug: clozd-touchpoint-feedback
+  url: https://artifacts.apis.io/clozd/skills/clozd-touchpoint-feedback.md
 slug: clozd
 tags:
 - Win-Loss Analysis

@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 1
@@ -69,31 +71,70 @@ apis:
   baseurl_source: declared
   description: The Config API from AgentGateway — 1 operation(s) for config.
   name: AgentGateway Config API
+  phrasing_intents:
+  - id: getConfigDump
+    intent: Dump the runtime configuration
+    question: How do I see the runtime configuration of my AgentGateway instance?
+  phrasing_ops: 1
   slug: agentgateway-config-api
 - baseURL: http://127.0.0.1:15000
   baseurl_source: declared
   description: The Debug API from AgentGateway — 2 operation(s) for debug.
   name: AgentGateway Debug API
+  phrasing_intents:
+  - id: getDebugTrace
+    intent: Stream a JSON trace of the next request
+    question: How do I capture a JSON trace of the next request to AgentGateway?
+  - id: getDebugTasks
+    intent: Inspect the live tokio task tree
+    question: Which tasks are running on the agent gateway right now?
+  phrasing_ops: 2
   slug: agentgateway-debug-api
 - baseURL: http://127.0.0.1:15000
   baseurl_source: declared
   description: The Lifecycle API from AgentGateway — 1 operation(s) for lifecycle.
   name: AgentGateway Lifecycle API
+  phrasing_intents:
+  - id: postQuitquitquit
+    intent: Shut down AgentGateway gracefully
+    question: How do I shut down AgentGateway without restarting the process?
+  phrasing_ops: 1
   slug: agentgateway-lifecycle-api
 - baseURL: http://127.0.0.1:15000
   baseurl_source: declared
   description: The Logging API from AgentGateway — 1 operation(s) for logging.
   name: AgentGateway Logging API
+  phrasing_intents:
+  - id: getLogging
+    intent: Get the current logging level
+    question: What logging level is AgentGateway running at right now?
+  - id: postLogging
+    intent: Change the logging level at runtime
+    question: How do I turn up logging verbosity without restarting AgentGateway?
+  phrasing_ops: 2
   slug: agentgateway-logging-api
 - baseURL: http://127.0.0.1:15000
   baseurl_source: declared
   description: The Memory API from AgentGateway — 1 operation(s) for memory.
   name: AgentGateway Memory API
+  phrasing_intents:
+  - id: getMemory
+    intent: Get allocator and process memory stats
+    question: How much memory is the agent allocator using right now?
+  phrasing_ops: 1
   slug: agentgateway-memory-api
 - baseURL: http://127.0.0.1:15000
   baseurl_source: declared
   description: The Profiling API from AgentGateway — 2 operation(s) for profiling.
   name: AgentGateway Profiling API
+  phrasing_intents:
+  - id: getDebugPprofProfile
+    intent: Download a CPU profile for debugging
+    question: How do I capture a CPU profile of AgentGateway for profiling?
+  - id: getDebugPprofHeap
+    intent: Download a heap profile for debugging
+    question: How do I capture a heap profile to inspect memory usage?
+  phrasing_ops: 2
   slug: agentgateway-profiling-api
 artifact_total: 61
 collections:
@@ -515,7 +556,7 @@ score:
     catalog_gap: 63.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 23.4
     contract_governance: 28.0
@@ -526,7 +567,7 @@ score:
   open_source:
     applies: true
     score: 75.0
-  previous_composite: 50.1
+  previous_composite: 49.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -543,8 +584,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -567,10 +608,13 @@ skill_count: 3
 skills:
 - name: agentgateway-change-log-level
   slug: agentgateway-change-log-level
+  url: https://artifacts.apis.io/agentgateway/skills/agentgateway-change-log-level.md
 - name: agentgateway-inspect-running-config
   slug: agentgateway-inspect-running-config
+  url: https://artifacts.apis.io/agentgateway/skills/agentgateway-inspect-running-config.md
 - name: agentgateway-trace-and-profile
   slug: agentgateway-trace-and-profile
+  url: https://artifacts.apis.io/agentgateway/skills/agentgateway-trace-and-profile.md
 slug: agentgateway
 tags:
 - AI Gateway

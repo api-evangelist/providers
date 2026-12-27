@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 48.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 66
 apis:
 - description: Three hosted, remote Model Context Protocol servers fronting the YouCam AI API, split by solution category — Beauty & Skin Care (47 tools), Fashion & Retail (18 tools) and Creators (34 tools). All thr
@@ -704,8 +706,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 31.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -724,12 +726,16 @@ skill_count: 4
 skills:
 - name: perfect-corp-receive-task-webhook
   slug: perfect-corp-receive-task-webhook
+  url: https://artifacts.apis.io/perfect-corp/skills/perfect-corp-receive-task-webhook.md
 - name: perfect-corp-run-ai-task
   slug: perfect-corp-run-ai-task
+  url: https://artifacts.apis.io/perfect-corp/skills/perfect-corp-run-ai-task.md
 - name: perfect-corp-skin-analysis
   slug: perfect-corp-skin-analysis
+  url: https://artifacts.apis.io/perfect-corp/skills/perfect-corp-skin-analysis.md
 - name: perfect-corp-virtual-try-on
   slug: perfect-corp-virtual-try-on
+  url: https://artifacts.apis.io/perfect-corp/skills/perfect-corp-virtual-try-on.md
 slug: perfect-corp
 tags:
 - Beauty

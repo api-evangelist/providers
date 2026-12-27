@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 59.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://dashboard.starbridge.ai
@@ -451,8 +453,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 31.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -475,24 +477,34 @@ skill_count: 10
 skills:
 - name: bridges
   slug: starbridge-bridges
+  url: https://artifacts.apis.io/starbridge/skills/starbridge-bridges.md
 - name: bulk-request-scoping
   slug: starbridge-bulk-request-scoping
+  url: https://artifacts.apis.io/starbridge/skills/starbridge-bulk-request-scoping.md
 - name: buyer-attributes
   slug: starbridge-buyer-attributes
+  url: https://artifacts.apis.io/starbridge/skills/starbridge-buyer-attributes.md
 - name: buyer-identification
   slug: starbridge-buyer-identification
+  url: https://artifacts.apis.io/starbridge/skills/starbridge-buyer-identification.md
 - name: buyer-signals
   slug: starbridge-buyer-signals
+  url: https://artifacts.apis.io/starbridge/skills/starbridge-buyer-signals.md
 - name: buyer-summary
   slug: starbridge-buyer-summary
+  url: https://artifacts.apis.io/starbridge/skills/starbridge-buyer-summary.md
 - name: contact-search
   slug: starbridge-contact-search
+  url: https://artifacts.apis.io/starbridge/skills/starbridge-contact-search.md
 - name: document-research
   slug: starbridge-document-research
+  url: https://artifacts.apis.io/starbridge/skills/starbridge-document-research.md
 - name: general-outbound-email
   slug: starbridge-general-outbound-email
+  url: https://artifacts.apis.io/starbridge/skills/starbridge-general-outbound-email.md
 - name: Starbridge
   slug: starbridge-published-skill
+  url: https://artifacts.apis.io/starbridge/skills/starbridge-published-skill.md
 slug: starbridge
 tags:
 - Company

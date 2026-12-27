@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 8
 apis:
 - baseURL: https://connect.modernis.com
@@ -262,8 +264,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -282,8 +284,10 @@ skill_count: 2
 skills:
 - name: Create and manage work orders
   slug: modern-manage-work-orders
+  url: https://artifacts.apis.io/modern/skills/modern-manage-work-orders.md
 - name: Update service status and notify the customer
   slug: modern-update-service-status
+  url: https://artifacts.apis.io/modern/skills/modern-update-service-status.md
 slug: modern
 tags:
 - Company

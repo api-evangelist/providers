@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 176
   human_in_the_loop: 5
@@ -64,6 +66,32 @@ apis:
   baseurl_source: declared
   description: The REST API of Abacus, UBC Library's research-data repository, running Dataverse 5.9 on UBC's own infrastructure at abacus.library.ubc.ca. UBC operates the deployment and the data is UBC's and its BC
   name: UBC Library Abacus Dataverse API
+  phrasing_intents:
+  - id: datafileBundle
+    intent: Download a datafile bundle
+    question: How do I download all files of a dataset as a bundle?
+  - id: datafile
+    intent: Download a single datafile
+    question: How do I download a single datafile from Abacus by its ID?
+  - id: listDatafileMetadataAux
+    intent: List auxiliary metadata for a datafile
+    question: What auxiliary metadata is stored for a datafile?
+  - id: downloadAuxiliaryFile
+    intent: Download an auxiliary file version
+    question: How do I download a specific version of an auxiliary file?
+  - id: saveAuxiliaryFileWithVersion
+    intent: Save an auxiliary file version
+    question: How do I upload a new version of an auxiliary file?
+  - id: deleteAuxiliaryFileWithVersion
+    intent: Delete an auxiliary file version
+    question: How do I remove an old auxiliary file version?
+  - id: listDatafileMetadataAuxByOrigin
+    intent: List auxiliary metadata by origin
+    question: Which auxiliary metadata entries for a file come from a given origin?
+  - id: tabularDatafileMetadata
+    intent: Get tabular datafile metadata
+    question: What metadata is stored for a tabular datafile?
+  phrasing_ops: 22
   slug: abacus-dataverse
 - description: 'A working OAI-PMH 2.0 archive on UBC Library''s own host. Verified live 2026-08-19: verb=Identify returns repositoryName "Abacus Data Network Dataverse OAI Archive", adminEmail abacus-support@lists.ubc'
   name: Abacus OAI-PMH Metadata Harvesting Endpoint
@@ -81,6 +109,20 @@ apis:
   baseurl_source: declared
   description: Collection-level metadata and item traversal.
   name: University of British Columbia Collections API
+  phrasing_intents:
+  - id: listCollections
+    intent: List all Open Collections collections
+    question: Which collections are indexed in Open Collections?
+  - id: getCollection
+    intent: Get metadata for one collection
+    question: What is the description and metadata of a single Open Collections collection?
+  - id: listCollectionItems
+    intent: List the items in a collection
+    question: What items are in a particular Open Collections collection?
+  - id: getCollectionItem
+    intent: Get metadata for one item
+    question: What metadata is stored for a single digitized item?
+  phrasing_ops: 4
   slug: ubc-collections-api
 artifact_total: 49
 collections:
@@ -423,13 +465,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 45.26
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 67.3
     catalog_earned_first_party: 12.0
     catalog_gap: 47.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 40.4
     contract_governance: 17.4
@@ -446,7 +488,7 @@ score:
     - europe
     - north-america
     - united-kingdom-ireland
-  previous_composite: 45.4
+  previous_composite: 45.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -461,8 +503,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 29.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

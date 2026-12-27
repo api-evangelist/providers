@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 67.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -62,11 +64,63 @@ apis:
   conformant_ops: 3
   description: The Free API from factline-dev — 52 operation(s) for free.
   name: factline-dev Free API
+  phrasing_intents:
+  - id: homeBasic
+    intent: Get basic facts about a Dutch house
+    question: What year was a Dutch house built and how big is it?
+  - id: vehicleBasic
+    intent: Check a Dutch licence plate
+    question: Is a Dutch car's APK still valid and what is its fuel type?
+  - id: schoolsNear
+    intent: Find schools near a postcode
+    question: What are the nearest primary and secondary schools to a postcode?
+  - id: carModel
+    intent: Compare a car model's reliability
+    question: How reliable is a Volkswagen Golf compared with other models?
+  - id: payGuard
+    intent: Pre-check a payment to an x402 seller
+    question: Should my agent pay this x402 seller, and is the payTo address on OFAC?
+  - id: x402Sellers
+    intent: List x402 sellers and their uptime
+    question: Which x402 sellers have the most payers and uptime?
+  - id: x402Facilitators
+    intent: Check x402 facilitator uptime and latency
+    question: Is the Coinbase CDP x402 facilitator up and how fast does it verify?
+  - id: euFx
+    intent: Get ECB euro reference rates
+    question: What is the euro to dollar rate today?
+  phrasing_ops: 52
   slug: factline-dev-free-api
 - baseURL: https://factline.dev
   baseurl_source: declared
   description: The Paid (x402) API from factline-dev — 43 operation(s) for paid (x402).
   name: factline-dev Paid (x402) API
+  phrasing_intents:
+  - id: homeReport
+    intent: Get a full English report on a Dutch home
+    question: What year was a Dutch house built, and what is its floor area and energy label?
+  - id: homeCompare
+    intent: Compare up to five Dutch addresses side by side
+    question: Which of several Dutch addresses has the best liveability and home values?
+  - id: neighbourhoodReport
+    intent: Get a Dutch neighbourhood profile
+    question: What is a Dutch postcode area like in terms of residents, housing and income?
+  - id: addressLookup
+    intent: Validate and geocode a Dutch address
+    question: Is a Dutch address real and what are its coordinates?
+  - id: addressReverse
+    intent: Reverse geocode Dutch coordinates to an address
+    question: What is the nearest official address to a pair of Dutch coordinates?
+  - id: energyLabel
+    intent: Get the energy label of a Dutch home
+    question: What energy label does a Dutch house have, and when does it expire?
+  - id: crime
+    intent: Get police crime rates for a Dutch neighbourhood
+    question: How safe is a Dutch postcode area compared with the national crime rate?
+  - id: housePrices
+    intent: Get Dutch house prices for a postcode
+    question: What is the average home value in a Dutch postcode area?
+  phrasing_ops: 43
   slug: factline-dev-paid-x402-api
 artifact_total: 8
 common:
@@ -277,13 +331,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 51.15
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
@@ -297,7 +351,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.8
+  previous_composite: 51.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -313,8 +367,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

@@ -180,6 +180,7 @@ skill_count: 1
 skills:
 - name: firecompliancecost-co-uk-enquiry-process
   slug: firecompliancecost-co-uk-enquiry-process
+  url: https://artifacts.apis.io/firecompliancecost-co-uk/skills/firecompliancecost-co-uk-enquiry-process.md
 slug: firecompliancecost-co-uk
 tags:
 - Fire Safety

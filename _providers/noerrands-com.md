@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 51.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 39
   human_in_the_loop: 0
@@ -63,41 +65,243 @@ apis:
   baseurl_source: declared
   description: Appointments
   name: noerrands-com Booking API
+  phrasing_intents:
+  - id: search_providers
+    intent: Find bookable providers by service and location
+    question: Which hair salons or massage therapists are bookable near me?
+  - id: list_services
+    intent: List bookable services for a provider
+    question: What services does a particular provider offer?
+  - id: get_availability
+    intent: Get open appointment slots for a service
+    question: When are open slots for a service at a provider?
+  - id: create_booking
+    intent: Book an appointment with a provider
+    question: How do I book a haircut with a specific stylist?
+  - id: list_my_bookings
+    intent: List my bookings
+    question: What appointments have I booked?
+  - id: get_booking
+    intent: Get one of my bookings
+    question: Has my booking been accepted yet?
+  - id: cancel_booking
+    intent: Cancel a booking
+    question: Can I cancel an appointment I booked?
+  - id: delete_my_data
+    intent: Delete my account and data
+    question: Can I delete my account and all my data?
+  phrasing_ops: 8
   slug: noerrands-com-booking-api
 - baseURL: https://api.noerrands.com/c/cards
   baseurl_source: declared
   description: Greeting cards
   name: noerrands-com Cards API
+  phrasing_intents:
+  - id: list_card_designs
+    intent: Browse greeting card designs
+    question: What handwritten and printed cards are available for a birthday?
+  - id: list_handwriting_styles
+    intent: Browse handwriting styles for cards
+    question: Which handwriting styles can a handwritten card be written in?
+  - id: preview_card
+    intent: Preview a card before sending
+    question: How much will it cost to mail a card with a given message and recipient?
+  - id: send_card
+    intent: Mail a card from a quote
+    question: How do I actually mail the card I previewed?
+  - id: list_cards
+    intent: List sent cards
+    question: Which cards have I sent recently?
+  - id: get_card
+    intent: Get a sent card's status
+    question: Has my card been mailed yet?
+  - id: cancel_card
+    intent: Cancel a scheduled card
+    question: Can I cancel a card I scheduled for a later date?
+  - id: get_balance
+    intent: Check prepaid credit balance
+    question: How many credits are left on my account?
+  phrasing_ops: 10
   slug: noerrands-com-cards-api
 - baseURL: https://api.noerrands.com/c/fax
   baseurl_source: declared
   description: Faxing
   name: noerrands-com Fax API
+  phrasing_intents:
+  - id: estimate_fax_cost
+    intent: Estimate the cost of a fax
+    question: How many credits will a fax cost before I send it?
+  - id: send_fax
+    intent: Send a fax to a number
+    question: How do I send a PDF to a US fax number?
+  - id: list_faxes
+    intent: List sent faxes
+    question: What faxes have I sent recently?
+  - id: get_fax_status
+    intent: Check a fax's transmission status
+    question: Did my fax go through?
+  - id: get_balance
+    intent: Check prepaid credit balances
+    question: How much prepaid credit do I have left?
+  - id: create_topup_link
+    intent: Buy more fax credit
+    question: How do I buy a fax bundle?
+  - id: delete_my_data
+    intent: Delete my account and data
+    question: How do I erase all my personal data and close my account?
+  phrasing_ops: 7
   slug: noerrands-com-fax-api
 - baseURL: https://api.noerrands.com/c/mail
   baseurl_source: declared
   description: Physical mail
   name: noerrands-com Mail API
+  phrasing_intents:
+  - id: verify_address
+    intent: Check a US address against USPS
+    question: Is this US address valid and normalized?
+  - id: estimate_cost
+    intent: Quote the cost of a letter or postcard
+    question: How many credits will a letter cost before I send it?
+  - id: send_letter
+    intent: Mail a physical letter
+    question: How do I mail a letter to someone's home address?
+  - id: send_postcard
+    intent: Mail a physical postcard
+    question: Can I mail a postcard with a photo on the front?
+  - id: get_mail_status
+    intent: Check the status of a mailed piece
+    question: Has my letter been delivered yet?
+  - id: list_sent_mail
+    intent: List sent mail
+    question: What letters and postcards have I sent?
+  - id: get_balance
+    intent: Check my prepaid credit balance
+    question: How many credits do I have left?
+  - id: create_topup_link
+    intent: Create a top-up link for credits
+    question: How do I buy more credits to keep mailing?
+  phrasing_ops: 10
   slug: noerrands-com-mail-api
 - baseURL: https://api.noerrands.com/c/prints
   baseurl_source: declared
   description: Photo prints, canvas, custom T-shirts and mugs
   name: noerrands-com Prints API
+  phrasing_intents:
+  - id: list_print_products
+    intent: List products that can be printed
+    question: What sizes and products can I order prints on?
+  - id: upload_print_image
+    intent: Upload a photo to print
+    question: How do I upload a photo that has no public URL before quoting prints?
+  - id: quote_prints
+    intent: Quote a print order
+    question: How much will it cost to print several photos on shirts and mugs?
+  - id: order_prints
+    intent: Place a print order from a quote
+    question: How do I turn a print quote into real prints?
+  - id: list_print_orders
+    intent: List print orders
+    question: Which print orders have I placed recently?
+  - id: get_print_order
+    intent: Get a print order
+    question: Has my print order shipped yet?
+  - id: cancel_print_order
+    intent: Cancel a print order
+    question: Can I cancel a print order before it starts printing?
+  - id: get_balance
+    intent: Check the general credit balance
+    question: How many credits are left on my account?
+  phrasing_ops: 10
   slug: noerrands-com-prints-api
 - baseURL: https://api.noerrands.com/c/ship
   baseurl_source: declared
   description: Shipping labels, pickups and tracking
   name: noerrands-com Ship API
+  phrasing_intents:
+  - id: get_shipping_rates
+    intent: Quote shipping rates for a package
+    question: How much will it cost to ship a package from my store to a customer?
+  - id: buy_label
+    intent: Buy a shipping label for a quote
+    question: How do I buy the actual postage for a shipping quote I approved?
+  - id: create_return_label
+    intent: Buy a return shipping label
+    question: How do I buy a return label for a customer's return?
+  - id: get_shipment
+    intent: Get a shipping label's tracking status
+    question: Has my customer's package been delivered yet?
+  - id: list_shipments
+    intent: List my shipping labels
+    question: What packages have I shipped recently?
+  - id: track_package
+    intent: Track a package by tracking number
+    question: Where is a package my customer shipped?
+  - id: void_label
+    intent: Void an unused shipping label
+    question: How do I get a refund for a label I never used?
+  - id: get_pickup_options
+    intent: Get pickup options for a shipped label
+    question: Can a carrier pick up my shipped package at my address?
+  phrasing_ops: 13
   slug: noerrands-com-ship-api
 - baseURL: https://api.noerrands.com/c/sign
   baseurl_source: declared
   description: Electronic signature envelopes
   name: noerrands-com Sign API
+  phrasing_intents:
+  - id: create_envelope
+    intent: Create an envelope and get a quote
+    question: How do I create a new envelope and get a price quote before sending?
+  - id: list_envelopes
+    intent: List envelopes
+    question: Which envelopes have I created, newest first?
+  - id: send_envelope
+    intent: Send an envelope and open signing links
+    question: How do I send an envelope once I've approved the quote?
+  - id: get_envelope
+    intent: Get an envelope's status
+    question: Has everyone signed my envelope yet?
+  - id: delete_envelope
+    intent: Delete an envelope
+    question: How do I delete an envelope's documents and personal data permanently?
+  - id: remind_signer
+    intent: Remind a signer with a fresh link
+    question: How do I send a reminder to a signer who hasn't signed yet?
+  - id: void_envelope
+    intent: Void an envelope
+    question: How do I cancel an envelope so all signing links stop working?
+  - id: get_signed_document
+    intent: Download the signed document
+    question: How do I download the final signed PDF of an envelope?
+  phrasing_ops: 11
   slug: noerrands-com-sign-api
 - baseURL: https://api.noerrands.com/c/tables
   baseurl_source: declared
   description: Restaurant table requests
   name: noerrands-com Tables API
+  phrasing_intents:
+  - id: request_table
+    intent: Request a table at a restaurant
+    question: How do I ask a restaurant to hold a table for me by phone?
+  - id: list_table_requests
+    intent: List my table requests
+    question: What table requests have I sent?
+  - id: get_table_request
+    intent: Check a table request's status
+    question: Has the restaurant answered my table request?
+  - id: cancel_table_request
+    intent: Cancel a table request
+    question: How do I withdraw a table request before the restaurant answers?
+  - id: get_balance
+    intent: Check my prepaid credit balance
+    question: How much prepaid credit do I have left?
+  - id: create_topup_link
+    intent: Buy credit or a fax bundle
+    question: How do I buy more general credit for the other connectors?
+  - id: delete_my_data
+    intent: Delete my account and data
+    question: How do I erase all my personal data and close my account?
+  phrasing_ops: 7
   slug: noerrands-com-tables-api
 artifact_total: 25
 common:
@@ -342,7 +546,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 53.55
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 68.8
     catalog_earned_first_party: 12.0
     catalog_gap: 46.3
@@ -379,8 +583,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -399,20 +603,28 @@ skill_count: 8
 skills:
 - name: noerrands-com-booking-skill
   slug: noerrands-com-booking-skill
+  url: https://artifacts.apis.io/noerrands-com/skills/noerrands-com-booking-skill.md
 - name: noerrands-com-cards-skill
   slug: noerrands-com-cards-skill
+  url: https://artifacts.apis.io/noerrands-com/skills/noerrands-com-cards-skill.md
 - name: noerrands-com-fax-skill
   slug: noerrands-com-fax-skill
+  url: https://artifacts.apis.io/noerrands-com/skills/noerrands-com-fax-skill.md
 - name: noerrands-com-mail-skill
   slug: noerrands-com-mail-skill
+  url: https://artifacts.apis.io/noerrands-com/skills/noerrands-com-mail-skill.md
 - name: noerrands-com-prints-skill
   slug: noerrands-com-prints-skill
+  url: https://artifacts.apis.io/noerrands-com/skills/noerrands-com-prints-skill.md
 - name: noerrands-com-ship-skill
   slug: noerrands-com-ship-skill
+  url: https://artifacts.apis.io/noerrands-com/skills/noerrands-com-ship-skill.md
 - name: noerrands-com-sign-skill
   slug: noerrands-com-sign-skill
+  url: https://artifacts.apis.io/noerrands-com/skills/noerrands-com-sign-skill.md
 - name: noerrands-com-tables-skill
   slug: noerrands-com-tables-skill
+  url: https://artifacts.apis.io/noerrands-com/skills/noerrands-com-tables-skill.md
 slug: noerrands-com
 tags:
 - Company

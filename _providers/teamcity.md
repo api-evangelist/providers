@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -62,86 +64,282 @@ apis:
   baseurl_source: declared
   description: Manage agent pools
   name: TeamCity Agent Pools API
+  phrasing_intents:
+  - id: getAllAgentPools
+    intent: List agent pools
+    question: Which agent pools are configured in TeamCity?
+  - id: createAgentPool
+    intent: Create an agent pool
+    question: How do I create a new pool of build agents?
+  - id: getAgentPool
+    intent: Get an agent pool
+    question: What are the details of one agent pool?
+  - id: deleteAgentPool
+    intent: Delete an agent pool
+    question: How do I remove an agent pool I no longer use?
+  phrasing_ops: 4
   slug: teamcity-agent-pools-api
 - baseURL: https://teamcity.example.com/app/rest
   baseurl_source: declared
   description: Manage build agents
   name: TeamCity Agents API
+  phrasing_intents:
+  - id: getAllAgents
+    intent: List all build agents
+    question: Which build agents are registered with TeamCity?
+  - id: getAgent
+    intent: Get a build agent
+    question: How do I see the details of one build agent?
+  - id: getAgentEnabledStatus
+    intent: Check if an agent is enabled
+    question: Is a particular agent enabled?
+  - id: setAgentEnabledStatus
+    intent: Enable or disable an agent
+    question: How do I disable a build agent?
+  - id: getAgentAuthorizedStatus
+    intent: Check if an agent is authorized
+    question: Is a build agent authorized?
+  - id: setAgentAuthorizedStatus
+    intent: Authorize or unauthorize an agent
+    question: How do I authorize a new build agent?
+  phrasing_ops: 6
   slug: teamcity-agents-api
 - baseURL: https://teamcity.example.com/app/rest
   baseurl_source: declared
   description: Query audit log entries
   name: TeamCity Audit API
+  phrasing_intents:
+  - id: getAuditEvents
+    intent: List audit log events
+    question: Who changed what in TeamCity recently?
+  phrasing_ops: 1
   slug: teamcity-audit-api
 - baseURL: https://teamcity.example.com/app/rest
   baseurl_source: declared
   description: Manage build configurations (build types)
   name: TeamCity Build Configurations API
+  phrasing_intents:
+  - id: getAllBuildTypes
+    intent: List all build configurations
+    question: Which build configurations exist in my TeamCity setup?
+  - id: getBuildType
+    intent: Get a build configuration
+    question: How do I see the settings of one build configuration?
+  - id: getBuildTypeBuilds
+    intent: List builds of a build configuration
+    question: Which builds ran against a given build configuration?
+  - id: getBuildTypeParameters
+    intent: List parameters of a build configuration
+    question: Which parameters are defined on a build configuration?
+  phrasing_ops: 4
   slug: teamcity-build-configurations-api
 - baseURL: https://teamcity.example.com/app/rest
   baseurl_source: declared
   description: Manage the build queue
   name: TeamCity Build Queue API
+  phrasing_intents:
+  - id: getBuildQueue
+    intent: List the build queue
+    question: What builds are waiting in the TeamCity queue right now?
+  - id: triggerBuild
+    intent: Trigger a build
+    question: How do I kick off a new build of a build configuration?
+  phrasing_ops: 2
   slug: teamcity-build-queue-api
 - baseURL: https://teamcity.example.com/app/rest
   baseurl_source: declared
   description: Trigger, query, and manage builds
   name: TeamCity Builds API
+  phrasing_intents:
+  - id: getAllBuilds
+    intent: List builds matching a locator
+    question: Which builds match a particular build configuration?
+  - id: getBuild
+    intent: Get a build's details
+    question: What is the status and duration of a specific build?
+  - id: getBuildTags
+    intent: List tags on a build
+    question: What tags have been set on a build?
+  - id: setBuildTags
+    intent: Set tags on a build
+    question: How do I replace the tags on a build?
+  - id: getBuildArtifacts
+    intent: List a build's artifacts
+    question: What files were produced by a build?
+  - id: getBuildStatistics
+    intent: Get statistics for a build
+    question: What statistics are available for a build?
+  - id: getBuildProblems
+    intent: List problems found in a build
+    question: Which problems did a build encounter?
+  - id: getBuildTests
+    intent: List test results of a build
+    question: Which tests failed in a build?
+  phrasing_ops: 9
   slug: teamcity-builds-api
 - baseURL: https://teamcity.example.com/app/rest
   baseurl_source: declared
   description: Query VCS changes
   name: TeamCity Changes API
+  phrasing_intents:
+  - id: getAllChanges
+    intent: List VCS changes
+    question: What VCS changes have been committed to my builds?
+  - id: getChange
+    intent: Get one VCS change
+    question: How do I see the details of a single VCS change?
+  phrasing_ops: 2
   slug: teamcity-changes-api
 - baseURL: https://teamcity.example.com/app/rest
   baseurl_source: declared
   description: Manage cloud profiles and instances
   name: TeamCity Cloud API
+  phrasing_intents:
+  - id: getAllCloudProfiles
+    intent: List cloud profiles
+    question: Which cloud profiles are configured for my TeamCity Cloud account?
+  - id: getAllCloudInstances
+    intent: List cloud instances
+    question: What cloud instances are running on my TeamCity Cloud account?
+  phrasing_ops: 2
   slug: teamcity-cloud-api
 - baseURL: https://teamcity.example.com/app/rest
   baseurl_source: declared
   description: Manage build and test investigations
   name: TeamCity Investigations API
+  phrasing_intents:
+  - id: getAllInvestigations
+    intent: List investigations
+    question: Which builds are currently under investigation?
+  phrasing_ops: 1
   slug: teamcity-investigations-api
 - baseURL: https://teamcity.example.com/app/rest
   baseurl_source: declared
   description: Manage test mutes
   name: TeamCity Mutes API
+  phrasing_intents:
+  - id: getAllMutes
+    intent: List muted tests and problems
+    question: Which tests or build problems are currently muted?
+  - id: createMute
+    intent: Mute a test or build problem
+    question: How do I mute a test that keeps failing?
+  phrasing_ops: 2
   slug: teamcity-mutes-api
 - baseURL: https://teamcity.example.com/app/rest
   baseurl_source: declared
   description: Query build problems
   name: TeamCity Problems API
+  phrasing_intents:
+  - id: getAllProblemOccurrences
+    intent: List build problem occurrences
+    question: What build problems have occurred across my TeamCity server?
+  phrasing_ops: 1
   slug: teamcity-problems-api
 - baseURL: https://teamcity.example.com/app/rest
   baseurl_source: declared
   description: Manage TeamCity projects
   name: TeamCity Projects API
+  phrasing_intents:
+  - id: getAllProjects
+    intent: List all projects
+    question: Which projects exist on my TeamCity server?
+  - id: createProject
+    intent: Create a project
+    question: How do I create a new project on TeamCity?
+  - id: getProject
+    intent: Get a project's details
+    question: What are the details of one project?
+  - id: deleteProject
+    intent: Delete a project
+    question: How do I delete a project from TeamCity?
+  - id: getProjectParameters
+    intent: List a project's parameters
+    question: What parameters are defined on a project?
+  - id: getProjectBuildTypes
+    intent: List a project's build configurations
+    question: Which build configurations belong to a project?
+  phrasing_ops: 6
   slug: teamcity-projects-api
 - baseURL: https://teamcity.example.com/app/rest
   baseurl_source: declared
   description: Server information and configuration
   name: TeamCity Server API
+  phrasing_intents:
+  - id: getServerInfo
+    intent: Get TeamCity server version and build
+    question: Which version and build of TeamCity is my server on?
+  - id: getServerPlugins
+    intent: List installed server plugins
+    question: What plugins are installed on my TeamCity server?
+  phrasing_ops: 2
   slug: teamcity-server-api
 - baseURL: https://teamcity.example.com/app/rest
   baseurl_source: declared
   description: Query test results
   name: TeamCity Tests API
+  phrasing_intents:
+  - id: getAllTestOccurrences
+    intent: List test occurrences
+    question: Which test runs failed in my builds?
+  - id: getAllTests
+    intent: List tests
+    question: What tests are defined in my project?
+  phrasing_ops: 2
   slug: teamcity-tests-api
 - baseURL: https://teamcity.example.com/app/rest
   baseurl_source: declared
   description: Manage user groups
   name: TeamCity User Groups API
+  phrasing_intents:
+  - id: getAllUserGroups
+    intent: List user groups
+    question: Which user groups exist in TeamCity?
+  - id: createUserGroup
+    intent: Create a user group
+    question: How do I create a new user group?
+  phrasing_ops: 2
   slug: teamcity-user-groups-api
 - baseURL: https://teamcity.example.com/app/rest
   baseurl_source: declared
   description: Manage users and user groups
   name: TeamCity Users API
+  phrasing_intents:
+  - id: getAllUsers
+    intent: List all TeamCity users
+    question: Who are all the users in my TeamCity server?
+  - id: createUser
+    intent: Create a user
+    question: How do I add a new user to TeamCity?
+  - id: getUser
+    intent: Get a user
+    question: What are the details of a specific user?
+  - id: updateUser
+    intent: Update a user
+    question: How do I change an existing user's email or roles?
+  - id: deleteUser
+    intent: Delete a user
+    question: How do I remove a user from TeamCity?
+  phrasing_ops: 5
   slug: teamcity-users-api
 - baseURL: https://teamcity.example.com/app/rest
   baseurl_source: declared
   description: Manage version control system roots
   name: TeamCity VCS Roots API
+  phrasing_intents:
+  - id: getAllVcsRoots
+    intent: List all VCS roots
+    question: Which version control roots are configured in TeamCity?
+  - id: createVcsRoot
+    intent: Create a VCS root
+    question: How do I add a new Git repository as a VCS root?
+  - id: getVcsRoot
+    intent: Get a VCS root
+    question: What URL and settings does a particular VCS root use?
+  - id: deleteVcsRoot
+    intent: Delete a VCS root
+    question: How do I remove a VCS root I no longer use?
+  phrasing_ops: 4
   slug: teamcity-vcs-roots-api
 artifact_total: 100
 collections:
@@ -511,13 +709,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 46.72
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 68.7
     catalog_earned_first_party: 12.0
     catalog_gap: 46.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 40.4
     contract_governance: 9.8
@@ -528,7 +726,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 46.4
+  previous_composite: 46.7
   provenance:
     agentic_access: derived
     contracts:
@@ -542,8 +740,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -1,0 +1,169 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    ratelimit_headers_declared: na
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 9.9
+  scored_at: '2026-12-26'
+api_count: 1
+apis:
+- description: API for Zellerfeld e‑commerce platform, providing product, order and customer data.
+  name: Zellerfeld API
+  slug: zellerfeld-api
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/zellerfeld/well-known/zellerfeld-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/zellerfeld-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/zellerfeld/hosts/zellerfeld-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/zellerfeld-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/zellerfeld/vendors/zellerfeld-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/zellerfeld-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.zellerfeld.com/hc/en-us
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://help.zellerfeld.com/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/zellerfeld
+- group: auth
+  href: https://artifacts.apis.io/zellerfeld/security/zellerfeld-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/zellerfeld-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.zellerfeld.com/
+created: '2026-12-25'
+description: Zellerfeld is a shoe company that offers printed shoes on every foot, leveraging 3D printing technology to create custom-fit footwear. Based in Austin and Hamburg, the company ships worldwide and provides a range of products including collaborations with major brands. Their platform includes a help center, privacy policy, terms of service, and various customer support resources, reflecting a comprehensive e‑commerce operation.
+image: https://www.zellerfeld.com/zellerfeld-fallback-og-image.jpg
+layout: provider
+modified: '2026-12-25'
+name: Zellerfeld
+nav: Providers
+network: true
+overview: 'Zellerfeld is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Shoes, 3D Printing, E-Commerce, and Custom Fit.
+
+
+  Zellerfeld''s developer surface includes support, documentation, and 6 more developer resources.'
+random_paper: 25
+score:
+  band: minimal
+  composite: 8.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.93
+      facet: regulatory
+      mean: 15.1
+      score: 8.9
+      weight: 0.15
+    base: 9.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.2
+  coverage:
+    artifact_dirs: 6
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 0.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 14.0
+    discoverability: 57.1
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 8.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Zellerfeld Domain Security
+  slug: zellerfeld-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: zellerfeld
+tags:
+- Company
+- Shoes
+- 3D Printing
+- E-Commerce
+- Custom Fit
+website: https://www.zellerfeld.com/
+---

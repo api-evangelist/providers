@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 80
   human_in_the_loop: 0
@@ -65,121 +67,502 @@ apis:
   baseurl_source: declared
   description: The Accounts API from Paraşüt — 5 operation(s) for accounts.
   name: Paraşüt Accounts API
+  phrasing_intents:
+  - id: listAccounts
+    intent: List bank and cash accounts
+    question: Which bank accounts does my company have?
+  - id: createAccount
+    intent: Create a bank or cash account
+    question: How do I open a new bank account for my company?
+  - id: showAccount
+    intent: Get one account
+    question: What is the balance of a specific account?
+  - id: updateAccount
+    intent: Update an account
+    question: How do I change the details of an existing account?
+  - id: deleteAccount
+    intent: Delete an account
+    question: How do I close a bank account?
+  - id: listAccountTransactions
+    intent: List transactions on an account
+    question: What transactions have been posted to an account?
+  - id: createDebitTransaction
+    intent: Record a debit transaction
+    question: How do I record money leaving a bank account?
+  - id: createCreditTransaction
+    intent: Record a credit transaction
+    question: How do I record money coming into a bank account?
+  phrasing_ops: 8
   slug: para-t-accounts-api
 - baseURL: https://api.parasut.com/v4
   baseurl_source: declared
   description: The ApiHome API from Paraşüt — 1 operation(s) for apihome.
   name: Paraşüt ApiHome API
+  phrasing_intents:
+  - id: showMe
+    intent: Show my user profile
+    question: Which companies do I have access to in Paraşüt?
+  phrasing_ops: 1
   slug: para-t-apihome-api
 - baseURL: https://api.parasut.com/v4
   baseurl_source: declared
   description: The BankFees API from Paraşüt — 5 operation(s) for bankfees.
   name: Paraşüt BankFees API
+  phrasing_intents:
+  - id: createBankFee
+    intent: Create a bank fee
+    question: How do I record a bank fee for a company?
+  - id: showBankFee
+    intent: Get a bank fee
+    question: What are the details of one bank fee?
+  - id: updateBankFee
+    intent: Edit a bank fee
+    question: Can I change the amount or date of an existing bank fee?
+  - id: deleteBankFee
+    intent: Delete a bank fee
+    question: Can I permanently remove a bank fee?
+  - id: archiveBankFee
+    intent: Archive a bank fee
+    question: How do I archive a bank fee I no longer need?
+  - id: unarchiveBankFee
+    intent: Restore an archived bank fee
+    question: Can I bring back a bank fee I archived?
+  - id: payBankFee
+    intent: Pay a bank fee
+    question: How do I pay a bank fee with a payment?
+  phrasing_ops: 7
   slug: para-t-bankfees-api
 - baseURL: https://api.parasut.com/v4
   baseurl_source: declared
   description: The Contacts API from Paraşüt — 4 operation(s) for contacts.
   name: Paraşüt Contacts API
+  phrasing_intents:
+  - id: listContacts
+    intent: List customers and suppliers
+    question: Which customers and suppliers are set up for my company?
+  - id: createContact
+    intent: Create a customer or supplier
+    question: How do I add a new customer or supplier?
+  - id: showContact
+    intent: Get a customer or supplier
+    question: What are the details of one customer or supplier?
+  - id: updateContact
+    intent: Update a customer or supplier
+    question: How do I change a customer's email or tax number?
+  - id: deleteContact
+    intent: Delete a customer or supplier
+    question: How do I remove a customer or supplier?
+  - id: collectFromContact
+    intent: Collect money from a customer
+    question: How do I record a payment received from a customer?
+  - id: payToContact
+    intent: Pay a supplier
+    question: How do I pay a supplier?
+  phrasing_ops: 7
   slug: para-t-contacts-api
 - baseURL: https://api.parasut.com/v4
   baseurl_source: declared
   description: The EArchives API from Paraşüt — 3 operation(s) for earchives.
   name: Paraşüt EArchives API
+  phrasing_intents:
+  - id: createEArchive
+    intent: Create an e-archive
+    question: How do I create an electronic archive for an invoice?
+  - id: showEArchive
+    intent: Get an e-archive
+    question: What are the details of an electronic archive?
+  - id: showEArchivePdf
+    intent: Download an e-archive as PDF
+    question: How do I download an electronic archive as a PDF?
+  phrasing_ops: 3
   slug: para-t-earchives-api
 - baseURL: https://api.parasut.com/v4
   baseurl_source: declared
   description: The EInvoiceInboxes API from Paraşüt — 1 operation(s) for einvoiceinboxes.
   name: Paraşüt EInvoiceInboxes API
+  phrasing_intents:
+  - id: listEInvoiceInboxes
+    intent: List e-invoice inboxes
+    question: Which e-invoice inboxes does my company receive?
+  phrasing_ops: 1
   slug: para-t-einvoiceinboxes-api
 - baseURL: https://api.parasut.com/v4
   baseurl_source: declared
   description: The EInvoices API from Paraşüt — 3 operation(s) for einvoices.
   name: Paraşüt EInvoices API
+  phrasing_intents:
+  - id: createEInvoice
+    intent: Create an e-invoice
+    question: How do I issue an electronic invoice for a customer?
+  - id: showEInvoice
+    intent: Get an e-invoice
+    question: What are the details of an e-invoice?
+  - id: showEInvoicePdf
+    intent: Download an e-invoice as PDF
+    question: How do I download an e-invoice as a PDF?
+  phrasing_ops: 3
   slug: para-t-einvoices-api
 - baseURL: https://api.parasut.com/v4
   baseurl_source: declared
   description: The Employees API from Paraşüt — 4 operation(s) for employees.
   name: Paraşüt Employees API
+  phrasing_intents:
+  - id: listEmployees
+    intent: List employees in a company
+    question: Who are the employees at my company?
+  - id: createEmployee
+    intent: Add an employee to a company
+    question: How do I add a new employee to my company?
+  - id: showEmployee
+    intent: Get one employee
+    question: What are the details of a specific employee?
+  - id: updateEmployee
+    intent: Update an employee
+    question: How do I change an employee's details?
+  - id: deleteEmployee
+    intent: Permanently delete an employee
+    question: How do I permanently remove an employee?
+  - id: archiveEmployee
+    intent: Archive an employee
+    question: How do I archive an employee without deleting them?
+  - id: unarchiveEmployee
+    intent: Restore an archived employee
+    question: How do I bring back an archived employee?
+  phrasing_ops: 7
   slug: para-t-employees-api
 - baseURL: https://api.parasut.com/v4
   baseurl_source: declared
   description: The ESmms API from Paraşüt — 3 operation(s) for esmms.
   name: Paraşüt ESmms API
+  phrasing_intents:
+  - id: createESmm
+    intent: Create an e-SMMA
+    question: How do I create an electronic e-SMMA for a customer?
+  - id: showESmm
+    intent: Get an e-SMMA
+    question: What are the details of an e-SMMA?
+  - id: showESmmPdf
+    intent: Download an e-SMMA as PDF
+    question: Can I download an e-SMMA as a PDF?
+  phrasing_ops: 3
   slug: para-t-esmms-api
 - baseURL: https://api.parasut.com/v4
   baseurl_source: declared
   description: The Products API from Paraşüt — 2 operation(s) for products.
   name: Paraşüt Products API
+  phrasing_intents:
+  - id: listProducts
+    intent: List products
+    question: How do I list all products for a company?
+  - id: createProduct
+    intent: Create a product
+    question: How do I add a new product to my company?
+  - id: showProduct
+    intent: Get a product
+    question: How do I look up one product by ID?
+  - id: updateProduct
+    intent: Update a product
+    question: How do I change an existing product's details?
+  - id: deleteProduct
+    intent: Delete a product
+    question: How do I remove a product from my company?
+  phrasing_ops: 5
   slug: para-t-products-api
 - baseURL: https://api.parasut.com/v4
   baseurl_source: declared
   description: The PurchaseBills API from Paraşüt — 11 operation(s) for purchasebills.
   name: Paraşüt PurchaseBills API
+  phrasing_intents:
+  - id: listPurchaseBills
+    intent: List purchase bills
+    question: Which supplier bills are due this month?
+  - id: createPurchaseBillBasic
+    intent: Create a purchase bill (basic)
+    question: How do I record a new supplier bill without line items?
+  - id: createPurchaseBillDetailed
+    intent: Create a purchase bill with line items
+    question: Can I add products and quantities to a new purchase bill?
+  - id: showPurchaseBill
+    intent: Get a purchase bill
+    question: What are the details of one supplier bill?
+  - id: deletePurchaseBill
+    intent: Delete a purchase bill
+    question: Can I permanently delete a supplier bill?
+  - id: updatePurchaseBillBasic
+    intent: Edit a purchase bill (basic)
+    question: Can I change the due date on a basic supplier bill?
+  - id: updatePurchaseBillDetailed
+    intent: Edit a purchase bill with line items
+    question: Can I add or change line items on an existing supplier bill?
+  - id: payPurchaseBill
+    intent: Pay a purchase bill
+    question: How do I pay a supplier bill from my bank account?
+  phrasing_ops: 12
   slug: para-t-purchasebills-api
 - baseURL: https://api.parasut.com/v4
   baseurl_source: declared
   description: The Salaries API from Paraşüt — 5 operation(s) for salaries.
   name: Paraşüt Salaries API
+  phrasing_intents:
+  - id: listSalaries
+    intent: List a company's salaries
+    question: Which employees are owed salary by my company?
+  - id: createSalary
+    intent: Create a salary payment
+    question: How do I add a new salary payment for an employee?
+  - id: showSalary
+    intent: Get a salary payment
+    question: What are the details of one salary payment?
+  - id: updateSalary
+    intent: Update a salary payment
+    question: How do I change the amount or due date of an existing salary?
+  - id: deleteSalary
+    intent: Delete a salary payment
+    question: How do I remove a salary payment I no longer need?
+  - id: archiveSalary
+    intent: Archive a salary payment
+    question: How do I archive a salary payment without deleting it?
+  - id: unarchiveSalary
+    intent: Restore an archived salary
+    question: How do I bring back a salary I archived?
+  - id: paySalary
+    intent: Pay a salary
+    question: How do I record a payment against a salary?
+  phrasing_ops: 8
   slug: para-t-salaries-api
 - baseURL: https://api.parasut.com/v4
   baseurl_source: declared
   description: The StockMovements API from Paraşüt — 1 operation(s) for stockmovements.
   name: Paraşüt StockMovements API
+  phrasing_intents:
+  - id: listStockMovements
+    intent: List stock movements
+    question: How do I see all stock movements for a warehouse?
+  phrasing_ops: 1
   slug: para-t-stockmovements-api
 - baseURL: https://api.parasut.com/v4
   baseurl_source: declared
   description: The Tags API from Paraşüt — 2 operation(s) for tags.
   name: Paraşüt Tags API
+  phrasing_intents:
+  - id: listTags
+    intent: List a company's tags
+    question: What tags exist for a company?
+  - id: createTag
+    intent: Create a tag
+    question: How do I add a new tag to a company?
+  - id: showTag
+    intent: Get a tag
+    question: What name and color does a specific tag have?
+  - id: updateTag
+    intent: Update a tag
+    question: How do I rename or recolor an existing tag?
+  - id: deleteTag
+    intent: Delete a tag
+    question: How do I remove a tag from a company?
+  phrasing_ops: 5
   slug: para-t-tags-api
 - baseURL: https://api.parasut.com/v4
   baseurl_source: declared
   description: The Taxes API from Paraşüt — 5 operation(s) for taxes.
   name: Paraşüt Taxes API
+  phrasing_intents:
+  - id: listTaxes
+    intent: List a company's tax bills
+    question: Which tax bills does a company owe?
+  - id: createTax
+    intent: Create a tax bill
+    question: How do I add a new tax bill for a company?
+  - id: showTax
+    intent: Get a tax bill
+    question: What are the details of one tax bill?
+  - id: updateTax
+    intent: Edit a tax bill
+    question: Can I change the amount or due date of an existing tax bill?
+  - id: deleteTax
+    intent: Delete a tax bill
+    question: Can I permanently delete a tax bill?
+  - id: archiveTax
+    intent: Archive a tax bill
+    question: How do I archive a tax bill I no longer need to see?
+  - id: unarchiveTax
+    intent: Restore an archived tax bill
+    question: Can I bring back a tax bill I archived?
+  - id: payTax
+    intent: Pay a tax bill
+    question: How do I pay a company's tax bill?
+  phrasing_ops: 8
   slug: para-t-taxes-api
 - baseURL: https://api.parasut.com/v4
   baseurl_source: declared
   description: The TrackableJobs API from Paraşüt — 1 operation(s) for trackablejobs.
   name: Paraşüt TrackableJobs API
+  phrasing_intents:
+  - id: showTrackableJob
+    intent: Get a trackable job
+    question: How do I look up a trackable job by ID?
+  phrasing_ops: 1
   slug: para-t-trackablejobs-api
 - baseURL: https://api.parasut.com/v4
   baseurl_source: declared
   description: The Transactions API from Paraşüt — 1 operation(s) for transactions.
   name: Paraşüt Transactions API
+  phrasing_intents:
+  - id: showTransaction
+    intent: Get a transaction
+    question: How do I look up one transaction by its ID?
+  - id: deleteTransaction
+    intent: Delete a transaction
+    question: How do I delete a transaction?
+  phrasing_ops: 2
   slug: para-t-transactions-api
 - baseURL: https://api.parasut.com/v4
   baseurl_source: declared
   description: The Warehouses API from Paraşüt — 2 operation(s) for warehouses.
   name: Paraşüt Warehouses API
+  phrasing_intents:
+  - id: listWarehouses
+    intent: List a company's warehouses
+    question: Which warehouses does my company have?
+  - id: createWarehouse
+    intent: Create a warehouse
+    question: How do I add a new warehouse to my company?
+  - id: showWarehouse
+    intent: Get a warehouse
+    question: What are the details of one warehouse?
+  - id: updateWarehouse
+    intent: Update a warehouse
+    question: How do I rename or edit an existing warehouse?
+  - id: deleteWarehouse
+    intent: Delete a warehouse
+    question: How do I remove a warehouse?
+  phrasing_ops: 5
   slug: para-t-warehouses-api
 - baseURL: https://api.parasut.com/v4
   baseurl_source: declared
   description: The Inventory Levels API from Paraşüt — 1 operation(s) for inventory levels.
   name: Paraşüt Inventory Levels API
+  phrasing_intents:
+  - id: listInventoryLevels
+    intent: List a product's stock levels across warehouses
+    question: How much stock of a product is in each of my warehouses?
+  phrasing_ops: 1
   slug: para-t-inventory-levels-api
 - baseURL: https://api.parasut.com/v4
   baseurl_source: declared
   description: The Item Categories API from Paraşüt — 2 operation(s) for item categories.
   name: Paraşüt Item Categories API
+  phrasing_intents:
+  - id: listItemCategories
+    intent: List item categories
+    question: What item categories exist for a company?
+  - id: createItemCategory
+    intent: Create an item category
+    question: How do I add a new item category?
+  - id: showItemCategory
+    intent: Get an item category
+    question: What are the details of one item category?
+  - id: updateItemCategory
+    intent: Update an item category
+    question: Can I rename an existing item category?
+  - id: deleteItemCategory
+    intent: Delete an item category
+    question: How do I remove an item category?
+  phrasing_ops: 5
   slug: para-t-item-categories-api
 - baseURL: https://api.parasut.com/v4
   baseurl_source: declared
   description: The Sales Invoices API from Paraşüt — 8 operation(s) for sales invoices.
   name: Paraşüt Sales Invoices API
+  phrasing_intents:
+  - id: listSalesInvoices
+    intent: List sales invoices
+    question: How do I list the sales invoices for one company?
+  - id: createSalesInvoice
+    intent: Create a sales invoice
+    question: How do I create a new sales invoice for a customer?
+  - id: showSalesInvoice
+    intent: Get a sales invoice
+    question: How do I view one sales invoice by its ID?
+  - id: updateSalesInvoice
+    intent: Edit a sales invoice
+    question: How do I change the items or amounts on an existing invoice?
+  - id: deleteSalesInvoice
+    intent: Delete a sales invoice
+    question: How do I delete a sales invoice I no longer need?
+  - id: paySalesInvoice
+    intent: Pay a sales invoice
+    question: How do I record a payment against a sales invoice?
+  - id: cancelSalesInvoice
+    intent: Cancel a sales invoice
+    question: How do I cancel an issued sales invoice?
+  - id: recoverSalesInvoice
+    intent: Recover a canceled invoice
+    question: How do I undo the cancellation of an invoice?
+  phrasing_ops: 11
   slug: para-t-sales-invoices-api
 - baseURL: https://api.parasut.com/v4
   baseurl_source: declared
   description: The Sales Offers API from Paraşüt — 8 operation(s) for sales offers.
   name: Paraşüt Sales Offers API
+  phrasing_intents:
+  - id: listSalesOffers
+    intent: List sales offers
+    question: Which sales offers have I sent out?
+  - id: createSalesOffers
+    intent: Create a sales offer
+    question: How do I send a quote to a customer?
+  - id: showSalesOffers
+    intent: Get a sales offer
+    question: What are the details of one sales offer?
+  - id: updateSalesOffers
+    intent: Update a sales offer
+    question: Can I change the amount or items on an existing offer?
+  - id: deleteSalesOffers
+    intent: Delete a sales offer
+    question: Can I delete a sales offer I sent by mistake?
+  - id: showSalesOffersPdf
+    intent: Get the PDF of a sales offer
+    question: Can I download a PDF of a sales offer?
+  - id: archiveSalesOffers
+    intent: Archive a sales offer
+    question: How do I archive an old sales offer?
+  - id: unarchiveSalesOffers
+    intent: Restore an archived sales offer
+    question: Can I bring back an offer I archived?
+  phrasing_ops: 11
   slug: para-t-sales-offers-api
 - baseURL: https://api.parasut.com/v4
   baseurl_source: declared
   description: The Shipment documents API from Paraşüt — 2 operation(s) for shipment documents.
   name: Paraşüt Shipment documents API
+  phrasing_intents:
+  - id: listShipmentDocuments
+    intent: List shipment documents
+    question: Which delivery notes have been issued to a customer?
+  - id: createShipmentDocument
+    intent: Create a shipment document
+    question: How do I create a delivery note for a shipment?
+  - id: showShipmentDocument
+    intent: Get a shipment document
+    question: What are the details of one delivery note?
+  - id: updateShipmentDocument
+    intent: Update a shipment document
+    question: Can I edit an existing delivery note?
+  - id: deleteShipmentDocument
+    intent: Delete a shipment document
+    question: How do I delete a delivery note?
+  phrasing_ops: 5
   slug: para-t-shipment-documents-api
 - baseURL: https://api.parasut.com/v4
   baseurl_source: declared
   description: The Stock Updates API from Paraşüt — 1 operation(s) for stock updates.
   name: Paraşüt Stock Updates API
+  phrasing_intents:
+  - id: createStockUpdate
+    intent: Record a stock update
+    question: How do I record a stock update for a warehouse?
+  phrasing_ops: 1
   slug: para-t-stock-updates-api
 arazzos:
 - description: Create a contact, issue a sales invoice, officialize it as an e-Arşiv document, and poll the trackable job until done.
@@ -491,7 +874,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 78.7
     contract_governance: 18.2
@@ -507,7 +890,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 51.7
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -524,8 +907,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -544,10 +927,13 @@ skill_count: 3
 skills:
 - name: Create a contact and issue a sales invoice
   slug: para-t-invoice-a-customer
+  url: https://artifacts.apis.io/para-t/skills/para-t-invoice-a-customer.md
 - name: Manage products, warehouses and stock levels
   slug: para-t-manage-products-stock
+  url: https://artifacts.apis.io/para-t/skills/para-t-manage-products-stock.md
 - name: Officialize a sales invoice as an e-Arşiv / e-Fatura document
   slug: para-t-officialize-e-document
+  url: https://artifacts.apis.io/para-t/skills/para-t-officialize-e-document.md
 slug: para-t
 tags:
 - Company

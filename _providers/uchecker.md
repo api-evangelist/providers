@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -53,23 +55,83 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.uchecker.net
   baseurl_source: declared
   description: Вход, регистрация, управление JWT-токенами и API ключами, привязка Telegram
   name: uChecker Аутентификация API
+  phrasing_intents:
+  - id: AuthController_login
+    intent: Войти в аккаунт по email и паролю
+    question: Как получить JWT токен для работы с API, если у меня есть email и пароль?
+  - id: AuthController_refresh
+    intent: Обновить JWT токены по refresh token
+    question: Как продлить сессию без повторного ввода пароля?
+  - id: AuthController_telegramLogin
+    intent: Войти через Telegram
+    question: Как войти в аккаунт, если он привязан к Telegram?
+  - id: AuthController_forgotPassword
+    intent: Запросить сброс пароля
+    question: Как сбросить пароль, если я забыл его?
+  - id: AuthController_resetPassword
+    intent: Установить новый пароль по токену
+    question: Как установить новый пароль, получив токен из письма?
+  - id: AuthController_resetApiKey
+    intent: Сбросить API ключ
+    question: Как сбросить API ключ, если он скомпрометирован?
+  - id: AuthController_initiateLinkTelegram
+    intent: Инициировать привязку Telegram
+    question: Как начать привязку Telegram-аккаунта к веб-аккаунту?
+  - id: AuthController_confirmLink
+    intent: Подтвердить привязку Telegram (бот)
+    question: Как Telegram бот подтверждает привязку аккаунта по request_id?
+  phrasing_ops: 21
   slug: uchecker-default-api
 - baseURL: https://api.uchecker.net
   baseurl_source: declared
   description: Проверка email-адресов, управление задачами валидации, получение и скачивание результатов
   name: uChecker Валидация Email API
+  phrasing_intents:
+  - id: ValidationController_validateSingle
+    intent: Validate one email address
+    question: How do I check whether a single email address actually exists?
+  - id: ValidationController_validateBulk
+    intent: Validate a batch of email addresses
+    question: Can I check a whole list of email addresses for validity in one request?
+  - id: ValidationController_getTask
+    intent: Check the progress of a validation task
+    question: How far along is my email validation task?
+  - id: ValidationController_getTaskResults
+    intent: Get the results of a completed validation task
+    question: What were the results of a validation task I already ran?
+  - id: ValidationController_downloadCsv
+    intent: Download validation results as a CSV file
+    question: Can I download the validation results as a CSV file to import into Excel?
+  - id: ValidationController_downloadTaskResults
+    intent: Download validation results as a ZIP file
+    question: Can I download valid and invalid email lists separately in a ZIP archive?
+  - id: ValidationController_getTaskAnalytics
+    intent: Get validation analytics for a task
+    question: What percentage of the emails in my validation task actually delivered?
+  - id: ValidationController_getTasks
+    intent: List all validation tasks
+    question: What email validation tasks have I run on my account?
+  phrasing_ops: 10
   slug: uchecker-email-api
 - baseURL: https://api.uchecker.net
   baseurl_source: declared
   description: 'Программный интерфейс для ESP-провайдеров: расчёт стоимости и автоматическое создание аккаунтов с зачислением кредитов'
   name: uChecker ESP Провайдеры API
+  phrasing_intents:
+  - id: EspController_getPrice
+    intent: Calculate the cost of email credits
+    question: How much does it cost to validate a batch of email addresses?
+  - id: EspController_provisionAccount
+    intent: Provision an ESP account or top up credits
+    question: How do I create a new UChecker account for a user after she pays?
+  phrasing_ops: 2
   slug: uchecker-esp-api
 artifact_total: 14
 asyncapis:
@@ -297,7 +359,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.4
+  delta: 0.0
   facets:
     access_clarity: 68.1
     contract_governance: 18.2
@@ -305,7 +367,7 @@ score:
     developer_ergonomics: 43.6
     discoverability: 75.0
     operational_transparency: 7.1
-  previous_composite: 49.8
+  previous_composite: 47.4
   provenance:
     conformance: derived
     contracts:
@@ -321,8 +383,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -341,10 +403,13 @@ skill_count: 3
 skills:
 - name: Audit credit spend and job history
   slug: uchecker-audit-credit-spend
+  url: https://artifacts.apis.io/uchecker/skills/uchecker-audit-credit-spend.md
 - name: Clean a mailing list in bulk
   slug: uchecker-clean-a-mailing-list
+  url: https://artifacts.apis.io/uchecker/skills/uchecker-clean-a-mailing-list.md
 - name: Validate a single email address
   slug: uchecker-validate-a-single-email
+  url: https://artifacts.apis.io/uchecker/skills/uchecker-validate-a-single-email.md
 slug: uchecker
 tags:
 - Email Verification

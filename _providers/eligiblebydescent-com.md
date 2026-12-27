@@ -186,6 +186,7 @@ skill_count: 1
 skills:
 - name: eligiblebydescent-com-mcp-skill
   slug: eligiblebydescent-com-mcp-skill
+  url: https://artifacts.apis.io/eligiblebydescent-com/skills/eligiblebydescent-com-mcp-skill.md
 slug: eligiblebydescent-com
 tags:
 - Company

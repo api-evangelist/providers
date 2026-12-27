@@ -182,6 +182,7 @@ skill_count: 1
 skills:
 - name: crmtrades-co-uk-enquiry-process
   slug: crmtrades-co-uk-enquiry-process
+  url: https://artifacts.apis.io/crmtrades-co-uk/skills/crmtrades-co-uk-enquiry-process.md
 slug: crmtrades-co-uk
 tags:
 - CRM

@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -72,27 +74,67 @@ apis:
   baseurl_source: declared
   description: The Claims API from Elevance Health — 3 operation(s) for claims.
   name: Elevance Health Claims API
+  phrasing_intents:
+  - id: searchExplanationOfBenefit
+    intent: Search a patient's Explanation of Benefit
+    question: How do I see a patient's Explanation of Benefit?
+  - id: readExplanationOfBenefit
+    intent: Get one Explanation of Benefit
+    question: How do I read a single Explanation of Benefit?
+  - id: searchClaim
+    intent: Search a patient's claims
+    question: How do I see a patient's claims?
+  phrasing_ops: 3
   slug: elevance-health-claims-api
 - baseURL: https://patient360.anthem.com/P360Member/api/fhir
   baseurl_source: declared
   conformant_ops: 0
   description: The Conformance API from Elevance Health — 1 operation(s) for conformance.
   name: Elevance Health Conformance API
+  phrasing_intents:
+  - id: getCapabilityStatement
+    intent: Get the FHIR capability statement
+    question: What FHIR resources and interactions does the patient access API support?
+  phrasing_ops: 1
   slug: elevance-health-conformance-api
 - baseURL: https://patient360.anthem.com/P360Member/api/fhir
   baseurl_source: declared
   description: The Coverage API from Elevance Health — 2 operation(s) for coverage.
   name: Elevance Health Coverage API
+  phrasing_intents:
+  - id: searchCoverage
+    intent: Find a patient's insurance coverage
+    question: What insurance coverage does a patient have?
+  - id: readCoverage
+    intent: Get one insurance coverage record
+    question: How do I read a single coverage record by ID?
+  phrasing_ops: 2
   slug: elevance-health-coverage-api
 - baseURL: https://patient360.anthem.com/P360Member/api/fhir
   baseurl_source: declared
   description: The Patient API from Elevance Health — 2 operation(s) for patient.
   name: Elevance Health Patient API
+  phrasing_intents:
+  - id: readPatient
+    intent: Get a patient's demographic record
+    question: How do I look up a patient's name, birth date and contact details by ID?
+  - id: searchPatient
+    intent: Find a patient by identifier or name
+    question: How do I find a patient by their member ID?
+  phrasing_ops: 2
   slug: elevance-health-patient-api
 - baseURL: https://patient360.anthem.com/P360Member/api/fhir
   baseurl_source: declared
   description: The Provider Directory API from Elevance Health — 2 operation(s) for provider directory.
   name: Elevance Health Provider Directory API
+  phrasing_intents:
+  - id: readPractitioner
+    intent: Get a provider's profile
+    question: What does a particular provider's profile include?
+  - id: readOrganization
+    intent: Get a practice or health system
+    question: What does a practice or health system's profile include?
+  phrasing_ops: 2
   slug: elevance-health-provider-directory-api
 artifact_total: 25
 collections:
@@ -368,7 +410,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.7
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 31.8
@@ -376,7 +418,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 66.1
     operational_transparency: 19.0
-  previous_composite: 53.6
+  previous_composite: 52.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -401,8 +443,8 @@ score:
     regime: Health
     regime_id: health
     score: 40.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -422,10 +464,13 @@ skill_count: 3
 skills:
 - name: elevance-health-discover-fhir-capabilities
   slug: elevance-health-discover-fhir-capabilities
+  url: https://artifacts.apis.io/elevance-health/skills/elevance-health-discover-fhir-capabilities.md
 - name: elevance-health-retrieve-member-claims
   slug: elevance-health-retrieve-member-claims
+  url: https://artifacts.apis.io/elevance-health/skills/elevance-health-retrieve-member-claims.md
 - name: elevance-health-search-provider-directory
   slug: elevance-health-search-provider-directory
+  url: https://artifacts.apis.io/elevance-health/skills/elevance-health-search-provider-directory.md
 slug: elevance-health
 tags:
 - Fortune 500

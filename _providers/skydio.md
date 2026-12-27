@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -303,14 +305,14 @@ rules:
   slug: skydio-rules
 score:
   band: developing
-  composite: 50.3
+  composite: 50.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.99
+      contribution: 1.07
       facet: regulatory
       mean: 15.1
-      score: 21.7
+      score: 22.2
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -320,7 +322,7 @@ score:
       weight: 0.1
     base: 47.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.34
+    uncapped: 50.41
   coverage:
     artifact_dirs: 30
     catalog_earned: 41.8
@@ -336,7 +338,7 @@ score:
     developer_ergonomics: 55.8
     discoverability: 76.8
     operational_transparency: 54.8
-  previous_composite: 50.2
+  previous_composite: 50.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -351,9 +353,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 22.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 59.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -63,36 +65,80 @@ apis:
   baseurl_source: declared
   description: The AI Recipe Boards API from Padlet — 2 operation(s) for ai recipe boards.
   name: Padlet AI Recipe Boards API
+  phrasing_intents:
+  - id: create-ai-recipe-board
+    intent: Generate an AI recipe board
+    question: Can I generate a recipe board from a natural language prompt?
+  - id: get-ai-recipe-board-status
+    intent: Check an AI recipe board's status
+    question: Is my AI recipe board ready?
+  phrasing_ops: 2
   slug: padlet-ai-recipe-boards-api
 - baseURL: https://api.padlet.dev/v1
   baseurl_source: declared
   description: The Boards API from Padlet — 1 operation(s) for boards.
   name: Padlet Boards API
+  phrasing_intents:
+  - id: get-board-by-id
+    intent: Get a Padlet board by ID
+    question: How do I fetch a board's details from its ID?
+  phrasing_ops: 1
   slug: padlet-boards-api
 - baseURL: https://api.padlet.dev/v1
   baseurl_source: declared
   description: The Comments API from Padlet — 1 operation(s) for comments.
   name: Padlet Comments API
+  phrasing_intents:
+  - id: create-comment
+    intent: Comment on a post
+    question: How do I reply to a post on Padlet?
+  phrasing_ops: 1
   slug: padlet-comments-api
 - baseURL: https://api.padlet.dev/v1
   baseurl_source: declared
   description: The Organizations API from Padlet — 2 operation(s) for organizations.
   name: Padlet Organizations API
+  phrasing_intents:
+  - id: get-organization-by-id
+    intent: Get an organization's details
+    question: What are the details of an organization I administer?
+  - id: get-user-info-in-org
+    intent: List a user's boards in an organization
+    question: Which boards does a particular user have in my organization?
+  phrasing_ops: 2
   slug: padlet-organizations-api
 - baseURL: https://api.padlet.dev/v1
   baseurl_source: declared
   description: The Posts API from Padlet — 2 operation(s) for posts.
   name: Padlet Posts API
+  phrasing_intents:
+  - id: add-post
+    intent: Add a post to a board
+    question: How do I add a new post to a Padlet board?
+  - id: get-post-attachment-data
+    intent: Get a post's attachment information
+    question: How do I get the attachment details of a post?
+  phrasing_ops: 2
   slug: padlet-posts-api
 - baseURL: https://api.padlet.dev/v1
   baseurl_source: declared
   description: The Reactions API from Padlet — 1 operation(s) for reactions.
   name: Padlet Reactions API
+  phrasing_intents:
+  - id: create-reaction
+    intent: React to a post
+    question: How do I react to a post on Padlet?
+  phrasing_ops: 1
   slug: padlet-reactions-api
 - baseURL: https://api.padlet.dev/v1
   baseurl_source: declared
   description: The Users API from Padlet — 1 operation(s) for users.
   name: Padlet Users API
+  phrasing_intents:
+  - id: get-current-user
+    intent: Get the authenticated user
+    question: Who am I logged in as?
+  phrasing_ops: 1
   slug: padlet-users-api
 artifact_total: 24
 collections:
@@ -338,7 +384,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 31.8
@@ -346,7 +392,7 @@ score:
     developer_ergonomics: 52.9
     discoverability: 75.0
     operational_transparency: 35.7
-  previous_composite: 51.1
+  previous_composite: 51.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -363,8 +409,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 33.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -387,10 +433,13 @@ skill_count: 3
 skills:
 - name: Add a post to a board and engage with it
   slug: padlet-add-post-and-engage
+  url: https://artifacts.apis.io/padlet/skills/padlet-add-post-and-engage.md
 - name: Generate an AI recipe board and poll its status
   slug: padlet-generate-ai-recipe-board
+  url: https://artifacts.apis.io/padlet/skills/padlet-generate-ai-recipe-board.md
 - name: Read a Padlet board and its posts
   slug: padlet-read-board
+  url: https://artifacts.apis.io/padlet/skills/padlet-read-board.md
 slug: padlet
 tags:
 - Collaboration

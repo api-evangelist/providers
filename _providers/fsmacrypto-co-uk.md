@@ -183,6 +183,7 @@ skill_count: 1
 skills:
 - name: fsmacrypto-co-uk-guide-checker
   slug: fsmacrypto-co-uk-guide-checker
+  url: https://artifacts.apis.io/fsmacrypto-co-uk/skills/fsmacrypto-co-uk-guide-checker.md
 slug: fsmacrypto-co-uk
 tags:
 - Cryptocurrency

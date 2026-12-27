@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,28 +50,114 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.paymennt.com/mer/v2.0/
   baseurl_source: declared
   description: API endpoints for branch management.
   name: PointCheckout Branches API
+  phrasing_intents:
+  - id: get-branch-by-id
+    intent: Get a branch
+    question: What currency and details does a specific branch use?
+  - id: get-branches
+    intent: List branches
+    question: Which branches does my merchant have?
+  - id: create-branch
+    intent: Create a branch
+    question: How do I open a new branch for a currency?
+  - id: disable-branch
+    intent: Disable a branch
+    question: How do I close a branch?
+  - id: enable-branch
+    intent: Enable a branch
+    question: How do I reopen a disabled branch?
+  phrasing_ops: 5
   slug: pointcheckout-branches-api
 - baseURL: https://api.paymennt.com/mer/v2.0/
   baseurl_source: declared
   description: API endpoints for checkout management.
   name: PointCheckout Checkout API
+  phrasing_intents:
+  - id: create-web-checkout
+    intent: Create a web checkout
+    question: How do I create a web checkout for a customer's order?
+  - id: create-link-checkout
+    intent: Create a payment link checkout
+    question: Can I send a payment link to a customer by email or SMS?
+  - id: create-qr-checkout
+    intent: Create a QR checkout
+    question: Can I generate a QR code for a customer to pay at a point-of-sale terminal?
+  - id: create-mobile-checkout
+    intent: Create a mobile checkout
+    question: How do I create a mobile checkout for a customer's order?
+  - id: search-checkouts
+    intent: Search checkouts
+    question: Which checkouts were created for a particular customer email?
+  - id: get-checkout
+    intent: Get a checkout
+    question: What are the details of a specific checkout?
+  - id: cancel-checkout
+    intent: Cancel a pending checkout
+    question: Can I cancel a checkout that hasn't been paid yet?
+  - id: refund-checkout
+    intent: Refund a checkout
+    question: How do I refund a customer's payment on a checkout?
+  phrasing_ops: 8
   slug: pointcheckout-checkout-api
 - baseURL: https://api.paymennt.com/mer/v2.0/
   baseurl_source: declared
   description: API endpoints for Customer subscription management.
   name: PointCheckout Customer subscription API
+  phrasing_intents:
+  - id: search-subscriptions
+    intent: Search subscriptions
+    question: Which recurring subscriptions are active or paused for a customer?
+  - id: create-subscription
+    intent: Create a recurring subscription
+    question: How do I set up a recurring subscription for a customer?
+  - id: get-subscription
+    intent: Get a subscription
+    question: What are the details of one subscription?
+  - id: pause-subscription
+    intent: Pause a subscription
+    question: How do I pause a customer's recurring subscription?
+  - id: resume-subscription
+    intent: Resume a subscription
+    question: How do I restart a paused subscription?
+  - id: get-subscription-payments
+    intent: List a subscription's payments
+    question: What payments has a subscription made?
+  phrasing_ops: 6
   slug: pointcheckout-customer-subscription-api
 - baseURL: https://api.paymennt.com/mer/v2.0/
   baseurl_source: declared
   description: API endpoints for webhook management.
   name: PointCheckout Webhooks API
+  phrasing_intents:
+  - id: get-webhook-by-id
+    intent: Get a webhook
+    question: How do I look up one webhook by its ID?
+  - id: list-webhooks
+    intent: List webhooks
+    question: Which webhooks are registered for my account?
+  - id: create-webhook
+    intent: Create a webhook
+    question: How do I register a new webhook endpoint?
+  - id: test-webhook
+    intent: Send a test call to a webhook
+    question: Can I check that my webhook endpoint is reachable?
+  - id: disable-webhook
+    intent: Disable a webhook
+    question: How do I pause a webhook without deleting it?
+  - id: enable-webhook
+    intent: Enable a webhook
+    question: How do I turn a disabled webhook back on?
+  - id: delete-webhook
+    intent: Delete a webhook
+    question: How do I permanently remove a webhook?
+  phrasing_ops: 7
   slug: pointcheckout-webhooks-api
 artifact_total: 15
 asyncapis:
@@ -334,8 +422,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 28.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -358,8 +446,10 @@ skill_count: 2
 skills:
 - name: Accept a payment with PointCheckout
   slug: pointcheckout-accept-payment
+  url: https://artifacts.apis.io/pointcheckout/skills/pointcheckout-accept-payment.md
 - name: Manage recurring subscriptions with PointCheckout
   slug: pointcheckout-manage-subscriptions
+  url: https://artifacts.apis.io/pointcheckout/skills/pointcheckout-manage-subscriptions.md
 slug: pointcheckout
 tags:
 - Company

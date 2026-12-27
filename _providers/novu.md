@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 68.5
-  scored_at: '2026-12-20'
+  score: 68.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 91
   human_in_the_loop: 0
@@ -1349,14 +1351,14 @@ rules:
   slug: novu-spectral-rules
 score:
   band: exemplar
-  composite: 80.2
+  composite: 80.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.95
+      contribution: 1.05
       facet: regulatory
       mean: 20.4
-      score: 26.7
+      score: 27.4
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -1366,7 +1368,7 @@ score:
       weight: 0.1
     base: 76.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 80.21
+    uncapped: 80.31
   coverage:
     artifact_dirs: 52
     catalog_earned: 83.4
@@ -1374,7 +1376,7 @@ score:
     catalog_gap: 31.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.1
   facets:
     access_clarity: 95.7
     contract_governance: 45.5
@@ -1382,7 +1384,7 @@ score:
     developer_ergonomics: 87.8
     discoverability: 80.0
     operational_transparency: 42.9
-  previous_composite: 79.7
+  previous_composite: 80.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1402,9 +1404,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 26.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 27.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1427,6 +1429,7 @@ skill_count: 1
 skills:
 - name: notifications
   slug: novu-notifications
+  url: https://artifacts.apis.io/novu/skills/novu-notifications.md
 slug: novu
 solutions:
 - description: Managed Novu hosted by the Novu team. Free / Pro / Team / Enterprise plans.

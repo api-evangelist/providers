@@ -29,7 +29,7 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_registry_listing: na
@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-12-20'
+  score: 33.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -81,7 +83,11 @@ apis:
   description: Branchline sync and merge of approved snapshots across branch lines.
   name: Percy Visual Git API
   slug: percy-visual-git-api
-artifact_total: 16
+artifact_total: 32
+asyncapis:
+- description: ''
+  name: Percy Webhooks
+  slug: percy-webhooks
 collections:
 - collection_type: open
   name: Percy REST Builds API
@@ -99,6 +105,83 @@ collections:
   name: Percy REST API
   slug: open-percy
 common:
+- group: design
+  href: https://artifacts.apis.io/percy/rules/percy-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/percy-rules.yml
+- group: design
+  href: https://artifacts.apis.io/percy/json-ld/percy-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/percy-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/percy/vocabulary/percy-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/percy-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/percy/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/percy/asyncapi/percy-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/percy-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/percy/data-model/percy-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/percy-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/percy/errors/percy-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/percy-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/percy/conformance/percy-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/percy-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/percy/hosts/percy-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/percy-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/percy/integrations/percy-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/percy-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/percy/vendors/percy-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/percy-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/percy/packages/percy-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/percy-packages.yml
+- group: build
+  href: https://artifacts.apis.io/percy/packages/percy-packages.yml
+  title: ''
+  type: Packages
+  url: packages/percy-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.percy.io/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://percy.io/pricing
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.browserstack.com/docs/percy/sample-build/overview
 - group: auth
   href: https://artifacts.apis.io/percy/security/percy-domain-security.yml
   title: ''
@@ -107,7 +190,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/percy/capabilities/percy-capability-edges.yml
   title: Percy Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/percy-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/percy/agentic-access/percy-agentic-access.yml
@@ -169,6 +252,45 @@ finops:
   slug: percy-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/percy.png
+json_schemas:
+- name: BranchlineMergeInput
+  property_count: 1
+  slug: percy-branchline-merge-input
+- name: BranchlineSyncInput
+  property_count: 5
+  slug: percy-branchline-sync-input
+- name: BranchlineSyncResponse
+  property_count: 1
+  slug: percy-branchline-sync-response
+- name: BuildListResponse
+  property_count: 1
+  slug: percy-build-list-response
+- name: BuildResponse
+  property_count: 1
+  slug: percy-build-response
+- name: ProjectCreateInput
+  property_count: 1
+  slug: percy-project-create-input
+- name: ProjectResponse
+  property_count: 1
+  slug: percy-project-response
+- name: ProjectUpdateInput
+  property_count: 1
+  slug: percy-project-update-input
+- name: ReviewInput
+  property_count: 1
+  slug: percy-review-input
+- name: SnapshotListResponse
+  property_count: 1
+  slug: percy-snapshot-list-response
+- name: SnapshotResponse
+  property_count: 1
+  slug: percy-snapshot-response
+jsonld:
+- class_count: 15
+  name: Percy Context
+  property_count: 10
+  slug: percy-context
 layout: provider
 modified: '2026-07-11'
 name: Percy
@@ -177,10 +299,10 @@ network: true
 overview: 'Percy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Builds API, Projects API, Snapshots API, and 1 more. Tagged areas include Visual Testing, Visual Regression, Screenshots, QA, and Testing.
 
 
-  The Percy catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Percy catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Percy''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
+  Percy''s developer surface includes pricing, getting-started guide, authentication, documentation, engineering blog, and 24 more developer resources.'
 plans:
 - name: Percy Plans Pricing
   plan_count: 3
@@ -205,14 +327,14 @@ rules:
   slug: percy-rules
 score:
   band: thin
-  composite: 31.5
+  composite: 32.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.93
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 8.9
+      score: 12.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -220,40 +342,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.13
+    base: 33.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.5
+    uncapped: 32.8
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 47.5
+    artifact_dirs: 30
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.9
   facets:
-    access_clarity: 6.4
-    contract_governance: 13.6
-    contract_quality: 58.1
-    developer_ergonomics: 37.7
+    access_clarity: 14.9
+    contract_governance: 35.6
+    contract_quality: 21.5
+    developer_ergonomics: 51.7
     discoverability: 66.1
-    operational_transparency: 11.9
-  previous_composite: 30.4
+    operational_transparency: 33.3
+  previous_composite: 31.9
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 8.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 12.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -268,6 +393,17 @@ security:
   name: Percy Domain Security
   slug: percy-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 3
+skills:
+- name: percy-project-create-and-get
+  slug: percy-project-create-and-get
+  url: https://artifacts.apis.io/percy/skills/percy-project-create-and-get.md
+- name: percy-review-build
+  slug: percy-review-build
+  url: https://artifacts.apis.io/percy/skills/percy-review-build.md
+- name: percy-sync-merge-branchline
+  slug: percy-sync-merge-branchline
+  url: https://artifacts.apis.io/percy/skills/percy-sync-merge-branchline.md
 slug: percy
 tags:
 - Visual Testing

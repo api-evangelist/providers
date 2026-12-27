@@ -36,8 +36,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 3
 common:
@@ -207,8 +209,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -219,8 +221,10 @@ skill_count: 2
 skills:
 - name: pgvector-quantized-search
   slug: pgvector-quantized-search
+  url: https://artifacts.apis.io/pgvector/skills/pgvector-quantized-search.md
 - name: pgvector-semantic-search
   slug: pgvector-semantic-search
+  url: https://artifacts.apis.io/pgvector/skills/pgvector-semantic-search.md
 slug: pgvector
 tags:
 - Artificial Intelligence

@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: served
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 8
 apis:
 - baseURL: https://porter.revinate.com
@@ -327,8 +329,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -356,12 +358,16 @@ skill_count: 4
 skills:
 - name: revinate-competitive-benchmark
   slug: revinate-competitive-benchmark
+  url: https://artifacts.apis.io/revinate/skills/revinate-competitive-benchmark.md
 - name: revinate-display-widget-feed
   slug: revinate-display-widget-feed
+  url: https://artifacts.apis.io/revinate/skills/revinate-display-widget-feed.md
 - name: revinate-reputation-snapshot
   slug: revinate-reputation-snapshot
+  url: https://artifacts.apis.io/revinate/skills/revinate-reputation-snapshot.md
 - name: revinate-review-extract
   slug: revinate-review-extract
+  url: https://artifacts.apis.io/revinate/skills/revinate-review-extract.md
 slug: revinate
 tags:
 - Hospitality

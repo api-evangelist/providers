@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 65.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 0
@@ -949,7 +951,7 @@ score:
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
     access_clarity: 97.9
     contract_governance: 41.7
@@ -963,7 +965,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 77.9
+  previous_composite: 77.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -984,8 +986,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 40.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1012,16 +1014,22 @@ skill_count: 6
 skills:
 - name: Check the status of a submitted claim
   slug: stedi-check-claim-status
+  url: https://artifacts.apis.io/stedi/skills/stedi-check-claim-status.md
 - name: Check patient eligibility and benefits
   slug: stedi-check-eligibility
+  url: https://artifacts.apis.io/stedi/skills/stedi-check-eligibility.md
 - name: Discover a patient's insurance coverage
   slug: stedi-discover-insurance
+  url: https://artifacts.apis.io/stedi/skills/stedi-discover-insurance.md
 - name: Enroll a provider for ERA/EFT
   slug: stedi-enroll-provider-for-era
+  url: https://artifacts.apis.io/stedi/skills/stedi-enroll-provider-for-era.md
 - name: Receive and verify Stedi events
   slug: stedi-receive-events
+  url: https://artifacts.apis.io/stedi/skills/stedi-receive-events.md
 - name: Submit a professional claim and collect the remittance
   slug: stedi-submit-professional-claim
+  url: https://artifacts.apis.io/stedi/skills/stedi-submit-professional-claim.md
 slug: stedi
 tags:
 - EDI

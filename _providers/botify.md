@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Hosted Model Context Protocol server at mcp.botify.com, advertised via RFC 9728 protected-resource metadata as "Botify Agents MCP" with the single scope mcp_read_write. Authorization is delegated to a
@@ -59,41 +61,132 @@ apis:
   baseurl_source: declared
   description: The Analysis API from Botify — 30 operation(s) for analysis.
   name: Botify Analysis API
+  phrasing_intents:
+  - id: getAnalysisSummary
+    intent: Get an analysis's summary
+    question: What does a Botify analysis contain overall?
+  - id: getCrawlStatistics
+    intent: Get global crawl statistics for an analysis
+    question: What are the global crawl statistics for an analysis?
+  - id: getCrawlStatisticsByFrequency
+    intent: Get crawl statistics by time frequency
+    question: How did crawl statistics trend over time in an analysis?
+  - id: getCrawlStatisticsUrls
+    intent: List crawled URLs for an analysis
+    question: Which URLs were crawled most recently in an analysis?
+  - id: getGanalyticsOrphanURLs
+    intent: List URLs found in Google Analytics but not crawled
+    question: Which URLs generated visits in Google Analytics but were never crawled?
+  - id: getLinksPercentiles
+    intent: Get inlink percentiles for an analysis
+    question: What are the inlink percentiles for an analysis?
+  - id: getPageRankLost
+    intent: Show lost PageRank for an analysis
+    question: How much PageRank has an analysis lost?
+  - id: getSitemapsReport
+    intent: Get sitemap findings for an analysis
+    question: What sitemaps were found for an analysis?
+  phrasing_ops: 32
   slug: botify-analysis-api
 - baseURL: https://api.botify.com/v1
   baseurl_source: declared
   description: The Collections API from Botify — 2 operation(s) for collections.
   name: Botify Collections API
+  phrasing_intents:
+  - id: getProjectCollections
+    intent: List a project's collections
+    question: What collections exist in my Botify project?
+  - id: getCollectionDetail
+    intent: Get a collection's detail
+    question: What are the details of one collection?
+  phrasing_ops: 2
   slug: botify-collections-api
 - baseURL: https://api.botify.com/v1
   baseurl_source: declared
   description: The Job API from Botify — 2 operation(s) for job.
   name: Botify Job API
+  phrasing_intents:
+  - id: getJobs
+    intent: List crawl jobs
+    question: Which crawl jobs have I run?
+  - id: createJob
+    intent: Start a crawl job
+    question: How do I start a crawl of a website?
+  - id: getJob
+    intent: Get a crawl job
+    question: What is the status of one crawl job?
+  phrasing_ops: 3
   slug: botify-job-api
 - baseURL: https://api.botify.com/v1
   baseurl_source: declared
   description: The KeywordsGroups API from Botify — 1 operation(s) for keywordsgroups.
   name: Botify Keywords Groups API
+  phrasing_intents:
+  - id: cloneValuesList
+    intent: Copy a project's keyword groups to another project
+    question: How do I copy keyword groups from one project to another?
+  phrasing_ops: 1
   slug: botify-keywordsgroups-api
 - baseURL: https://api.botify.com/v1
   baseurl_source: declared
   description: The Project API from Botify — 9 operation(s) for project.
   name: Botify Project API
+  phrasing_intents:
+  - id: getProjectAnalyses
+    intent: List a project's analyses
+    question: What analyses have been run on my project?
+  - id: testUrlRewritingRules
+    intent: Test URL rewriting rules
+    question: Can I preview how my URL rewriting rules would change a URL?
+  - id: getSavedFilters
+    intent: List a project's saved filters
+    question: Which saved filters exist in my project?
+  - id: getSavedFilter
+    intent: Get one saved filter
+    question: What does a specific saved filter in my project contain?
+  - id: getProjectUrlsAggs
+    intent: Aggregate URLs across a project's analyses
+    question: Can I get aggregated URL metrics across all analyses in a project?
+  - id: getProjectAnalysesLight
+    intent: List a project's analyses (light)
+    question: Can I get a lightweight list of a project's analyses?
+  - id: projectQuery
+    intent: Query a project's collections
+    question: Can I query a project's collections for a date range?
+  - id: getSavedExplorers
+    intent: List a project's saved explorers
+    question: Which saved explorers are in my project?
+  phrasing_ops: 9
   slug: botify-project-api
 - baseURL: https://api.botify.com/v1
   baseurl_source: declared
   description: The ProjectQuery API from Botify — 1 operation(s) for projectquery.
   name: Botify Project Query API
+  phrasing_intents:
+  - id: getAccountSavedFilters
+    intent: List account-level saved filters
+    question: Which saved filters have I saved at the account level?
+  phrasing_ops: 1
   slug: botify-projectquery-api
 - baseURL: https://api.botify.com/v1
   baseurl_source: declared
   description: The User API from Botify — 1 operation(s) for user.
   name: Botify User API
+  phrasing_intents:
+  - id: getUserProjects
+    intent: List a user's active projects
+    question: Which active projects does a user have?
+  phrasing_ops: 1
   slug: botify-user-api
 - baseURL: https://mcp.botify.com/
   baseurl_source: declared
   description: The Data Source API from Botify — 1 operation(s) for data source.
   name: Botify Data Source API
+  phrasing_intents:
+  - id: getDatasourcesSummaryByProjects
+    intent: Summarize data sources across projects
+    question: Which data sources does a user have across their projects?
+  phrasing_ops: 1
   slug: botify-data-source-api
 artifact_total: 28
 collections:
@@ -350,7 +443,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 40.4
     contract_governance: 31.8
@@ -364,7 +457,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.5
+  previous_composite: 52.7
   provenance:
     conformance: first-party
     contracts:
@@ -380,8 +473,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -400,12 +493,16 @@ skill_count: 4
 skills:
 - name: botify-audit-sitemaps-and-orphans
   slug: botify-audit-sitemaps-and-orphans
+  url: https://artifacts.apis.io/botify/skills/botify-audit-sitemaps-and-orphans.md
 - name: botify-export-seo-data
   slug: botify-export-seo-data
+  url: https://artifacts.apis.io/botify/skills/botify-export-seo-data.md
 - name: botify-query-seo-data
   slug: botify-query-seo-data
+  url: https://artifacts.apis.io/botify/skills/botify-query-seo-data.md
 - name: botify-run-and-monitor-a-crawl
   slug: botify-run-and-monitor-a-crawl
+  url: https://artifacts.apis.io/botify/skills/botify-run-and-monitor-a-crawl.md
 slug: botify
 tags:
 - SEO

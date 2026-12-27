@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -1076,14 +1078,14 @@ rules:
   slug: major-league-baseball-rules
 score:
   band: thin
-  composite: 36.5
+  composite: 36.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.53
+      contribution: 2.67
       facet: regulatory
       mean: 15.1
-      score: 32.0
+      score: 32.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1093,7 +1095,7 @@ score:
       weight: 0.1
     base: 34.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.54
+    uncapped: 36.67
   coverage:
     artifact_dirs: 25
     catalog_earned: 57.8
@@ -1109,7 +1111,7 @@ score:
     developer_ergonomics: 25.0
     discoverability: 69.6
     operational_transparency: 9.5
-  previous_composite: 36.3
+  previous_composite: 36.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1125,9 +1127,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 32.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1146,14 +1148,19 @@ skill_count: 5
 skills:
 - name: major-league-baseball-fetch-game-analytics
   slug: major-league-baseball-fetch-game-analytics
+  url: https://artifacts.apis.io/major-league-baseball/skills/major-league-baseball-fetch-game-analytics.md
 - name: major-league-baseball-get-league-info
   slug: major-league-baseball-get-league-info
+  url: https://artifacts.apis.io/major-league-baseball/skills/major-league-baseball-get-league-info.md
 - name: major-league-baseball-get-schedule
   slug: major-league-baseball-get-schedule
+  url: https://artifacts.apis.io/major-league-baseball/skills/major-league-baseball-get-schedule.md
 - name: major-league-baseball-get-team-attendance
   slug: major-league-baseball-get-team-attendance
+  url: https://artifacts.apis.io/major-league-baseball/skills/major-league-baseball-get-team-attendance.md
 - name: major-league-baseball-get-team-roster-and-stats
   slug: major-league-baseball-get-team-roster-and-stats
+  url: https://artifacts.apis.io/major-league-baseball/skills/major-league-baseball-get-team-roster-and-stats.md
 slug: major-league-baseball
 tags:
 - Analytics

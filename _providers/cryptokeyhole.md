@@ -44,16 +44,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 39.1
-  scored_at: '2026-12-20'
+  score: 41.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -88,12 +90,36 @@ apis:
   description: Data behind the free calculators
   name: CryptoKeyhole Tools API
   slug: cryptokeyhole-tools-api
-artifact_total: 17
+artifact_total: 18
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://cryptokeyhole.com/contact/
+- group: auth
+  href: https://artifacts.apis.io/cryptokeyhole/well-known/cryptokeyhole-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/cryptokeyhole-security.txt
+- group: agent
+  href: https://artifacts.apis.io/cryptokeyhole/well-known/cryptokeyhole-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/cryptokeyhole-well-known.yml
+- group: build
+  href: https://artifacts.apis.io/cryptokeyhole/integrations/cryptokeyhole-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/cryptokeyhole-integration-edges.yml
+- group: auth
+  href: https://artifacts.apis.io/cryptokeyhole/security/cryptokeyhole-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/cryptokeyhole-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/cryptokeyhole/capabilities/cryptokeyhole-capability-edges.yml
   title: CryptoKeyhole Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/cryptokeyhole-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cryptokeyhole/agentic-access/cryptokeyhole-agentic-access.yml
@@ -153,12 +179,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/cryptokeyhole/hosts/cryptokeyhole-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/cryptokeyhole-hosts.yml
 - group: other
   href: https://artifacts.apis.io/cryptokeyhole/vendors/cryptokeyhole-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/cryptokeyhole-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/cryptokeyhole/security/cryptokeyhole-domain-security.yml
@@ -226,7 +252,7 @@ common:
   type: About
   url: https://cryptokeyhole.com/about/
 created: '2026-10-30'
-description: CryptoKeyhole is an independent crypto analytics studio providing on-chain and market data for Bitcoin, Ethereum and a growing list of coins. Data is sourced from full nodes and aggregated market prices, and is offered via charts, a REST API (OpenAPI 3.0.3) and a read‑only MCP server. The free tier requires no API key and offers CC BY 4.0 licensed data, while paid plans provide higher rate limits and additional endpoints. The company is based in the UK and can be contacted at hello@cryptokeyhole.com. Its mission is to deliver transparent, reliable crypto market insights to developers and analysts.
+description: CryptoKeyhole is an independent crypto analytics studio providing on-chain and market data for Bitcoin, Ethereum and a growing list of coins. Data is sourced from full nodes and aggregated market prices, and is offered via charts, a REST API (OpenAPI 3.0.3) and a read-only MCP server. The free tier requires no API key and offers CC BY 4.0 licensed data, while paid plans add API keys, hourly data, monthly call allowances and additional endpoints. Requests are limited to 1,200 a minute, per address without a key or per key with one (an IPv6 address counts as its /64), with a 429 over the limit. The company can be contacted at hello@cryptokeyhole.com. Its mission is to deliver transparent, reliable crypto market insights to developers and analysts.
 image: https://cryptokeyhole.com/assets/brand/cryptokeyhole-logo-1980d65a5c1f.png
 json_schemas:
 - name: Assets
@@ -261,7 +287,7 @@ overview: 'CryptoKeyhole publishes 1 API contract, indexed on the [APIs.io](http
   The CryptoKeyhole catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CryptoKeyhole''s developer surface includes authentication, pricing, support, documentation, and 25 more developer resources.'
+  CryptoKeyhole''s developer surface includes authentication, pricing, support, documentation, and 30 more developer resources.'
 plans:
 - name: CryptoKeyhole Plans Pricing
   plan_count: 7
@@ -273,27 +299,27 @@ rate_limits:
   slug: cryptokeyhole-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 108
+  effective_rule_count: 111
   extends:
   - spectral:oas
   name: CryptoKeyhole API Rules
-  rule_count: 67
+  rule_count: 70
   severity_counts:
-    error: 56
+    error: 59
     hint: 0
     info: 3
     warn: 8
   slug: cryptokeyhole-rules
 score:
-  band: developing
-  composite: 51.9
+  band: strong
+  composite: 55.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.87
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 20.9
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -301,9 +327,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.7
+    base: 53.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.86
+    uncapped: 55.78
   coverage:
     artifact_dirs: 36
     catalog_earned: 86.8
@@ -311,21 +337,21 @@ score:
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 3.9
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 77.4
     developer_ergonomics: 25.6
-    discoverability: 75.0
-    operational_transparency: 33.3
+    discoverability: 85.0
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.3
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -340,9 +366,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 32.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -357,6 +383,10 @@ security:
   name: CryptoKeyhole Domain Security
   slug: cryptokeyhole-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: CryptoKeyhole Vulnerability Disclosure
+  slug: cryptokeyhole-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: cryptokeyhole
 tags:
 - Cryptocurrency

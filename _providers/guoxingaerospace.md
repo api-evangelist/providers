@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,20 +48,15 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
 - group: other
   href: https://artifacts.apis.io/guoxingaerospace/hosts/guoxingaerospace-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/guoxingaerospace-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/guoxingaerospace/vendors/guoxingaerospace-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/guoxingaerospace-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/guoxingaerospace/security/guoxingaerospace-domain-security.yml
   title: ''
@@ -68,44 +65,52 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/guoxingaerospace
+  url: https://adaspace.com
+coverage:
+  checked: '2026-12-22'
+  detail: Provider operates aerospace hardware and services with no public API surface.
+  evidence:
+  - status: 200
+    url: https://www.adaspace.com
+  reason: not-a-software-company
+  state: none
 created: '2026-12-02'
-description: 'Guoxingaerospace is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Guoxingaerospace, operating under the name 成都国星宇航科技股份有限公司, is a Chinese aerospace technology company founded in May 2018. It focuses on building space computing infrastructure, offering space‑based AI and compute services globally. The firm launched its "Star Computing" satellite constellations in 2025 and 2026, advancing space‑based data processing and AI capabilities. It is publicly listed (06935.HK) and aims to expand its satellite network to support a wide range of commercial and scientific applications.
 layout: provider
 modified: '2026-12-02'
 name: Guoxingaerospace
 nav: Providers
 network: true
-overview: Guoxingaerospace is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: Guoxingaerospace is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Aerospace, Artificial Intelligence, Satellite, and China.
 random_paper: 36
 score:
   band: minimal
-  composite: 0.7
+  composite: 2.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.93
+      contribution: -2.07
       facet: regulatory
       mean: 15.1
-      score: 2.2
+      score: 1.3
       weight: 0.15
-    base: 2.68
+    base: 4.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.75
+    uncapped: 2.39
   coverage:
-    artifact_dirs: 5
-    catalog_earned: 15.0
+    artifact_dirs: 8
+    catalog_earned: 25.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 1.7
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
+    discoverability: 44.6
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -113,18 +118,17 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 0.4
-  provenance: null
+  previous_composite: 0.7
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 2.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 1.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -135,9 +139,13 @@ security:
 - kind: domain-security
   name: Guoxingaerospace Domain Security
   slug: guoxingaerospace-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: no transport/DNS hardening detected
 slug: guoxingaerospace
 tags:
 - Company
-website: https://equityzen.com/company/guoxingaerospace
+- Aerospace
+- Artificial Intelligence
+- Satellite
+- China
+website: https://adaspace.com
 ---

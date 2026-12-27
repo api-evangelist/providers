@@ -23,7 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    cli: na
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 62.1
-  scored_at: '2026-12-20'
+  score: 66.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 3
@@ -60,7 +62,7 @@ agentic_access:
   operation_count: 83
   slug: pydantic-ai-agentic-access
   summary_line: 83 operations · 42 acting · 3 human-in-the-loop
-api_count: 2
+api_count: 4
 apis:
 - baseURL: https://logfire-us.pydantic.dev/api
   baseurl_source: declared
@@ -410,7 +412,37 @@ apis:
     question: How do I unregister an OAuth client I registered earlier?
   phrasing_ops: 7
   slug: pydantic-ai-oauth-api
-artifact_total: 72
+- baseURL: https://logfire-us.pydantic.dev/api
+  baseurl_source: declared
+  description: The Gateway API from PydanticAI, for gateway.
+  name: PydanticAI Gateway API
+  slug: pydantic-ai-gateway-api
+- baseURL: https://logfire-us.pydantic.dev/api
+  baseurl_source: declared
+  description: The Integrations API from PydanticAI, for integrations.
+  name: PydanticAI Integrations API
+  slug: pydantic-ai-integrations-api
+- baseURL: https://logfire-us.pydantic.dev/api
+  baseurl_source: declared
+  description: The Notification windows API from PydanticAI, for notification windows.
+  name: PydanticAI Notification windows API
+  slug: pydantic-ai-notification-windows-api
+- baseURL: https://logfire-us.pydantic.dev/api
+  baseurl_source: declared
+  description: The Signup API from PydanticAI, for signup.
+  name: PydanticAI Signup API
+  slug: pydantic-ai-signup-api
+- baseURL: https://logfire-us.pydantic.dev/api
+  baseurl_source: declared
+  description: The SLOs API from PydanticAI, for slos.
+  name: PydanticAI SLOs API
+  slug: pydantic-ai-slos-api
+- baseURL: https://logfire-us.pydantic.dev/api
+  baseurl_source: declared
+  description: The Trust Policies API from PydanticAI, for trust policies.
+  name: PydanticAI Trust Policies API
+  slug: pydantic-ai-trust-policies-api
+artifact_total: 83
 collections:
 - collection_type: postman
   name: Pydantic API Discovery Alerts API
@@ -515,6 +547,144 @@ collections:
   name: Pydantic API Discovery Alerts Variables API
   slug: open-pydantic-ai-variables-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/pydantic-ai/finops/pydantic-ai-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/pydantic-ai-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/pydantic-ai/rate-limits/pydantic-ai-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/pydantic-ai-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/pydantic-ai/plans/pydantic-ai-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/pydantic-ai-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/pydantic-ai/rules/pydantic-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/pydantic-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/pydantic-ai/rules/pydantic-ai-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/pydantic-ai-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/pydantic-ai/json-ld/pydantic-ai-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/pydantic-ai-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/pydantic-ai/vocabulary/pydantic-ai-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/pydantic-ai-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/pydantic-ai/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/pydantic-ai/data-model/pydantic-ai-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/pydantic-ai-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/pydantic-ai/cli/pydantic-ai-cli.yml
+  title: ''
+  type: CLI
+  url: cli/pydantic-ai-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://pydantic.dev/security
+- group: design
+  href: https://artifacts.apis.io/pydantic-ai/errors/pydantic-ai-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/pydantic-ai-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/pydantic-ai/conformance/pydantic-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/pydantic-ai-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/pydantic-ai/overlays/pydantic-ai-alerts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/pydantic-ai-alerts-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/pydantic-ai/llms/pydantic-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/pydantic-ai-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/pydantic-ai/well-known/pydantic-ai-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/pydantic-ai-security.txt
+- group: auth
+  href: https://artifacts.apis.io/pydantic-ai/well-known/pydantic-ai-security-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/pydantic-ai-security-security.txt
+- group: agent
+  href: https://artifacts.apis.io/pydantic-ai/well-known/pydantic-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/pydantic-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/pydantic-ai/hosts/pydantic-ai-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/pydantic-ai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/pydantic-ai/integrations/pydantic-ai-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/pydantic-ai-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/pydantic-ai/vendors/pydantic-ai-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/pydantic-ai-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/pydantic-ai/packages/pydantic-ai-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/pydantic-ai-packages.yml
+- group: build
+  href: https://artifacts.apis.io/pydantic-ai/packages/pydantic-ai-packages.yml
+  title: ''
+  type: Packages
+  url: packages/pydantic-ai-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://pydantic.dev/legal/terms-of-service
+- group: auth
+  title: ''
+  type: Security
+  url: https://pydantic.dev/security
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://pydantic.dev/articles/roadmap
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://pydantic.dev/legal/privacy-policy
+- group: start
+  title: ''
+  type: SignUp
+  url: https://pydantic.dev/signup
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://pydantic.dev/llms.txt
 - group: agent
   href: https://artifacts.apis.io/pydantic-ai/mcp/pydantic-ai-logfire-us-mcp.yml
   title: ''
@@ -528,7 +698,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/pydantic-ai/capabilities/pydantic-ai-capability-edges.yml
   title: PydanticAI Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/pydantic-ai-capability-edges.yml
 - group: operate
   title: ''
@@ -605,10 +775,6 @@ common:
   title: ''
   type: Blog
   url: https://pydantic.dev/articles
-- group: start
-  title: ''
-  type: BlogIndex
-  url: https://raw.githubusercontent.com/api-evangelist/pydantic-ai/refs/heads/main/blogs/blogs.json
 - group: operate
   title: ''
   type: ChangeLog
@@ -633,18 +799,6 @@ common:
   title: ''
   type: PyPI
   url: https://pypi.org/project/pydantic-ai/
-- group: commercial
-  title: ''
-  type: Plans
-  url: https://raw.githubusercontent.com/api-evangelist/pydantic-ai/refs/heads/main/plans/pydantic-ai-plans-pricing.yml
-- group: operate
-  title: ''
-  type: RateLimits
-  url: https://raw.githubusercontent.com/api-evangelist/pydantic-ai/refs/heads/main/rate-limits/pydantic-ai-rate-limits.yml
-- group: commercial
-  title: ''
-  type: FinOps
-  url: https://raw.githubusercontent.com/api-evangelist/pydantic-ai/refs/heads/main/finops/pydantic-ai-finops.yml
 - group: operate
   title: ''
   type: Support
@@ -729,13 +883,13 @@ modified: '2026-06-12'
 name: PydanticAI
 nav: Providers
 network: true
-overview: 'PydanticAI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Alerts API, API Keys API, Audit Logs API, and 14 more. Tagged areas include Artificial Intelligence, Agents, Python, LLM, and Type Safety.
+overview: 'PydanticAI publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Alerts API, API Keys API, Audit Logs API, and 20 more. Tagged areas include Artificial Intelligence, Agents, Python, LLM, and Type Safety.
 
 
-  The PydanticAI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The PydanticAI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  PydanticAI''s developer surface includes authentication, documentation, engineering blog, changelog, pricing, support, and 32 more developer resources.'
+  PydanticAI''s developer surface includes CLI, signup flow, API reference, authentication, documentation, engineering blog, changelog, and 56 more developer resources.'
 plans:
 - name: PydanticAI Plans Pricing
   plan_count: 4
@@ -760,26 +914,38 @@ rules:
     info: 1
     warn: 4
   slug: pydantic-ai-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 113
+  extends:
+  - spectral:oas
+  name: PydanticAI API Rules
+  rule_count: 72
+  severity_counts:
+    error: 46
+    hint: 0
+    info: 5
+    warn: 21
+  slug: pydantic-ai-rules
 scopes:
 - name: PydanticAI Scopes
   scope_count: 38
   slug: pydantic-ai-scopes
   summary_line: 38 scopes · authorizationCode
 score:
-  band: strong
-  composite: 57.7
+  band: exemplar
+  composite: 72.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.27
+      contribution: 4.3
       facet: regulatory
       mean: 15.1
-      score: 36.9
+      score: 43.8
       weight: 0.15
     - against: base
-      contribution: 0.91
+      contribution: -0.29
       facet: open_source
-      score: 63.3
+      score: 65.8
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -787,24 +953,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.18
+    base: 68.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.66
+    uncapped: 72.04
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 71.2
+    artifact_dirs: 44
+    catalog_earned: 75.4
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.9
+    catalog_gap: 39.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 14.3
   facets:
-    access_clarity: 53.2
-    contract_governance: 23.5
-    contract_quality: 67.0
-    developer_ergonomics: 54.0
-    discoverability: 66.7
-    operational_transparency: 50.0
+    access_clarity: 87.2
+    contract_governance: 45.5
+    contract_quality: 69.6
+    developer_ergonomics: 65.7
+    discoverability: 81.7
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -813,25 +979,33 @@ score:
     - united-kingdom-ireland
   open_source:
     applies: true
-    score: 63.3
-  previous_composite: 55.8
+    score: 65.8
+  previous_composite: 57.7
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
-      callable: 100.0
+      callable: 73.9
       derived: 0
-      marker_coverage: 5.9
-      total: 17
+      marker_coverage: 4.3
+      total: 23
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 43.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -848,11 +1022,25 @@ security:
 - kind: vulnerability-disclosure
   name: PydanticAI Vulnerability Disclosure
   slug: pydantic-ai-vulnerability-disclosure
-  summary_line: no policy recorded
+  summary_line: security.txt · contact published
 - kind: trust-center
   name: PydanticAI Trust Center
   slug: pydantic-ai-trust-center
   summary_line: SOC 2, HIPAA, GDPR
+skill_count: 4
+skills:
+- name: pydantic-ai-create-project
+  slug: pydantic-ai-create-project
+  url: https://artifacts.apis.io/pydantic-ai/skills/pydantic-ai-create-project.md
+- name: pydantic-ai-manage-alerts
+  slug: pydantic-ai-manage-alerts
+  url: https://artifacts.apis.io/pydantic-ai/skills/pydantic-ai-manage-alerts.md
+- name: pydantic-ai-manage-channels
+  slug: pydantic-ai-manage-channels
+  url: https://artifacts.apis.io/pydantic-ai/skills/pydantic-ai-manage-channels.md
+- name: pydantic-ai-manage-organizations
+  slug: pydantic-ai-manage-organizations
+  url: https://artifacts.apis.io/pydantic-ai/skills/pydantic-ai-manage-organizations.md
 slug: pydantic-ai
 tags:
 - Artificial Intelligence

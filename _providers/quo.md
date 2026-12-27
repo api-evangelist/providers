@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.quo.com
@@ -472,7 +474,7 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.4
+  delta: 0.0
   facets:
     access_clarity: 68.1
     contract_governance: 18.2
@@ -480,7 +482,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 28.6
-  previous_composite: 55.6
+  previous_composite: 53.2
   provenance:
     conformance: derived
     contracts:
@@ -502,8 +504,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -526,12 +528,16 @@ skill_count: 4
 skills:
 - name: Retrieve Quo call summaries and transcripts
   slug: quo-call-intelligence
+  url: https://artifacts.apis.io/quo/skills/quo-call-intelligence.md
 - name: Manage Quo tasks
   slug: quo-manage-tasks
+  url: https://artifacts.apis.io/quo/skills/quo-manage-tasks.md
 - name: Send a text message with Quo
   slug: quo-send-text-message
+  url: https://artifacts.apis.io/quo/skills/quo-send-text-message.md
 - name: Sync contacts into Quo
   slug: quo-sync-contacts
+  url: https://artifacts.apis.io/quo/skills/quo-sync-contacts.md
 slug: quo
 tags:
 - Company

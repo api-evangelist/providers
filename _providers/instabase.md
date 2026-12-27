@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -61,31 +63,115 @@ apis:
   baseurl_source: declared
   description: The Audit API from Instabase — 1 operation(s) for audit.
   name: Instabase Audit API
+  phrasing_intents:
+  - id: getAuditLogs
+    intent: List audit log entries
+    question: Who created or deleted user accounts in our Instabase organization?
+  phrasing_ops: 1
   slug: instabase-audit-api
 - baseURL: https://aihub.instabase.com/api
   baseurl_source: declared
   description: The Batches API from Instabase — 8 operation(s) for batches.
   name: Instabase Batches API
+  phrasing_intents:
+  - id: createBatch
+    intent: Create a batch
+    question: How do I create a batch to upload files into?
+  - id: listBatches
+    intent: List batches in a workspace
+    question: Which batches have I uploaded to a workspace?
+  - id: getBatch
+    intent: Get a batch's information
+    question: What do I know about a batch I created?
+  - id: deleteBatch
+    intent: Delete a batch and its files
+    question: How do I delete a batch and everything in it?
+  - id: listFiles
+    intent: List the files in a batch
+    question: Which files are in a batch?
+  - id: addFileToBatch
+    intent: Upload a file to a batch
+    question: How do I upload a file into a batch?
+  - id: deleteFileFromBatch
+    intent: Delete a file from a batch
+    question: How do I remove one file from a batch?
+  - id: createMultipartUploadSession
+    intent: Start a multipart upload for a large file
+    question: How do I upload a file bigger than 10 MB into a batch?
+  phrasing_ops: 11
   slug: instabase-batches-api
 - baseURL: https://aihub.instabase.com/api
   baseurl_source: declared
   description: The Files API from Instabase — 1 operation(s) for files.
   name: Instabase Files API
+  phrasing_intents:
+  - id: readFile
+    intent: Read a file in the AI Hub filesystem
+    question: How do I read the contents of a file in the AI Hub filesystem?
+  - id: writeFile
+    intent: Create or overwrite a file in the AI Hub filesystem
+    question: How do I create a file in the AI Hub filesystem?
+  - id: getFileMetadata
+    intent: Get metadata of a file or folder
+    question: Is a given path a file or a folder?
+  - id: deleteFileOrFolder
+    intent: Delete a file or folder in the AI Hub filesystem
+    question: How do I delete a file or folder from the AI Hub filesystem?
+  phrasing_ops: 4
   slug: instabase-files-api
 - baseURL: https://aihub.instabase.com/api
   baseurl_source: declared
   description: The Jobs API from Instabase — 1 operation(s) for jobs.
   name: Instabase Jobs API
+  phrasing_intents:
+  - id: jobStatus
+    intent: Check the status of a file operation job
+    question: Has my batch delete job finished?
+  phrasing_ops: 1
   slug: instabase-jobs-api
 - baseURL: https://aihub.instabase.com/api
   baseurl_source: declared
   description: The Runs API from Instabase — 4 operation(s) for runs.
   name: Instabase Runs API
+  phrasing_intents:
+  - id: runApp
+    intent: Run an automation app
+    question: How do I run an automation app by its name?
+  - id: listRuns
+    intent: List automation app runs
+    question: Which automation app runs have I run?
+  - id: runDeployment
+    intent: Run a deployment
+    question: How do I run an AI Hub deployment?
+  - id: getRunStatus
+    intent: Check an app run's status
+    question: Is my automation app run finished?
+  - id: deleteRun
+    intent: Delete an app run
+    question: How do I delete an automation app run?
+  - id: getRunResults
+    intent: Get results of a completed app run
+    question: Where do I get the results of a completed automation app run?
+  phrasing_ops: 6
   slug: instabase-runs-api
 - baseURL: https://aihub.instabase.com/api
   baseurl_source: declared
   description: The Secrets API from Instabase — 1 operation(s) for secrets.
   name: Instabase Secrets API
+  phrasing_intents:
+  - id: listSecrets
+    intent: List AI Hub secrets
+    question: Which AI Hub secrets are available to my workspace?
+  - id: createSecret
+    intent: Create an AI Hub secret
+    question: How do I add a new secret to AI Hub?
+  - id: updateSecret
+    intent: Update an AI Hub secret
+    question: Can I rotate the value of an existing secret?
+  - id: deleteSecret
+    intent: Delete an AI Hub secret
+    question: How do I remove a secret from AI Hub?
+  phrasing_ops: 4
   slug: instabase-secrets-api
 artifact_total: 23
 asyncapis:
@@ -322,7 +408,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 36.2
     contract_governance: 31.8
@@ -330,7 +416,7 @@ score:
     developer_ergonomics: 65.7
     discoverability: 71.7
     operational_transparency: 47.6
-  previous_composite: 54.4
+  previous_composite: 54.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -359,8 +445,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 26.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -387,10 +473,13 @@ skill_count: 3
 skills:
 - name: Manage AI Hub secrets
   slug: instabase-manage-secrets
+  url: https://artifacts.apis.io/instabase/skills/instabase-manage-secrets.md
 - name: Process documents with an AI Hub app
   slug: instabase-process-documents
+  url: https://artifacts.apis.io/instabase/skills/instabase-process-documents.md
 - name: Run a production app deployment
   slug: instabase-run-deployment
+  url: https://artifacts.apis.io/instabase/skills/instabase-run-deployment.md
 slug: instabase
 tags:
 - Company

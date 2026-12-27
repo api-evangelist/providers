@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 1
@@ -89,96 +91,272 @@ apis:
   baseurl_source: declared
   description: User account management and role-based access control
   name: Dell Servers Accounts API
+  phrasing_intents:
+  - id: getAccountService
+    intent: Get the iDRAC account service
+    question: What password policies and lockout settings does the iDRAC account service enforce?
+  - id: listAccounts
+    intent: List iDRAC user accounts
+    question: Which local users are configured on the iDRAC and what roles do they have?
+  phrasing_ops: 2
   slug: dell-servers-accounts-api
 - baseURL: https://{idrac-ip}/redfish/v1
   baseurl_source: declared
   description: Alert monitoring, acknowledgment, and management
   name: Dell Servers Alerts API
+  phrasing_intents:
+  - id: listAlerts
+    intent: List alerts from managed devices
+    question: Which hardware faults and threshold violations have my managed servers generated?
+  - id: getAlert
+    intent: Get a specific alert
+    question: What severity and recommended actions does a particular alert carry?
+  phrasing_ops: 2
   slug: dell-servers-alerts-api
 - baseURL: https://{idrac-ip}/redfish/v1
   baseurl_source: declared
   description: Console configuration including network, time, and proxy settings
   name: Dell Servers Application Settings API
+  phrasing_intents:
+  - id: getNetworkConfiguration
+    intent: Get the appliance network configuration
+    question: What IP address, subnet mask and gateway is the OpenManage Enterprise appliance using?
+  phrasing_ops: 1
   slug: dell-servers-application-settings-api
 - baseURL: https://{idrac-ip}/redfish/v1
   baseurl_source: declared
   description: Physical enclosure resources including power supplies, thermal sensors, and physical component inventory
   name: Dell Servers Chassis API
+  phrasing_intents:
+  - id: listChassis
+    intent: List server chassis resources
+    question: Which chassis resources exist on my PowerEdge servers?
+  - id: getChassis
+    intent: Get a chassis resource
+    question: What model, serial and part number does a chassis have?
+  - id: getChassisPower
+    intent: Get chassis power information
+    question: How much power is a chassis consuming right now?
+  - id: getChassisThermal
+    intent: Get chassis thermal information
+    question: What are the inlet and exhaust temperatures of a chassis?
+  phrasing_ops: 4
   slug: dell-servers-chassis-api
 - baseURL: https://{idrac-ip}/redfish/v1
   baseurl_source: declared
   description: Server configuration templates and compliance baselines
   name: Dell Servers Configuration API
+  phrasing_intents:
+  - id: listConfigurationTemplates
+    intent: List server configuration templates
+    question: Which BIOS, RAID and network templates are defined for my servers?
+  phrasing_ops: 1
   slug: dell-servers-configuration-api
 - baseURL: https://{idrac-ip}/redfish/v1
   baseurl_source: declared
   description: Device inventory, status, and hardware details for managed servers
   name: Dell Servers Devices API
+  phrasing_intents:
+  - id: listDevices
+    intent: List managed servers and devices
+    question: Which servers, chassis and storage devices are managed by OpenManage Enterprise?
+  - id: getDevice
+    intent: Get a managed device's status and health
+    question: Is a particular managed server currently connected and healthy?
+  - id: getDeviceInventory
+    intent: Get a device's hardware inventory
+    question: What processors, memory and storage does a managed server have?
+  phrasing_ops: 3
   slug: dell-servers-devices-api
 - baseURL: https://{idrac-ip}/redfish/v1
   baseurl_source: declared
   description: Network discovery configuration and job management
   name: Dell Servers Discovery API
+  phrasing_intents:
+  - id: listDiscoveryConfigs
+    intent: List discovery configuration groups
+    question: Which discovery configuration groups define my target ranges and credentials?
+  - id: createDiscoveryConfig
+    intent: Create a discovery configuration group
+    question: How do I define a network range and credentials for discovering devices?
+  - id: listDiscoveryJobs
+    intent: List discovery job instances
+    question: Which discovery jobs have been run and what are their statuses?
+  phrasing_ops: 3
   slug: dell-servers-discovery-api
 - baseURL: https://{idrac-ip}/redfish/v1
   baseurl_source: declared
   description: Event subscriptions and server-sent events configuration
   name: Dell Servers Event Service API
+  phrasing_intents:
+  - id: getEventService
+    intent: Get the iDRAC event service
+    question: Where do I find the event service resource for iDRAC event subscriptions?
+  - id: listEventSubscriptions
+    intent: List iDRAC event subscriptions
+    question: Which event subscriptions are configured on my iDRAC?
+  - id: createEventSubscription
+    intent: Subscribe iDRAC to push events to a URL
+    question: How do I get iDRAC to push hardware alerts to my server?
+  phrasing_ops: 3
   slug: dell-servers-event-service-api
 - baseURL: https://{idrac-ip}/redfish/v1
   baseurl_source: declared
   description: Firmware catalog management, compliance, and update operations
   name: Dell Servers Firmware API
+  phrasing_intents:
+  - id: listFirmwareCatalogs
+    intent: List firmware catalogs
+    question: Which firmware catalogs are registered in OpenManage Enterprise?
+  - id: getFirmwareBaselines
+    intent: Get firmware compliance baselines
+    question: What firmware versions are defined as the baseline for my devices?
+  phrasing_ops: 2
   slug: dell-servers-firmware-api
 - baseURL: https://{idrac-ip}/redfish/v1
   baseurl_source: declared
   description: Device group management for organizing servers and infrastructure
   name: Dell Servers Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List device groups
+    question: Which device groups are configured in OpenManage Enterprise?
+  - id: listGroupDevices
+    intent: List devices in a group
+    question: Which devices belong to a particular group?
+  phrasing_ops: 2
   slug: dell-servers-groups-api
 - baseURL: https://{idrac-ip}/redfish/v1
   baseurl_source: declared
   description: Job creation, scheduling, and status tracking
   name: Dell Servers Jobs API
+  phrasing_intents:
+  - id: listJobs
+    intent: List jobs in OpenManage Enterprise
+    question: Which discovery, firmware update and configuration jobs are running in OpenManage Enterprise?
+  - id: createJob
+    intent: Create a job for devices
+    question: How do I schedule a firmware update job for several servers?
+  - id: getJob
+    intent: Get a job's status and progress
+    question: Has my firmware update job finished, and did it succeed?
+  phrasing_ops: 3
   slug: dell-servers-jobs-api
 - baseURL: https://{idrac-ip}/redfish/v1
   baseurl_source: declared
   description: Management controller resources for iDRAC configuration, networking, and remote services
   name: Dell Servers Managers API
+  phrasing_intents:
+  - id: listManagers
+    intent: List iDRAC manager resources
+    question: What firmware version and network settings does the iDRAC controller report?
+  - id: getManager
+    intent: Get an iDRAC manager resource
+    question: What network interfaces and virtual media capabilities does the iDRAC controller have?
+  - id: listLogServices
+    intent: List iDRAC log services
+    question: Where can I find the Lifecycle Controller log and System Event Log on the iDRAC?
+  - id: listVirtualMedia
+    intent: List virtual media devices
+    question: Which virtual media devices can I use to mount an ISO for OS deployment?
+  phrasing_ops: 4
   slug: dell-servers-managers-api
 - baseURL: https://{idrac-ip}/redfish/v1
   baseurl_source: declared
   description: Report definitions and execution
   name: Dell Servers Reports API
+  phrasing_intents:
+  - id: listReportDefinitions
+    intent: List report definitions
+    question: Which report definitions are available for generating reports on managed devices?
+  phrasing_ops: 1
   slug: dell-servers-reports-api
 - baseURL: https://{idrac-ip}/redfish/v1
   baseurl_source: declared
   description: Redfish service root and metadata
   name: Dell Servers Service Root API
+  phrasing_intents:
+  - id: getServiceRoot
+    intent: Get the Redfish service root
+    question: What is the top-level resource of the Redfish service?
+  phrasing_ops: 1
   slug: dell-servers-service-root-api
 - baseURL: https://{idrac-ip}/redfish/v1
   baseurl_source: declared
   description: Authentication session creation and management
   name: Dell Servers Sessions API
+  phrasing_intents:
+  - id: listSessions
+    intent: List active iDRAC sessions
+    question: Which users are currently logged in to the iDRAC web interface?
+  - id: createSession
+    intent: Create a Redfish session with username and password
+    question: How do I get a Redfish session token for the iDRAC?
+  phrasing_ops: 2
   slug: dell-servers-sessions-api
 - baseURL: https://{idrac-ip}/redfish/v1
   baseurl_source: declared
   description: Computer system resources including hardware inventory, health status, power state, and BIOS configuration
   name: Dell Servers Systems API
+  phrasing_intents:
+  - id: listSystems
+    intent: List the computer systems managed by iDRAC
+    question: Which Dell PowerEdge servers does this iDRAC instance manage?
+  - id: getSystem
+    intent: Get a computer system's hardware and health
+    question: What is the health status and boot configuration of a server?
+  - id: resetSystem
+    intent: Power on, off or reboot a server
+    question: How do I power off a Dell server remotely?
+  - id: getSystemBios
+    intent: Get current BIOS attribute values
+    question: What are the current BIOS settings on a server?
+  - id: updateBiosSettings
+    intent: Set pending BIOS settings for the next reboot
+    question: How do I change the boot order on a server before it reboots?
+  - id: listStorageControllers
+    intent: List storage controllers on a server
+    question: Which RAID and BOSS controllers are on a server?
+  - id: listEthernetInterfaces
+    intent: List Ethernet network interfaces
+    question: What are the MAC addresses and IP settings of a server's network adapters?
+  phrasing_ops: 7
   slug: dell-servers-systems-api
 - baseURL: https://{idrac-ip}/redfish/v1
   baseurl_source: declared
   description: Asynchronous task tracking and lifecycle job management
   name: Dell Servers Task Service API
+  phrasing_intents:
+  - id: listTasks
+    intent: List asynchronous tasks
+    question: What firmware updates or configuration changes are running on my server?
+  phrasing_ops: 1
   slug: dell-servers-task-service-api
 - baseURL: https://{idrac-ip}/redfish/v1
   baseurl_source: declared
   description: Telemetry metric definitions and metric report management
   name: Dell Servers Telemetry Service API
+  phrasing_intents:
+  - id: getTelemetryService
+    intent: Get the telemetry service resource
+    question: What metric definitions and report definitions does the telemetry service offer?
+  - id: listMetricReports
+    intent: List telemetry metric reports
+    question: Which metric reports can the telemetry service stream or poll?
+  phrasing_ops: 2
   slug: dell-servers-telemetry-service-api
 - baseURL: https://{idrac-ip}/redfish/v1
   baseurl_source: declared
   description: Firmware update operations and firmware inventory
   name: Dell Servers Update Service API
+  phrasing_intents:
+  - id: getUpdateService
+    intent: Get the firmware update service
+    question: Where do I get the firmware update service resource for my server?
+  - id: listFirmwareInventory
+    intent: List firmware inventory for all components
+    question: What firmware versions are installed on my server's components?
+  phrasing_ops: 2
   slug: dell-servers-update-service-api
 arazzos:
 - description: Assemble a chassis health report from chassis, power, and thermal reads.
@@ -708,13 +886,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 44.63
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 58.0
     catalog_earned_first_party: 0.0
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 40.4
     contract_governance: 27.3
@@ -725,7 +903,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 44.2
+  previous_composite: 44.6
   provenance:
     agentic_access: derived
     contracts:
@@ -739,8 +917,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

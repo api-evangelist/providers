@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
@@ -62,67 +64,210 @@ apis:
   baseurl_source: declared
   description: The Account API from Neon Commerce — 2 operation(s) for account.
   name: Neon Commerce Account API
+  phrasing_intents:
+  - id: mergeAccounts
+    intent: Merge two player accounts
+    question: How do I merge a player's duplicate accounts into one?
+  - id: unmergeAccounts
+    intent: Unmerge a merged player account
+    question: How do I split a merged player account back into separate accounts?
+  phrasing_ops: 2
   slug: neon-commerce-account-api
 - baseURL: https://api.neonpay.com
   baseurl_source: declared
   description: The Assets API from Neon Commerce — 4 operation(s) for assets.
   name: Neon Commerce Assets API
+  phrasing_intents:
+  - id: createBrandImage
+    intent: Upload a brand image
+    question: How do I upload a logo image for my store?
+  - id: getBrandImages
+    intent: List brand images
+    question: Which brand images are available for my storefront?
+  - id: createInventoryImage
+    intent: Upload an inventory image
+    question: How do I upload a product photo?
+  - id: getInventoryImages
+    intent: List inventory images
+    question: Which product images are available?
+  - id: deleteBrandImage
+    intent: Delete a brand image
+    question: How do I remove a brand image?
+  - id: deleteInventoryImage
+    intent: Delete an inventory image
+    question: How do I remove a product image?
+  phrasing_ops: 6
   slug: neon-commerce-assets-api
 - baseURL: https://api.neonpay.com
   baseurl_source: declared
   description: The Auth API from Neon Commerce — 1 operation(s) for auth.
   name: Neon Commerce Auth API
+  phrasing_intents:
+  - id: createToken
+    intent: Link a player code to an account and get a token
+    question: How do I authenticate a shop player who bought an item?
+  phrasing_ops: 1
   slug: neon-commerce-auth-api
 - baseURL: https://api.neonpay.com
   baseurl_source: declared
   description: The Checkout API from Neon Commerce — 3 operation(s) for checkout.
   name: Neon Commerce Checkout API
+  phrasing_intents:
+  - id: createCheckout
+    intent: Create a standalone checkout
+    question: How do I create a checkout for a customer to pay for a product?
+  - id: expireCheckout
+    intent: Expire a checkout
+    question: How do I cancel a checkout that is still open?
+  - id: getCheckout
+    intent: Get a checkout's status
+    question: Has a customer's checkout been paid or failed?
+  phrasing_ops: 3
   slug: neon-commerce-checkout-api
 - baseURL: https://api.neonpay.com
   baseurl_source: declared
   description: The Client API from Neon Commerce — 4 operation(s) for client.
   name: Neon Commerce Client API
+  phrasing_intents:
+  - id: createClientToken
+    intent: Issue a client token for the Neon APIs
+    question: How do I get a client token to make client-side requests to Neon?
+  - id: createCheckoutClient
+    intent: Create a checkout from a client token
+    question: How do I create a checkout for a user from their client token?
+  - id: clientClaimPurchase
+    intent: Mark an unclaimed purchase as claimed
+    question: How do I mark a purchase as claimed after the user finishes?
+  - id: clientGetPurchasesUnclaimed
+    intent: List a user's unclaimed purchases
+    question: Which purchases has the user not claimed yet?
+  phrasing_ops: 4
   slug: neon-commerce-client-api
 - baseURL: https://api.neonpay.com
   baseurl_source: declared
   description: The Payouts API from Neon Commerce — 1 operation(s) for payouts.
   name: Neon Commerce Payouts API
+  phrasing_intents:
+  - id: getPayouts
+    intent: List payouts
+    question: Which payouts have I sent out?
+  phrasing_ops: 1
   slug: neon-commerce-payouts-api
 - baseURL: https://api.neonpay.com
   baseurl_source: declared
   description: The Prices API from Neon Commerce — 1 operation(s) for prices.
   name: Neon Commerce Prices API
+  phrasing_intents:
+  - id: getLocalizedPricingByIpAddressOrCountry
+    intent: Get localized prices by IP or country
+    question: How much does a product cost in a given country?
+  phrasing_ops: 1
   slug: neon-commerce-prices-api
 - baseURL: https://api.neonpay.com
   baseurl_source: declared
   description: The Pricing Sheet API from Neon Commerce — 1 operation(s) for pricing sheet.
   name: Neon Commerce Pricing Sheet API
+  phrasing_intents:
+  - id: getActivePricingSheet
+    intent: Get the active pricing sheet
+    question: What is the active pricing sheet for my environment?
+  phrasing_ops: 1
   slug: neon-commerce-pricing-sheet-api
 - baseURL: https://api.neonpay.com
   baseurl_source: declared
   description: The Purchases API from Neon Commerce — 6 operation(s) for purchases.
   name: Neon Commerce Purchases API
+  phrasing_intents:
+  - id: findPurchase
+    intent: Find a purchase by checkout ID or order number
+    question: How do I find a purchase when I only have the checkout ID?
+  - id: getPurchase
+    intent: Get a purchase
+    question: What does a single purchase record contain?
+  - id: getPurchaseRefunds
+    intent: List refunds on purchases
+    question: What refunds have been issued on purchases in my store?
+  - id: getPurchases
+    intent: List all purchases
+    question: What purchases exist in my environment?
+  - id: refundPurchase
+    intent: Refund a purchase
+    question: How do I refund a customer's purchase?
+  - id: subscribeToWebhooks
+    intent: Subscribe to purchase webhooks
+    question: How do I get notified when a purchase is refunded?
+  phrasing_ops: 6
   slug: neon-commerce-purchases-api
 - baseURL: https://api.neonpay.com
   baseurl_source: declared
   description: The Reports API from Neon Commerce — 1 operation(s) for reports.
   name: Neon Commerce Reports API
+  phrasing_intents:
+  - id: getReport
+    intent: Get a report's details
+    question: How do I fetch the details of a report by its ID?
+  phrasing_ops: 1
   slug: neon-commerce-reports-api
 - baseURL: https://status-api.neonpay.com
   baseurl_source: contract
   conformant_ops: 1
   description: The Status API from Neon Commerce — 1 operation(s) for status.
   name: Neon Commerce Status API
+  phrasing_intents:
+  - id: getStatus
+    intent: Check the status of the Neon API
+    question: Is the Neon API up and responding right now?
+  phrasing_ops: 1
   slug: neon-commerce-status-api
 - baseURL: https://api.neonpay.com
   baseurl_source: declared
   description: The Storefront API from Neon Commerce — 9 operation(s) for storefront.
   name: Neon Commerce Storefront API
+  phrasing_intents:
+  - id: createStorefrontItems
+    intent: Create items for the storefront
+    question: How do I add new items to my game's storefront?
+  - id: createStorefrontOfferGroups
+    intent: Create offer groups
+    question: How do I group offers together in the storefront?
+  - id: createStorefrontOffers
+    intent: Create offers
+    question: How do I add a new offer that players can buy?
+  - id: getStorefrontOffers
+    intent: List offers in the storefront
+    question: What offers are currently available in the storefront?
+  - id: deleteStorefrontItem
+    intent: Delete a storefront item
+    question: How do I remove an item from the storefront?
+  - id: getStorefrontItem
+    intent: Get a storefront item by code
+    question: How do I look up one item in the storefront by its code?
+  - id: updateStorefrontItem
+    intent: Update a storefront item
+    question: How do I change an item's image or description in the storefront?
+  - id: deleteStorefrontOffer
+    intent: Delete a storefront offer
+    question: How do I remove an offer from the storefront?
+  phrasing_ops: 17
   slug: neon-commerce-storefront-api
 - baseURL: https://api.neonpay.com
   baseurl_source: declared
   description: The Subscriptions API from Neon Commerce — 4 operation(s) for subscriptions.
   name: Neon Commerce Subscriptions API
+  phrasing_intents:
+  - id: cancelSubscription
+    intent: Cancel a subscription
+    question: How do I cancel a player's subscription?
+  - id: generateUpdatePaymentMethodUrl
+    intent: Generate a payment method update link
+    question: How does a player change their credit card on a subscription?
+  - id: getSubscription
+    intent: Get a subscription's details
+    question: What is the status of a subscription?
+  - id: postSubscription
+    intent: Create a subscription
+    question: How do I create a subscription for a player?
+  phrasing_ops: 4
   slug: neon-commerce-subscriptions-api
 artifact_total: 35
 asyncapis:
@@ -406,7 +551,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 46.8
     contract_governance: 18.2
@@ -420,7 +565,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.8
+  previous_composite: 53.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -437,8 +582,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 25.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -457,10 +602,13 @@ skill_count: 3
 skills:
 - name: Refund and reconcile a Neon purchase
   slug: neon-commerce-refund-and-reconcile
+  url: https://artifacts.apis.io/neon-commerce/skills/neon-commerce-refund-and-reconcile.md
 - name: Sell a game item with Neon Checkout
   slug: neon-commerce-sell-via-checkout
+  url: https://artifacts.apis.io/neon-commerce/skills/neon-commerce-sell-via-checkout.md
 - name: Set up a Neon storefront catalog
   slug: neon-commerce-setup-storefront
+  url: https://artifacts.apis.io/neon-commerce/skills/neon-commerce-setup-storefront.md
 slug: neon-commerce
 tags:
 - Commerce

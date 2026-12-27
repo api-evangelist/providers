@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 56.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -480,14 +482,14 @@ scopes:
   summary_line: 8 scopes · authorizationCode
 score:
   band: developing
-  composite: 45.1
+  composite: 45.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.65
+      contribution: 2.73
       facet: regulatory
       mean: 15.1
-      score: 32.8
+      score: 33.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -497,7 +499,7 @@ score:
       weight: 0.1
     base: 43.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.13
+    uncapped: 45.2
   coverage:
     artifact_dirs: 40
     catalog_earned: 63.9
@@ -505,7 +507,7 @@ score:
     catalog_gap: 51.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.0
+  delta: 0.1
   facets:
     access_clarity: 6.4
     contract_governance: 31.8
@@ -513,7 +515,7 @@ score:
     developer_ergonomics: 37.7
     discoverability: 75.0
     operational_transparency: 35.7
-  previous_composite: 39.1
+  previous_composite: 45.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -533,10 +535,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+    score: 33.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -549,7 +551,7 @@ security:
 - kind: domain-security
   name: Unsplash Domain Security
   slug: unsplash-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.2 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Unsplash Vulnerability Disclosure
   slug: unsplash-vulnerability-disclosure
@@ -558,8 +560,10 @@ skill_count: 2
 skills:
 - name: list-photos
   slug: unsplash-list-photos
+  url: https://artifacts.apis.io/unsplash/skills/unsplash-list-photos.md
 - name: search-photos
   slug: unsplash-search-photos
+  url: https://artifacts.apis.io/unsplash/skills/unsplash-search-photos.md
 slug: unsplash
 tags:
 - Photos

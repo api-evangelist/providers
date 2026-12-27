@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -392,7 +394,7 @@ score:
     catalog_gap: 80.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 18.2
@@ -408,7 +410,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 40.9
+  previous_composite: 41.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -425,8 +427,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -445,14 +447,19 @@ skill_count: 5
 skills:
 - name: Read UK market activity for a postcode area
   slug: sprift-market-intelligence
+  url: https://artifacts.apis.io/sprift/skills/sprift-market-intelligence.md
 - name: Pull Material Information for a UK property
   slug: sprift-material-information
+  url: https://artifacts.apis.io/sprift/skills/sprift-material-information.md
 - name: Enrich a CRM record with Sprift property data
   slug: sprift-property-enrichment
+  url: https://artifacts.apis.io/sprift/skills/sprift-property-enrichment.md
 - name: Generate and share a Sprift property report
   slug: sprift-property-report
+  url: https://artifacts.apis.io/sprift/skills/sprift-property-report.md
 - name: Assemble valuation evidence for a UK property
   slug: sprift-valuation-evidence
+  url: https://artifacts.apis.io/sprift/skills/sprift-valuation-evidence.md
 slug: sprift
 tags:
 - Real Estate

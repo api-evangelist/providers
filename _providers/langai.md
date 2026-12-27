@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -65,11 +67,30 @@ apis:
   baseurl_source: declared
   description: Analyze and save documents against a project.
   name: Lang.ai Documents API
+  phrasing_intents:
+  - id: analyzeDocument
+    intent: Classify text without saving it
+    question: How do I get a classification for a document without saving it?
+  - id: saveDocument
+    intent: Save and classify a document
+    question: How do I save a document into a project and get its classification back?
+  phrasing_ops: 2
   slug: langai-documents-api
 - baseURL: https://company.lang.ai/api/v1
   baseurl_source: declared
   description: Create and inspect classification projects and their tags.
   name: Lang.ai Projects API
+  phrasing_intents:
+  - id: createProject
+    intent: Create a project from a dataset
+    question: How do I upload a dataset as a new project?
+  - id: listProjects
+    intent: List my projects
+    question: Which projects have I created?
+  - id: getProjectTags
+    intent: List tags on a project
+    question: What tags are set on a project?
+  phrasing_ops: 3
   slug: langai-projects-api
 artifact_total: 15
 collections:
@@ -320,7 +341,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 74.5
     contract_governance: 18.2
@@ -328,7 +349,7 @@ score:
     developer_ergonomics: 51.7
     discoverability: 73.2
     operational_transparency: 47.6
-  previous_composite: 48.2
+  previous_composite: 48.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -351,8 +372,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -379,8 +400,10 @@ skill_count: 2
 skills:
 - name: Build a Lang.ai classifier from a dataset
   slug: langai-build-classifier
+  url: https://artifacts.apis.io/langai/skills/langai-build-classifier.md
 - name: Classify and store customer interactions
   slug: langai-classify-and-store
+  url: https://artifacts.apis.io/langai/skills/langai-classify-and-store.md
 slug: langai
 tags:
 - Company

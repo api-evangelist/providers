@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -65,21 +67,77 @@ apis:
   baseurl_source: declared
   description: The subpackage_orders API from Truework — 8 operation(s) for subpackage_orders.
   name: Truework Subpackage Orders API
+  phrasing_intents:
+  - id: create-new-target-employer-verification
+    intent: Submit a verification against a known employer
+    question: How do I verify a borrower's income and employment at a specific employer?
+  - id: create-new-order-employer-search-verification
+    intent: Search an employer and return the result immediately
+    question: Can I look up a borrower's employer and get the income report back right away?
+  - id: create-new-truework-direct-order
+    intent: Create a Truework Direct session for the borrower
+    question: How do I start a borrower-driven verification with Truework.js?
+  - id: get-one-order
+    intent: Get a verification order
+    question: What verifications are included in a given order?
+  - id: get-all-orders
+    intent: List verification orders
+    question: Which verification orders have I placed?
+  - id: cancel-an-order
+    intent: Cancel a verification order
+    question: How do I cancel a verification order that hasn't finished yet?
+  - id: get-order-events
+    intent: List events on a verification order
+    question: What happened to a verification order over time?
+  - id: reverify-a-verification
+    intent: Reverify a completed report
+    question: Can I reverify a report that was completed within the last 90 days?
+  phrasing_ops: 8
   slug: truework-subpackage-orders-api
 - baseURL: https://api.truework.com
   baseurl_source: declared
   description: The subpackage_qualificationChecks API from Truework — 3 operation(s) for subpackage_qualificationchecks.
   name: Truework Subpackage Qualification Checks API
+  phrasing_intents:
+  - id: create-new-qualification-check
+    intent: Run an income or employment knockout check
+    question: Can I check whether a tenant applicant qualifies for a rental based on their income?
+  - id: get-one-qualification-check
+    intent: Get a qualification check result
+    question: Did a qualification check pass or fail?
+  - id: get-all-qualification-check-sets
+    intent: List qualification check sets
+    question: What qualification check sets are available for income evaluation?
+  phrasing_ops: 3
   slug: truework-subpackage-qualificationchecks-api
 - baseURL: https://api.truework.com
   baseurl_source: declared
   description: The subpackage_reports API from Truework — 1 operation(s) for subpackage_reports.
   name: Truework Subpackage Reports API
+  phrasing_intents:
+  - id: get-report-details
+    intent: Get a verification report
+    question: How do I download a completed verification report?
+  phrasing_ops: 1
   slug: truework-subpackage-reports-api
 - baseURL: https://api.truework.com
   baseurl_source: declared
   description: The subpackage_tenantProperties API from Truework — 2 operation(s) for subpackage_tenantproperties.
   name: Truework Subpackage Tenant Properties API
+  phrasing_intents:
+  - id: create-new-tenant-property
+    intent: Create a tenant property
+    question: How do I add a new property to the verification configuration?
+  - id: get-all-tenant-properties
+    intent: List tenant properties
+    question: Which tenant properties are configured for verification?
+  - id: get-one-tenant-property
+    intent: Get a tenant property
+    question: What address and name does one tenant property have?
+  - id: update-one-tenant-property
+    intent: Update a tenant property
+    question: How do I change the name of an existing tenant property?
+  phrasing_ops: 4
   slug: truework-subpackage-tenantproperties-api
 - baseURL: https://js.truework.com/v1
   baseurl_source: declared
@@ -441,8 +499,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 9.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

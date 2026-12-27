@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Open platform for RedNote (Xiaohongshu) providing APIs for merchants and developers.
@@ -119,18 +121,18 @@ overview: 'RedNote (Xiaohongshu) is listed with 1 API on the [APIs.io](https://a
 random_paper: 35
 score:
   band: emerging
-  composite: 12.0
+  composite: 12.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.99
+      contribution: -0.94
       facet: regulatory
       mean: 15.1
-      score: 8.5
+      score: 8.8
       weight: 0.15
     base: 13.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.02
+    uncapped: 12.07
   coverage:
     artifact_dirs: 14
     catalog_earned: 32.0
@@ -153,7 +155,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 11.9
+  previous_composite: 12.0
   provenance:
     mcp: unknown
   regulatory:
@@ -161,9 +163,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 8.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 8.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

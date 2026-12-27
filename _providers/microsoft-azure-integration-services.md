@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 611
   human_in_the_loop: 2
@@ -65,146 +67,669 @@ apis:
   baseurl_source: declared
   description: The ArmDisasterRecoveries API from Microsoft Azure Integration Services — 4 operation(s) for armdisasterrecoveries.
   name: Microsoft Azure Integration Services Arm Disaster Recoveries API
+  phrasing_intents:
+  - id: DisasterRecoveryConfigs_List
+    intent: List Service Bus disaster recovery configs
+    question: Which disaster recovery aliases are configured for my Service Bus namespace?
+  - id: DisasterRecoveryConfigs_Get
+    intent: Get a Service Bus disaster recovery config
+    question: What are the details of one disaster recovery alias?
+  - id: DisasterRecoveryConfigs_CreateOrUpdate
+    intent: Create or update a Service Bus disaster recovery config
+    question: How do I set up disaster recovery from my primary Service Bus namespace to a secondary?
+  - id: DisasterRecoveryConfigs_Delete
+    intent: Delete a Service Bus disaster recovery config
+    question: Can I remove a disaster recovery alias from my namespace?
+  - id: DisasterRecoveryConfigs_BreakPairing
+    intent: Break disaster recovery pairing
+    question: How do I stop replicating changes from my primary to secondary Service Bus namespace?
+  - id: DisasterRecoveryConfigs_FailOver
+    intent: Fail over to the secondary Service Bus namespace
+    question: Can I switch my Service Bus namespace to the secondary in a disaster?
+  phrasing_ops: 6
   slug: microsoft-azure-integration-services-armdisasterrecoveries-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The CaCertificates API from Microsoft Azure Integration Services — 2 operation(s) for cacertificates.
   name: Microsoft Azure Integration Services Ca Certificates API
+  phrasing_intents:
+  - id: CaCertificates_Get
+    intent: Get an Event Grid CA certificate
+    question: What are the properties of a CA certificate on my Event Grid namespace?
+  - id: CaCertificates_CreateOrUpdate
+    intent: Create or update a CA certificate
+    question: How do I add a trusted CA certificate to an Event Grid namespace?
+  - id: CaCertificates_Delete
+    intent: Delete a CA certificate
+    question: How do I remove a trusted CA certificate from an Event Grid namespace?
+  - id: CaCertificates_ListByNamespace
+    intent: List CA certificates on a namespace
+    question: Which CA certificates are trusted on my Event Grid namespace?
+  phrasing_ops: 4
   slug: microsoft-azure-integration-services-cacertificates-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Channels API from Microsoft Azure Integration Services — 3 operation(s) for channels.
   name: Microsoft Azure Integration Services Channels API
+  phrasing_intents:
+  - id: Channels_Get
+    intent: Get a partner destination channel
+    question: What are the properties of a partner destination channel?
+  - id: Channels_CreateOrUpdate
+    intent: Create or update a partner destination channel
+    question: How do I create a new partner destination channel?
+  - id: Channels_Delete
+    intent: Delete a partner destination channel
+    question: How do I delete a partner destination channel?
+  - id: Channels_Update
+    intent: Update a partner destination channel
+    question: Can I change the properties of an existing partner channel?
+  - id: Channels_ListByPartnerNamespace
+    intent: List partner destination channels
+    question: Which partner destination channels exist in my namespace?
+  - id: Channels_GetFullUrl
+    intent: Get the full URL of a partner destination channel
+    question: What is the full endpoint URL of a partner destination channel?
+  phrasing_ops: 6
   slug: microsoft-azure-integration-services-channels-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The ClientGroups API from Microsoft Azure Integration Services — 2 operation(s) for clientgroups.
   name: Microsoft Azure Integration Services Client Groups API
+  phrasing_intents:
+  - id: ClientGroups_Get
+    intent: Get an Event Grid client group
+    question: How do I view the properties of one client group in an Event Grid namespace?
+  - id: ClientGroups_CreateOrUpdate
+    intent: Create or update an Event Grid client group
+    question: How do I create a new client group for Event Grid clients?
+  - id: ClientGroups_Delete
+    intent: Delete an Event Grid client group
+    question: How do I delete a client group from an Event Grid namespace?
+  - id: ClientGroups_ListByNamespace
+    intent: List client groups in an Event Grid namespace
+    question: Which client groups exist under my Event Grid namespace?
+  phrasing_ops: 4
   slug: microsoft-azure-integration-services-clientgroups-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Clients API from Microsoft Azure Integration Services — 2 operation(s) for clients.
   name: Microsoft Azure Integration Services Clients API
+  phrasing_intents:
+  - id: Clients_Get
+    intent: Get an Event Grid client
+    question: What are the properties of an Event Grid client in my namespace?
+  - id: Clients_CreateOrUpdate
+    intent: Create or update an Event Grid client
+    question: How do I create a new Event Grid client in a namespace?
+  - id: Clients_Delete
+    intent: Delete an Event Grid client
+    question: How do I delete an Event Grid client from a namespace?
+  - id: Clients_ListByNamespace
+    intent: List Event Grid clients in a namespace
+    question: Which Event Grid clients exist in my namespace?
+  phrasing_ops: 4
   slug: microsoft-azure-integration-services-clients-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The DisasterRecoveryConfigs API from Microsoft Azure Integration Services — 3 operation(s) for disasterrecoveryconfigs.
   name: Microsoft Azure Integration Services Disaster Recovery Configs API
+  phrasing_intents:
+  - id: DisasterRecoveryConfigs_ListAuthorizationRules
+    intent: List authorization rules of a DR alias
+    question: Which authorization rules exist on a Service Bus disaster recovery alias?
+  - id: DisasterRecoveryConfigs_GetAuthorizationRule
+    intent: Get one authorization rule of a DR alias
+    question: What permissions does a specific SAS rule on a DR alias grant?
+  - id: DisasterRecoveryConfigs_ListKeys
+    intent: Get connection strings for a DR alias rule
+    question: How do I get the primary and secondary connection strings for a DR alias?
+  phrasing_ops: 3
   slug: microsoft-azure-integration-services-disasterrecoveryconfigs-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Domains API from Microsoft Azure Integration Services — 5 operation(s) for domains.
   name: Microsoft Azure Integration Services Domains API
+  phrasing_intents:
+  - id: Domains_Get
+    intent: Get an Event Grid domain
+    question: What are the properties of an Event Grid domain?
+  - id: Domains_CreateOrUpdate
+    intent: Create or update an Event Grid domain
+    question: How do I create a new Event Grid domain?
+  - id: Domains_Delete
+    intent: Delete an Event Grid domain
+    question: How do I delete an Event Grid domain?
+  - id: Domains_Update
+    intent: Update an Event Grid domain
+    question: How do I change the tags on an existing domain?
+  - id: Domains_ListBySubscription
+    intent: List Event Grid domains in a subscription
+    question: Which Event Grid domains exist across my subscription?
+  - id: Domains_ListByResourceGroup
+    intent: List Event Grid domains in a resource group
+    question: What domains are in one resource group?
+  - id: Domains_ListSharedAccessKeys
+    intent: List keys for a domain
+    question: What are the two publish keys for an Event Grid domain?
+  - id: Domains_RegenerateKey
+    intent: Regenerate a domain's shared access key
+    question: How do I rotate the publish key of an Event Grid domain?
+  phrasing_ops: 8
   slug: microsoft-azure-integration-services-domains-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The DomainTopics API from Microsoft Azure Integration Services — 2 operation(s) for domaintopics.
   name: Microsoft Azure Integration Services Domain Topics API
+  phrasing_intents:
+  - id: DomainTopics_Get
+    intent: Get a domain topic
+    question: What are the properties of a topic in an Event Grid domain?
+  - id: DomainTopics_CreateOrUpdate
+    intent: Create or update a domain topic
+    question: How do I create a new topic in an Event Grid domain?
+  - id: DomainTopics_Delete
+    intent: Delete a domain topic
+    question: How do I delete a topic from an Event Grid domain?
+  - id: DomainTopics_ListByDomain
+    intent: List topics in a domain
+    question: Which topics exist in my Event Grid domain?
+  phrasing_ops: 4
   slug: microsoft-azure-integration-services-domaintopics-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The MigrationConfigs API from Microsoft Azure Integration Services — 4 operation(s) for migrationconfigs.
   name: Microsoft Azure Integration Services Migration Configs API
+  phrasing_intents:
+  - id: MigrationConfigs_List
+    intent: List migration configurations for a namespace
+    question: Which migration configurations exist for a Service Bus namespace?
+  - id: MigrationConfigs_Get
+    intent: Get a migration configuration
+    question: What are the settings of a specific migration configuration?
+  - id: MigrationConfigs_CreateAndStartMigration
+    intent: Create and start a migration configuration
+    question: How do I start migrating entities from a standard to a premium namespace?
+  - id: MigrationConfigs_Delete
+    intent: Delete a migration configuration
+    question: Can I remove a migration configuration I no longer need?
+  - id: MigrationConfigs_Revert
+    intent: Revert a migration
+    question: Can I undo a migration and go back to the standard namespace?
+  - id: MigrationConfigs_CompleteMigration
+    intent: Complete a migration and point to the premium namespace
+    question: How do I finish a migration and point connection strings at the premium namespace?
+  phrasing_ops: 6
   slug: microsoft-azure-integration-services-migrationconfigs-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Namespaces AuthorizationRule API from Microsoft Azure Integration Services — 4 operation(s) for namespaces authorizationrule.
   name: Microsoft Azure Integration Services Namespaces AuthorizationRule API
+  phrasing_intents:
+  - id: Namespaces_ListAuthorizationRules
+    intent: List authorization rules on a namespace
+    question: Which authorization rules exist on my Service Bus namespace?
+  - id: Namespaces_GetAuthorizationRule
+    intent: Get an authorization rule on a namespace
+    question: What permissions does one authorization rule on my namespace grant?
+  - id: Namespaces_CreateOrUpdateAuthorizationRule
+    intent: Create or update an authorization rule on a namespace
+    question: How do I create a new shared access policy on a namespace?
+  - id: Namespaces_DeleteAuthorizationRule
+    intent: Delete an authorization rule from a namespace
+    question: How do I remove a shared access policy from my namespace?
+  - id: Namespaces_ListKeys
+    intent: Get connection strings for a namespace rule
+    question: What are the primary and secondary connection strings for my namespace?
+  - id: Namespaces_RegenerateKeys
+    intent: Regenerate a namespace rule's connection string
+    question: How do I rotate the primary connection string of a namespace rule?
+  phrasing_ops: 6
   slug: microsoft-azure-integration-services-namespaces-authorizationrule-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The NamespaceTopics API from Microsoft Azure Integration Services — 4 operation(s) for namespacetopics.
   name: Microsoft Azure Integration Services Namespace Topics API
+  phrasing_intents:
+  - id: NamespaceTopics_Get
+    intent: Get an Event Grid namespace topic
+    question: What are the properties of an Event Grid namespace topic?
+  - id: NamespaceTopics_CreateOrUpdate
+    intent: Create an Event Grid namespace topic
+    question: How do I create a new namespace topic in Event Grid?
+  - id: NamespaceTopics_Delete
+    intent: Delete an Event Grid namespace topic
+    question: How do I delete a namespace topic?
+  - id: NamespaceTopics_Update
+    intent: Update an Event Grid namespace topic
+    question: How do I change the properties of an existing namespace topic?
+  - id: NamespaceTopics_ListByNamespace
+    intent: List namespace topics in a namespace
+    question: Which namespace topics exist in my Event Grid namespace?
+  - id: NamespaceTopics_ListSharedAccessKeys
+    intent: List publish keys for a namespace topic
+    question: What keys do I use to publish to a namespace topic?
+  - id: NamespaceTopics_RegenerateKey
+    intent: Regenerate a namespace topic key
+    question: How do I rotate the publish key of an Event Grid topic?
+  phrasing_ops: 7
   slug: microsoft-azure-integration-services-namespacetopics-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The NetworkSecurityPerimeterConfigurations API from Microsoft Azure Integration Services — 3 operation(s) for networksecurityperimeterconfigurations.
   name: Microsoft Azure Integration Services Network Security Perimeter Configurations API
+  phrasing_intents:
+  - id: NetworkSecurityPerimeterConfiguration_List
+    intent: List network security perimeter configurations
+    question: Which network security perimeter configurations exist for my Service Bus namespace?
+  - id: NetworkSecurityPerimeterConfigurations_GetResourceAssociationName
+    intent: Get a network security perimeter configuration
+    question: What does a specific network security perimeter configuration contain?
+  - id: NetworkSecurityPerimeterConfigurations_Reconcile
+    intent: Refresh a network security perimeter configuration
+    question: Can I refresh the information about a network security perimeter configuration?
+  phrasing_ops: 3
   slug: microsoft-azure-integration-services-networksecurityperimeterconfigurations-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The PartnerNamespaces API from Microsoft Azure Integration Services — 5 operation(s) for partnernamespaces.
   name: Microsoft Azure Integration Services Partner Namespaces API
+  phrasing_intents:
+  - id: PartnerNamespaces_Get
+    intent: Get a partner namespace
+    question: What are the properties of a partner namespace?
+  - id: PartnerNamespaces_CreateOrUpdate
+    intent: Create a partner namespace
+    question: How do I create a partner namespace for my partner?
+  - id: PartnerNamespaces_Delete
+    intent: Delete a partner namespace
+    question: How do I delete a partner namespace?
+  - id: PartnerNamespaces_Update
+    intent: Update a partner namespace
+    question: Can I change the tags on a partner namespace?
+  - id: PartnerNamespaces_ListBySubscription
+    intent: List partner namespaces in a subscription
+    question: Which partner namespaces exist across my subscription?
+  - id: PartnerNamespaces_ListByResourceGroup
+    intent: List partner namespaces in a resource group
+    question: What partner namespaces are in one resource group?
+  - id: PartnerNamespaces_ListSharedAccessKeys
+    intent: List keys for a partner namespace
+    question: What keys do I need to publish to a partner namespace?
+  - id: PartnerNamespaces_RegenerateKey
+    intent: Regenerate a key for a partner namespace
+    question: How do I rotate the key on a partner namespace?
+  phrasing_ops: 8
   slug: microsoft-azure-integration-services-partnernamespaces-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The PartnerRegistrations API from Microsoft Azure Integration Services — 3 operation(s) for partnerregistrations.
   name: Microsoft Azure Integration Services Partner Registrations API
+  phrasing_intents:
+  - id: PartnerRegistrations_Get
+    intent: Get an Event Grid partner registration
+    question: How do I look up an Event Grid partner registration by name?
+  - id: PartnerRegistrations_CreateOrUpdate
+    intent: Create or update an Event Grid partner registration
+    question: How do I register my partner with Event Grid?
+  - id: PartnerRegistrations_Delete
+    intent: Delete an Event Grid partner registration
+    question: How do I remove a partner registration from Event Grid?
+  - id: PartnerRegistrations_Update
+    intent: Update tags on an Event Grid partner registration
+    question: Can I change the tags on an existing partner registration?
+  - id: PartnerRegistrations_ListBySubscription
+    intent: List Event Grid partner registrations in a subscription
+    question: Which partner registrations exist across my whole subscription?
+  - id: PartnerRegistrations_ListByResourceGroup
+    intent: List Event Grid partner registrations in a resource group
+    question: Which partner registrations are set up in my Event Grid resource group?
+  phrasing_ops: 6
   slug: microsoft-azure-integration-services-partnerregistrations-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The PartnerTopics API from Microsoft Azure Integration Services — 5 operation(s) for partnertopics.
   name: Microsoft Azure Integration Services Partner Topics API
+  phrasing_intents:
+  - id: PartnerTopics_Get
+    intent: Get a partner topic
+    question: What are the properties of a partner topic I created for Event Grid?
+  - id: PartnerTopics_CreateOrUpdate
+    intent: Create a partner topic
+    question: How do I create a partner topic for my Event Grid partner?
+  - id: PartnerTopics_Delete
+    intent: Delete a partner topic
+    question: How do I delete a partner topic I no longer use?
+  - id: PartnerTopics_Update
+    intent: Update a partner topic
+    question: Can I change the tags on an existing partner topic?
+  - id: PartnerTopics_ListBySubscription
+    intent: List partner topics in a subscription
+    question: Which partner topics exist across my whole subscription?
+  - id: PartnerTopics_ListByResourceGroup
+    intent: List partner topics in a resource group
+    question: What partner topics are in one resource group?
+  - id: PartnerTopics_Activate
+    intent: Activate a partner topic
+    question: How do I activate a partner topic after creating it?
+  - id: PartnerTopics_Deactivate
+    intent: Deactivate a partner topic
+    question: How do I deactivate a partner topic?
+  phrasing_ops: 8
   slug: microsoft-azure-integration-services-partnertopics-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The PermissionBindings API from Microsoft Azure Integration Services — 2 operation(s) for permissionbindings.
   name: Microsoft Azure Integration Services Permission Bindings API
+  phrasing_intents:
+  - id: PermissionBindings_Get
+    intent: Get an Event Grid permission binding
+    question: What role and scope does a given permission binding grant?
+  - id: PermissionBindings_CreateOrUpdate
+    intent: Create or update an Event Grid permission binding
+    question: How do I grant a principal access to an Event Grid namespace through a permission binding?
+  - id: PermissionBindings_Delete
+    intent: Delete an Event Grid permission binding
+    question: How do I revoke a principal's access to an Event Grid namespace?
+  - id: PermissionBindings_ListByNamespace
+    intent: List permission bindings in an Event Grid namespace
+    question: Which principals have permission bindings on my Event Grid namespace?
+  phrasing_ops: 4
   slug: microsoft-azure-integration-services-permissionbindings-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The PrivateLinkResources API from Microsoft Azure Integration Services — 2 operation(s) for privatelinkresources.
   name: Microsoft Azure Integration Services Private Link Resources API
+  phrasing_intents:
+  - id: PrivateLinkResources_Get
+    intent: Get a private link resource
+    question: What properties does a private link resource on my Event Grid topic have?
+  - id: PrivateLinkResources_ListByResource
+    intent: List private link resources on a topic, domain or namespace
+    question: Which private link resources exist on my Event Grid domain?
+  phrasing_ops: 2
   slug: microsoft-azure-integration-services-privatelinkresources-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Queues API from Microsoft Azure Integration Services — 6 operation(s) for queues.
   name: Microsoft Azure Integration Services Queues API
+  phrasing_intents:
+  - id: Queues_ListByNamespace
+    intent: List queues in a Service Bus namespace
+    question: Which queues exist in my Service Bus namespace?
+  - id: Queues_Get
+    intent: Get a Service Bus queue
+    question: What are the settings of one Service Bus queue?
+  - id: Queues_CreateOrUpdate
+    intent: Create or update a Service Bus queue
+    question: How do I create a new Service Bus queue?
+  - id: Queues_Delete
+    intent: Delete a Service Bus queue
+    question: How do I delete a queue from a Service Bus namespace?
+  - id: Queues_ListAuthorizationRules
+    intent: List authorization rules on a queue
+    question: Which authorization rules are set on a Service Bus queue?
+  - id: Queues_GetAuthorizationRule
+    intent: Get an authorization rule on a queue
+    question: What permissions does one authorization rule on a queue grant?
+  - id: Queues_CreateOrUpdateAuthorizationRule
+    intent: Create or update a queue authorization rule
+    question: How do I add a new access rule to a Service Bus queue?
+  - id: Queues_DeleteAuthorizationRule
+    intent: Delete a queue authorization rule
+    question: How do I remove an access rule from a Service Bus queue?
+  phrasing_ops: 10
   slug: microsoft-azure-integration-services-queues-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Rules API from Microsoft Azure Integration Services — 2 operation(s) for rules.
   name: Microsoft Azure Integration Services Rules API
+  phrasing_intents:
+  - id: Rules_ListBySubscriptions
+    intent: List a topic subscription's rules
+    question: What rules are set up on a Service Bus topic subscription?
+  - id: Rules_Get
+    intent: Get a topic subscription rule
+    question: How do I read the filter and action of one rule on a subscription?
+  - id: Rules_CreateOrUpdate
+    intent: Create or update a topic subscription rule
+    question: How do I add a new filter rule to a Service Bus subscription?
+  - id: Rules_Delete
+    intent: Delete a topic subscription rule
+    question: How do I remove a rule from a Service Bus subscription?
+  phrasing_ops: 4
   slug: microsoft-azure-integration-services-rules-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Subscriptions API from Microsoft Azure Integration Services — 3 operation(s) for subscriptions.
   name: Microsoft Azure Integration Services Subscriptions API
+  phrasing_intents:
+  - id: Namespaces_CheckNameAvailability
+    intent: Check if a Service Bus namespace name is available
+    question: Is a Service Bus namespace name still free to use?
+  - id: Subscriptions_ListByTopic
+    intent: List subscriptions on a Service Bus topic
+    question: Which subscriptions exist on a Service Bus topic?
+  - id: Subscriptions_Get
+    intent: Get a Service Bus topic subscription
+    question: What are the settings of one subscription on a Service Bus topic?
+  - id: Subscriptions_CreateOrUpdate
+    intent: Create or update a Service Bus topic subscription
+    question: How do I create a new subscription on a Service Bus topic?
+  - id: Subscriptions_Delete
+    intent: Delete a Service Bus topic subscription
+    question: How do I remove a subscription from a Service Bus topic?
+  phrasing_ops: 5
   slug: microsoft-azure-integration-services-subscriptions-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SystemTopics API from Microsoft Azure Integration Services — 3 operation(s) for systemtopics.
   name: Microsoft Azure Integration Services System Topics API
+  phrasing_intents:
+  - id: SystemTopics_Get
+    intent: Get a system topic
+    question: What are the properties of an Event Grid system topic?
+  - id: SystemTopics_CreateOrUpdate
+    intent: Create a system topic
+    question: How do I create a new Event Grid system topic?
+  - id: SystemTopics_Delete
+    intent: Delete a system topic
+    question: How do I delete an Event Grid system topic?
+  - id: SystemTopics_Update
+    intent: Update a system topic
+    question: Can I change the tags on an existing system topic?
+  - id: SystemTopics_ListBySubscription
+    intent: List system topics in a subscription
+    question: Which Event Grid system topics exist across my whole subscription?
+  - id: SystemTopics_ListByResourceGroup
+    intent: List system topics in a resource group
+    question: What system topics are in one resource group?
+  phrasing_ops: 6
   slug: microsoft-azure-integration-services-systemtopics-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The TopicSpaces API from Microsoft Azure Integration Services — 2 operation(s) for topicspaces.
   name: Microsoft Azure Integration Services Topic Spaces API
+  phrasing_intents:
+  - id: TopicSpaces_Get
+    intent: Get an Event Grid topic space
+    question: What are the properties of a topic space in my Event Grid namespace?
+  - id: TopicSpaces_CreateOrUpdate
+    intent: Create or update an Event Grid topic space
+    question: How do I create a new topic space for organizing my Event Grid topics?
+  - id: TopicSpaces_Delete
+    intent: Delete an Event Grid topic space
+    question: How do I delete a topic space I no longer use?
+  - id: TopicSpaces_ListByNamespace
+    intent: List topic spaces in an Event Grid namespace
+    question: Which topic spaces exist in my Event Grid namespace?
+  phrasing_ops: 4
   slug: microsoft-azure-integration-services-topicspaces-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The TopicTypes API from Microsoft Azure Integration Services — 3 operation(s) for topictypes.
   name: Microsoft Azure Integration Services Topic Types API
+  phrasing_intents:
+  - id: TopicTypes_List
+    intent: List Event Grid topic types
+    question: Which topic types are registered in Event Grid?
+  - id: TopicTypes_Get
+    intent: Get an Event Grid topic type
+    question: What information is available about a specific topic type?
+  - id: TopicTypes_ListEventTypes
+    intent: List event types for a topic type
+    question: Which event types can a given topic type emit?
+  phrasing_ops: 3
   slug: microsoft-azure-integration-services-topictypes-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The VerifiedPartners API from Microsoft Azure Integration Services — 2 operation(s) for verifiedpartners.
   name: Microsoft Azure Integration Services Verified Partners API
+  phrasing_intents:
+  - id: VerifiedPartners_Get
+    intent: Get a verified partner
+    question: What properties does a verified partner have?
+  - id: VerifiedPartners_List
+    intent: List verified partners
+    question: Which partners are verified for Event Grid?
+  phrasing_ops: 2
   slug: microsoft-azure-integration-services-verifiedpartners-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Event Subscriptions API from Microsoft Azure Integration Services — 37 operation(s) for event subscriptions.
   name: Microsoft Azure Integration Services Event Subscriptions API
+  phrasing_intents:
+  - id: TopicEventSubscriptions_GetDeliveryAttributes
+    intent: Get delivery attributes for a topic event subscription
+    question: Which endpoints and retry settings does a topic event subscription use?
+  - id: DomainEventSubscriptions_GetDeliveryAttributes
+    intent: Get delivery attributes for a domain event subscription
+    question: What delivery settings does a domain event subscription have?
+  - id: NamespaceTopicEventSubscriptions_Get
+    intent: Get a namespace topic event subscription
+    question: How do I read the properties of an event subscription on a namespace topic?
+  - id: NamespaceTopicEventSubscriptions_CreateOrUpdate
+    intent: Create or update a namespace topic event subscription
+    question: How do I create an event subscription on a namespace topic?
+  - id: NamespaceTopicEventSubscriptions_Delete
+    intent: Delete a namespace topic event subscription
+    question: How do I delete an event subscription from a namespace topic?
+  - id: NamespaceTopicEventSubscriptions_Update
+    intent: Update a namespace topic's event subscription
+    question: How do I change the delivery settings of an event subscription on a namespace topic?
+  - id: NamespaceTopicEventSubscriptions_ListByNamespaceTopic
+    intent: List namespace topic event subscriptions
+    question: Which event subscriptions exist on a namespace topic?
+  - id: NamespaceTopicEventSubscriptions_GetDeliveryAttributes
+    intent: Get delivery attributes for a namespace topic subscription
+    question: What delivery settings does a namespace topic subscription use?
+  phrasing_ops: 58
   slug: microsoft-azure-integration-services-event-subscriptions-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Namespaces API from Microsoft Azure Integration Services — 14 operation(s) for namespaces.
   name: Microsoft Azure Integration Services Namespaces API
+  phrasing_intents:
+  - id: Namespaces_Get
+    intent: Get an Event Grid namespace
+    question: What are the settings of an Event Grid namespace I created?
+  - id: Namespaces_CreateOrUpdate
+    intent: Create or update an Event Grid namespace
+    question: How do I create a new Event Grid namespace?
+  - id: Namespaces_Delete
+    intent: Delete an Event Grid namespace
+    question: How do I delete an Event Grid namespace I no longer need?
+  - id: Namespaces_Update
+    intent: Update an Event Grid namespace
+    question: How do I change the tags on an Event Grid namespace?
+  - id: Namespaces_ListBySubscription
+    intent: List Event Grid namespaces in a subscription
+    question: Which Event Grid namespaces exist across my subscription?
+  - id: Namespaces_ListByResourceGroup
+    intent: List Event Grid namespaces in a resource group
+    question: What Event Grid namespaces exist in one resource group?
+  - id: Namespaces_ListSharedAccessKeys
+    intent: List the publish keys of an Event Grid namespace
+    question: Where do I find the two keys used to publish to an Event Grid namespace?
+  - id: Namespaces_RegenerateKey
+    intent: Regenerate an Event Grid namespace key
+    question: How do I rotate the primary or secondary key of an Event Grid namespace?
+  phrasing_ops: 21
   slug: microsoft-azure-integration-services-namespaces-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Operations API from Microsoft Azure Integration Services — 2 operation(s) for operations.
   name: Microsoft Azure Integration Services Operations API
+  phrasing_intents:
+  - id: Operations_List
+    intent: List Event Grid provider operations
+    question: Which operations does the Microsoft.EventGrid resource provider support?
+  - id: Operations_List
+    intent: List Service Bus provider operations
+    question: Which operations does the Microsoft.ServiceBus resource provider support?
+  phrasing_ops: 2
   slug: microsoft-azure-integration-services-operations-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Partner Configurations API from Microsoft Azure Integration Services — 5 operation(s) for partner configurations.
   name: Microsoft Azure Integration Services Partner Configurations API
+  phrasing_intents:
+  - id: PartnerConfigurations_Get
+    intent: Get the partner configuration
+    question: What partner configuration is set up for my Event Grid namespace?
+  - id: PartnerConfigurations_CreateOrUpdate
+    intent: Create or update the partner configuration
+    question: How do I set up a partner configuration for my Event Grid namespace?
+  - id: PartnerConfigurations_Delete
+    intent: Delete the partner configuration
+    question: How do I remove the partner configuration from my Event Grid namespace?
+  - id: PartnerConfigurations_Update
+    intent: Update the partner configuration
+    question: Can I change the partner configuration tags without recreating it?
+  - id: PartnerConfigurations_ListByResourceGroup
+    intent: List partner configurations in a resource group
+    question: Which partner configurations exist in my resource group?
+  - id: PartnerConfigurations_ListBySubscription
+    intent: List partner configurations in a subscription
+    question: What partner configurations are set up across my whole subscription?
+  - id: PartnerConfigurations_AuthorizePartner
+    intent: Authorize a partner for Event Grid
+    question: How do I let a partner publish events to my Event Grid namespace?
+  - id: PartnerConfigurations_UnauthorizePartner
+    intent: Unauthorize a partner for Event Grid
+    question: How do I stop a partner from publishing events to my namespace?
+  phrasing_ops: 8
   slug: microsoft-azure-integration-services-partner-configurations-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Private Endpoint Connections API from Microsoft Azure Integration Services — 4 operation(s) for private endpoint connections.
   name: Microsoft Azure Integration Services Private Endpoint Connections API
+  phrasing_intents:
+  - id: PrivateEndpointConnections_Get
+    intent: Get an Event Grid private endpoint connection
+    question: How do I check the approval state of a private endpoint connection on an Event Grid topic?
+  - id: PrivateEndpointConnections_Update
+    intent: Update an Event Grid private endpoint connection
+    question: How do I approve or reject a private endpoint connection on an Event Grid topic?
+  - id: PrivateEndpointConnections_Delete
+    intent: Delete an Event Grid private endpoint connection
+    question: How do I remove a private endpoint connection from an Event Grid topic?
+  - id: PrivateEndpointConnections_ListByResource
+    intent: List private endpoint connections on an Event Grid resource
+    question: Which private endpoint connections are attached to my Event Grid topic?
+  - id: PrivateEndpointConnections_List
+    intent: List private endpoint connections on a Service Bus namespace
+    question: What private endpoint connections exist on my Service Bus namespace?
+  - id: PrivateEndpointConnections_Get
+    intent: Get a Service Bus private endpoint connection
+    question: How do I check the approval state of a private endpoint connection on a Service Bus namespace?
+  - id: PrivateEndpointConnections_CreateOrUpdate
+    intent: Create or update a Service Bus private endpoint connection
+    question: How do I approve a private endpoint connection on a Service Bus namespace?
+  - id: PrivateEndpointConnections_Delete
+    intent: Delete a Service Bus private endpoint connection
+    question: How do I remove a private endpoint connection from a Service Bus namespace?
+  phrasing_ops: 8
   slug: microsoft-azure-integration-services-private-endpoint-connections-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
@@ -793,13 +1318,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 65.73
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
@@ -807,7 +1332,7 @@ score:
     developer_ergonomics: 90.1
     discoverability: 75.0
     operational_transparency: 83.3
-  previous_composite: 66.0
+  previous_composite: 65.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -824,8 +1349,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -844,10 +1369,13 @@ skill_count: 3
 skills:
 - name: provision-service-bus-queue
   slug: microsoft-azure-integration-services-provision-service-bus-queue
+  url: https://artifacts.apis.io/microsoft-azure-integration-services/skills/microsoft-azure-integration-services-provision-service-bus-queue.md
 - name: run-logic-app-trigger
   slug: microsoft-azure-integration-services-run-logic-app-trigger
+  url: https://artifacts.apis.io/microsoft-azure-integration-services/skills/microsoft-azure-integration-services-run-logic-app-trigger.md
 - name: subscribe-event-grid-topic
   slug: microsoft-azure-integration-services-subscribe-event-grid-topic
+  url: https://artifacts.apis.io/microsoft-azure-integration-services/skills/microsoft-azure-integration-services-subscribe-event-grid-topic.md
 slug: microsoft-azure-integration-services
 tags:
 - API Management

@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 47.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: Official Model Context Protocol server distributed as the npm package webcrawler-mcp (npx -y webcrawler-mcp) and run locally over stdio - or self-hosted over streamable HTTP with USE_HTTP=true - by th
@@ -513,8 +515,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -533,10 +535,13 @@ skill_count: 3
 skills:
 - name: Monitor a website for changes with Feeds
   slug: webcrawlerapi-com-monitor-website-with-feeds
+  url: https://artifacts.apis.io/webcrawlerapi-com/skills/webcrawlerapi-com-monitor-website-with-feeds.md
 - name: Run the WebCrawlerAPI crawling agent
   slug: webcrawlerapi-com-run-crawling-agent
+  url: https://artifacts.apis.io/webcrawlerapi-com/skills/webcrawlerapi-com-run-crawling-agent.md
 - name: webcrawlerapi
   slug: webcrawlerapi-com-webcrawlerapi
+  url: https://artifacts.apis.io/webcrawlerapi-com/skills/webcrawlerapi-com-webcrawlerapi.md
 slug: webcrawlerapi-com
 tags:
 - Web Scraping

@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 8.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The Ematic Solutions Core API is a RESTful, JSON-only web service (labelled "beta" by Ematic) that lets an e-commerce site record product events — browse, cart, checkout and conversion — plus batch ev
@@ -248,8 +250,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -269,8 +271,10 @@ skill_count: 2
 skills:
 - name: ematic-solutions-esp-list-subscriptions
   slug: ematic-solutions-esp-list-subscriptions
+  url: https://artifacts.apis.io/ematic-solutions/skills/ematic-solutions-esp-list-subscriptions.md
 - name: ematic-solutions-retry-iq-event-logging
   slug: ematic-solutions-retry-iq-event-logging
+  url: https://artifacts.apis.io/ematic-solutions/skills/ematic-solutions-retry-iq-event-logging.md
 slug: ematic-solutions
 tags:
 - Company

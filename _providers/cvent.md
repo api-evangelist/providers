@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 49.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 196
   human_in_the_loop: 0
@@ -1670,7 +1672,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.8
+  delta: 0.0
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
@@ -1683,7 +1685,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 72.8
+  previous_composite: 70.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1700,8 +1702,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 44.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1728,16 +1730,22 @@ skill_count: 6
 skills:
 - name: cvent-authenticate-and-check-quota
   slug: cvent-authenticate-and-check-quota
+  url: https://artifacts.apis.io/cvent/skills/cvent-authenticate-and-check-quota.md
 - name: cvent-build-event-agenda
   slug: cvent-build-event-agenda
+  url: https://artifacts.apis.io/cvent/skills/cvent-build-event-agenda.md
 - name: cvent-bulk-load-data
   slug: cvent-bulk-load-data
+  url: https://artifacts.apis.io/cvent/skills/cvent-bulk-load-data.md
 - name: cvent-manage-event-registration
   slug: cvent-manage-event-registration
+  url: https://artifacts.apis.io/cvent/skills/cvent-manage-event-registration.md
 - name: cvent-provision-users-scim
   slug: cvent-provision-users-scim
+  url: https://artifacts.apis.io/cvent/skills/cvent-provision-users-scim.md
 - name: cvent-sync-contacts
   slug: cvent-sync-contacts
+  url: https://artifacts.apis.io/cvent/skills/cvent-sync-contacts.md
 slug: cvent
 tags:
 - Attendee Hub

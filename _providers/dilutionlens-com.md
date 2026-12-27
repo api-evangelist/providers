@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -306,7 +308,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
@@ -320,7 +322,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.4
+  previous_composite: 53.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -337,8 +339,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 24.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -357,8 +359,10 @@ skill_count: 2
 skills:
 - name: dilutionlens-assess-dilution-risk
   slug: dilutionlens-com-assess-dilution-risk
+  url: https://artifacts.apis.io/dilutionlens-com/skills/dilutionlens-com-assess-dilution-risk.md
 - name: dilutionlens-screen-and-drill-down
   slug: dilutionlens-com-screen-and-drill-down
+  url: https://artifacts.apis.io/dilutionlens-com/skills/dilutionlens-com-screen-and-drill-down.md
 slug: dilutionlens-com
 tags:
 - Company

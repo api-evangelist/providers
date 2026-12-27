@@ -21,7 +21,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    cli: na
+    cli: false
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -41,16 +41,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.2
-  scored_at: '2026-12-20'
+  score: 51.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 242
   human_in_the_loop: 8
@@ -1677,13 +1679,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 68.22
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 46
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
@@ -1698,7 +1700,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 68.8
+  previous_composite: 68.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1715,8 +1717,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 44.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1743,12 +1745,16 @@ skill_count: 4
 skills:
 - name: zoom-phone-call-history-migration
   slug: zoom-phone-call-history-migration
+  url: https://artifacts.apis.io/zoom-phone/skills/zoom-phone-call-history-migration.md
 - name: phone
   slug: zoom-phone-official-phone-skill
+  url: https://artifacts.apis.io/zoom-phone/skills/zoom-phone-official-phone-skill.md
 - name: zoom-webhooks
   slug: zoom-phone-official-webhooks-skill
+  url: https://artifacts.apis.io/zoom-phone/skills/zoom-phone-official-webhooks-skill.md
 - name: zoom-phone-provision-phone-user
   slug: zoom-phone-provision-phone-user
+  url: https://artifacts.apis.io/zoom-phone/skills/zoom-phone-provision-phone-user.md
 slug: zoom-phone
 tags:
 - Telecommunications

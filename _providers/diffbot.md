@@ -39,22 +39,24 @@ agent_readiness:
     mcp_server: documented
     mcp_tool_quality: na
     model_metadata: na
-    onboarding_descriptor: false
+    onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.2
-  scored_at: '2026-12-20'
+  score: 47.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -120,6 +122,7 @@ apis:
   slug: diffbot-account-api
 - baseURL: https://api.diffbot.com/v3
   baseurl_source: declared
+  conformant_ops: 1
   description: The Analyze API from Diffbot — 1 operation(s) for analyze.
   name: Diffbot Analyze API
   phrasing_intents:
@@ -130,6 +133,7 @@ apis:
   slug: diffbot-analyze-api
 - baseURL: https://api.diffbot.com/v3
   baseurl_source: declared
+  conformant_ops: 1
   description: The Article API from Diffbot — 1 operation(s) for article.
   name: Diffbot Article API
   phrasing_intents:
@@ -156,6 +160,7 @@ apis:
   slug: diffbot-bulk-api
 - baseURL: https://kg.diffbot.com
   baseurl_source: contract
+  conformant_ops: 0
   description: Enhance multiple records asynchronously
   name: Diffbot Bulk Enhance API
   phrasing_intents:
@@ -197,6 +202,7 @@ apis:
   slug: diffbot-combine-api
 - baseURL: https://api.diffbot.com/v3
   baseurl_source: declared
+  conformant_ops: 0
   description: The Custom API from Diffbot — 2 operation(s) for custom.
   name: Diffbot Custom API
   phrasing_intents:
@@ -216,6 +222,7 @@ apis:
   slug: diffbot-custom-api
 - baseURL: https://api.diffbot.com/v3
   baseurl_source: declared
+  conformant_ops: 1
   description: The Discussion API from Diffbot — 1 operation(s) for discussion.
   name: Diffbot Discussion API
   phrasing_intents:
@@ -226,6 +233,7 @@ apis:
   slug: diffbot-discussion-api
 - baseURL: https://kg.diffbot.com
   baseurl_source: contract
+  conformant_ops: 0
   description: DQL Search
   name: Diffbot DQL Search API
   phrasing_intents:
@@ -245,6 +253,7 @@ apis:
   slug: diffbot-dql-search-api
 - baseURL: https://kg.diffbot.com
   baseurl_source: contract
+  conformant_ops: 0
   description: Enhance single records synchronously
   name: Diffbot Enhance API
   phrasing_intents:
@@ -261,6 +270,7 @@ apis:
   slug: diffbot-enhance-api
 - baseURL: https://api.diffbot.com/v3
   baseurl_source: declared
+  conformant_ops: 1
   description: The Event API from Diffbot — 1 operation(s) for event.
   name: Diffbot Event API
   phrasing_intents:
@@ -271,6 +281,7 @@ apis:
   slug: diffbot-event-api
 - baseURL: https://api.diffbot.com/v3
   baseurl_source: declared
+  conformant_ops: 0
   description: The Image API from Diffbot — 1 operation(s) for image.
   name: Diffbot Image API
   phrasing_intents:
@@ -291,6 +302,7 @@ apis:
   slug: diffbot-job-api
 - baseURL: https://api.diffbot.com/v3
   baseurl_source: declared
+  conformant_ops: 1
   description: The List API from Diffbot — 1 operation(s) for list.
   name: Diffbot List API
   phrasing_intents:
@@ -301,6 +313,7 @@ apis:
   slug: diffbot-list-api
 - baseURL: https://api.diffbot.com/v3
   baseurl_source: declared
+  conformant_ops: 1
   description: The Product API from Diffbot — 1 operation(s) for product.
   name: Diffbot Product API
   phrasing_intents:
@@ -311,6 +324,7 @@ apis:
   slug: diffbot-product-api
 - baseURL: https://api.diffbot.com/v3
   baseurl_source: declared
+  conformant_ops: 1
   description: The Video API from Diffbot — 1 operation(s) for video.
   name: Diffbot Video API
   phrasing_intents:
@@ -321,6 +335,7 @@ apis:
   slug: diffbot-video-api
 - baseURL: https://llm.diffbot.com/api/v1/web_search
   baseurl_source: contract
+  conformant_ops: 1
   description: The Web Search API from Diffbot — 1 operation(s) for web search.
   name: Diffbot Web Search API
   phrasing_intents:
@@ -332,7 +347,7 @@ apis:
     question: Can I send a web search query with operators like date filters in a request body?
   phrasing_ops: 2
   slug: diffbot-web-search-api
-artifact_total: 47
+artifact_total: 49
 asyncapis:
 - description: ''
   name: Diffbot Webhooks
@@ -354,6 +369,35 @@ collections:
   name: Diffbot API
   slug: open-diffbot
 common:
+- group: start
+  href: https://artifacts.apis.io/diffbot/well-known/diffbot-api-onboarding.json
+  title: API Onboarding Descriptor (derived from a recorded agent onboarding, 2026-12-21)
+  type: APIOnboarding
+  url: well-known/diffbot-api-onboarding.json
+- group: auth
+  title: Operation Certification (live-call conformance, 8 operations, 2026-12-21)
+  type: Certification
+  url: https://artifacts.apis.io/diffbot/certification/status.yml
+- group: design
+  href: https://artifacts.apis.io/diffbot/well-known/diffbot-mcp-oauth-protected-resource.json
+  title: MCP OAuth Protected Resource Metadata (snapshot 2026-12-21)
+  type: OAuthProtectedResourceMetadata
+  url: well-known/diffbot-mcp-oauth-protected-resource.json
+- group: design
+  href: https://artifacts.apis.io/diffbot/well-known/diffbot-oauth-authorization-server.json
+  title: OAuth Authorization Server Metadata (snapshot 2026-12-21)
+  type: OAuthAuthorizationServerMetadata
+  url: well-known/diffbot-oauth-authorization-server.json
+- group: design
+  href: https://artifacts.apis.io/diffbot/json-ld/diffbot-agent-onboarding-howto.jsonld
+  title: 'HowTo: search the web with Diffbot as an AI agent'
+  type: JSONLD
+  url: json-ld/diffbot-agent-onboarding-howto.jsonld
+- group: design
+  href: https://artifacts.apis.io/diffbot/json-ld/diffbot-agent-onboarding-faq.jsonld
+  title: 'FAQ: agent onboarding with Diffbot'
+  type: JSONLD
+  url: json-ld/diffbot-agent-onboarding-faq.jsonld
 - group: other
   href: https://artifacts.apis.io/diffbot/capabilities/diffbot-capability-edges.yml
   title: Diffbot Business Capability Map
@@ -665,6 +709,15 @@ finops:
   slug: diffbot-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/diffbot.png
+jsonld:
+- class_count: 0
+  name: Diffbot Agent Onboarding Faq Context
+  property_count: 0
+  slug: diffbot-agent-onboarding-faq
+- class_count: 0
+  name: Diffbot Agent Onboarding Howto Context
+  property_count: 0
+  slug: diffbot-agent-onboarding-howto
 layout: provider
 mcp_servers:
 - description: 'Diffbot''s first-party MCP server. Exposes the Extract, Web Search, Knowledge Graph (Enhance / DQL), Crawl and Natural Language surfaces as seven agent tools. Diffbot operates a hosted remote endpoint '
@@ -677,10 +730,10 @@ network: true
 overview: 'Diffbot publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Extract API, Crawl API, Natural Language API, and 19 more. Tagged areas include Extraction, Harvesting, Web Scraping, Web, and Knowledge Graph.
 
 
-  The Diffbot catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Diffbot catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 1 Spectral governance ruleset.
 
 
-  Diffbot''s developer surface includes changelog, CLI, sandbox, developer console, API reference, getting-started guide, authentication, and 59 more developer resources.'
+  Diffbot''s developer surface includes changelog, CLI, sandbox, developer console, API reference, getting-started guide, authentication, and 65 more developer resources.'
 plans:
 - name: Diffbot Plans Pricing
   plan_count: 4
@@ -708,7 +761,7 @@ rules:
   slug: diffbot-rules
 score:
   band: exemplar
-  composite: 76.7
+  composite: 77.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -723,21 +776,21 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 73.99
+    base: 74.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.65
+    uncapped: 77.48
   coverage:
-    artifact_dirs: 42
-    catalog_earned: 71.5
+    artifact_dirs: 43
+    catalog_earned: 76.5
     catalog_earned_first_party: 24.0
-    catalog_gap: 43.5
+    catalog_gap: 38.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.8
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 61.8
+    contract_quality: 65.1
     developer_ergonomics: 90.7
     discoverability: 81.7
     operational_transparency: 81.0
@@ -752,7 +805,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 76.4
+  previous_composite: 76.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -769,8 +822,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -789,24 +842,34 @@ skill_count: 10
 skills:
 - name: diffbot-crawl
   slug: diffbot-crawl
+  url: https://artifacts.apis.io/diffbot/skills/diffbot-crawl.md
 - name: diffbot-deals
   slug: diffbot-deals
+  url: https://artifacts.apis.io/diffbot/skills/diffbot-deals.md
 - name: diffbot-dql
   slug: diffbot-dql
+  url: https://artifacts.apis.io/diffbot/skills/diffbot-dql.md
 - name: diffbot-entities
   slug: diffbot-entities
+  url: https://artifacts.apis.io/diffbot/skills/diffbot-entities.md
 - name: diffbot-extract
   slug: diffbot-extract
+  url: https://artifacts.apis.io/diffbot/skills/diffbot-extract.md
 - name: diffbot-news
   slug: diffbot-news
+  url: https://artifacts.apis.io/diffbot/skills/diffbot-news.md
 - name: diffbot-organizations
   slug: diffbot-organizations
+  url: https://artifacts.apis.io/diffbot/skills/diffbot-organizations.md
 - name: diffbot-people
   slug: diffbot-people
+  url: https://artifacts.apis.io/diffbot/skills/diffbot-people.md
 - name: diffbot-places
   slug: diffbot-places
+  url: https://artifacts.apis.io/diffbot/skills/diffbot-places.md
 - name: diffbot-web-search
   slug: diffbot-web-search
+  url: https://artifacts.apis.io/diffbot/skills/diffbot-web-search.md
 slug: diffbot
 tags:
 - Extraction

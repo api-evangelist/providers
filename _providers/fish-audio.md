@@ -1,6 +1,9 @@
 ---
 access_model:
   confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
   label: Free · Self-serve signup
   onboarding: self-serve
   pricing: free
@@ -40,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 57.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -155,7 +160,17 @@ apis:
   description: The Open API API from Fish Audio — 2 operation(s) for open api.
   name: Fish Audio Open API
   slug: fish-audio-open-api-api
-artifact_total: 101
+- baseURL: https://api.fish.audio
+  baseurl_source: declared
+  description: The ASR API from Fish Audio, for asr.
+  name: Fish Audio ASR API
+  slug: fish-audio-asr-api
+- baseURL: https://api.fish.audio
+  baseurl_source: declared
+  description: The TTS API from Fish Audio, for tts.
+  name: Fish Audio TTS API
+  slug: fish-audio-tts-api
+artifact_total: 103
 asyncapis:
 - description: ''
   name: Fish Audio Webhooks
@@ -597,7 +612,7 @@ modified: '2026-10-06'
 name: Fish Audio
 nav: Providers
 network: true
-overview: 'Fish Audio publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Model API, Wallet API, Agent Sessions API, and 16 more. Tagged areas include Voice, Text-to-Speech, Speech-to-Text, Voice Cloning, and Audio.
+overview: 'Fish Audio publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Model API, Wallet API, Agent Sessions API, and 18 more. Tagged areas include Voice, Text-to-Speech, Speech-to-Text, Voice Cloning, and Audio.
 
 
   The Fish Audio catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -653,7 +668,7 @@ score:
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
@@ -667,7 +682,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.2
+  previous_composite: 54.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -684,8 +699,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 17.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -704,10 +719,13 @@ skill_count: 3
 skills:
 - name: fish-audio-agent-session-lifecycle
   slug: fish-audio-agent-session-lifecycle
+  url: https://artifacts.apis.io/fish-audio/skills/fish-audio-agent-session-lifecycle.md
 - name: fish-audio-create-and-retrieve-tool
   slug: fish-audio-create-and-retrieve-tool
+  url: https://artifacts.apis.io/fish-audio/skills/fish-audio-create-and-retrieve-tool.md
 - name: fish-audio-create-configure-publish-agent
   slug: fish-audio-create-configure-publish-agent
+  url: https://artifacts.apis.io/fish-audio/skills/fish-audio-create-configure-publish-agent.md
 slug: fish-audio
 tags:
 - Voice

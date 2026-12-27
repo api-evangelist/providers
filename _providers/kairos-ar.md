@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -66,16 +68,61 @@ apis:
   baseurl_source: declared
   description: Analyze emotion, demographics and attention in images and video.
   name: Kairos AR Emotion Analysis API
+  phrasing_intents:
+  - id: createMedia
+    intent: Upload media for emotion and demographics analysis
+    question: How do I analyze the emotions and demographics of a crowd in a video?
+  - id: getMedia
+    intent: Get emotion and demographics results for media
+    question: What emotions and demographics did the analysis return for my media?
+  - id: deleteMedia
+    intent: Delete media analysis results
+    question: Can I delete the emotion results for a video I uploaded?
+  - id: getAnalytics
+    intent: Get overall impressions from media
+    question: What were the overall impressions from a piece of media?
+  phrasing_ops: 4
   slug: kairos-ar-emotion-analysis-api
 - baseURL: https://api.kairos.com
   baseurl_source: declared
   description: Detect, enroll, verify and recognize faces in photos against galleries.
   name: Kairos AR Face Recognition API
+  phrasing_intents:
+  - id: enroll
+    intent: Enroll a face into a gallery
+    question: How do I add a person's face to a gallery for later matching?
+  - id: verify
+    intent: Verify a face against an enrolled subject
+    question: How do I confirm someone is who they claim to be using a photo?
+  - id: recognize
+    intent: Recognize faces against a gallery
+    question: How do I find which enrolled subjects are in a photo?
+  - id: detect
+    intent: Detect faces and facial features
+    question: How do I get age, gender and glasses attributes for faces in a photo?
+  phrasing_ops: 4
   slug: kairos-ar-face-recognition-api
 - baseURL: https://api.kairos.com
   baseurl_source: declared
   description: Manage galleries and the subjects/face templates enrolled in them.
   name: Kairos AR Galleries API
+  phrasing_intents:
+  - id: listGalleries
+    intent: List my face recognition galleries
+    question: What face recognition galleries have I created?
+  - id: viewGallery
+    intent: List the subjects in a gallery
+    question: Which people have I enrolled in a particular gallery?
+  - id: viewSubject
+    intent: List face templates for a subject
+    question: When were the face templates for a subject enrolled?
+  - id: removeGallery
+    intent: Delete a face recognition gallery
+    question: Can I delete a gallery and all of its subjects?
+  - id: removeSubject
+    intent: Remove a subject or face template from a gallery
+    question: Can I remove just one face template of a subject?
+  phrasing_ops: 5
   slug: kairos-ar-galleries-api
 artifact_total: 17
 collections:
@@ -300,7 +347,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
@@ -315,7 +362,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 48.2
+  previous_composite: 48.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -332,8 +379,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 17.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -352,12 +399,16 @@ skill_count: 4
 skills:
 - name: Detect faces and facial attributes in a photo
   slug: kairos-ar-detect-faces
+  url: https://artifacts.apis.io/kairos-ar/skills/kairos-ar-detect-faces.md
 - name: Analyze emotion and attention in media
   slug: kairos-ar-emotion-analysis
+  url: https://artifacts.apis.io/kairos-ar/skills/kairos-ar-emotion-analysis.md
 - name: Enroll faces and recognize them against a gallery
   slug: kairos-ar-enroll-and-recognize
+  url: https://artifacts.apis.io/kairos-ar/skills/kairos-ar-enroll-and-recognize.md
 - name: Verify a photo against a known subject
   slug: kairos-ar-verify-identity
+  url: https://artifacts.apis.io/kairos-ar/skills/kairos-ar-verify-identity.md
 slug: kairos-ar
 tags:
 - Company

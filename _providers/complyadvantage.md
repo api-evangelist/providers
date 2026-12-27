@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 47.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 93
   human_in_the_loop: 1
@@ -985,7 +987,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 78.7
     contract_governance: 31.8
@@ -998,7 +1000,7 @@ score:
     countries:
     - united-kingdom
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 67.1
+  previous_composite: 67.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1015,8 +1017,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1035,14 +1037,19 @@ skill_count: 5
 skills:
 - name: complyadvantage-monitor-and-rescreen-customers
   slug: complyadvantage-monitor-and-rescreen-customers
+  url: https://artifacts.apis.io/complyadvantage/skills/complyadvantage-monitor-and-rescreen-customers.md
 - name: complyadvantage-onboard-and-screen-a-customer
   slug: complyadvantage-onboard-and-screen-a-customer
+  url: https://artifacts.apis.io/complyadvantage/skills/complyadvantage-onboard-and-screen-a-customer.md
 - name: complyadvantage-receive-and-verify-webhooks
   slug: complyadvantage-receive-and-verify-webhooks
+  url: https://artifacts.apis.io/complyadvantage/skills/complyadvantage-receive-and-verify-webhooks.md
 - name: complyadvantage-screen-and-review-a-transaction
   slug: complyadvantage-screen-and-review-a-transaction
+  url: https://artifacts.apis.io/complyadvantage/skills/complyadvantage-screen-and-review-a-transaction.md
 - name: complyadvantage-triage-a-screening-case
   slug: complyadvantage-triage-a-screening-case
+  url: https://artifacts.apis.io/complyadvantage/skills/complyadvantage-triage-a-screening-case.md
 slug: complyadvantage
 tags:
 - AML

@@ -24,7 +24,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     cli: full
-    consent_identity: signal
+    consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: true
@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 91.0
-  scored_at: '2026-12-20'
+  score: 92.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 75
   human_in_the_loop: 2
@@ -1206,8 +1208,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 78.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1234,10 +1236,13 @@ skill_count: 3
 skills:
 - name: wayza-com-activity-log
   slug: wayza-com-activity-log
+  url: https://artifacts.apis.io/wayza-com/skills/wayza-com-activity-log.md
 - name: wayza-com-create-and-retrieve-person
   slug: wayza-com-create-and-retrieve-person
+  url: https://artifacts.apis.io/wayza-com/skills/wayza-com-create-and-retrieve-person.md
 - name: wayza-com-emit-and-list-events
   slug: wayza-com-emit-and-list-events
+  url: https://artifacts.apis.io/wayza-com/skills/wayza-com-emit-and-list-events.md
 slug: wayza-com
 tags:
 - Company

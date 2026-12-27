@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 65.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 88
   human_in_the_loop: 1
@@ -769,7 +771,7 @@ score:
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 35.6
@@ -777,7 +779,7 @@ score:
     developer_ergonomics: 45.9
     discoverability: 86.7
     operational_transparency: 26.2
-  previous_composite: 57.5
+  previous_composite: 58.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -798,8 +800,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 31.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -822,14 +824,19 @@ skill_count: 5
 skills:
 - name: crossmint-agent-checkout-buyer-profiles
   slug: crossmint-agent-checkout-buyer-profiles
+  url: https://artifacts.apis.io/crossmint/skills/crossmint-agent-checkout-buyer-profiles.md
 - name: crossmint-create-and-configure-payment-method
   slug: crossmint-create-and-configure-payment-method
+  url: https://artifacts.apis.io/crossmint/skills/crossmint-create-and-configure-payment-method.md
 - name: crossmint-create-and-pay-order
   slug: crossmint-create-and-pay-order
+  url: https://artifacts.apis.io/crossmint/skills/crossmint-create-and-pay-order.md
 - name: crossmint-create-wallet-and-get-balance
   slug: crossmint-create-wallet-and-get-balance
+  url: https://artifacts.apis.io/crossmint/skills/crossmint-create-wallet-and-get-balance.md
 - name: crossmint-order-intent-create-and-retrieve
   slug: crossmint-order-intent-create-and-retrieve
+  url: https://artifacts.apis.io/crossmint/skills/crossmint-order-intent-create-and-retrieve.md
 slug: crossmint
 tags:
 - Web3

@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 55
   human_in_the_loop: 0
@@ -62,21 +64,56 @@ apis:
   baseurl_source: declared
   description: The Kling Video API from Higgsfield — 3 operation(s) for kling video.
   name: Higgsfield Kling Video API
+  phrasing_intents:
+  - id: post_kling_video_v2_5_turbo_pro_image_to_video
+    intent: Generate a video from an image with the pro model
+    question: Can the pro image-to-video model animate a still image into a video?
+  - id: post_kling_video_v2_5_turbo_pro_text_to_video
+    intent: Generate a video from text with the pro model
+    question: Can the pro model turn a text prompt into a video?
+  - id: post_kling_video_v2_5_turbo_standard_image_to_video
+    intent: Generate a video from an image with the standard model
+    question: Can the standard model animate a still image into a video?
+  phrasing_ops: 3
   slug: higgsfield-kling-video-api
 - baseURL: https://platform.higgsfield.ai
   baseurl_source: declared
   description: The Minimax API from Higgsfield — 2 operation(s) for minimax.
   name: Higgsfield Minimax API
+  phrasing_intents:
+  - id: post_minimax_hailuo_2_3_standard_image_to_video
+    intent: Generate a video from an image
+    question: Can I turn a still image into a short video with Hailuo 2.3?
+  - id: post_minimax_hailuo_2_3_standard_text_to_video
+    intent: Generate a video from text with Hailuo-2.3
+    question: Can I make a short video from a prompt with Hailuo-2.3?
+  phrasing_ops: 2
   slug: higgsfield-minimax-api
 - baseURL: https://platform.higgsfield.ai
   baseurl_source: declared
   description: The Requests API from Higgsfield — 2 operation(s) for requests.
   name: Higgsfield Requests API
+  phrasing_intents:
+  - id: get_request_status
+    intent: Check a generation request's status
+    question: Has my generation request finished yet?
+  - id: cancel_request
+    intent: Cancel a queued generation request
+    question: How do I stop a generation request that hasn't started?
+  - id: delete_request
+    intent: Delete a finished request's data
+    question: Can I permanently remove the input and output files of a finished request?
+  phrasing_ops: 3
   slug: higgsfield-requests-api
 - baseURL: https://platform.higgsfield.ai
   baseurl_source: declared
   description: The Soul API from Higgsfield — 1 operation(s) for soul.
   name: Higgsfield Soul API
+  phrasing_intents:
+  - id: post_higgsfield_ai_soul_standard
+    intent: Generate images with the standard soul model
+    question: How do I generate images with the standard Higgsfield AI Soul model?
+  phrasing_ops: 1
   slug: higgsfield-soul-api
 artifact_total: 18
 asyncapis:
@@ -404,7 +441,7 @@ score:
     catalog_gap: 46.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 57.4
     contract_governance: 22.0
@@ -412,7 +449,7 @@ score:
     developer_ergonomics: 80.8
     discoverability: 73.2
     operational_transparency: 61.9
-  previous_composite: 65.3
+  previous_composite: 65.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -429,8 +466,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 33.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -453,8 +490,10 @@ skill_count: 2
 skills:
 - name: generate-an-image-from-a-text-prompt
   slug: higgsfield-generate-image
+  url: https://artifacts.apis.io/higgsfield/skills/higgsfield-generate-image.md
 - name: generate-a-video-and-receive-it-via-webhook
   slug: higgsfield-generate-video
+  url: https://artifacts.apis.io/higgsfield/skills/higgsfield-generate-video.md
 slug: higgsfield
 tags:
 - Company

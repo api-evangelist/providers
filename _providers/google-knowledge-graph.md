@@ -15,7 +15,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
@@ -39,16 +39,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-12-20'
+  score: 35.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -56,14 +58,19 @@ agentic_access:
   operation_count: 1
   slug: google-knowledge-graph-agentic-access
   summary_line: 1 operation
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://kgsearch.googleapis.com
   baseurl_source: declared
   description: The Knowledge Graph Entities API from Google Knowledge Graph Search — 1 operation(s) for knowledge graph entities.
   name: Google Knowledge Graph Search Knowledge Graph Entities API
   slug: google-knowledge-graph-entities-api
-artifact_total: 18
+- baseURL: https://kgsearch.googleapis.com/v1
+  baseurl_source: declared
+  description: The Entities:search API from Google Knowledge Graph Search, for entities:search.
+  name: Google Knowledge Graph Search Entities:search API
+  slug: google-knowledge-graph-entities-search-api
+artifact_total: 20
 collections:
 - collection_type: postman
   name: Google Knowledge Graph Search Entities:search API
@@ -75,10 +82,20 @@ collections:
   name: Google Knowledge Graph Search API
   slug: open-openapi
 common:
+- group: agent
+  href: https://artifacts.apis.io/google-knowledge-graph/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://support.google.com/
+  title: ''
+  type: Support
+  url: https://support.google.com/?utm_source=about&utm_medium=referral&utm_campaign=footer-link
 - group: other
   href: https://artifacts.apis.io/google-knowledge-graph/capabilities/google-knowledge-graph-capability-edges.yml
   title: Google Knowledge Graph Search Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/google-knowledge-graph-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/google-knowledge-graph/rules/google-knowledge-graph-spectral-rules.yml
@@ -152,7 +169,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/google-knowledge-graph/hosts/google-knowledge-graph-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/google-knowledge-graph-hosts.yml
 - group: build
   href: https://artifacts.apis.io/google-knowledge-graph/packages/google-knowledge-graph-packages.yml
@@ -184,7 +201,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.google.com/
+  url: https://developers.google.com/knowledge-graph
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -262,8 +279,16 @@ common:
   title: ''
   type: DataLicense
   url: data-license/google-knowledge-graph-data-license.yml
+coverage:
+  checked: '2026-12-23'
+  detail: Documentation is HTML without a machine‑readable OpenAPI or other contract.
+  evidence:
+  - status: 200
+    url: https://developers.google.com/knowledge-graph/reference/rest/v1
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-03-13'
-description: The Google Knowledge Graph Search API allows developers to search for entities (people, places, things) in the Google Knowledge Graph and retrieve structured data about them in JSON-LD format conforming to schema.org standards. Results include names, descriptions, images, and detailed descriptions with relevance scoring.
+description: The Google Knowledge Graph Search API enables developers to query Google’s Knowledge Graph for entities such as people, places, organizations, and things. It returns structured JSON‑LD data that follows schema.org vocabularies, including entity names, descriptions, images, and relevance scores. The service supports rich metadata, multilingual results, and integrates with Google Cloud’s authentication mechanisms, allowing applications to enrich content, improve search relevance, and power knowledge‑driven features across web and mobile platforms.
 finops:
 - has_sources: false
   method: generated
@@ -294,13 +319,13 @@ modified: '2026-05-19'
 name: Google Knowledge Graph Search
 nav: Providers
 network: true
-overview: 'Google Knowledge Graph Search is listed with 1 API on the [APIs.io](https://apis.io/) network: Knowledge Graph Entities API. Tagged areas include Entities, Google, Knowledge Graph, Linked Data, and Schema.org.
+overview: 'Google Knowledge Graph Search is listed with 2 APIs on the [APIs.io](https://apis.io/) network: Knowledge Graph Entities API and Entities:search API. Tagged areas include Entities, Google, Knowledge Graph, Linked Data, and Schema.org.
 
 
   The Google Knowledge Graph Search catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Google Knowledge Graph Search''s developer surface includes sandbox, authentication, developer portal, getting-started guide, documentation, and 35 more developer resources.'
+  Google Knowledge Graph Search''s developer surface includes support, sandbox, authentication, developer portal, getting-started guide, documentation, and 36 more developer resources.'
 plans:
 - name: Google Knowledge Graph Search Plans Pricing
   plan_count: 0
@@ -323,13 +348,13 @@ rules:
     warn: 3
   slug: google-knowledge-graph-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 94
+  effective_rule_count: 87
   extends:
   - spectral:oas
   name: Google Knowledge Graph Search API Rules
-  rule_count: 53
+  rule_count: 46
   severity_counts:
-    error: 51
+    error: 44
     hint: 0
     info: 1
     warn: 1
@@ -348,7 +373,7 @@ rules:
   slug: google-knowledge-graph-spectral-rules
 score:
   band: strong
-  composite: 56.7
+  composite: 56.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -357,42 +382,43 @@ score:
       mean: 15.1
       score: 32.0
       weight: 0.15
-    base: 54.12
+    base: 53.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.65
+    uncapped: 56.33
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 43
     catalog_earned: 56.2
     catalog_earned_first_party: 0.0
     catalog_gap: 58.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: -0.4
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 75.9
-    developer_ergonomics: 60.0
-    discoverability: 83.9
+    contract_quality: 72.6
+    developer_ergonomics: 67.9
+    discoverability: 73.2
     operational_transparency: 31.0
-  previous_composite: 56.4
+  previous_composite: 56.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 1
+      marker_coverage: 50.0
+      total: 2
     mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -412,6 +438,11 @@ security:
   name: Google Knowledge Graph Search Vulnerability Disclosure
   slug: google-knowledge-graph-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: search-entities
+  slug: google-knowledge-graph-search-entities
+  url: https://artifacts.apis.io/google-knowledge-graph/skills/google-knowledge-graph-search-entities.md
 slug: google-knowledge-graph
 tags:
 - Entities
@@ -420,5 +451,5 @@ tags:
 - Linked Data
 - Schema.org
 - Semantic Search
-website: https://www.google.com/
+website: https://developers.google.com/knowledge-graph
 ---

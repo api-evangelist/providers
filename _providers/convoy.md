@@ -13,24 +13,26 @@ access_model:
   - authentication
   - rate-limits
   - security
+  - sandbox
   trial: true
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    cli: quarter
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
     mcp_registry_listing: na
@@ -43,16 +45,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-12-20'
+  score: 40.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 1
@@ -316,6 +320,11 @@ apis:
     question: How do I mark an event type as deprecated so new subscribers stop using it?
   phrasing_ops: 5
   slug: convoy-event-types-api
+- baseURL: https://us.getconvoy.cloud/api
+  baseurl_source: declared
+  description: Project related APIs
+  name: Convoy Projects API
+  slug: convoy-projects-api
 arazzos:
 - description: Create a subscription, attach a body-matching filter, and confirm the filter list.
   name: Convoy Attach Filter to Subscription
@@ -353,7 +362,11 @@ arazzos:
 - description: Find a failed event delivery, retry it, and inspect the resulting delivery attempts.
   name: Convoy Retry a Failed Delivery
   slug: convoy-retry-failed-delivery-workflow
-artifact_total: 159
+artifact_total: 181
+asyncapis:
+- description: ''
+  name: Convoy Webhooks
+  slug: convoy-webhooks
 collections:
 - collection_type: postman
   name: Convoy API Reference
@@ -909,6 +922,21 @@ json_schemas:
 - name: Convoy EventType
   property_count: 6
   slug: convoy-event-type
+- name: handlers.Stub
+  property_count: 0
+  slug: convoy-handlers-stub
+- name: models.CreateProjectResponse
+  property_count: 2
+  slug: convoy-models-create-project-response
+- name: models.CreateProject
+  property_count: 4
+  slug: convoy-models-create-project
+- name: models.ProjectResponse
+  property_count: 11
+  slug: convoy-models-project-response
+- name: models.UpdateProject
+  property_count: 3
+  slug: convoy-models-update-project
 - name: Convoy PortalLink
   property_count: 15
   slug: convoy-portal-link
@@ -918,6 +946,9 @@ json_schemas:
 - name: Convoy Subscription
   property_count: 16
   slug: convoy-subscription
+- name: util.ServerResponse
+  property_count: 2
+  slug: convoy-util-server-response
 json_structures:
 - name: Convoy Delivery Attempt Structure
   property_count: 17
@@ -953,10 +984,10 @@ modified: '2026-05-22'
 name: Convoy
 nav: Providers
 network: true
-overview: 'Convoy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Delivery Attempts API, Endpoints API, Event Deliveries API, and 8 more. Tagged areas include Webhook, Webhook Gateway, Event Delivery, Eventing, and Messaging.
+overview: 'Convoy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Delivery Attempts API, Endpoints API, Event Deliveries API, and 9 more. Tagged areas include Webhook, Webhook Gateway, Event Delivery, Eventing, and Messaging.
 
 
-  The Convoy catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Convoy catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
   Convoy''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, signup flow, pricing, and 50 more developer resources.'
@@ -998,7 +1029,7 @@ rules:
   slug: convoy-rules
 score:
   band: exemplar
-  composite: 67.1
+  composite: 70.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1013,40 +1044,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 66.1
+    base: 69.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.08
+    uncapped: 70.31
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 51
     catalog_earned: 86.0
     catalog_earned_first_party: 20.0
     catalog_gap: 29.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 3.2
   facets:
     access_clarity: 72.3
-    contract_governance: 27.3
-    contract_quality: 74.9
+    contract_governance: 45.5
+    contract_quality: 79.1
     developer_ergonomics: 70.9
     discoverability: 67.9
     operational_transparency: 66.7
-  previous_composite: 67.0
+  previous_composite: 67.1
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 11
+      total: 12
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1061,6 +1095,50 @@ security:
   name: Convoy Domain Security
   slug: convoy-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 14
+skills:
+- name: convoy-attach-filter-to-subscription
+  slug: convoy-attach-filter-to-subscription
+  url: https://artifacts.apis.io/convoy/skills/convoy-attach-filter-to-subscription.md
+- name: convoy-batch-retry-failed-deliveries
+  slug: convoy-batch-retry-failed-deliveries
+  url: https://artifacts.apis.io/convoy/skills/convoy-batch-retry-failed-deliveries.md
+- name: convoy-broadcast-event
+  slug: convoy-broadcast-event
+  url: https://artifacts.apis.io/convoy/skills/convoy-broadcast-event.md
+- name: convoy-create-and-activate-endpoint
+  slug: convoy-create-and-activate-endpoint
+  url: https://artifacts.apis.io/convoy/skills/convoy-create-and-activate-endpoint.md
+- name: convoy-create-and-retrieve-source
+  slug: convoy-create-and-retrieve-source
+  url: https://artifacts.apis.io/convoy/skills/convoy-create-and-retrieve-source.md
+- name: convoy-create-and-retrieve-subscription
+  slug: convoy-create-and-retrieve-subscription
+  url: https://artifacts.apis.io/convoy/skills/convoy-create-and-retrieve-subscription.md
+- name: convoy-define-event-type
+  slug: convoy-define-event-type
+  url: https://artifacts.apis.io/convoy/skills/convoy-define-event-type.md
+- name: convoy-events-list-and-retrieve
+  slug: convoy-events-list-and-retrieve
+  url: https://artifacts.apis.io/convoy/skills/convoy-events-list-and-retrieve.md
+- name: convoy-fanout-event-to-owner
+  slug: convoy-fanout-event-to-owner
+  url: https://artifacts.apis.io/convoy/skills/convoy-fanout-event-to-owner.md
+- name: convoy-force-resend-deliveries
+  slug: convoy-force-resend-deliveries
+  url: https://artifacts.apis.io/convoy/skills/convoy-force-resend-deliveries.md
+- name: convoy-inspect-delivery-attempts
+  slug: convoy-inspect-delivery-attempts
+  url: https://artifacts.apis.io/convoy/skills/convoy-inspect-delivery-attempts.md
+- name: convoy-list-and-replay-event
+  slug: convoy-list-and-replay-event
+  url: https://artifacts.apis.io/convoy/skills/convoy-list-and-replay-event.md
+- name: convoy-register-incoming-source
+  slug: convoy-register-incoming-source
+  url: https://artifacts.apis.io/convoy/skills/convoy-register-incoming-source.md
+- name: convoy-retry-event-delivery
+  slug: convoy-retry-event-delivery
+  url: https://artifacts.apis.io/convoy/skills/convoy-retry-event-delivery.md
 slug: convoy
 tags:
 - Webhook

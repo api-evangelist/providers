@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 14
 apis:
 - baseURL: https://content.coorpacademy.com/api/v2
@@ -643,8 +645,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 23.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -663,14 +665,19 @@ skill_count: 5
 skills:
 - name: coorpacademy-configure-brand-sso
   slug: coorpacademy-configure-brand-sso
+  url: https://artifacts.apis.io/coorpacademy/skills/coorpacademy-configure-brand-sso.md
 - name: coorpacademy-ingest-external-content
   slug: coorpacademy-ingest-external-content
+  url: https://artifacts.apis.io/coorpacademy/skills/coorpacademy-ingest-external-content.md
 - name: coorpacademy-provision-users-scim
   slug: coorpacademy-provision-users-scim
+  url: https://artifacts.apis.io/coorpacademy/skills/coorpacademy-provision-users-scim.md
 - name: coorpacademy-publish-certification
   slug: coorpacademy-publish-certification
+  url: https://artifacts.apis.io/coorpacademy/skills/coorpacademy-publish-certification.md
 - name: coorpacademy-read-learner-progress
   slug: coorpacademy-read-learner-progress
+  url: https://artifacts.apis.io/coorpacademy/skills/coorpacademy-read-learner-progress.md
 slug: coorpacademy
 tags:
 - Company

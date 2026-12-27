@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://thrivecart.com/api/external
@@ -536,7 +538,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 91.5
     contract_governance: 31.8
@@ -544,7 +546,7 @@ score:
     developer_ergonomics: 76.2
     discoverability: 73.2
     operational_transparency: 59.5
-  previous_composite: 69.3
+  previous_composite: 69.5
   provenance:
     conformance: first-party
     contracts:
@@ -560,8 +562,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 42.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -588,12 +590,16 @@ skill_count: 4
 skills:
 - name: thrivecart-manage-a-subscription
   slug: thrivecart-manage-a-subscription
+  url: https://artifacts.apis.io/thrivecart/skills/thrivecart-manage-a-subscription.md
 - name: thrivecart-onboard-an-affiliate
   slug: thrivecart-onboard-an-affiliate
+  url: https://artifacts.apis.io/thrivecart/skills/thrivecart-onboard-an-affiliate.md
 - name: thrivecart-refund-a-purchase
   slug: thrivecart-refund-a-purchase
+  url: https://artifacts.apis.io/thrivecart/skills/thrivecart-refund-a-purchase.md
 - name: thrivecart-subscribe-to-events
   slug: thrivecart-subscribe-to-events
+  url: https://artifacts.apis.io/thrivecart/skills/thrivecart-subscribe-to-events.md
 slug: thrivecart
 tags:
 - Company

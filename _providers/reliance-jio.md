@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 1
@@ -65,11 +67,63 @@ apis:
   baseurl_source: contract
   description: The JioEventsCpaasPlatform API from Reliance Jio — 6 operation(s) for jioeventscpaasplatform.
   name: Reliance Jio Events Cpaas Platform API
+  phrasing_intents:
+  - id: postApiPlatformV1MeetingInvite
+    intent: Invite a participant to a meeting
+    question: How do I invite a colleague to a scheduled webinar?
+  - id: deleteApiPlatformV1SessionsByMeetingIdBySessionId
+    intent: Delete a session from a meeting
+    question: How do I remove a session from a webinar?
+  - id: postApiPlatformV1SessionsByMeetingId
+    intent: Add a session to a meeting
+    question: How do I add a session to a webinar?
+  - id: getApiPlatformV1SessionsByMeetingId
+    intent: List a meeting's sessions
+    question: What sessions are scheduled for a meeting?
+  - id: deleteApiPlatformV1MeetingInviteByMeetingId
+    intent: Delete meeting invites
+    question: How do I remove specific invitees from a meeting?
+  - id: getApiPlatformV1MeetingInviteByMeetingId
+    intent: List invites for a meeting
+    question: Who has been invited to a meeting?
+  - id: deleteApiPlatformV1ScheduleWebinar
+    intent: Delete a scheduled webinar
+    question: How do I cancel a scheduled webinar?
+  - id: putApiPlatformV1ScheduleWebinar
+    intent: Update a scheduled webinar
+    question: How do I change the start and end time of a scheduled webinar?
+  phrasing_ops: 11
   slug: reliance-jio-jioeventscpaasplatform-api
 - baseURL: https://jiomeetpro.jio.com
   baseurl_source: declared
   description: The JioMeetCpaasPlatform API from Reliance Jio — 14 operation(s) for jiomeetcpaasplatform.
   name: Reliance Jio Meet Cpaas Platform API
+  phrasing_intents:
+  - id: getApiMeetingMeetingDetailsByMeetingId
+    intent: Get details of a scheduled meeting
+    question: How do I fetch the details of a scheduled meeting by its ID?
+  - id: putApiMeetingMeetingDetailsByMeetingId
+    intent: Update a scheduled meeting
+    question: Can I change the start time of a scheduled meeting?
+  - id: postApiMeeting
+    intent: Create a scheduled meeting
+    question: How do I schedule a meeting that lasts a set time?
+  - id: postApiOauth2V2Token
+    intent: Get access and refresh tokens
+    question: How do I exchange an authorization code for an access token?
+  - id: getApiMeetingByUserId
+    intent: List a user's scheduled meetings
+    question: Which meetings are scheduled for a user?
+  - id: getApiMyProfile
+    intent: Get my user profile
+    question: What profile information is stored for the signed-in user?
+  - id: postApiMeetingCancelByMeetingId
+    intent: Cancel a scheduled meeting
+    question: How do I cancel a scheduled meeting?
+  - id: postApiPlatformV1RecordingsStart
+    intent: Start recording a meeting
+    question: How do I start recording a meeting once it has started?
+  phrasing_ops: 18
   slug: reliance-jio-jiomeetcpaasplatform-api
 artifact_total: 15
 collections:
@@ -375,7 +429,7 @@ score:
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.5
+  delta: 0.0
   facets:
     access_clarity: 46.8
     contract_governance: 31.8
@@ -396,7 +450,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.0
+  previous_composite: 52.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -413,8 +467,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 49.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -437,10 +491,13 @@ skill_count: 3
 skills:
 - name: Create and record a JioMeet meeting
   slug: reliance-jio-create-and-record-a-meeting
+  url: https://artifacts.apis.io/reliance-jio/skills/reliance-jio-create-and-record-a-meeting.md
 - name: Manage a JioMeet user's meetings with OAuth
   slug: reliance-jio-manage-user-meetings-with-oauth
+  url: https://artifacts.apis.io/reliance-jio/skills/reliance-jio-manage-user-meetings-with-oauth.md
 - name: Run a JioEvents webinar end to end
   slug: reliance-jio-run-a-jioevents-webinar
+  url: https://artifacts.apis.io/reliance-jio/skills/reliance-jio-run-a-jioevents-webinar.md
 slug: reliance-jio
 tags:
 - Telecommunications

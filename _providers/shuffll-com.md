@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 57.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 47
   human_in_the_loop: 4
@@ -397,8 +399,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -416,14 +418,19 @@ skill_count: 5
 skills:
 - name: shuffll-com-campaign-create-and-retrieve
   slug: shuffll-com-campaign-create-and-retrieve
+  url: https://artifacts.apis.io/shuffll-com/skills/shuffll-com-campaign-create-and-retrieve.md
 - name: shuffll-com-create-and-activate-partner
   slug: shuffll-com-create-and-activate-partner
+  url: https://artifacts.apis.io/shuffll-com/skills/shuffll-com-create-and-activate-partner.md
 - name: shuffll-com-create-project-and-check-status
   slug: shuffll-com-create-project-and-check-status
+  url: https://artifacts.apis.io/shuffll-com/skills/shuffll-com-create-project-and-check-status.md
 - name: shuffll-com-manage-organization-lifecycle
   slug: shuffll-com-manage-organization-lifecycle
+  url: https://artifacts.apis.io/shuffll-com/skills/shuffll-com-manage-organization-lifecycle.md
 - name: shuffll-com-upsert-recipients
   slug: shuffll-com-upsert-recipients
+  url: https://artifacts.apis.io/shuffll-com/skills/shuffll-com-upsert-recipients.md
 slug: shuffll-com
 tags:
 - Video

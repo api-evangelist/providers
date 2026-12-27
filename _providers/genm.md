@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,10 +48,47 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: agent
+  href: https://artifacts.apis.io/genm/llms/genm-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/genm-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/genm/well-known/genm-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/genm-help-security.txt
+- group: agent
+  href: https://artifacts.apis.io/genm/well-known/genm-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/genm-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/genm/hosts/genm-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/genm-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/genm/vendors/genm-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/genm-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.acadium.com/en/articles/6194490-onboarding-your-apprentice
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://help.acadium.com/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Acadium
 - group: company
   title: ''
   type: Website
@@ -131,48 +170,48 @@ network: true
 overview: 'GenM is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Digital Marketing, Education, Apprenticeships, and Marketing Talent.
 
 
-  GenM''s developer surface includes signup flow, pricing, support, engineering blog, and 10 more developer resources.'
+  GenM''s developer surface includes getting-started guide, documentation, signup flow, pricing, support, engineering blog, and 16 more developer resources.'
 random_paper: 23
 score:
-  band: minimal
-  composite: 10.6
+  band: emerging
+  composite: 19.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.04
+      contribution: -1.2
       facet: regulatory
       mean: 18.4
-      score: 4.8
+      score: 10.4
       weight: 0.15
-    base: 12.6
+    base: 20.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.56
+    uncapped: 19.23
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 6.3
   facets:
     access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.0
-    discoverability: 48.2
-    operational_transparency: 0.0
-  previous_composite: 10.4
+    developer_ergonomics: 27.9
+    discoverability: 66.1
+    operational_transparency: 14.3
+  previous_composite: 12.9
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 4.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 10.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

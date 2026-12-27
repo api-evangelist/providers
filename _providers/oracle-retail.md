@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -75,36 +77,98 @@ apis:
   baseurl_source: declared
   description: Fulfillment and sourcing operations
   name: Oracle Retail Fulfillment API
+  phrasing_intents:
+  - id: shipOrder
+    intent: Record a shipment for an order
+    question: How do I record that an order has been shipped?
+  phrasing_ops: 1
   slug: oracle-retail-fulfillment-api
 - baseURL: https://{host}/MerchServices/MerchRes/v1
   baseurl_source: declared
   description: Inventory and stock on hand
   name: Oracle Retail Inventory API
+  phrasing_intents:
+  - id: getInventory
+    intent: Check stock on hand and on order
+    question: How many units of an item are in stock at a store?
+  phrasing_ops: 1
   slug: oracle-retail-inventory-api
 - baseURL: https://{host}/MerchServices/MerchRes/v1
   baseurl_source: declared
   description: Item setup and attributes
   name: Oracle Retail Items API
+  phrasing_intents:
+  - id: listItems
+    intent: List merchandise items
+    question: What items are in a particular department or class?
+  - id: createItem
+    intent: Create a merchandise item
+    question: How do I add a new item to the merchandise catalog?
+  - id: getItem
+    intent: Get an item's details
+    question: What description, supplier and hierarchy does an item have?
+  - id: updateItem
+    intent: Update an item's attributes
+    question: Can I change an item's description or status?
+  phrasing_ops: 4
   slug: oracle-retail-items-api
 - baseURL: https://{host}/MerchServices/MerchRes/v1
   baseurl_source: declared
   description: Customer order management
   name: Oracle Retail Orders API
+  phrasing_intents:
+  - id: listOrders
+    intent: List customer orders
+    question: Which orders have been placed in a given channel?
+  - id: createOrder
+    intent: Create a customer order
+    question: How do I place a new order for a customer?
+  - id: getOrder
+    intent: Get an order's details
+    question: What lines and fulfillment details does a specific order have?
+  - id: updateOrder
+    intent: Update an order's shipping or contact details
+    question: Can I change the shipping address on an order?
+  - id: cancelOrder
+    intent: Cancel an order
+    question: Can I cancel an order that is still in a cancellable state?
+  phrasing_ops: 5
   slug: oracle-retail-orders-api
 - baseURL: https://{host}/MerchServices/MerchRes/v1
   baseurl_source: declared
   description: Returns and refunds management
   name: Oracle Retail Returns API
+  phrasing_intents:
+  - id: createReturn
+    intent: Authorize a customer return
+    question: How do I start a return for a customer order?
+  phrasing_ops: 1
   slug: oracle-retail-returns-api
 - baseURL: https://{host}/MerchServices/MerchRes/v1
   baseurl_source: declared
   description: Supplier management
   name: Oracle Retail Suppliers API
+  phrasing_intents:
+  - id: listSuppliers
+    intent: List suppliers
+    question: Which suppliers are set up in my merchandising system?
+  phrasing_ops: 1
   slug: oracle-retail-suppliers-api
 - baseURL: https://{hostname}/MerchIntegrations/services
   baseurl_source: declared
   description: Purchase order management
   name: Oracle Retail Purchase Orders API
+  phrasing_intents:
+  - id: listPurchaseOrders
+    intent: List purchase orders
+    question: Which purchase orders have I placed with a supplier?
+  - id: createPurchaseOrder
+    intent: Create a purchase order
+    question: How do I order goods from a supplier?
+  - id: getPurchaseOrder
+    intent: Get a purchase order
+    question: What lines are on a specific purchase order?
+  phrasing_ops: 3
   slug: oracle-retail-purchase-orders-api
 artifact_total: 70
 collections:
@@ -571,13 +635,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 62.35
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
@@ -585,7 +649,7 @@ score:
     developer_ergonomics: 54.7
     discoverability: 57.1
     operational_transparency: 54.8
-  previous_composite: 62.1
+  previous_composite: 62.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -601,8 +665,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

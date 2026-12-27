@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 52.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 60
   human_in_the_loop: 6
@@ -410,8 +412,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -429,12 +431,16 @@ skill_count: 4
 skills:
 - name: totalparks-com-au-create-and-confirm-cart
   slug: totalparks-com-au-create-and-confirm-cart
+  url: https://artifacts.apis.io/totalparks-com-au/skills/totalparks-com-au-create-and-confirm-cart.md
 - name: totalparks-com-au-create-share-trip
   slug: totalparks-com-au-create-share-trip
+  url: https://artifacts.apis.io/totalparks-com-au/skills/totalparks-com-au-create-share-trip.md
 - name: totalparks-com-au-manage-user-tokens
   slug: totalparks-com-au-manage-user-tokens
+  url: https://artifacts.apis.io/totalparks-com-au/skills/totalparks-com-au-manage-user-tokens.md
 - name: totalparks-com-au-submit-booking
   slug: totalparks-com-au-submit-booking
+  url: https://artifacts.apis.io/totalparks-com-au/skills/totalparks-com-au-submit-booking.md
 slug: totalparks-com-au
 tags:
 - Holiday Parks

@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 3
@@ -335,8 +337,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -354,12 +356,16 @@ skill_count: 4
 skills:
 - name: stackdata-io-auth-register-and-verify
   slug: stackdata-io-auth-register-and-verify
+  url: https://artifacts.apis.io/stackdata-io/skills/stackdata-io-auth-register-and-verify.md
 - name: stackdata-io-create-board-with-items
   slug: stackdata-io-create-board-with-items
+  url: https://artifacts.apis.io/stackdata-io/skills/stackdata-io-create-board-with-items.md
 - name: stackdata-io-resolution-workflow
   slug: stackdata-io-resolution-workflow
+  url: https://artifacts.apis.io/stackdata-io/skills/stackdata-io-resolution-workflow.md
 - name: stackdata-io-update-account-profile
   slug: stackdata-io-update-account-profile
+  url: https://artifacts.apis.io/stackdata-io/skills/stackdata-io-update-account-profile.md
 slug: stackdata-io
 tags:
 - Data

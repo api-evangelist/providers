@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 53.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 9
 apis:
 - description: Programmatic access to historical and real-time Conviva experience metrics by metric name, with optional group-by dimensions, saved or dimensional filters, KPI thresholds and sorting. Historical reque
@@ -306,7 +308,7 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 57.4
     contract_governance: 18.2
@@ -314,7 +316,7 @@ score:
     developer_ergonomics: 69.8
     discoverability: 80.0
     operational_transparency: 76.2
-  previous_composite: 58.0
+  previous_composite: 58.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -331,8 +333,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -356,10 +358,13 @@ skill_count: 3
 skills:
 - name: exploring-context-center
   slug: conviva-exploring-context-center
+  url: https://artifacts.apis.io/conviva/skills/conviva-exploring-context-center.md
 - name: querying-predefined-metrics
   slug: conviva-querying-predefined-metrics
+  url: https://artifacts.apis.io/conviva/skills/conviva-querying-predefined-metrics.md
 - name: retrieving-behavior-segment-details
   slug: conviva-retrieving-behavior-segment-details
+  url: https://artifacts.apis.io/conviva/skills/conviva-retrieving-behavior-segment-details.md
 slug: conviva
 tags:
 - Analytics

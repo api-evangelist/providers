@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: served
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 63.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -482,18 +484,18 @@ rules:
   slug: marginedge-spectral-rules
 score:
   band: strong
-  composite: 55.7
+  composite: 55.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.24
+      contribution: 2.33
       facet: regulatory
       mean: 15.1
-      score: 30.0
+      score: 30.6
       weight: 0.15
     base: 53.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.68
+    uncapped: 55.77
   coverage:
     artifact_dirs: 35
     catalog_earned: 83.0
@@ -509,7 +511,7 @@ score:
     developer_ergonomics: 35.3
     discoverability: 71.7
     operational_transparency: 19.0
-  previous_composite: 55.6
+  previous_composite: 55.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -525,9 +527,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 30.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -551,6 +553,7 @@ skill_count: 1
 skills:
 - name: get-categories
   slug: marginedge-getCategories
+  url: https://artifacts.apis.io/marginedge/skills/marginedge-getCategories.md
 slug: marginedge
 tags:
 - Restaurant

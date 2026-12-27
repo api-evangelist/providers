@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,28 +50,108 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 6
 apis:
 - baseURL: https://api.utilities.digitalasset.com
   baseurl_source: declared
   description: The common API from Digital Asset — 3 operation(s) for common.
   name: Digital Asset Common API
+  phrasing_intents:
+  - id: root
+    intent: Get the API root
+    question: What does the root of the API return?
+  - id: isReady
+    intent: Check readiness
+    question: Is the API ready to serve requests?
+  - id: isLive
+    intent: Check live status
+    question: Is the API live?
+  phrasing_ops: 3
   slug: digital-asset-common-api
 - baseURL: https://api.utilities.digitalasset.com
   baseurl_source: declared
   description: The operator API from Digital Asset — 5 operation(s) for operator.
   name: Digital Asset Operator API
+  phrasing_intents:
+  - id: getOpenApiSpec
+    intent: Get the API specification
+    question: Where can I download the OpenAPI spec for the utilities API?
+  - id: getOperator
+    intent: Get the operator details
+    question: Who is the operator behind the utilities API?
+  - id: getAllPackages
+    intent: List all packages
+    question: Which packages are available in the utilities app?
+  - id: getAllInstrumentConfigurations
+    intent: List all instrument configurations
+    question: What instrument configurations exist in the utilities app?
+  - id: getInstrumentConfiguration
+    intent: Get an instrument configuration
+    question: What is the configuration of a specific instrument?
+  phrasing_ops: 5
   slug: digital-asset-operator-api
 - baseURL: https://api.utilities.digitalasset.com
   baseurl_source: declared
   description: The public API from Digital Asset — 11 operation(s) for public.
   name: Digital Asset Public API
+  phrasing_intents:
+  - id: getAllocationFactory
+    intent: Get the allocation factory for a registrar
+    question: How do I get the factory and choice context for creating allocations on a registrar?
+  - id: getAllocationTransferContext
+    intent: Get the transfer context for an allocation
+    question: How do I get the choice context to transfer tokens from an allocation?
+  - id: getAllocationWithdrawContext
+    intent: Get the withdraw context for an allocation
+    question: How do I get the choice context to withdraw an allocation?
+  - id: getAllocationCancelContext
+    intent: Get the cancel context for an allocation
+    question: How do I get the choice context to cancel an allocation?
+  - id: getRegistryInfo
+    intent: Get information about a registrar's registry
+    question: Which standards does a registrar's registry support?
+  - id: listInstruments
+    intent: List instruments managed by a registrar
+    question: What instruments does a registrar manage?
+  - id: getInstrument
+    intent: Get an instrument's metadata
+    question: What metadata is stored for a token instrument?
+  - id: getTransferFactory
+    intent: Get the direct transfer factory for a registrar
+    question: How do I get the factory and choice context for a direct transfer?
+  phrasing_ops: 11
   slug: digital-asset-public-api
 - baseURL: https://api.utilities.digitalasset.com
   baseurl_source: declared
   description: The registry API from Digital Asset — 18 operation(s) for registry.
   name: Digital Asset Registry API
+  phrasing_intents:
+  - id: getMintOfferCreateContext
+    intent: Get mint offer creation context
+    question: How do I get the factory and choice context needed to create a mint offer?
+  - id: getMintRequestCreateContext
+    intent: Get mint request creation context
+    question: Can I get the context for a mint request before creating it?
+  - id: getBurnOfferCreateContext
+    intent: Get burn offer creation context
+    question: How do I get the context for a burn offer?
+  - id: getBurnRequestCreateContext
+    intent: Get burn request creation context
+    question: Can I get the context for a burn request before creating it?
+  - id: getMintOfferAcceptContext
+    intent: Accept a mint offer
+    question: How do I accept a mint offer I received?
+  - id: getMintOfferRejectContext
+    intent: Reject a mint offer
+    question: Can I reject a mint offer I received?
+  - id: getMintOfferCancelContext
+    intent: Cancel a mint offer
+    question: Can I cancel a mint offer before it is accepted?
+  - id: getMintRequestAcceptContext
+    intent: Accept a mint request
+    question: How do I accept a mint request?
+  phrasing_ops: 18
   slug: digital-asset-registry-api
 artifact_total: 14
 collections:
@@ -317,7 +399,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 29.8
     contract_governance: 18.2
@@ -325,7 +407,7 @@ score:
     developer_ergonomics: 86.0
     discoverability: 78.6
     operational_transparency: 40.5
-  previous_composite: 52.2
+  previous_composite: 52.5
   provenance:
     conformance: derived
     contracts:
@@ -341,8 +423,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -369,6 +451,7 @@ skill_count: 1
 skills:
 - name: Digitalasset
   slug: digital-asset-registry
+  url: https://artifacts.apis.io/digital-asset/skills/digital-asset-registry.md
 slug: digital-asset
 tags:
 - Blockchain

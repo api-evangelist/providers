@@ -32,7 +32,7 @@ agent_readiness:
     idempotency: false
     markdown_negotiation: na
     mcp_registry_listing: na
-    mcp_server: false
+    mcp_server: verified
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
@@ -41,16 +41,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-12-20'
+  score: 51.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -105,8 +107,13 @@ apis:
     question: How do I import inventory items from ItemRegistry documents?
   phrasing_ops: 1
   slug: sps-commerce-import-api
-artifact_total: 21
+artifact_total: 22
 common:
+- group: agent
+  href: https://artifacts.apis.io/sps-commerce/mcp/sps-commerce-mcp-server.yml
+  title: SPS Commerce MCP Server
+  type: MCPServer
+  url: mcp/sps-commerce-mcp-server.yml
 - group: other
   href: https://artifacts.apis.io/sps-commerce/a2a/sps-commerce-a2a.yml
   title: ''
@@ -357,6 +364,10 @@ jsonld:
   property_count: 172
   slug: sps-commerce-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at mcp.spscommerce.com over HTTP.
+  name: SPS Commerce MCP Server
+  slug: sps-commerce-mcp-server
 modified: '2026-10-09'
 name: SPS Commerce
 nav: Providers
@@ -367,7 +378,7 @@ overview: 'SPS Commerce publishes 2 API contracts, indexed on the [APIs.io](http
   The SPS Commerce catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SPS Commerce''s developer surface includes sandbox, authentication, getting-started guide, documentation, signup flow, support, engineering blog, and 41 more developer resources.'
+  SPS Commerce''s developer surface includes sandbox, authentication, getting-started guide, documentation, signup flow, support, engineering blog, and 42 more developer resources.'
 plans:
 - name: SPS Commerce Plans Pricing
   plan_count: 0
@@ -392,7 +403,7 @@ rules:
   slug: sps-commerce-rules
 score:
   band: strong
-  composite: 56.9
+  composite: 57.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -407,11 +418,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.33
+    base: 55.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.86
+    uncapped: 56.96
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 43
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
@@ -423,7 +434,7 @@ score:
     contract_governance: 35.6
     contract_quality: 76.4
     developer_ergonomics: 36.6
-    discoverability: 85.7
+    discoverability: 86.7
     operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -436,7 +447,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.8
+  previous_composite: 56.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -445,7 +456,7 @@ score:
       derived: 0
       marker_coverage: 33.3
       total: 3
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
@@ -453,8 +464,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -477,8 +488,10 @@ skill_count: 2
 skills:
 - name: sps-commerce-community-vendor-submission
   slug: sps-commerce-community-vendor-submission
+  url: https://artifacts.apis.io/sps-commerce/skills/sps-commerce-community-vendor-submission.md
 - name: sps-commerce-inventory-lookup
   slug: sps-commerce-inventory-lookup
+  url: https://artifacts.apis.io/sps-commerce/skills/sps-commerce-inventory-lookup.md
 slug: sps-commerce
 tags:
 - Company

@@ -35,7 +35,7 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_registry_listing: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
     model_metadata: na
@@ -45,16 +45,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.3
-  scored_at: '2026-12-20'
+  score: 45.0
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://maxaeo.ai/geoapi/geodata/developer
@@ -67,6 +69,11 @@ apis:
   slug: mcp-server
 artifact_total: 17
 common:
+- group: build
+  href: https://artifacts.apis.io/maxaeo-ai/integrations/maxaeo-ai-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/maxaeo-ai-integration-edges.yml
 - group: auth
   href: https://artifacts.apis.io/maxaeo-ai/authentication/maxaeo-ai-authentication.yml
   title: ''
@@ -140,7 +147,7 @@ common:
 - group: build
   href: https://artifacts.apis.io/maxaeo-ai/mcp/maxaeo-ai-tool-crosswalk.yml
   title: ''
-  type: ToolCrosswalk
+  type: X-ToolCrosswalk
   url: mcp/maxaeo-ai-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/maxaeo-ai/mcp/maxaeo-ai-mcp.yml
@@ -155,7 +162,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/maxaeo-ai/hosts/maxaeo-ai-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/maxaeo-ai-hosts.yml
 - group: build
   href: https://artifacts.apis.io/maxaeo-ai/packages/maxaeo-ai-packages.yml
@@ -176,6 +183,14 @@ common:
   title: ''
   type: Website
   url: https://maxaeo.ai
+- group: other
+  title: ''
+  type: APIsJSON
+  url: https://maxaeo.ai/apis.json
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://maxaeo.ai/pricing/
 - group: docs
   title: ''
   type: Documentation
@@ -256,7 +271,7 @@ mcp_servers:
 - description: Remote MCP server at maxaeo.ai requiring OAuth; 15 tools listed.
   name: MaxAEO AI Visibility MCP server
   slug: maxaeo-ai-visibility-mcp-server
-modified: '2026-12-18'
+modified: '2026-12-23'
 name: MaxAEO
 nav: Providers
 network: true
@@ -266,7 +281,7 @@ overview: 'MaxAEO is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The MaxAEO catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  MaxAEO''s developer surface includes authentication, CLI, documentation, API reference, getting-started guide, pricing, engineering blog, and 27 more developer resources.'
+  MaxAEO''s developer surface includes authentication, CLI, pricing, documentation, API reference, getting-started guide, engineering blog, and 30 more developer resources.'
 plans:
 - name: MaxAEO Plans Pricing
   plan_count: 5
@@ -296,25 +311,26 @@ scopes:
   summary_line: 2 scopes
 score:
   band: developing
-  composite: 48.8
+  composite: 48.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.39
+      contribution: 2.26
       facet: regulatory
       mean: 15.1
-      score: 31.0
+      score: 30.2
       weight: 0.15
     base: 46.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.83
+    uncapped: 48.71
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.1
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
@@ -328,6 +344,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 48.8
   provenance:
     conformance: derived
     contracts:
@@ -342,9 +359,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 30.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -362,6 +380,7 @@ skill_count: 1
 skills:
 - name: ask-ai-platform
   slug: maxaeo-ai-ask-ai-platform
+  url: https://artifacts.apis.io/maxaeo-ai/skills/maxaeo-ai-ask-ai-platform.md
 slug: maxaeo-ai
 tags:
 - AI Visibility

@@ -38,16 +38,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: documented
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-12-20'
+  score: 35.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 0
@@ -286,8 +288,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 19.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -309,14 +311,19 @@ skill_count: 5
 skills:
 - name: nullclear-dev-a2a-execute
   slug: nullclear-dev-a2a-execute
+  url: https://artifacts.apis.io/nullclear-dev/skills/nullclear-dev-a2a-execute.md
 - name: nullclear-dev-clear-escrow
   slug: nullclear-dev-clear-escrow
+  url: https://artifacts.apis.io/nullclear-dev/skills/nullclear-dev-clear-escrow.md
 - name: nullclear-dev-forensic-guard
   slug: nullclear-dev-forensic-guard
+  url: https://artifacts.apis.io/nullclear-dev/skills/nullclear-dev-forensic-guard.md
 - name: nullclear-dev-market-oracle-attest
   slug: nullclear-dev-market-oracle-attest
+  url: https://artifacts.apis.io/nullclear-dev/skills/nullclear-dev-market-oracle-attest.md
 - name: nullclear-dev-reputation-kya-workflow
   slug: nullclear-dev-reputation-kya-workflow
+  url: https://artifacts.apis.io/nullclear-dev/skills/nullclear-dev-reputation-kya-workflow.md
 slug: nullclear-dev
 tags:
 - Company

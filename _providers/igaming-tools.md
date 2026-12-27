@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.7
-  scored_at: '2026-12-20'
+  score: 44.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Free public hosted MCP server (Streamable HTTP, no API key, read-only, not metered) exposing the same iGaming dataset as 17 tools: provider search and profiles, slot search and full spec sheets, serie'
@@ -442,8 +444,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -463,12 +465,16 @@ skill_count: 4
 skills:
 - name: Keep a local mirror of the iGaming catalog in sync
   slug: igaming-tools-incremental-catalog-sync
+  url: https://artifacts.apis.io/igaming-tools/skills/igaming-tools-incremental-catalog-sync.md
 - name: Analyse search demand for a market, a provider or a title
   slug: igaming-tools-market-demand-analysis
+  url: https://artifacts.apis.io/igaming-tools/skills/igaming-tools-market-demand-analysis.md
 - name: Build an intelligence brief on a slot studio
   slug: igaming-tools-provider-intelligence-brief
+  url: https://artifacts.apis.io/igaming-tools/skills/igaming-tools-provider-intelligence-brief.md
 - name: Research a slot game and its family
   slug: igaming-tools-research-a-slot
+  url: https://artifacts.apis.io/igaming-tools/skills/igaming-tools-research-a-slot.md
 slug: igaming-tools
 tags:
 - iGaming

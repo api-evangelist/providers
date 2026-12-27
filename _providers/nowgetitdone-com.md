@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 67.1
-  scored_at: '2026-12-20'
+  score: 67.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 1
@@ -363,7 +365,7 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -377,7 +379,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.1
+  previous_composite: 59.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -394,8 +396,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -413,14 +415,19 @@ skill_count: 5
 skills:
 - name: nowgetitdone-com-create-and-append-note
   slug: nowgetitdone-com-create-and-append-note
+  url: https://artifacts.apis.io/nowgetitdone-com/skills/nowgetitdone-com-create-and-append-note.md
 - name: nowgetitdone-com-create-get-list-projects
   slug: nowgetitdone-com-create-get-list-projects
+  url: https://artifacts.apis.io/nowgetitdone-com/skills/nowgetitdone-com-create-get-list-projects.md
 - name: nowgetitdone-com-manage-task-dependencies
   slug: nowgetitdone-com-manage-task-dependencies
+  url: https://artifacts.apis.io/nowgetitdone-com/skills/nowgetitdone-com-manage-task-dependencies.md
 - name: nowgetitdone-com-manage-task
   slug: nowgetitdone-com-manage-task
+  url: https://artifacts.apis.io/nowgetitdone-com/skills/nowgetitdone-com-manage-task.md
 - name: nowgetitdone-com-upload-attachment
   slug: nowgetitdone-com-upload-attachment
+  url: https://artifacts.apis.io/nowgetitdone-com/skills/nowgetitdone-com-upload-attachment.md
 slug: nowgetitdone-com
 tags:
 - Artificial Intelligence

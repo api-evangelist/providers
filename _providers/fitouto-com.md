@@ -212,6 +212,7 @@ skill_count: 1
 skills:
 - name: fitouto-com-dataset-search-and-top
   slug: fitouto-com-dataset-search-and-top
+  url: https://artifacts.apis.io/fitouto-com/skills/fitouto-com-dataset-search-and-top.md
 slug: fitouto-com
 tags:
 - Office

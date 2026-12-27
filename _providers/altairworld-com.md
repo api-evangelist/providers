@@ -169,6 +169,7 @@ skill_count: 1
 skills:
 - name: research
   slug: altairworld-com-research
+  url: https://artifacts.apis.io/altairworld-com/skills/altairworld-com-research.md
 slug: altairworld-com
 tags:
 - Artificial Intelligence

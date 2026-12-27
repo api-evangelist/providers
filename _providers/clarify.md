@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 56
   human_in_the_loop: 6
@@ -934,7 +936,7 @@ score:
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 95.7
     contract_governance: 22.0
@@ -942,7 +944,7 @@ score:
     developer_ergonomics: 58.7
     discoverability: 83.9
     operational_transparency: 69.0
-  previous_composite: 72.8
+  previous_composite: 72.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -959,8 +961,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -987,14 +989,19 @@ skill_count: 5
 skills:
 - name: clarify-create-object-with-fields
   slug: clarify-create-object-with-fields
+  url: https://artifacts.apis.io/clarify/skills/clarify-create-object-with-fields.md
 - name: clarify-create-record
   slug: clarify-create-record
+  url: https://artifacts.apis.io/clarify/skills/clarify-create-record.md
 - name: clarify-manage-record-access-grants
   slug: clarify-manage-record-access-grants
+  url: https://artifacts.apis.io/clarify/skills/clarify-manage-record-access-grants.md
 - name: clarify-manage-workflow
   slug: clarify-manage-workflow
+  url: https://artifacts.apis.io/clarify/skills/clarify-manage-workflow.md
 - name: clarify-record-attachments-management
   slug: clarify-record-attachments-management
+  url: https://artifacts.apis.io/clarify/skills/clarify-record-attachments-management.md
 slug: clarify
 tags:
 - Company

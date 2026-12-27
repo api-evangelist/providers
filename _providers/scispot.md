@@ -1,16 +1,16 @@
 ---
 access_model:
   confidence: medium
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
-  pricing: freemium
+  label: Enterprise
+  onboarding: unknown
+  pricing: enterprise
   public: false
   source:
   - plans
   - authentication
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 124
   human_in_the_loop: 0
@@ -418,7 +420,7 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.3
+  delta: 0.0
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
@@ -426,7 +428,7 @@ score:
     developer_ergonomics: 52.9
     discoverability: 85.0
     operational_transparency: 28.6
-  previous_composite: 54.3
+  previous_composite: 53.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -443,8 +445,8 @@ score:
     regime: Health
     regime_id: health
     score: 20.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -467,12 +469,16 @@ skill_count: 4
 skills:
 - name: scispot-add-labsheet-row
   slug: scispot-add-labsheet-row
+  url: https://artifacts.apis.io/scispot/skills/scispot-add-labsheet-row.md
 - name: scispot-create-and-manage-sequence
   slug: scispot-create-and-manage-sequence
+  url: https://artifacts.apis.io/scispot/skills/scispot-create-and-manage-sequence.md
 - name: scispot-create-and-retrieve-manifest
   slug: scispot-create-and-retrieve-manifest
+  url: https://artifacts.apis.io/scispot/skills/scispot-create-and-retrieve-manifest.md
 - name: scispot-eln-manage-notebook-entries
   slug: scispot-eln-manage-notebook-entries
+  url: https://artifacts.apis.io/scispot/skills/scispot-eln-manage-notebook-entries.md
 slug: scispot
 tags:
 - Laboratory

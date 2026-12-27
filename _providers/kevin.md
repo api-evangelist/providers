@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'PSD2 open-banking platform API: Authentication, General, Payment Initiation (PIS) and Account Information (AIS) services for account-to-account bank payments, card (hybrid) payments, refunds and accou'
@@ -214,8 +216,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 16.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -234,10 +236,13 @@ skill_count: 3
 skills:
 - name: Initiate an account-to-account bank payment
   slug: kevin-initiate-bank-payment
+  url: https://artifacts.apis.io/kevin/skills/kevin-initiate-bank-payment.md
 - name: Authorize and read bank account information
   slug: kevin-read-account-information
+  url: https://artifacts.apis.io/kevin/skills/kevin-read-account-information.md
 - name: Refund a payment and reconcile
   slug: kevin-refund-payment
+  url: https://artifacts.apis.io/kevin/skills/kevin-refund-payment.md
 slug: kevin
 tags:
 - Company

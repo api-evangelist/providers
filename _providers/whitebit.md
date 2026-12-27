@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: full
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 58.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 76
   human_in_the_loop: 6
@@ -64,123 +66,513 @@ apis:
   baseurl_source: spec
   description: Endpoints for retrieving account information, balances, and transaction history
   name: WhiteBIT Account Endpoints API
+  phrasing_intents:
+  - id: postApiV4AccountsTransactions
+    intent: List account transactions
+    question: What transactions have happened on my account?
+  - id: postApiV4AccountsConverts
+    intent: List currency conversion history
+    question: What currency conversions have I made?
+  - id: postApiV4AccountsOrders
+    intent: List trading order history
+    question: What trading orders have I placed?
+  - id: postApiV4AccountsDeals
+    intent: List executed deals
+    question: Which trades have been executed on my account?
+  - id: postApiV4AccountsBalancesMain
+    intent: Get main account balance
+    question: What is the balance of my main account?
+  - id: postApiV4AccountsBalancesSpot
+    intent: Get spot account balance
+    question: What is the balance of my spot trading account?
+  phrasing_ops: 6
   slug: whitebit-account-endpoints-api
 - baseURL: https://whitebit.com
   baseurl_source: spec
   description: Address Checker endpoints for B2B address screening
   name: WhiteBIT Address Checker API
+  phrasing_intents:
+  - id: addressCheckerListSupportedAssets
+    intent: List assets supported by the address checker
+    question: Which crypto assets and networks can the address checker screen?
+  - id: addressCheckerCreateCheck
+    intent: Screen a cryptocurrency address
+    question: How do I screen a crypto address before sending funds?
+  - id: addressCheckerGetCheckResult
+    intent: Get a screening check result
+    question: Did the screening of an address come back flagged?
+  - id: addressCheckerGetCheckHistory
+    intent: List screening check history
+    question: What screening checks have I run recently?
+  phrasing_ops: 4
   slug: whitebit-address-checker-api
 - baseURL: https://whitebit.com
   baseurl_source: spec
   description: 'OAuth 2.0 authentication endpoints for obtaining and refreshing access tokens. Available Scopes (requested during client setup): - general: General API access - show.userinfo: Access to basic user inf'
   name: WhiteBIT Authentication API
+  phrasing_intents:
+  - id: getAuthLogin
+    intent: Start the OAuth 2.0 login flow
+    question: How do I send a user to WhiteBIT for login and get an authorization code?
+  - id: postOauth2Token
+    intent: Exchange an authorization code for an access token
+    question: How do I turn an authorization code into an access token?
+  - id: postOauth2RefreshToken
+    intent: Refresh an expired access token
+    question: Can I get a new access token without logging in again?
+  phrasing_ops: 3
   slug: whitebit-authentication-api
 - baseURL: https://whitebit.com
   baseurl_source: spec
   description: WhiteBIT codes operations
   name: WhiteBIT Codes API
+  phrasing_intents:
+  - id: createCode
+    intent: Create a WhiteBIT code
+    question: How do I create a WhiteBIT code to share a deposit with someone?
+  - id: applyCode
+    intent: Apply a WhiteBIT code
+    question: How do I redeem a WhiteBIT code I received?
+  - id: getMyCodes
+    intent: List my WhiteBIT codes
+    question: Which codes have I created?
+  - id: getCodesHistory
+    intent: List the full WhiteBIT code history
+    question: What is the complete history of all codes on my account?
+  phrasing_ops: 4
   slug: whitebit-codes-api
 - baseURL: https://whitebit.com
   baseurl_source: spec
   description: Endpoints for collateral/margin trading operations
   name: WhiteBIT Collateral Trading API
+  phrasing_intents:
+  - id: collateralAccountBalance
+    intent: Get collateral balances
+    question: How much collateral do I have in each asset?
+  - id: collateralAccountBalanceSummary
+    intent: Get a detailed collateral balance summary
+    question: What is my current collateral balance, borrowed amount and available balance?
+  - id: createCollateralLimitOrder
+    intent: Place a collateral limit order
+    question: How do I buy or sell an asset at a specific price using my collateral?
+  - id: createCollateralBulkOrder
+    intent: Place multiple collateral limit orders at once
+    question: Can I submit several collateral limit orders in a single request?
+  - id: createCollateralMarketOrder
+    intent: Place a collateral market order
+    question: How do I buy or sell an asset at the best available market price using collateral?
+  - id: createCollateralStopLimitOrder
+    intent: Place a collateral stop-limit order
+    question: How do I buy or sell an asset once the price hits a trigger level, at a limit?
+  - id: createCollateralTriggerMarketOrder
+    intent: Place a collateral trigger market order
+    question: How do I buy or sell an asset once the price hits a trigger level at market price?
+  - id: collateralAccountSummary
+    intent: Get a collateral account summary
+    question: What is my total equity, used margin and free margin in collateral trading?
+  phrasing_ops: 24
   slug: whitebit-collateral-trading-api
 - baseURL: https://whitebit.com
   baseurl_source: spec
   description: The Convert API from WhiteBIT — 4 operation(s) for convert.
   name: WhiteBIT Convert API
+  phrasing_intents:
+  - id: convertEstimate
+    intent: Get a quote to convert one currency to another
+    question: How do I get a price quote before converting BTC to USDT?
+  - id: convertConfirm
+    intent: Confirm a conversion quote
+    question: How do I actually execute a conversion once I have a quote?
+  - id: convertAutoConfirm
+    intent: Convert one currency to another in one step
+    question: Can I convert BTC to USDT and have it happen automatically without a separate confirm step?
+  - id: convertHistory
+    intent: List my currency conversion history
+    question: What currency conversions have I done recently?
+  phrasing_ops: 4
   slug: whitebit-convert-api
 - baseURL: https://whitebit.com
   baseurl_source: spec
   description: Credit line information
   name: WhiteBIT Credit Line API
+  phrasing_intents:
+  - id: getCreditLineInfo
+    intent: List my active credit lines
+    question: Do I have an active credit line on WhiteBIT?
+  phrasing_ops: 1
   slug: whitebit-credit-line-api
 - baseURL: https://whitebit.com
   baseurl_source: spec
   description: Fixed crypto lending plans
   name: WhiteBIT Crypto Lending - Fixed API
+  phrasing_intents:
+  - id: getFixedPlans
+    intent: List active crypto lending plans
+    question: Which crypto lending plans are available to my account?
+  - id: createFixedInvestment
+    intent: Invest in a crypto lending plan
+    question: How do I invest in a crypto lending plan?
+  - id: closeFixedInvestment
+    intent: Close a crypto lending investment
+    question: Can I close an active crypto investment early?
+  - id: getFixedInvestmentsHistory
+    intent: List crypto lending investments
+    question: What crypto lending investments have I made?
+  - id: getInterestPaymentHistory
+    intent: List interest payments from lending
+    question: How much interest have I earned from crypto lending?
+  phrasing_ops: 5
   slug: whitebit-crypto-lending-fixed-api
 - baseURL: https://whitebit.com
   baseurl_source: spec
   description: Flexible crypto lending plans
   name: WhiteBIT Crypto Lending - Flex API
+  phrasing_intents:
+  - id: getFlexPlans
+    intent: List active crypto lending plans
+    question: Which crypto lending plans are available to me?
+  - id: getUserFlexInvestments
+    intent: List my crypto lending investments
+    question: What crypto lending investments do I have open?
+  - id: getFlexInvestmentHistory
+    intent: List all crypto lending investment operations
+    question: What has happened to my crypto lending investments over time?
+  - id: getFlexPaymentHistory
+    intent: List crypto lending daily earnings
+    question: How much have I earned from crypto lending each day?
+  - id: createFlexInvestment
+    intent: Invest in a crypto lending plan
+    question: How do I start earning interest on crypto by investing in a Flex plan?
+  - id: withdrawFromFlexInvestment
+    intent: Withdraw from a crypto lending investment
+    question: How do I take money out of a Flex investment before it matures?
+  - id: closeFlexInvestment
+    intent: Close and withdraw all from a crypto lending investment
+    question: How do I close a Flex investment and take everything out?
+  - id: updateFlexAutoReinvestment
+    intent: Turn auto-reinvestment on or off
+    question: Can I stop auto-reinvesting my crypto lending earnings?
+  phrasing_ops: 8
   slug: whitebit-crypto-lending-flex-api
 - baseURL: https://whitebit.com
   baseurl_source: spec
   description: Cryptocurrency and fiat deposit operations
   name: WhiteBIT Deposit API
+  phrasing_intents:
+  - id: getDepositAddress
+    intent: Get a crypto deposit address
+    question: How do I get a deposit address for BTC or ETH?
+  - id: getFiatDepositUrl
+    intent: Get a fiat deposit invoice URL
+    question: How do I generate a fiat deposit invoice for a customer?
+  - id: issueCardToken
+    intent: Issue a card token for a card number
+    question: How do I tokenize a card number for the card gateway?
+  - id: refundDeposit
+    intent: Refund a canceled deposit
+    question: How do I refund a deposit that was canceled?
+  - id: getRefundHistory
+    intent: List deposit refunds
+    question: Which deposits have been refunded?
+  - id: createNewAddress
+    intent: Create a new crypto deposit address
+    question: How do I generate a fresh deposit address without using the old one?
+  phrasing_ops: 6
   slug: whitebit-deposit-api
 - baseURL: https://whitebit.com
   baseurl_source: spec
   description: Fee information
   name: WhiteBIT Fees API
+  phrasing_intents:
+  - id: getFees
+    intent: Get deposit and withdrawal fees by currency
+    question: How much does WhiteBIT charge to deposit or withdraw each currency?
+  phrasing_ops: 1
   slug: whitebit-fees-api
 - baseURL: https://whitebit.com
   baseurl_source: spec
   description: JWT token management
   name: WhiteBIT JWT API
+  phrasing_intents:
+  - id: issueJwtToken
+    intent: Issue a JWT token for the Fiat Gateway
+    question: How do I get a JWT token to call the Fiat Gateway API?
+  - id: getWebSocketToken
+    intent: Get a WebSocket token for private API access
+    question: How do I get a WebSocket token to connect to private API channels?
+  phrasing_ops: 2
   slug: whitebit-jwt-api
 - baseURL: https://whitebit.com
   baseurl_source: spec
   description: Main account balance and operations
   name: WhiteBIT Main Account API
+  phrasing_intents:
+  - id: getMainBalance
+    intent: Get my main balance
+    question: How much of each currency do I have in my main balance?
+  - id: getWithdrawableBalance
+    intent: Check how much of my balance I can withdraw
+    question: How much of my balance can I withdraw right now?
+  - id: getDepositWithdrawHistory
+    intent: List deposit and withdrawal history
+    question: What deposits and withdrawals have happened on my account?
+  phrasing_ops: 3
   slug: whitebit-main-account-api
 - baseURL: https://whitebit.com
   baseurl_source: spec
   description: Endpoints for querying trading fees
   name: WhiteBIT Market Fee API
+  phrasing_intents:
+  - id: getMarketFee
+    intent: Get default and per-market fees
+    question: What are my default spot and futures maker and taker fees?
+  - id: getMarketFeeSingle
+    intent: Get the effective fee for one market
+    question: What maker and taker fee actually apply to a single market?
+  phrasing_ops: 2
   slug: whitebit-market-fee-api
 - baseURL: https://whitebit.com
   baseurl_source: spec
   description: Mining pool operations
   name: WhiteBIT Mining Pool API
+  phrasing_intents:
+  - id: getMiningRewards
+    intent: List mining rewards
+    question: How much has my mining account earned in rewards?
+  - id: getMiningHashrate
+    intent: Get mining account hashrate
+    question: What is my mining account's hashrate right now?
+  - id: getMiningPayoutDestination
+    intent: Get a mining account's payout destination
+    question: Where are my mining payouts going?
+  - id: setMiningPayoutDestination
+    intent: Change a mining account's payout destination
+    question: Can I send mining payouts to an external Bitcoin address?
+  - id: getMiningMinerInfo
+    intent: Get mining account fee and worker info
+    question: What fees does my mining account pay and how many workers does it have?
+  - id: getMiningWorkerNames
+    intent: List online mining workers
+    question: Which workers are currently online on my mining account?
+  - id: getMiningWorkerHashrate
+    intent: Get a mining worker's hashrate history
+    question: How has one specific mining worker performed over time?
+  - id: createMiningWatcherLink
+    intent: Create a mining account watcher link
+    question: Can I share mining account data with someone without giving them my key?
+  phrasing_ops: 11
   slug: whitebit-mining-pool-api
 - baseURL: https://whitebit.com
   baseurl_source: spec
   description: Partner-facing endpoints for managing API keys created via the OAuth API key flow. Available on the global server (`https://whitebit.com`) only. The EU server (`https://whitebit.eu`) does not expose t
   name: WhiteBIT OAuth API Keys API
+  phrasing_intents:
+  - id: getOauth2ApiKeyInfo
+    intent: Check whether an OAuth API key exists
+    question: Has my partner already issued an API key for the authenticated user?
+  - id: getOauth2ApiKeyByExternalIdSecret
+    intent: Retrieve an OAuth API key's secret
+    question: Where do I get the secret for a partner-issued API key?
+  - id: deleteOauth2ApiKeyByExternalId
+    intent: Delete an OAuth API key
+    question: How do I delete a partner-issued API key?
+  phrasing_ops: 3
   slug: whitebit-oauth-api-keys-api
 - baseURL: https://whitebit.com
   baseurl_source: spec
   conformant_ops: 7
   description: Public endpoints for market data and trading information
   name: WhiteBIT Public API V1 API
+  phrasing_intents:
+  - id: getApiV1PublicMarkets
+    intent: List all trading markets
+    question: Which trading pairs are available on WhiteBIT?
+  - id: getApiV1PublicTickers
+    intent: Get recent activity across all markets
+    question: What is the latest price and volume on every market?
+  - id: getApiV1PublicTicker
+    intent: Get recent activity for one market
+    question: What is the latest price and volume on BTC/USDT?
+  - id: getApiV1PublicKline
+    intent: Get candlestick data for a market
+    question: Can I get hourly candles for BTC/USDT?
+  - id: getApiV1PublicSymbols
+    intent: List all tradable symbols
+    question: Which symbols are enabled for trading?
+  - id: getApiV1PublicDepthResult
+    intent: Get the order book for a market
+    question: What are the best bid and ask prices for BTC/USDT?
+  - id: getApiV1PublicHistory
+    intent: Get trade history for a market
+    question: What trades have executed on BTC/USDT?
+  phrasing_ops: 7
   slug: whitebit-public-api-v1-api
 - baseURL: https://whitebit.com
   baseurl_source: spec
   conformant_ops: 5
   description: Public endpoints for market data, trading information, and platform status
   name: WhiteBIT Public API V4 API
+  phrasing_intents:
+  - id: getApiV4PublicPlatformStatus
+    intent: Check platform maintenance status
+    question: Is the exchange currently in maintenance?
+  - id: getApiV4PublicMarkets
+    intent: List spot, futures and TradFi markets
+    question: What spot and futures pairs can I trade?
+  - id: getApiV4PublicTicker
+    intent: Get 24-hour market activity
+    question: What is the 24-hour volume and price change for each market?
+  - id: getApiV4PublicAssets
+    intent: Check deposit and withdrawal status of assets
+    question: Are deposits enabled for a given asset?
+  - id: getApiV4PublicOrderbookByMarket
+    intent: Get the full order book for a market
+    question: What are the current buy and sell orders stacked on a market?
+  - id: getApiV4PublicOrderbookDepthByMarket
+    intent: Get depth near the last price
+    question: What price levels are within ±2% of the current market price?
+  - id: getApiV4PublicTradesByMarket
+    intent: List recent trades on a market
+    question: What have the most recent trades been on BTC/USDT?
+  - id: getApiV4PublicFee
+    intent: Get deposit and withdrawal fees
+    question: What are the deposit and withdrawal fees for USDT?
+  phrasing_ops: 14
   slug: whitebit-public-api-v4-api
 - baseURL: https://whitebit.com
   baseurl_source: spec
   description: Endpoints for spot trading operations
   name: WhiteBIT Spot Trading API
+  phrasing_intents:
+  - id: tradeAccountBalance
+    intent: Check my trading account balance
+    question: How much of each currency do I have available to trade?
+  - id: createLimitOrder
+    intent: Place a limit order
+    question: How do I buy or sell a coin at a specific price?
+  - id: createBulkLimitOrder
+    intent: Place several limit orders at once
+    question: Can I submit many limit orders in one request?
+  - id: createMarketOrder
+    intent: Place a market order
+    question: How do I buy or sell a coin right now at the best available price?
+  - id: createStockMarketOrder
+    intent: Place a stock-amount market order
+    question: Can I place a market order where the amount is in the base currency on both sides?
+  - id: createStopLimitOrder
+    intent: Place a stop-limit order
+    question: How do I buy a coin once the price hits a stop level?
+  - id: createStopMarketOrder
+    intent: Place a stop-market order
+    question: How do I sell a coin automatically once the price drops to a stop level?
+  - id: cancelOrder
+    intent: Cancel an order
+    question: How do I cancel a single order by its ID?
+  phrasing_ops: 18
   slug: whitebit-spot-trading-api
 - baseURL: https://whitebit.com
   baseurl_source: spec
   description: Sub-account API key management
   name: WhiteBIT Sub-Account API Keys API
+  phrasing_intents:
+  - id: createSubAccountApiKey
+    intent: Create an API key for a sub-account
+    question: How do I create a new API key for a sub-account?
+  - id: editSubAccountApiKey
+    intent: Restrict or rename a sub-account API key
+    question: How do I restrict an existing sub-account API key to specific URLs?
+  - id: deleteSubAccountApiKey
+    intent: Delete a sub-account API key
+    question: How do I revoke an API key on a sub-account?
+  - id: listSubAccountApiKeys
+    intent: List API keys for a sub-account
+    question: Which API keys exist on a sub-account?
+  - id: resetSubAccountApiKey
+    intent: Regenerate a sub-account API key
+    question: How do I rotate the secret of a sub-account API key?
+  - id: listSubAccountApiKeyIpAddresses
+    intent: List allowed IPs for a sub-account API key
+    question: Which IP addresses are allowed for a sub-account API key?
+  - id: createSubAccountApiKeyIpAddress
+    intent: Allow an IP for a sub-account API key
+    question: How do I restrict a sub-account API key to a single IP?
+  - id: deleteSubAccountApiKeyIpAddress
+    intent: Block an IP from a sub-account API key
+    question: How do I stop a specific IP from using a sub-account API key?
+  phrasing_ops: 8
   slug: whitebit-sub-account-api-keys-api
 - baseURL: https://whitebit.com
   baseurl_source: spec
   description: Sub-account management
   name: WhiteBIT Sub Account API
+  phrasing_intents:
+  - id: createSubAccount
+    intent: Create a sub-account
+    question: How do I create a sub-account for a trader?
+  - id: deleteSubAccount
+    intent: Delete a sub-account
+    question: How do I delete a sub-account?
+  - id: editSubAccount
+    intent: Edit a sub-account
+    question: How do I rename a sub-account?
+  - id: listSubAccounts
+    intent: List sub-accounts
+    question: Which sub-accounts do I have?
+  - id: subAccountTransfer
+    intent: Transfer funds to or from a sub-account
+    question: How do I move funds from my main account to a sub-account?
+  - id: blockSubAccount
+    intent: Block a sub-account
+    question: How do I freeze a sub-account?
+  - id: unblockSubAccount
+    intent: Unblock a sub-account
+    question: How do I unlock a blocked sub-account?
+  - id: getSubAccountBalances
+    intent: Get a sub-account's balances
+    question: What balances does a sub-account hold?
+  phrasing_ops: 12
   slug: whitebit-sub-account-api
 - baseURL: https://whitebit.com
   baseurl_source: spec
   description: Balance transfer operations
   name: WhiteBIT Transfer API
+  phrasing_intents:
+  - id: transferBetweenBalances
+    intent: Move funds between main, spot and collateral balances
+    question: How do I move funds from my main balance to spot?
+  - id: getMainAccountTransferHistory
+    intent: List transfers between main, spot and collateral balances
+    question: What transfers have happened between my main, spot and collateral balances?
+  phrasing_ops: 2
   slug: whitebit-transfer-api
 - baseURL: https://whitebit.com
   baseurl_source: spec
   description: Travel Rule compliance endpoints for deposits and withdrawals
   name: WhiteBIT Travel Rule API
+  phrasing_intents:
+  - id: getTravelRuleVasps
+    intent: List VASPs available for travel rule data
+    question: Which virtual asset service providers can I pick when submitting travel rule data?
+  - id: submitTravelRuleDepositVerification
+    intent: Submit originator data for a deposit
+    question: How do I submit travel rule originator data for a deposit?
+  phrasing_ops: 2
   slug: whitebit-travel-rule-api
 - baseURL: https://whitebit.com
   baseurl_source: spec
   description: Cryptocurrency and fiat withdrawal operations
   name: WhiteBIT Withdraw API
+  phrasing_intents:
+  - id: createWithdraw
+    intent: Withdraw funds from the main account
+    question: How do I withdraw crypto or fiat from my main account?
+  - id: createWithdrawPay
+    intent: Withdraw funds and pay the fee out of my balance
+    question: How do I withdraw USDT from my account and pay the fee myself?
+  - id: createExpressWithdrawToken
+    intent: Create an instant internal transfer token
+    question: Can I charge a partner's balance instantly without a blockchain withdrawal?
+  phrasing_ops: 3
   slug: whitebit-withdraw-api
 artifact_total: 105
 asyncapis:
@@ -669,13 +1061,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 53.56
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.1
+  delta: 0.0
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
@@ -683,7 +1075,7 @@ score:
     developer_ergonomics: 69.1
     discoverability: 73.3
     operational_transparency: 33.3
-  previous_composite: 55.7
+  previous_composite: 53.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -699,8 +1091,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 21.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

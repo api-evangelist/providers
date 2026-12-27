@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 7
 apis:
 - description: Key-authenticated REST API (v1) to list, search (including Pro semantic search) and retrieve agent skills with their security grades, list categories, read key usage statistics, and scan a skill (ZIP,
@@ -65,27 +67,61 @@ apis:
   baseurl_source: declared
   description: The Categories API from Skills Directory — 1 operation(s) for categories.
   name: Skills Directory Categories API
+  phrasing_intents:
+  - id: listCategories
+    intent: List skill categories
+    question: What skill categories are available?
+  phrasing_ops: 1
   slug: skillsdirectory-com-categories-api
 - baseURL: https://www.skillsdirectory.com/api/v1
   baseurl_source: declared
   conformant_ops: 2
   description: The Registry API from Skills Directory — 2 operation(s) for registry.
   name: Skills Directory Registry API
+  phrasing_intents:
+  - id: get_api_registry
+    intent: List skills in the registry
+    question: Which skills are in the Skills Directory registry?
+  - id: get_api_registry_slug
+    intent: Get a skill by slug
+    question: How do I look up a skill by its slug?
+  phrasing_ops: 2
   slug: skillsdirectory-com-registry-api
 - baseURL: https://www.skillsdirectory.com/api/v1
   baseurl_source: declared
   description: The Scan API from Skills Directory — 1 operation(s) for scan.
   name: Skills Directory Scan API
+  phrasing_intents:
+  - id: post_api_v1_scan
+    intent: Grade a skill with the directory rules
+    question: How does the Skills Directory grade a skill?
+  phrasing_ops: 1
   slug: skillsdirectory-com-scan-api
 - baseURL: https://www.skillsdirectory.com/api/v1
   baseurl_source: declared
   description: The Skills API from Skills Directory — 3 operation(s) for skills.
   name: Skills Directory Skills API
+  phrasing_intents:
+  - id: get_api_v1_skills_slug
+    intent: Get a skill by slug
+    question: What does a particular skill cover, given its slug?
+  - id: listSkills
+    intent: List skills with filtering and sorting
+    question: Which skills exist in a given category?
+  - id: searchSkills
+    intent: Semantic search for skills using AI embeddings
+    question: Can I find skills with AI-powered semantic search instead of keywords?
+  phrasing_ops: 3
   slug: skillsdirectory-com-skills-api
 - baseURL: https://www.skillsdirectory.com/api/v1
   baseurl_source: declared
   description: The Stats API from Skills Directory — 1 operation(s) for stats.
   name: Skills Directory Stats API
+  phrasing_intents:
+  - id: getStats
+    intent: Get API key usage statistics
+    question: How many requests has my API key made in the last 7 days?
+  phrasing_ops: 1
   slug: skillsdirectory-com-stats-api
 artifact_total: 22
 common:
@@ -363,7 +399,7 @@ score:
     catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
@@ -371,7 +407,7 @@ score:
     developer_ergonomics: 51.2
     discoverability: 80.0
     operational_transparency: 42.9
-  previous_composite: 52.0
+  previous_composite: 51.9
   provenance:
     conformance: derived
     contracts:
@@ -386,8 +422,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

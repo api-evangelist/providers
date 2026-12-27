@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 50.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 139
   human_in_the_loop: 0
@@ -792,7 +794,7 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 35.6
@@ -800,7 +802,7 @@ score:
     developer_ergonomics: 84.3
     discoverability: 80.0
     operational_transparency: 78.6
-  previous_composite: 78.4
+  previous_composite: 78.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -817,8 +819,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -845,10 +847,13 @@ skill_count: 3
 skills:
 - name: google-cloud-logging-query-logs-with-mcp
   slug: google-cloud-logging-query-logs-with-mcp
+  url: https://artifacts.apis.io/google-cloud-logging/skills/google-cloud-logging-query-logs-with-mcp.md
 - name: google-cloud-logging-route-logs-with-a-sink
   slug: google-cloud-logging-route-logs-with-a-sink
+  url: https://artifacts.apis.io/google-cloud-logging/skills/google-cloud-logging-route-logs-with-a-sink.md
 - name: google-cloud-logging-write-and-query-logs
   slug: google-cloud-logging-write-and-query-logs
+  url: https://artifacts.apis.io/google-cloud-logging/skills/google-cloud-logging-write-and-query-logs.md
 slug: google-cloud-logging
 tags:
 - Cloud

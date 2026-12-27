@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: documented
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 36.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -62,16 +64,55 @@ apis:
   baseurl_source: declared
   description: The Collections API from vectorpanda-com — 7 operation(s) for collections.
   name: vectorpanda-com Collections API
+  phrasing_intents:
+  - id: getApiV1Collections
+    intent: List vector collections
+    question: Which vector collections do I have?
+  - id: postApiV1Collections
+    intent: Create a vector collection
+    question: How do I create a new collection to store vector data?
+  - id: getApiV1CollectionsByCollection
+    intent: Describe a vector collection
+    question: What status is my collection in, and how many vectors does it hold?
+  - id: deleteApiV1CollectionsByCollection
+    intent: Delete a vector collection
+    question: How do I delete a collection I no longer need?
+  - id: getApiV1CollectionsByCollectionStatus
+    intent: Poll a collection's readiness
+    question: Is my collection ready to query yet?
+  - id: postApiV1CollectionsByCollectionFilesByFilename
+    intent: Upload a vector data file
+    question: How do I upload a Parquet or CSV file of vectors to a collection?
+  - id: putApiV1CollectionsByCollectionFilesByFilename
+    intent: Replace a file in a collection
+    question: How do I overwrite an existing file in a collection?
+  - id: deleteApiV1CollectionsByCollectionFilesByFilename
+    intent: Delete a file from a collection
+    question: How do I remove one file from a collection?
+  phrasing_ops: 11
   slug: vectorpanda-com-collections-api
 - baseURL: https://api.vectorpanda.com
   baseurl_source: declared
   description: The Health API from vectorpanda-com — 1 operation(s) for health.
   name: vectorpanda-com Health API
+  phrasing_intents:
+  - id: getApiV1Health
+    intent: Check the service health
+    question: Is the VectorPanda service up right now?
+  phrasing_ops: 1
   slug: vectorpanda-com-health-api
 - baseURL: https://api.vectorpanda.com
   baseurl_source: declared
   description: The Query API from vectorpanda-com — 2 operation(s) for query.
   name: vectorpanda-com Query API
+  phrasing_intents:
+  - id: postApiV1Query
+    intent: Search a vector collection by similarity
+    question: How do I find the most similar vectors to a query vector in a collection?
+  - id: postApiV1QueryBatch
+    intent: Run many vector searches in one request
+    question: Can I send several vector similarity searches in a single request?
+  phrasing_ops: 2
   slug: vectorpanda-com-query-api
 artifact_total: 18
 common:
@@ -313,7 +354,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 53.15
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 74.0
     catalog_earned_first_party: 12.0
     catalog_gap: 41.0
@@ -349,8 +390,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

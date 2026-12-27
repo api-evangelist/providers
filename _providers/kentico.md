@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: full
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 5
 apis:
 - description: Auto-generated GraphQL API endpoint for each headless channel in Xperience by Kentico. Supports querying content items with filtering, sorting, pagination, linked items, language variants, taxonomy ta
@@ -404,8 +406,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -433,52 +435,76 @@ skill_count: 25
 skills:
 - name: automation-action
   slug: kentico-digital-experience-automation-action
+  url: https://artifacts.apis.io/kentico/skills/kentico-digital-experience-automation-action.md
 - name: automation-condition
   slug: kentico-digital-experience-automation-condition
+  url: https://artifacts.apis.io/kentico/skills/kentico-digital-experience-automation-condition.md
 - name: automation-trigger
   slug: kentico-digital-experience-automation-trigger
+  url: https://artifacts.apis.io/kentico/skills/kentico-digital-experience-automation-trigger.md
 - name: migrate-code-component
   slug: kentico-kx13-migration-migrate-code-component
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-code-component.md
 - name: migrate-code-global
   slug: kentico-kx13-migration-migrate-code-global
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-code-global.md
 - name: migrate-code-page-visual
   slug: kentico-kx13-migration-migrate-code-page-visual
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-code-page-visual.md
 - name: migrate-code-page-widgets
   slug: kentico-kx13-migration-migrate-code-page-widgets
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-code-page-widgets.md
 - name: migrate-code-page
   slug: kentico-kx13-migration-migrate-code-page
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-code-page.md
 - name: migrate-content-appsettings
   slug: kentico-kx13-migration-migrate-content-appsettings
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-content-appsettings.md
 - name: migrate-content-audit
   slug: kentico-kx13-migration-migrate-content-audit
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-content-audit.md
 - name: migrate-content-classes
   slug: kentico-kx13-migration-migrate-content-classes
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-content-classes.md
 - name: migrate-content-eval
   slug: kentico-kx13-migration-migrate-content-eval
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-content-eval.md
 - name: migrate-content-fields
   slug: kentico-kx13-migration-migrate-content-fields
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-content-fields.md
 - name: migrate-content-items
   slug: kentico-kx13-migration-migrate-content-items
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-content-items.md
 - name: migrate-content-plan
   slug: kentico-kx13-migration-migrate-content-plan
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-content-plan.md
 - name: migrate-content-run
   slug: kentico-kx13-migration-migrate-content-run
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-content-run.md
 - name: migrate-content-widgets
   slug: kentico-kx13-migration-migrate-content-widgets
+  url: https://artifacts.apis.io/kentico/skills/kentico-kx13-migration-migrate-content-widgets.md
 - name: cd-repository-configure
   slug: kentico-project-lifecycle-cd-repository-configure
+  url: https://artifacts.apis.io/kentico/skills/kentico-project-lifecycle-cd-repository-configure.md
 - name: update-xperience
   slug: kentico-project-lifecycle-update-xperience
+  url: https://artifacts.apis.io/kentico/skills/kentico-project-lifecycle-update-xperience.md
 - name: agentify
   slug: kentico-web-development-agentify
+  url: https://artifacts.apis.io/kentico/skills/kentico-web-development-agentify.md
 - name: content-retrieval
   slug: kentico-web-development-content-retrieval
+  url: https://artifacts.apis.io/kentico/skills/kentico-web-development-content-retrieval.md
 - name: design-to-content
   slug: kentico-web-development-design-to-content
+  url: https://artifacts.apis.io/kentico/skills/kentico-web-development-design-to-content.md
 - name: design-validation
   slug: kentico-web-development-design-validation
+  url: https://artifacts.apis.io/kentico/skills/kentico-web-development-design-validation.md
 - name: page-builder-structure
   slug: kentico-web-development-page-builder-structure
+  url: https://artifacts.apis.io/kentico/skills/kentico-web-development-page-builder-structure.md
 slug: kentico
 tags:
 - CMS

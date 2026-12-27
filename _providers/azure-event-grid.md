@@ -40,16 +40,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-12-20'
+  score: 25.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 86
   human_in_the_loop: 0
@@ -152,27 +154,37 @@ apis:
   description: The VerifiedPartners API from Azure Event Grid — 2 operation(s) for verifiedpartners.
   name: Azure Event Grid Verified Partners API
   slug: azure-event-grid-verifiedpartners-api
+- baseURL: https://{topic-endpoint}.{region}.eventgrid.azure.net
+  baseurl_source: declared
+  description: Namespace topic publish, receive, acknowledge
+  name: Azure Event Grid Namespace Topics API
+  slug: azure-event-grid-namespace-topics-api
+- baseURL: https://{topic-endpoint}.{region}.eventgrid.azure.net
+  baseurl_source: declared
+  description: Publish events to a topic
+  name: Azure Event Grid Publish API
+  slug: azure-event-grid-publish-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The Event Subscriptions API from Azure Event Grid — 37 operation(s) for event subscriptions.
+  description: The Event Subscriptions API from Azure Event Grid, for event subscriptions.
   name: Azure Event Grid Event Subscriptions API
   slug: azure-event-grid-event-subscriptions-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The Partner Configurations API from Azure Event Grid — 5 operation(s) for partner configurations.
+  description: The Partner Configurations API from Azure Event Grid, for partner configurations.
   name: Azure Event Grid Partner Configurations API
   slug: azure-event-grid-partner-configurations-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The Private Endpoint Connections API from Azure Event Grid — 2 operation(s) for private endpoint connections.
+  description: The Private Endpoint Connections API from Azure Event Grid, for private endpoint connections.
   name: Azure Event Grid Private Endpoint Connections API
   slug: azure-event-grid-private-endpoint-connections-api
 - baseURL: https://{topic-endpoint}.{region}.eventgrid.azure.net
   baseurl_source: declared
-  description: The Topics API from Azure Event Grid — 13 operation(s) for topics.
+  description: The Topics API from Azure Event Grid, for topics.
   name: Azure Event Grid Topics API
   slug: azure-event-grid-topics-api
-artifact_total: 115
+artifact_total: 117
 collections:
 - collection_type: open
   name: Azure Event Grid Publisher Namespace Topics API
@@ -187,7 +199,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/azure-event-grid/capabilities/azure-event-grid-capability-edges.yml
   title: Azure Event Grid Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/azure-event-grid-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/azure-event-grid/finops/azure-event-grid-finops.yml
@@ -276,12 +288,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/azure-event-grid/hosts/azure-event-grid-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/azure-event-grid-hosts.yml
 - group: other
   href: https://artifacts.apis.io/azure-event-grid/vendors/azure-event-grid-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/azure-event-grid-vendors.yml
 - group: build
   href: https://artifacts.apis.io/azure-event-grid/packages/azure-event-grid-packages.yml
@@ -648,7 +660,7 @@ modified: '2026-05-11'
 name: Azure Event Grid
 nav: Providers
 network: true
-overview: 'Azure Event Grid publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Operations API, Ca Certificates API, Channels API, and 20 more. Tagged areas include Eventing, Event-Driven, Pub/Sub, Messaging, and Webhook.
+overview: 'Azure Event Grid publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Operations API, Ca Certificates API, Channels API, and 22 more. Tagged areas include Eventing, Event-Driven, Pub/Sub, Messaging, and Webhook.
 
 
   The Azure Event Grid catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -666,16 +678,16 @@ rate_limits:
   slug: azure-event-grid-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 98
+  effective_rule_count: 105
   extends:
   - spectral:oas
   name: Azure Event Grid API Rules
-  rule_count: 57
+  rule_count: 64
   severity_counts:
     error: 42
     hint: 0
-    info: 2
-    warn: 13
+    info: 4
+    warn: 18
   slug: azure-event-grid-rules
 scopes:
 - name: Azure Event Grid Scopes
@@ -684,7 +696,7 @@ scopes:
   summary_line: 2 scopes · implicit/clientCredentials
 score:
   band: exemplar
-  composite: 67.2
+  composite: 68.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -699,43 +711,43 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 61.77
+    base: 62.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.21
+    uncapped: 68.14
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 85.8
     catalog_earned_first_party: 20.0
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.9
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 59.1
-    developer_ergonomics: 66.9
+    contract_quality: 59.2
+    developer_ergonomics: 71.4
     discoverability: 89.3
     operational_transparency: 71.4
-  previous_composite: 68.4
+  previous_composite: 67.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 95.5
+      callable: 95.8
       derived: 0
       marker_coverage: 0.0
-      total: 22
+      total: 24
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -758,8 +770,10 @@ skill_count: 2
 skills:
 - name: azure-event-grid-provision-topic-subscription
   slug: azure-event-grid-provision-topic-subscription
+  url: https://artifacts.apis.io/azure-event-grid/skills/azure-event-grid-provision-topic-subscription.md
 - name: azure-event-grid-pull-delivery
   slug: azure-event-grid-pull-delivery
+  url: https://artifacts.apis.io/azure-event-grid/skills/azure-event-grid-pull-delivery.md
 slug: azure-event-grid
 tags:
 - Eventing

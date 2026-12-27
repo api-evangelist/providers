@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -58,56 +60,6 @@ agentic_access:
   summary_line: 29 operations · 11 acting
 api_count: 2
 apis:
-- baseURL: https://api.haloconnect.io
-  baseurl_source: declared
-  description: Query practice data using FHIR resources.
-  name: Halo Connect FHIR API
-  phrasing_intents:
-  - id: getFhirQuery
-    intent: Search FHIR resources with a GET query
-    question: How do I search a desktop site's FHIR resources with a long query string?
-  - id: postFhirSearch
-    intent: Search FHIR resources with a POST body
-    question: Is there a POST endpoint for FHIR searches that keeps sensitive parameters out of logs?
-  - id: getIntegratorSitesBySiteIdFhirR4ByFhirParameters
-    intent: Search FHIR resources with a GET query
-    question: How do I search FHIR resources on a site through the integrator API?
-  - id: postIntegratorSitesBySiteIdFhirR4ByResourceSearch
-    intent: Search FHIR resources with a POST body
-    question: Is there a POST FHIR search for integrator sites that avoids URL length limits?
-  phrasing_ops: 4
-  slug: halo-connect-fhir-api
-- baseURL: https://api.haloconnect.io
-  baseurl_source: declared
-  description: The Registered Queries API from Halo Connect — 6 operation(s) for registered queries.
-  name: Halo Connect Registered Queries API
-  phrasing_intents:
-  - id: createRegisteredQuery
-    intent: Create a registered query on a desktop site
-    question: How do I schedule a command to run on a desktop site at a set frequency?
-  - id: getRegisteredQueries
-    intent: List registered queries on a desktop site
-    question: Which queries are queued for execution on my desktop site?
-  - id: getRegisteredQuery
-    intent: Get a registered query on a desktop site
-    question: What are the details of a registered query on a desktop site?
-  - id: cancelRegisteredQuery
-    intent: Cancel a registered query on a desktop site
-    question: How do I stop a registered query on a desktop site before it runs?
-  - id: getRegisteredQueryResult
-    intent: Get results of a completed registered query
-    question: Did my registered query on a desktop site finish, and what did it return?
-  - id: postIntegratorSitesBySiteIdQueriesRegistered
-    intent: Create a registered query for a site
-    question: Can I register a custom query for a site to run at a set frequency?
-  - id: getIntegratorSitesBySiteIdQueriesRegistered
-    intent: List registered queries on an integrator site
-    question: Which queries are queued for execution on my integrator site?
-  - id: getIntegratorSitesBySiteIdQueriesRegisteredByQueryId
-    intent: Get a registered query on an integrator site
-    question: What are the details of a registered query on an integrator site?
-  phrasing_ops: 10
-  slug: halo-connect-registered-queries-api
 - baseURL: https://api.haloconnect.io
   baseurl_source: declared
   description: Endpoints for practice onboarding and site metadata.
@@ -129,6 +81,66 @@ apis:
   slug: halo-connect-sites-api
 - baseURL: https://api.haloconnect.io
   baseurl_source: declared
+  description: Obtain authorization tokens for desktop applications to authenticate API requests.
+  name: Halo Connect Tokens API
+  phrasing_intents:
+  - id: obtainToken
+    intent: Get an authorization token for a desktop app
+    question: How do I get an auth token for a desktop application that uses SQL Passthrough or FHIR?
+  phrasing_ops: 1
+  slug: halo-connect-tokens-api
+- baseURL: https://api.haloconnect.io
+  baseurl_source: declared
+  description: Query practice data using FHIR resources.
+  name: Halo Connect FHIR API
+  phrasing_intents:
+  - id: getFhirQuery
+    intent: Search FHIR resources with a GET query
+    question: How do I search a desktop site's FHIR resources with a long query string?
+  - id: postFhirSearch
+    intent: Search FHIR resources with a POST body
+    question: Is there a POST endpoint for FHIR searches that keeps sensitive parameters out of logs?
+  - id: getFhirQuery
+    intent: Search FHIR resources with a GET query
+    question: How do I search FHIR resources on a site through the integrator API?
+  - id: postFhirSearch
+    intent: Search FHIR resources with a POST body
+    question: Is there a POST FHIR search for integrator sites that avoids URL length limits?
+  phrasing_ops: 4
+  slug: halo-connect-fhir-api
+- baseURL: https://api.haloconnect.io
+  baseurl_source: declared
+  description: The Registered Queries API from Halo Connect, for registered queries.
+  name: Halo Connect Registered Queries API
+  phrasing_intents:
+  - id: createRegisteredQuery
+    intent: Create a registered query on a desktop site
+    question: How do I schedule a command to run on a desktop site at a set frequency?
+  - id: getRegisteredQueries
+    intent: List registered queries on a desktop site
+    question: Which queries are queued for execution on my desktop site?
+  - id: getRegisteredQuery
+    intent: Get a registered query on a desktop site
+    question: What are the details of a registered query on a desktop site?
+  - id: cancelRegisteredQuery
+    intent: Cancel a registered query on a desktop site
+    question: How do I stop a registered query on a desktop site before it runs?
+  - id: getRegisteredQueryResult
+    intent: Get results of a completed registered query
+    question: Did my registered query on a desktop site finish, and what did it return?
+  - id: createRegisteredQuery
+    intent: Create a registered query for a site
+    question: Can I register a custom query for a site to run at a set frequency?
+  - id: getRegisteredQueries
+    intent: List registered queries on an integrator site
+    question: Which queries are queued for execution on my integrator site?
+  - id: getRegisteredQuery
+    intent: Get a registered query on an integrator site
+    question: What are the details of a registered query on an integrator site?
+  phrasing_ops: 10
+  slug: halo-connect-registered-queries-api
+- baseURL: https://api.haloconnect.io
+  baseurl_source: declared
   description: Send SQL queries to practices as immediate, async or registered queries. **Immediate queries** are small, time-sensitive queries that return a result in seconds. Response size is limited to 8MB. **Asy
   name: Halo Connect SQL Passthrough API
   phrasing_intents:
@@ -144,13 +156,13 @@ apis:
   - id: getResultPage
     intent: Get one page of results from an async query
     question: How do I fetch the next page of results from a long SQL query?
-  - id: postIntegratorSitesBySiteIdQueriesImmediate
+  - id: createImmediateQuery
     intent: Run a SQL query immediately on a site
     question: How do I run a SQL query against a property management system site right away and get the results back?
-  - id: postIntegratorSitesBySiteIdQueriesAsync
+  - id: createAsyncQuery
     intent: Queue a SQL query for a site
     question: Can I queue a long-running SQL query against a PMS site and check its status later?
-  - id: getIntegratorSitesBySiteIdQueriesByQueryId
+  - id: getQuery
     intent: Check the status of a SQL query
     question: Did the async SQL query I submitted to a site finish or fail?
   - id: getQueryStatusBatch
@@ -158,16 +170,6 @@ apis:
     question: Can I check the status of many SQL queries on a site in one request?
   phrasing_ops: 10
   slug: halo-connect-sql-passthrough-api
-- baseURL: https://api.haloconnect.io
-  baseurl_source: declared
-  description: Obtain authorization tokens for desktop applications to authenticate API requests.
-  name: Halo Connect Tokens API
-  phrasing_intents:
-  - id: obtainToken
-    intent: Get an authorization token for a desktop app
-    question: How do I get an auth token for a desktop application that uses SQL Passthrough or FHIR?
-  phrasing_ops: 1
-  slug: halo-connect-tokens-api
 artifact_total: 18
 asyncapis:
 - description: Halo Cloud delivers HTTPS POST webhook notifications when an async or a registered query completes. The payload does NOT include the query result; the integrator retrieves results via the REST API usi
@@ -181,10 +183,44 @@ collections:
   name: Halo Cloud API for Integrators
   slug: open-halo-connect-integrator
 common:
+- group: design
+  href: https://artifacts.apis.io/halo-connect/rules/halo-connect-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/halo-connect-rules.yml
+- group: design
+  href: https://artifacts.apis.io/halo-connect/vocabulary/halo-connect-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/halo-connect-vocabulary.yml
+- group: auth
+  href: https://artifacts.apis.io/halo-connect/security/halo-connect-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/halo-connect-trust-center.yml
+- group: design
+  href: https://artifacts.apis.io/halo-connect/errors/halo-connect-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/halo-connect-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/halo-connect/hosts/halo-connect-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/halo-connect-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/halo-connect/vendors/halo-connect-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/halo-connect-vendors.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://haloconnect.io/signup?hsLang=en
 - group: other
   href: https://artifacts.apis.io/halo-connect/capabilities/halo-connect-capability-edges.yml
   title: Halo Connect Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/halo-connect-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/halo-connect/agentic-access/halo-connect-agentic-access.yml
@@ -295,11 +331,6 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/halo-connect-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/halo-connect/llms/halo-connect-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/halo-connect-llms.txt
 - group: design
   href: https://artifacts.apis.io/halo-connect/data-model/halo-connect-data-model.yml
   title: ''
@@ -365,13 +396,13 @@ modified: '2026-07-24'
 name: Halo Connect
 nav: Providers
 network: true
-overview: 'Halo Connect publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including FHIR API, Registered Queries API, Sites API, and 2 more. Tagged areas include Healthcare, Australia, FHIR, HL7, and Interoperability.
+overview: 'Halo Connect publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Sites API, Tokens API, FHIR API, and 2 more. Tagged areas include Healthcare, Australia, FHIR, HL7, and Interoperability.
 
 
   The Halo Connect catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Halo Connect''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, changelog, sandbox, and 31 more developer resources.'
+  Halo Connect''s developer surface includes signup flow, authentication, documentation, API reference, getting-started guide, engineering blog, changelog, and 37 more developer resources.'
 random_paper: 11
 rules:
 - authorship: generated
@@ -388,7 +419,7 @@ rules:
   slug: halo-connect-rules
 score:
   band: strong
-  composite: 56.4
+  composite: 59.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -403,20 +434,20 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.64
+    base: 57.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.42
+    uncapped: 59.02
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 41.5
+    artifact_dirs: 40
+    catalog_earned: 42.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 2.6
   facets:
-    access_clarity: 40.4
-    contract_governance: 31.8
+    access_clarity: 51.1
+    contract_governance: 35.6
     contract_quality: 61.6
     developer_ergonomics: 64.5
     discoverability: 73.2
@@ -428,7 +459,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 56.9
+  previous_composite: 56.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -445,8 +476,8 @@ score:
     regime: Health
     regime_id: health
     score: 28.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -471,14 +502,18 @@ security:
   summary_line: CyberCert SMB1001-2023 Level 3 (Gold), ISO 27001 (policies/procedures align to principles; not stated as certified)
 skill_count: 4
 skills:
-- name: Submit an async query and collect results
+- name: submit-an-async-query-and-collect-results
   slug: halo-connect-async-query-and-poll
-- name: Search primary-care data with the FHIR R4 API
+  url: https://artifacts.apis.io/halo-connect/skills/halo-connect-async-query-and-poll.md
+- name: search-primary-care-data-with-the-fhir-r4-api
   slug: halo-connect-fhir-search
-- name: Pair a site and run an immediate query
+  url: https://artifacts.apis.io/halo-connect/skills/halo-connect-fhir-search.md
+- name: pair-a-site-and-run-an-immediate-query
   slug: halo-connect-pair-site-and-query
-- name: Manage registered (recurring) queries
+  url: https://artifacts.apis.io/halo-connect/skills/halo-connect-pair-site-and-query.md
+- name: manage-registered-recurring-queries
   slug: halo-connect-registered-query
+  url: https://artifacts.apis.io/halo-connect/skills/halo-connect-registered-query.md
 slug: halo-connect
 tags:
 - Healthcare

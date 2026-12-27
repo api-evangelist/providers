@@ -1,0 +1,188 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    per_operation_cost_declared: na
+    protected_resource_metadata: false
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 2.5
+  scored_at: '2026-12-26'
+api_count: 0
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/hiration/plans/hiration-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/hiration-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/hiration/conformance/hiration-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/hiration-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/hiration/hosts/hiration-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hiration-hosts.yml
+- group: auth
+  href: https://artifacts.apis.io/hiration/security/hiration-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/hiration-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.hiration.com/
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.hiration.com/blog/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.hiration.com/app/pricing
+- group: start
+  title: ''
+  type: Login
+  url: https://www.hiration.com/app
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.hiration.com/terms-and-conditions/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.hiration.com/privacy/
+created: '2026-12-16'
+description: Hiration (Hiration, Inc.; Indian entity Hiringly Technologies Private Limited) is a Y Combinator-backed AI-powered career platform. It offers an online resume builder with professional templates, instant AI resume reviews, cover letter generation, LinkedIn profile optimization, interview preparation and job search resources, plus a large library of resume examples and a career-advice blog. No public developer API is advertised on its site.
+image: https://d31kzl7c7thvlu.cloudfront.net/ghost/2020/11/hiration_full_logo-1.png
+layout: provider
+modified: '2026-12-16'
+name: Hiration
+nav: Providers
+network: true
+overview: 'Hiration is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Careers, Resume Builder, Artificial Intelligence, and Job Search.
+
+
+  Hiration''s developer surface includes engineering blog, pricing, and 8 more developer resources.'
+plans:
+- name: Hiration Plans Pricing
+  plan_count: 4
+  slug: hiration-plans-pricing
+random_paper: 22
+rate_limits:
+- limit_count: 0
+  name: Hiration Rate Limits
+  slug: hiration-rate-limits
+score:
+  band: emerging
+  composite: 16.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.75
+      facet: regulatory
+      mean: 18.8
+      score: 13.8
+      weight: 0.15
+    base: 17.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.87
+  coverage:
+    artifact_dirs: 12
+    catalog_earned: 39.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 76.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.5
+  facets:
+    access_clarity: 61.7
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 2.3
+    discoverability: 48.2
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 15.4
+  provenance:
+    conformance: first-party
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: weak_tags
+    regime: Employment & Payroll
+    regime_id: employment_payroll
+    score: 13.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Hiration Domain Security
+  slug: hiration-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: hiration
+tags:
+- Company
+- Careers
+- Resume Builder
+- Artificial Intelligence
+- Job Search
+- Interview Preparation
+- Human Resources
+website: https://www.hiration.com/
+---

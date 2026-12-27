@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: full
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 936
   human_in_the_loop: 3
@@ -1271,7 +1273,7 @@ score:
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
     access_clarity: 38.3
     contract_governance: 28.0
@@ -1285,7 +1287,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.5
+  previous_composite: 52.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1308,8 +1310,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1332,50 +1334,73 @@ skill_count: 23
 skills:
 - name: account-sync
   slug: lytics-account-sync
+  url: https://artifacts.apis.io/lytics/skills/lytics-account-sync.md
 - name: audience-advisor
   slug: lytics-audience-advisor
+  url: https://artifacts.apis.io/lytics/skills/lytics-audience-advisor.md
 - name: audience-builder
   slug: lytics-audience-builder
+  url: https://artifacts.apis.io/lytics/skills/lytics-audience-builder.md
 - name: audience-snapshot
   slug: lytics-audience-snapshot
+  url: https://artifacts.apis.io/lytics/skills/lytics-audience-snapshot.md
 - name: campaign-flow-builder
   slug: lytics-campaign-flow-builder
+  url: https://artifacts.apis.io/lytics/skills/lytics-campaign-flow-builder.md
 - name: connection-manager
   slug: lytics-connection-manager
+  url: https://artifacts.apis.io/lytics/skills/lytics-connection-manager.md
 - name: data-health-monitor
   slug: lytics-data-health-monitor
+  url: https://artifacts.apis.io/lytics/skills/lytics-data-health-monitor.md
 - name: entity-lookup
   slug: lytics-entity-lookup
+  url: https://artifacts.apis.io/lytics/skills/lytics-entity-lookup.md
 - name: export-debugger
   slug: lytics-export-debugger
+  url: https://artifacts.apis.io/lytics/skills/lytics-export-debugger.md
 - name: filterql-builder
   slug: lytics-filterql-builder
+  url: https://artifacts.apis.io/lytics/skills/lytics-filterql-builder.md
 - name: flow-manager
   slug: lytics-flow-manager
+  url: https://artifacts.apis.io/lytics/skills/lytics-flow-manager.md
 - name: integration-advisor
   slug: lytics-integration-advisor
+  url: https://artifacts.apis.io/lytics/skills/lytics-integration-advisor.md
 - name: integration-setup
   slug: lytics-integration-setup
+  url: https://artifacts.apis.io/lytics/skills/lytics-integration-setup.md
 - name: job-manager
   slug: lytics-job-manager
+  url: https://artifacts.apis.io/lytics/skills/lytics-job-manager.md
 - name: lytics-agent
   slug: lytics-lytics-agent
+  url: https://artifacts.apis.io/lytics/skills/lytics-lytics-agent.md
 - name: profile-explorer
   slug: lytics-profile-explorer
+  url: https://artifacts.apis.io/lytics/skills/lytics-profile-explorer.md
 - name: profile-investigator
   slug: lytics-profile-investigator
+  url: https://artifacts.apis.io/lytics/skills/lytics-profile-investigator.md
 - name: schema-discovery
   slug: lytics-schema-discovery
+  url: https://artifacts.apis.io/lytics/skills/lytics-schema-discovery.md
 - name: schema-manager
   slug: lytics-schema-manager
+  url: https://artifacts.apis.io/lytics/skills/lytics-schema-manager.md
 - name: schema-optimizer
   slug: lytics-schema-optimizer
+  url: https://artifacts.apis.io/lytics/skills/lytics-schema-optimizer.md
 - name: segment-manager
   slug: lytics-segment-manager
+  url: https://artifacts.apis.io/lytics/skills/lytics-segment-manager.md
 - name: stream-inspector
   slug: lytics-stream-inspector
+  url: https://artifacts.apis.io/lytics/skills/lytics-stream-inspector.md
 - name: webhook-template-builder
   slug: lytics-webhook-template-builder
+  url: https://artifacts.apis.io/lytics/skills/lytics-webhook-template-builder.md
 slug: lytics
 tags:
 - Customer Data Platform

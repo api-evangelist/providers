@@ -41,16 +41,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-12-20'
+  score: 33.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -383,8 +385,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -402,12 +404,16 @@ skill_count: 4
 skills:
 - name: defifintechdirectory-com-build-a-campaign-link
   slug: defifintechdirectory-com-build-a-campaign-link
+  url: https://artifacts.apis.io/defifintechdirectory-com/skills/defifintechdirectory-com-build-a-campaign-link.md
 - name: defifintechdirectory-com-clean-and-fingerprint-data
   slug: defifintechdirectory-com-clean-and-fingerprint-data
+  url: https://artifacts.apis.io/defifintechdirectory-com/skills/defifintechdirectory-com-clean-and-fingerprint-data.md
 - name: defifintechdirectory-com-download-a-skill-pack
   slug: defifintechdirectory-com-download-a-skill-pack
+  url: https://artifacts.apis.io/defifintechdirectory-com/skills/defifintechdirectory-com-download-a-skill-pack.md
 - name: defifintechdirectory-com-plan-a-game-launch
   slug: defifintechdirectory-com-plan-a-game-launch
+  url: https://artifacts.apis.io/defifintechdirectory-com/skills/defifintechdirectory-com-plan-a-game-launch.md
 slug: defifintechdirectory-com
 tags:
 - Company

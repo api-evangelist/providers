@@ -27,7 +27,7 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: true
@@ -41,16 +41,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.4
-  scored_at: '2026-12-20'
+  score: 22.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -108,10 +110,65 @@ collections:
   name: UCSC Genome Browser REST API
   slug: open-ucsc-genomic-data
 common:
+- group: design
+  href: https://artifacts.apis.io/ucsc-genomic-data/rules/ucsc-genomic-data-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ucsc-genomic-data-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ucsc-genomic-data/rules/ucsc-genomic-data-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ucsc-genomic-data-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ucsc-genomic-data/json-ld/ucsc-genomic-data-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ucsc-genomic-data-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ucsc-genomic-data/vocabulary/ucsc-genomic-data-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ucsc-genomic-data-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/ucsc-genomic-data/data-model/ucsc-genomic-data-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/ucsc-genomic-data-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/ucsc-genomic-data/security/ucsc-genomic-data-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/ucsc-genomic-data-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/ucsc-genomic-data/errors/ucsc-genomic-data-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ucsc-genomic-data-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/ucsc-genomic-data/conformance/ucsc-genomic-data-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ucsc-genomic-data-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/ucsc-genomic-data/well-known/ucsc-genomic-data-ucsc-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ucsc-genomic-data-ucsc-security.txt
+- group: agent
+  href: https://artifacts.apis.io/ucsc-genomic-data/well-known/ucsc-genomic-data-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ucsc-genomic-data-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ucsc-genomic-data/hosts/ucsc-genomic-data-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/ucsc-genomic-data-hosts.yml
 - group: other
   href: https://artifacts.apis.io/ucsc-genomic-data/capabilities/ucsc-genomic-data-capability-edges.yml
   title: UCSC Genomic Data Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/ucsc-genomic-data-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/ucsc-genomic-data/plans/ucsc-genomic-data-plans-pricing.yml
@@ -131,7 +188,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://ucsc.edu
+  url: https://genome.ucsc.edu
 - group: agent
   href: https://artifacts.apis.io/ucsc-genomic-data/agentic-access/ucsc-genomic-data-agentic-access.yml
   title: ''
@@ -159,6 +216,13 @@ common:
   title: ''
   type: Blog
   url: https://genome-blog.soe.ucsc.edu/blog/feed
+coverage:
+  detail: Documentation page provides HTML API reference but no machine‑readable OpenAPI/AsyncAPI/GraphQL spec.
+  evidence:
+  - status: 200
+    url: https://genome.ucsc.edu/goldenPath/help/api.html
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2025-03-01'
 description: The UCSC Genome Browser is a widely-used bioinformatics tool providing access to genomic data, sequence information, and annotation tracks for hundreds of organisms. The REST API provides programmatic access to genome assemblies, DNA sequences, annotation tracks, and track hubs. No authentication is required; rate limiting of one request per second is recommended. Data is returned in JSON format.
 examples:
@@ -204,7 +268,7 @@ overview: 'UCSC Genomic Data publishes 1 API contract, indexed on the [APIs.io](
   The UCSC Genomic Data catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  UCSC Genomic Data''s developer surface includes engineering blog and 10 more developer resources.'
+  UCSC Genomic Data''s developer surface includes engineering blog and 21 more developer resources.'
 plans:
 - name: UCSC Genomic Data Plans Pricing
   plan_count: 3
@@ -240,7 +304,7 @@ rules:
   slug: ucsc-genomic-data-rules
 score:
   band: thin
-  composite: 31.6
+  composite: 34.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -249,40 +313,42 @@ score:
       mean: 15.1
       score: 18.0
       weight: 0.15
-    base: 31.2
+    base: 34.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.63
+    uncapped: 34.89
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 67.5
+    artifact_dirs: 29
+    catalog_earned: 72.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 47.5
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 3.3
   facets:
     access_clarity: 6.4
-    contract_governance: 13.6
+    contract_governance: 31.8
     contract_quality: 66.3
     developer_ergonomics: 11.6
-    discoverability: 66.1
+    discoverability: 76.8
     operational_transparency: 21.4
-  previous_composite: 31.4
+  previous_composite: 31.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -306,5 +372,5 @@ tags:
 - Biology
 - Research
 - Open Science
-website: https://ucsc.edu
+website: https://genome.ucsc.edu
 ---

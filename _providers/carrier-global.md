@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: The GraphQL backend behind the Lynx Fleet Dev Portal. Its /public/graphql endpoint answers anonymously and is the only way to reach Carrier's API contracts and integration guides in machine-readable f
@@ -417,8 +419,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -441,12 +443,16 @@ skill_count: 4
 skills:
 - name: carrier-global-container-telemetry
   slug: carrier-global-container-telemetry
+  url: https://artifacts.apis.io/carrier-global/skills/carrier-global-container-telemetry.md
 - name: carrier-global-monitor-cold-chain
   slug: carrier-global-monitor-cold-chain
+  url: https://artifacts.apis.io/carrier-global/skills/carrier-global-monitor-cold-chain.md
 - name: carrier-global-pull-asset-history
   slug: carrier-global-pull-asset-history
+  url: https://artifacts.apis.io/carrier-global/skills/carrier-global-pull-asset-history.md
 - name: carrier-global-send-refrigeration-command
   slug: carrier-global-send-refrigeration-command
+  url: https://artifacts.apis.io/carrier-global/skills/carrier-global-send-refrigeration-command.md
 slug: carrier-global
 tags:
 - HVAC

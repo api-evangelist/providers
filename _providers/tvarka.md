@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 47.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
@@ -677,7 +679,7 @@ score:
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 0.0
   facets:
     access_clarity: 91.5
     contract_governance: 31.8
@@ -696,7 +698,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 73.9
+  previous_composite: 71.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -717,8 +719,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -749,16 +751,22 @@ skill_count: 6
 skills:
 - name: Authenticate a person with a Lithuanian eID card
   slug: tvarka-atk-api-authenticate-with-eid
+  url: https://artifacts.apis.io/tvarka/skills/tvarka-atk-api-authenticate-with-eid.md
 - name: Erase request data on demand (GDPR)
   slug: tvarka-atk-api-erase-request-data
+  url: https://artifacts.apis.io/tvarka/skills/tvarka-atk-api-erase-request-data.md
 - name: Hand a card ceremony off to a phone over NFC
   slug: tvarka-atk-api-nfc-pairing-handoff
+  url: https://artifacts.apis.io/tvarka/skills/tvarka-atk-api-nfc-pairing-handoff.md
 - name: Sign a document with a qualified electronic signature
   slug: tvarka-atk-api-sign-document-qes
+  url: https://artifacts.apis.io/tvarka/skills/tvarka-atk-api-sign-document-qes.md
 - name: Validate, timestamp and archive a signed document
   slug: tvarka-atk-api-validate-timestamp-archive
+  url: https://artifacts.apis.io/tvarka/skills/tvarka-atk-api-validate-timestamp-archive.md
 - name: Collect qualified signatures from several people on one document
   slug: tvarka-sign-api-request-signatures
+  url: https://artifacts.apis.io/tvarka/skills/tvarka-sign-api-request-signatures.md
 slug: tvarka
 tags:
 - Authentication

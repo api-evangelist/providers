@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,10 +48,52 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
-artifact_total: 17
+artifact_total: 18
 common:
+- group: auth
+  href: https://artifacts.apis.io/tops-holding/security/tops-holding-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/tops-holding-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/tops-holding/well-known/tops-holding-shop-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/tops-holding-shop-security.txt
+- group: auth
+  href: https://artifacts.apis.io/tops-holding/well-known/tops-holding-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/tops-holding-security.txt
+- group: agent
+  href: https://artifacts.apis.io/tops-holding/well-known/tops-holding-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/tops-holding-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/tops-holding/hosts/tops-holding-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/tops-holding-hosts.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.topsmarkets.com/Privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.topsmarkets.com/Newsroom
+- group: start
+  title: ''
+  type: Login
+  url: https://www3.topsmarkets.com/retailers/767/login
+- group: auth
+  href: https://artifacts.apis.io/tops-holding/security/tops-holding-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/tops-holding-vulnerability-disclosure.yml
 - group: company
   title: ''
   type: Blog
@@ -99,6 +143,13 @@ common:
   title: Tops Friendly Markets Wikipedia
   type: Wikipedia
   url: https://en.wikipedia.org/wiki/Tops_Friendly_Markets
+coverage:
+  detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
+  evidence:
+  - status: 200
+    url: https://www.topsmarkets.com
+  reason: no-developer-program
+  state: none
 created: '2026-03-24'
 description: Tops Friendly Markets is a regional supermarket chain headquartered in Amherst, New York operating 152 grocery stores and 58 gas station and convenience stores across upstate New York, northern Pennsylvania, and Vermont. In November 2021 Tops Holding II merged with Price Chopper / Market 32 to form Northeast Grocery Inc, a roughly 300-store regional alliance under common ownership. The Tops consumer brand continues to operate an e-commerce platform with online grocery pickup and DoorDash delivery, the BonusPlus loyalty card program with digital coupons and gas rewards, the MoolahVille cash back rewards program, in-store pharmacies, gift cards, and iOS and Android mobile apps. Vendor and supplier engagement is handled through Northeast Shared Services. No public developer API, OpenAPI specification, SDK, webhook, EDI portal, status page, RSS feed, or changelog is published for the Tops brand.
 features:
@@ -122,7 +173,7 @@ network: true
 overview: 'Tops Friendly Markets is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Grocery, Loyalty Programs, Retail, Supermarkets, and Northeast Grocery.
 
 
-  Tops Friendly Markets'' developer surface includes engineering blog and 11 more developer resources.'
+  Tops Friendly Markets'' developer surface includes engineering blog and 20 more developer resources.'
 press:
 - date: ''
   title: Media & Events
@@ -141,34 +192,34 @@ press:
   url: https://rbj.net/2014/08/26/tops-parent-narrows-net-loss-in-second-quarter/
 random_paper: 0
 score:
-  band: minimal
-  composite: 3.2
+  band: emerging
+  composite: 11.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.1
+      contribution: 0.12
       facet: regulatory
       mean: 15.1
-      score: 1.1
+      score: 15.9
       weight: 0.15
-    base: 5.28
+    base: 11.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 3.18
+    uncapped: 11.71
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 8.5
   facets:
-    access_clarity: 0.0
+    access_clarity: 19.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.3
-    discoverability: 48.2
-    operational_transparency: 0.0
+    discoverability: 60.7
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -176,17 +227,18 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 3.0
-  provenance: null
+  previous_composite: 3.2
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 1.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 15.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -197,6 +249,10 @@ security:
   name: Tops Friendly Markets Domain Security
   slug: tops-holding-domain-security
   summary_line: TLSv1.3 · DMARC
+- kind: vulnerability-disclosure
+  name: Tops Friendly Markets Vulnerability Disclosure
+  slug: tops-holding-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: tops-holding
 tags:
 - Grocery

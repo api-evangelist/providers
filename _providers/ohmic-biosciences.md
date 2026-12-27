@@ -1,0 +1,155 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    per_operation_cost_declared: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    ratelimit_headers_declared: na
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-26'
+api_count: 0
+artifact_total: 1
+common:
+- group: other
+  href: https://artifacts.apis.io/ohmic-biosciences/hosts/ohmic-biosciences-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/ohmic-biosciences-hosts.yml
+- group: auth
+  href: https://artifacts.apis.io/ohmic-biosciences/security/ohmic-biosciences-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/ohmic-biosciences-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://ohmicbiosciences.com/
+- group: company
+  title: ''
+  type: Twitter
+  url: https://twitter.com/ohmicbio
+- group: company
+  title: ''
+  type: LinkedIn
+  url: https://www.linkedin.com/company/ohmic-biosciences
+coverage:
+  checked: '2026-12-23'
+  detail: Ohmic Biosciences is a two-person crop-protection biotech whose ohmicbiosciences.com is a single rendered landing sentence linking only Twitter and LinkedIn, with /api, /docs, /llms.txt, /robots.txt and /sitemap.xml all returning 404 and no API, docs or contract anywhere.
+  evidence:
+  - status: 200
+    url: https://ohmicbiosciences.com/
+  - status: 404
+    url: https://ohmicbiosciences.com/api
+  - status: 404
+    url: https://ohmicbiosciences.com/docs
+  - status: 404
+    url: https://ohmicbiosciences.com/llms.txt
+  reason: not-a-software-company
+  state: none
+created: '2026-12-23'
+description: Ohmic Biosciences is a San Francisco agricultural biotechnology company, founded in 2021 and backed by Y Combinator, that combines protein engineering and synthetic biology to create durable solutions to disease in crops, as an alternative to agrochemicals against pests and pathogens. Its website is a single landing page and it publishes no developer program, API documentation or machine-readable contract.
+layout: provider
+modified: '2026-12-23'
+name: Ohmic Biosciences
+nav: Providers
+network: true
+overview: Ohmic Biosciences is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Agriculture, Biotechnology, Synthetic Biology, and Protein Engineering.
+random_paper: 12
+score:
+  band: minimal
+  composite: 2.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.93
+      facet: regulatory
+      mean: 15.1
+      score: 2.2
+      weight: 0.15
+    base: 4.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.53
+  coverage:
+    artifact_dirs: 5
+    catalog_earned: 25.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 90.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 0.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 44.6
+    operational_transparency: 0.0
+  provenance: null
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 2.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Ohmic Biosciences Domain Security
+  slug: ohmic-biosciences-domain-security
+  summary_line: TLSv1.3 · DNSSEC
+slug: ohmic-biosciences
+tags:
+- Company
+- Agriculture
+- Biotechnology
+- Synthetic Biology
+- Protein Engineering
+- Crop Protection
+website: https://ohmicbiosciences.com/
+---

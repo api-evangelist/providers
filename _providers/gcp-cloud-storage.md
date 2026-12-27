@@ -39,21 +39,23 @@ agent_readiness:
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.8
-  scored_at: '2026-12-20'
+  score: 51.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 16
@@ -91,87 +93,6 @@ apis:
     question: How do I disable an Anywhere Cache so it stops serving?
   phrasing_ops: 6
   slug: gcp-cloud-storage-anywherecaches-api
-- baseURL: https://storage.googleapis.com
-  baseurl_source: declared
-  description: The BucketAccessControls API from Google Cloud Storage — 2 operation(s) for bucketaccesscontrols.
-  name: Google Cloud Storage Bucket Access Controls API
-  phrasing_intents:
-  - id: storage.bucketAccessControls.delete
-    intent: Remove a bucket ACL entry
-    question: How do I revoke a user's access to a bucket by deleting their ACL entry?
-  - id: storage.bucketAccessControls.get
-    intent: Get a bucket ACL entry
-    question: What role does a given entity have on my bucket's ACL?
-  - id: storage.bucketAccessControls.patch
-    intent: Change a bucket ACL entry's role
-    question: Can I change just the role of an existing bucket ACL entry without replacing it?
-  - id: storage.bucketAccessControls.update
-    intent: Replace a bucket ACL entry
-    question: How do I change the role of an existing ACL entry on a bucket?
-  - id: storage.bucketAccessControls.insert
-    intent: Add an ACL entry to a bucket
-    question: How do I grant a user or group access to a bucket?
-  - id: storage.bucketAccessControls.list
-    intent: List a bucket's ACL entries
-    question: Who has access to my bucket and what roles do they hold?
-  phrasing_ops: 6
-  slug: gcp-cloud-storage-bucketaccesscontrols-api
-- baseURL: https://storage.googleapis.com
-  baseurl_source: declared
-  description: The Buckets API from Google Cloud Storage — 8 operation(s) for buckets.
-  name: Google Cloud Storage Buckets API
-  phrasing_intents:
-  - id: storage.buckets.delete
-    intent: Delete an empty bucket
-    question: How do I permanently delete a bucket that has no objects in it?
-  - id: storage.buckets.get
-    intent: Get a bucket's metadata
-    question: How do I see the location, storage class and ACLs of a bucket?
-  - id: storage.buckets.patch
-    intent: Partially update a bucket's metadata
-    question: Can I change just a bucket's labels without resending all its metadata?
-  - id: storage.buckets.update
-    intent: Replace a bucket's metadata
-    question: How do I change a bucket's location or storage class?
-  - id: storage.buckets.restore
-    intent: Restore a soft-deleted bucket
-    question: How do I bring back a bucket I soft-deleted?
-  - id: storage.buckets.relocate
-    intent: Relocate a bucket to a new location
-    question: How do I move a bucket to a different region?
-  - id: storage.buckets.getIamPolicy
-    intent: Get a bucket's IAM policy
-    question: What roles and members are granted on a bucket?
-  - id: storage.buckets.setIamPolicy
-    intent: Replace a bucket's IAM policy
-    question: How do I grant a service account read access to a bucket?
-  phrasing_ops: 13
-  slug: gcp-cloud-storage-buckets-api
-- baseURL: https://storage.googleapis.com
-  baseurl_source: declared
-  description: The DefaultObjectAccessControls API from Google Cloud Storage — 2 operation(s) for defaultobjectaccesscontrols.
-  name: Google Cloud Storage Default Object Access Controls API
-  phrasing_intents:
-  - id: storage.defaultObjectAccessControls.delete
-    intent: Remove a bucket's default object ACL entry
-    question: How do I remove a default object ACL entry from a bucket?
-  - id: storage.defaultObjectAccessControls.get
-    intent: Get a bucket's default object ACL entry
-    question: What role does a given entity have on a bucket's default object ACL?
-  - id: storage.defaultObjectAccessControls.patch
-    intent: Change a bucket's default object ACL entry
-    question: Can I change just the role on a default object ACL entry without replacing it?
-  - id: storage.defaultObjectAccessControls.update
-    intent: Replace a bucket's default object ACL entry
-    question: How do I overwrite a default object ACL entry on a bucket?
-  - id: storage.defaultObjectAccessControls.insert
-    intent: Add a default object ACL entry to a bucket
-    question: How do I give a new entity default access to objects in a bucket?
-  - id: storage.defaultObjectAccessControls.list
-    intent: List a bucket's default object ACL entries
-    question: Which entities have default object access on a bucket?
-  phrasing_ops: 6
-  slug: gcp-cloud-storage-defaultobjectaccesscontrols-api
 - baseURL: https://storage.googleapis.com
   baseurl_source: declared
   description: The Folders API from Google Cloud Storage — 4 operation(s) for folders.
@@ -249,7 +170,129 @@ apis:
   slug: gcp-cloud-storage-notifications-api
 - baseURL: https://storage.googleapis.com
   baseurl_source: declared
-  description: The ObjectAccessControls API from Google Cloud Storage — 2 operation(s) for objectaccesscontrols.
+  description: The Operations API from Google Cloud Storage — 4 operation(s) for operations.
+  name: Google Cloud Storage Operations API
+  phrasing_intents:
+  - id: storage.buckets.operations.cancel
+    intent: Cancel a long-running bucket operation
+    question: How do I stop a long-running operation on a bucket?
+  - id: storage.buckets.operations.get
+    intent: Check the status of a bucket operation
+    question: Has my long-running bucket operation finished?
+  - id: storage.buckets.operations.advanceRelocateBucket
+    intent: Advance a bucket relocation operation
+    question: How do I move a bucket to a new location?
+  - id: storage.buckets.operations.list
+    intent: List long-running operations on a bucket
+    question: Which long-running operations are running on my bucket?
+  phrasing_ops: 4
+  slug: gcp-cloud-storage-operations-api
+- baseURL: https://storage.googleapis.com
+  baseurl_source: declared
+  description: The RapidCaches API from Google Cloud Storage — 3 operation(s) for rapidcaches.
+  name: Google Cloud Storage Rapid Caches API
+  phrasing_intents:
+  - id: storage.rapidCaches.insert
+    intent: Create a Rapid Cache instance
+    question: How do I create a Rapid Cache to speed up reads of my bucket?
+  - id: storage.rapidCaches.list
+    intent: List Rapid Cache instances in a bucket
+    question: Which Rapid Cache instances exist in my Cloud Storage bucket?
+  - id: storage.rapidCaches.update
+    intent: Update a Rapid Cache instance
+    question: Can I change the TTL of an existing Rapid Cache?
+  - id: storage.rapidCaches.get
+    intent: Get a Rapid Cache instance
+    question: What is the state and TTL of one Rapid Cache instance?
+  - id: storage.rapidCaches.disable
+    intent: Disable a Rapid Cache instance
+    question: How do I turn off a Rapid Cache I no longer need?
+  phrasing_ops: 5
+  slug: gcp-cloud-storage-rapidcaches-api
+- baseURL: https://storage.googleapis.com
+  baseurl_source: declared
+  description: Operations for managing bucket-level access control lists
+  name: Google Cloud Storage Bucket Access Controls API
+  phrasing_intents:
+  - id: storage.bucketAccessControls.delete
+    intent: Remove a bucket ACL entry
+    question: How do I revoke a user's access to a bucket by deleting their ACL entry?
+  - id: storage.bucketAccessControls.get
+    intent: Get a bucket ACL entry
+    question: What role does a given entity have on my bucket's ACL?
+  - id: storage.bucketAccessControls.patch
+    intent: Change a bucket ACL entry's role
+    question: Can I change just the role of an existing bucket ACL entry without replacing it?
+  - id: storage.bucketAccessControls.update
+    intent: Replace a bucket ACL entry
+    question: How do I change the role of an existing ACL entry on a bucket?
+  - id: storage.bucketAccessControls.insert
+    intent: Add an ACL entry to a bucket
+    question: How do I grant a user or group access to a bucket?
+  - id: storage.bucketAccessControls.list
+    intent: List a bucket's ACL entries
+    question: Who has access to my bucket and what roles do they hold?
+  phrasing_ops: 6
+  slug: gcp-cloud-storage-bucketaccesscontrols-api
+- baseURL: https://storage.googleapis.com
+  baseurl_source: declared
+  description: Operations for managing Cloud Storage buckets
+  name: Google Cloud Storage Buckets API
+  phrasing_intents:
+  - id: storage.buckets.delete
+    intent: Delete an empty bucket
+    question: How do I permanently delete a bucket that has no objects in it?
+  - id: storage.buckets.get
+    intent: Get a bucket's metadata
+    question: How do I see the location, storage class and ACLs of a bucket?
+  - id: storage.buckets.patch
+    intent: Partially update a bucket's metadata
+    question: Can I change just a bucket's labels without resending all its metadata?
+  - id: storage.buckets.update
+    intent: Replace a bucket's metadata
+    question: How do I change a bucket's location or storage class?
+  - id: storage.buckets.restore
+    intent: Restore a soft-deleted bucket
+    question: How do I bring back a bucket I soft-deleted?
+  - id: storage.buckets.relocate
+    intent: Relocate a bucket to a new location
+    question: How do I move a bucket to a different region?
+  - id: storage.buckets.getIamPolicy
+    intent: Get a bucket's IAM policy
+    question: What roles and members are granted on a bucket?
+  - id: storage.buckets.setIamPolicy
+    intent: Replace a bucket's IAM policy
+    question: How do I grant a service account read access to a bucket?
+  phrasing_ops: 13
+  slug: gcp-cloud-storage-buckets-api
+- baseURL: https://storage.googleapis.com
+  baseurl_source: declared
+  description: Operations for managing default object access controls on buckets
+  name: Google Cloud Storage Default Object Access Controls API
+  phrasing_intents:
+  - id: storage.defaultObjectAccessControls.delete
+    intent: Remove a bucket's default object ACL entry
+    question: How do I remove a default object ACL entry from a bucket?
+  - id: storage.defaultObjectAccessControls.get
+    intent: Get a bucket's default object ACL entry
+    question: What role does a given entity have on a bucket's default object ACL?
+  - id: storage.defaultObjectAccessControls.patch
+    intent: Change a bucket's default object ACL entry
+    question: Can I change just the role on a default object ACL entry without replacing it?
+  - id: storage.defaultObjectAccessControls.update
+    intent: Replace a bucket's default object ACL entry
+    question: How do I overwrite a default object ACL entry on a bucket?
+  - id: storage.defaultObjectAccessControls.insert
+    intent: Add a default object ACL entry to a bucket
+    question: How do I give a new entity default access to objects in a bucket?
+  - id: storage.defaultObjectAccessControls.list
+    intent: List a bucket's default object ACL entries
+    question: Which entities have default object access on a bucket?
+  phrasing_ops: 6
+  slug: gcp-cloud-storage-defaultobjectaccesscontrols-api
+- baseURL: https://storage.googleapis.com
+  baseurl_source: declared
+  description: Operations for managing object-level access control lists
   name: Google Cloud Storage Object Access Controls API
   phrasing_intents:
   - id: storage.objectAccessControls.delete
@@ -274,7 +317,7 @@ apis:
   slug: gcp-cloud-storage-objectaccesscontrols-api
 - baseURL: https://storage.googleapis.com
   baseurl_source: declared
-  description: The Objects API from Google Cloud Storage — 11 operation(s) for objects.
+  description: Operations for managing objects within Cloud Storage buckets
   name: Google Cloud Storage Objects API
   phrasing_intents:
   - id: storage.objects.compose
@@ -305,26 +348,7 @@ apis:
   slug: gcp-cloud-storage-objects-api
 - baseURL: https://storage.googleapis.com
   baseurl_source: declared
-  description: The Operations API from Google Cloud Storage — 4 operation(s) for operations.
-  name: Google Cloud Storage Operations API
-  phrasing_intents:
-  - id: storage.buckets.operations.cancel
-    intent: Cancel a long-running bucket operation
-    question: How do I stop a long-running operation on a bucket?
-  - id: storage.buckets.operations.get
-    intent: Check the status of a bucket operation
-    question: Has my long-running bucket operation finished?
-  - id: storage.buckets.operations.advanceRelocateBucket
-    intent: Advance a bucket relocation operation
-    question: How do I move a bucket to a new location?
-  - id: storage.buckets.operations.list
-    intent: List long-running operations on a bucket
-    question: Which long-running operations are running on my bucket?
-  phrasing_ops: 4
-  slug: gcp-cloud-storage-operations-api
-- baseURL: https://storage.googleapis.com
-  baseurl_source: declared
-  description: The Projects API from Google Cloud Storage — 13 operation(s) for projects.
+  description: The Projects API from Google Cloud Storage, for projects.
   name: Google Cloud Storage Projects API
   phrasing_intents:
   - id: storage.projects.hmacKeys.create
@@ -353,28 +377,6 @@ apis:
     question: What is the display name of a particular Cloud Storage location?
   phrasing_ops: 19
   slug: gcp-cloud-storage-projects-api
-- baseURL: https://storage.googleapis.com
-  baseurl_source: declared
-  description: The RapidCaches API from Google Cloud Storage — 3 operation(s) for rapidcaches.
-  name: Google Cloud Storage Rapid Caches API
-  phrasing_intents:
-  - id: storage.rapidCaches.insert
-    intent: Create a Rapid Cache instance
-    question: How do I create a Rapid Cache to speed up reads of my bucket?
-  - id: storage.rapidCaches.list
-    intent: List Rapid Cache instances in a bucket
-    question: Which Rapid Cache instances exist in my Cloud Storage bucket?
-  - id: storage.rapidCaches.update
-    intent: Update a Rapid Cache instance
-    question: Can I change the TTL of an existing Rapid Cache?
-  - id: storage.rapidCaches.get
-    intent: Get a Rapid Cache instance
-    question: What is the state and TTL of one Rapid Cache instance?
-  - id: storage.rapidCaches.disable
-    intent: Disable a Rapid Cache instance
-    question: How do I turn off a Rapid Cache I no longer need?
-  phrasing_ops: 5
-  slug: gcp-cloud-storage-rapidcaches-api
 artifact_total: 112
 collections:
 - collection_type: postman
@@ -411,6 +413,16 @@ collections:
   name: Google Cloud Storage JSON BucketAccessControls Objects API
   slug: open-gcp-cloud-storage-objects-api
 common:
+- group: other
+  href: https://artifacts.apis.io/gcp-cloud-storage/overlays/gcp-cloud-storage-anywherecaches-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/gcp-cloud-storage-anywherecaches-api-phrasing-overlay.yaml
+- group: operate
+  href: https://support.google.com/
+  title: ''
+  type: Support
+  url: https://support.google.com/?utm_source=about&utm_medium=referral&utm_campaign=footer-link
 - group: design
   href: https://artifacts.apis.io/gcp-cloud-storage/rules/gcp-cloud-storage-spectral-rules.yml
   title: ''
@@ -495,11 +507,6 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/gcp-cloud-storage-llms.txt
-- group: build
-  href: https://artifacts.apis.io/gcp-cloud-storage/mcp/gcp-cloud-storage-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/gcp-cloud-storage-tool-crosswalk.yml
 - group: auth
   href: https://artifacts.apis.io/gcp-cloud-storage/well-known/gcp-cloud-storage-security.txt
   title: ''
@@ -513,12 +520,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/gcp-cloud-storage/hosts/gcp-cloud-storage-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/gcp-cloud-storage-hosts.yml
 - group: build
   href: https://artifacts.apis.io/gcp-cloud-storage/integrations/gcp-cloud-storage-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/gcp-cloud-storage-integration-edges.yml
 - group: build
   href: https://artifacts.apis.io/gcp-cloud-storage/packages/gcp-cloud-storage-packages.yml
@@ -572,7 +579,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/gcp-cloud-storage/capabilities/gcp-cloud-storage-capability-edges.yml
   title: Google Cloud Storage Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/gcp-cloud-storage-capability-edges.yml
 - group: build
   title: ''
@@ -913,13 +920,13 @@ modified: '2026-05-19'
 name: Google Cloud Storage
 nav: Providers
 network: true
-overview: 'Google Cloud Storage publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Anywhere Caches API, Bucket Access Controls API, Buckets API, and 10 more. Tagged areas include Archival, Backup, Blob Storage, Cloud Storage, and Data.
+overview: 'Google Cloud Storage publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Anywhere Caches API, Folders API, Managed Folders API, and 10 more. Tagged areas include Archival, Backup, Blob Storage, Cloud Storage, and Data.
 
 
   The Google Cloud Storage catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Google Cloud Storage''s developer surface includes CLI, changelog, pricing, authentication, getting-started guide, developer console, engineering blog, and 53 more developer resources.'
+  Google Cloud Storage''s developer surface includes support, CLI, changelog, pricing, authentication, getting-started guide, developer console, and 54 more developer resources.'
 plans:
 - name: Google Cloud Storage Plans Pricing
   plan_count: 23
@@ -945,13 +952,13 @@ rules:
     warn: 4
   slug: gcp-cloud-storage-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 106
+  effective_rule_count: 109
   extends:
   - spectral:oas
   name: Google Cloud Storage API Rules
-  rule_count: 65
+  rule_count: 68
   severity_counts:
-    error: 58
+    error: 61
     hint: 0
     info: 1
     warn: 6
@@ -975,7 +982,7 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 77.5
+  composite: 78.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -990,9 +997,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 73.59
+    base: 74.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.51
+    uncapped: 78.6
   coverage:
     artifact_dirs: 51
     catalog_earned: 85.0
@@ -1000,12 +1007,12 @@ score:
     catalog_gap: 30.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 1.1
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 77.8
-    developer_ergonomics: 70.3
+    contract_quality: 78.4
+    developer_ergonomics: 75.0
     discoverability: 81.7
     operational_transparency: 78.6
   jurisdiction:
@@ -1013,7 +1020,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 77.4
+  previous_composite: 77.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1030,8 +1037,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1054,8 +1061,10 @@ skill_count: 2
 skills:
 - name: recover-deleted-object
   slug: gcp-cloud-storage-recover-deleted-object
+  url: https://artifacts.apis.io/gcp-cloud-storage/skills/gcp-cloud-storage-recover-deleted-object.md
 - name: upload-and-share-object
   slug: gcp-cloud-storage-upload-and-share-object
+  url: https://artifacts.apis.io/gcp-cloud-storage/skills/gcp-cloud-storage-upload-and-share-object.md
 slug: gcp-cloud-storage
 tags:
 - Archival

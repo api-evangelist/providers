@@ -18,7 +18,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: false
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
@@ -37,38 +37,36 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-12-20'
+  score: 1.1
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: agent
+  href: https://artifacts.apis.io/metis-intelligence/llms/metis-intelligence-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/metis-intelligence-llms.txt
 - group: other
   href: https://artifacts.apis.io/metis-intelligence/hosts/metis-intelligence-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/metis-intelligence-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/metis-intelligence/vendors/metis-intelligence-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/metis-intelligence-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/metis-intelligence/security/metis-intelligence-domain-security.yml
   title: ''
   type: DomainSecurity
   url: security/metis-intelligence-domain-security.yml
-- group: company
-  title: ''
-  type: Website
-  url: https://www.metis-intelligence.com
 coverage:
   checked: '2026-12-19'
   detail: The main website returns a JavaScript shell with no machine‑readable API spec.
@@ -79,6 +77,7 @@ coverage:
   state: unreadable
 created: '2026-12-15'
 description: METIS Intelligence provides advanced AI-driven analytics and intelligence solutions for enterprises, focusing on data integration, predictive modeling, and actionable insights. The company leverages machine learning to help clients transform raw data into strategic decisions across sectors such as finance, healthcare, and technology. Their platform offers customizable dashboards, real-time monitoring, and API access for seamless integration into existing workflows, enabling businesses to enhance operational efficiency and gain competitive advantage.
+image: https://www.firewoodhouston.net/vaults/ii.jpg
 layout: provider
 modified: '2026-12-15'
 name: METIS Intelligence
@@ -88,31 +87,32 @@ overview: METIS Intelligence is profiled on the [APIs.io](https://apis.io/) netw
 random_paper: 18
 score:
   band: minimal
-  composite: 2.8
+  composite: 3.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.68
+      contribution: -2.26
       facet: regulatory
       mean: 15.1
-      score: 3.9
+      score: 0.0
       weight: 0.15
-    base: 4.46
+    base: 5.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 2.78
+    uncapped: 3.28
   coverage:
-    artifact_dirs: 5
-    catalog_earned: 25.0
+    artifact_dirs: 8
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 90.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.1
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 44.6
+    discoverability: 55.4
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -120,6 +120,9 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+    - owner: catalog
+      reason: no_resolvable_host
+  previous_composite: 2.2
   provenance:
     mcp: unknown
   regulatory:
@@ -127,9 +130,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 3.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 0.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -138,7 +142,7 @@ security:
 - kind: domain-security
   name: METIS Intelligence Domain Security
   slug: metis-intelligence-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3
 slug: metis-intelligence
 tags:
 - Artificial Intelligence
@@ -146,5 +150,4 @@ tags:
 - Data Integration
 - Predictive Modeling
 - Enterprise
-website: https://www.metis-intelligence.com
 ---

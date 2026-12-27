@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: served
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -502,18 +504,18 @@ rules:
   slug: riot-games-rules
 score:
   band: developing
-  composite: 50.9
+  composite: 51.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.37
+      contribution: 2.46
       facet: regulatory
       mean: 15.1
-      score: 30.9
+      score: 31.5
       weight: 0.15
     base: 48.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.86
+    uncapped: 50.95
   coverage:
     artifact_dirs: 38
     catalog_earned: 63.3
@@ -529,7 +531,7 @@ score:
     developer_ergonomics: 40.7
     discoverability: 69.6
     operational_transparency: 42.9
-  previous_composite: 50.8
+  previous_composite: 50.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -544,9 +546,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 31.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

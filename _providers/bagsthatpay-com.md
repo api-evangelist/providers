@@ -233,6 +233,7 @@ skill_count: 1
 skills:
 - name: dataset
   slug: bagsthatpay-com-dataset
+  url: https://artifacts.apis.io/bagsthatpay-com/skills/bagsthatpay-com-dataset.md
 slug: bagsthatpay-com
 tags:
 - Finance

@@ -132,6 +132,7 @@ skill_count: 1
 skills:
 - name: bngquotes-co-uk-enquiry
   slug: bngquotes-co-uk-enquiry
+  url: https://artifacts.apis.io/bngquotes-co-uk/skills/bngquotes-co-uk-enquiry.md
 slug: bngquotes-co-uk
 tags:
 - Company

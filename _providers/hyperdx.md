@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The documented v1 API on HyperDX Cloud, covering alerts, dashboards and chart series queries at api.hyperdx.io under /api/v1, authenticated with a Bearer personal API key. Documented as prose on hyper
@@ -537,8 +539,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -557,14 +559,19 @@ skill_count: 5
 skills:
 - name: hyperdx-configure-source
   slug: hyperdx-configure-source
+  url: https://artifacts.apis.io/hyperdx/skills/hyperdx-configure-source.md
 - name: hyperdx-connect-mcp
   slug: hyperdx-connect-mcp
+  url: https://artifacts.apis.io/hyperdx/skills/hyperdx-connect-mcp.md
 - name: hyperdx-create-alert
   slug: hyperdx-create-alert
+  url: https://artifacts.apis.io/hyperdx/skills/hyperdx-create-alert.md
 - name: hyperdx-investigate-incident
   slug: hyperdx-investigate-incident
+  url: https://artifacts.apis.io/hyperdx/skills/hyperdx-investigate-incident.md
 - name: hyperdx-manage-dashboards
   slug: hyperdx-manage-dashboards
+  url: https://artifacts.apis.io/hyperdx/skills/hyperdx-manage-dashboards.md
 slug: hyperdx
 tags:
 - Company

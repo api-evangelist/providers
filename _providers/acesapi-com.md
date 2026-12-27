@@ -38,16 +38,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-12-20'
+  score: 28.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -349,8 +351,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -369,30 +371,43 @@ skill_count: 13
 skills:
 - name: get-head-to-head
   slug: get-head-to-head
+  url: https://artifacts.apis.io/acesapi-com/skills/get-head-to-head.md
 - name: get-match
   slug: get-match
+  url: https://artifacts.apis.io/acesapi-com/skills/get-match.md
 - name: get-matches
   slug: get-matches
+  url: https://artifacts.apis.io/acesapi-com/skills/get-matches.md
 - name: get-player-matches
   slug: get-player-matches
+  url: https://artifacts.apis.io/acesapi-com/skills/get-player-matches.md
 - name: get-player-stats
   slug: get-player-stats
+  url: https://artifacts.apis.io/acesapi-com/skills/get-player-stats.md
 - name: get-player
   slug: get-player
+  url: https://artifacts.apis.io/acesapi-com/skills/get-player.md
 - name: get-rankings
   slug: get-rankings
+  url: https://artifacts.apis.io/acesapi-com/skills/get-rankings.md
 - name: get-ratings
   slug: get-ratings
+  url: https://artifacts.apis.io/acesapi-com/skills/get-ratings.md
 - name: get-schedule
   slug: get-schedule
+  url: https://artifacts.apis.io/acesapi-com/skills/get-schedule.md
 - name: get-surface-splits
   slug: get-surface-splits
+  url: https://artifacts.apis.io/acesapi-com/skills/get-surface-splits.md
 - name: get-tournament
   slug: get-tournament
+  url: https://artifacts.apis.io/acesapi-com/skills/get-tournament.md
 - name: list-tournaments
   slug: list-tournaments
+  url: https://artifacts.apis.io/acesapi-com/skills/list-tournaments.md
 - name: search-players
   slug: search-players
+  url: https://artifacts.apis.io/acesapi-com/skills/search-players.md
 slug: acesapi-com
 tags:
 - Tennis

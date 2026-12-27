@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 1
@@ -62,136 +64,337 @@ apis:
   baseurl_source: spec
   description: The Airtime API from Interswitch — 3 operation(s) for airtime.
   name: Interswitch Airtime API
+  phrasing_intents:
+  - id: listAirtimeTelcos
+    intent: List airtime billers
+    question: Which mobile networks can I buy airtime for?
+  - id: listAirtimeDenominations
+    intent: List airtime denominations for a telco
+    question: What airtime amounts can I buy for a network?
+  - id: rechargeAirtime
+    intent: Top up a mobile number with airtime
+    question: How do I top up a customer's phone with airtime?
+  phrasing_ops: 3
   slug: interswitch-airtime-api
 - baseURL: https://sandbox.interswitchng.com
   baseurl_source: spec
   description: The Balance API from Interswitch — 1 operation(s) for balance.
   name: Interswitch Balance API
+  phrasing_intents:
+  - id: getCardBalance
+    intent: Get a card's balance
+    question: How much is left on a Verve card?
+  phrasing_ops: 1
   slug: interswitch-balance-api
 - baseURL: https://sandbox.interswitchng.com
   baseurl_source: spec
   description: The Billers API from Interswitch — 3 operation(s) for billers.
   name: Interswitch Billers API
+  phrasing_intents:
+  - id: listBillerCategories
+    intent: List biller categories
+    question: What categories of billers are available for payment?
+  - id: listBillersInCategory
+    intent: List billers in a category
+    question: Which billers belong to a particular category?
+  - id: listBillers
+    intent: List all billers
+    question: What billers can I pay through Quickteller?
+  phrasing_ops: 3
   slug: interswitch-billers-api
 - baseURL: https://sandbox.interswitchng.com
   baseurl_source: spec
   description: The Cards API from Interswitch — 5 operation(s) for cards.
   name: Interswitch Cards API
+  phrasing_intents:
+  - id: createCard
+    intent: Issue a new card to a customer
+    question: How do I issue a Verve, debit or prepaid card to a customer?
+  - id: getCard
+    intent: Get a card's details
+    question: What is the status of a card I issued?
+  - id: blockCard
+    intent: Block a card
+    question: How do I block a stolen card?
+  - id: unblockCard
+    intent: Unblock a card
+    question: How do I reactivate a blocked card?
+  - id: validateCard
+    intent: Check a card number is valid
+    question: Is this card number valid before I issue it?
+  phrasing_ops: 5
   slug: interswitch-cards-api
 - baseURL: https://sandbox.interswitchng.com
   baseurl_source: spec
   description: Hosted checkout payment initiation
   name: Interswitch Checkout API
+  phrasing_intents:
+  - id: initiateWebRedirectPayment
+    intent: Redirect a customer to the hosted payment page
+    question: How do I send a customer to Interswitch's hosted payment page?
+  phrasing_ops: 1
   slug: interswitch-checkout-api
 - baseURL: https://sandbox.interswitchng.com
   baseurl_source: spec
   description: The Customer Validation API from Interswitch — 1 operation(s) for customer validation.
   name: Interswitch Customer Validation API
+  phrasing_intents:
+  - id: validateCustomer
+    intent: Validate a customer ID with a biller
+    question: Is a smartcard number valid before I charge it?
+  phrasing_ops: 1
   slug: interswitch-customer-validation-api
 - baseURL: https://sandbox.interswitchng.com
   baseurl_source: spec
   description: The Customers API from Interswitch — 2 operation(s) for customers.
   name: Interswitch Customers API
+  phrasing_intents:
+  - id: getCustomerLoanStatus
+    intent: Check a customer's loan status
+    question: Is a particular customer's loan active or paid off?
+  - id: listCustomerPaymentMethods
+    intent: List a customer's payment methods
+    question: Which payment methods are on file for a customer?
+  phrasing_ops: 2
   slug: interswitch-customers-api
 - baseURL: https://sandbox.interswitchng.com
   baseurl_source: spec
   description: The Demography API from Interswitch — 1 operation(s) for demography.
   name: Interswitch Demography API
+  phrasing_intents:
+  - id: getCustomerDemography
+    intent: Get a customer's demographic profile
+    question: What age, gender and location does the switch know about a customer?
+  phrasing_ops: 1
   slug: interswitch-demography-api
 - baseURL: https://qa.interswitchng.com
   baseurl_source: spec
   description: The Detail API from Interswitch — 1 operation(s) for detail.
   name: Interswitch Detail API
+  phrasing_intents:
+  - id: getTransactionDetail
+    intent: Get a transaction's details
+    question: Can I look up a single transaction by its ID?
+  phrasing_ops: 1
   slug: interswitch-detail-api
 - baseURL: https://sandbox.interswitchng.com
   baseurl_source: spec
   description: The E-Pins API from Interswitch — 1 operation(s) for e-pins.
   name: Interswitch E-Pins API
+  phrasing_intents:
+  - id: purchaseEpinVoucher
+    intent: Buy e-pin vouchers for airtime
+    question: How do I buy e-pin vouchers instead of topping up a phone directly?
+  phrasing_ops: 1
   slug: interswitch-e-pins-api
 - baseURL: https://sandbox.interswitchng.com
   baseurl_source: spec
   description: The Financial Habits API from Interswitch — 1 operation(s) for financial habits.
   name: Interswitch Financial Habits API
+  phrasing_intents:
+  - id: getFinancialHabits
+    intent: Get a customer's financial habits
+    question: What are a customer's spending habits and financial history?
+  phrasing_ops: 1
   slug: interswitch-financial-habits-api
 - baseURL: https://sandbox.interswitchng.com
   baseurl_source: spec
   description: The Financial History API from Interswitch — 2 operation(s) for financial history.
   name: Interswitch Financial History API
+  phrasing_intents:
+  - id: getFinancialHistory
+    intent: Get a customer's financial history
+    question: How much has a customer spent over the last few months?
+  - id: getAverageFinancialHistory
+    intent: Get a customer's average financial history
+    question: What is a customer's average monthly spending?
+  phrasing_ops: 2
   slug: interswitch-financial-history-api
 - baseURL: https://qa.interswitchng.com
   baseurl_source: spec
   description: Card data tokenization
   name: Interswitch Hosted Fields API
+  phrasing_intents:
+  - id: createHostedFieldsSession
+    intent: Collect card details in a hosted fields session
+    question: How do I collect a card payment without touching raw card data?
+  phrasing_ops: 1
   slug: interswitch-hosted-fields-api
 - baseURL: https://sandbox.interswitchng.com
   baseurl_source: spec
   description: The Linking API from Interswitch — 1 operation(s) for linking.
   name: Interswitch Linking API
+  phrasing_intents:
+  - id: linkCard
+    intent: Link a card to a customer
+    question: How do I link a card to a customer?
+  phrasing_ops: 1
   slug: interswitch-linking-api
 - baseURL: https://sandbox.interswitchng.com
   baseurl_source: spec
   description: The Loans API from Interswitch — 3 operation(s) for loans.
   name: Interswitch Loans API
+  phrasing_intents:
+  - id: fundLoan
+    intent: Disburse funds for an accepted loan
+    question: How do I disburse the funds for a loan that has been accepted?
+  - id: debitLoanRepayment
+    intent: Debit a repayment from a borrower's account
+    question: How do I collect a repayment from a borrower's bank account?
+  - id: updateLoanStatus
+    intent: Update a loan's status
+    question: Can I change a loan's status to funded or defaulted?
+  phrasing_ops: 3
   slug: interswitch-loans-api
 - baseURL: https://sandbox.interswitchng.com
   baseurl_source: spec
   description: The Offers API from Interswitch — 2 operation(s) for offers.
   name: Interswitch Offers API
+  phrasing_intents:
+  - id: listLoanOffers
+    intent: List loan offers for a customer
+    question: Which loan offers are available to a customer?
+  - id: acceptLoanOffer
+    intent: Accept a loan offer
+    question: How do I accept a loan offer for a customer?
+  phrasing_ops: 2
   slug: interswitch-offers-api
 - baseURL: https://sandbox.interswitchng.com
   baseurl_source: spec
   description: The Payment Items API from Interswitch — 1 operation(s) for payment items.
   name: Interswitch Payment Items API
+  phrasing_intents:
+  - id: listBillerPaymentItems
+    intent: List payment items for a biller
+    question: What amounts or packages can I pay for a biller like DSTV or MTN?
+  phrasing_ops: 1
   slug: interswitch-payment-items-api
 - baseURL: https://qa.interswitchng.com
   baseurl_source: spec
   description: Hosted payment link generation
   name: Interswitch Payment Links API
+  phrasing_intents:
+  - id: createPaymentLink
+    intent: Create a Pay Bill payment link
+    question: How do I create a payment link for a customer's bill?
+  phrasing_ops: 1
   slug: interswitch-payment-links-api
 - baseURL: https://sandbox.interswitchng.com
   baseurl_source: spec
   description: The Payments API from Interswitch — 5 operation(s) for payments.
   name: Interswitch Payments API
+  phrasing_intents:
+  - id: submitBillPaymentAdvice
+    intent: Submit a bill payment advice
+    question: How do I send a bill payment advice back to Quickteller?
+  - id: generateLendingPaymentToken
+    intent: Generate a lending payment token
+    question: Can I generate a token for a customer's card to pay a loan?
+  - id: validateLendingPaymentTokenOtp
+    intent: Validate a lending payment token OTP
+    question: How do I confirm the OTP for a lending payment token?
+  - id: createCardPayment
+    intent: Authorize and capture a card payment
+    question: How do I capture a card payment using a tokenized card?
+  - id: getPayment
+    intent: Get a card payment
+    question: What is the status of a card payment?
+  phrasing_ops: 5
   slug: interswitch-payments-api
 - baseURL: https://sandbox.interswitchng.com
   baseurl_source: spec
   description: The PIN API from Interswitch — 1 operation(s) for pin.
   name: Interswitch PIN API
+  phrasing_intents:
+  - id: setCardPin
+    intent: Set or reset a card PIN
+    question: How do I set a new PIN on a Verve card?
+  phrasing_ops: 1
   slug: interswitch-pin-api
 - baseURL: https://sandbox.interswitchng.com
   baseurl_source: spec
   description: The Providers API from Interswitch — 1 operation(s) for providers.
   name: Interswitch Providers API
+  phrasing_intents:
+  - id: listLoanProviders
+    intent: List lenders offering loan offers
+    question: Which lenders are offering loan offers?
+  phrasing_ops: 1
   slug: interswitch-providers-api
 - baseURL: https://qa.interswitchng.com
   baseurl_source: spec
   description: The Recurring Charges API from Interswitch — 1 operation(s) for recurring charges.
   name: Interswitch Recurring Charges API
+  phrasing_intents:
+  - id: chargeRecurringToken
+    intent: Charge a stored card token on schedule
+    question: How do I bill a stored card token on a recurring schedule?
+  phrasing_ops: 1
   slug: interswitch-recurring-charges-api
 - baseURL: https://qa.interswitchng.com
   baseurl_source: spec
   description: The Search API from Interswitch — 3 operation(s) for search.
   name: Interswitch Search API
+  phrasing_intents:
+  - id: quickTransactionSearch
+    intent: Quick-search transactions
+    question: Can I find transactions by date range and status?
+  - id: searchTransactionByReference
+    intent: Find a transaction by reference
+    question: How do I look up one transaction by its reference?
+  - id: bulkTransactionSearch
+    intent: Look up several transactions by reference
+    question: Can I look up many transactions at once by their reference numbers?
+  phrasing_ops: 3
   slug: interswitch-search-api
 - baseURL: https://qa.interswitchng.com
   baseurl_source: spec
   description: Step-up authentication
   name: Interswitch Three-D Secure API
+  phrasing_intents:
+  - id: createThreeDSecureSession
+    intent: Start a 3D Secure authentication session
+    question: How do I start 3D Secure authentication for a card payment?
+  phrasing_ops: 1
   slug: interswitch-three-d-secure-api
 - baseURL: https://qa.interswitchng.com
   baseurl_source: spec
   description: The Tokenization API from Interswitch — 1 operation(s) for tokenization.
   name: Interswitch Tokenization API
+  phrasing_intents:
+  - id: tokenizeCardForRecurring
+    intent: Tokenize a card for recurring charges
+    question: How do I tokenize a card so I can charge it on a schedule?
+  phrasing_ops: 1
   slug: interswitch-tokenization-api
 - baseURL: https://sandbox.interswitchng.com
   baseurl_source: spec
   description: The Tokens API from Interswitch — 4 operation(s) for tokens.
   name: Interswitch Tokens API
+  phrasing_intents:
+  - id: generatePaycodeToken
+    intent: Generate a one-time cardless access code
+    question: How do I generate a one-time access code for a cardless transaction?
+  - id: getPaycodeTokenStatus
+    intent: Check a Paycode token's status
+    question: Has the cardless access code been used yet?
+  - id: cancelPaycodeToken
+    intent: Cancel a Paycode token
+    question: Can I cancel a cardless access code before it is used?
+  - id: generateBulkPaycodeTokens
+    intent: Generate many one-time cardless codes
+    question: Can I generate a batch of one-time access codes at once?
+  phrasing_ops: 4
   slug: interswitch-tokens-api
 - baseURL: https://sandbox.interswitchng.com
   baseurl_source: spec
   description: Transaction status query
   name: Interswitch Transactions API
+  phrasing_intents:
+  - id: getTransactionStatus
+    intent: Check a Web Checkout transaction's status
+    question: Did the customer's Web Checkout payment go through?
+  phrasing_ops: 1
   slug: interswitch-transactions-api
 arazzos:
 - description: Discover an airtime telco, pick a denomination, and recharge a phone number.
@@ -743,13 +946,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 45.49
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 63.4
     catalog_earned_first_party: 0.0
     catalog_gap: 51.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 46.8
     contract_governance: 27.3
@@ -764,7 +967,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 45.3
+  previous_composite: 45.5
   provenance:
     agentic_access: derived
     contracts:
@@ -778,8 +981,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 22.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

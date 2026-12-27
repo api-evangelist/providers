@@ -10,19 +10,19 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
@@ -37,16 +37,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-12-20'
+  score: 18.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Innio provides power generation equipment and digital services; the developer portal is at the corporate site but no machine‑readable API contract was found.
@@ -87,31 +89,32 @@ overview: Innio is listed with 1 API on the [APIs.io](https://apis.io/) network.
 random_paper: 21
 score:
   band: minimal
-  composite: 7.1
+  composite: 8.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.22
+      contribution: 0.48
       facet: regulatory
       mean: 13.2
-      score: 11.7
+      score: 16.4
       weight: 0.15
-    base: 7.31
+    base: 8.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.08
+    uncapped: 8.86
   coverage:
-    artifact_dirs: 2
+    artifact_dirs: 9
     catalog_earned: 30.0
     catalog_earned_first_party: 0.0
     catalog_gap: 85.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.8
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 60.7
+    discoverability: 71.4
     operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -119,15 +122,19 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  provenance: null
+  previous_composite: 7.1
+  provenance:
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 11.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 16.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

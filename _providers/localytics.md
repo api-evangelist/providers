@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -63,16 +65,61 @@ apis:
   baseurl_source: declared
   description: Requests relating to audiences
   name: Localytics Audiences API
+  phrasing_intents:
+  - id: createAudiences
+    intent: Create an audience
+    question: How do I build a new audience from profile and behavior rules?
+  - id: ListAudiences
+    intent: List audiences in an app
+    question: Which audiences have I defined for my app?
+  - id: AudienceSegmentation
+    intent: Estimate an audience's size
+    question: How many users would a given audience reach?
+  - id: GetAudienceSegmentationCount
+    intent: Get an audience's segmentation metrics
+    question: How many users have seen my app in the last 30 days?
+  - id: editAudiences
+    intent: Edit an existing audience
+    question: Can I change the name or rules of an audience I already created?
+  - id: DeleteAudience
+    intent: Delete an audience
+    question: How do I remove an audience I no longer use?
+  phrasing_ops: 6
   slug: localytics-audiences-api
 - baseURL: https://dashboard.localytics.com/api/v6
   baseurl_source: declared
   description: Requests relating to all channel campaigns
   name: Localytics Campaigns API
+  phrasing_intents:
+  - id: ListCampaigns
+    intent: List an app's campaigns
+    question: Which campaigns are set up for my app?
+  - id: SearchCampaigns
+    intent: Search campaigns by keyword
+    question: How do I find a campaign by name or ID?
+  phrasing_ops: 2
   slug: localytics-campaigns-api
 - baseURL: https://dashboard.localytics.com/api/v6
   baseurl_source: declared
   description: Requests relating to push-channel campaigns
   name: Localytics Push Campaigns API
+  phrasing_intents:
+  - id: CreatePushCampaign
+    intent: Create a push campaign
+    question: How do I send a push notification to an audience in Localytics?
+  - id: GetPushCampaign
+    intent: Get a push campaign's details
+    question: What audiences and creatives are in a push campaign?
+  - id: DeletePushCampaign
+    intent: Delete a push campaign
+    question: How do I permanently delete a push campaign?
+  - id: editPushCampaign
+    intent: Edit a push campaign
+    question: How do I change the goal or creatives of an existing push campaign?
+  - id: ArchivePushCampaign
+    intent: Archive a push campaign
+    question: How do I archive a push campaign instead of deleting it?
+  phrasing_ops: 5
   slug: localytics-push-campaigns-api
 - description: HAL+JSON reporting and analytics API. Run queries over apps, events, sessions, users, profiles and attribution data with metrics, dimensions and conditions; the service root at https://api.localytics.
   name: Localytics Query API
@@ -96,11 +143,30 @@ apis:
   baseurl_source: declared
   description: Health and documentation endpoints
   name: Localytics Meta API
+  phrasing_intents:
+  - id: getRoot
+    intent: Check the API is up
+    question: Is the Localytics transactional push API up right now?
+  - id: postV1Test
+    intent: Send a test ping to the API
+    question: How do I send a test ping to the transactional push API?
+  - id: getSwaggerJson
+    intent: Get the OpenAPI document
+    question: Where is the OpenAPI document for the transactional push API?
+  - id: getDocs
+    intent: Open the interactive API docs
+    question: How do I open the interactive Swagger UI for the transactional push API?
+  phrasing_ops: 4
   slug: localytics-meta-api
 - baseURL: https://dashboard.localytics.com/api/v6
   baseurl_source: declared
   description: Transactional push send endpoints
   name: Localytics Push API
+  phrasing_intents:
+  - id: postV2PushByAppId
+    intent: Send a transactional push batch
+    question: How do I send a one-off transactional push to a batch of users?
+  phrasing_ops: 1
   slug: localytics-push-api
 artifact_total: 26
 collections:
@@ -403,7 +469,7 @@ score:
     catalog_gap: 68.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 40.4
     contract_governance: 18.2
@@ -411,7 +477,7 @@ score:
     developer_ergonomics: 71.5
     discoverability: 73.2
     operational_transparency: 42.9
-  previous_composite: 52.5
+  previous_composite: 52.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -428,8 +494,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -452,10 +518,13 @@ skill_count: 3
 skills:
 - name: Build a Localytics audience and size it
   slug: localytics-build-audience
+  url: https://artifacts.apis.io/localytics/skills/localytics-build-audience.md
 - name: Create and manage a Localytics push campaign
   slug: localytics-create-push-campaign
+  url: https://artifacts.apis.io/localytics/skills/localytics-create-push-campaign.md
 - name: Send a Localytics transactional push
   slug: localytics-send-transactional-push
+  url: https://artifacts.apis.io/localytics/skills/localytics-send-transactional-push.md
 slug: localytics
 tags:
 - Company

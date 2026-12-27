@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -38,16 +38,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: partial
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.3
-  scored_at: '2026-12-20'
+  score: 38.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Financial data API for US-listed companies, KPIs, reports, and more.
@@ -57,36 +59,128 @@ apis:
   baseurl_source: declared
   description: Search US-listed companies by name, ticker, or CIK, and retrieve company details.
   name: Chadwin Companies API
+  phrasing_intents:
+  - id: searchCompanies
+    intent: Search stored companies
+    question: Which companies match a ticker, name or CIK?
+  - id: getCompany
+    intent: Get a company by ticker or CIK
+    question: What does Chadwin know about a company with a given ticker?
+  phrasing_ops: 2
   slug: chadwin-companies-api
 - baseURL: https://api.chadwin.co
   baseurl_source: declared
   description: Issuer-specific operating KPIs with annual, half-year and quarterly values from original SEC filing documents. Free subscriber beta.
   name: Chadwin Company KPIs API
+  phrasing_intents:
+  - id: getCompanyKpis
+    intent: Get a company's KPIs with SEC citations
+    question: What revenue and profit did a company report, with the SEC filings cited?
+  phrasing_ops: 1
   slug: chadwin-company-kpis-api
 - baseURL: https://api.chadwin.co
   baseurl_source: declared
   description: Retrieve annual and quarterly company reports as cleaned HTML, and follow updates for Forms 10-K, 10-Q, 20-F, and 40-F and their amendments.
   name: Chadwin Company reports API
+  phrasing_intents:
+  - id: listCompanyReports
+    intent: List a company's annual and quarterly reports
+    question: How do I get a company's 10-K and 10-Q filings for a fiscal year?
+  - id: getCompanyReportByAccession
+    intent: Get metadata for an annual or quarterly report
+    question: How do I get the metadata for an annual or quarterly filing by SEC accession number?
+  - id: getCompanyReportHtml
+    intent: Get a report's full HTML content
+    question: How do I fetch the full HTML text of an annual report?
+  - id: listCompanyReportFeed
+    intent: List new company report publications
+    question: Which new 10-K, 10-Q, 20-F or 40-F reports have been published?
+  phrasing_ops: 4
   slug: chadwin-company-reports-api
 - baseURL: https://api.chadwin.co
   baseurl_source: declared
   description: Retrieve 8-K and 6-K reports with readable exhibits in one HTML response, and follow new reports and amendments through the update feed.
   name: Chadwin Current reports API
+  phrasing_intents:
+  - id: listCurrentReports
+    intent: List 8-K and 6-K current reports
+    question: What 8-K and 6-K reports were filed from a given date?
+  - id: getCurrentReport
+    intent: Get one current report
+    question: What is the event or report date of a single current report?
+  - id: getCurrentReportHtml
+    intent: Get the HTML of a current report
+    question: Can I get the cleaned HTML of a current report with exhibits?
+  - id: listCurrentReportFeed
+    intent: List new current report updates
+    question: What's the latest 8-K or 6-K filing or amendment?
+  phrasing_ops: 4
   slug: chadwin-current-reports-api
 - baseURL: https://api.chadwin.co
   baseurl_source: declared
   description: Find transactions on Forms 4 and 5, retrieve Form 3, 4, and 5 filings, and find proposed sales on Form 144. Use the insider activity feed for new Forms 3, 4, 5, and 144, or the insider transaction fee
   name: Chadwin Insider activity API
+  phrasing_intents:
+  - id: listInsiderTransactions
+    intent: List insider transactions
+    question: Which insider transactions were filed between two dates?
+  - id: getInsiderFiling
+    intent: Get one insider filing
+    question: What does a single Form 4 or Form 5 filing contain?
+  - id: listProposedSales
+    intent: List proposed sales
+    question: Which proposed sales were filed between two dates?
+  - id: getProposedSaleFiling
+    intent: Get one proposed sale filing
+    question: What does a Form 144 proposed sale filing include?
+  - id: listInsiderActivityFeed
+    intent: Read insider activity events
+    question: Can I get Form 3, Form 4 and Form 144 insider events together in one stream?
+  - id: listInsiderTransactionFeed
+    intent: Read Form 4 and Form 5 transactions
+    question: How do I get only Form 4 and Form 5 transaction rows?
+  phrasing_ops: 6
   slug: chadwin-insider-activity-api
 - baseURL: https://api.chadwin.co
   baseurl_source: declared
   description: Find institutional managers and reporting periods, retrieve Form 13F filings and holdings, and view a manager's holdings and consolidated positions. Follow new Forms 13F-HR and 13F-NT and their amendm
   name: Chadwin Institutional holdings API
+  phrasing_intents:
+  - id: listInstitutionalManagers
+    intent: List institutional managers
+    question: Which institutional managers file Form 13F?
+  - id: searchInstitutionalManagers
+    intent: Search institutional managers
+    question: How do I find an institutional manager by name or CIK?
+  - id: getInstitutionalManager
+    intent: Get an institutional manager
+    question: What is the latest effective holdings period for a manager?
+  - id: listInstitutionalManagerPeriods
+    intent: List a manager's report periods
+    question: Which report periods has a manager filed?
+  - id: listInstitutionalManagerHoldings
+    intent: List a manager's holdings for a period
+    question: What securities did a manager hold in a given quarter?
+  - id: listInstitutionalManagerPositions
+    intent: List a manager's consolidated positions
+    question: What are a manager's consolidated economic positions for a period?
+  - id: getInstitutionalFiling
+    intent: Get an institutional filing
+    question: What metadata is stored for one 13F filing?
+  - id: listInstitutionalFilingHoldings
+    intent: List a filing's as-filed holdings
+    question: What did a manager report in a filing before restatements?
+  phrasing_ops: 9
   slug: chadwin-institutional-holdings-api
 - baseURL: https://api.chadwin.co
   baseurl_source: declared
   description: Annual financial statements and financial metrics.
   name: Chadwin Normalized financial statements API
+  phrasing_intents:
+  - id: getCompanyFinancialStatements
+    intent: Get a company's annual financial statements
+    question: Can I pull a company's annual financial statements from its SEC filings?
+  phrasing_ops: 1
   slug: chadwin-normalized-financial-statements-api
 artifact_total: 28
 common:
@@ -384,8 +478,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

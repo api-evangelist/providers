@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -69,28 +71,77 @@ apis:
   baseurl_source: declared
   description: The env-vars-test-controller API from Amobee — 1 operation(s) for env-vars-test-controller.
   name: Amobee Env Vars Test Controller API
+  phrasing_intents:
+  - id: getVars
+    intent: Get the test environment variables
+    question: What environment variables are set for the test environment?
+  phrasing_ops: 1
   slug: amobee-env-vars-test-controller-api
 - baseURL: https://services.amobee.com/campaign/v3/api
   baseurl_source: declared
   description: The gateway-swagger-controller API from Amobee — 2 operation(s) for gateway-swagger-controller.
   name: Amobee Gateway Swagger Controller API
+  phrasing_intents:
+  - id: swaggerResources
+    intent: List the API's Swagger resources
+    question: Which Swagger resources does the API expose?
+  - id: swaggerResources_2
+    intent: Update the Swagger resources
+    question: How do I update the Swagger resource definitions?
+  - id: swaggerResources_1
+    intent: Create Swagger resources
+    question: How do I add new Swagger resource definitions?
+  - id: swaggerResources_3
+    intent: Delete the Swagger resources
+    question: How do I remove the Swagger resource definitions?
+  - id: swaggerResources_6
+    intent: Get allowed methods for the Swagger resources
+    question: Which HTTP methods does the Swagger resources endpoint accept?
+  - id: swaggerResources_5
+    intent: Check the Swagger resources
+    question: Is there a Swagger resource definition?
+  - id: swaggerResources_4
+    intent: Patch the Swagger resources
+    question: Can I partially update the Swagger resource definitions?
+  - id: swaggerConfig
+    intent: Get the API's Swagger configuration
+    question: What Swagger configuration does the API use?
+  phrasing_ops: 14
   slug: amobee-gateway-swagger-controller-api
 - baseURL: https://services.amobee.com/campaign/v3/api
   baseurl_source: declared
   description: The health-check API from Amobee — 1 operation(s) for health-check.
   name: Amobee Health Check API
+  phrasing_intents:
+  - id: getAppname
+    intent: Get the app name from the health check
+    question: What app name is the health check endpoint reporting?
+  phrasing_ops: 1
   slug: amobee-health-check-api
 - baseURL: https://services.amobee.com/campaign/v3/api
   baseurl_source: declared
   conformant_ops: 0
   description: The ip-controller API from Amobee — 1 operation(s) for ip-controller.
   name: Amobee Ip Controller API
+  phrasing_intents:
+  - id: get
+    intent: Get the IP address controller
+    question: What does the IP address controller return?
+  phrasing_ops: 1
   slug: amobee-ip-controller-api
 - baseURL: https://services.amobee.com/campaign/v3/api
   baseurl_source: declared
   conformant_ops: 0
   description: The tcf-disclosure-controller API from Amobee — 2 operation(s) for tcf-disclosure-controller.
   name: Amobee Tcf Disclosure Controller API
+  phrasing_intents:
+  - id: getTCFDisclosure
+    intent: Get the TCF disclosure file
+    question: Where is the TCF disclosure file?
+  - id: getTCFDisclosure_1
+    intent: Get the TCF disclosure file (legacy endpoint)
+    question: Is there an older endpoint that returns the TCF disclosure?
+  phrasing_ops: 2
   slug: amobee-tcf-disclosure-controller-api
 artifact_total: 18
 collections:
@@ -397,8 +448,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

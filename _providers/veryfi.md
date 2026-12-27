@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -86,36 +88,128 @@ apis:
   baseurl_source: spec
   description: The Any Documents API from Veryfi — 2 operation(s) for any documents.
   name: Veryfi Any Documents API
+  phrasing_intents:
+  - id: processAnyDocument
+    intent: Extract structured data from any document
+    question: How do I extract fields from a contract or custom form?
+  - id: listAnyDocuments
+    intent: List documents processed with custom blueprints
+    question: Which documents have been processed with my custom blueprint?
+  - id: getAnyDocument
+    intent: Get a document processed with a custom blueprint
+    question: What fields were extracted from a document processed with my custom blueprint?
+  - id: deleteAnyDocument
+    intent: Delete a custom document extraction
+    question: How do I permanently delete a document processed with a custom blueprint?
+  phrasing_ops: 4
   slug: veryfi-any-documents-api
 - baseURL: https://api.veryfi.com/api/v8
   baseurl_source: spec
   description: The Bank Statements API from Veryfi — 2 operation(s) for bank statements.
   name: Veryfi Bank Statements API
+  phrasing_intents:
+  - id: processBankStatement
+    intent: Extract data from a bank statement
+    question: How do I pull the transactions out of a bank statement?
+  - id: listBankStatements
+    intent: List processed bank statements
+    question: Which bank statements have I already processed?
+  - id: getBankStatement
+    intent: Get one processed bank statement
+    question: What transactions were extracted from a specific bank statement?
+  - id: deleteBankStatement
+    intent: Delete a processed bank statement
+    question: Can I permanently remove a bank statement I processed?
+  phrasing_ops: 4
   slug: veryfi-bank-statements-api
 - baseURL: https://api.veryfi.com/api/v8
   baseurl_source: spec
   description: The Checks API from Veryfi — 2 operation(s) for checks.
   name: Veryfi Checks API
+  phrasing_intents:
+  - id: processCheck
+    intent: Extract data from a check image
+    question: How do I pull the routing number and amount out of a check image?
+  - id: listChecks
+    intent: List processed checks
+    question: Which checks have I already processed?
+  - id: getCheck
+    intent: Get a processed check
+    question: What data was extracted from a specific check?
+  - id: deleteCheck
+    intent: Delete a processed check
+    question: How do I permanently delete a check I already processed?
+  phrasing_ops: 4
   slug: veryfi-checks-api
 - baseURL: https://api.veryfi.com/api/v8
   baseurl_source: spec
   description: The Classification API from Veryfi — 1 operation(s) for classification.
   name: Veryfi Classification API
+  phrasing_intents:
+  - id: classifyDocument
+    intent: Detect a document's type before extraction
+    question: How do I find out whether a scanned receipt is an invoice or a receipt before processing it?
+  phrasing_ops: 1
   slug: veryfi-classification-api
 - baseURL: https://api.veryfi.com/api/v8
   baseurl_source: spec
   description: The Documents API from Veryfi — 2 operation(s) for documents.
   name: Veryfi Documents API
+  phrasing_intents:
+  - id: processDocument
+    intent: Extract data from a receipt, invoice or bill
+    question: How do I pull vendor details and line items out of a receipt with OCR?
+  - id: listDocuments
+    intent: List processed financial documents
+    question: Which receipts and invoices have I processed this month?
+  - id: getDocument
+    intent: Get a processed document
+    question: What vendor and total did OCR extract from one of my documents?
+  - id: updateDocument
+    intent: Update a processed document's tags or category
+    question: Can I change the category or tags on a document I already processed?
+  - id: deleteDocument
+    intent: Delete a processed document
+    question: Can I permanently delete a receipt or invoice I processed?
+  phrasing_ops: 5
   slug: veryfi-documents-api
 - baseURL: https://api.veryfi.com/api/v8
   baseurl_source: spec
   description: The W-2 Forms API from Veryfi — 2 operation(s) for w-2 forms.
   name: Veryfi W-2 Forms API
+  phrasing_intents:
+  - id: processW2
+    intent: Extract data from a W-2 form
+    question: How do I get the wages and tax withholdings off a W-2 form?
+  - id: listW2s
+    intent: List processed W-2 forms
+    question: Which W-2 forms have I processed before?
+  - id: getW2
+    intent: Get a processed W-2 form
+    question: What were the wages and tax amounts on a specific W-2?
+  - id: deleteW2
+    intent: Delete a processed W-2 form
+    question: How do I permanently remove a W-2 form I processed?
+  phrasing_ops: 4
   slug: veryfi-w-2-forms-api
 - baseURL: https://api.veryfi.com/api/v8
   baseurl_source: spec
   description: The W-9 Forms API from Veryfi — 2 operation(s) for w-9 forms.
   name: Veryfi W-9 Forms API
+  phrasing_intents:
+  - id: processW9
+    intent: Extract data from a W-9 form
+    question: How do I extract taxpayer name, TIN and entity type from a W-9?
+  - id: listW9s
+    intent: List processed W-9 forms
+    question: Which W-9 forms have I already processed?
+  - id: getW9
+    intent: Get one processed W-9 form
+    question: What taxpayer name and TIN did the system extract from a specific W-9?
+  - id: deleteW9
+    intent: Delete a processed W-9 form
+    question: How do I permanently delete a W-9 form I processed by mistake?
+  phrasing_ops: 4
   slug: veryfi-w-9-forms-api
 artifact_total: 55
 collections:
@@ -455,13 +549,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 48.57
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 52.5
     catalog_earned_first_party: 0.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.4
+  delta: 0.0
   facets:
     access_clarity: 44.7
     contract_governance: 13.6
@@ -469,7 +563,7 @@ score:
     developer_ergonomics: 49.3
     discoverability: 63.3
     operational_transparency: 19.0
-  previous_composite: 51.0
+  previous_composite: 48.6
   provenance:
     agentic_access: derived
     contracts:
@@ -483,8 +577,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

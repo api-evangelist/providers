@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -371,8 +373,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -391,16 +393,22 @@ skill_count: 6
 skills:
 - name: Authenticate against TwentyAPI and make a first call
   slug: twentyci-authenticate
+  url: https://artifacts.apis.io/twentyci/skills/twentyci-authenticate.md
 - name: Benchmark estate and letting agent brands
   slug: twentyci-benchmark-agent-brands
+  url: https://artifacts.apis.io/twentyci/skills/twentyci-benchmark-agent-brands.md
 - name: Enrich a property record with neighbourhood context
   slug: twentyci-enrich-a-property-record
+  url: https://artifacts.apis.io/twentyci/skills/twentyci-enrich-a-property-record.md
 - name: Read the UK housing market and retail propensity
   slug: twentyci-market-and-propensity
+  url: https://artifacts.apis.io/twentyci/skills/twentyci-market-and-propensity.md
 - name: Track home-mover triggers
   slug: twentyci-track-homemover-triggers
+  url: https://artifacts.apis.io/twentyci/skills/twentyci-track-homemover-triggers.md
 - name: Value a UK property with the TwentyCi AVM
   slug: twentyci-value-a-property
+  url: https://artifacts.apis.io/twentyci/skills/twentyci-value-a-property.md
 slug: twentyci
 tags:
 - Real Estate

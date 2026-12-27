@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 7.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the 32 Biosciences website at 32biosciences.com: the route index of the site''s content management system, catalogued as one site surface rather than as separ'
@@ -259,8 +261,8 @@ score:
     regime: Health
     regime_id: health
     score: 12.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -280,8 +282,10 @@ skill_count: 2
 skills:
 - name: 32-biosciences-read-newsroom
   slug: 32-biosciences-read-newsroom
+  url: https://artifacts.apis.io/32-biosciences/skills/32-biosciences-read-newsroom.md
 - name: 32-biosciences-search-and-pages
   slug: 32-biosciences-search-and-pages
+  url: https://artifacts.apis.io/32-biosciences/skills/32-biosciences-search-and-pages.md
 slug: 32-biosciences
 tags:
 - Company

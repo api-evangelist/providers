@@ -36,8 +36,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -45,9 +47,17 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 0
+coverage:
+  checked: '2026-12-23'
+  detail: 'Marked dead 2026-12-23: Enjoy Technology no longer operates (its own record describes it in the past tense); enjoy.com does not respond.'
+  evidence:
+  - status: no response
+    url: https://enjoy.com
+  reason: defunct
+  state: none
 created: '2026-07-17'
 description: Enjoy Technology (Enjoy Technologies) was a "commerce at home" mobile-retail startup founded in 2014 by Ron Johnson, the former Apple senior vice president of retail and JCPenney CEO, and headquartered in Palo Alto, California. The company brought the retail store experience to customers' homes, dispatching mobile experts to deliver, set up, and demonstrate consumer electronics on behalf of partners such as carriers and device makers. Backed by Kleiner Perkins, Oak Investment Partners, and Andreessen Horowitz (a16z), Enjoy went public via SPAC in 2021 and declared bankruptcy in 2022, with its assets subsequently acquired. Enjoy never operated a public developer program or API; this profile is retained as a historical portfolio-company record.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/enjoy-technologies.png
@@ -62,7 +72,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 0
+    artifact_dirs: 4
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -100,8 +110,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

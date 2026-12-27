@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -66,96 +68,383 @@ apis:
   baseurl_source: declared
   description: Endpoints for creating async jobs for blockchain entities.
   name: Coin Metrics Blockchain Explorer Job API
+  phrasing_intents:
+  - id: putBlockchainJobAccountBalances
+    intent: Get account balances at a point in time
+    question: How do I get the balances of specific accounts on a blockchain at a given height or time?
+  - id: putBlockchainJobBalanceUpdates
+    intent: Get balance updates over a time or block range
+    question: How do I get balance changes for accounts between two block heights?
+  - id: putBlockchainJobTransactions
+    intent: Get transaction details for transaction IDs
+    question: How do I fetch the details of specific transactions by their IDs?
+  phrasing_ops: 3
   slug: coin-metrics-blockchain-explorer-job-api
 - baseURL: https://api.coinmetrics.io/v4
   baseurl_source: declared
   description: Blockchain metadata endpoints
   name: Coin Metrics Blockchain Metadata API
+  phrasing_intents:
+  - id: getBlockchainMetadataLocations
+    intent: List blockchain metadata locations
+    question: Which locations can I tag blockchain entities in?
+  - id: getBlockchainMetadataOwners
+    intent: List blockchain metadata owners
+    question: Who owns the blockchain metadata entries?
+  - id: getBlockchainMetadataTags
+    intent: List blockchain metadata tags
+    question: What tags are available for blockchain metadata?
+  - id: getBlockchainMetadataEntities
+    intent: Find entities tagged with a tag
+    question: Which blockchain entities carry a given tag?
+  phrasing_ops: 4
   slug: coin-metrics-blockchain-metadata-api
 - baseURL: https://api.coinmetrics.io/v4
   baseurl_source: declared
   description: 'Catalog of available for your `api_key` data.<br/> Use the [Full catalog](#tag/Full-catalog) endpoints for the full list of supported by Coin Metrics data. <br/>DEPRECATED: See https://coinmetrics.io/'
   name: Coin Metrics Catalog API
+  phrasing_intents:
+  - id: getCatalogAssets
+    intent: List assets and their metrics
+    question: Which assets and metrics does Coin Metrics cover?
+  - id: getCatalogMetrics
+    intent: List deprecated asset metrics
+    question: Is the old /catalog/metrics endpoint still supported?
+  - id: getCatalogAssetMetrics
+    intent: List metrics available for assets
+    question: Which metrics are available for Bitcoin and Ethereum?
+  - id: getCatalogExchangeMetrics
+    intent: List metrics available for exchanges
+    question: Which metrics are available for a given exchange?
+  - id: getCatalogExchangeAssetMetrics
+    intent: List metrics available for exchange-asset pairs
+    question: Which metrics are available for BTC/USD on Binance?
+  - id: getCatalogPairMetrics
+    intent: List metrics available for asset pairs
+    question: Which metrics are available for BTC/USD and ETH/USDT?
+  - id: getCatalogInstitutionMetrics
+    intent: List metrics available for institutions
+    question: Which metrics are available for institutions?
+  - id: getCatalogExchanges
+    intent: List exchanges and their markets
+    question: Which exchanges are available and what markets do they list?
+  phrasing_ops: 31
   slug: coin-metrics-catalog-api
 - baseURL: https://api.coinmetrics.io/v4
   baseurl_source: declared
   description: Catalog of available for your `api_key` data.<br/> Use the [Full catalog V2](#tag/Full-catalog-v2) endpoints for the full list of supported by Coin Metrics data.
   name: Coin Metrics Catalog v2 API
+  phrasing_intents:
+  - id: getCatalogV2AssetMetrics
+    intent: List metrics available for assets
+    question: Which metrics are available for a given cryptocurrency?
+  - id: getCatalogV2ExchangeMetrics
+    intent: List metrics available for exchanges
+    question: What metrics are available for a particular exchange?
+  - id: getCatalogV2ExchangeAssetMetrics
+    intent: List metrics available for exchange-asset pairs
+    question: Which metrics exist for a specific exchange and asset pair?
+  - id: getCatalogV2ExchangePairMetrics
+    intent: List exchange-pair metrics and their data ranges
+    question: Which metrics are available for Bitcoin spot pairs on exchange-pairs?
+  - id: getCatalogV2PairMetrics
+    intent: List asset pair metrics and their data ranges
+    question: Which metrics cover the BTC/USD spot pair?
+  - id: getCatalogV2InstitutionMetrics
+    intent: List institution metrics and their data ranges
+    question: Which metrics exist for institutions such as BlackRock?
+  - id: getCatalogV2MarketTrades
+    intent: List markets with trade data
+    question: Which markets have trade data available?
+  - id: getCatalogV2MarketCandles
+    intent: List markets with candles and their data ranges
+    question: Which markets support candles and for how long?
+  phrasing_ops: 31
   slug: coin-metrics-catalog-v2-api
 - baseURL: https://api.coinmetrics.io/v4
   baseurl_source: declared
   description: Endpoints for working with chain monitor data.
   name: Coin Metrics Chain Monitor tools API
+  phrasing_intents:
+  - id: getTxTracker
+    intent: Track Bitcoin transaction status
+    question: How do I see whether a Bitcoin transaction has been confirmed?
+  phrasing_ops: 1
   slug: coin-metrics-chain-monitor-tools-api
 - baseURL: https://api.coinmetrics.io/v4
   baseurl_source: declared
   description: Endpoints for getting the snapshots of various constituents
   name: Coin Metrics Constituent Snapshots API
+  phrasing_intents:
+  - id: getConstituentSnapshotsAssetMetrics
+    intent: Get how an asset metric is made up
+    question: Which exchanges make up a token's volume metric?
+  phrasing_ops: 1
   slug: coin-metrics-constituent-snapshots-api
 - baseURL: https://api.coinmetrics.io/v4
   baseurl_source: declared
   description: Endpoints for getting the timeframes of various constituents
   name: Coin Metrics Constituent Timeframes API
+  phrasing_intents:
+  - id: getConstituentTimeframesAssetMetrics
+    intent: List timeframes for an asset metric's constituents
+    question: Which exchanges make up a token's volume metric over time?
+  phrasing_ops: 1
   slug: coin-metrics-constituent-timeframes-api
 - baseURL: https://api.coinmetrics.io/v4
   baseurl_source: declared
   description: Endpoints for fetching full blockchain entities.
   name: Coin Metrics Full blockchain entities v2 API
+  phrasing_intents:
+  - id: getBlockchainV2FullBlock
+    intent: Get a full blockchain block with all txns
+    question: How do I see every transaction and balance update in a single block?
+  - id: getBlockchainV2FullTransaction
+    intent: Get a full transaction with balance updates
+    question: How do I see the full balance updates for one transaction?
+  - id: getBlockchainV2FullTransactionForBlock
+    intent: Get a transaction from a specific block
+    question: How do I see a transaction's balance updates within one particular block?
+  phrasing_ops: 3
   slug: coin-metrics-full-blockchain-entities-v2-api
 - baseURL: https://api.coinmetrics.io/v4
   baseurl_source: declared
   description: The Full catalog returns the full range of data that is supported by Coin Metrics across all our products.<br/> If you are a client looking to understand the data that is available for your API key an
   name: Coin Metrics Full catalog API
+  phrasing_intents:
+  - id: getCatalogAllAssets
+    intent: List all supported assets
+    question: Which assets does Coin Metrics support?
+  - id: getCatalogAllMetrics
+    intent: List deprecated asset metrics catalog
+    question: Is the old /catalog-all/metrics endpoint deprecated?
+  - id: getCatalogAllAssetMetrics
+    intent: List metrics available for each asset
+    question: Which metrics can I pull for Bitcoin?
+  - id: getCatalogAllExchangeMetrics
+    intent: List metrics available per exchange
+    question: Which metrics can I pull per exchange?
+  - id: getCatalogAllExchangeAssetMetrics
+    intent: List metrics available per exchange-asset pair
+    question: What metrics exist for each exchange-asset pair?
+  - id: getCatalogAllPairMetrics
+    intent: List metrics available per trading pair
+    question: Which metrics are available for a given trading pair?
+  - id: getCatalogAllInstitutionMetrics
+    intent: List metrics available per institution
+    question: What metrics exist for each institution?
+  - id: getCatalogAllExchanges
+    intent: List supported exchanges
+    question: Which exchanges does Coin Metrics support?
+  phrasing_ops: 31
   slug: coin-metrics-full-catalog-api
 - baseURL: https://api.coinmetrics.io/v4
   baseurl_source: declared
   description: The Full catalog returns the full range of data that is supported by Coin Metrics across all our products.<br/> If you are a client looking to understand the data that is available for your API key an
   name: Coin Metrics Full catalog v2 API
+  phrasing_intents:
+  - id: getCatalogAllV2BlockchainAccounts
+    intent: List blockchain accounts assets with data ranges
+    question: Which blockchain accounts have balance update data available?
+  - id: getCatalogAllV2BlockchainBalanceUpdates
+    intent: List blockchain balance update assets with data ranges
+    question: Which assets support blockchain balance updates?
+  - id: getCatalogAllV2BlockchainRebasingChanges
+    intent: List blockchain rebasing change assets with data ranges
+    question: Which assets have rebasing change data?
+  - id: getCatalogAllV2BlockchainBlocks
+    intent: List blockchain block assets with data ranges
+    question: Which assets have block data available?
+  - id: getCatalogAllV2ProtocolMetrics
+    intent: List protocol metrics for chains and markets
+    question: Which metrics are available for a DeFi protocol on a given chain?
+  - id: getCatalogAllV2BlockchainTransactions
+    intent: List blockchain transaction assets with data ranges
+    question: Which assets have transaction data?
+  - id: getCatalogAllV2AssetMetrics
+    intent: List asset metrics with data ranges
+    question: Which metrics are available for a given asset?
+  - id: getCatalogAllV2ExchangeMetrics
+    intent: List exchange metrics with data ranges
+    question: Which metrics are available for a given exchange?
+  phrasing_ops: 31
   slug: coin-metrics-full-catalog-v2-api
 - baseURL: https://api.coinmetrics.io/v4
   baseurl_source: declared
   description: Jobs API endpoints
   name: Coin Metrics Jobs API
+  phrasing_intents:
+  - id: getJobById
+    intent: Get a job by ID
+    question: How do I check the details of a job I submitted?
+  phrasing_ops: 1
   slug: coin-metrics-jobs-api
 - baseURL: https://api.coinmetrics.io/v4
   baseurl_source: declared
   description: Endpoints for fetching lists of blockchain entities.
   name: Coin Metrics List of blockchain entities v2 API
+  phrasing_intents:
+  - id: getBlockchainV2ListOfBlocks
+    intent: List blocks of a blockchain asset
+    question: What blocks were mined on a blockchain in a time window?
+  - id: getBlockchainV2ListOfAccounts
+    intent: List accounts and balances on a blockchain
+    question: Which accounts hold a particular cryptocurrency and what are their balances?
+  - id: getBlockchainV2ListOfSubAccounts
+    intent: List sub-accounts and balances on a blockchain
+    question: What sub-accounts exist under a main account on a blockchain?
+  - id: getBlockchainV2ListOfTransactions
+    intent: List transactions on a blockchain
+    question: Which transactions moved a cryptocurrency in a time window?
+  - id: getBlockchainV2ListOfBalanceUpdates
+    intent: List balance updates on a blockchain
+    question: When did a blockchain account's balance change and by how much?
+  - id: getBlockchainV2ListOfRebasingChanges
+    intent: List rebasing changes on a blockchain
+    question: What rebasing changes happened on a rebasing cryptocurrency?
+  - id: getBlockchainV2ListOfBalanceUpdatesForAccount
+    intent: List balance updates for one account
+    question: How has a specific account's balance changed over time?
+  phrasing_ops: 7
   slug: coin-metrics-list-of-blockchain-entities-v2-api
 - baseURL: https://api.coinmetrics.io/v4
   baseurl_source: declared
   description: Profile endpoints
   name: Coin Metrics Profile API
+  phrasing_intents:
+  - id: getAssetProfiles
+    intent: Get profile data for assets
+    question: What is the supply cap of a cryptocurrency?
+  - id: getNetworkProfiles
+    intent: Get profile data for networks
+    question: What is the profile data for a blockchain network?
+  phrasing_ops: 2
   slug: coin-metrics-profile-api
 - baseURL: https://api.coinmetrics.io/v4
   baseurl_source: declared
   description: Metadata information of entities supported by Coin Metrics.
   name: Coin Metrics Reference Data API
+  phrasing_intents:
+  - id: getReferenceDataAssets
+    intent: List cryptocurrency assets
+    question: Which cryptocurrencies does Coin Metrics cover?
+  - id: getReferenceDataExchanges
+    intent: List cryptocurrency exchanges
+    question: Which exchanges are tracked for crypto data?
+  - id: getReferenceDataMarkets
+    intent: List cryptocurrency markets
+    question: What trading pairs are available for a given asset?
+  - id: getReferenceDataIndexes
+    intent: List cryptocurrency indexes
+    question: What crypto indexes are available?
+  - id: getReferenceDataProtocols
+    intent: List DeFi protocols and markets
+    question: Which DeFi protocols and their markets are tracked?
+  - id: getReferenceDataPairs
+    intent: List cryptocurrency pairs
+    question: What asset pairs are available for crypto data?
+  - id: getReferenceDataAssetMetrics
+    intent: List metrics available per asset
+    question: Which metrics can I pull for a cryptocurrency?
+  - id: getReferenceDataExchangeMetrics
+    intent: List exchange metrics metadata
+    question: Which metrics can I run on crypto exchanges?
+  phrasing_ops: 13
   slug: coin-metrics-reference-data-api
 - baseURL: https://api.coinmetrics.io/v4
   baseurl_source: declared
   description: Security Master endpoints
   name: Coin Metrics Security Master API
+  phrasing_intents:
+  - id: getSecurityMasterAssets
+    intent: List all assets in the security master
+    question: What metadata is available for every asset in the security master?
+  - id: getSecurityMasterMarkets
+    intent: List markets offered in the security master
+    question: Which spot, options and futures markets are available in the security master?
+  phrasing_ops: 2
   slug: coin-metrics-security-master-api
 - baseURL: https://api.coinmetrics.io/v4
   baseurl_source: declared
   description: Taxonomy endpoints
   name: Coin Metrics Taxonomy API
+  phrasing_intents:
+  - id: getTaxonomyAssets
+    intent: Look up asset classification taxonomy
+    question: Which sector and subsector does a given asset belong to?
+  phrasing_ops: 1
   slug: coin-metrics-taxonomy-api
 - baseURL: https://api.coinmetrics.io/v4
   baseurl_source: declared
   description: Taxonomy Metadata endpoints
   name: Coin Metrics Taxonomy Metadata API
+  phrasing_intents:
+  - id: getTaxonomyMetadataAssets
+    intent: Get asset taxonomy metadata
+    question: What asset taxonomy metadata is available for a given time range?
+  phrasing_ops: 1
   slug: coin-metrics-taxonomy-metadata-api
 - baseURL: https://api.coinmetrics.io/v4
   baseurl_source: declared
   description: WebSocket endpoints for getting a real-time stream of metrics, market data, indexes and other time series data.
   name: Coin Metrics Timeseries stream API
+  phrasing_intents:
+  - id: getTimeseriesStreamAssetMetrics
+    intent: Stream real-time metrics for assets
+    question: How do I get real-time price and volume metrics for Bitcoin and Ethereum?
+  - id: getTimeseriesStreamMarketTrades
+    intent: Stream real-time trades for markets
+    question: How do I get live trades for a futures market?
+  - id: getTimeseriesStreamMarketLiquidations
+    intent: Stream real-time liquidations for markets
+    question: How do I get live liquidation data for a futures market?
+  - id: getTimeseriesStreamMarketOpenInterest
+    intent: Stream real-time open interest for markets
+    question: How do I get live open interest for a futures market?
+  - id: getTimeseriesStreamMarketContractPrices
+    intent: Stream contract prices for markets
+    question: How do I get the index and mark price for a futures market?
+  - id: getTimeseriesStreamMarketOrderbooks
+    intent: Stream real-time orderbooks for markets
+    question: How do I get live orderbook snapshots and updates for a market?
+  - id: getTimeseriesStreamMarketQuotes
+    intent: Stream real-time quotes for markets
+    question: How do I get live bid-ask quotes for a market?
+  - id: getTimeseriesStreamAssetQuotes
+    intent: Stream real-time quotes for assets
+    question: How do I get live quotes for BTC and ETH on a WebSocket?
+  phrasing_ops: 11
   slug: coin-metrics-timeseries-stream-api
 - baseURL: https://api.coinmetrics.io/v4
   baseurl_source: declared
   description: Endpoints for fetching metrics, market data, indexes and other time series data.
   name: Coin Metrics Time Series API
+  phrasing_intents:
+  - id: getTimeseriesAssetMetrics
+    intent: Get time series metrics for assets
+    question: Can I pull daily volume for Bitcoin and Ethereum over a date range?
+  - id: getTimeseriesExchangeMetrics
+    intent: Get time series metrics for exchanges
+    question: Can I get daily exchange volume for Coinbase and Binance?
+  - id: getTimeseriesExchangeAssetMetrics
+    intent: Get exchange-asset time series metrics
+    question: How has BTC volume traded on Coinbase changed over time?
+  - id: getTimeseriesExchangePairMetrics
+    intent: Get time series metrics for exchange-pairs
+    question: What is the hourly volume of BTC/USDT on Binance over time?
+  - id: getTimeseriesMarketMetrics
+    intent: Get time series metrics for markets
+    question: How has spot volume on a single market moved over time?
+  - id: getTimeseriesPairMetrics
+    intent: Get time series metrics for asset pairs
+    question: Can I get hourly metrics for an asset pair like BTC/USD across all exchanges?
+  - id: getTimeseriesPairCandles
+    intent: Get candlesticks for asset pairs
+    question: Can I get hourly candles for BTC/USD?
+  - id: getTimeseriesProtocolMetrics
+    intent: Get time series metrics for DeFi protocols
+    question: Can I get daily metrics for Aave on Ethereum?
+  phrasing_ops: 28
   slug: coin-metrics-time-series-api
 artifact_total: 52
 asyncapis:
@@ -498,7 +787,7 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
@@ -513,7 +802,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 44.4
+  previous_composite: 44.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -530,8 +819,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 11.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -550,10 +839,13 @@ skill_count: 3
 skills:
 - name: discover-available-coin-metrics-data
   slug: coin-metrics-discover-available-data
+  url: https://artifacts.apis.io/coin-metrics/skills/coin-metrics-discover-available-data.md
 - name: fetch-asset-metric-timeseries
   slug: coin-metrics-fetch-asset-metrics
+  url: https://artifacts.apis.io/coin-metrics/skills/coin-metrics-fetch-asset-metrics.md
 - name: stream-real-time-market-data-over-websocket
   slug: coin-metrics-stream-market-data
+  url: https://artifacts.apis.io/coin-metrics/skills/coin-metrics-stream-market-data.md
 slug: coin-metrics
 tags:
 - Finance

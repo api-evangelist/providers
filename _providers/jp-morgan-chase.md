@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 87
   human_in_the_loop: 1
@@ -1963,14 +1965,14 @@ rules:
   slug: jp-morgan-chase-rules
 score:
   band: strong
-  composite: 59.6
+  composite: 59.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.98
+      contribution: 1.11
       facet: regulatory
       mean: 20.4
-      score: 26.9
+      score: 27.8
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -1980,7 +1982,7 @@ score:
       weight: 0.1
     base: 55.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.6
+    uncapped: 59.74
   coverage:
     artifact_dirs: 45
     catalog_earned: 69.8
@@ -1988,7 +1990,7 @@ score:
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.1
   facets:
     access_clarity: 34.0
     contract_governance: 22.0
@@ -2002,7 +2004,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 58.5
+  previous_composite: 59.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2018,9 +2020,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 26.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 27.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2039,12 +2041,16 @@ skill_count: 4
 skills:
 - name: jp-morgan-chase-create-and-retrieve-payout
   slug: jp-morgan-chase-create-and-retrieve-payout
+  url: https://artifacts.apis.io/jp-morgan-chase/skills/jp-morgan-chase-create-and-retrieve-payout.md
 - name: jp-morgan-chase-create-manage-account
   slug: jp-morgan-chase-create-manage-account
+  url: https://artifacts.apis.io/jp-morgan-chase/skills/jp-morgan-chase-create-manage-account.md
 - name: jp-morgan-chase-payments-create-and-retrieve
   slug: jp-morgan-chase-payments-create-and-retrieve
+  url: https://artifacts.apis.io/jp-morgan-chase/skills/jp-morgan-chase-payments-create-and-retrieve.md
 - name: jp-morgan-chase-webhook-management
   slug: jp-morgan-chase-webhook-management
+  url: https://artifacts.apis.io/jp-morgan-chase/skills/jp-morgan-chase-webhook-management.md
 slug: jp-morgan-chase
 tags:
 - Banking

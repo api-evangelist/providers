@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 7
 apis:
 - baseURL: https://datastore.agribus-connect.net
@@ -589,8 +591,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -609,10 +611,13 @@ skill_count: 3
 skills:
 - name: agribus-field-work-summary
   slug: agriinfodesign-field-work-summary
+  url: https://artifacts.apis.io/agriinfodesign/skills/agriinfodesign-field-work-summary.md
 - name: agribus-guidance-lines
   slug: agriinfodesign-guidance-lines
+  url: https://artifacts.apis.io/agriinfodesign/skills/agriinfodesign-guidance-lines.md
 - name: agribus-machine-track-readout
   slug: agriinfodesign-machine-track-readout
+  url: https://artifacts.apis.io/agriinfodesign/skills/agriinfodesign-machine-track-readout.md
 slug: agriinfodesign
 tags:
 - Agriculture

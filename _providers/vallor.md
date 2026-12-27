@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 26
 common:
@@ -163,7 +165,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 0.0
@@ -171,7 +173,7 @@ score:
     developer_ergonomics: 9.3
     discoverability: 55.4
     operational_transparency: 4.8
-  previous_composite: 17.3
+  previous_composite: 17.7
   provenance:
     skills: first-party
   regulatory:
@@ -180,8 +182,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -201,52 +203,76 @@ skill_count: 32
 skills:
 - name: 7-step-negotiation
   slug: vallor-7-step-negotiation
+  url: https://artifacts.apis.io/vallor/skills/vallor-7-step-negotiation.md
 - name: amendment-history
   slug: vallor-amendment-history
+  url: https://artifacts.apis.io/vallor/skills/vallor-amendment-history.md
 - name: category-strategy
   slug: vallor-category-strategy
+  url: https://artifacts.apis.io/vallor/skills/vallor-category-strategy.md
 - name: cold-start-interview
   slug: vallor-cold-start-interview
+  url: https://artifacts.apis.io/vallor/skills/vallor-cold-start-interview.md
 - name: contract-approval-deck
   slug: vallor-contract-approval-deck
+  url: https://artifacts.apis.io/vallor/skills/vallor-contract-approval-deck.md
 - name: contract-brief
   slug: vallor-contract-brief
+  url: https://artifacts.apis.io/vallor/skills/vallor-contract-brief.md
 - name: contract-dashboard
   slug: vallor-contract-dashboard
+  url: https://artifacts.apis.io/vallor/skills/vallor-contract-dashboard.md
 - name: contract-exec-summary
   slug: vallor-contract-exec-summary
+  url: https://artifacts.apis.io/vallor/skills/vallor-contract-exec-summary.md
 - name: contract-interactive-html
   slug: vallor-contract-interactive-html
+  url: https://artifacts.apis.io/vallor/skills/vallor-contract-interactive-html.md
 - name: contract-prep
   slug: vallor-contract-prep
+  url: https://artifacts.apis.io/vallor/skills/vallor-contract-prep.md
 - name: contract-redline-docx
   slug: vallor-contract-redline-docx
+  url: https://artifacts.apis.io/vallor/skills/vallor-contract-redline-docx.md
 - name: contract-redline
   slug: vallor-contract-redline
+  url: https://artifacts.apis.io/vallor/skills/vallor-contract-redline.md
 - name: contract-report-html
   slug: vallor-contract-report-html
+  url: https://artifacts.apis.io/vallor/skills/vallor-contract-report-html.md
 - name: customize
   slug: vallor-customize
+  url: https://artifacts.apis.io/vallor/skills/vallor-customize.md
 - name: design
   slug: vallor-design
+  url: https://artifacts.apis.io/vallor/skills/vallor-design.md
 - name: direct-materials-evaluation
   slug: vallor-direct-materials-evaluation
+  url: https://artifacts.apis.io/vallor/skills/vallor-direct-materials-evaluation.md
 - name: escalation-flagger
   slug: vallor-escalation-flagger
+  url: https://artifacts.apis.io/vallor/skills/vallor-escalation-flagger.md
 - name: matter-workspace
   slug: vallor-matter-workspace
+  url: https://artifacts.apis.io/vallor/skills/vallor-matter-workspace.md
 - name: nda-review
   slug: vallor-nda-review
+  url: https://artifacts.apis.io/vallor/skills/vallor-nda-review.md
 - name: negotiation-report
   slug: vallor-negotiation-report
+  url: https://artifacts.apis.io/vallor/skills/vallor-negotiation-report.md
 - name: renewal-tracker
   slug: vallor-renewal-tracker
+  url: https://artifacts.apis.io/vallor/skills/vallor-renewal-tracker.md
 - name: review-proposals
   slug: vallor-review-proposals
+  url: https://artifacts.apis.io/vallor/skills/vallor-review-proposals.md
 - name: review
   slug: vallor-review
+  url: https://artifacts.apis.io/vallor/skills/vallor-review.md
 - name: rfq-analysis
   slug: vallor-rfq-analysis
+  url: https://artifacts.apis.io/vallor/skills/vallor-rfq-analysis.md
 slug: vallor
 tags:
 - Company

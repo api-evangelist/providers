@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 56.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -68,31 +70,76 @@ apis:
   baseurl_source: declared
   description: To authorize requests to the AutoFi API you will need an `Access Token` (JWT). Requesting an `Access Token` requires authentication credentials which you can retrieve from the AutoFi admin panel (comi
   name: AutoFi Authorization API
+  phrasing_intents:
+  - id: postAuthToken
+    intent: Request an access token
+    question: How do I get a JWT to call the AutoFi API?
+  phrasing_ops: 1
   slug: autofi-authorization-api
 - baseURL: https://api.autofi.com
   baseurl_source: declared
   description: The Calculate Payment API from AutoFi — 3 operation(s) for calculate payment.
   name: AutoFi Calculate Payment API
+  phrasing_intents:
+  - id: postV1EstimateCash
+    intent: Estimate a cash car payment
+    question: How much would a cash purchase of this car cost?
+  - id: postV1EstimateFinance
+    intent: Estimate a financed car payment
+    question: What would my monthly payment be on a financed car deal?
+  - id: postV1EstimateLease
+    intent: Estimate a leased car payment
+    question: How much would a lease payment be for this car?
+  phrasing_ops: 3
   slug: autofi-calculate-payment-api
 - baseURL: https://api.autofi.com
   baseurl_source: declared
   description: A `dealer` is a required entity when requesting to create a loan application. If the dealer does not exist you need to first create the `dealer` to acquire the unique `dealer code` from AutoFi.
   name: AutoFi Dealers API
+  phrasing_intents:
+  - id: postV1DealerLookup
+    intent: Find dealers by brand and OEM code
+    question: Which AutoFi dealers sell a given brand?
+  phrasing_ops: 1
   slug: autofi-dealers-api
 - baseURL: https://api.autofi.com
   baseurl_source: declared
   description: The Dealmaker API from AutoFi — 2 operation(s) for dealmaker.
   name: AutoFi Dealmaker API
+  phrasing_intents:
+  - id: postV1Dealmaker
+    intent: Start a new loan application
+    question: How do I start a new loan application through Dealmaker?
+  - id: postV1DealmakerCreditApplication
+    intent: Start a credit application for a vehicle
+    question: How do I start a credit application for a vehicle I already chose?
+  phrasing_ops: 2
   slug: autofi-dealmaker-api
 - baseURL: https://api.autofi.com
   baseurl_source: declared
   description: This section provides the methods available to submit and retrieve loan applications for your organization.
   name: AutoFi Loan Applications API
+  phrasing_intents:
+  - id: postV1LoanApplication
+    intent: Apply for a car loan
+    question: How do I submit a car loan application for a customer?
+  - id: getV1LoanApplicationByLoanApplicationId
+    intent: Get a loan application
+    question: What are the details of a car loan application?
+  - id: getV1LoanApplicationByLoanApplicationIdExternalResources
+    intent: List external resources for a loan
+    question: Which external systems hold data about a loan application?
+  phrasing_ops: 3
   slug: autofi-loan-applications-api
 - baseURL: https://api.autofi.com
   baseurl_source: declared
   description: The Prequalification API from AutoFi — 1 operation(s) for prequalification.
   name: AutoFi Prequalification API
+  phrasing_intents:
+  - id: postV1Prequalification
+    intent: Get a prequalification for a car loan
+    question: How much car loan can I qualify for before applying?
+  phrasing_ops: 1
   slug: autofi-prequalification-api
 artifact_total: 24
 asyncapis:
@@ -366,7 +413,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 53.2
     contract_governance: 18.2
@@ -374,7 +421,7 @@ score:
     developer_ergonomics: 47.8
     discoverability: 75.0
     operational_transparency: 54.8
-  previous_composite: 54.0
+  previous_composite: 54.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -391,8 +438,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 42.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -419,12 +466,16 @@ skill_count: 4
 skills:
 - name: Authorize against the AutoFi API
   slug: autofi-authorize
+  url: https://artifacts.apis.io/autofi/skills/autofi-authorize.md
 - name: Estimate cash, finance and lease payments
   slug: autofi-estimate-payments
+  url: https://artifacts.apis.io/autofi/skills/autofi-estimate-payments.md
 - name: Submit a loan application and receive lender decisions
   slug: autofi-loan-application
+  url: https://artifacts.apis.io/autofi/skills/autofi-loan-application.md
 - name: Run a prequalification for a shopper
   slug: autofi-prequalification
+  url: https://artifacts.apis.io/autofi/skills/autofi-prequalification.md
 slug: autofi
 tags:
 - Company

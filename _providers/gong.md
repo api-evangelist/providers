@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 53.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 1
@@ -1309,7 +1311,7 @@ score:
     catalog_gap: 55.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 28.0
@@ -1328,7 +1330,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 65.9
+  previous_composite: 63.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1345,8 +1347,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 39.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1373,16 +1375,22 @@ skill_count: 6
 skills:
 - name: Audit Gong users, permissions and admin activity
   slug: gong-audit-users-and-access
+  url: https://artifacts.apis.io/gong/skills/gong-audit-users-and-access.md
 - name: Handle a Gong data subject erasure request
   slug: gong-handle-data-subject-request
+  url: https://artifacts.apis.io/gong/skills/gong-handle-data-subject-request.md
 - name: Manage Gong Engage flows and prospects
   slug: gong-manage-engage-flows
+  url: https://artifacts.apis.io/gong/skills/gong-manage-engage-flows.md
 - name: Pull Gong calls and transcripts
   slug: gong-pull-calls-and-transcripts
+  url: https://artifacts.apis.io/gong/skills/gong-pull-calls-and-transcripts.md
 - name: Push CRM data into Gong
   slug: gong-sync-crm-data
+  url: https://artifacts.apis.io/gong/skills/gong-sync-crm-data.md
 - name: Upload an externally recorded call to Gong
   slug: gong-upload-an-external-call
+  url: https://artifacts.apis.io/gong/skills/gong-upload-an-external-call.md
 slug: gong
 tags:
 - Sales

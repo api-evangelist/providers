@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'OpenAI-compatible chat completions API (POST /v1/chat/completions) and, for supporting models, an Anthropic-compatible Messages API (POST /v1/messages). Drop-in: point the official OpenAI SDKs at the '
@@ -795,7 +797,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 87.2
     contract_governance: 18.2
@@ -803,7 +805,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 71.7
     operational_transparency: 40.5
-  previous_composite: 59.9
+  previous_composite: 60.3
   provenance:
     conformance: derived
     contracts:
@@ -825,8 +827,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -849,12 +851,16 @@ skill_count: 4
 skills:
 - name: Deploy a GPU VM
   slug: openrelay-deploy-gpu-vm
+  url: https://artifacts.apis.io/openrelay/skills/openrelay-deploy-gpu-vm.md
 - name: Manage API keys and webhooks
   slug: openrelay-manage-api-keys-and-webhooks
+  url: https://artifacts.apis.io/openrelay/skills/openrelay-manage-api-keys-and-webhooks.md
 - name: Run a batch inference job
   slug: openrelay-run-batch-inference
+  url: https://artifacts.apis.io/openrelay/skills/openrelay-run-batch-inference.md
 - name: Run an autoscaling inference cluster
   slug: openrelay-run-inference-cluster
+  url: https://artifacts.apis.io/openrelay/skills/openrelay-run-inference-cluster.md
 slug: openrelay
 tags:
 - Company

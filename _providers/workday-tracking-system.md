@@ -12,19 +12,19 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
@@ -39,16 +39,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-12-20'
+  score: 38.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 1
@@ -148,7 +150,7 @@ arazzos:
 - description: Read a worker's scheduling preferences, update them, and schedule a shift aligned to the preferred times.
   name: Workday Update Scheduling Preferences and Shift
   slug: workday-tracking-system-update-scheduling-preferences-and-shift-workflow
-artifact_total: 162
+artifact_total: 167
 collections:
 - collection_type: postman
   name: Workday Absence Management Accruals API
@@ -238,6 +240,85 @@ collections:
   name: Workday Absence Management Accruals Worker Preferences API
   slug: open-workday-tracking-system-worker-preferences-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/workday-tracking-system/well-known/workday-tracking-system-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/workday-tracking-system-well-known.yml
+- group: operate
+  href: https://artifacts.apis.io/workday-tracking-system/rate-limits/workday-tracking-system-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/workday-tracking-system-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/workday-tracking-system/rules/workday-tracking-system-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/workday-tracking-system-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/workday-tracking-system/rules/workday-tracking-system-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/workday-tracking-system-rules.yml
+- group: design
+  href: https://artifacts.apis.io/workday-tracking-system/rules/workday-tracking-system-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/workday-tracking-system-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/workday-tracking-system/json-ld/workday-tracking-system-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/workday-tracking-system-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/workday-tracking-system/vocabulary/workday-tracking-system-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/workday-tracking-system-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/workday-tracking-system/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/workday-tracking-system/data-model/workday-tracking-system-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/workday-tracking-system-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/workday-tracking-system/conventions/workday-tracking-system-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/workday-tracking-system-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/workday-tracking-system/errors/workday-tracking-system-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/workday-tracking-system-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/workday-tracking-system/conformance/workday-tracking-system-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/workday-tracking-system-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/workday-tracking-system/llms/workday-tracking-system-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/workday-tracking-system-llms.txt
+- group: other
+  href: https://artifacts.apis.io/workday-tracking-system/hosts/workday-tracking-system-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/workday-tracking-system-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/workday-tracking-system/vendors/workday-tracking-system-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/workday-tracking-system-vendors.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://signin.resourcecenter.workday.com/login/login.htm?fromURI=%2Fapp%2Fworkdayciam_workdaycommunity_1%2Fexk1lccolxpyQ8feC4x7%2Fsso%2Fsaml%3FSAMLRequest%3DfVJNb%252BIwFLzzKyrfiWPDQrAAKQvbLhIFttAe9oKM82itxnbWz2nh3zck%252FdhWKu9kP78Zz4w9RGnyQqRleLA38K8EDK2Lqg4mtyjqwxEpvRVOokZhpQEUQYl1ej0XPIpF4V1wyuXkC%252Bw8SiKCD9rZBjabjshy8Wu%252BvJottt3egHWB7xLFe7sBT3pcyk4n%252BTHgcTzYqZjLfsz2Sb%252BB3oHHimdEKlrSatgQS5hZDNKGqh%252FzXpvxNu9uGBMsEZ3kbwOdVma1laGGP4RQoKAU9b3VNvKArvQKFNgAPnp2%252FjGTx0g5Q2VR0Ne90tJs39bOmNLqcNwyCodHlqsqlUNx%252FJPsYdI99Cmio6dkmstXr7n91DbT9v58XLtmCMXvzWbVXi3Xm4YkfYtx4iyWBvwa%252FJNWcHsz%252F3D0LuyTi5MSKhWScc00PO1FnZwfn0UO6f%252BjH%252BBCLCrds%252BnK5Vod6%252F6pLp03Mnxvj0Ws7uisva9HBRip8zTLqidA8s6T5rl7nniQAUYk%252BBLIBR23GjGf%252F%252B%252F4BQ%253D%253D%26RelayState%3Dhttps%253A%252F%252Fcommunity.workday.com%252Ftrust%252Fstatus
 - group: commercial
   href: https://artifacts.apis.io/workday-tracking-system/plans/workday-tracking-system-plans-pricing.yml
   title: ''
@@ -332,14 +413,6 @@ common:
   title: ''
   type: Authentication
   url: https://docs.workday.com/authentication/oauth2
-- group: start
-  title: ''
-  type: Signup
-  url: https://www.workday.com/en-us/forms/contact-sales.html
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://www.workday.com/en-us/pricing.html
 - group: operate
   title: ''
   type: RateLimits
@@ -348,10 +421,6 @@ common:
   title: ''
   type: StatusPage
   url: https://status.workday.com
-- group: operate
-  title: ''
-  type: Support
-  url: https://www.workday.com/en-us/company/latest/customer-support.html
 - group: operate
   title: ''
   type: Community
@@ -366,48 +435,12 @@ common:
   url: https://docs.workday.com/release-notes
 - group: commercial
   title: ''
-  type: TermsOfService
-  url: https://www.workday.com/en-us/terms-of-service.html
-- group: commercial
-  title: ''
   type: PrivacyPolicy
   url: https://www.workday.com/en-us/privacy.html
 - group: build
   title: ''
   type: GitHubOrganization
   url: https://github.com/Workday
-- group: design
-  title: ''
-  type: JSONLD
-  url: https://raw.githubusercontent.com/api-evangelist/workday-tracking-system/refs/heads/main/json-ld/workday-tracking-system-context.jsonld
-- group: docs
-  title: ''
-  type: JSONSchema
-  url: https://raw.githubusercontent.com/api-evangelist/workday-tracking-system/refs/heads/main/json-schema/workday-tracking-system-leave-of-absence-schema.json
-- group: docs
-  title: ''
-  type: JSONSchema
-  url: https://raw.githubusercontent.com/api-evangelist/workday-tracking-system/refs/heads/main/json-schema/workday-tracking-system-time-block-schema.json
-- group: docs
-  title: ''
-  type: JSONSchema
-  url: https://raw.githubusercontent.com/api-evangelist/workday-tracking-system/refs/heads/main/json-schema/workday-tracking-system-timesheet-schema.json
-- group: design
-  title: ''
-  type: JSONStructure
-  url: https://raw.githubusercontent.com/api-evangelist/workday-tracking-system/refs/heads/main/json-structure/workday-tracking-system-leave-of-absence-structure.json
-- group: design
-  title: ''
-  type: JSONStructure
-  url: https://raw.githubusercontent.com/api-evangelist/workday-tracking-system/refs/heads/main/json-structure/workday-tracking-system-time-block-structure.json
-- group: design
-  title: ''
-  type: JSONStructure
-  url: https://raw.githubusercontent.com/api-evangelist/workday-tracking-system/refs/heads/main/json-structure/workday-tracking-system-timesheet-structure.json
-- group: design
-  title: ''
-  type: SpectralRules
-  url: https://raw.githubusercontent.com/api-evangelist/workday-tracking-system/refs/heads/main/rules/workday-tracking-system-spectral-rules.yml
 - group: other
   href: https://artifacts.apis.io/workday-tracking-system/privacy/workday-tracking-system-privacy-policy.yml
   title: ''
@@ -712,10 +745,10 @@ network: true
 overview: 'Workday Tracking System is listed with 13 APIs on the [APIs.io](https://apis.io/) network, including Accruals API, Balances API, Labor Demand API, and 10 more. Tagged areas include Absence Management, Attendance, Enterprise, HCM, and Payroll.
 
 
-  The Workday Tracking System catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Workday Tracking System catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Workday Tracking System''s developer surface includes authentication, developer portal, getting-started guide, documentation, signup flow, pricing, support, and 34 more developer resources.'
+  Workday Tracking System''s developer surface includes authentication, developer portal, getting-started guide, documentation, engineering blog, release notes, and 39 more developer resources.'
 plans:
 - name: Workday Tracking System Plans Pricing
   plan_count: 1
@@ -738,6 +771,18 @@ rules:
     warn: 3
   slug: workday-tracking-system-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 113
+  extends:
+  - spectral:oas
+  name: Workday Tracking System API Rules
+  rule_count: 72
+  severity_counts:
+    error: 65
+    hint: 0
+    info: 1
+    warn: 6
+  slug: workday-tracking-system-rules
+- authorship: generated
   effective_rule_count: 115
   extends:
   - spectral:oas
@@ -750,15 +795,15 @@ rules:
     warn: 44
   slug: workday-tracking-system-spectral-rules
 score:
-  band: thin
-  composite: 36.4
+  band: developing
+  composite: 41.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.46
+      contribution: 1.58
       facet: regulatory
       mean: 18.8
-      score: 21.9
+      score: 29.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -766,40 +811,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.64
+    base: 40.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.4
+    uncapped: 41.21
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 65.5
+    artifact_dirs: 36
+    catalog_earned: 66.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 49.5
+    catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 4.8
   facets:
     access_clarity: 38.3
-    contract_governance: 13.6
+    contract_governance: 35.6
     contract_quality: 34.0
-    developer_ergonomics: 38.4
-    discoverability: 71.4
+    developer_ergonomics: 40.1
+    discoverability: 78.6
     operational_transparency: 31.0
-  previous_composite: 36.0
+  previous_composite: 36.4
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 16
       marker_coverage: 100.0
       total: 16
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 21.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 29.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -817,7 +865,21 @@ security:
 - kind: trust-center
   name: Workday Tracking System Trust Center
   slug: workday-tracking-system-trust-center
-  summary_line: SOC 2, ISO 27001, FedRAMP, GDPR
+  summary_line: trust center published
+skill_count: 4
+skills:
+- name: workday-tracking-system-create-and-retrieve-time-block
+  slug: workday-tracking-system-create-and-retrieve-time-block
+  url: https://artifacts.apis.io/workday-tracking-system/skills/workday-tracking-system-create-and-retrieve-time-block.md
+- name: workday-tracking-system-manage-shift
+  slug: workday-tracking-system-manage-shift
+  url: https://artifacts.apis.io/workday-tracking-system/skills/workday-tracking-system-manage-shift.md
+- name: workday-tracking-system-request-time-off
+  slug: workday-tracking-system-request-time-off
+  url: https://artifacts.apis.io/workday-tracking-system/skills/workday-tracking-system-request-time-off.md
+- name: workday-tracking-system-time-clock-events
+  slug: workday-tracking-system-time-clock-events
+  url: https://artifacts.apis.io/workday-tracking-system/skills/workday-tracking-system-time-clock-events.md
 slug: workday-tracking-system
 solutions:
 - description: Core HCM suite that includes Time Tracking, Absence Management, and Scheduling as integrated workforce capabilities.

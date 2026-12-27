@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,29 +11,32 @@ access_model:
   source:
   - plans
   - authentication
+  - scopes
+  - rate-limits
   - security
   trial: false
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
-    cli: na
+    auth_clarity: served
+    cli: half
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_registry_listing: na
-    mcp_server: false
+    mcp_server: verified
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
@@ -42,16 +45,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
-    protected_resource_metadata: false
-    rate_limit_signal: derived
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-12-20'
+  score: 55.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 166
   human_in_the_loop: 4
@@ -59,7 +64,7 @@ agentic_access:
   operation_count: 361
   slug: bitbucket-agentic-access
   summary_line: 361 operations · 166 acting · 4 human-in-the-loop
-api_count: 1
+api_count: 3
 apis:
 - baseURL: https://api.bitbucket.org/2.0
   baseurl_source: declared
@@ -455,9 +460,6 @@ apis:
   description: A Git repository is a virtual storage of your project. It allows you to save versions of your code, which you can access when needed. The repo resource allows you to access public repos, or repos that
   name: Bitbucket Repositories API
   phrasing_intents:
-  - id: getRepositories
-    intent: List all public repositories (deprecated)
-    question: Can I browse every public repository on Bitbucket, not just one workspace's?
   - id: getRepositoriesByWorkspace
     intent: List repositories in a workspace
     question: What repositories does a workspace own?
@@ -479,6 +481,9 @@ apis:
   - id: getRepositoriesByWorkspaceByRepoSlugForks
     intent: List forks of a repository
     question: Who has forked a repository?
+  - id: postRepositoriesByWorkspaceByRepoSlugForks
+    intent: Fork a repository
+    question: How do I fork a repository into my own workspace?
   phrasing_ops: 30
   slug: bitbucket-repositories-api
 - baseURL: https://api.bitbucket.org/2.0
@@ -502,12 +507,12 @@ apis:
   description: Snippets allow you share code segments or files with yourself, members of your workspace, or the world. Like pull requests, repositories and workspaces, the full set of snippets is defined by what the
   name: Bitbucket Snippets API
   phrasing_intents:
-  - id: getSnippets
-    intent: List snippets I can see (deprecated)
-    question: Which code snippets can I access across every workspace?
   - id: postSnippets
     intent: Create a snippet under my account
     question: How do I share a quick code snippet from my own account?
+  - id: getSnippets
+    intent: List snippets I can see (deprecated)
+    question: Which code snippets can I access across every workspace?
   - id: getSnippetsByWorkspace
     intent: List snippets owned by a workspace
     question: What snippets does a particular workspace own?
@@ -594,28 +599,28 @@ apis:
   description: 'Webhooks provide a way to configure Bitbucket Cloud to make requests to your server (or another external service) whenever certain events occur in Bitbucket Cloud. A webhook consists of: * A subject -'
   name: Bitbucket Webhooks API
   phrasing_intents:
-  - id: getHookEvents
+  - id: list_hook_events
     intent: List webhook subject types
     question: What kinds of things can I attach webhooks to?
-  - id: getHookEventsBySubjectType
+  - id: list_hook_events_for_resource
     intent: List webhook events for a subject type
     question: Which events can a repository webhook subscribe to?
-  - id: getRepositoriesByWorkspaceByRepoSlugHooks
+  - id: list_repository_hooks
     intent: List a repository's webhooks
     question: What webhooks are installed on this repository?
-  - id: postRepositoriesByWorkspaceByRepoSlugHooks
+  - id: create_repository_hook
     intent: Create a repository webhook
     question: How do I get notified when someone pushes to one repo?
-  - id: deleteRepositoriesByWorkspaceByRepoSlugHooksByUid
-    intent: Delete a repository webhook
-    question: How do I remove a webhook from one repository?
-  - id: getRepositoriesByWorkspaceByRepoSlugHooksByUid
+  - id: get_repository_hook
     intent: Get a repository webhook
     question: Which events does a particular repo webhook fire on?
-  - id: putRepositoriesByWorkspaceByRepoSlugHooksByUid
+  - id: update_repository_hook
     intent: Update a repository webhook
     question: How do I change the URL of a repo webhook?
-  - id: getWorkspacesByWorkspaceHooks
+  - id: delete_repository_hook
+    intent: Delete a repository webhook
+    question: How do I remove a webhook from one repository?
+  - id: list_workspace_hooks
     intent: List a workspace's webhooks
     question: Which webhooks fire for every repo in my workspace?
   phrasing_ops: 12
@@ -625,32 +630,37 @@ apis:
   description: A workspace is where you create repositories, collaborate on your code, and organize different streams of work in your Bitbucket Cloud account. Workspaces replace the use of teams and users in API cal
   name: Bitbucket Workspaces API
   phrasing_intents:
-  - id: getUserPermissionsWorkspaces
-    intent: List my workspace permissions (deprecated)
-    question: Which workspaces am I in and what is my permission in each, via the older permissions endpoint?
   - id: getUserWorkspaces
     intent: List workspaces I can access
     question: What workspaces can I access, and am I an admin in any of them?
   - id: getUserWorkspacesByWorkspacePermission
     intent: Get my role in a workspace
     question: What is my highest level of access in a particular workspace?
-  - id: getWorkspaces
-    intent: List my workspaces (deprecated endpoint)
-    question: Is there an older endpoint that lists workspaces filtered by my role?
   - id: getWorkspacesByWorkspace
     intent: Get a workspace
     question: What are the name, UUID and privacy of a workspace?
-  - id: getWorkspacesByWorkspaceHooks
+  - id: list_workspace_hooks
     intent: List a workspace's webhooks
     question: What webhooks fire for every repository in a workspace?
-  - id: postWorkspacesByWorkspaceHooks
+  - id: create_workspace_hook
     intent: Create a workspace-wide webhook
     question: How do I get one webhook that fires for events in all repos of a workspace?
-  - id: deleteWorkspacesByWorkspaceHooksByUid
+  - id: get_workspace_hook
+    intent: Get a workspace webhook
+    question: Which events and URL does a given workspace webhook use?
+  - id: update_workspace_hook
+    intent: Update a workspace webhook
+    question: Can I change the URL or events of a workspace-level webhook?
+  - id: delete_workspace_hook
     intent: Delete a workspace webhook
     question: How do I remove a webhook that fires for a whole workspace?
   phrasing_ops: 18
   slug: bitbucket-workspaces-api
+- baseURL: https://api.bitbucket.org/2.0
+  baseurl_source: declared
+  description: Merge queues help keep a branch healthy by merging pull requests in order, only after each one has been validated with Bitbucket Pipelines against the latest state of the branch. When a pull request t
+  name: Bitbucket Merge queues API
+  slug: bitbucket-merge-queues-api
 - baseURL: https://api.bitbucket.org/2.0
   baseurl_source: declared
   description: 'Pull requests are a feature that makes it easier for developers to collaborate using Bitbucket. They provide a user-friendly web interface for discussing proposed changes before integrating them into '
@@ -682,7 +692,7 @@ apis:
     question: How do I open a pull request from a feature branch into main?
   phrasing_ops: 37
   slug: bitbucket-pull-requests-api
-artifact_total: 127
+artifact_total: 140
 asyncapis:
 - description: Bitbucket Cloud webhooks deliver event payloads to a subscriber URL via HTTP POST whenever a configured event occurs in a repository or workspace. Each event request includes an X-Event-Key header ide
   name: Bitbucket Cloud Webhook Events
@@ -830,6 +840,194 @@ collections:
   name: Bitbucket Addon Workspaces API
   slug: open-bitbucket-workspaces-api
 common:
+- group: design
+  href: https://artifacts.apis.io/bitbucket/rules/bitbucket-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bitbucket-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bitbucket/rules/bitbucket-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bitbucket-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bitbucket/rules/bitbucket-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bitbucket-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bitbucket/rules/bitbucket-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bitbucket-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bitbucket/json-ld/bitbucket-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/bitbucket-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/bitbucket/vocabulary/bitbucket-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/bitbucket-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/bitbucket/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/bitbucket/asyncapi/bitbucket-cloud-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/bitbucket-cloud-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/bitbucket/data-model/bitbucket-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/bitbucket-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/bitbucket/cli/bitbucket-cli.yml
+  title: ''
+  type: CLI
+  url: cli/bitbucket-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/bitbucket/changelog/bitbucket-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/bitbucket-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/bitbucket/conventions/bitbucket-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/bitbucket-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.atlassian.com/trust
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.atlassian.com/trust/security/report-a-vulnerability
+- group: operate
+  href: https://artifacts.apis.io/bitbucket/lifecycle/bitbucket-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/bitbucket-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/bitbucket/lifecycle/bitbucket-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/bitbucket-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/bitbucket/errors/bitbucket-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/bitbucket-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/bitbucket/conformance/bitbucket-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/bitbucket-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/bitbucket/overlays/bitbucket-addon-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/bitbucket-addon-api-phrasing-overlay.yaml
+- group: build
+  href: https://artifacts.apis.io/bitbucket/mcp/bitbucket-tool-crosswalk.yml
+  title: ''
+  type: X-ToolCrosswalk
+  url: mcp/bitbucket-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/bitbucket/mcp/bitbucket-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/bitbucket-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/bitbucket/well-known/bitbucket-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bitbucket-www-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bitbucket/well-known/bitbucket-status-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bitbucket-status-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bitbucket/well-known/bitbucket-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bitbucket-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bitbucket/well-known/bitbucket-developer-status-atlassian-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bitbucket-developer-status-atlassian-com-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bitbucket/well-known/bitbucket-developer-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bitbucket-developer-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bitbucket/well-known/bitbucket-dev-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bitbucket-dev-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bitbucket/well-known/bitbucket-datahub-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bitbucket-datahub-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bitbucket/well-known/bitbucket-data-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bitbucket-data-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bitbucket/well-known/bitbucket-apis-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bitbucket-apis-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bitbucket/well-known/bitbucket-api-status-atlassian-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bitbucket-api-status-atlassian-com-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bitbucket/well-known/bitbucket-api-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bitbucket-api-security.txt
+- group: agent
+  href: https://artifacts.apis.io/bitbucket/well-known/bitbucket-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bitbucket-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bitbucket/hosts/bitbucket-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/bitbucket-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/bitbucket/integrations/bitbucket-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/bitbucket-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/bitbucket/vendors/bitbucket-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/bitbucket-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/bitbucket/packages/bitbucket-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/bitbucket-packages.yml
+- group: build
+  href: https://artifacts.apis.io/bitbucket/packages/bitbucket-packages.yml
+  title: ''
+  type: Packages
+  url: packages/bitbucket-packages.yml
 - group: operate
   href: https://artifacts.apis.io/bitbucket/rate-limits/bitbucket-rate-limits.yml
   title: ''
@@ -856,7 +1054,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/bitbucket/capabilities/bitbucket-capability-edges.yml
   title: Bitbucket Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/bitbucket-capability-edges.yml
 - group: build
   title: ''
@@ -900,6 +1098,22 @@ common:
   title: ''
   type: Portal
   url: https://developer.atlassian.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.atlassian.com/cloud/bitbucket/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.atlassian.com/cloud/bitbucket/rest/intro/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.atlassian.com/cloud/bitbucket/getting-started-with-forge/
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://www.atlassian.com/roadmap/cloud
 - group: operate
   title: ''
   type: StatusPage
@@ -907,7 +1121,7 @@ common:
 - group: commercial
   title: ''
   type: TermsOfService
-  url: https://www.atlassian.com/legal/cloud-terms-of-service
+  url: https://www.atlassian.com/legal/atlassian-customer-agreement
 - group: commercial
   title: ''
   type: PrivacyPolicy
@@ -919,7 +1133,7 @@ common:
 - group: company
   title: ''
   type: Blog
-  url: https://bitbucket.org/blog/
+  url: https://www.atlassian.com/blog/app/bitbucket
 - group: build
   title: ''
   type: GitHubOrganization
@@ -1060,18 +1274,26 @@ jsonld:
   name: Bitbucket Cloud Rest Api Context
   property_count: 23
   slug: bitbucket-cloud-rest-api-context
+- class_count: 93
+  name: Bitbucket Context
+  property_count: 76
+  slug: bitbucket-context
 layout: provider
-modified: '2026-05-29'
+mcp_servers:
+- description: Remote MCP server at mcp.atlassian.com over streamable HTTP requiring OAuth; 46 tools listed.
+  name: Atlassian Rovo MCP Server (Bitbucket Cloud tools)
+  slug: com-atlassian-atlassian-mcp-server
+modified: '2026-12-24'
 name: Bitbucket
 nav: Providers
 network: true
-overview: 'Bitbucket publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Addon API, Branch restrictions API, Branching model API, and 20 more. Tagged areas include Atlassian, CI/CD, Code Collaboration, Code Review, and Developer Tools.
+overview: 'Bitbucket publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Addon API, Branch restrictions API, Branching model API, and 21 more. Tagged areas include Atlassian, CI/CD, Code Collaboration, Code Review, and Developer Tools.
 
 
-  The Bitbucket catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Bitbucket catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Bitbucket''s developer surface includes pricing, authentication, developer portal, signup flow, engineering blog, support, and 24 more developer resources.'
+  Bitbucket''s developer surface includes CLI, changelog, pricing, authentication, developer portal, documentation, API reference, and 65 more developer resources.'
 plans:
 - name: Bitbucket Plans Pricing
   plan_count: 4
@@ -1081,7 +1303,7 @@ plans:
   slug: bitbucket-price-estimates
 random_paper: 37
 rate_limits:
-- limit_count: 5
+- limit_count: 9
   name: Bitbucket Rate Limits
   slug: bitbucket-rate-limits
 rules:
@@ -1109,6 +1331,18 @@ rules:
     warn: 4
   slug: bitbucket-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 113
+  extends:
+  - spectral:oas
+  name: Bitbucket API Rules
+  rule_count: 72
+  severity_counts:
+    error: 52
+    hint: 0
+    info: 2
+    warn: 18
+  slug: bitbucket-rules
+- authorship: generated
   effective_rule_count: 63
   extends:
   - spectral:oas
@@ -1122,12 +1356,12 @@ rules:
   slug: bitbucket-spectral-rules
 scopes:
 - name: Bitbucket Scopes
-  scope_count: 26
+  scope_count: 62
   slug: bitbucket-scopes
-  summary_line: 26 scopes · authorizationCode
+  summary_line: 62 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 73.2
+  composite: 94.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1142,46 +1376,49 @@ score:
       mean: 7.06
       score: 100.0
       weight: 0.1
-    base: 59.13
+    base: 80.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.21
+    uncapped: 94.86
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 81.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 34.0
+    artifact_dirs: 50
+    catalog_earned: 96.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 21.7
   facets:
-    access_clarity: 91.5
-    contract_governance: 27.3
-    contract_quality: 74.5
-    developer_ergonomics: 38.4
-    discoverability: 66.1
-    operational_transparency: 35.7
+    access_clarity: 97.9
+    contract_governance: 45.5
+    contract_quality: 82.6
+    developer_ergonomics: 75.0
+    discoverability: 83.3
+    operational_transparency: 90.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - australia
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 72.9
+  previous_composite: 73.2
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 23
+      marker_coverage: 75.0
+      total: 24
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 47.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 100.0
@@ -1203,6 +1440,35 @@ security:
   name: Bitbucket Trust Center
   slug: bitbucket-trust-center
   summary_line: FedRAMP
+skill_count: 9
+skills:
+- name: bitbucket-approve-and-merge-a-pull-request
+  slug: bitbucket-approve-and-merge-a-pull-request
+  url: https://artifacts.apis.io/bitbucket/skills/bitbucket-approve-and-merge-a-pull-request.md
+- name: bitbucket-attach-code-insights-report
+  slug: bitbucket-attach-code-insights-report
+  url: https://artifacts.apis.io/bitbucket/skills/bitbucket-attach-code-insights-report.md
+- name: bitbucket-diagnose-pipeline-failure
+  slug: bitbucket-diagnose-pipeline-failure
+  url: https://artifacts.apis.io/bitbucket/skills/bitbucket-diagnose-pipeline-failure.md
+- name: bitbucket-open-a-pull-request
+  slug: bitbucket-open-a-pull-request
+  url: https://artifacts.apis.io/bitbucket/skills/bitbucket-open-a-pull-request.md
+- name: bitbucket-open-pull-request-from-branch
+  slug: bitbucket-open-pull-request-from-branch
+  url: https://artifacts.apis.io/bitbucket/skills/bitbucket-open-pull-request-from-branch.md
+- name: bitbucket-review-a-pull-request
+  slug: bitbucket-review-a-pull-request
+  url: https://artifacts.apis.io/bitbucket/skills/bitbucket-review-a-pull-request.md
+- name: bitbucket-review-and-merge-pull-request
+  slug: bitbucket-review-and-merge-pull-request
+  url: https://artifacts.apis.io/bitbucket/skills/bitbucket-review-and-merge-pull-request.md
+- name: bitbucket-trace-a-pipeline-failure
+  slug: bitbucket-trace-a-pipeline-failure
+  url: https://artifacts.apis.io/bitbucket/skills/bitbucket-trace-a-pipeline-failure.md
+- name: bitbucket-trace-deployment
+  slug: bitbucket-trace-deployment
+  url: https://artifacts.apis.io/bitbucket/skills/bitbucket-trace-deployment.md
 slug: bitbucket
 tags:
 - Atlassian

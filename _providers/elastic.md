@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 419
   human_in_the_loop: 16
@@ -2041,8 +2043,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2065,14 +2067,19 @@ skill_count: 5
 skills:
 - name: elastic-create-get-delete-data-stream
   slug: elastic-create-get-delete-data-stream
+  url: https://artifacts.apis.io/elastic/skills/elastic-create-get-delete-data-stream.md
 - name: elastic-index-document
   slug: elastic-index-document
+  url: https://artifacts.apis.io/elastic/skills/elastic-index-document.md
 - name: elastic-indices-create-and-alias
   slug: elastic-indices-create-and-alias
+  url: https://artifacts.apis.io/elastic/skills/elastic-indices-create-and-alias.md
 - name: elastic-ingest-create-and-simulate-pipeline
   slug: elastic-ingest-create-and-simulate-pipeline
+  url: https://artifacts.apis.io/elastic/skills/elastic-ingest-create-and-simulate-pipeline.md
 - name: elastic-search-async-flow
   slug: elastic-search-async-flow
+  url: https://artifacts.apis.io/elastic/skills/elastic-search-async-flow.md
 slug: elastic
 tags:
 - Search

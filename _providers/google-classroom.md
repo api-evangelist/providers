@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 61
   human_in_the_loop: 0
@@ -63,21 +65,98 @@ apis:
   baseurl_source: declared
   description: The Courses API from Google Classroom — 9 operation(s) for courses.
   name: Google Classroom Courses API
+  phrasing_intents:
+  - id: classroom.courses.get
+    intent: Get a course
+    question: How do I look up a course's name, section and room?
+  - id: classroom.courses.update
+    intent: Replace a course's details
+    question: How do I rename a course or change its room?
+  - id: classroom.courses.delete
+    intent: Delete a course
+    question: How do I permanently delete a course?
+  - id: classroom.courses.patch
+    intent: Change selected course fields
+    question: Can I change just a course's description without resending everything?
+  - id: classroom.courses.getGradingPeriodSettings
+    intent: Get a course's grading periods
+    question: What grading periods are set up in a course?
+  - id: classroom.courses.updateGradingPeriodSettings
+    intent: Update a course's grading periods
+    question: How do I add a new grading period to a course?
+  - id: classroom.courses.create
+    intent: Create a course
+    question: How do I create a new course for the upcoming term?
+  - id: classroom.courses.list
+    intent: List my courses
+    question: Which courses do I teach or have access to?
+  phrasing_ops: 90
   slug: google-classroom-courses-api
 - baseURL: https://classroom.googleapis.com
   baseurl_source: declared
   description: The Invitations API from Google Classroom — 1 operation(s) for invitations.
   name: Google Classroom Invitations API
+  phrasing_intents:
+  - id: classroom.invitations.get
+    intent: Get a course invitation
+    question: What is the status of a specific invitation to a course?
+  - id: classroom.invitations.delete
+    intent: Delete a course invitation
+    question: How do I withdraw an invitation to a course?
+  - id: classroom.invitations.list
+    intent: List course invitations
+    question: Which invitations have been sent to a particular course?
+  - id: classroom.invitations.create
+    intent: Invite a user to a course
+    question: How do I invite a teacher or student to a course?
+  - id: classroom.invitations.accept
+    intent: Accept a course invitation
+    question: How does a teacher accept an invitation to join a course?
+  phrasing_ops: 5
   slug: google-classroom-invitations-api
 - baseURL: https://classroom.googleapis.com
   baseurl_source: declared
   description: The Registrations API from Google Classroom — 2 operation(s) for registrations.
   name: Google Classroom Registrations API
+  phrasing_intents:
+  - id: classroom.registrations.create
+    intent: Register a feed for Classroom notifications
+    question: How do I get Classroom roster changes pushed to a Cloud Pub/Sub topic?
+  - id: classroom.registrations.delete
+    intent: Unregister a Classroom notification feed
+    question: How do I stop Classroom from sending notifications for a feed?
+  phrasing_ops: 2
   slug: google-classroom-registrations-api
 - baseURL: https://classroom.googleapis.com
   baseurl_source: declared
   description: The User Profiles API from Google Classroom — 1 operation(s) for user profiles.
   name: Google Classroom User Profiles API
+  phrasing_intents:
+  - id: classroom.userProfiles.get
+    intent: Get a user profile
+    question: Can I look up a student's profile by their email?
+  - id: classroom.userProfiles.guardianInvitations.create
+    intent: Send a guardian invitation
+    question: How do I invite a parent to be a guardian for a student?
+  - id: classroom.userProfiles.guardianInvitations.list
+    intent: List guardian invitations
+    question: Which guardian invitations have been sent to a particular email address?
+  - id: classroom.userProfiles.guardianInvitations.patch
+    intent: Withdraw a guardian invitation
+    question: Can I withdraw a guardian invitation before the parent accepts it?
+  - id: classroom.userProfiles.guardianInvitations.get
+    intent: Get a guardian invitation
+    question: Can I check the status of one guardian invitation?
+  - id: classroom.userProfiles.guardians.delete
+    intent: Remove a guardian
+    question: How do I remove a guardian from a student?
+  - id: classroom.userProfiles.guardians.get
+    intent: Get a guardian
+    question: Can I look up one guardian linked to a student?
+  - id: classroom.userProfiles.guardians.list
+    intent: List guardians
+    question: Who are the guardians linked to a student?
+  phrasing_ops: 8
   slug: google-classroom-user-profiles-api
 artifact_total: 27
 asyncapis:
@@ -436,7 +515,7 @@ score:
     catalog_gap: 25.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
@@ -444,7 +523,7 @@ score:
     developer_ergonomics: 65.7
     discoverability: 89.3
     operational_transparency: 78.6
-  previous_composite: 73.7
+  previous_composite: 73.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -461,8 +540,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -485,8 +564,10 @@ skill_count: 2
 skills:
 - name: google-classroom-manage-coursework
   slug: google-classroom-manage-coursework
+  url: https://artifacts.apis.io/google-classroom/skills/google-classroom-manage-coursework.md
 - name: google-classroom-roster-notifications
   slug: google-classroom-roster-notifications
+  url: https://artifacts.apis.io/google-classroom/skills/google-classroom-roster-notifications.md
 slug: google-classroom
 tags:
 - Assignments

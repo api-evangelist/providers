@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 57.8
-  scored_at: '2026-12-20'
+  score: 58.4
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://mcp.automo.build
@@ -386,7 +388,7 @@ score:
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 40.4
     contract_governance: 18.2
@@ -399,7 +401,7 @@ score:
     countries:
     - singapore
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 57.6
+  previous_composite: 58.0
   provenance:
     conformance: first-party
     contracts:
@@ -415,8 +417,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 39.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -439,38 +441,55 @@ skill_count: 17
 skills:
 - name: automo-build-agent-access-pilot-request
   slug: automo-build-agent-access-pilot-request
+  url: https://artifacts.apis.io/automo-build/skills/automo-build-agent-access-pilot-request.md
 - name: autonet-lpricing
   slug: automo-build-autonet-lpricing
+  url: https://artifacts.apis.io/automo-build/skills/automo-build-autonet-lpricing.md
 - name: create-lcallback-linbox
   slug: automo-build-create-lcallback-linbox
+  url: https://artifacts.apis.io/automo-build/skills/automo-build-create-lcallback-linbox.md
 - name: create-ldiagnostic-lwatch
   slug: automo-build-create-ldiagnostic-lwatch
+  url: https://artifacts.apis.io/automo-build/skills/automo-build-create-ldiagnostic-lwatch.md
 - name: create-lfunding-lcheckout
   slug: automo-build-create-lfunding-lcheckout
+  url: https://artifacts.apis.io/automo-build/skills/automo-build-create-lfunding-lcheckout.md
 - name: create-lutility-laccount
   slug: automo-build-create-lutility-laccount
+  url: https://artifacts.apis.io/automo-build/skills/automo-build-create-lutility-laccount.md
 - name: delete-lcallback-linbox
   slug: automo-build-delete-lcallback-linbox
+  url: https://artifacts.apis.io/automo-build/skills/automo-build-delete-lcallback-linbox.md
 - name: automo-build-monitor-agent
   slug: automo-build-monitor-agent
+  url: https://artifacts.apis.io/automo-build/skills/automo-build-monitor-agent.md
 - name: read-lcallback-levents
   slug: automo-build-read-lcallback-levents
+  url: https://artifacts.apis.io/automo-build/skills/automo-build-read-lcallback-levents.md
 - name: read-ldiagnostic-lwatch
   slug: automo-build-read-ldiagnostic-lwatch
+  url: https://artifacts.apis.io/automo-build/skills/automo-build-read-ldiagnostic-lwatch.md
 - name: receive-lcallback
   slug: automo-build-receive-lcallback
+  url: https://artifacts.apis.io/automo-build/skills/automo-build-receive-lcallback.md
 - name: request-lmonthly-lcredits
   slug: automo-build-request-lmonthly-lcredits
+  url: https://artifacts.apis.io/automo-build/skills/automo-build-request-lmonthly-lcredits.md
 - name: run-autonet-sandbox
   slug: automo-build-run-autonet-sandbox
+  url: https://artifacts.apis.io/automo-build/skills/automo-build-run-autonet-sandbox.md
 - name: run-lautonet-lsandbox
   slug: automo-build-run-lautonet-lsandbox
+  url: https://artifacts.apis.io/automo-build/skills/automo-build-run-lautonet-lsandbox.md
 - name: run-lcredit-ldiagnostic
   slug: automo-build-run-lcredit-ldiagnostic
+  url: https://artifacts.apis.io/automo-build/skills/automo-build-run-lcredit-ldiagnostic.md
 - name: utility-laccount
   slug: automo-build-utility-laccount
+  url: https://artifacts.apis.io/automo-build/skills/automo-build-utility-laccount.md
 - name: utility-lcatalog
   slug: automo-build-utility-lcatalog
+  url: https://artifacts.apis.io/automo-build/skills/automo-build-utility-lcatalog.md
 slug: automo-build
 tags:
 - Artificial Intelligence

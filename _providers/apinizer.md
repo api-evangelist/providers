@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -65,21 +67,44 @@ apis:
   baseurl_source: declared
   description: The Endpoints API from Apinizer — 1 operation(s) for endpoints.
   name: Apinizer Endpoints API
+  phrasing_intents:
+  - id: listEndpoints
+    intent: List endpoints on a gateway
+    question: Which API endpoints are registered on my gateway?
+  phrasing_ops: 1
   slug: apinizer-endpoints-api
 - baseURL: https://api.apinizer.com/v1
   baseurl_source: declared
   description: The Gateways API from Apinizer — 1 operation(s) for gateways.
   name: Apinizer Gateways API
+  phrasing_intents:
+  - id: listGateways
+    intent: List API gateways
+    question: Which API gateways are managed in my Apinizer account?
+  - id: createGateway
+    intent: Create an API gateway
+    question: How do I create a new gateway to proxy my backend?
+  phrasing_ops: 2
   slug: apinizer-gateways-api
 - baseURL: https://api.apinizer.com/v1
   baseurl_source: declared
   description: The Monitoring API from Apinizer — 1 operation(s) for monitoring.
   name: Apinizer Monitoring API
+  phrasing_intents:
+  - id: getMetrics
+    intent: Get API usage metrics
+    question: How much API traffic has my gateway had this week?
+  phrasing_ops: 1
   slug: apinizer-monitoring-api
 - baseURL: https://api.apinizer.com/v1
   baseurl_source: declared
   description: The Policies API from Apinizer — 1 operation(s) for policies.
   name: Apinizer Policies API
+  phrasing_intents:
+  - id: listPolicies
+    intent: List a gateway's security policies
+    question: Which security and governance policies are applied to my gateway?
+  phrasing_ops: 1
   slug: apinizer-policies-api
 artifact_total: 34
 collections:
@@ -306,7 +331,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 52.76
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 68.3
     catalog_earned_first_party: 8.0
     catalog_gap: 46.8
@@ -334,8 +359,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

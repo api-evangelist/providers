@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 0
@@ -66,131 +68,420 @@ apis:
   baseurl_source: declared
   description: The Agent Assist Notes API from American Express Global Business Travel — 1 operation(s) for agent assist notes.
   name: American Express Global Business Travel Agent Assist Notes API
+  phrasing_intents:
+  - id: getAgentAssistNotes
+    intent: Get agent assist notes for a company
+    question: What notes are stored for agent assist on a company?
+  phrasing_ops: 1
   slug: amex-gbt-agent-assist-notes-api
 - baseURL: https://apis.egencia.com/openconnect/api
   baseurl_source: declared
   description: Approval interface that will get approval custom detail from external client based on the booking data passed in request
   name: American Express Global Business Travel Approval API
+  phrasing_intents:
+  - id: getApprovalDetails
+    intent: Get custom approval details for a booking
+    question: Who needs to approve a booking based on the travelers and company?
+  phrasing_ops: 1
   slug: amex-gbt-approval-api
 - baseURL: https://apis.egencia.com/openconnect/api
   baseurl_source: declared
   description: The bookings v1 API from American Express Global Business Travel — 12 operation(s) for bookings v1.
   name: American Express Global Business Travel bookings v1 API
+  phrasing_intents:
+  - id: search
+    intent: Search trip bookings
+    question: Can I find a booking by its metadossier ID?
+  - id: createBooking
+    intent: Book a trip
+    question: How do I book a flight or hotel for a traveler?
+  - id: getBookingProduct
+    intent: Get a trip's details
+    question: What are the details of a booked trip?
+  - id: approveBooking
+    intent: Approve a whole booking
+    question: How do I approve a booking request that's still pending?
+  - id: cancelBooking
+    intent: Cancel a whole trip
+    question: How do I cancel a trip that hasn't started yet?
+  - id: deleteBooking
+    intent: Delete a trip's items
+    question: Can I delete a booking item from a trip without cancelling it?
+  - id: denyBooking
+    intent: Deny a whole booking
+    question: How do I reject a booking request that's still pending?
+  - id: getBookingItem
+    intent: Get one booking item
+    question: What are the details of a single booked item?
+  phrasing_ops: 13
   slug: amex-gbt-bookings-v1-api
 - baseURL: https://apis.egencia.com/openconnect/api
   baseurl_source: declared
   description: The bookings v2 API from American Express Global Business Travel — 2 operation(s) for bookings v2.
   name: American Express Global Business Travel bookings v2 API
+  phrasing_intents:
+  - id: getReceiptsAsZip
+    intent: Download all receipts for a booking item as a zip
+    question: Can I download every receipt for one trip item in a single zip file?
+  - id: getReceipt
+    intent: Download one receipt for a booking item
+    question: How do I download a single receipt for a trip item?
+  phrasing_ops: 2
   slug: amex-gbt-bookings-v2-api
 - baseURL: https://apis.egencia.com/openconnect/api
   baseurl_source: declared
   description: The Company Details API from American Express Global Business Travel — 2 operation(s) for company details.
   name: American Express Global Business Travel Company Details API
+  phrasing_intents:
+  - id: searchCompanies
+    intent: Search companies
+    question: How do I find a company by name?
+  - id: retrieveCompany
+    intent: Get a company's details
+    question: How do I look up a company's details by ID?
+  phrasing_ops: 2
   slug: amex-gbt-company-details-api
 - baseURL: https://apis.egencia.com/bi/api
   baseurl_source: contract
   description: The custom-data-field-cleanup-controller API from American Express Global Business Travel — 1 operation(s) for custom-data-field-cleanup-controller.
   name: American Express Global Business Travel Custom Data Field Cleanup Controller API
+  phrasing_intents:
+  - id: cleanup
+    intent: Clean sensitive audit data for a year
+    question: How do I purge sensitive audit data for a given year?
+  phrasing_ops: 1
   slug: amex-gbt-custom-data-field-cleanup-controller-api
 - baseURL: https://apis.egencia.com/openconnect/api
   baseurl_source: declared
   description: CDF APIs to retrieve Definitions and Manage Values.
   name: American Express Global Business Travel Custom Data Fields (CDF) API
+  phrasing_intents:
+  - id: getCdfDefinitions
+    intent: List custom data field definitions
+    question: What custom data fields are defined for a company?
+  - id: getCdfValues
+    intent: List values of a custom data field
+    question: What values are set for a custom data field?
+  - id: createCdfValue
+    intent: Add a value to a custom data field
+    question: How do I add a new value to a list-type custom data field?
+  - id: deleteCdfValue
+    intent: Delete a custom data field value
+    question: How do I remove a value from a custom data field?
+  - id: getCdfLinkedValue
+    intent: List values linked to a CDF value
+    question: Which other CDF values point to a given value?
+  - id: updateCdfValue
+    intent: Update a custom data field value
+    question: How do I change an existing value in a custom data field?
+  - id: patchCdfValue
+    intent: Link or unlink values in a custom data field
+    question: How do I link one CDF value to another?
+  phrasing_ops: 7
   slug: amex-gbt-custom-data-fields-cdf-api
 - baseURL: https://apis.egencia.com/dutyofcare/api
   baseurl_source: contract
   description: The doc-audit-clean-up-controller API from American Express Global Business Travel — 1 operation(s) for doc-audit-clean-up-controller.
   name: American Express Global Business Travel Doc Audit Clean Up Controller API
+  phrasing_intents:
+  - id: cleanup
+    intent: Clean up sensitive audit data
+    question: How do I clean up sensitive audit data for a year?
+  phrasing_ops: 1
   slug: amex-gbt-doc-audit-clean-up-controller-api
 - baseURL: https://apis.egencia.com/dutyofcare/api
   baseurl_source: contract
   description: The DutyOfCare Data API from American Express Global Business Travel — 2 operation(s) for dutyofcare data.
   name: American Express Global Business Travel DutyOfCare Data API
+  phrasing_intents:
+  - id: getDutyOfCareData
+    intent: Search duty of care booking data
+    question: Can I pull duty of care booking data for a company within a date range?
+  - id: getBookings
+    intent: Get one duty of care booking
+    question: Can I fetch a single duty of care booking by its resource ID?
+  phrasing_ops: 2
   slug: amex-gbt-dutyofcare-data-api
 - baseURL: https://apis.egencia.com/openconnect/api
   baseurl_source: declared
   description: The ecommerce-settings-controller API from American Express Global Business Travel — 2 operation(s) for ecommerce-settings-controller.
   name: American Express Global Business Travel Ecommerce Settings Controller API
+  phrasing_intents:
+  - id: getSettings
+    intent: Get e-commerce settings
+    question: What payment and checkout settings are configured for e-commerce on my account?
+  - id: getAudit
+    intent: Get ecommerce settings audit
+    question: Who changed our ecommerce settings and when?
+  phrasing_ops: 2
   slug: amex-gbt-ecommerce-settings-controller-api
 - baseURL: https://apis.egencia.com/openconnect-expensestream-service
   baseurl_source: contract
   description: Push Expense and Subscription Operation. This is only an example. The path and the host are specific for each implementor. However, the model is fixed and versioned.
   name: American Express Global Business Travel Expense SPI API
+  phrasing_intents:
+  - id: pushExpense
+    intent: Push a booking or fee expense
+    question: How do I send a hotel booking expense to Egencia?
+  - id: pushSubscriptionNotification
+    intent: Subscribe to expense push notifications
+    question: How do I subscribe to expense push notifications?
+  phrasing_ops: 2
   slug: amex-gbt-expense-spi-api
 - baseURL: https://apis.egencia.com/bi/api
   baseurl_source: contract
   description: The pos-iata-controller API from American Express Global Business Travel — 1 operation(s) for pos-iata-controller.
   name: American Express Global Business Travel Pos Iata Controller API
+  phrasing_intents:
+  - id: getIATACode
+    intent: Get IATA codes for Point of Sales
+    question: What IATA code is assigned to a given Point of Sale?
+  phrasing_ops: 1
   slug: amex-gbt-pos-iata-controller-api
 - baseURL: https://apis.egencia.com/openconnect/api
   baseurl_source: declared
   description: The receipts API from American Express Global Business Travel — 1 operation(s) for receipts.
   name: American Express Global Business Travel Receipts API
+  phrasing_intents:
+  - id: getReceipt_1
+    intent: Get a receipt for a booking item
+    question: Can I download the receipt for a specific booking item?
+  phrasing_ops: 1
   slug: amex-gbt-receipts-api
 - baseURL: https://apis.egencia.com/openconnect-sso-service
   baseurl_source: contract
   description: The redirection-controller API from American Express Global Business Travel — 2 operation(s) for redirection-controller.
   name: American Express Global Business Travel Redirection Controller API
+  phrasing_intents:
+  - id: redirect
+    intent: Redirect to Egencia home page for a new trip
+    question: How do I send a user to Egencia's home page with a new trip pre-filled?
+  - id: redirectToHomePage
+    intent: Redirect to Egencia home page with context data
+    question: How do I pass context data to pre-populate the Egencia home page?
+  phrasing_ops: 2
   slug: amex-gbt-redirection-controller-api
 - baseURL: https://apis.egencia.com/openconnect/api
   baseurl_source: declared
   description: The resolve-controller API from American Express Global Business Travel — 1 operation(s) for resolve-controller.
   name: American Express Global Business Travel Resolve Controller API
+  phrasing_intents:
+  - id: getResolveInfo
+    intent: Resolve a payment request
+    question: How do I get the resolve info for a payment request?
+  phrasing_ops: 1
   slug: amex-gbt-resolve-controller-api
 - baseURL: https://apis.egencia.com/openconnect/api
   baseurl_source: declared
   description: The schemas-controller API from American Express Global Business Travel — 2 operation(s) for schemas-controller.
   name: American Express Global Business Travel Schemas Controller API
+  phrasing_intents:
+  - id: getSchemas
+    intent: List all schemas
+    question: What schemas are available for my account?
+  - id: getSchemaById
+    intent: Get one schema by id
+    question: How do I fetch a single schema definition by its id?
+  phrasing_ops: 2
   slug: amex-gbt-schemas-controller-api
 - baseURL: https://apis.egencia.com/openconnect/api
   baseurl_source: declared
   description: SCIM 2.0 compliant user sync APIs
   name: American Express Global Business Travel SCIM User Sync V1 API
+  phrasing_intents:
+  - id: createUser_2
+    intent: Create a user in the travel system
+    question: How do I provision a new Egencia user with an email and name?
+  - id: getUserByCondition
+    intent: Find users matching a filter
+    question: How do I find a user by email address in the travel system?
+  - id: deleteUserUser_2
+    intent: Delete a user
+    question: How do I delete a user from the travel system?
+  - id: getUser_2
+    intent: Get a user's profile
+    question: What are the details of a specific user in the travel system?
+  - id: patchUser_2
+    intent: Patch a user's attributes
+    question: Can I change just a user's phone number without resending their whole profile?
+  - id: updateUser_2
+    intent: Replace a user's profile
+    question: Does updating a user replace their whole profile or just some fields?
+  phrasing_ops: 6
   slug: amex-gbt-scim-user-sync-v1-api
 - baseURL: https://apis.egencia.com/openconnect/api
   baseurl_source: declared
   description: SCIM 2.0 compliant user sync APIs version 2.
   name: American Express Global Business Travel SCIM User Sync V2 API
+  phrasing_intents:
+  - id: getUsers_1
+    intent: Search users by filter
+    question: How do I find users whose email matches a pattern?
+  - id: createUser_1
+    intent: Create a user
+    question: How do I provision a new user with an email and name?
+  - id: deleteUserUser_1
+    intent: Delete a user
+    question: How do I delete a user from the system?
+  - id: getUser_1
+    intent: Get a user's details
+    question: What are the details of a single user?
+  - id: patchUser_1
+    intent: Patch a user's attributes
+    question: Can I change just one attribute of a user without resending the full profile?
+  - id: updateUser_1
+    intent: Replace a user's profile
+    question: Does updating a user replace the whole profile?
+  phrasing_ops: 6
   slug: amex-gbt-scim-user-sync-v2-api
 - baseURL: https://apis.egencia.com/openconnect/api
   baseurl_source: declared
   description: SCIM 2.0 compliant user sync APIs version 3.
   name: American Express Global Business Travel SCIM User Sync V3 API
+  phrasing_intents:
+  - id: getUsers
+    intent: Search or list users
+    question: How do I find users by email or name?
+  - id: createUser
+    intent: Create a user
+    question: How do I provision a new user with an email address?
+  - id: deleteUserUser
+    intent: Delete a user
+    question: How do I delete a user from the system?
+  - id: getUser
+    intent: Get a user's details
+    question: What are the details of a single user?
+  - id: patchUser
+    intent: Patch a user's attributes
+    question: Can I change just one field on a user without resending everything?
+  - id: updateUser
+    intent: Replace a user's profile
+    question: Does updating a user replace the whole profile?
+  phrasing_ops: 6
   slug: amex-gbt-scim-user-sync-v3-api
 - baseURL: https://apis.egencia.com/openconnect/api
   baseurl_source: declared
   description: SCIM 2.0 compliant admin-users sync APIs
   name: American Express Global Business Travel SCIM V1 Admin Users API
+  phrasing_intents:
+  - id: getAllAdminUsers
+    intent: List admin users by status
+    question: Which admin users are active in the system?
+  - id: createAdminUser
+    intent: Create an admin user via SCIM
+    question: How do I provision a new admin user through SCIM?
+  - id: searchAdminUsers
+    intent: Search admin users by filter
+    question: Which admin user has a given name of egencia?
+  - id: patchAdmin
+    intent: Update an existing admin user
+    question: How do I add a new point of sale to an existing admin user?
+  phrasing_ops: 4
   slug: amex-gbt-scim-v1-admin-users-api
 - baseURL: https://apis.egencia.com/openconnect/api
   baseurl_source: declared
   description: The Third Party Acknowledgement API from American Express Global Business Travel — 1 operation(s) for third party acknowledgement.
   name: American Express Global Business Travel Third Party Acknowledgement API
+  phrasing_intents:
+  - id: saveAcknowledgement
+    intent: Acknowledge a third-party billing response
+    question: How do I acknowledge a third-party billing response from a customer?
+  phrasing_ops: 1
   slug: amex-gbt-third-party-acknowledgement-api
 - baseURL: https://apis.egencia.com/bi/api
   baseurl_source: contract
   description: Transaction data operations
   name: American Express Global Business Travel Transaction Service Controller API
+  phrasing_intents:
+  - id: queryTransactions
+    intent: Run a summary transaction query across all LOBs
+    question: How do I pull transaction summary data for all booking lines of business?
+  - id: queryTransactionsForAir
+    intent: Run an air booking transaction query
+    question: How do I get airfare transaction data for a date range?
+  - id: queryTransactionsForCar
+    intent: Run a car rental transaction query
+    question: How do I get car rental transaction data for a date range?
+  - id: queryTransactionsForFees
+    intent: Run a fees transaction query
+    question: How do I get fee transaction data for a date range?
+  - id: queryTransactionsForGround
+    intent: Run a ground transport transaction query
+    question: How do I get ground transport transaction data for a date range?
+  - id: queryTransactionsForHotel
+    intent: Run a hotel booking transaction query
+    question: How do I get hotel transaction data for a date range?
+  - id: queryTransactionsForTrain
+    intent: Run a train booking transaction query
+    question: How do I get train ticket transaction data for a date range?
+  - id: getTransactions
+    intent: Get a page of transaction data for a report
+    question: How do I fetch the next page of transaction data for a report?
+  phrasing_ops: 8
   slug: amex-gbt-transaction-service-controller-api
 - baseURL: https://apis.egencia.com/openconnect-validation-service
   baseurl_source: contract
   description: Validation interface that will request authorization of booking based on the data provided at checkout time.This is only an example. The path and the host are specific for each implementor. However, t
   name: American Express Global Business Travel Validation API
+  phrasing_intents:
+  - id: validateFields
+    intent: Validate a booking request
+    question: Can I check a booking request for errors before sending it?
+  phrasing_ops: 1
   slug: amex-gbt-validation-api
 - baseURL: https://apis.egencia.com/bi/api
   baseurl_source: declared
   description: The availability-probes-controller API from American Express Global Business Travel — 2 operation(s) for availability-probes-controller.
   name: American Express Global Business Travel Availability Probes Controller API
+  phrasing_intents:
+  - id: liveness
+    intent: Check the service is up
+    question: Is the availability probes service up right now?
+  - id: readiness
+    intent: Check the service is ready
+    question: Is the availability probes service ready to accept requests?
+  phrasing_ops: 2
   slug: amex-gbt-availability-probes-controller-api
 - baseURL: https://apis.egencia.com/bi/api
   baseurl_source: declared
   description: The gdpr-controller API from American Express Global Business Travel — 1 operation(s) for gdpr-controller.
   name: American Express Global Business Travel Gdpr Controller API
+  phrasing_intents:
+  - id: process
+    intent: Process a user's GDPR request
+    question: How do I process a request to delete a user's data under GDPR?
+  - id: validate
+    intent: Check whether a user's data is subject to GDPR
+    question: Is a given user's data subject to GDPR?
+  phrasing_ops: 2
   slug: amex-gbt-gdpr-controller-api
 - baseURL: https://apis.egencia.com/bi/api
   baseurl_source: declared
   description: The version-controller API from American Express Global Business Travel — 1 operation(s) for version-controller.
   name: American Express Global Business Travel Version Controller API
+  phrasing_intents:
+  - id: version_3
+    intent: Delete the base version
+    question: How do I delete the base version?
+  - id: version
+    intent: Get the base version
+    question: Which version of the base API is deployed?
+  - id: version_5
+    intent: Check the base version exists
+    question: Is there a base version deployed?
+  - id: version_6
+    intent: Get base version options
+    question: What methods does the base version endpoint support?
+  - id: version_4
+    intent: Patch the base version
+    question: Can I partially update the base version?
+  - id: version_1
+    intent: Create a base version
+    question: Can I create a new base version?
+  - id: version_2
+    intent: Set the base version
+    question: How do I set the base version to a specific value?
+  phrasing_ops: 7
   slug: amex-gbt-version-controller-api
 artifact_total: 103
 asyncapis:
@@ -803,8 +1094,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -827,16 +1118,22 @@ skill_count: 6
 skills:
 - name: approve-deny-cancel-and-delete-egencia-bookings
   slug: amex-gbt-approve-and-service-bookings
+  url: https://artifacts.apis.io/amex-gbt/skills/amex-gbt-approve-and-service-bookings.md
 - name: authenticate-against-the-egencia-api-platform
   slug: amex-gbt-authenticate
+  url: https://artifacts.apis.io/amex-gbt/skills/amex-gbt-authenticate.md
 - name: export-booking-transaction-history-from-the-reporting-api
   slug: amex-gbt-export-transactions
+  url: https://artifacts.apis.io/amex-gbt/skills/amex-gbt-export-transactions.md
 - name: provision-travellers-into-egencia-over-scim-2-0
   slug: amex-gbt-provision-travelers-scim
+  url: https://artifacts.apis.io/amex-gbt/skills/amex-gbt-provision-travelers-scim.md
 - name: receive-the-egencia-expense-and-booking-spi-push-then-fetch-rece
   slug: amex-gbt-receive-expense-push
+  url: https://artifacts.apis.io/amex-gbt/skills/amex-gbt-receive-expense-push.md
 - name: locate-travellers-with-the-duty-of-care-api
   slug: amex-gbt-track-travelers-duty-of-care
+  url: https://artifacts.apis.io/amex-gbt/skills/amex-gbt-track-travelers-duty-of-care.md
 slug: amex-gbt
 tags:
 - Travel

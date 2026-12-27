@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 52.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -63,91 +65,187 @@ apis:
   baseurl_source: declared
   description: The Cancel API from Reducto — 1 operation(s) for cancel.
   name: Reducto Cancel API
+  phrasing_intents:
+  - id: cancel_job_cancel__job_id__post
+    intent: Cancel a job
+    question: How do I cancel a job that is still running?
+  phrasing_ops: 1
   slug: reducto-cancel-api
 - baseURL: https://api.reductoai.com
   baseurl_source: declared
   description: The Classify API from Reducto — 1 operation(s) for classify.
   name: Reducto Classify API
+  phrasing_intents:
+  - id: classify_classify_post
+    intent: Classify a document's content
+    question: How do I classify a web page or PDF for sensitive content?
+  phrasing_ops: 1
   slug: reducto-classify-api
 - baseURL: https://api.reductoai.com
   baseurl_source: declared
   description: The Configure Webhook API from Reducto — 1 operation(s) for configure webhook.
   name: Reducto Configure Webhook API
+  phrasing_intents:
+  - id: webhook_portal_configure_webhook_post
+    intent: Configure a webhook for the Webhook Portal
+    question: How do I set up a webhook through the Webhook Portal?
+  phrasing_ops: 1
   slug: reducto-configure-webhook-api
 - baseURL: https://api.reductoai.com
   baseurl_source: declared
   description: The Edit API from Reducto — 1 operation(s) for edit.
   name: Reducto Edit API
+  phrasing_intents:
+  - id: edit_edit_post
+    intent: Edit a document remotely
+    question: How do I edit a document hosted at a URL without downloading it?
+  phrasing_ops: 1
   slug: reducto-edit-api
 - baseURL: https://api.reductoai.com
   baseurl_source: declared
   description: The Edit Async API from Reducto — 1 operation(s) for edit async.
   name: Reducto Edit Async API
+  phrasing_intents:
+  - id: edit_async_edit_async_post
+    intent: Edit a document asynchronously
+    question: How do I edit a document and get the result later?
+  phrasing_ops: 1
   slug: reducto-edit-async-api
 - baseURL: https://api.reductoai.com
   baseurl_source: declared
   description: The Extract API from Reducto — 1 operation(s) for extract.
   name: Reducto Extract API
+  phrasing_intents:
+  - id: extract_extract_post
+    intent: Extract text from a document
+    question: How do I pull text out of a PDF or web page?
+  phrasing_ops: 1
   slug: reducto-extract-api
 - baseURL: https://api.reductoai.com
   baseurl_source: declared
   description: The Extract Async API from Reducto — 1 operation(s) for extract async.
   name: Reducto Extract Async API
+  phrasing_intents:
+  - id: extract_async_extract_async_post
+    intent: Submit a document for async extraction
+    question: How do I send a document to be parsed and extracted asynchronously?
+  phrasing_ops: 1
   slug: reducto-extract-async-api
 - baseURL: https://api.reductoai.com
   baseurl_source: declared
   description: The Job API from Reducto — 1 operation(s) for job.
   name: Reducto Job API
+  phrasing_intents:
+  - id: retrieve_parse_job__job_id__get
+    intent: Get a parse job
+    question: How do I check the status of a parse job?
+  - id: delete_parse_job_job__job_id__delete
+    intent: Delete a parse job's artifacts
+    question: How do I delete the stored artifacts of a parse job?
+  phrasing_ops: 2
   slug: reducto-job-api
 - baseURL: https://api.reductoai.com
   baseurl_source: declared
   description: The Jobs API from Reducto — 1 operation(s) for jobs.
   name: Reducto Jobs API
+  phrasing_intents:
+  - id: get_jobs_jobs_get
+    intent: List jobs
+    question: Which jobs have been run on my account?
+  phrasing_ops: 1
   slug: reducto-jobs-api
 - baseURL: https://api.reductoai.com
   baseurl_source: declared
   description: The Parse API from Reducto — 1 operation(s) for parse.
   name: Reducto Parse API
+  phrasing_intents:
+  - id: parse_parse_post
+    intent: Parse a document
+    question: How do I extract text and tables from a document?
+  phrasing_ops: 1
   slug: reducto-parse-api
 - baseURL: https://api.reductoai.com
   baseurl_source: declared
   description: The Parse Async API from Reducto — 1 operation(s) for parse async.
   name: Reducto Parse Async API
+  phrasing_intents:
+  - id: async_parse_parse_async_post
+    intent: Parse a document in the background
+    question: How do I parse a document without waiting for the result?
+  phrasing_ops: 1
   slug: reducto-parse-async-api
 - baseURL: https://api.reductoai.com
   baseurl_source: declared
   description: The Pipeline API from Reducto — 1 operation(s) for pipeline.
   name: Reducto Pipeline API
+  phrasing_intents:
+  - id: pipeline_pipeline_post
+    intent: Run a document through a pipeline
+    question: How do I extract data from a document using a pipeline?
+  phrasing_ops: 1
   slug: reducto-pipeline-api
 - baseURL: https://api.reductoai.com
   baseurl_source: declared
   description: The Pipeline Async API from Reducto — 1 operation(s) for pipeline async.
   name: Reducto Pipeline Async API
+  phrasing_intents:
+  - id: pipeline_async_pipeline_async_post
+    intent: Start an async document pipeline
+    question: How do I send a document to a pipeline without waiting for results?
+  phrasing_ops: 1
   slug: reducto-pipeline-async-api
 - baseURL: https://api.reductoai.com
   baseurl_source: declared
   description: The Split API from Reducto — 1 operation(s) for split.
   name: Reducto Split API
+  phrasing_intents:
+  - id: split_split_post
+    intent: Split a document into sections
+    question: How do I split a long document into sections for processing?
+  phrasing_ops: 1
   slug: reducto-split-api
 - baseURL: https://api.reductoai.com
   baseurl_source: declared
   description: The Split Async API from Reducto — 1 operation(s) for split async.
   name: Reducto Split Async API
+  phrasing_intents:
+  - id: split_async_split_async_post
+    intent: Split a document asynchronously
+    question: How do I split a long document into chunks in the background?
+  phrasing_ops: 1
   slug: reducto-split-async-api
 - baseURL: https://api.reductoai.com
   baseurl_source: declared
   description: The Upload API from Reducto — 1 operation(s) for upload.
   name: Reducto Upload API
+  phrasing_intents:
+  - id: upload_upload_post
+    intent: Upload a file
+    question: How do I upload a file to Reducto?
+  - id: delete_uploaded_file_upload__file_id__delete
+    intent: Delete an uploaded file
+    question: How do I delete a file I uploaded?
+  phrasing_ops: 2
   slug: reducto-upload-api
 - baseURL: https://api.reductoai.com
   baseurl_source: declared
   description: The Version API from Reducto — 1 operation(s) for version.
   name: Reducto Version API
+  phrasing_intents:
+  - id: get_version_version_get
+    intent: Get the API version
+    question: Which version of the Reducto API is this?
+  phrasing_ops: 1
   slug: reducto-version-api
 - baseURL: https://platform.reducto.ai
   baseurl_source: declared
   description: The Classify Async API from Reducto, for classify async.
   name: Reducto Classify Async API
+  phrasing_intents:
+  - id: classify_async_classify_async_post
+    intent: Classify a document asynchronously
+    question: How do I classify a long document without waiting for the result?
+  phrasing_ops: 1
   slug: reducto-classify-async-api
 artifact_total: 90
 collections:
@@ -646,10 +744,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.7
+      contribution: 2.78
       facet: regulatory
       mean: 15.1
-      score: 33.1
+      score: 33.6
       weight: 0.15
     - against: base
       contribution: 1.91
@@ -664,15 +762,15 @@ score:
       weight: 0.1
     base: 65.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.77
+    uncapped: 69.85
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 87.0
     catalog_earned_first_party: 12.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 70.2
     contract_governance: 31.8
@@ -683,7 +781,7 @@ score:
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 69.3
+  previous_composite: 69.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -699,9 +797,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 33.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -724,6 +822,7 @@ skill_count: 1
 skills:
 - name: reducto-upload-parse-retrieve
   slug: reducto-upload-parse-retrieve
+  url: https://artifacts.apis.io/reducto/skills/reducto-upload-parse-retrieve.md
 slug: reducto
 tags:
 - Document Parsing

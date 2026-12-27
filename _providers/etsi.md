@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 24
 apis:
 - baseURL: https://localhost:8081/mec_service_mgmt/v1
@@ -507,7 +509,7 @@ score:
     catalog_gap: 65.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.4
+  delta: 0.0
   facets:
     access_clarity: 78.7
     contract_governance: 4.5
@@ -523,7 +525,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 60.2
+  previous_composite: 58.8
   provenance:
     conformance: derived
     contracts:
@@ -539,8 +541,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -564,14 +566,19 @@ skill_count: 5
 skills:
 - name: Find an ETSI standard and its machine-readable OpenAPI
   slug: etsi-discover-standards-and-specs
+  url: https://artifacts.apis.io/etsi/skills/etsi-discover-standards-and-specs.md
 - name: Register and discover services on an ETSI MEC platform
   slug: etsi-mec-register-and-discover-edge-services
+  url: https://artifacts.apis.io/etsi/skills/etsi-mec-register-and-discover-edge-services.md
 - name: Manage context entities with the ETSI NGSI-LD API
   slug: etsi-ngsi-ld-manage-context-entities
+  url: https://artifacts.apis.io/etsi/skills/etsi-ngsi-ld-manage-context-entities.md
 - name: Onboard an API invoker with ETSI OpenCAPIF
   slug: etsi-opencapif-onboard-an-api-invoker
+  url: https://artifacts.apis.io/etsi/skills/etsi-opencapif-onboard-an-api-invoker.md
 - name: Order a network service from the ETSI OpenSlice catalog
   slug: etsi-openslice-order-a-network-service
+  url: https://artifacts.apis.io/etsi/skills/etsi-openslice-order-a-network-service.md
 slug: etsi
 tags:
 - Telecommunications

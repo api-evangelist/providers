@@ -178,6 +178,7 @@ skill_count: 1
 skills:
 - name: freightinsurancecost-com-enquiry
   slug: freightinsurancecost-com-enquiry
+  url: https://artifacts.apis.io/freightinsurancecost-com/skills/freightinsurancecost-com-enquiry.md
 slug: freightinsurancecost-com
 tags:
 - Marine cargo insurance

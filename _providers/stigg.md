@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -74,21 +76,68 @@ apis:
   baseurl_source: spec
   description: Coupon retrieval.
   name: Stigg Coupons API
+  phrasing_intents:
+  - id: CouponsController_getCoupons
+    intent: List coupons
+    question: Which coupons are available in my environment?
+  - id: CouponsController_getCoupon
+    intent: Get a coupon
+    question: How do I look up one coupon by its ID?
+  phrasing_ops: 2
   slug: stigg-coupons-api
 - baseURL: https://api.stigg.io
   baseurl_source: spec
   description: Customer provisioning and management.
   name: Stigg Customers API
+  phrasing_intents:
+  - id: executeGraphQL
+    intent: Run a GraphQL query or mutation
+    question: Can I run a GraphQL mutation to create a customer?
+  - id: CustomerController_provisionCustomer
+    intent: Create a customer with a subscription
+    question: How do I create a customer and give them a subscription in one step?
+  - id: CustomerController_getCustomers
+    intent: List customers
+    question: Which customers exist in my Stigg environment?
+  - id: CustomerController_patchCustomer
+    intent: Update a customer
+    question: Can I change a customer's email address?
+  phrasing_ops: 4
   slug: stigg-customers-api
 - baseURL: https://api.stigg.io
   baseurl_source: spec
   description: Subscription lifecycle management.
   name: Stigg Subscriptions API
+  phrasing_intents:
+  - id: SubscriptionController_provisionSubscription
+    intent: Provision a customer's subscription
+    question: How do I sign a customer up for a plan?
+  - id: SubscriptionController_getSubscriptions
+    intent: List a customer's subscriptions
+    question: Which subscriptions does a customer have in Stigg?
+  - id: SubscriptionController_getSubscription
+    intent: Get a subscription
+    question: What plan and billing period does a subscription have?
+  - id: SubscriptionController_cancelSubscription
+    intent: Cancel a subscription
+    question: How do I cancel a subscription immediately?
+  - id: SubscriptionController_previewSubscription
+    intent: Preview a subscription's cost
+    question: What would a new subscription cost before I create it?
+  phrasing_ops: 5
   slug: stigg-subscriptions-api
 - baseURL: https://api.stigg.io
   baseurl_source: spec
   description: Usage reporting and metering.
   name: Stigg Usage API
+  phrasing_intents:
+  - id: UsageController_reportUsage
+    intent: Report metered usage for a feature
+    question: How do I report how much a customer used a metered feature?
+  - id: EventsController_reportEvent
+    intent: Report an event-based usage event
+    question: How do I report a usage event for event-based metering?
+  phrasing_ops: 2
   slug: stigg-usage-api
 artifact_total: 55
 collections:
@@ -354,13 +403,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 45.22
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 62.5
     catalog_earned_first_party: 12.0
     catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 57.4
     contract_governance: 13.6
@@ -368,7 +417,7 @@ score:
     developer_ergonomics: 29.5
     discoverability: 66.7
     operational_transparency: 31.0
-  previous_composite: 45.0
+  previous_composite: 45.2
   provenance:
     agentic_access: derived
     contracts:
@@ -383,8 +432,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

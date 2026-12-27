@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -63,6 +65,23 @@ apis:
   baseurl_source: declared
   description: Create, read, list, estimate and cancel local courier deliveries.
   name: Metrobi Deliveries API
+  phrasing_intents:
+  - id: create-a-delivery
+    intent: Create a delivery
+    question: How do I request a same-day courier to pick up and deliver a package?
+  - id: list-deliveries
+    intent: List my deliveries
+    question: Which deliveries have I created this week?
+  - id: get-a-delivery-status
+    intent: Get a delivery's status
+    question: Has my delivery been picked up yet?
+  - id: cancel-a-delivery
+    intent: Cancel a delivery
+    question: How do I cancel a delivery I no longer need?
+  - id: delivery-estimation
+    intent: Estimate price and ETA for a delivery
+    question: How much will a same-day courier charge and how fast can it get to the drop-off?
+  phrasing_ops: 5
   slug: metrobi-deliveries-api
 artifact_total: 11
 asyncapis:
@@ -275,7 +294,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 44.7
     contract_governance: 18.2
@@ -290,7 +309,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 44.9
+  previous_composite: 45.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -307,8 +326,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -327,8 +346,10 @@ skill_count: 2
 skills:
 - name: Book a local courier delivery with Metrobi
   slug: metrobi-book-local-delivery
+  url: https://artifacts.apis.io/metrobi/skills/metrobi-book-local-delivery.md
 - name: List, read, and cancel Metrobi deliveries
   slug: metrobi-manage-deliveries
+  url: https://artifacts.apis.io/metrobi/skills/metrobi-manage-deliveries.md
 slug: metrobi
 tags:
 - Company

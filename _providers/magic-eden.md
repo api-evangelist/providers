@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -738,14 +740,14 @@ rules:
   slug: magic-eden-rules
 score:
   band: developing
-  composite: 48.2
+  composite: 48.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.82
+      contribution: 1.91
       facet: regulatory
       mean: 15.1
-      score: 27.2
+      score: 27.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -755,7 +757,7 @@ score:
       weight: 0.1
     base: 47.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.22
+    uncapped: 48.31
   coverage:
     artifact_dirs: 35
     catalog_earned: 67.8
@@ -777,7 +779,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.1
+  previous_composite: 48.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -793,9 +795,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 27.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -818,14 +820,19 @@ skill_count: 5
 skills:
 - name: magic-eden-collections-overview
   slug: magic-eden-collections-overview
+  url: https://artifacts.apis.io/magic-eden/skills/magic-eden-collections-overview.md
 - name: magic-eden-ixs-create-bid
   slug: magic-eden-ixs-create-bid
+  url: https://artifacts.apis.io/magic-eden/skills/magic-eden-ixs-create-bid.md
 - name: magic-eden-rare-sats-batch-listing
   slug: magic-eden-rare-sats-batch-listing
+  url: https://artifacts.apis.io/magic-eden/skills/magic-eden-rare-sats-batch-listing.md
 - name: magic-eden-runes-listing-manage-order
   slug: magic-eden-runes-listing-manage-order
+  url: https://artifacts.apis.io/magic-eden/skills/magic-eden-runes-listing-manage-order.md
 - name: magic-eden-runes-swap
   slug: magic-eden-runes-swap
+  url: https://artifacts.apis.io/magic-eden/skills/magic-eden-runes-swap.md
 slug: magic-eden
 tags:
 - NFT

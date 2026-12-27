@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: full
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 56.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -408,7 +410,7 @@ score:
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.0
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
@@ -419,7 +421,7 @@ score:
   open_source:
     applies: true
     score: 48.3
-  previous_composite: 55.4
+  previous_composite: 55.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -440,8 +442,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -465,42 +467,61 @@ skill_count: 19
 skills:
 - name: dr-anomalies-report
   slug: datarails-anomalies-report
+  url: https://artifacts.apis.io/datarails/skills/datarails-anomalies-report.md
 - name: dr-anomalies
   slug: datarails-anomalies
+  url: https://artifacts.apis.io/datarails/skills/datarails-anomalies.md
 - name: dr-audit
   slug: datarails-audit
+  url: https://artifacts.apis.io/datarails/skills/datarails-audit.md
 - name: dr-dashboard
   slug: datarails-dashboard
+  url: https://artifacts.apis.io/datarails/skills/datarails-dashboard.md
 - name: dr-departments
   slug: datarails-departments
+  url: https://artifacts.apis.io/datarails/skills/datarails-departments.md
 - name: dr-drilldown
   slug: datarails-drilldown
+  url: https://artifacts.apis.io/datarails/skills/datarails-drilldown.md
 - name: dr-expense-analysis
   slug: datarails-expense-analysis
+  url: https://artifacts.apis.io/datarails/skills/datarails-expense-analysis.md
 - name: dr-extract
   slug: datarails-extract
+  url: https://artifacts.apis.io/datarails/skills/datarails-extract.md
 - name: dr-financial-summary
   slug: datarails-financial-summary
+  url: https://artifacts.apis.io/datarails/skills/datarails-financial-summary.md
 - name: dr-forecast-variance
   slug: datarails-forecast-variance
+  url: https://artifacts.apis.io/datarails/skills/datarails-forecast-variance.md
 - name: dr-get-formula
   slug: datarails-get-formula
+  url: https://artifacts.apis.io/datarails/skills/datarails-get-formula.md
 - name: dr-insights
   slug: datarails-insights
+  url: https://artifacts.apis.io/datarails/skills/datarails-insights.md
 - name: dr-intelligence
   slug: datarails-intelligence
+  url: https://artifacts.apis.io/datarails/skills/datarails-intelligence.md
 - name: dr-profile
   slug: datarails-profile
+  url: https://artifacts.apis.io/datarails/skills/datarails-profile.md
 - name: dr-query
   slug: datarails-query
+  url: https://artifacts.apis.io/datarails/skills/datarails-query.md
 - name: dr-reconcile
   slug: datarails-reconciliation
+  url: https://artifacts.apis.io/datarails/skills/datarails-reconciliation.md
 - name: dr-revenue-trends
   slug: datarails-revenue-trends
+  url: https://artifacts.apis.io/datarails/skills/datarails-revenue-trends.md
 - name: dr-tables
   slug: datarails-tables
+  url: https://artifacts.apis.io/datarails/skills/datarails-tables.md
 - name: dr-test
   slug: datarails-test
+  url: https://artifacts.apis.io/datarails/skills/datarails-test.md
 slug: datarails
 tags:
 - Company

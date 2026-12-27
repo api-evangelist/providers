@@ -4,7 +4,7 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium — free API key with 100 credits, then pay-as-you-go credit packs
+  label: Freemium — 8 tools free with no key, a daily free allowance on every free key, prepaid credits above it
   onboarding: self-serve
   pricing: freemium
   public: false
@@ -13,8 +13,8 @@ access_model:
   - authentication
   - rate-limits
   - security
-  trial: true
-  try_now: false
+  trial: false
+  try_now: true
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
@@ -44,16 +44,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.4
-  scored_at: '2026-12-20'
+  score: 53.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -129,12 +131,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/howtoromania-io/capabilities/howtoromania-io-capability-edges.yml
   title: HowToRomania Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/howtoromania-io-capability-edges.yml
 - group: build
   href: https://artifacts.apis.io/howtoromania-io/integrations/howtoromania-io-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/howtoromania-io-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/howtoromania-io/agentic-access/howtoromania-io-agentic-access.yml
@@ -189,7 +191,7 @@ common:
 - group: build
   href: https://artifacts.apis.io/howtoromania-io/mcp/howtoromania-io-tool-crosswalk.yml
   title: ''
-  type: ToolCrosswalk
+  type: X-ToolCrosswalk
   url: mcp/howtoromania-io-tool-crosswalk.yml
 - group: commercial
   href: https://artifacts.apis.io/howtoromania-io/plans/howtoromania-io-plans-pricing.yml
@@ -219,12 +221,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/howtoromania-io/hosts/howtoromania-io-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/howtoromania-io-hosts.yml
 - group: other
   href: https://artifacts.apis.io/howtoromania-io/vendors/howtoromania-io-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/howtoromania-io-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/howtoromania-io/security/howtoromania-io-domain-security.yml
@@ -297,7 +299,7 @@ mcp_servers:
 - description: Remote MCP server at api.howtoromania.io.
   name: HowToRomania MCP Server
   slug: howtoromania-io-mcp-yml
-modified: '2026-12-02'
+modified: '2026-12-23'
 name: HowToRomania
 nav: Providers
 network: true
@@ -310,29 +312,29 @@ overview: 'HowToRomania publishes 4 API contracts, indexed on the [APIs.io](http
   HowToRomania''s developer surface includes signup flow, authentication, documentation, API reference, pricing, and 29 more developer resources.'
 plans:
 - name: HowToRomania Plans Pricing
-  plan_count: 3
+  plan_count: 5
   slug: howtoromania-io-plans-pricing
 random_paper: 5
 rate_limits:
-- limit_count: 1
+- limit_count: 3
   name: HowToRomania Rate Limits
   slug: howtoromania-io-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 104
+  effective_rule_count: 108
   extends:
   - spectral:oas
   name: HowToRomania API Rules
-  rule_count: 63
+  rule_count: 67
   severity_counts:
-    error: 52
+    error: 61
     hint: 0
     info: 1
-    warn: 10
+    warn: 5
   slug: howtoromania-io-rules
 score:
   band: developing
-  composite: 50.7
+  composite: 51.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -347,25 +349,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.87
+    base: 52.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.66
+    uncapped: 51.91
   coverage:
     artifact_dirs: 35
-    catalog_earned: 70.8
-    catalog_earned_first_party: 20.0
-    catalog_gap: 44.3
+    catalog_earned: 74.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.5
+  delta: 1.2
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 62.4
     developer_ergonomics: 34.2
     discoverability: 80.0
-    operational_transparency: 19.0
-  previous_composite: 48.2
+    operational_transparency: 28.6
+  previous_composite: 50.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -382,8 +384,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -402,6 +404,7 @@ skill_count: 1
 skills:
 - name: company-info
   slug: howtoromania-io-company-info
+  url: https://artifacts.apis.io/howtoromania-io/skills/howtoromania-io-company-info.md
 slug: howtoromania-io
 tags:
 - Company

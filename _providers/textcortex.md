@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -65,21 +67,44 @@ apis:
   baseurl_source: declared
   description: Read API credit balance for the current API key.
   name: Textcortex Balance API
+  phrasing_intents:
+  - id: retrieveBalance
+    intent: Check my remaining API credit balance
+    question: How many API credits do I have left on my TextCortex key?
+  phrasing_ops: 1
   slug: textcortex-balance-api
 - baseURL: https://api.textcortex.com/v1
   baseurl_source: declared
   description: Generate chat completions with TextCortex models.
   name: Textcortex Chat Completions API
+  phrasing_intents:
+  - id: createChatCompletion
+    intent: Get a chat completion
+    question: How do I get a chat completion from a model?
+  phrasing_ops: 1
   slug: textcortex-chat-completions-api
 - baseURL: https://api.textcortex.com/v1
   baseurl_source: declared
   description: Discover OpenAI-compatible TextCortex models.
   name: Textcortex Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List available models
+    question: Which models can I call through the OpenAI-compatible TextCortex API?
+  - id: retrieveModel
+    intent: Get a model's metadata
+    question: What does the TextCortex API return for a single model's metadata?
+  phrasing_ops: 2
   slug: textcortex-models-api
 - baseURL: https://api.textcortex.com/v1
   baseurl_source: declared
   description: Generate responses with TextCortex models.
   name: Textcortex Responses API
+  phrasing_intents:
+  - id: createResponse
+    intent: Generate a model response
+    question: How do I get a model to write a response to a prompt?
+  phrasing_ops: 1
   slug: textcortex-responses-api
 artifact_total: 17
 collections:
@@ -311,7 +336,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 57.4
     contract_governance: 18.2
@@ -327,7 +352,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 45.3
+  previous_composite: 45.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -348,8 +373,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 16.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -368,8 +393,10 @@ skill_count: 2
 skills:
 - name: Generate a chat completion with TextCortex
   slug: textcortex-generate-chat-completion
+  url: https://artifacts.apis.io/textcortex/skills/textcortex-generate-chat-completion.md
 - name: Generate text with the TextCortex Responses API
   slug: textcortex-generate-response
+  url: https://artifacts.apis.io/textcortex/skills/textcortex-generate-response.md
 slug: textcortex
 tags:
 - Company

@@ -29,7 +29,7 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_registry_listing: na
@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-12-20'
+  score: 25.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 196
   human_in_the_loop: 0
@@ -648,7 +650,11 @@ arazzos:
 - description: Read an employee-training record and update its completion state, then confirm.
   name: Sync a Haekka employee-training completion
   slug: haekka-sync-completion
-artifact_total: 45
+artifact_total: 102
+asyncapis:
+- description: ''
+  name: Haekka Webhooks
+  slug: haekka-webhooks
 collections:
 - collection_type: open
   name: Haekka Public Employee Trainings API
@@ -660,6 +666,50 @@ collections:
   name: Haekka Public Employee Trainings API
   slug: open-haekka-trainings-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/haekka/finops/haekka-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/haekka-finops.yml
+- group: design
+  href: https://artifacts.apis.io/haekka/rules/haekka-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/haekka-rules.yml
+- group: design
+  href: https://artifacts.apis.io/haekka/json-ld/haekka-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/haekka-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/haekka/vocabulary/haekka-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/haekka-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/haekka/asyncapi/haekka-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/haekka-webhooks.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.haekka.com/security
+- group: other
+  href: https://artifacts.apis.io/haekka/hosts/haekka-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/haekka-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/haekka/integrations/haekka-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/haekka-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/haekka/vendors/haekka-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/haekka-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/haekka/plans/haekka-plans-pricing.yml
   title: ''
@@ -827,6 +877,174 @@ finops:
   slug: haekka-finops
   template: false
 image: https://cdn.prod.website-files.com/63614de03f02a69460a3de25/63614e1362ff9e6729e56195_HKA--logo-color-white.svg
+json_schemas:
+- name: Assessment
+  property_count: 6
+  slug: haekka-assessment
+- name: AssessmentSerializerWrite
+  property_count: 6
+  slug: haekka-assessment-serializer-write
+- name: Charge
+  property_count: 18
+  slug: haekka-charge
+- name: CompanyWeeklyQuiz
+  property_count: 18
+  slug: haekka-company-weekly-quiz
+- name: CompanyWeeklyQuizWrite
+  property_count: 20
+  slug: haekka-company-weekly-quiz-write
+- name: CurrentCustomer
+  property_count: 12
+  slug: haekka-current-customer
+- name: CurriculumContent
+  property_count: 2
+  slug: haekka-curriculum-content
+- name: Curriculum
+  property_count: 19
+  slug: haekka-curriculum
+- name: CurriculumTag
+  property_count: 4
+  slug: haekka-curriculum-tag
+- name: CurriculumTypeWithoutTitles
+  property_count: 2
+  slug: haekka-curriculum-type-without-titles
+- name: DoceboCourseList
+  property_count: 6
+  slug: haekka-docebo-course-list
+- name: EmployeeHomeTraining
+  property_count: 14
+  slug: haekka-employee-home-training
+- name: EmployeeLessonAttempt
+  property_count: 12
+  slug: haekka-employee-lesson-attempt
+- name: EmployeeLesson
+  property_count: 7
+  slug: haekka-employee-lesson
+- name: EmployeeLogin
+  property_count: 19
+  slug: haekka-employee-login
+- name: Employee
+  property_count: 16
+  slug: haekka-employee
+- name: EmployeeTrainingAssessmentQuestionAttempt
+  property_count: 11
+  slug: haekka-employee-training-assessment-question-attempt
+- name: EmployeeTrainingsWithoutLessons
+  property_count: 20
+  slug: haekka-employee-trainings-without-lessons
+- name: EngagementSchedules
+  property_count: 7
+  slug: haekka-engagement-schedules
+- name: EVDTEvent
+  property_count: 9
+  slug: haekka-evdtevent
+- name: Event
+  property_count: 11
+  slug: haekka-event
+- name: ExternalAppPolymorphic
+  property_count: 0
+  slug: haekka-external-app-polymorphic
+- name: ExternalAppWebhookConfigResponse
+  property_count: 2
+  slug: haekka-external-app-webhook-config-response
+- name: GlobalCurriculum
+  property_count: 15
+  slug: haekka-global-curriculum
+- name: GoogleGroupsList
+  property_count: 2
+  slug: haekka-google-groups-list
+- name: Invoice
+  property_count: 18
+  slug: haekka-invoice
+- name: Lesson
+  property_count: 18
+  slug: haekka-lesson
+- name: LessonWrite
+  property_count: 14
+  slug: haekka-lesson-write
+- name: ListTranignsSerializers
+  property_count: 12
+  slug: haekka-list-tranigns-serializers
+- name: PhishingCampaignAction
+  property_count: 7
+  slug: haekka-phishing-campaign-action
+- name: PhishingForwardedNotificationEmailToIMAPCredentialsMapping
+  property_count: 4
+  slug: haekka-phishing-forwarded-notification-email-to-imapcredentials-mapping
+- name: PhishingTemplateCategory
+  property_count: 2
+  slug: haekka-phishing-template-category
+- name: PhishingTemplate
+  property_count: 9
+  slug: haekka-phishing-template
+- name: PublicEmployeeList
+  property_count: 3
+  slug: haekka-public-employee-list
+- name: PublicEmployee
+  property_count: 3
+  slug: haekka-public-employee
+- name: PublicEmployeeTraining
+  property_count: 11
+  slug: haekka-public-employee-training
+- name: PublicTrainingAssign
+  property_count: 3
+  slug: haekka-public-training-assign
+- name: PublicTraining
+  property_count: 9
+  slug: haekka-public-training
+- name: question_quiz_question_serializer
+  property_count: 11
+  slug: haekka-question-quiz-question-serializer
+- name: QuizQuestionWrite
+  property_count: 14
+  slug: haekka-quiz-question-write
+- name: Role
+  property_count: 4
+  slug: haekka-role
+- name: SeismicContentList
+  property_count: 1
+  slug: haekka-seismic-content-list
+- name: SlackInstallation
+  property_count: 14
+  slug: haekka-slack-installation
+- name: StreamPostCategory
+  property_count: 2
+  slug: haekka-stream-post-category
+- name: StreamPost
+  property_count: 18
+  slug: haekka-stream-post
+- name: StreamPostWrite
+  property_count: 13
+  slug: haekka-stream-post-write
+- name: Stream
+  property_count: 6
+  slug: haekka-stream
+- name: TrainingCompanyAssessment
+  property_count: 13
+  slug: haekka-training-company-assessment
+- name: TrainingCompanyAssessmentWrite
+  property_count: 13
+  slug: haekka-training-company-assessment-write
+- name: Training
+  property_count: 28
+  slug: haekka-training
+- name: TrainingSerializerCompany
+  property_count: 28
+  slug: haekka-training-serializer-company
+- name: TrainingStats
+  property_count: 10
+  slug: haekka-training-stats
+- name: WeeklyQuiz
+  property_count: 9
+  slug: haekka-weekly-quiz
+- name: WeeklyQuizWrite
+  property_count: 10
+  slug: haekka-weekly-quiz-write
+jsonld:
+- class_count: 120
+  name: Haekka Context
+  property_count: 395
+  slug: haekka-context
 layout: provider
 modified: '2026-07-19'
 name: Haekka
@@ -835,10 +1053,10 @@ network: true
 overview: 'Haekka publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Employees API, Analytics API, Answers API, and 27 more. Tagged areas include Company, Security Awareness Training, Compliance Training, Microlearning, and Slack.
 
 
-  The Haekka catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Haekka catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Haekka''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 27 more developer resources.'
+  Haekka''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 36 more developer resources.'
 plans:
 - name: Haekka Plans Pricing
   plan_count: 8
@@ -858,15 +1076,15 @@ rules:
     warn: 6
   slug: haekka-rules
 score:
-  band: strong
-  composite: 59.5
+  band: exemplar
+  composite: 68.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.24
+      contribution: 3.15
       facet: regulatory
       mean: 15.1
-      score: 36.7
+      score: 36.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -874,44 +1092,48 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.99
+    base: 66.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.53
+    uncapped: 68.8
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 56.5
+    artifact_dirs: 43
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 9.3
   facets:
-    access_clarity: 87.2
-    contract_governance: 18.2
-    contract_quality: 51.8
-    developer_ergonomics: 57.6
+    access_clarity: 93.6
+    contract_governance: 35.6
+    contract_quality: 68.5
+    developer_ergonomics: 62.1
     discoverability: 73.2
-    operational_transparency: 42.9
-  previous_composite: 59.3
+    operational_transparency: 50.0
+  previous_composite: 59.5
   provenance:
     agentic_access: derived
-    conformance: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 30
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 36.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -932,13 +1154,18 @@ security:
 - kind: trust-center
   name: Haekka Trust Center
   slug: haekka-trust-center
-  summary_line: trust center published
-skill_count: 2
+  summary_line: SOC 2, ISO 27001
+skill_count: 3
 skills:
-- name: Assign a training to employees
+- name: assign-a-training-to-employees
   slug: haekka-assign-training
-- name: Sync employee training completion
+  url: https://artifacts.apis.io/haekka/skills/haekka-assign-training.md
+- name: getting-started
+  slug: haekka-getting-started
+  url: https://artifacts.apis.io/haekka/skills/haekka-getting-started.md
+- name: sync-employee-training-completion
   slug: haekka-sync-training-completion
+  url: https://artifacts.apis.io/haekka/skills/haekka-sync-training-completion.md
 slug: haekka
 tags:
 - Company

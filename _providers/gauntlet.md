@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -56,7 +58,7 @@ agentic_access:
   operation_count: 20
   slug: gauntlet-agentic-access
   summary_line: 20 operations
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.gauntlet.xyz
   baseurl_source: declared
@@ -88,7 +90,7 @@ apis:
   description: The Strategies API from Gauntlet — 1 operation(s) for strategies.
   name: Gauntlet Strategies API
   slug: gauntlet-strategies-api
-artifact_total: 19
+artifact_total: 27
 collections:
 - collection_type: open
   name: Gauntlet Prices API
@@ -106,10 +108,49 @@ collections:
   name: Gauntlet Prices Vaults API
   slug: open-gauntlet-vaults-api
 common:
+- group: design
+  href: https://artifacts.apis.io/gauntlet/rules/gauntlet-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/gauntlet-rules.yml
+- group: design
+  href: https://artifacts.apis.io/gauntlet/json-ld/gauntlet-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/gauntlet-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/gauntlet/vocabulary/gauntlet-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/gauntlet-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/gauntlet/a2a/gauntlet-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/gauntlet-a2a.yml
+- group: other
+  href: https://artifacts.apis.io/gauntlet/hosts/gauntlet-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/gauntlet-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/gauntlet/integrations/gauntlet-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/gauntlet-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/gauntlet/vendors/gauntlet-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/gauntlet-vendors.yml
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.gauntlet.xyz/resources/pricing-slashing-risks
 - group: other
   href: https://artifacts.apis.io/gauntlet/capabilities/gauntlet-capability-edges.yml
   title: Gauntlet Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/gauntlet-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/gauntlet/overlays/gauntlet-openapi-overlay.yaml
@@ -275,18 +316,42 @@ common:
 created: '2026-07-17'
 description: 'Gauntlet (Gauntlet Networks, Inc.) is a crypto risk-management and yield-curation firm that runs agent-based economic simulations to optimize risk, incentives, and capital efficiency for DeFi protocols, and curates 80+ institutional-grade yield vaults across Aera, Morpho, Kamino, Drift, and Symbiotic. For developers it ships the Gauntlet Developer Kit: a public read-only REST API at api.gauntlet.xyz (v1) exposing vault metrics, user positions with PnL, wallet activity, TVL, and token prices, plus an official TypeScript SDK (@gauntlet-xyz/sdk) for on-chain deposits, withdrawals, and ERC-8021 attribution. Authentication is a partner-provisioned Bearer API key. Backed by Paradigm, Polychain, and Ribbit Capital.'
 image: https://cdn.prod.website-files.com/648bdc0d4b8ce322f27da0af/68013f075b92cb9c2d2c6aef_gauntlet-thumbnail.png
+json_schemas:
+- name: ChainSyncStatus
+  property_count: 5
+  slug: gauntlet-chain-sync-status
+- name: HealthResponse
+  property_count: 3
+  slug: gauntlet-health-response
+- name: LatestPriceResponse
+  property_count: 6
+  slug: gauntlet-latest-price-response
+- name: UserPositionsTimeseriesResponse
+  property_count: 2
+  slug: gauntlet-user-positions-timeseries-response
+- name: VaultGroupTimeseriesResponse
+  property_count: 2
+  slug: gauntlet-vault-group-timeseries-response
+- name: VaultTimeseriesResponse
+  property_count: 2
+  slug: gauntlet-vault-timeseries-response
+jsonld:
+- class_count: 52
+  name: Gauntlet Context
+  property_count: 93
+  slug: gauntlet-context
 layout: provider
 modified: '2026-07-19'
 name: Gauntlet
 nav: Providers
 network: true
-overview: 'Gauntlet publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Prices API, System API, TVL API, and 3 more. Tagged areas include Company, Crypto Data, DeFi, Risk Management, and Yield.
+overview: 'Gauntlet publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Prices API, System API, TVL API, and 3 more. Tagged areas include Company, Crypto Data, DeFi, Risk Management, and Yield.
 
 
-  The Gauntlet catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Gauntlet catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Gauntlet''s developer surface includes documentation, API reference, getting-started guide, quickstart, signup flow, support, engineering blog, and 29 more developer resources.'
+  Gauntlet''s developer surface includes pricing, documentation, API reference, getting-started guide, quickstart, signup flow, support, and 37 more developer resources.'
 random_paper: 28
 rate_limits:
 - limit_count: 2
@@ -294,20 +359,20 @@ rate_limits:
   slug: gauntlet-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 94
+  effective_rule_count: 100
   extends:
   - spectral:oas
   name: Gauntlet API Rules
-  rule_count: 53
+  rule_count: 59
   severity_counts:
-    error: 43
+    error: 52
     hint: 0
     info: 2
-    warn: 8
+    warn: 5
   slug: gauntlet-rules
 score:
-  band: developing
-  composite: 53.3
+  band: strong
+  composite: 60.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -316,30 +381,30 @@ score:
       mean: 15.1
       score: 32.0
       weight: 0.15
-    base: 50.79
+    base: 58.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.32
+    uncapped: 60.65
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 49.5
+    artifact_dirs: 41
+    catalog_earned: 70.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 65.5
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 7.4
   facets:
-    access_clarity: 42.6
-    contract_governance: 18.2
-    contract_quality: 54.7
+    access_clarity: 51.1
+    contract_governance: 22.0
+    contract_quality: 75.4
     developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 47.6
-  previous_composite: 53.1
+  previous_composite: 53.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 6
@@ -351,9 +416,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -372,12 +437,17 @@ security:
   name: Gauntlet Vulnerability Disclosure
   slug: gauntlet-vulnerability-disclosure
   summary_line: disclosure policy published
-skill_count: 2
+skill_count: 3
 skills:
-- name: Discover and compare Gauntlet vaults
+- name: discover-and-compare-gauntlet-vaults
   slug: gauntlet-discover-vaults
-- name: Track a wallet's Gauntlet positions and returns
+  url: https://artifacts.apis.io/gauntlet/skills/gauntlet-discover-vaults.md
+- name: gauntlet-sdk-context
+  slug: gauntlet-sdk-context
+  url: https://artifacts.apis.io/gauntlet/skills/gauntlet-sdk-context.md
+- name: track-a-wallet-s-gauntlet-positions-and-returns
   slug: gauntlet-track-user-position
+  url: https://artifacts.apis.io/gauntlet/skills/gauntlet-track-user-position.md
 slug: gauntlet
 tags:
 - Company

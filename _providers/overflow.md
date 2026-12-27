@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -63,66 +65,206 @@ apis:
   baseurl_source: declared
   description: The Campaigns API from Overflow — 2 operation(s) for campaigns.
   name: Overflow Campaigns API
+  phrasing_intents:
+  - id: OpenApiCampaignsController_getCampaigns
+    intent: List a nonprofit's campaigns
+    question: Which fundraising campaigns does a nonprofit have?
+  - id: OpenApiCampaignsController_getCampaignById
+    intent: Get a campaign or subcampaign
+    question: What are the details of one campaign?
+  phrasing_ops: 2
   slug: overflow-campaigns-api
 - baseURL: https://server.overflow.co
   baseurl_source: declared
   description: The Chargebacks API from Overflow — 2 operation(s) for chargebacks.
   name: Overflow Chargebacks API
+  phrasing_intents:
+  - id: OpenApiChargebacksController_getChargebacks
+    intent: List chargebacks
+    question: Which of my nonprofit's chargebacks have been lost?
+  - id: OpenApiChargebacksController_getChargebackById
+    intent: Get a chargeback
+    question: How do I see the details of one chargeback?
+  phrasing_ops: 2
   slug: overflow-chargebacks-api
 - baseURL: https://server.overflow.co
   baseurl_source: declared
   description: The Contributions API from Overflow — 3 operation(s) for contributions.
   name: Overflow Contributions API
+  phrasing_intents:
+  - id: OpenApiContributionsController_getContributions
+    intent: List contributions
+    question: How do I see all contributions made to my nonprofit?
+  - id: OpenApiContributionsController_chargeCashPaymentMethod
+    intent: Charge a donor's payment method
+    question: How do I charge a donor's card or bank account for a contribution?
+  - id: OpenApiContributionsController_getContributionById
+    intent: Get a contribution
+    question: How do I look up one contribution by its ID?
+  - id: OpenApiContributionsController_initiateRefund
+    intent: Refund a contribution
+    question: How do I refund a contribution?
+  phrasing_ops: 4
   slug: overflow-contributions-api
 - baseURL: https://server.overflow.co
   baseurl_source: declared
   description: The Deposits API from Overflow — 3 operation(s) for deposits.
   name: Overflow Deposits API
+  phrasing_intents:
+  - id: OpenApiDepositsController_getDeposits
+    intent: List a nonprofit's deposits
+    question: Is a particular settlement from Overflow into my bank account still pending?
+  - id: OpenApiDepositsController_getDepositById
+    intent: Get one deposit
+    question: What line items make up a particular deposit?
+  - id: OpenApiDepositsController_getDepositSummary
+    intent: Summarize a deposit's totals
+    question: How much in contributions, refunds and chargebacks did a deposit contain?
+  phrasing_ops: 3
   slug: overflow-deposits-api
 - baseURL: https://server.overflow.co
   baseurl_source: declared
   description: The Donors API from Overflow — 2 operation(s) for donors.
   name: Overflow Donors API
+  phrasing_intents:
+  - id: OpenApiDonorProfilesController_getDonorProfiles
+    intent: List donors
+    question: Which donors have given to my nonprofit?
+  - id: OpenApiDonorProfilesController_createDonorProfile
+    intent: Create a donor profile
+    question: How do I add a new donor to my donor list?
+  - id: OpenApiDonorProfilesController_getDonorProfile
+    intent: Get a donor profile
+    question: What contact details are on file for a specific donor?
+  - id: OpenApiDonorProfilesController_updateDonorProfile
+    intent: Update a donor profile
+    question: Can I change a donor's phone number?
+  phrasing_ops: 4
   slug: overflow-donors-api
 - baseURL: https://server.overflow.co
   baseurl_source: declared
   description: The Locations API from Overflow — 2 operation(s) for locations.
   name: Overflow Locations API
+  phrasing_intents:
+  - id: OpenApiLocationsController_getLocations
+    intent: List nonprofit locations
+    question: Which nonprofit locations are open?
+  - id: OpenApiLocationsController_getLocationById
+    intent: Get a nonprofit location
+    question: What are the details of one nonprofit location?
+  phrasing_ops: 2
   slug: overflow-locations-api
 - baseURL: https://server.overflow.co
   baseurl_source: declared
   description: The Payment Methods API from Overflow — 1 operation(s) for payment methods.
   name: Overflow Payment Methods API
+  phrasing_intents:
+  - id: OpenApiPaymentMethodsController_getPaymentMethods
+    intent: List a donor's saved payment methods
+    question: Which credit cards or bank accounts has a donor saved?
+  phrasing_ops: 1
   slug: overflow-payment-methods-api
 - baseURL: https://server.overflow.co
   baseurl_source: declared
   description: The Payments API from Overflow — 1 operation(s) for payments.
   name: Overflow Payments API
+  phrasing_intents:
+  - id: OpenApiPaymentsController_authorizePayment
+    intent: Authorize a donation payment
+    question: How do I take a one-time donation from a donor without charging yet?
+  phrasing_ops: 1
   slug: overflow-payments-api
 - baseURL: https://server.overflow.co
   baseurl_source: declared
   description: The Refunds API from Overflow — 2 operation(s) for refunds.
   name: Overflow Refunds API
+  phrasing_intents:
+  - id: OpenApiRefundsController_getRefunds
+    intent: List refunds for my nonprofit
+    question: Which refunds has my nonprofit issued?
+  - id: OpenApiRefundsController_getRefundById
+    intent: Get one refund
+    question: How do I look up a single refund by id?
+  phrasing_ops: 2
   slug: overflow-refunds-api
 - baseURL: https://server.overflow.co
   baseurl_source: declared
   description: The Status API from Overflow — 1 operation(s) for status.
   name: Overflow Status API
+  phrasing_intents:
+  - id: OpenApiController_health
+    intent: Check server health
+    question: Is the server up and responding?
+  phrasing_ops: 1
   slug: overflow-status-api
 - baseURL: https://server.overflow.co
   baseurl_source: declared
   description: The Subscriptions API from Overflow — 3 operation(s) for subscriptions.
   name: Overflow Subscriptions API
+  phrasing_intents:
+  - id: OpenApiSubscriptionsController_createSubscription
+    intent: Start a recurring donation
+    question: How do I set up a monthly donation from a donor?
+  - id: OpenApiSubscriptionsController_getSubscriptionsByDonorProfile
+    intent: List a donor's subscriptions
+    question: Which recurring donations has a particular donor given?
+  - id: OpenApiSubscriptionsController_getSubscriptions
+    intent: List all subscriptions
+    question: What recurring donations has my nonprofit received overall?
+  - id: OpenApiSubscriptionsController_getSubscriptionById
+    intent: Get one subscription
+    question: How do I look up a single recurring donation by its ID?
+  - id: OpenApiSubscriptionsController_updateSubscriptionById
+    intent: Update a subscription
+    question: Can I change the amount or frequency of an existing donation?
+  - id: OpenApiSubscriptionsController_cancelSubscription
+    intent: Cancel a subscription
+    question: How do I stop a donor's recurring donation?
+  phrasing_ops: 6
   slug: overflow-subscriptions-api
 - baseURL: https://server.overflow.co
   baseurl_source: declared
   description: The Tap API from Overflow — 7 operation(s) for tap.
   name: Overflow Tap API
+  phrasing_intents:
+  - id: OpenApiTapDestinationsController_getDestinations
+    intent: List Tap destinations
+    question: Which Tap destinations are set up for my nonprofit?
+  - id: OpenApiTapDestinationsController_getDestinationById
+    intent: Get a Tap destination
+    question: What are the details of one Tap destination?
+  - id: OpenApiTapDevicesController_getDevices
+    intent: List Tap devices
+    question: Which Tap devices are registered for my nonprofit?
+  - id: OpenApiTapDevicesController_getDeviceById
+    intent: Get a Tap device
+    question: What are the details of one Tap device?
+  - id: OpenApiTapEventsController_getEvents
+    intent: List Tap events
+    question: Which Tap interactions have been recorded?
+  - id: OpenApiTapGroupsController_getGroups
+    intent: List Tap Groups
+    question: Which Tap Groups exist for my nonprofit?
+  - id: OpenApiTapGroupsController_getGroupById
+    intent: Get a Tap group
+    question: What are the details of one Tap group?
+  phrasing_ops: 7
   slug: overflow-tap-api
 - baseURL: https://server.overflow.co
   baseurl_source: declared
   description: The Webhooks API from Overflow — 3 operation(s) for webhooks.
   name: Overflow Webhooks API
+  phrasing_intents:
+  - id: OpenApiWebhooksController_getWebhooks
+    intent: List webhook subscriptions
+    question: Which webhook subscriptions has my nonprofit subscribed to?
+  - id: OpenApiWebhooksController_getWebhookById
+    intent: Get a webhook subscription
+    question: What URL and events does a specific webhook subscription send to?
+  - id: OpenApiWebhooksController_getWebhookEventLogs
+    intent: List a webhook's delivery logs
+    question: Did my webhook successfully deliver events?
+  phrasing_ops: 3
   slug: overflow-webhooks-api
 artifact_total: 37
 asyncapis:
@@ -398,7 +540,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 63.8
     contract_governance: 18.2
@@ -406,7 +548,7 @@ score:
     developer_ergonomics: 59.9
     discoverability: 73.2
     operational_transparency: 26.2
-  previous_composite: 52.2
+  previous_composite: 52.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -423,8 +565,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 18.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -443,10 +585,13 @@ skill_count: 3
 skills:
 - name: Reconcile Overflow deposits
   slug: overflow-reconcile-deposits
+  url: https://artifacts.apis.io/overflow/skills/overflow-reconcile-deposits.md
 - name: Record a donation with Overflow
   slug: overflow-record-contribution
+  url: https://artifacts.apis.io/overflow/skills/overflow-record-contribution.md
 - name: Set up a recurring gift with Overflow
   slug: overflow-recurring-gift
+  url: https://artifacts.apis.io/overflow/skills/overflow-recurring-gift.md
 slug: overflow
 tags:
 - Company

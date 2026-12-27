@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: JWT-authenticated API for partner vendors (drop-off locations, scan events) to exchange an API key for a 24-hour access token and query shipment tracking status and event history.
@@ -63,28 +65,86 @@ apis:
   conformant_ops: 0
   description: Group purchased shipments into batches for drop-off or pickup.
   name: UniUni Batches API
+  phrasing_intents:
+  - id: addShipmentsToBatch
+    intent: Add purchased shipments to a batch
+    question: How do I add a shipment to a batch?
+  - id: createBatch
+    intent: Create a batch
+    question: How do I create a batch to hold my shipments?
+  - id: deleteBatch
+    intent: Delete a received batch
+    question: Can I delete a batch that hasn't been received yet?
+  - id: listBatches
+    intent: List my batches
+    question: Which batches have I created?
+  - id: removeShipmentsFromBatch
+    intent: Remove shipments from a batch
+    question: How do I take shipments out of a batch?
+  - id: retrieveBatch
+    intent: Get a batch's details
+    question: What shipments are in a particular batch?
+  phrasing_ops: 6
   slug: uniuni-batches-api
 - baseURL: https://api.ship.uniuni.com/prod/client/
   baseurl_source: declared
   description: Retrieve shipping and batch labels as Base64-encoded PDFs.
   name: UniUni Labels API
+  phrasing_intents:
+  - id: getLabel
+    intent: Get a shipping or batch label as PDF
+    question: How do I download the shipping label for an order as a PDF?
+  phrasing_ops: 1
   slug: uniuni-labels-api
 - baseURL: https://api.ship.uniuni.com/prod/client/
   baseurl_source: declared
   conformant_ops: 0
   description: Create, retrieve, list, purchase, refund, and delete shipments.
   name: UniUni Shipments API
+  phrasing_intents:
+  - id: createShipment
+    intent: Create a draft shipment
+    question: How do I create a new shipment before buying a label?
+  - id: deleteShipment
+    intent: Delete a draft shipment
+    question: How do I delete a shipment that hasn't been purchased yet?
+  - id: listShipments
+    intent: List shipments
+    question: Which shipments have I created?
+  - id: getPricingQuote
+    intent: Get a shipping price quote
+    question: What will it cost to ship a package to a given address?
+  - id: purchaseShipment
+    intent: Purchase a draft shipment
+    question: How do I buy a label for a shipment I created?
+  - id: refundShipment
+    intent: Refund a purchased shipment
+    question: How do I get a refund for a shipment I already paid for?
+  - id: retrieveShipment
+    intent: Get a shipment
+    question: What are the details of one shipment?
+  phrasing_ops: 7
   slug: uniuni-shipments-api
 - baseURL: https://api.ship.uniuni.com/prod/client/
   baseurl_source: declared
   conformant_ops: 0
   description: Track shipment status and scan events.
   name: UniUni Tracking API
+  phrasing_intents:
+  - id: trackShipment
+    intent: Track a shipment by tracking ID
+    question: Where is a shipment with a given tracking number?
+  phrasing_ops: 1
   slug: uniuni-tracking-api
 - baseURL: https://api.ship.uniuni.com/prod/client/
   baseurl_source: declared
   description: Receive real-time shipment status updates.
   name: UniUni Webhooks API
+  phrasing_intents:
+  - id: testWebhook
+    intent: Send a test webhook to my endpoint
+    question: How do I check that my webhook endpoint is receiving events?
+  phrasing_ops: 1
   slug: uniuni-webhooks-api
 artifact_total: 21
 asyncapis:
@@ -344,8 +404,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -364,10 +424,13 @@ skill_count: 3
 skills:
 - name: Batch UniUni shipments for drop-off or pickup
   slug: uniuni-batch-shipments
+  url: https://artifacts.apis.io/uniuni/skills/uniuni-batch-shipments.md
 - name: Quote, create, purchase, and label a UniUni shipment
   slug: uniuni-quote-create-purchase-label
+  url: https://artifacts.apis.io/uniuni/skills/uniuni-quote-create-purchase-label.md
 - name: Track UniUni shipments and receive webhook updates
   slug: uniuni-track-and-notify
+  url: https://artifacts.apis.io/uniuni/skills/uniuni-track-and-notify.md
 slug: uniuni
 tags:
 - Company

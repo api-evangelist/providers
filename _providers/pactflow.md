@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,48 +49,97 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 8
 apis:
 - baseURL: https://download.pactflow.io
   baseurl_source: declared
   description: The Ai API from PactFlow — 1 operation(s) for ai.
   name: PactFlow AI API
+  phrasing_intents:
+  - id: get_ai_get_sh
+    intent: Fetch the AI script
+    question: Where is the AI script located?
+  phrasing_ops: 1
   slug: pactflow-ai-api
 - baseURL: https://download.pactflow.io
   baseurl_source: declared
   description: The Drift API from PactFlow — 1 operation(s) for drift.
   name: PactFlow Drift API
+  phrasing_intents:
+  - id: get_drift_latest_latestid
+    intent: Download the latest drift binary
+    question: Where do I download the latest PactFlow drift binary?
+  phrasing_ops: 1
   slug: pactflow-drift-api
 - baseURL: https://download.pactflow.io
   baseurl_source: declared
   description: The Orders API from PactFlow — 1 operation(s) for orders.
   name: PactFlow Orders API
+  phrasing_intents:
+  - id: get_orders
+    intent: List orders
+    question: What orders have been placed?
+  phrasing_ops: 1
   slug: pactflow-orders-api
 - baseURL: https://download.pactflow.io
   baseurl_source: declared
   description: The Pact Foundation API from PactFlow — 1 operation(s) for pact foundation.
   name: PactFlow Pact Foundation API
+  phrasing_intents:
+  - id: get_pact_foundation_pact_ruby_standalone_releases_download_v1_89_00_v18900id
+    intent: Download a Pact standalone release
+    question: Where do I download the Pact standalone Ruby package?
+  phrasing_ops: 1
   slug: pactflow-pact-foundation-api
 - baseURL: https://download.pactflow.io
   baseurl_source: declared
   description: The Pacts API from PactFlow — 1 operation(s) for pacts.
   name: PactFlow Pacts API
+  phrasing_intents:
+  - id: get_pacts_provider_ProviderApp_consumer_ConsumerApp_latest_stub_products
+    intent: Get the latest pact for an app pairing
+    question: What does the latest pact between my provider and consumer app look like?
+  phrasing_ops: 1
   slug: pactflow-pacts-api
 - baseURL: https://download.pactflow.io
   baseurl_source: declared
   description: The Product API from PactFlow — 1 operation(s) for product.
   name: PactFlow Product API
+  phrasing_intents:
+  - id: get_product_id
+    intent: Get a product's incompatibility error details
+    question: What incompatibility errors does a product have?
+  phrasing_ops: 1
   slug: pactflow-product-api
 - baseURL: https://download.pactflow.io
   baseurl_source: declared
   description: The Products API from PactFlow — 2 operation(s) for products.
   name: PactFlow Products API
+  phrasing_intents:
+  - id: get_products
+    intent: List all products
+    question: Which products are available to list?
+  - id: post_products
+    intent: Create a product
+    question: How do I add a new product with an ID, name, type and price?
+  - id: get_products_id
+    intent: Get a product
+    question: What are the details of one product?
+  phrasing_ops: 3
   slug: pactflow-products-api
 - baseURL: https://download.pactflow.io
   baseurl_source: declared
   description: The Test API from PactFlow — 2 operation(s) for test.
   name: PactFlow Test API
+  phrasing_intents:
+  - id: post_test_reset
+    intent: Reset test state
+    question: How do I wipe PactFlow test state back to the start?
+  - id: post_test_setup_operationid
+    intent: Set up test state for an operation
+    question: How do I prepare test state for a specific operation?
+  phrasing_ops: 2
   slug: pactflow-test-api
 artifact_total: 22
 asyncapis:
@@ -336,7 +387,7 @@ score:
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 85.1
     contract_governance: 22.0
@@ -344,7 +395,7 @@ score:
     developer_ergonomics: 24.9
     discoverability: 82.1
     operational_transparency: 50.0
-  previous_composite: 48.3
+  previous_composite: 48.4
   provenance:
     conformance: derived
     contracts:
@@ -359,8 +410,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

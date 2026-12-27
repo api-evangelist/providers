@@ -18,7 +18,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-12-20'
+  score: 33.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
@@ -362,7 +364,7 @@ apis:
 - description: Client-side object model for programmatically interacting with Microsoft Project desktop applications.
   name: Microsoft Project Desktop CSOM API
   slug: microsoft-project-desktop-csom-api
-artifact_total: 130
+artifact_total: 133
 collections:
 - collection_type: postman
   name: Microsoft Project Online REST Assignments API
@@ -443,10 +445,20 @@ collections:
   name: Microsoft Project Online REST Assignments Workflow Activities API
   slug: open-microsoft-project-workflow-activities-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/microsoft-project/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-project/overlays/microsoft-project-assignments-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/microsoft-project-assignments-api-phrasing-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/microsoft-project/capabilities/microsoft-project-capability-edges.yml
   title: Microsoft Project Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/microsoft-project-capability-edges.yml
 - group: operate
   title: ''
@@ -519,12 +531,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/microsoft-project/hosts/microsoft-project-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/microsoft-project-hosts.yml
 - group: other
   href: https://artifacts.apis.io/microsoft-project/vendors/microsoft-project-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/microsoft-project-vendors.yml
 - group: auth
   title: ''
@@ -911,7 +923,7 @@ overview: 'Microsoft Project is listed with 21 APIs on the [APIs.io](https://api
   The Microsoft Project catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Microsoft Project''s developer surface includes documentation, changelog, authentication, developer portal, engineering blog, pricing, support, and 53 more developer resources.'
+  Microsoft Project''s developer surface includes documentation, changelog, authentication, developer portal, engineering blog, pricing, support, and 55 more developer resources.'
 plans:
 - name: Microsoft Project Plans Pricing
   plan_count: 6
@@ -934,13 +946,13 @@ rules:
     warn: 4
   slug: microsoft-project-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 105
+  effective_rule_count: 106
   extends:
   - spectral:oas
   name: Microsoft Project API Rules
-  rule_count: 64
+  rule_count: 65
   severity_counts:
-    error: 62
+    error: 63
     hint: 0
     info: 1
     warn: 1
@@ -964,7 +976,7 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: strong
-  composite: 57.2
+  composite: 57.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -979,25 +991,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.27
+    base: 53.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.18
+    uncapped: 57.52
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 44
     catalog_earned: 78.0
     catalog_earned_first_party: 0.0
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.3
   facets:
     access_clarity: 61.7
     contract_governance: 31.8
     contract_quality: 34.8
-    developer_ergonomics: 64.0
+    developer_ergonomics: 65.7
     discoverability: 91.1
     operational_transparency: 50.0
-  previous_composite: 57.0
+  previous_composite: 57.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1007,14 +1019,15 @@ score:
       marker_coverage: 100.0
       total: 14
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1037,6 +1050,17 @@ security:
   name: Microsoft Project Trust Center
   slug: microsoft-project-trust-center
   summary_line: GDPR
+skill_count: 3
+skills:
+- name: microsoft-project-create-draft-task
+  slug: microsoft-project-create-draft-task
+  url: https://artifacts.apis.io/microsoft-project/skills/microsoft-project-create-draft-task.md
+- name: microsoft-project-manage-draft-assignments
+  slug: microsoft-project-manage-draft-assignments
+  url: https://artifacts.apis.io/microsoft-project/skills/microsoft-project-manage-draft-assignments.md
+- name: microsoft-project-timesheet-submit
+  slug: microsoft-project-timesheet-submit
+  url: https://artifacts.apis.io/microsoft-project/skills/microsoft-project-timesheet-submit.md
 slug: microsoft-project
 tags:
 - Budgeting

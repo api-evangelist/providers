@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,19 +48,31 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.entradatx.com/terms-of-use
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.entradatx.com/privacy-notice
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/EntradaTX
 - group: other
   href: https://artifacts.apis.io/entrada-therapeutics/hosts/entrada-therapeutics-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/entrada-therapeutics-hosts.yml
 - group: other
   href: https://artifacts.apis.io/entrada-therapeutics/vendors/entrada-therapeutics-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/entrada-therapeutics-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/entrada-therapeutics/security/entrada-therapeutics-domain-security.yml
@@ -68,9 +82,18 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://forgeglobal.com/entrada-therapeutics_stock/
+  url: https://entradatx.com
+coverage:
+  checked: '2026-12-22'
+  detail: the company's homepage returns a JavaScript shell with no machine‑readable API documentation behind it
+  evidence:
+  - status: 200
+    url: https://entradatx.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-12-01'
-description: 'Entrada Therapeutics is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Entrada Therapeutics develops intracellular therapeutics using its proprietary EEV™ platform to engage disease‑causing targets that are considered inaccessible or undruggable. The company is creating treatments for rare and neuromuscular diseases such as Duchenne muscular dystrophy and myotonic dystrophy type 1, advancing candidates from discovery through clinical studies for patients and their families.
+image: https://images.entradatx.com/production/images/phallika-in-lab.jpg?w=1200&h=630&q=82&fit=crop&dm=1710942705&s=c524799f84e381d313ed65703d6c252f
 layout: provider
 modified: '2026-12-01'
 name: Entrada Therapeutics
@@ -80,52 +103,51 @@ overview: Entrada Therapeutics is profiled on the [APIs.io](https://apis.io/) ne
 random_paper: 37
 score:
   band: minimal
-  composite: 2.0
+  composite: 8.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.54
+      contribution: -0.64
       facet: regulatory
       mean: 12.1
-      score: 1.8
+      score: 7.8
       weight: 0.15
-    base: 3.57
+    base: 8.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 2.03
+    uncapped: 8.2
   coverage:
-    artifact_dirs: 4
-    catalog_earned: 20.0
+    artifact_dirs: 7
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 95.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 6.2
   facets:
-    access_clarity: 0.0
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 35.7
-    operational_transparency: 0.0
+    discoverability: 48.2
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 1.8
-  provenance: null
+  previous_composite: 2.0
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 1.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 7.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -142,5 +164,5 @@ tags:
 - Therapeutics
 - Clinical Trials
 - Oncology
-website: https://forgeglobal.com/entrada-therapeutics_stock/
+website: https://entradatx.com
 ---

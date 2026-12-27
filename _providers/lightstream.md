@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 2
@@ -62,52 +64,201 @@ apis:
   baseurl_source: declared
   description: The Backend Authentication Service provides token services for partner backend systems
   name: Lightstream BackendAuthenticationService API
+  phrasing_intents:
+  - id: BackendAuthenticationService_CreateAccessToken
+    intent: Create an access token for a session host
+    question: How do I issue an access token for a host in a video session?
+  phrasing_ops: 1
   slug: lightstream-backendauthenticationservice-api
 - baseURL: https://live.api.stream/live/v2
   baseurl_source: declared
   description: The Collection Service operates on collections, which contain projects and collection live sources used in projects.
   name: Lightstream CollectionService API
+  phrasing_intents:
+  - id: CollectionService_GetCollections
+    intent: List my collections
+    question: Which collections of projects and live sources do I own?
+  - id: CollectionService_CreateCollection
+    intent: Create a collection
+    question: How do I group related projects and live sources into a collection?
+  - id: CollectionService_GetCollection
+    intent: Get a collection
+    question: What projects and live sources are in a specific collection?
+  - id: CollectionService_DeleteCollection
+    intent: Delete a collection
+    question: How do I delete a collection I no longer need?
+  - id: CollectionService_UpdateCollection
+    intent: Update a collection's metadata
+    question: Can I change the metadata on an existing collection?
+  phrasing_ops: 5
   slug: lightstream-collectionservice-api
 - baseURL: https://live.api.stream/live/v2
   baseurl_source: declared
   description: The Destination Service operates on Project Destinations. Destinations designate where a Broadcast associated with a Project is distributed downstream.
   name: Lightstream DestinationService API
+  phrasing_intents:
+  - id: DestinationService_CreateDestination
+    intent: Create a live destination
+    question: How do I add a new live destination to a project?
+  - id: DestinationService_GetDestination
+    intent: Get a live destination
+    question: What address and timeout does a destination have?
+  - id: DestinationService_DeleteDestination
+    intent: Delete a live destination
+    question: How do I remove a destination from a project?
+  - id: DestinationService_UpdateDestination
+    intent: Update a live destination
+    question: How do I change the address of an existing destination?
+  phrasing_ops: 4
   slug: lightstream-destinationservice-api
 - baseURL: https://live.api.stream/layout/v2
   baseurl_source: contract
   description: Layers
   name: Lightstream LayerService API
+  phrasing_intents:
+  - id: LayerService_ListLayers
+    intent: List the layers of a layout
+    question: What layers exist in a given layout?
+  - id: LayerService_CreateLayer
+    intent: Create a layer on a layout
+    question: How do I add a new layer to a layout?
+  - id: LayerService_Batch
+    intent: Batch update several layers at once
+    question: Can I move, resize or hide many layout layers in one request?
+  - id: LayerService_GetLayer
+    intent: Get one layer from a layout
+    question: How do I read the position and size of a single layer?
+  - id: LayerService_DeleteLayer
+    intent: Delete a layer from a layout
+    question: How do I remove a layer from a layout?
+  - id: LayerService_UpdateLayer
+    intent: Update a layer on a layout
+    question: How do I move or resize an existing layer?
+  phrasing_ops: 6
   slug: lightstream-layerservice-api
 - baseURL: https://live.api.stream/layout/v2
   baseurl_source: contract
   description: Layouts
   name: Lightstream LayoutService API
+  phrasing_intents:
+  - id: LayoutService_ListLayouts
+    intent: List layouts
+    question: Which layouts do I own?
+  - id: LayoutService_CreateLayout
+    intent: Create a layout
+    question: How do I create a new layout?
+  - id: LayoutService_GetLayout
+    intent: Get a layout
+    question: What are the dimensions of a layout?
+  - id: LayoutService_DeleteLayout
+    intent: Delete a layout
+    question: How do I delete a layout?
+  - id: LayoutService_UpdateLayout
+    intent: Update a layout
+    question: Can I resize an existing layout?
+  phrasing_ops: 5
   slug: lightstream-layoutservice-api
 - baseURL: https://live.api.stream/live/v2
   baseurl_source: declared
   description: The Project Service operates on a Project.
   name: Lightstream ProjectService API
+  phrasing_intents:
+  - id: ProjectService_CreateProject
+    intent: Create a live project
+    question: How do I create a live project in a collection?
+  - id: ProjectService_GetProject
+    intent: Get a live project
+    question: What are the settings of a live project?
+  - id: ProjectService_DeleteProject
+    intent: Delete a live project
+    question: How do I delete a live project?
+  - id: ProjectService_UpdateProject
+    intent: Update a live project
+    question: Can I change a project's encoding or composition after it's created?
+  - id: ProjectService_GetProjectBroadcastSnapshot
+    intent: Get a broadcast snapshot
+    question: Can I grab a still frame of the live broadcast?
+  - id: ProjectService_StartProjectBroadcast
+    intent: Start broadcasting a project
+    question: How do I start broadcasting a live project?
+  - id: ProjectService_GetProjectBroadcastStatus
+    intent: Get a project's broadcast status
+    question: Is my live project currently broadcasting?
+  - id: ProjectService_StopProjectBroadcast
+    intent: Stop broadcasting a project
+    question: How do I stop broadcasting a live project?
+  phrasing_ops: 10
   slug: lightstream-projectservice-api
 - baseURL: https://live.api.stream/live/v2
   baseurl_source: declared
   conformant_ops: 1
   description: The Public Authentication Service provides token verification services
   name: Lightstream PublicAuthenticationService API
+  phrasing_intents:
+  - id: PublicAuthenticationService_GetJsonWebKeySet
+    intent: Get public keys for token verification
+    question: Where do I get the public keys to verify access tokens?
+  - id: PublicAuthenticationService_GuestCodeRedirect
+    intent: Exchange a guest access token
+    question: How do I exchange a guest access token for a user session?
+  phrasing_ops: 2
   slug: lightstream-publicauthenticationservice-api
 - baseURL: https://live.api.stream/live/v2
   baseurl_source: declared
   description: The Source Service operates on Collection Live Sources and Project Sources.
   name: Lightstream SourceService API
+  phrasing_intents:
+  - id: SourceService_RemoveSourceFromProject
+    intent: Remove a live source from a project
+    question: How do I detach a live source from a project?
+  - id: SourceService_AddSourceToProject
+    intent: Add a live source to a project
+    question: How do I attach a live source to a project?
+  - id: SourceService_UpdateSourceInProject
+    intent: Update a live source in a project
+    question: How do I change a live source's attributes within a project?
+  - id: SourceService_GetSources
+    intent: List live sources in a collection
+    question: Which live sources exist in a collection?
+  - id: SourceService_CreateSource
+    intent: Create a live source in a collection
+    question: How do I add a new live source to a collection?
+  - id: SourceService_GetSource
+    intent: Get a live source in a collection
+    question: What are the details of one live source in a collection?
+  - id: SourceService_DeleteSource
+    intent: Delete a live source from a collection
+    question: How do I remove a live source from a collection?
+  - id: SourceService_UpdateSource
+    intent: Update a live source in a collection
+    question: How do I change a live source's attributes in a collection?
+  phrasing_ops: 8
   slug: lightstream-sourceservice-api
 - baseURL: https://live.api.stream/live/v2
   baseurl_source: declared
   description: The Authentication Service provides token services for clients
   name: Lightstream Authentication Service API
+  phrasing_intents:
+  - id: AuthenticationService_RefreshAccessToken
+    intent: Force an access token to refresh early
+    question: Can I get a new access token before mine expires?
+  - id: AuthenticationService_CreateGuestAccessToken
+    intent: Create a guest access token
+    question: How do I create a temporary token for a guest user?
+  phrasing_ops: 2
   slug: lightstream-authentication-service-api
 - baseURL: https://live.api.stream/event/v2
   baseurl_source: contract
   description: The event API provides a mechanism for you to subscribe and publish events between your backend services and the composition, as well as receive events from the live and layout api.
   name: Lightstream Event Service API
+  phrasing_intents:
+  - id: EventService_Publish
+    intent: Publish a custom event
+    question: How do I publish an event from my backend service?
+  - id: EventService_Stream
+    intent: Stream custom events
+    question: How do I stream custom events for a layout?
+  phrasing_ops: 2
   slug: lightstream-event-service-api
 artifact_total: 30
 asyncapis:
@@ -383,7 +534,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 36.2
     contract_governance: 18.2
@@ -397,7 +548,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.1
+  previous_composite: 50.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -414,8 +565,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -434,14 +585,19 @@ skill_count: 5
 skills:
 - name: Authenticate a partner user with API.stream
   slug: lightstream-authenticate-partner-user
+  url: https://artifacts.apis.io/lightstream/skills/lightstream-authenticate-partner-user.md
 - name: Set up and run an API.stream broadcast
   slug: lightstream-broadcast-a-project
+  url: https://artifacts.apis.io/lightstream/skills/lightstream-broadcast-a-project.md
 - name: Compose and animate a scene with the API.stream Layout API
   slug: lightstream-compose-a-scene
+  url: https://artifacts.apis.io/lightstream/skills/lightstream-compose-a-scene.md
 - name: Invite WebRTC guests to an API.stream broadcast
   slug: lightstream-invite-webrtc-guests
+  url: https://artifacts.apis.io/lightstream/skills/lightstream-invite-webrtc-guests.md
 - name: Publish and subscribe to API.stream events
   slug: lightstream-subscribe-to-events
+  url: https://artifacts.apis.io/lightstream/skills/lightstream-subscribe-to-events.md
 slug: lightstream
 tags:
 - Company

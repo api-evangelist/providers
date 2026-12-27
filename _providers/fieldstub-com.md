@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 33.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 1
@@ -78,6 +80,11 @@ apis:
   slug: fieldstub-com-tickets-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/fieldstub-com/capabilities/fieldstub-com-capability-edges.yml
+  title: Fieldstub Business Capability Map
+  type: CapabilityMap
+  url: capabilities/fieldstub-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/fieldstub-com/agentic-access/fieldstub-com-agentic-access.yml
   title: ''
@@ -245,7 +252,7 @@ overview: 'Fieldstub publishes 1 API contract, indexed on the [APIs.io](https://
   The Fieldstub catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Fieldstub''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, and 23 more developer resources.'
+  Fieldstub''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, and 24 more developer resources.'
 plans:
 - name: Fieldstub Plans Pricing
   plan_count: 2
@@ -285,7 +292,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 52.23
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
@@ -322,8 +329,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -349,6 +356,7 @@ skill_count: 1
 skills:
 - name: fieldstub-com-main
   slug: fieldstub-com-main
+  url: https://artifacts.apis.io/fieldstub-com/skills/fieldstub-com-main.md
 slug: fieldstub-com
 tags:
 - Construction

@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -67,76 +69,247 @@ apis:
   baseurl_source: declared
   description: The Analytics API from Spot AI — 3 operation(s) for analytics.
   name: Spot AI Analytics API
+  phrasing_intents:
+  - id: Counting
+    intent: Count people, vehicles or forklifts in a camera
+    question: How many people walked past a camera in a day?
+  - id: Idle
+    intent: Find idle events for people, vehicles or forklifts
+    question: When did people or vehicles stand idle in front of a camera?
+  - id: Presence
+    intent: Get presence events for people, vehicles or forklifts
+    question: Did a person or vehicle stay in front of a camera long enough to count as present?
+  phrasing_ops: 3
   slug: spot-ai-analytics-api
 - baseURL: https://dev-api.spot.ai/
   baseurl_source: declared
   description: The Appliances API from Spot AI — 2 operation(s) for appliances.
   name: Spot AI Appliances API
+  phrasing_intents:
+  - id: GetAppliance
+    intent: Get one appliance
+    question: What is the status of a single appliance?
+  - id: GetAppliances
+    intent: List appliances
+    question: Which appliances are deployed in my organization?
+  phrasing_ops: 2
   slug: spot-ai-appliances-api
 - baseURL: https://dev-api.spot.ai/
   baseurl_source: declared
   description: The Audio API from Spot AI — 1 operation(s) for audio.
   name: Spot AI Audio API
+  phrasing_intents:
+  - id: PlayAudio
+    intent: Play an audio file through a camera
+    question: How do I play a recorded message through a camera's speakers?
+  phrasing_ops: 1
   slug: spot-ai-audio-api
 - baseURL: https://dev-api.spot.ai/
   baseurl_source: declared
   description: The Cameras API from Spot AI — 8 operation(s) for cameras.
   name: Spot AI Cameras API
+  phrasing_intents:
+  - id: CreateHistoricalFootage
+    intent: Request historical footage for a camera
+    question: How do I get a camera's footage from last month stored?
+  - id: CreateSharedCameraSearch
+    intent: Create a shareable camera search view
+    question: Can I share a camera search view with a link that expires?
+  - id: GetCameraById
+    intent: Get a camera's details
+    question: What is the model and status of a specific camera?
+  - id: GetCameraCount
+    intent: Count enabled cameras
+    question: How many cameras does my organization have enabled?
+  - id: GetCameras
+    intent: List cameras
+    question: Which cameras are online or offline?
+  - id: GetHistoricalFootage
+    intent: Check a historical footage request
+    question: Has my historical footage job finished?
+  - id: GetLiveUrl
+    intent: Get live stream URLs for cameras
+    question: How do I get a live stream URL for several cameras?
+  - id: GetSharedCameraSearch
+    intent: Get a shared camera search view
+    question: What are the details of a shared camera search link?
+  phrasing_ops: 9
   slug: spot-ai-cameras-api
 - baseURL: https://dev-api.spot.ai/
   baseurl_source: declared
   description: The Embeds API from Spot AI — 2 operation(s) for embeds.
   name: Spot AI Embeds API
+  phrasing_intents:
+  - id: GenerateLiveEmbedUrl
+    intent: Generate an embeddable URL for a live feed
+    question: How do I embed a live camera feed in a website?
+  - id: GenerateVodEmbedUrl
+    intent: Generate an embeddable URL for a VOD clip
+    question: How do I embed a recorded clip from a camera?
+  phrasing_ops: 2
   slug: spot-ai-embeds-api
 - baseURL: https://dev-api.spot.ai/
   baseurl_source: declared
   description: The Historical Footage API from Spot AI — 2 operation(s) for historical footage.
   name: Spot AI Historical Footage API
+  phrasing_intents:
+  - id: CreateHistoricalFootage
+    intent: Request historical footage for a camera
+    question: How do I get a camera's recorded footage from last month?
+  - id: GetHistoricalFootage
+    intent: Check a historical footage request
+    question: Has my historical footage request finished?
+  phrasing_ops: 2
   slug: spot-ai-historical-footage-api
 - baseURL: https://dev-api.spot.ai/
   baseurl_source: declared
   description: The Integration Devices API from Spot AI — 3 operation(s) for integration devices.
   name: Spot AI Integration Devices API
+  phrasing_intents:
+  - id: CreateIntegrationDevice
+    intent: Create an integration device with cameras
+    question: How do I group several cameras under one integration device?
+  - id: GetAllDevicesForIntegration
+    intent: List integration devices and their cameras
+    question: Which cameras are linked to each integration device?
+  - id: DeleteIntegrationDevice
+    intent: Delete an integration device and its events
+    question: What happens to events when I delete an integration device?
+  - id: GetIntegrationDeviceById
+    intent: Get an integration device and its cameras
+    question: What cameras are attached to a specific integration device?
+  - id: UpdateIntegrationDeviceProperties
+    intent: Rename or retag an integration device
+    question: Can I rename an integration device?
+  - id: UpdateIntegrationDeviceCameras
+    intent: Change the cameras on an integration device
+    question: Can I swap the cameras linked to an integration device?
+  phrasing_ops: 6
   slug: spot-ai-integration-devices-api
 - baseURL: https://dev-api.spot.ai/
   baseurl_source: declared
   description: The Integration Event Types API from Spot AI — 2 operation(s) for integration event types.
   name: Spot AI Integration Event Types API
+  phrasing_intents:
+  - id: CreateIntegrationEventType
+    intent: Create an integration event type
+    question: How do I define a new event type for my integration?
+  - id: GetAllEventTypesForIntegration
+    intent: List an integration's event types
+    question: Which event types are defined for my integration?
+  - id: DeleteIntegrationEventType
+    intent: Delete an integration event type
+    question: What happens to events when I delete an event type?
+  - id: GetIntegrationEventTypeById
+    intent: Get an integration event type
+    question: What schema does a given event type use?
+  - id: UpdateIntegrationEventType
+    intent: Update an integration event type
+    question: Can I rename an existing event type?
+  phrasing_ops: 5
   slug: spot-ai-integration-event-types-api
 - baseURL: https://dev-api.spot.ai/
   baseurl_source: declared
   description: The Integration Events API from Spot AI — 3 operation(s) for integration events.
   name: Spot AI Integration Events API
+  phrasing_intents:
+  - id: CreateIntegrationEvents
+    intent: Import a batch of integration events
+    question: How do I bulk import events from my integration into Spot?
+  - id: DeleteIntegrationEvent
+    intent: Delete an integration event
+    question: How do I remove an event from an integration?
+  - id: UpdateIntegrationEvent
+    intent: Update an integration event
+    question: How do I change the duration or buffer of an existing integration event?
+  - id: GetIntegrationEvents
+    intent: List integration events
+    question: Which events has my integration recorded?
+  - id: IntegrationEventIngestionWebhook
+    intent: Ingest a single integration event
+    question: How do I send one event from a device to an integration?
+  phrasing_ops: 5
   slug: spot-ai-integration-events-api
 - baseURL: https://dev-api.spot.ai/
   baseurl_source: declared
   description: The Integrations API from Spot AI — 2 operation(s) for integrations.
   name: Spot AI Integrations API
+  phrasing_intents:
+  - id: CreateIntegration
+    intent: Create a new integration
+    question: How do I create a new integration?
+  - id: GetAllIntegrations
+    intent: List integrations in my organization
+    question: Which integrations can I access in my Spot organization?
+  - id: DeleteIntegration
+    intent: Delete an integration
+    question: Does deleting an integration also remove its devices and event types?
+  - id: GetIntegration
+    intent: Get an integration's details
+    question: What type and name does a specific integration have?
+  - id: UpdateIntegration
+    intent: Rename an existing integration
+    question: Can I rename an integration I already created?
+  phrasing_ops: 5
   slug: spot-ai-integrations-api
 - baseURL: https://dev-api.spot.ai/
   baseurl_source: declared
   description: The Locations API from Spot AI — 1 operation(s) for locations.
   name: Spot AI Locations API
+  phrasing_intents:
+  - id: GetLocations
+    intent: List locations
+    question: Which locations do I have access to?
+  phrasing_ops: 1
   slug: spot-ai-locations-api
 - baseURL: https://dev-api.spot.ai/
   baseurl_source: declared
   description: The LPI API from Spot AI — 1 operation(s) for lpi.
   name: Spot AI LPI API
+  phrasing_intents:
+  - id: CreateInterestList
+    intent: Create a licence plate interest list
+    question: How do I create a new licence plate interest list?
+  - id: GetInterestLists
+    intent: List licence plate interest lists
+    question: Which licence plate interest lists have I created?
+  phrasing_ops: 2
   slug: spot-ai-lpi-api
 - baseURL: https://dev-api.spot.ai/
   baseurl_source: declared
   description: The LPR API from Spot AI — 1 operation(s) for lpr.
   name: Spot AI LPR API
+  phrasing_intents:
+  - id: LprReport
+    intent: Get license plate recognition report for a camera
+    question: How many license plates did a camera read over a date range?
+  phrasing_ops: 1
   slug: spot-ai-lpr-api
 - baseURL: https://dev-api.spot.ai/
   baseurl_source: declared
   description: The Shared Search API from Spot AI — 2 operation(s) for shared search.
   name: Spot AI Shared Search API
+  phrasing_intents:
+  - id: CreateSharedCameraSearch
+    intent: Create a shared camera search view
+    question: How do I share a camera search view with a link?
+  - id: GetSharedCameraSearch
+    intent: Get a shared camera search view
+    question: What cameras and time range does a shared camera search link cover?
+  - id: UpdateSharedCameraSearch
+    intent: Update a shared camera search view
+    question: Can I change the start and end time of a shared camera search?
+  phrasing_ops: 3
   slug: spot-ai-shared-search-api
 - baseURL: https://dev-api.spot.ai/
   baseurl_source: declared
   description: The Zones API from Spot AI — 1 operation(s) for zones.
   name: Spot AI Zones API
+  phrasing_intents:
+  - id: GetZones
+    intent: List the zones defined on a camera
+    question: What zones have I defined on a camera?
+  phrasing_ops: 1
   slug: spot-ai-zones-api
 artifact_total: 43
 asyncapis:
@@ -418,7 +591,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 31.8
@@ -426,7 +599,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 78.6
     operational_transparency: 21.4
-  previous_composite: 52.0
+  previous_composite: 52.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -447,8 +620,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -475,10 +648,13 @@ skill_count: 3
 skills:
 - name: Browse the camera estate and open a live view
   slug: spot-camera-live-view
+  url: https://artifacts.apis.io/spot-ai/skills/spot-camera-live-view.md
 - name: Stand up a Spot Connect integration and ingest business events
   slug: spot-connect-ingest-events
+  url: https://artifacts.apis.io/spot-ai/skills/spot-connect-ingest-events.md
 - name: Monitor license plates with an LPR interest list
   slug: spot-lpr-interest-list
+  url: https://artifacts.apis.io/spot-ai/skills/spot-lpr-interest-list.md
 slug: spot-ai
 tags:
 - Company

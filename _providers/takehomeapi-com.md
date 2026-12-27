@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-12-20'
+  score: 32.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -66,17 +68,32 @@ apis:
   baseurl_source: declared
   description: The Compare API from takehomeapi-com — 1 operation(s) for compare.
   name: takehomeapi-com Compare API
+  phrasing_intents:
+  - id: compareScenarios
+    intent: Compare tax scenarios side by side
+    question: How do I compare two tax scenarios side by side?
+  phrasing_ops: 1
   slug: takehomeapi-com-compare-api
 - baseURL: https://api.takehomeapi.com
   baseurl_source: declared
   conformant_ops: 1
   description: The Rates API from takehomeapi-com — 1 operation(s) for rates.
   name: takehomeapi-com Rates API
+  phrasing_intents:
+  - id: getRates
+    intent: Get UK tax rates and thresholds
+    question: What are the UK tax rates and thresholds for a given tax year?
+  phrasing_ops: 1
   slug: takehomeapi-com-rates-api
 - baseURL: https://api.takehomeapi.com
   baseurl_source: declared
   description: The Take Home API from takehomeapi-com — 1 operation(s) for take home.
   name: takehomeapi-com Take Home API
+  phrasing_intents:
+  - id: calculateTakeHome
+    intent: Calculate an employee's take-home pay
+    question: How much will an employee take home after tax, NI and student loans?
+  phrasing_ops: 1
   slug: takehomeapi-com-take-home-api
 artifact_total: 12
 common:
@@ -246,13 +263,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 43.56
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 63.8
     contract_governance: 18.2
@@ -274,7 +291,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.5
+  previous_composite: 43.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -291,8 +308,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -311,10 +328,13 @@ skill_count: 3
 skills:
 - name: calculate-take-home
   slug: takehomeapi-com-calculate-take-home
+  url: https://artifacts.apis.io/takehomeapi-com/skills/takehomeapi-com-calculate-take-home.md
 - name: compare-scenarios
   slug: takehomeapi-com-compare-scenarios
+  url: https://artifacts.apis.io/takehomeapi-com/skills/takehomeapi-com-compare-scenarios.md
 - name: get-rates
   slug: takehomeapi-com-get-rates
+  url: https://artifacts.apis.io/takehomeapi-com/skills/takehomeapi-com-get-rates.md
 slug: takehomeapi-com
 tags:
 - Company

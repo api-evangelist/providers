@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -64,6 +66,32 @@ apis:
   baseurl_source: declared
   description: The payment-requests API from Centrapay — 16 operation(s) for payment-requests.
   name: Centrapay Payment Requests API
+  phrasing_intents:
+  - id: createPaymentRequest
+    intent: Create a payment request for a merchant config
+    question: How do I create a payment request for a merchant config?
+  - id: getPaymentRequest
+    intent: Get a payment request
+    question: What is the status of a payment request?
+  - id: getPaymentRequestByShortCode
+    intent: Get a payment request by short code
+    question: How do I find a payment request using its short code?
+  - id: getPaymentRequestByPatronCode
+    intent: Find a payment request linked to my patron code
+    question: How do I find the payment request a patron code was scanned against?
+  - id: getPaymentRequestByConnectionId
+    intent: Get a payment request for a connection
+    question: How do I get the latest payment request for a connection?
+  - id: listPaymentRequestsByExternalRef
+    intent: List payment requests by external reference
+    question: Which payment requests share an external reference?
+  - id: getPaymentRequestSummary
+    intent: Get a payment request summary
+    question: Can I see a summary of a new payment request?
+  - id: payPaymentRequest
+    intent: Pay a payment request
+    question: How do I pay a payment request with a Centrapay asset?
+  phrasing_ops: 16
   slug: centrapay-payment-requests-api
 artifact_total: 11
 common:
@@ -346,7 +374,7 @@ score:
     catalog_gap: 61.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 40.4
     contract_governance: 28.0
@@ -354,7 +382,7 @@ score:
     developer_ergonomics: 62.2
     discoverability: 66.1
     operational_transparency: 23.8
-  previous_composite: 47.9
+  previous_composite: 48.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -371,8 +399,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

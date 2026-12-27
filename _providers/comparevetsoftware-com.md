@@ -235,8 +235,10 @@ skill_count: 2
 skills:
 - name: compare-vet-software
   slug: comparevetsoftware-com-compare-vet-software
+  url: https://artifacts.apis.io/comparevetsoftware-com/skills/comparevetsoftware-com-compare-vet-software.md
 - name: submit-enquiry
   slug: comparevetsoftware-com-submit-enquiry
+  url: https://artifacts.apis.io/comparevetsoftware-com/skills/comparevetsoftware-com-submit-enquiry.md
 slug: comparevetsoftware-com
 tags:
 - Company

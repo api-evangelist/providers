@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 1
@@ -62,26 +64,54 @@ apis:
   baseurl_source: declared
   description: The Client Uuid API from ROOK — 1 operation(s) for client uuid.
   name: ROOK Client Uuid API
+  phrasing_intents:
+  - id: post_client_uuid_ROOK_CLIENT_UUID_user_id_USER_ID
+    intent: Link a user to a client UUID
+    question: How do I associate a user with a client UUID?
+  phrasing_ops: 1
   slug: tryrook-io-client-uuid-api
 - baseURL: https://api.rook-connect.com
   baseurl_source: declared
   description: The Extraction App API from ROOK — 1 operation(s) for extraction app.
   name: ROOK Extraction App API
+  phrasing_intents:
+  - id: post_api_v1_extraction_app_binding
+    intent: Bind an extraction app to a user
+    question: How do I bind an extraction app to a user?
+  phrasing_ops: 1
   slug: tryrook-io-extraction-app-api
 - baseURL: https://api.rook-connect.com
   baseurl_source: declared
   description: The User Id API from ROOK — 2 operation(s) for user id.
   name: ROOK User Id API
+  phrasing_intents:
+  - id: get_api_v1_user_id_userId_data_source_dataSource_authorizer
+    intent: Check a user's authorization for a data source
+    question: Has a user authorized my app to access their data from a given data source?
+  - id: post_api_v1_user_id_userId_data_sources_revoke_auth
+    intent: Revoke a user's authorization
+    question: How do I revoke a user's authorization to my app?
+  phrasing_ops: 2
   slug: tryrook-io-user-id-api
 - baseURL: https://api.rook-connect.com
   baseurl_source: declared
   description: The User Profile API from ROOK — 1 operation(s) for user profile.
   name: ROOK User Profile API
+  phrasing_intents:
+  - id: post_api_v2_user_profile
+    intent: Create a user profile
+    question: How do I create a profile for a new user?
+  phrasing_ops: 1
   slug: tryrook-io-user-profile-api
 - baseURL: https://api.rook-connect.com
   baseurl_source: declared
   description: The Webhooks API from ROOK — 1 operation(s) for webhooks.
   name: ROOK Webhooks API
+  phrasing_intents:
+  - id: post_webhooks_rook
+    intent: Send a webhook to ROOK
+    question: How do I send a webhook to ROOK?
+  phrasing_ops: 1
   slug: tryrook-io-webhooks-api
 artifact_total: 19
 common:
@@ -352,13 +382,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 50.47
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 75.8
     catalog_earned_first_party: 12.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 89.4
     contract_governance: 22.0
@@ -366,7 +396,7 @@ score:
     developer_ergonomics: 39.5
     discoverability: 80.4
     operational_transparency: 42.9
-  previous_composite: 50.4
+  previous_composite: 50.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -382,8 +412,8 @@ score:
     regime: Health
     regime_id: health
     score: 24.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

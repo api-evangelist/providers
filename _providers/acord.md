@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -69,21 +71,59 @@ apis:
   baseurl_source: spec
   description: Claims inquiry, submission, and management
   name: ACORD Claims API
+  phrasing_intents:
+  - id: listClaims
+    intent: List claims
+    question: Which claims have been filed on a given policy?
+  - id: submitClaim
+    intent: Submit a first notice of loss
+    question: How do I file a first notice of loss for a claim?
+  - id: getClaim
+    intent: Get a claim's details
+    question: What loss information, reserves and payments are on a claim?
+  phrasing_ops: 3
   slug: acord-claims-api
 - baseURL: https://api.insurer-internal.example.com/ngds
   baseurl_source: spec
   description: Insured party and contact management
   name: ACORD Party API
+  phrasing_intents:
+  - id: listParties
+    intent: List insureds, claimants and agents
+    question: Who are the insureds and claimants registered in the system?
+  - id: createParty
+    intent: Register a new insured or claimant
+    question: How do I register a new insured person or claimant?
+  phrasing_ops: 2
   slug: acord-party-api
 - baseURL: https://api.insurer-internal.example.com/ngds
   baseurl_source: spec
   description: Policy administration and management
   name: ACORD Policy API
+  phrasing_intents:
+  - id: listPolicies
+    intent: List insurance policies
+    question: Which policies are in force for a given insured party?
+  - id: createPolicy
+    intent: Submit a new insurance policy
+    question: How do I submit a new policy for underwriting?
+  - id: getPolicy
+    intent: Get an insurance policy and its coverages
+    question: What coverages are included in a policy?
+  - id: updatePolicy
+    intent: Endorse or amend an existing policy
+    question: How do I change the expiration date of a policy I already issued?
+  phrasing_ops: 4
   slug: acord-policy-api
 - baseURL: https://api.insurer-internal.example.com/ngds
   baseurl_source: spec
   description: Underwriting and risk assessment
   name: ACORD Underwriting API
+  phrasing_intents:
+  - id: submitUnderwritingSubmission
+    intent: Submit an insurance application for underwriting
+    question: How do I submit an insurance application for underwriting review?
+  phrasing_ops: 1
   slug: acord-underwriting-api
 artifact_total: 87
 collections:
@@ -594,7 +634,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 52.02
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 47
     catalog_earned: 67.5
     catalog_earned_first_party: 8.0
     catalog_gap: 47.5
@@ -625,8 +665,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 36.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -645,8 +685,10 @@ skill_count: 2
 skills:
 - name: acord-party-manage
   slug: acord-party-manage
+  url: https://artifacts.apis.io/acord/skills/acord-party-manage.md
 - name: acord-submit-and-get-claim
   slug: acord-submit-and-get-claim
+  url: https://artifacts.apis.io/acord/skills/acord-submit-and-get-claim.md
 slug: acord
 tags:
 - Claims

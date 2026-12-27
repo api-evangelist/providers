@@ -183,6 +183,7 @@ skill_count: 1
 skills:
 - name: footballtrialsdatabase-co-uk-guide-decision-checker
   slug: footballtrialsdatabase-co-uk-guide-decision-checker
+  url: https://artifacts.apis.io/footballtrialsdatabase-co-uk/skills/footballtrialsdatabase-co-uk-guide-decision-checker.md
 slug: footballtrialsdatabase-co-uk
 tags:
 - football trials

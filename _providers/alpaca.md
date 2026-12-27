@@ -39,22 +39,24 @@ agent_readiness:
     mcp_server: verified
     mcp_tool_quality: na
     model_metadata: na
-    onboarding_descriptor: false
+    onboarding_descriptor: true
     openapi_examples: verified
-    operation_distinctiveness: false
+    operation_distinctiveness: mostly
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 67.8
-  scored_at: '2026-12-20'
+  score: 70.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 88
   human_in_the_loop: 0
@@ -62,133 +64,8 @@ agentic_access:
   operation_count: 297
   slug: alpaca-agentic-access
   summary_line: 297 operations · 88 acting
-api_count: 9
+api_count: 13
 apis:
-- baseURL: https://broker-api.alpaca.markets
-  baseurl_source: declared
-  description: The Accounts API from Alpaca — 14 operation(s) for accounts.
-  name: Alpaca Accounts API
-  phrasing_intents:
-  - id: getAllAccounts
-    intent: List my brokerage accounts
-    question: Which brokerage accounts do I hold?
-  - id: createAccount
-    intent: Open a new brokerage account
-    question: How do I open a new account for a new customer?
-  - id: getAccount
-    intent: Get a brokerage account
-    question: What are the details of one of my accounts?
-  - id: patchAccount
-    intent: Update a brokerage account
-    question: Can I change the contact details on an existing account?
-  - id: deleteAccount
-    intent: Request to close an account
-    question: How do I close an account I no longer need?
-  - id: post-v1-accounts-account_id-actions-close
-    intent: Close an account by posting the close action
-    question: What's the POST endpoint for closing an account?
-  - id: getRecipientBanks
-    intent: List bank relationships on an account
-    question: Which bank accounts are linked to my brokerage account?
-  - id: createRecipientBank
-    intent: Add a bank to an account
-    question: How do I add a bank account so I can withdraw money?
-  phrasing_ops: 16
-  slug: alpaca-accounts-api
-- baseURL: https://broker-api.alpaca.markets
-  baseurl_source: declared
-  description: The Assets API from Alpaca — 2 operation(s) for assets.
-  name: Alpaca Assets API
-  phrasing_intents:
-  - id: getGlobalAssets
-    intent: List global assets across exchanges
-    question: Which stocks and ETFs are available globally, including international exchanges?
-  - id: getGlobalAssetBySymbolOrId
-    intent: Look up a global asset by symbol or ID
-    question: How do I look up a stock or ETF by its symbol using the global assets endpoint?
-  - id: getAssets
-    intent: List US equities and crypto assets
-    question: What US stocks and crypto assets are available to trade?
-  - id: getAssetBySymbolOrId
-    intent: Look up a US equity or crypto asset
-    question: How do I fetch a single US stock or crypto asset by symbol?
-  - id: get-asset-entry-requirements
-    intent: Get entry requirements for assets
-    question: What are the entry requirements for a set of stocks or crypto assets?
-  - id: UsCorporates
-    intent: List US corporate bonds
-    question: Which US corporate bonds are available for trading?
-  - id: UsTreasuries
-    intent: List US Treasury bonds
-    question: Which US Treasury bonds are available?
-  - id: get-options-contracts
-    intent: List options contracts (v1)
-    question: What options contracts are available on the v1 options contracts endpoint?
-  phrasing_ops: 13
-  slug: alpaca-assets-api
-- baseURL: https://broker-api.alpaca.markets
-  baseurl_source: declared
-  description: The Calendar API from Alpaca — 2 operation(s) for calendar.
-  name: Alpaca Calendar API
-  phrasing_intents:
-  - id: Calendar
-    intent: Get the trading calendar for a market
-    question: When does the US equity market close on a given day?
-  - id: Clock
-    intent: Check the current market clock
-    question: Is the US market open right now?
-  - id: LegacyCalendar
-    intent: Get the US market calendar (legacy v1)
-    question: What were the market holidays and trading hours in the US from 1970 to 2029?
-  - id: LegacyClock
-    intent: Get the legacy US market clock status
-    question: What is the current market timestamp and when is the next open?
-  - id: getV2Calendar
-    intent: Get the US market calendar
-    question: When are all US market days from 1970 to 2029?
-  - id: getV3CalendarByMarket
-    intent: Get a market's calendar
-    question: What are the market holidays and trading days for a specific exchange?
-  phrasing_ops: 6
-  slug: alpaca-calendar-api
-- baseURL: https://broker-api.alpaca.markets
-  baseurl_source: declared
-  description: The Clock API from Alpaca — 2 operation(s) for clock.
-  name: Alpaca Clock API
-  phrasing_intents:
-  - id: LegacyClock
-    intent: Get the US market clock
-    question: Is the US stock market open right now?
-  - id: Clock
-    intent: Get the clock for multiple markets
-    question: What phase is the US market in right now?
-  phrasing_ops: 2
-  slug: alpaca-clock-api
-- baseURL: https://broker-api.alpaca.markets
-  baseurl_source: declared
-  description: The Corporate Actions API from Alpaca — 1 operation(s) for corporate actions.
-  name: Alpaca Corporate Actions API
-  phrasing_intents:
-  - id: getCorporateAnnouncements
-    intent: List deprecated corporate action announcements
-    question: Which companies announced a spin-off or merger in the last quarter?
-  - id: get-GET-v1-corporate_actions-announcements-id
-    intent: Get a deprecated corporate action announcement
-    question: What are the details of one deprecated announcement?
-  - id: SubscribeToCorporateActionsEventsSSE
-    intent: Stream corporate action events
-    question: How do I get live corporate action updates as they happen?
-  - id: CorporateActions
-    intent: List corporate actions for stocks
-    question: What dividends, splits and mergers happened to a stock this year?
-  - id: get-v2-corporate_actions-announcements
-    intent: List v2 corporate action announcements
-    question: Which companies announced a stock split in the last 90 days?
-  - id: get-v2-corporate_actions-announcements-id
-    intent: Get a corporate action announcement (deprecated)
-    question: What did a company announce about a stock split, dividend or merger?
-  phrasing_ops: 6
-  slug: alpaca-corporate-actions-api
 - baseURL: https://data.alpaca.markets
   baseurl_source: declared
   description: The Crypto Pricing Data API API from Alpaca — 17 operation(s) for crypto pricing data api.
@@ -231,48 +108,17 @@ apis:
   - id: downloadDocFromAccount
     intent: Download an account-generated document
     question: How do I download a tax statement or trade confirmation from my account?
+  - id: downloadDocumentById
+    intent: Download any document by ID
+    question: Can I download a document file directly by its ID?
   - id: uploadDocToAccount
     intent: Upload owner documents to an account
     question: How do I upload a W-9 or other owner document to my account?
   - id: get-v1-accounts-account_id-documents-w8ben-document_id-download
     intent: Download a W-8 BEN form
     question: How do I download the W-8 BEN form I submitted for my account?
-  - id: downloadDocumentById
-    intent: Download any document by ID
-    question: Can I download a document file directly by its ID?
   phrasing_ops: 5
   slug: alpaca-documents-api
-- baseURL: https://broker-api.alpaca.markets
-  baseurl_source: declared
-  description: The Events API from Alpaca — 4 operation(s) for events.
-  name: Alpaca Events API
-  phrasing_intents:
-  - id: subscribeToAccountStatusSSE
-    intent: Stream account status changes
-    question: How do I get real-time alerts when an account is blocked or KYC results change?
-  - id: subscribeToActivitiesSSE
-    intent: Stream account activity events
-    question: Can I get every trade, deposit and withdrawal as it happens?
-  - id: subscribeToAdminActionSSE
-    intent: Stream admin actions on accounts
-    question: How do I get notified when an admin freezes an account?
-  - id: subscribeToFundingStatusSSE
-    intent: Stream funding status updates
-    question: How do I know when a deposit or withdrawal is processed?
-  - id: subscribeToJournalStatusV2SSE
-    intent: Stream journal status updates
-    question: How do I get notified when a journal entry is processed?
-  - id: subscribeToSystemEventV2SSE
-    intent: Stream system events
-    question: How do I get notified of system-level events like maintenance?
-  - id: subscribeToTradeV2SSE
-    intent: Stream trade events
-    question: How do I get real-time updates on filled trades and limit orders?
-  - id: subscribeToJournalStatusSSE
-    intent: Stream journal status updates (legacy)
-    question: Is the legacy v1 journal status stream still available for existing partners?
-  phrasing_ops: 13
-  slug: alpaca-events-api
 - baseURL: https://broker-api.alpaca.markets
   baseurl_source: declared
   description: The Funding API from Alpaca — 7 operation(s) for funding.
@@ -296,12 +142,12 @@ apis:
   - id: deleteTransfer
     intent: Close a transfer
     question: How do I cancel a wire transfer I requested?
-  - id: createIncomingWire
-    intent: Simulate an incoming wire
-    question: How do I fund an account with a simulated incoming wire in sandbox?
   - id: getAccountACHRelationships
     intent: List ACH relationships on an account
     question: Which ACH relationships does my account have?
+  - id: createACHRelationshipForAccount
+    intent: Add an ACH relationship to an account
+    question: How do I add a bank account to my ACH relationships?
   phrasing_ops: 17
   slug: alpaca-funding-api
 - baseURL: https://broker-api.alpaca.markets
@@ -315,12 +161,12 @@ apis:
   - id: createJournal
     intent: Move cash between accounts with a journal
     question: How do I move cash from one account to another?
-  - id: get-v1-journals-journal_id
-    intent: Get a single journal
-    question: What are the details of one journal I submitted?
   - id: deleteJournalById
     intent: Cancel a pending journal
     question: Can I cancel a journal that hasn't been executed yet?
+  - id: get-v1-journals-journal_id
+    intent: Get a single journal
+    question: What are the details of one journal I submitted?
   - id: createBatchJournal
     intent: Move funds into several accounts at once
     question: Can I post dozens of transfers to different accounts in one journal request?
@@ -341,20 +187,22 @@ apis:
   slug: alpaca-logo-api
 - baseURL: https://data.alpaca.markets
   baseurl_source: declared
+  conformant_ops: 0
   description: The News API from Alpaca — 1 operation(s) for news.
   name: Alpaca News API
   phrasing_intents:
-  - id: News
+  - id: getNews
     intent: Get news articles about stocks and crypto
     question: What are the latest news articles about a stock or crypto?
   phrasing_ops: 1
   slug: alpaca-news-api
 - baseURL: https://data.alpaca.markets
   baseurl_source: declared
+  conformant_ops: 2
   description: The Screener API from Alpaca — 1 operation(s) for screener.
   name: Alpaca Screener API
   phrasing_intents:
-  - id: Movers
+  - id: getTopMoversByMarketType
     intent: Get the top gainers and losers
     question: Which stocks are up or down the most right now?
   - id: MostActives
@@ -364,6 +212,7 @@ apis:
   slug: alpaca-screener-api
 - baseURL: https://data.alpaca.markets
   baseurl_source: declared
+  conformant_ops: 13
   description: The Stock Pricing Data API API from Alpaca — 16 operation(s) for stock pricing data api.
   name: Alpaca Stock Pricing Data API
   phrasing_intents:
@@ -383,6 +232,15 @@ apis:
   - id: createWatchlistForAccount
     intent: Create a watchlist
     question: How do I create a new watchlist of stocks to follow?
+  - id: getWatchlistForAccountById
+    intent: Get a watchlist by ID (legacy path)
+    question: Is there an older path to fetch a watchlist by ID?
+  - id: replaceWatchlistForAccountById
+    intent: Replace the symbols in a watchlist
+    question: How do I swap out the entire list of stocks on one of my watchlists?
+  - id: deleteWatchlistFromAccountById
+    intent: Delete a watchlist (legacy path)
+    question: Is there an older path to delete a watchlist?
   - id: deleteWatchlistFromAccountById
     intent: Delete a watchlist
     question: How do I permanently delete a watchlist?
@@ -392,15 +250,6 @@ apis:
   - id: post-v1-trading-accounts-account_id-watchlists-watchlist_id
     intent: Add a stock to a watchlist
     question: How do I add one stock to an existing watchlist?
-  - id: replaceWatchlistForAccountById
-    intent: Replace a watchlist's symbols
-    question: How do I overwrite every stock in a watchlist?
-  - id: delete-DELETE-v1-trading-accounts-account_id-watchlists-watchlist_id-symbol
-    intent: Remove a stock from a watchlist
-    question: How do I take one stock out of a watchlist?
-  - id: getV1AccountsByAccountIdWatchlistsByWatchlistId
-    intent: Get a watchlist by ID (legacy path)
-    question: Is there an older path to fetch a watchlist by ID?
   phrasing_ops: 10
   slug: alpaca-watchlist-api
 - baseURL: https://broker-api.alpaca.markets
@@ -408,15 +257,15 @@ apis:
   description: The OAuth API from Alpaca — 3 operation(s) for oauth.
   name: Alpaca O Auth API
   phrasing_intents:
-  - id: authorizeOAuthToken
-    intent: Start an OAuth authorization flow
-    question: How do I get an OAuth code for a brokerage account?
   - id: getOAuthClient
     intent: Get an OAuth client's details
     question: What redirect URI and scopes does an OAuth client expect?
   - id: issueOAuthToken
     intent: Exchange an OAuth code for a token
     question: How do I turn an OAuth code into an access token?
+  - id: authorizeOAuthToken
+    intent: Start an OAuth authorization flow
+    question: How do I get an OAuth code for a brokerage account?
   phrasing_ops: 3
   slug: alpaca-oauth-api
 - baseURL: https://broker-api.alpaca.markets
@@ -446,6 +295,7 @@ apis:
   slug: alpaca-acats-api
 - baseURL: https://paper-api.alpaca.markets
   baseurl_source: declared
+  conformant_ops: 1
   description: The Account Activities API from Alpaca — 2 operation(s) for account activities.
   name: Alpaca Account Activities API
   phrasing_intents:
@@ -459,6 +309,7 @@ apis:
   slug: alpaca-account-activities-api
 - baseURL: https://paper-api.alpaca.markets
   baseurl_source: declared
+  conformant_ops: 1
   description: The Account Configurations API from Alpaca — 1 operation(s) for account configurations.
   name: Alpaca Account Configurations API
   phrasing_intents:
@@ -544,37 +395,6 @@ apis:
     question: Can I pull every trade for BTC/USD over a date range?
   phrasing_ops: 8
   slug: alpaca-crypto-api
-- baseURL: https://broker-api.alpaca.markets
-  baseurl_source: declared
-  description: The Crypto Funding API from Alpaca — 16 operation(s) for crypto funding.
-  name: Alpaca Crypto Funding API
-  phrasing_intents:
-  - id: listCryptoFundingWallets
-    intent: List crypto funding wallets
-    question: Which crypto wallets exist for my account?
-  - id: listCryptoFundingTransfers
-    intent: List crypto funding transfers
-    question: What withdrawals have gone out from my account?
-  - id: createCryptoTransferForAccount
-    intent: Withdraw crypto to a whitelisted address
-    question: How do I send crypto from my account to a wallet?
-  - id: getCryptoFundingTransfer
-    intent: Get a crypto funding transfer
-    question: Has a specific withdrawal gone through?
-  - id: listWhitelistedAddress
-    intent: List whitelisted withdrawal addresses
-    question: Which wallet addresses am I allowed to send crypto to?
-  - id: createWhitelistedAddress
-    intent: Whitelist a withdrawal address
-    question: How do I add a new wallet address to my whitelist?
-  - id: deleteWhitelistedAddress
-    intent: Remove a whitelisted withdrawal address
-    question: How do I stop sending crypto to an address I no longer trust?
-  - id: updateWhitelistedAddressTravelRuleInfo
-    intent: Set travel rule info for a whitelisted wallet
-    question: How do I report a beneficiary exchange when whitelisting an address?
-  phrasing_ops: 19
-  slug: alpaca-crypto-funding-api
 - baseURL: https://data.alpaca.markets
   baseurl_source: declared
   description: Endpoints for fixed income data.
@@ -727,16 +547,6 @@ apis:
     question: How much does it cost to locate a stock?
   phrasing_ops: 4
   slug: alpaca-locates-api
-- baseURL: https://broker-api.alpaca.markets
-  baseurl_source: declared
-  description: The Logos API from Alpaca — 1 operation(s) for logos.
-  name: Alpaca Logos API
-  phrasing_intents:
-  - id: get-v1beta1-logos-symbol
-    intent: Get a stock or crypto logo image
-    question: Can I get a logo image for a stock or crypto ticker?
-  phrasing_ops: 1
-  slug: alpaca-logos-api
 - baseURL: https://authx.eu.alpaca.markets/v1
   baseurl_source: declared
   description: OAuth2 endpoints
@@ -749,6 +559,7 @@ apis:
   slug: alpaca-oauth2-api
 - baseURL: https://data.alpaca.markets
   baseurl_source: declared
+  conformant_ops: 1
   description: Endpoints for option data.
   name: Alpaca Option API
   phrasing_intents:
@@ -780,6 +591,7 @@ apis:
   slug: alpaca-option-api
 - baseURL: https://paper-api.alpaca.markets
   baseurl_source: declared
+  conformant_ops: 1
   description: The Orders API from Alpaca — 3 operation(s) for orders.
   name: Alpaca Orders API
   phrasing_intents:
@@ -806,21 +618,9 @@ apis:
     question: Can I find an order using the client order ID I assigned?
   phrasing_ops: 7
   slug: alpaca-orders-api
-- baseURL: https://broker-api.alpaca.markets
-  baseurl_source: declared
-  description: The Portfolio History API from Alpaca — 2 operation(s) for portfolio history.
-  name: Alpaca Portfolio History API
-  phrasing_intents:
-  - id: get-v1-trading-accounts-account_id-account-portfolio-history
-    intent: Get a trading account's equity and P&L history
-    question: How has my portfolio equity changed over the last month?
-  - id: getAccountPortfolioHistory
-    intent: Get account equity and P&L history
-    question: How has my account equity and P&L changed over a period?
-  phrasing_ops: 2
-  slug: alpaca-portfolio-history-api
 - baseURL: https://paper-api.alpaca.markets
   baseurl_source: declared
+  conformant_ops: 0
   description: The Positions API from Alpaca — 4 operation(s) for positions.
   name: Alpaca Positions API
   phrasing_intents:
@@ -893,6 +693,7 @@ apis:
   slug: alpaca-reporting-api
 - baseURL: https://data.alpaca.markets
   baseurl_source: declared
+  conformant_ops: 13
   description: Endpoints for stocks.
   name: Alpaca Stock API
   phrasing_intents:
@@ -922,70 +723,40 @@ apis:
     question: What was the most recent trade for a single stock?
   phrasing_ops: 18
   slug: alpaca-stock-api
-- baseURL: https://broker-api.alpaca.markets
-  baseurl_source: declared
-  description: The Tokenization API from Alpaca — 11 operation(s) for tokenization.
-  name: Alpaca Tokenization API
-  phrasing_intents:
-  - id: postTokenizationCallbackMint
-    intent: Confirm a tokenized asset mint was completed
-    question: How does the issuer confirm a tokenized asset mint went through on the blockchain?
-  - id: postTokenizationRedeem
-    intent: Redeem tokenized assets for underlying shares
-    question: How does an issuer return tokenized asset tokens into real shares?
-  - id: postTokenizationMintBroker
-    intent: Mint a tokenized asset as an Authorized Participant
-    question: How does an Authorized Participant request newly minted tokenized shares from an account?
-  - id: getTokenizationRequestsBroker
-    intent: List tokenization requests on an account
-    question: What tokenization requests have been made on my account?
-  - id: getTokenizationRequestByIDBroker
-    intent: Get a tokenization request by ID
-    question: How do I look up one tokenization request by its ID?
-  - id: getTokenizationRequestByClientRequestIDBroker
-    intent: Find a tokenization request by AP client request ID
-    question: How can I find a tokenization request using the label I gave it?
-  - id: getTokenizationRequestByIssuerRequestIDBroker
-    intent: Look up a tokenization request by issuer request ID
-    question: Can I look up a tokenization request by the issuer request ID I received?
-  - id: postTokenizationMint
-    intent: Mint tokenized assets on the Instant Tokenization Network
-    question: Can I mint tokenized shares for a wallet address on the Instant Tokenization Network?
-  phrasing_ops: 11
-  slug: alpaca-tokenization-api
 - baseURL: https://broker-api.eu.alpaca.markets
   baseurl_source: declared
   description: The Trading API from Alpaca — 12 operation(s) for trading.
   name: Alpaca Trading API
   phrasing_intents:
-  - id: deleteAllOrdersForAccount
-    intent: Cancel all open orders on an account
-    question: How do I cancel every open order on an account at once?
-  - id: getAllOrdersForAccount
-    intent: List an account's orders
-    question: What orders has my account placed?
-  - id: createOrderForAccount
-    intent: Place an order for an account
-    question: How do I buy or sell a stock through Alpaca?
-  - id: deleteOrderForAccount
-    intent: Cancel one open order
-    question: How do I cancel a single open order?
+  - id: getPositionsForAccount
+    intent: List an account's open positions
+    question: Which stocks does my account hold open?
+  - id: closeAllPositionsForAccount
+    intent: Liquidate all open positions
+    question: How do I close every position in an account at once?
+  - id: getPositionsForAccountBySymbol
+    intent: Get one open position by symbol
+    question: What is my open position in a particular stock?
+  - id: closePositionForAccountBySymbol
+    intent: Close part or all of one position
+    question: How do I sell only some shares of a position?
   - id: getOrderForAccount
     intent: Get an order by ID
     question: What is the status of a specific order?
   - id: replaceOrderForAccount
     intent: Replace an order with new parameters
     question: Can I change the limit price of an existing order?
-  - id: getOrderByClientOrderIdForAccount
-    intent: Look up an order by client order ID
-    question: Can I find an order using the client order ID I assigned?
-  - id: closeAllPositionsForAccount
-    intent: Liquidate all open positions
-    question: How do I close every position in an account at once?
+  - id: deleteOrderForAccount
+    intent: Cancel one open order
+    question: How do I cancel a single open order?
+  - id: getAllOrdersForAccount
+    intent: List an account's orders
+    question: What orders has my account placed?
   phrasing_ops: 18
   slug: alpaca-trading-api
 - baseURL: https://paper-api.alpaca.markets
   baseurl_source: declared
+  conformant_ops: 0
   description: The Watchlists API from Alpaca — 4 operation(s) for watchlists.
   name: Alpaca Watchlists API
   phrasing_intents:
@@ -1015,7 +786,132 @@ apis:
     question: Can I permanently delete a watchlist if I only know its name?
   phrasing_ops: 11
   slug: alpaca-watchlists-api
-artifact_total: 171
+- baseURL: https://broker-api.alpaca.markets
+  baseurl_source: declared
+  description: The Accounts API from Alpaca, for accounts.
+  name: Alpaca Accounts API
+  slug: alpaca-broker-accounts-api
+- baseURL: https://broker-api.alpaca.markets
+  baseurl_source: declared
+  description: The Assets API from Alpaca, for assets.
+  name: Alpaca Assets API
+  slug: alpaca-broker-assets-api
+- baseURL: https://broker-api.alpaca.markets
+  baseurl_source: declared
+  description: The Calendar API from Alpaca, for calendar.
+  name: Alpaca Calendar API
+  slug: alpaca-broker-calendar-api
+- baseURL: https://broker-api.alpaca.markets
+  baseurl_source: declared
+  description: The Clock API from Alpaca, for clock.
+  name: Alpaca Clock API
+  slug: alpaca-broker-clock-api
+- baseURL: https://broker-api.alpaca.markets
+  baseurl_source: declared
+  description: The Corporate Actions API from Alpaca, for corporate actions.
+  name: Alpaca Corporate Actions API
+  slug: alpaca-broker-corporate-actions-api
+- baseURL: https://broker-api.alpaca.markets
+  baseurl_source: declared
+  description: The Crypto Funding API from Alpaca, for crypto funding.
+  name: Alpaca Crypto Funding API
+  slug: alpaca-broker-crypto-funding-api
+- baseURL: https://broker-api.alpaca.markets
+  baseurl_source: declared
+  description: The Events API from Alpaca, for events.
+  name: Alpaca Events API
+  slug: alpaca-broker-events-api
+- baseURL: https://broker-api.alpaca.markets
+  baseurl_source: declared
+  description: The Logos API from Alpaca, for logos.
+  name: Alpaca Logos API
+  slug: alpaca-broker-logos-api
+- baseURL: https://broker-api.alpaca.markets
+  baseurl_source: declared
+  description: The Portfolio History API from Alpaca, for portfolio history.
+  name: Alpaca Portfolio History API
+  slug: alpaca-broker-portfolio-history-api
+- baseURL: https://broker-api.alpaca.markets
+  baseurl_source: declared
+  description: The Tokenization API from Alpaca, for tokenization.
+  name: Alpaca Tokenization API
+  slug: alpaca-broker-tokenization-api
+- baseURL: https://data.alpaca.markets
+  baseurl_source: declared
+  description: Endpoints for event contract (prediction market) reference and market data.
+  name: Alpaca Event contracts API
+  slug: alpaca-event-contracts-api
+- baseURL: https://data.giftcity.in.alpaca.markets
+  baseurl_source: declared
+  description: Endpoints for indices.
+  name: Alpaca Index API
+  slug: alpaca-index-api
+- baseURL: https://data.alpaca.markets
+  baseurl_source: declared
+  description: The Corporate Actions API from Alpaca, for corporate actions.
+  name: Alpaca Corporate Actions API
+  slug: alpaca-market-data-corporate-actions-api
+- baseURL: https://data.alpaca.markets
+  baseurl_source: declared
+  description: The Logos API from Alpaca, for logos.
+  name: Alpaca Logos API
+  slug: alpaca-market-data-logos-api
+- baseURL: https://data.alpaca.markets
+  baseurl_source: declared
+  description: Endpoints for global stocks.
+  name: Alpaca Stock v3 API
+  slug: alpaca-stock-v3-api
+- baseURL: https://paper-api.alpaca.markets
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The Accounts API from Alpaca, for accounts.
+  name: Alpaca Accounts API
+  slug: alpaca-trading-accounts-api
+- baseURL: https://paper-api.alpaca.markets
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The Assets API from Alpaca, for assets.
+  name: Alpaca Assets API
+  slug: alpaca-trading-assets-api
+- baseURL: https://paper-api.alpaca.markets
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The Calendar API from Alpaca, for calendar.
+  name: Alpaca Calendar API
+  slug: alpaca-trading-calendar-api
+- baseURL: https://paper-api.alpaca.markets
+  baseurl_source: declared
+  conformant_ops: 2
+  description: The Clock API from Alpaca, for clock.
+  name: Alpaca Clock API
+  slug: alpaca-trading-clock-api
+- baseURL: https://paper-api.alpaca.markets
+  baseurl_source: declared
+  description: The Corporate Actions API from Alpaca, for corporate actions.
+  name: Alpaca Corporate Actions API
+  slug: alpaca-trading-corporate-actions-api
+- baseURL: https://paper-api.alpaca.markets
+  baseurl_source: declared
+  description: The Crypto Funding API from Alpaca, for crypto funding.
+  name: Alpaca Crypto Funding API
+  slug: alpaca-trading-crypto-funding-api
+- baseURL: https://paper-api.alpaca.markets
+  baseurl_source: declared
+  description: The Events API from Alpaca, for events.
+  name: Alpaca Events API
+  slug: alpaca-trading-events-api
+- baseURL: https://paper-api.alpaca.markets
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The Portfolio History API from Alpaca, for portfolio history.
+  name: Alpaca Portfolio History API
+  slug: alpaca-trading-portfolio-history-api
+- baseURL: https://paper-api.alpaca.markets
+  baseurl_source: declared
+  description: The Tokenization API from Alpaca, for tokenization.
+  name: Alpaca Tokenization API
+  slug: alpaca-trading-tokenization-api
+artifact_total: 188
 asyncapis:
 - description: AsyncAPI 2.6 description of Alpaca's public WebSocket streaming APIs. Covers real-time stock market data (IEX / SIP / delayed SIP / BOATS), real-time crypto market data (US and Global), real-time news
   name: Alpaca WebSocket Streaming APIs
@@ -1163,6 +1059,30 @@ collections:
   name: Broker Account Activities Watchlists API
   slug: open-alpaca-watchlists-api
 common:
+- group: start
+  href: https://artifacts.apis.io/alpaca/well-known/alpaca-api-onboarding.json
+  title: API Onboarding Descriptor (derived from a recorded agent onboarding, 2026-12-23)
+  type: APIOnboarding
+  url: well-known/alpaca-api-onboarding.json
+- group: auth
+  title: Operation Certification (live-call conformance, 38 operations, 2026-12-23)
+  type: Certification
+  url: https://artifacts.apis.io/alpaca/certification/status.yml
+- group: design
+  href: https://artifacts.apis.io/alpaca/json-ld/alpaca-agent-onboarding-howto.jsonld
+  title: 'HowTo: get a live stock quote and place a paper trade with Alpaca as an AI agent'
+  type: JSONLD
+  url: json-ld/alpaca-agent-onboarding-howto.jsonld
+- group: design
+  href: https://artifacts.apis.io/alpaca/json-ld/alpaca-agent-onboarding-faq.jsonld
+  title: 'FAQ: agent onboarding with Alpaca'
+  type: JSONLD
+  url: json-ld/alpaca-agent-onboarding-faq.jsonld
+- group: agent
+  href: https://artifacts.apis.io/alpaca/skills/alpaca-quote-and-paper-trade.md
+  title: 'Skill: get a live quote and place a paper trade with Alpaca'
+  type: AgentSkill
+  url: skills/alpaca-quote-and-paper-trade.md
 - group: other
   href: https://artifacts.apis.io/alpaca/overlays/alpaca-trading-api-overlay.yaml
   title: ''
@@ -1665,6 +1585,14 @@ json_schemas:
   property_count: 6
   slug: alpaca-watchlist
 jsonld:
+- class_count: 0
+  name: Alpaca Agent Onboarding Faq Context
+  property_count: 0
+  slug: alpaca-agent-onboarding-faq
+- class_count: 0
+  name: Alpaca Agent Onboarding Howto Context
+  property_count: 0
+  slug: alpaca-agent-onboarding-howto
 - class_count: 120
   name: Alpaca Context
   property_count: 385
@@ -1678,13 +1606,13 @@ modified: '2026-11-05'
 name: Alpaca
 nav: Providers
 network: true
-overview: 'Alpaca publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including Accounts API, Assets API, Calendar API, and 42 more. Tagged areas include Fintech, Trading, Stocks, Cryptocurrency, and Brokerage.
+overview: 'Alpaca publishes 13 API contracts, indexed on the [APIs.io](https://apis.io/) network as 59 APIs, including Crypto Pricing Data API, Documents API, Funding API, and 56 more. Tagged areas include Fintech, Trading, Stocks, Cryptocurrency, and Brokerage.
 
 
-  The Alpaca catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
+  The Alpaca catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  Alpaca''s developer surface includes authentication, sandbox, changelog, CLI, API reference, getting-started guide, support, and 66 more developer resources.'
+  Alpaca''s developer surface includes authentication, sandbox, changelog, CLI, API reference, getting-started guide, support, and 71 more developer resources.'
 plans:
 - name: Alpaca Plans Pricing
   plan_count: 2
@@ -1729,7 +1657,7 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 78.3
+  composite: 79.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1744,9 +1672,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 73.71
+    base: 74.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.34
+    uncapped: 79.52
   coverage:
     artifact_dirs: 49
     catalog_earned: 88.8
@@ -1754,23 +1682,23 @@ score:
     catalog_gap: 26.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 1.2
   facets:
     access_clarity: 72.3
     contract_governance: 35.6
-    contract_quality: 73.8
+    contract_quality: 78.5
     developer_ergonomics: 90.7
     discoverability: 81.7
     operational_transparency: 78.6
-  previous_composite: 78.2
+  previous_composite: 78.3
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
-      derived: 2
-      marker_coverage: 4.4
-      total: 45
+      derived: 0
+      marker_coverage: 0.0
+      total: 59
     mcp: first-party
     skills: first-party
   regulatory:
@@ -1783,8 +1711,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 48.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1807,32 +1735,47 @@ security:
   name: Alpaca Trust Center
   slug: alpaca-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
-skill_count: 12
+skill_count: 13
 skills:
 - name: alpaca-broker-account-onboarding
   slug: alpaca-broker-api-account-onboarding
+  url: https://artifacts.apis.io/alpaca/skills/alpaca-broker-api-account-onboarding.md
 - name: alpaca-broker-funding-transfers
   slug: alpaca-broker-api-funding-transfers
+  url: https://artifacts.apis.io/alpaca/skills/alpaca-broker-api-funding-transfers.md
 - name: alpaca-broker-integration
   slug: alpaca-broker-api-integration
+  url: https://artifacts.apis.io/alpaca/skills/alpaca-broker-api-integration.md
 - name: alpaca-broker-journals
   slug: alpaca-broker-api-journals
+  url: https://artifacts.apis.io/alpaca/skills/alpaca-broker-api-journals.md
 - name: alpaca-broker-market-data
   slug: alpaca-broker-api-market-data
+  url: https://artifacts.apis.io/alpaca/skills/alpaca-broker-api-market-data.md
 - name: alpaca-broker-money-precision
   slug: alpaca-broker-api-money-precision
+  url: https://artifacts.apis.io/alpaca/skills/alpaca-broker-api-money-precision.md
 - name: alpaca-broker-rate-limits-resilience
   slug: alpaca-broker-api-rate-limits-resilience
+  url: https://artifacts.apis.io/alpaca/skills/alpaca-broker-api-rate-limits-resilience.md
 - name: alpaca-broker-reconciliation-idempotency
   slug: alpaca-broker-api-reconciliation-idempotency
+  url: https://artifacts.apis.io/alpaca/skills/alpaca-broker-api-reconciliation-idempotency.md
 - name: alpaca-broker-sse-events
   slug: alpaca-broker-api-sse-events
+  url: https://artifacts.apis.io/alpaca/skills/alpaca-broker-api-sse-events.md
 - name: alpaca-broker-trading-orders
   slug: alpaca-broker-api-trading-orders
+  url: https://artifacts.apis.io/alpaca/skills/alpaca-broker-api-trading-orders.md
+- name: alpaca-quote-and-paper-trade
+  slug: alpaca-quote-and-paper-trade
+  url: https://artifacts.apis.io/alpaca/skills/alpaca-quote-and-paper-trade.md
 - name: alpaca-trading-backtest
   slug: alpaca-trading-api-backtest
+  url: https://artifacts.apis.io/alpaca/skills/alpaca-trading-api-backtest.md
 - name: alpaca-trading-order-lifecycle
   slug: alpaca-trading-api-order-lifecycle
+  url: https://artifacts.apis.io/alpaca/skills/alpaca-trading-api-order-lifecycle.md
 slug: alpaca
 tags:
 - Fintech

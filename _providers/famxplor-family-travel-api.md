@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -63,21 +65,41 @@ apis:
   baseurl_source: declared
   description: The Activities API from Famxplor Family Travel API — 1 operation(s) for activities.
   name: Famxplor Family Travel API Activities API
+  phrasing_intents:
+  - id: activity_details_v1_activities_details__activity_id__get
+    intent: Get an activity's details
+    question: What are the details of a specific family travel activity?
+  phrasing_ops: 1
   slug: famxplor-family-travel-api-activities-api
 - baseURL: https://api.famxplor.com
   baseurl_source: declared
   description: The Nearest Activities API from Famxplor Family Travel API — 1 operation(s) for nearest activities.
   name: Famxplor Family Travel API Nearest Activities API
+  phrasing_intents:
+  - id: nearest_activities_v1_nearest_activities_post
+    intent: Find family activities near a location
+    question: What fun family activities are nearby a given latitude and longitude?
+  phrasing_ops: 1
   slug: famxplor-family-travel-api-nearest-activities-api
 - baseURL: https://api.famxplor.com
   baseurl_source: declared
   description: The Nearest Posts API from Famxplor Family Travel API — 1 operation(s) for nearest posts.
   name: Famxplor Family Travel API Nearest Posts API
+  phrasing_intents:
+  - id: nearest_posts_v1_nearest_posts_post
+    intent: Find family activity posts near a location
+    question: Which family-friendly travel posts are near a given latitude and longitude?
+  phrasing_ops: 1
   slug: famxplor-family-travel-api-nearest-posts-api
 - baseURL: https://api.famxplor.com
   baseurl_source: declared
   description: The Travel Time API from Famxplor Family Travel API — 1 operation(s) for travel time.
   name: Famxplor Family Travel API Travel Time API
+  phrasing_intents:
+  - id: travel_time_v1_travel_time_post
+    intent: Calculate travel time and distance between coordinates
+    question: How long does it take to drive between a series of waypoints?
+  phrasing_ops: 1
   slug: famxplor-family-travel-api-travel-time-api
 artifact_total: 16
 common:
@@ -301,7 +323,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 66.0
     contract_governance: 18.2
@@ -309,7 +331,7 @@ score:
     developer_ergonomics: 26.2
     discoverability: 65.0
     operational_transparency: 28.6
-  previous_composite: 46.6
+  previous_composite: 46.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -326,8 +348,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -346,10 +368,13 @@ skill_count: 3
 skills:
 - name: Find family activities near a place
   slug: famxplor-family-travel-api-find-family-activities
+  url: https://artifacts.apis.io/famxplor-family-travel-api/skills/famxplor-family-travel-api-find-family-activities.md
 - name: Plan a family route between stops
   slug: famxplor-family-travel-api-plan-a-family-route
+  url: https://artifacts.apis.io/famxplor-family-travel-api/skills/famxplor-family-travel-api-plan-a-family-route.md
 - name: Source real family testimony for a destination
   slug: famxplor-family-travel-api-source-family-testimony
+  url: https://artifacts.apis.io/famxplor-family-travel-api/skills/famxplor-family-travel-api-source-family-testimony.md
 slug: famxplor-family-travel-api
 tags:
 - Activities

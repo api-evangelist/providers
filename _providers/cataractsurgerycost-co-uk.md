@@ -198,6 +198,7 @@ skill_count: 1
 skills:
 - name: cataractsurgerycost-co-uk-enquiry
   slug: cataractsurgerycost-co-uk-enquiry
+  url: https://artifacts.apis.io/cataractsurgerycost-co-uk/skills/cataractsurgerycost-co-uk-enquiry.md
 slug: cataractsurgerycost-co-uk
 tags:
 - Healthcare

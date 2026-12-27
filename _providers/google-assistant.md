@@ -19,7 +19,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-12-20'
+  score: 30.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -90,7 +92,7 @@ apis:
 - description: Bidirectional streaming gRPC API (google.assistant.embedded.v1alpha2.EmbeddedAssistant/Assist) for sending audio or text queries to the Google Assistant and receiving audio, text and visual responses.
   name: Google Assistant Service (gRPC)
   slug: google-assistant-embedded-assistant-grpc
-artifact_total: 17
+artifact_total: 18
 collections:
 - collection_type: open
   name: Google Assistant API
@@ -99,10 +101,25 @@ collections:
   name: Google Assistant API
   slug: open-openapi
 common:
+- group: agent
+  href: https://artifacts.apis.io/google-assistant/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/google-assistant/overlays/google-assistant-assistant-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/google-assistant-assistant-api-phrasing-overlay.yaml
+- group: operate
+  href: https://support.google.com/
+  title: ''
+  type: Support
+  url: https://support.google.com/?utm_source=about&utm_medium=referral&utm_campaign=footer-link
 - group: other
   href: https://artifacts.apis.io/google-assistant/capabilities/google-assistant-capability-edges.yml
   title: Google Assistant Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/google-assistant-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/google-assistant/rules/google-assistant-rules.yml
@@ -176,23 +193,13 @@ common:
 - group: other
   href: https://artifacts.apis.io/google-assistant/hosts/google-assistant-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/google-assistant-hosts.yml
 - group: build
   href: https://artifacts.apis.io/google-assistant/integrations/google-assistant-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/google-assistant-integration-edges.yml
-- group: build
-  href: https://artifacts.apis.io/google-assistant/packages/google-assistant-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/google-assistant-packages.yml
-- group: build
-  href: https://artifacts.apis.io/google-assistant/packages/google-assistant-packages.yml
-  title: ''
-  type: Packages
-  url: packages/google-assistant-packages.yml
 - group: auth
   title: ''
   type: Security
@@ -221,7 +228,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.google.com/
+  url: https://developers.google.com/assistant
 - group: agent
   href: https://artifacts.apis.io/google-assistant/agentic-access/google-assistant-agentic-access.yml
   title: ''
@@ -257,8 +264,16 @@ common:
   title: ''
   type: TermsOfService
   url: https://developers.google.com/assistant/sdk/terms-of-service
+coverage:
+  checked: '2026-12-21'
+  detail: Documentation exists but no machine‑readable OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL spec was found.
+  evidence:
+  - status: 200
+    url: https://developers.google.com/assistant/sdk
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-03-13'
-description: The Google Assistant API enables developers to embed the Google Assistant into devices and applications. It provides conversational interfaces through gRPC and REST endpoints for sending text or audio queries and receiving responses. The API supports device model and instance registration, custom Actions with intents and scenes, and the Actions SDK for building conversational experiences that extend the Assistant's capabilities.
+description: The Google Assistant API enables developers to embed Google Assistant into devices and applications, providing conversational interfaces via gRPC and REST for sending text or audio queries and receiving responses. It supports device model and instance registration, custom Actions with intents and scenes, and the Actions SDK for building conversational experiences that extend the Assistant's capabilities. The platform integrates with Google services, offers rich media responses, and is documented on the Google Developers site with guides, reference, and best‑practice resources.
 finops:
 - has_sources: false
   method: generated
@@ -292,7 +307,7 @@ overview: 'Google Assistant publishes 1 API contract, indexed on the [APIs.io](h
   The Google Assistant catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Google Assistant''s developer surface includes changelog, authentication, sandbox, getting-started guide, documentation, and 29 more developer resources.'
+  Google Assistant''s developer surface includes support, changelog, authentication, sandbox, getting-started guide, documentation, and 29 more developer resources.'
 plans:
 - name: Google Assistant Plans Pricing
   plan_count: 0
@@ -333,7 +348,7 @@ scopes:
   summary_line: 1 scope
 score:
   band: developing
-  composite: 50.3
+  composite: 48.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -348,25 +363,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.52
+    base: 45.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.33
+    uncapped: 48.43
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 34
     catalog_earned: 56.2
     catalog_earned_first_party: 0.0
     catalog_gap: 58.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -1.9
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
     contract_quality: 60.6
-    developer_ergonomics: 55.8
-    discoverability: 83.9
+    developer_ergonomics: 55.2
+    discoverability: 66.1
     operational_transparency: 35.7
-  previous_composite: 50.2
+  previous_composite: 50.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -376,14 +391,15 @@ score:
       marker_coverage: 0.0
       total: 1
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -402,6 +418,11 @@ security:
   name: Google Assistant Vulnerability Disclosure
   slug: google-assistant-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: google-assistant-create-device-model
+  slug: google-assistant-create-device-model
+  url: https://artifacts.apis.io/google-assistant/skills/google-assistant-create-device-model.md
 slug: google-assistant
 tags:
 - Actions on Google
@@ -410,5 +431,5 @@ tags:
 - Natural-Language
 - Smart Home
 - Voice Assistant
-website: https://www.google.com/
+website: https://developers.google.com/assistant
 ---

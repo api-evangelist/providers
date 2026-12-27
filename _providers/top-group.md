@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://tonapi.io
@@ -57,130 +59,458 @@ apis:
   conformant_ops: 1
   description: The Accounts API from TOP Group (The Open Platform) — 22 operation(s) for accounts.
   name: TOP Group (The Open Platform) Accounts API
+  phrasing_intents:
+  - id: getAccounts
+    intent: Look up several accounts at once
+    question: How do I get human-friendly info for a batch of TON accounts in one call?
+  - id: getAccount
+    intent: Get human-friendly info for one account
+    question: What human-readable info is available for a single TON account?
+  - id: accountDnsBackResolve
+    intent: Find the domains owned by an account
+    question: Which domain names does a given TON account own?
+  - id: getAccountJettonsBalances
+    intent: Get all Jetton balances for an account
+    question: What Jetton balances does an account hold?
+  - id: getAccountJettonBalance
+    intent: Get one Jetton balance for an account
+    question: How much of a specific Jetton does an account own?
+  - id: getAccountJettonsHistory
+    intent: Get Jetton transfer history for an account
+    question: What Jetton transfers has an account made recently?
+  - id: getAccountJettonHistoryByID
+    intent: Get one account's jetton history (legacy)
+    question: How do I see the jetton history for an account under the older path?
+  - id: getAccountNftItems
+    intent: List an account's NFT items
+    question: Which NFTs does an account own?
+  phrasing_ops: 22
   slug: top-group-accounts-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
   conformant_ops: 4
   description: The Blockchain API from TOP Group (The Open Platform) — 22 operation(s) for blockchain.
   name: TOP Group (The Open Platform) Blockchain API
+  phrasing_intents:
+  - id: getReducedBlockchainBlocks
+    intent: Get a range of reduced blocks
+    question: How do I get a range of reduced blockchain blocks between two seqnos?
+  - id: getBlockchainBlock
+    intent: Get a full blockchain block
+    question: How do I read a full TON block by its ID?
+  - id: downloadBlockchainBlockBoc
+    intent: Download a block's BOC
+    question: How do I download the BOC of a block?
+  - id: getBlockchainMasterchainShards
+    intent: List shards of a masterchain block
+    question: Which shards made up a particular masterchain block?
+  - id: getBlockchainMasterchainBlocks
+    intent: Get all blocks in masterchain shards
+    question: How do I get every block across all shards and workchains since a masterchain block?
+  - id: getBlockchainMasterchainTransactions
+    intent: Get all transactions since a masterchain block
+    question: How do I get every transaction across all shards since a masterchain block?
+  - id: getBlockchainConfigFromBlock
+    intent: Get the config from a masterchain block
+    question: How do I read the blockchain config stored in a specific masterchain block?
+  - id: getRawBlockchainConfigFromBlock
+    intent: Get raw config bytes from a block
+    question: How do I read the raw config bytes stored in a masterchain block?
+  phrasing_ops: 23
   slug: top-group-blockchain-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
   conformant_ops: 1
   description: The Connect API from TOP Group (The Open Platform) — 2 operation(s) for connect.
   name: TOP Group (The Open Platform) Connect API
+  phrasing_intents:
+  - id: getTonConnectPayload
+    intent: Get a payload for a TON Connect receipt
+    question: How do I get a payload for a user to receive a TON Connect token?
+  - id: getAccountInfoByStateInit
+    intent: Get account info from a state init
+    question: Can I look up an account's info using only its state init?
+  phrasing_ops: 2
   slug: top-group-connect-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
   conformant_ops: 1
   description: The DNS API from TOP Group (The Open Platform) — 4 operation(s) for dns.
   name: TOP Group (The Open Platform) DNS API
+  phrasing_intents:
+  - id: getDnsInfo
+    intent: Get full DNS info for a .ton domain
+    question: What does the DNS record for a .ton domain contain?
+  - id: dnsResolve
+    intent: Resolve a .ton domain to its address
+    question: How do I resolve a .ton domain to its address?
+  - id: getDomainBids
+    intent: List bids on a .ton domain
+    question: Who has bid on a particular .ton domain?
+  - id: getAllAuctions
+    intent: List DNS auctions
+    question: Which .ton domains are up for auction?
+  phrasing_ops: 4
   slug: top-group-dns-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
   description: The Emulation API from TOP Group (The Open Platform) — 5 operation(s) for emulation.
   name: TOP Group (The Open Platform) Emulation API
+  phrasing_intents:
+  - id: decodeMessage
+    intent: Decode a TON message
+    question: How do I decode an incoming TON message from its BOC?
+  - id: emulateMessageToEvent
+    intent: Emulate a message and get general events
+    question: Can I send a message to the blockchain and get the general events it triggers?
+  - id: emulateMessageToTrace
+    intent: Emulate a message and get a detailed trace
+    question: Can I see the full execution trace of a message on the TON blockchain?
+  - id: emulateMessageToWallet
+    intent: Simulate a message on a wallet
+    question: How do I see what a wallet would do if it received a message?
+  - id: emulateMessageToAccountEvent
+    intent: Emulate a message on an account
+    question: Can I send a message to a specific account and see the events it would trigger?
+  phrasing_ops: 5
   slug: top-group-emulation-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
   description: The Events API from TOP Group (The Open Platform) — 2 operation(s) for events.
   name: TOP Group (The Open Platform) Events API
+  phrasing_intents:
+  - id: getEvent
+    intent: Look up a blockchain event by ID or hash
+    question: Can I look up a TON trace by its event ID?
+  - id: emulateMessageToEvent
+    intent: Simulate sending a message to get events
+    question: How do I emulate a message on the TON blockchain to see the events it triggers?
+  phrasing_ops: 2
   slug: top-group-events-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
   conformant_ops: 1
   description: The ExtraCurrency API from TOP Group (The Open Platform) — 1 operation(s) for extracurrency.
   name: TOP Group (The Open Platform) ExtraCurrency API
+  phrasing_intents:
+  - id: getExtraCurrencyInfo
+    intent: Get extra currency info
+    question: What is the info for an extra currency on TON?
+  phrasing_ops: 1
   slug: top-group-extracurrency-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
   conformant_ops: 1
   description: The Gasless API from TOP Group (The Open Platform) — 3 operation(s) for gasless.
   name: TOP Group (The Open Platform) Gasless API
+  phrasing_intents:
+  - id: gaslessConfig
+    intent: Get gasless transfer config
+    question: What gasless transfer settings does TonConnect use?
+  - id: gaslessEstimate
+    intent: Estimate gasless transfer cost
+    question: How much will a gasless transfer cost for my wallet?
+  - id: gaslessSend
+    intent: Submit a signed gasless transaction
+    question: How do I send a gasless transaction I already signed?
+  phrasing_ops: 3
   slug: top-group-gasless-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
   conformant_ops: 1
   description: The Jettons API from TOP Group (The Open Platform) — 6 operation(s) for jettons.
   name: TOP Group (The Open Platform) Jettons API
+  phrasing_intents:
+  - id: getJettons
+    intent: List indexed jetton masters
+    question: Which jetton masters are indexed on the TON blockchain?
+  - id: getJettonInfo
+    intent: Get jetton metadata by master address
+    question: What is the name and symbol of a jetton master?
+  - id: getJettonInfosByAddresses
+    intent: Get jetton metadata for several masters
+    question: Can I fetch metadata for several jetton masters in one request?
+  - id: getJettonHolders
+    intent: List holders of a jetton
+    question: Who holds a particular jetton?
+  - id: getJettonTransferPayload
+    intent: Get payload for transferring a jetton
+    question: What payload and state init does a jetton transfer need?
+  - id: getJettonsEvents
+    intent: List jetton transfers in an event
+    question: Which jetton transfers happened in a given event?
+  phrasing_ops: 6
   slug: top-group-jettons-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
   conformant_ops: 3
   description: The Lite Server API from TOP Group (The Open Platform) — 16 operation(s) for lite server.
   name: TOP Group (The Open Platform) Lite Server API
+  phrasing_intents:
+  - id: getRawMasterchainInfo
+    intent: Get the masterchain info
+    question: What is the current masterchain info from the TON Lite Server?
+  - id: getRawMasterchainInfoExt
+    intent: Get a block header from the masterchain
+    question: How do I get the raw masterchain info from the Lite Server?
+  - id: getRawTime
+    intent: Get the current time from the Lite Server
+    question: What time does the TON Lite Server report?
+  - id: getRawBlockchainBlock
+    intent: Get a raw blockchain block
+    question: Can I fetch a raw block by its block ID?
+  - id: getRawBlockchainBlockState
+    intent: Get the state of a blockchain block
+    question: Can I read the state of a block at a given block ID?
+  - id: getRawBlockchainBlockHeader
+    intent: Get a raw block header by block ID
+    question: How do I fetch one block header from the Lite Server by block ID?
+  - id: sendRawMessage
+    intent: Send a raw message to the blockchain
+    question: How do I send a raw message to the TON blockchain?
+  - id: getRawAccountState
+    intent: Get an account's state at a block
+    question: What is the state of an account at a given block?
+  phrasing_ops: 16
   slug: top-group-lite-server-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
   description: The Migration API from TOP Group (The Open Platform) — 2 operation(s) for migration.
   name: TOP Group (The Open Platform) Migration API
+  phrasing_intents:
+  - id: getMigrationWallets
+    intent: Get migratable assets for several wallets
+    question: How much TON, jettons and NFTs can I migrate from a batch of wallets?
+  - id: prepareMigration
+    intent: Prepare transactions to migrate assets
+    question: How do I prepare signed transactions to move every asset from a legacy wallet to a new TON address?
+  phrasing_ops: 2
   slug: top-group-migration-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
   description: The Multisig API from TOP Group (The Open Platform) — 2 operation(s) for multisig.
   name: TOP Group (The Open Platform) Multisig API
+  phrasing_intents:
+  - id: getMultisigAccount
+    intent: Get a multisig account
+    question: What are the details of a multisig wallet on TON?
+  - id: getMultisigOrder
+    intent: Get a multisig order
+    question: What is the status of a multisig transaction on a wallet?
+  phrasing_ops: 2
   slug: top-group-multisig-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
   conformant_ops: 1
   description: The NFT API from TOP Group (The Open Platform) — 8 operation(s) for nft.
   name: TOP Group (The Open Platform) NFT API
+  phrasing_intents:
+  - id: getAccountNftHistory
+    intent: Get an account's NFT transfer history
+    question: How do I see every NFT transfer for an account?
+  - id: getNftCollections
+    intent: List NFT collections
+    question: Which NFT collections exist on TON?
+  - id: getNftCollection
+    intent: Get an NFT collection
+    question: What is the metadata of a single NFT collection?
+  - id: getNftCollectionItemsByAddresses
+    intent: Get NFT items from several collections
+    question: Can I fetch NFT items from multiple collections in one request?
+  - id: getItemsFromCollection
+    intent: List items in an NFT collection
+    question: What NFTs are in a particular collection?
+  - id: getNftItemsByAddresses
+    intent: Get NFT items by address
+    question: How do I look up several NFT items by their addresses?
+  - id: getNftItemByAddress
+    intent: Get an NFT item
+    question: What is the metadata of a single NFT?
+  - id: getNftHistoryByID
+    intent: Get an NFT item's transfer history
+    question: How do I see the transfer history of one NFT?
+  phrasing_ops: 8
   slug: top-group-nft-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
   description: The Purchases API from TOP Group (The Open Platform) — 1 operation(s) for purchases.
   name: TOP Group (The Open Platform) Purchases API
+  phrasing_intents:
+  - id: getPurchaseHistory
+    intent: Get a user's purchase history
+    question: What has a user purchased on TON recently?
+  phrasing_ops: 1
   slug: top-group-purchases-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
   conformant_ops: 1
   description: The Rates API from TOP Group (The Open Platform) — 3 operation(s) for rates.
   name: TOP Group (The Open Platform) Rates API
+  phrasing_intents:
+  - id: getRates
+    intent: Get token prices in a currency
+    question: What is the price of Gram in USD?
+  - id: getChartRates
+    intent: Get a price chart for a token
+    question: How has the price of a Jetton changed over time?
+  - id: getMarketsRates
+    intent: Get the Gram price from markets
+    question: What is the current Gram price on the markets?
+  phrasing_ops: 3
   slug: top-group-rates-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
   conformant_ops: 1
   description: The Rewards API from TOP Group (The Open Platform) — 5 operation(s) for rewards.
   name: TOP Group (The Open Platform) Rewards API
+  phrasing_intents:
+  - id: getValidators
+    intent: List validators and their stakes
+    question: Which validators are currently staking on TON and what are their stakes?
+  - id: getValidationRounds
+    intent: Get metadata for past and current rounds
+    question: What are the boundaries and stakes for past validation rounds?
+  - id: getRoundRewards
+    intent: Get per-validator rewards for a finished round
+    question: How were rewards distributed to validators and nominators in a finished round?
+  - id: getRewardsStats
+    intent: Get historical APY and stake statistics
+    question: How has APY and total stake changed over past rounds?
+  - id: getRewardsApy
+    intent: Get the current TON APY
+    question: What is the current TON blockchain APY?
+  phrasing_ops: 5
   slug: top-group-rewards-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
   conformant_ops: 1
   description: The Staking API from TOP Group (The Open Platform) — 4 operation(s) for staking.
   name: TOP Group (The Open Platform) Staking API
+  phrasing_intents:
+  - id: getAccountNominatorsPools
+    intent: List pools a staker participates in
+    question: Which staking pools is a given account a nominator of?
+  - id: getStakingPoolInfo
+    intent: Get info about a staking pool
+    question: What are the details of a staking pool?
+  - id: getStakingPoolHistory
+    intent: Get a staking pool's history
+    question: What has happened in a staking pool over time?
+  - id: getStakingPools
+    intent: List staking pools on the network
+    question: Which staking pools are available on the network?
+  phrasing_ops: 4
   slug: top-group-staking-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
   conformant_ops: 1
   description: The Storage API from TOP Group (The Open Platform) — 1 operation(s) for storage.
   name: TOP Group (The Open Platform) Storage API
+  phrasing_intents:
+  - id: getStorageProviders
+    intent: List storage providers on TON
+    question: Which storage providers are deployed on the TON blockchain?
+  phrasing_ops: 1
   slug: top-group-storage-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
   description: The Traces API from TOP Group (The Open Platform) — 2 operation(s) for traces.
   name: TOP Group (The Open Platform) Traces API
+  phrasing_intents:
+  - id: getTrace
+    intent: Get a trace by its ID or hash
+    question: How do I look up a transaction trace by its trace ID?
+  - id: emulateMessageToTrace
+    intent: Simulate sending a message to a trace
+    question: How do I simulate sending a message to a trace and get a detailed execution trace?
+  phrasing_ops: 2
   slug: top-group-traces-api
 - baseURL: https://rt.tonapi.io
   baseurl_source: contract
   description: The Usage Stats API from TOP Group (The Open Platform) — 1 operation(s) for usage stats.
   name: TOP Group (The Open Platform) Usage Stats API
+  phrasing_intents:
+  - id: getUsageStats
+    intent: Get usage statistics
+    question: How much have I used the API this month?
+  phrasing_ops: 1
   slug: top-group-usage-stats-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
   conformant_ops: 1
   description: The Utilities API from TOP Group (The Open Platform) — 4 operation(s) for utilities.
   name: TOP Group (The Open Platform) Utilities API
+  phrasing_intents:
+  - id: getOpenapiJson
+    intent: Get the OpenAPI JSON file
+    question: Where can I download the OpenAPI JSON for the explorer API?
+  - id: getOpenapiYml
+    intent: Get the OpenAPI YAML file
+    question: Can I get the API specification as YAML instead of JSON?
+  - id: status
+    intent: Check the API status
+    question: Is the TON explorer API up and responding?
+  - id: addressParse
+    intent: Parse a TON account address
+    question: How do I convert a TON address into all its formats?
+  phrasing_ops: 4
   slug: top-group-utilities-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
   conformant_ops: 1
   description: The Wallet API from TOP Group (The Open Platform) — 6 operation(s) for wallet.
   name: TOP Group (The Open Platform) Wallet API
+  phrasing_intents:
+  - id: tonConnectProof
+    intent: Verify a wallet address and issue a token
+    question: How do I prove my wallet address to a dApp?
+  - id: getAccountSeqno
+    intent: Get a wallet's sequence number
+    question: What is the current sequence number of a wallet?
+  - id: getWalletInfo
+    intent: Get human-friendly wallet information
+    question: What is the name and balance of a wallet?
+  - id: getWalletsByPublicKey
+    intent: Find wallets by public key
+    question: Which wallets belong to a public key?
+  - id: getWalletsByPublicKeyBulk
+    intent: Look up many wallets by public key
+    question: Can I resolve a list of public keys to wallets at once?
+  - id: emulateMessageToWallet
+    intent: Simulate a message to a wallet
+    question: What would a wallet's balance be after a message is sent?
+  phrasing_ops: 6
   slug: top-group-wallet-api
 - baseURL: https://rt.tonapi.io
   baseurl_source: contract
   description: The Webhooks API from TOP Group (The Open Platform) — 15 operation(s) for webhooks.
   name: TOP Group (The Open Platform) Webhooks API
+  phrasing_intents:
+  - id: getWebhooks
+    intent: List webhooks
+    question: Which webhooks have I set up to receive notifications?
+  - id: createWebhook
+    intent: Create a webhook
+    question: How do I create a webhook to receive notifications at my endpoint?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I remove a webhook and all its subscriptions?
+  - id: webhookGenerateNewToken
+    intent: Rotate a webhook's secret token
+    question: How do I rotate the secret token on a webhook?
+  - id: webhookBackOnline
+    intent: Mark a webhook as back online
+    question: How do I tell TONAPI my webhook is ready to receive notifications again?
+  - id: getFailureLogs
+    intent: Get a webhook's failed delivery logs
+    question: Why haven't my webhook notifications been delivered?
+  - id: webhookAccountTxSubscribe
+    intent: Subscribe a webhook to account transactions
+    question: How do I get a webhook to notify me about transactions on specific accounts?
+  - id: webhookAccountTxUnsubscribe
+    intent: Unsubscribe a webhook from account transactions
+    question: How do I stop a webhook from receiving notifications about certain accounts?
+  phrasing_ops: 16
   slug: top-group-webhooks-api
 artifact_total: 55
 asyncapis:
@@ -492,7 +822,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 29.8
     contract_governance: 18.2
@@ -506,7 +836,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.3
+  previous_composite: 44.6
   provenance:
     conformance: derived
     contracts:
@@ -522,8 +852,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 18.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -542,10 +872,13 @@ skill_count: 3
 skills:
 - name: Inspect a TON account and its activity
   slug: top-group-account-activity
+  url: https://artifacts.apis.io/top-group/skills/top-group-account-activity.md
 - name: Emulate, send, and track a TON message
   slug: top-group-send-and-track-message
+  url: https://artifacts.apis.io/top-group/skills/top-group-send-and-track-message.md
 - name: Monitor TON accounts with webhooks
   slug: top-group-webhook-monitoring
+  url: https://artifacts.apis.io/top-group/skills/top-group-webhook-monitoring.md
 slug: top-group
 tags:
 - Company

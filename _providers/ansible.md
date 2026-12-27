@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -77,61 +79,184 @@ apis:
   baseurl_source: declared
   description: OAuth2 token management.
   name: Ansible Auth API
+  phrasing_intents:
+  - id: listTokens
+    intent: List my personal access tokens
+    question: Which personal access tokens have I created?
+  - id: createToken
+    intent: Create a personal access token
+    question: How do I generate a personal access token for the API?
+  phrasing_ops: 2
   slug: ansible-auth-api
 - baseURL: https://your-controller-host/api/v2/
   baseurl_source: declared
   description: The Credentials API from Ansible — 1 operation(s) for credentials.
   name: Ansible Credentials API
+  phrasing_intents:
+  - id: listCredentials
+    intent: List credentials
+    question: Which credentials are stored in Automation Controller?
+  - id: createCredential
+    intent: Create a credential
+    question: How do I add a new credential for an inventory?
+  phrasing_ops: 2
   slug: ansible-credentials-api
 - baseURL: https://your-controller-host/api/v2/
   baseurl_source: declared
   description: The Hosts API from Ansible — 1 operation(s) for hosts.
   name: Ansible Hosts API
+  phrasing_intents:
+  - id: listHosts
+    intent: List hosts in an inventory
+    question: Which hosts are in my inventory?
+  - id: createHost
+    intent: Add a host to an inventory
+    question: How do I add a new host to an inventory?
+  phrasing_ops: 2
   slug: ansible-hosts-api
 - baseURL: https://your-controller-host/api/v2/
   baseurl_source: declared
   description: The Inventories API from Ansible — 2 operation(s) for inventories.
   name: Ansible Inventories API
+  phrasing_intents:
+  - id: listInventories
+    intent: List inventories
+    question: Which inventories exist in my Automation Controller?
+  - id: createInventory
+    intent: Create an inventory
+    question: How do I create a new inventory for my hosts?
+  - id: getInventory
+    intent: Retrieve an inventory
+    question: What variables and groups are in one inventory?
+  - id: deleteInventory
+    intent: Delete an inventory
+    question: How do I delete an inventory I no longer use?
+  phrasing_ops: 4
   slug: ansible-inventories-api
 - baseURL: https://your-controller-host/api/v2/
   baseurl_source: declared
   description: The Job Templates API from Ansible — 3 operation(s) for job templates.
   name: Ansible Job Templates API
+  phrasing_intents:
+  - id: listJobTemplates
+    intent: List job templates
+    question: Which job templates are available in Automation Controller?
+  - id: createJobTemplate
+    intent: Create a job template
+    question: How do I create a job template that runs a playbook on an inventory?
+  - id: getJobTemplate
+    intent: Get a job template
+    question: What playbook and inventory does a given job template use?
+  - id: launchJobTemplate
+    intent: Launch a job template
+    question: How do I run a job template against a specific inventory?
+  phrasing_ops: 4
   slug: ansible-job-templates-api
 - baseURL: https://your-controller-host/api/v2/
   baseurl_source: declared
   description: The Jobs API from Ansible — 4 operation(s) for jobs.
   name: Ansible Jobs API
+  phrasing_intents:
+  - id: listJobs
+    intent: List jobs
+    question: Which jobs have run on my Automation Controller instance?
+  - id: getJob
+    intent: Get a job
+    question: What is the status of a specific job?
+  - id: cancelJob
+    intent: Cancel a job
+    question: How do I stop a job that is still running?
+  - id: getJobStdout
+    intent: Get a job's output
+    question: Where do I read the output of a job?
+  phrasing_ops: 4
   slug: ansible-jobs-api
 - baseURL: https://your-controller-host/api/v2/
   baseurl_source: declared
   description: The Organizations API from Ansible — 2 operation(s) for organizations.
   name: Ansible Organizations API
+  phrasing_intents:
+  - id: listOrganizations
+    intent: List organizations
+    question: Which organizations exist in my Automation Controller?
+  - id: createOrganization
+    intent: Create an organization
+    question: How do I create a new organization for teams to work in?
+  - id: getOrganization
+    intent: Get an organization
+    question: What are the details of one organization?
+  - id: patchOrganization
+    intent: Rename or resize an organization
+    question: How do I rename an organization?
+  - id: deleteOrganization
+    intent: Delete an organization
+    question: How do I delete an organization?
+  phrasing_ops: 5
   slug: ansible-organizations-api
 - baseURL: https://your-controller-host/api/v2/
   baseurl_source: declared
   description: The Projects API from Ansible — 3 operation(s) for projects.
   name: Ansible Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List SCM projects
+    question: Which SCM projects are configured in Automation Controller?
+  - id: createProject
+    intent: Create an SCM project
+    question: How do I add a new source control project?
+  - id: getProject
+    intent: Get an SCM project
+    question: What branch and SCM type does a project use?
+  - id: updateProject
+    intent: Update an SCM project
+    question: How do I refresh a project's SCM content?
+  phrasing_ops: 4
   slug: ansible-projects-api
 - baseURL: https://your-controller-host/api/v2/
   baseurl_source: declared
   description: The Schedules API from Ansible — 1 operation(s) for schedules.
   name: Ansible Schedules API
+  phrasing_intents:
+  - id: listSchedules
+    intent: List schedules
+    question: Which schedules are configured in Automation Controller?
+  phrasing_ops: 1
   slug: ansible-schedules-api
 - baseURL: https://your-controller-host/api/v2/
   baseurl_source: declared
   description: The Users API from Ansible — 1 operation(s) for users.
   name: Ansible Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users
+    question: Who are the users in my Automation Controller instance?
+  - id: createUser
+    intent: Create a user
+    question: How do I add a new user to Automation Controller?
+  phrasing_ops: 2
   slug: ansible-users-api
 - baseURL: https://your-controller-host/api/v2/
   baseurl_source: declared
   description: The Workflow Job Templates API from Ansible — 2 operation(s) for workflow job templates.
   name: Ansible Workflow Job Templates API
+  phrasing_intents:
+  - id: listWorkflowJobTemplates
+    intent: List workflow job templates
+    question: Which workflow job templates are available in my Automation Controller?
+  - id: launchWorkflowJobTemplate
+    intent: Launch a workflow job template
+    question: How do I run a workflow job template?
+  phrasing_ops: 2
   slug: ansible-workflow-job-templates-api
 - baseURL: https://your-controller-host/api/v2/
   baseurl_source: declared
   description: The Workflow Jobs API from Ansible — 1 operation(s) for workflow jobs.
   name: Ansible Workflow Jobs API
+  phrasing_intents:
+  - id: listWorkflowJobs
+    intent: List workflow jobs
+    question: Which workflow jobs have run on my automation controller?
+  phrasing_ops: 1
   slug: ansible-workflow-jobs-api
 artifact_total: 71
 collections:
@@ -501,13 +626,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 49.75
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 59.0
     catalog_earned_first_party: 8.0
     catalog_gap: 56.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 34.0
     contract_governance: 24.2
@@ -515,7 +640,7 @@ score:
     developer_ergonomics: 67.9
     discoverability: 65.0
     operational_transparency: 35.7
-  previous_composite: 49.8
+  previous_composite: 49.7
   provenance:
     agentic_access: derived
     contracts:
@@ -529,8 +654,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

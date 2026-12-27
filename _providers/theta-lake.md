@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://developer.thetalake.ai/api/v1
@@ -259,8 +261,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -284,10 +286,13 @@ skill_count: 3
 skills:
 - name: Ingest AI interactions into Theta Lake
   slug: theta-lake-ingest-ai-interactions
+  url: https://artifacts.apis.io/theta-lake/skills/theta-lake-ingest-ai-interactions.md
 - name: Place a legal hold and open a legal matter in Theta Lake
   slug: theta-lake-legal-hold
+  url: https://artifacts.apis.io/theta-lake/skills/theta-lake-legal-hold.md
 - name: Search and export Theta Lake records
   slug: theta-lake-search-and-export
+  url: https://artifacts.apis.io/theta-lake/skills/theta-lake-search-and-export.md
 slug: theta-lake
 tags:
 - Communications Governance

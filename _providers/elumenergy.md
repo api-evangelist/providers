@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,20 +48,49 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
-api_count: 0
-artifact_total: 1
+  scored_at: '2026-12-26'
+api_count: 1
+apis:
+- description: Developer portal for Elum Energy providing access to orders, support tickets, eCare and Elum Academy.
+  name: Elum Energy API
+  slug: elum-energy-api
+artifact_total: 2
 common:
-- group: other
-  href: https://artifacts.apis.io/elumenergy/hosts/elumenergy-hosts.yml
-  title: ''
-  type: Hosts
-  url: hosts/elumenergy-hosts.yml
 - group: other
   href: https://artifacts.apis.io/elumenergy/vendors/elumenergy-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/elumenergy-vendors.yml
+- group: agent
+  href: https://artifacts.apis.io/elumenergy/llms/elumenergy-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/elumenergy-llms.txt
+- group: operate
+  title: ''
+  type: Support
+  url: https://elum-energy.com/help-center/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://elum-energy.com/privacy-policy/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://portal.elum-energy.com/
+- group: company
+  title: ''
+  type: Blog
+  url: https://elum-energy.com/blog/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/elum-energy
+- group: other
+  href: https://artifacts.apis.io/elumenergy/hosts/elumenergy-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/elumenergy-hosts.yml
 - group: auth
   href: https://artifacts.apis.io/elumenergy/security/elumenergy-domain-security.yml
   title: ''
@@ -68,64 +99,77 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/elumenergy
+  url: https://elum-energy.com/
+coverage:
+  checked: '2026-12-22'
+  detail: 'Checked 2026-12-22: Elum Energy''s developer portal (portal.elum-energy.com) redirects every visitor to a member login, so its API documentation is visible only to signed-in customers. The company site elum-energy.com answers 200. Replaces a pre-flight derivation that read an EquityZen listing as the company''s front door.'
+  evidence:
+  - status: 302
+    url: https://portal.elum-energy.com/
+  - status: 200
+    url: https://elum-energy.com/
+  reason: auth-required
+  state: gated
 created: '2026-12-01'
-description: 'Elumenergy is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Elum Energy provides supervision and control solutions for solar power installations, offering hardware and cloud platforms that enable monitoring, remote control, and performance analysis. Its products target EPCs, IPPs, commercial‑and‑industrial operators, microgrid developers, and utility‑scale solar projects worldwide.
+image: https://elum-energy.com/wp-content/uploads/2023/10/solar-controllers-and-casing-by-elum-energy.png
 layout: provider
 modified: '2026-12-01'
 name: Elumenergy
 nav: Providers
 network: true
-overview: Elumenergy is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: 'Elumenergy is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Solar, Monitoring, Control, EPC, and IPP.
+
+
+  Elumenergy''s developer surface includes support, engineering blog, and 8 more developer resources.'
 random_paper: 5
 score:
   band: minimal
-  composite: 0.7
+  composite: 11.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.93
+      contribution: -0.94
       facet: regulatory
-      mean: 15.1
-      score: 2.2
+      mean: 13.2
+      score: 6.9
       weight: 0.15
-    base: 2.68
+    base: 12.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.75
+    uncapped: 11.07
   coverage:
-    artifact_dirs: 4
-    catalog_earned: 15.0
+    artifact_dirs: 8
+    catalog_earned: 32.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 10.4
   facets:
-    access_clarity: 0.0
+    access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 26.8
-    operational_transparency: 0.0
+    developer_ergonomics: 16.3
+    discoverability: 64.3
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 0.4
-  provenance: null
+  previous_composite: 0.7
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 2.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    matched_via: tags
+    regime: Energy & Utilities
+    regime_id: energy_utilities
+    score: 6.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -134,9 +178,16 @@ security:
 - kind: domain-security
   name: Elumenergy Domain Security
   slug: elumenergy-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: elumenergy
 tags:
-- Company
-website: https://equityzen.com/company/elumenergy
+- Solar
+- Monitoring
+- Control
+- EPC
+- IPP
+- Microgrids
+- Utility Scale
+- Renewable Integration
+website: https://elum-energy.com/
 ---

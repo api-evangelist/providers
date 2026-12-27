@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -62,41 +64,114 @@ apis:
   baseurl_source: declared
   description: The BlocksApi API from Pigment — 1 operation(s) for blocksapi.
   name: Pigment BlocksApi API
+  phrasing_intents:
+  - id: getApiV1Blocks
+    intent: List external blocks
+    question: What external blocks are available for my application?
+  phrasing_ops: 1
   slug: pigment-blocksapi-api
 - baseURL: https://pigment.app/api
   baseurl_source: declared
   description: The Export API from Pigment — 4 operation(s) for export.
   name: Pigment Export API
+  phrasing_intents:
+  - id: getApiExportViewByViewId
+    intent: Export a saved view as CSV
+    question: How do I download the data of a saved view as a CSV file?
+  - id: postApiExportListByListId
+    intent: Export a list as CSV
+    question: How do I export a list of records to a CSV file?
+  - id: postApiExportMetricByMetricId
+    intent: Export a metric as CSV
+    question: How do I export a metric's data to a CSV file?
+  - id: postApiExportTableByTableId
+    intent: Export a table as CSV
+    question: How do I export a table's data to a CSV file?
+  phrasing_ops: 4
   slug: pigment-export-api
 - baseURL: https://pigment.app/api
   baseurl_source: declared
   description: The ExportV1 API from Pigment — 4 operation(s) for exportv1.
   name: Pigment ExportV1 API
+  phrasing_intents:
+  - id: getApiV1ExportViewByViewId
+    intent: Export a saved view as CSV
+    question: How do I download the data of a saved view as a CSV file?
+  - id: postApiV1ExportListByListId
+    intent: Export a list as CSV
+    question: How do I export a list's data to a CSV file?
+  - id: postApiV1ExportMetricByMetricId
+    intent: Export a metric as CSV
+    question: How do I export a metric's data to a CSV file?
+  - id: postApiV1ExportTableByTableId
+    intent: Export a table as CSV
+    question: How do I export a table's data to a CSV file?
+  phrasing_ops: 4
   slug: pigment-exportv1-api
 - baseURL: https://pigment.app/api
   baseurl_source: declared
   description: The ImportConfigurationApi API from Pigment — 1 operation(s) for importconfigurationapi.
   name: Pigment ImportConfigurationApi API
+  phrasing_intents:
+  - id: getApiV1ImportConfigurations
+    intent: Get import configurations for a block
+    question: What import configurations are set up for a block?
+  phrasing_ops: 1
   slug: pigment-importconfigurationapi-api
 - baseURL: https://pigment.app/api
   baseurl_source: declared
   description: The ImportV1 API from Pigment — 4 operation(s) for importv1.
   name: Pigment ImportV1 API
+  phrasing_intents:
+  - id: getApiV1ImportByImportIdStatus
+    intent: Check a data import's status
+    question: Has my CSV import finished?
+  - id: postApiV1ImportPushCsv
+    intent: Import a CSV file
+    question: How do I load a CSV into Pigment?
+  - id: postApiV1ImportPushLooker
+    intent: Import a Look
+    question: Can I import a Look from Looker?
+  - id: postApiV1ImportTrigger
+    intent: Trigger an automated import
+    question: How do I kick off an integration-based import?
+  phrasing_ops: 4
   slug: pigment-importv1-api
 - baseURL: https://pigment.app/api
   baseurl_source: declared
   description: The ViewApi API from Pigment — 1 operation(s) for viewapi.
   name: Pigment ViewApi API
+  phrasing_intents:
+  - id: getApiV1Views
+    intent: Get view metadata for a block
+    question: What views are defined on a block?
+  phrasing_ops: 1
   slug: pigment-viewapi-api
 - baseURL: https://pigment.app/api
   baseurl_source: declared
   description: The Application API API from Pigment — 1 operation(s) for application api.
   name: Pigment Application API
+  phrasing_intents:
+  - id: getApiV1Applications
+    intent: List external applications
+    question: Which external applications are registered?
+  phrasing_ops: 1
   slug: pigment-application-api-api
 - baseURL: https://pigment.app/api
   baseurl_source: declared
   description: The Import API API from Pigment — 3 operation(s) for import api.
   name: Pigment Import API
+  phrasing_intents:
+  - id: getApiImportByImportIdStatus
+    intent: Check a CSV import's status
+    question: Has my CSV import finished?
+  - id: postApiImportPushCsv
+    intent: Import a CSV file
+    question: How do I import a CSV file into Pigment?
+  - id: postApiImportPushLooker
+    intent: Import a Look
+    question: How do I import a Look into Pigment?
+  phrasing_ops: 3
   slug: pigment-import-api-api
 artifact_total: 34
 collections:
@@ -360,7 +435,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
@@ -368,7 +443,7 @@ score:
     developer_ergonomics: 65.1
     discoverability: 68.3
     operational_transparency: 33.3
-  previous_composite: 54.2
+  previous_composite: 54.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -385,8 +460,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -413,24 +488,34 @@ skill_count: 10
 skills:
 - name: analyzing-pigment-data
   slug: pigment-analyzing-pigment-data
+  url: https://artifacts.apis.io/pigment/skills/pigment-analyzing-pigment-data.md
 - name: designing-boards
   slug: pigment-designing-boards
+  url: https://artifacts.apis.io/pigment/skills/pigment-designing-boards.md
 - name: designing-views
   slug: pigment-designing-views
+  url: https://artifacts.apis.io/pigment/skills/pigment-designing-views.md
 - name: formatting-and-highlighting
   slug: pigment-formatting-and-highlighting
+  url: https://artifacts.apis.io/pigment/skills/pigment-formatting-and-highlighting.md
 - name: integrating-external-data
   slug: pigment-integrating-external-data
+  url: https://artifacts.apis.io/pigment/skills/pigment-integrating-external-data.md
 - name: modeling-pigment-applications
   slug: pigment-modeling-pigment-applications
+  url: https://artifacts.apis.io/pigment/skills/pigment-modeling-pigment-applications.md
 - name: optimizing-pigment-performance
   slug: pigment-optimizing-pigment-performance
+  url: https://artifacts.apis.io/pigment/skills/pigment-optimizing-pigment-performance.md
 - name: planning-cycles-pigment-applications
   slug: pigment-planning-cycles-pigment-applications
+  url: https://artifacts.apis.io/pigment/skills/pigment-planning-cycles-pigment-applications.md
 - name: securing-pigment-applications
   slug: pigment-securing-pigment-applications
+  url: https://artifacts.apis.io/pigment/skills/pigment-securing-pigment-applications.md
 - name: solving-specific-use-cases
   slug: pigment-solving-specific-use-cases
+  url: https://artifacts.apis.io/pigment/skills/pigment-solving-specific-use-cases.md
 slug: pigment
 tags:
 - Company

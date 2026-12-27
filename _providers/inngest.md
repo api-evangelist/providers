@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 58.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -984,8 +986,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1012,14 +1014,19 @@ skill_count: 5
 skills:
 - name: inngest-cancel-run
   slug: inngest-cancel-run
+  url: https://artifacts.apis.io/inngest/skills/inngest-cancel-run.md
 - name: inngest-create-exec-destroy-sandbox
   slug: inngest-create-exec-destroy-sandbox
+  url: https://artifacts.apis.io/inngest/skills/inngest-create-exec-destroy-sandbox.md
 - name: inngest-invoke-function
   slug: inngest-invoke-function
+  url: https://artifacts.apis.io/inngest/skills/inngest-invoke-function.md
 - name: inngest-sync-app
   slug: inngest-sync-app
+  url: https://artifacts.apis.io/inngest/skills/inngest-sync-app.md
 - name: inngest-webhooks-create-and-list
   slug: inngest-webhooks-create-and-list
+  url: https://artifacts.apis.io/inngest/skills/inngest-webhooks-create-and-list.md
 slug: inngest
 tags:
 - AI Agents

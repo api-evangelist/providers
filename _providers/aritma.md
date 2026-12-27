@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 9
 apis:
 - description: Banking API version 4 providing account, transaction, and payment operations.
@@ -61,36 +63,86 @@ apis:
   baseurl_source: declared
   description: The Accounts API from Aritma — 1 operation(s) for accounts.
   name: Aritma Accounts API
+  phrasing_intents:
+  - id: get_accounts
+    intent: List onboarded accounts
+    question: Which accounts have been onboarded for open banking?
+  phrasing_ops: 1
   slug: aritma-accounts-api
 - baseURL: https://bankservice.zdata.no
   baseurl_source: declared
   description: The Aritma API API from Aritma — 1 operation(s) for aritma api.
   name: Aritma Aritma API
+  phrasing_intents:
+  - id: get_api
+    intent: Get the API root
+    question: What does the Aritma API root return?
+  phrasing_ops: 1
   slug: aritma-aritma-api-api
 - baseURL: https://bankservice.zdata.no
   baseurl_source: declared
   description: The Banks API from Aritma — 2 operation(s) for banks.
   name: Aritma Banks API
+  phrasing_intents:
+  - id: get_banks
+    intent: Find a bank by country or channel
+    question: Which bank has a given SWIFT code?
+  - id: get_banks_bankid
+    intent: Get a bank's details
+    question: What are the details of a specific bank?
+  phrasing_ops: 2
   slug: aritma-banks-api
 - baseURL: https://bankservice.zdata.no
   baseurl_source: declared
   description: The Bulk Payments API from Aritma — 1 operation(s) for bulk payments.
   name: Aritma Bulk Payments API
+  phrasing_intents:
+  - id: post_api_bulk_payments_credit_transfer
+    intent: Pay a batch of recipients in one request
+    question: How do I pay several suppliers in a single bulk payment?
+  phrasing_ops: 1
   slug: aritma-bulk-payments-api
 - baseURL: https://bankservice.zdata.no
   baseurl_source: declared
   description: The Companies API from Aritma — 1 operation(s) for companies.
   name: Aritma Companies API
+  phrasing_intents:
+  - id: put_api_v3_companies_companyid_subscriptions_subscriptionname
+    intent: Set a company webhook subscription
+    question: How do I receive events as webhooks for a company?
+  phrasing_ops: 1
   slug: aritma-companies-api
 - baseURL: https://bankservice.zdata.no
   baseurl_source: declared
   description: The Consents API from Aritma — 5 operation(s) for consents.
   name: Aritma Consents API
+  phrasing_intents:
+  - id: post_api_consents
+    intent: Create a consent record
+    question: How do I create a new consent record through the API?
+  - id: post_consents
+    intent: Submit a consent request
+    question: How do I submit a user's consent to the platform?
+  - id: get_consents_consentid
+    intent: Check a consent's status
+    question: Has a user's consent been granted yet?
+  - id: delete_consents_id
+    intent: Revoke a consent
+    question: How do I revoke a user's consent?
+  - id: put_consents_id_refresh
+    intent: Refresh a consent to get a new SCA link
+    question: How do I get a new SCA link for a consent?
+  phrasing_ops: 5
   slug: aritma-consents-api
 - baseURL: https://bankservice.zdata.no
   baseurl_source: declared
   description: The Events API from Aritma — 1 operation(s) for events.
   name: Aritma Events API
+  phrasing_intents:
+  - id: get_api_v3_events_deadletters
+    intent: List dead-letter webhooks
+    question: Which webhook deliveries failed and are sitting in the dead-letter queue?
+  phrasing_ops: 1
   slug: aritma-events-api
 - baseURL: https://bankservice.zdata.no
   baseurl_source: declared
@@ -334,13 +386,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 46.32
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 72.0
     catalog_earned_first_party: 12.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 19.7
@@ -348,7 +400,7 @@ score:
     developer_ergonomics: 62.1
     discoverability: 80.4
     operational_transparency: 38.1
-  previous_composite: 46.0
+  previous_composite: 46.3
   provenance:
     conformance: derived
     contracts:
@@ -364,8 +416,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 20.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

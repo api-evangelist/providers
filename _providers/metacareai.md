@@ -1,10 +1,13 @@
 ---
 access_model:
   confidence: low
-  label: Unknown
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Open access
+  onboarding: open
   pricing: unknown
-  public: false
+  public: true
   source:
   - security
   trial: false
@@ -37,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Metacare.ai provides AI healthcare communication tools but no public machine‑readable API was found.
@@ -54,16 +59,28 @@ apis:
   slug: metacare-ai-api
 artifact_total: 2
 common:
+- group: agent
+  href: https://artifacts.apis.io/metacareai/llms/metacareai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/metacareai-llms.txt
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://metacare.ai/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://metacare.ai/help
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://metacare.ai/privacy
 - group: other
   href: https://artifacts.apis.io/metacareai/hosts/metacareai-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/metacareai-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/metacareai/vendors/metacareai-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/metacareai-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/metacareai/security/metacareai-domain-security.yml
   title: ''
@@ -72,51 +89,56 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/metacareai
+  url: https://metacare.ai
 coverage:
   checked: '2026-12-16'
   detail: Metacare.ai docs page returns a JavaScript shell with no machine‑readable spec.
   evidence:
   - status: 200
     url: https://metacare.ai/docs
-  reason: js-rendered-docs
+  reason: no-machine-readable-spec
   state: unreadable
 created: '2026-12-15'
-description: 'Metacareai is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Metacare.ai is an AI‑powered healthcare communication platform that offers free tools for patients to keep medical records, track health metrics and medicines, and locate doctors or specialists. Users can store data locally on their device, with optional AI‑assisted queries that are processed via the provider’s online services. The service is free, requires no account, and emphasizes privacy by keeping personal health data on the user’s device.
+image: https://metacare.ai/metacare.png
 layout: provider
 modified: '2026-12-15'
 name: Metacareai
 nav: Providers
 network: true
-overview: Metacareai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: 'Metacareai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+
+
+  Metacareai''s developer surface includes support and 6 more developer resources.'
 random_paper: 36
 score:
   band: minimal
-  composite: 1.7
+  composite: 9.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.85
+      contribution: -0.83
       facet: regulatory
       mean: 15.1
-      score: 2.8
+      score: 9.6
       weight: 0.15
-    base: 3.57
+    base: 9.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 1.73
+    uncapped: 9.06
   coverage:
-    artifact_dirs: 5
-    catalog_earned: 20.0
+    artifact_dirs: 8
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 95.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 7.4
   facets:
-    access_clarity: 0.0
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 35.7
+    developer_ergonomics: 4.7
+    discoverability: 55.4
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -124,17 +146,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  provenance: null
+  previous_composite: 1.7
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 2.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 9.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -147,5 +170,5 @@ security:
 slug: metacareai
 tags:
 - Company
-website: https://equityzen.com/company/metacareai
+website: https://metacare.ai
 ---

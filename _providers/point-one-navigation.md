@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: Standards-based NTRIP interface to the Point One Polaris RTK corrections network. Clients connect over NTRIP 1.0 or 2.0 to a regional caster, authenticate with Basic auth using a unique per-connection
@@ -304,8 +306,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -325,10 +327,13 @@ skill_count: 3
 skills:
 - name: Connect a device to the Point One Polaris RTK network
   slug: point-one-navigation-connect-device-to-rtk
+  url: https://artifacts.apis.io/point-one-navigation/skills/point-one-navigation-connect-device-to-rtk.md
 - name: Manage a Point One device fleet over the GraphQL API
   slug: point-one-navigation-manage-device-fleet
+  url: https://artifacts.apis.io/point-one-navigation/skills/point-one-navigation-manage-device-fleet.md
 - name: Monitor Point One devices and reference stations in real time
   slug: point-one-navigation-monitor-network-and-devices
+  url: https://artifacts.apis.io/point-one-navigation/skills/point-one-navigation-monitor-network-and-devices.md
 slug: point-one-navigation
 tags:
 - Location

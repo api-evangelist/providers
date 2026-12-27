@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 55.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -114,7 +116,7 @@ apis:
     question: Which locales are available in a Contentful environment?
   phrasing_ops: 10
   slug: contentful-spaces-api
-artifact_total: 28
+artifact_total: 34
 collections:
 - collection_type: open
   name: Contentful Content Delivery Spaces API
@@ -341,7 +343,7 @@ score:
     catalog_gap: 74.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 40.4
     contract_governance: 13.6
@@ -349,7 +351,7 @@ score:
     developer_ergonomics: 38.8
     discoverability: 56.7
     operational_transparency: 42.9
-  previous_composite: 44.7
+  previous_composite: 44.8
   provenance:
     agentic_access: derived
     contracts:
@@ -364,8 +366,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -389,16 +391,28 @@ security:
   name: Contentful Trust Center
   slug: contentful-trust-center
   summary_line: SOC 2, ISO 27001
-skill_count: 5
+skill_count: 11
 skills:
+- name: contentful-help
+  slug: contentful-help-2
+- name: contentful-help
+  slug: contentful-help-3
 - name: contentful-help
   slug: contentful-help
 - name: game-jam
   slug: game-jam
 - name: get-to-know-you
+  slug: get-to-know-you-2
+- name: get-to-know-you
+  slug: get-to-know-you-3
+- name: get-to-know-you
   slug: get-to-know-you
 - name: primitives-showcase
   slug: primitives-showcase
+- name: ts-patterns
+  slug: ts-patterns-2
+- name: ts-patterns
+  slug: ts-patterns-3
 - name: ts-patterns
   slug: ts-patterns
 slug: contentful

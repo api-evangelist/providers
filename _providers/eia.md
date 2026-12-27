@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 0
@@ -65,86 +67,444 @@ apis:
   baseurl_source: declared
   description: Access to Annual Energy Outlook Data
   name: EIA AEO API
+  phrasing_intents:
+  - id: getV2AeoByRoute1
+    intent: Get an AEO route
+    question: What data does a particular AEO route contain?
+  - id: getV2AeoByRoute1Facet
+    intent: List facets of an AEO route
+    question: What facets are available under an AEO route?
+  - id: getV2AeoByRoute1FacetByFacetId
+    intent: Get one facet of an AEO route
+    question: Can I fetch a single facet under an AEO route?
+  - id: getV2AeoByRoute1Data
+    intent: Query AEO data for a route
+    question: Can I query AEO data for a route by frequency and date range?
+  - id: postV2AeoByRoute1Data
+    intent: Post a query for AEO data
+    question: Can I post a facet and frequency to get AEO data for a route?
+  - id: getV2Aeo
+    intent: List AEO routes
+    question: Which AEO routes are available?
+  phrasing_ops: 6
   slug: eia-aeo-api
 - baseURL: https://api.eia.gov/v2
   baseurl_source: declared
   description: Access to Coal Data
   name: EIA COAL API
+  phrasing_intents:
+  - id: getV2CoalAggregateProductionFacetByFacetId
+    intent: Get a coal aggregate production facet
+    question: Can I see the coal aggregate production data for a specific facet?
+  - id: getV2CoalConsumptionAndQualityFacetByFacetId
+    intent: Get a coal consumption and quality facet
+    question: Can I see coal consumption and quality data for one facet?
+  - id: getV2CoalExportsImportsQuantityPriceFacetByFacetId
+    intent: Get a coal exports, imports, quantity and price facet
+    question: Can I see coal exports and imports data for a single facet?
+  - id: getV2CoalMarketSalesPriceFacetByFacetId
+    intent: Get a coal market sales price facet
+    question: Can I see coal market sales prices for one facet?
+  - id: getV2CoalMineProductionFacetByFacetId
+    intent: Get a coal mine production facet
+    question: Can I see coal mine production data for a single facet?
+  - id: getV2CoalPriceByRankFacetByFacetId
+    intent: Get a coal price by rank facet
+    question: Can I see coal prices broken down by rank for one facet?
+  - id: getV2CoalReservesCapacityFacetByFacetId
+    intent: Get a coal reserves and capacity facet
+    question: Can I see coal reserves and capacity data for one facet?
+  - id: getV2CoalShipmentsByMineByPlantFacetByFacetId
+    intent: Get coal shipments by mine and plant facet
+    question: Can I see coal shipments broken down by mine and plant for one facet?
+  phrasing_ops: 67
   slug: eia-coal-api
 - baseURL: https://api.eia.gov/v2
   baseurl_source: declared
   description: Access to Crude Oil Imports Data
   name: EIA CRUD IMPORTS API
+  phrasing_intents:
+  - id: getV2CrudeOilImportsFacetByFacetId
+    intent: Get a crude oil imports facet
+    question: What does a specific crude oil imports facet contain?
+  - id: getV2CrudeOilImports
+    intent: List crude oil imports
+    question: Which crude oil imports data is available?
+  - id: getV2CrudeOilImportsFacet
+    intent: Get the crude oil imports facet
+    question: What facets are available for crude oil imports?
+  - id: getV2CrudeOilImportsData
+    intent: Query crude oil imports data
+    question: How much crude oil did the US import each month?
+  - id: postV2CrudeOilImportsData
+    intent: Query crude oil imports data with a POST body
+    question: Can I send a crude oil imports query in a POST body?
+  phrasing_ops: 5
   slug: eia-crud-imports-api
 - baseURL: https://api.eia.gov/v2
   baseurl_source: declared
   description: Access to Densified Biomass Data
   name: EIA DBF API
+  phrasing_intents:
+  - id: getV2DensifiedBiomassCapacityByRegionFacetByFacetId
+    intent: Get densified biomass capacity by region for a facet
+    question: How much densified biomass capacity does a particular region facet have?
+  - id: getV2DensifiedBiomassCharacteristicsByRegionFacetByFacetId
+    intent: Get densified biomass characteristics by region for a facet
+    question: What are the characteristics of densified biomass for a region facet?
+  - id: getV2DensifiedBiomassExportSalesAndPriceFacetByFacetId
+    intent: Get densified biomass export sales and price for a facet
+    question: How much are densified biomass exports selling for in a region facet?
+  - id: getV2DensifiedBiomassFeedstocksAndCostFacetByFacetId
+    intent: Get densified biomass feedstocks and cost for a facet
+    question: What feedstocks and costs go into densified biomass for a region facet?
+  - id: getV2DensifiedBiomassInventoriesByRegionFacetByFacetId
+    intent: Get densified biomass inventories by region for a facet
+    question: What inventories of densified biomass are held in a region facet?
+  - id: getV2DensifiedBiomassProductionByRegionFacetByFacetId
+    intent: Get densified biomass production by region for a facet
+    question: How much densified biomass is produced in a region facet?
+  - id: getV2DensifiedBiomassSalesAndPriceByRegionFacetByFacetId
+    intent: Get densified biomass sales and price by region for a facet
+    question: What are densified biomass sales and prices in a region facet?
+  - id: getV2DensifiedBiomassWoodPelletPlantsFacetByFacetId
+    intent: Get wood pellet plants for a densified biomass facet
+    question: Which wood pellet plants are in a region facet?
+  phrasing_ops: 41
   slug: eia-dbf-api
 - baseURL: https://api.eia.gov/v2
   baseurl_source: declared
   description: Access to Electricity Data
   name: EIA ELEC API
+  phrasing_intents:
+  - id: getV2ElectricityFacilityFuelFacetByFacetId
+    intent: Get a facility fuel facet
+    question: What does a facility fuel facet contain?
+  - id: getV2ElectricityElectricPowerOperationalDataFacetByFacetId
+    intent: Get an electric power operational data facet
+    question: What does an electric power operational data facet contain?
+  - id: getV2ElectricityOperatingGeneratorCapacityFacetByFacetId
+    intent: Get an operating generator capacity facet
+    question: What does an operating generator capacity facet contain?
+  - id: getV2ElectricityRetailSalesFacetByFacetId
+    intent: Get a retail sales facet
+    question: What does a retail sales facet contain?
+  - id: getV2Electricity
+    intent: List electricity data sets
+    question: What electricity data sets does the API offer?
+  - id: getV2ElectricityFacilityFuel
+    intent: Get fuel data by electricity facility
+    question: What fuel types does each electricity generating facility use?
+  - id: getV2ElectricityFacilityFuelFacet
+    intent: List facility fuel facets
+    question: What facility fuel facets are available?
+  - id: getV2ElectricityFacilityFuelData
+    intent: Query facility fuel data
+    question: How much fuel do facilities use by fuel type?
+  phrasing_ops: 21
   slug: eia-elec-api
 - baseURL: https://api.eia.gov/v2
   baseurl_source: declared
   description: Access to CO2 Emissions Data
   name: EIA EMISS API
+  phrasing_intents:
+  - id: getV2Co2EmissionsCo2EmissionsAggregatesFacetByFacetId
+    intent: Get CO2 emissions aggregates for a facet
+    question: How much CO2 did a single facility emit in a given year?
+  - id: getV2Co2EmissionsCo2EmissionsAndCarbonCoefficientsFacetByFacetId
+    intent: Get CO2 emissions and carbon coefficients for a facet
+    question: What carbon coefficient applies to one facility's emissions?
+  - id: getV2Co2EmissionsCo2EmissionsAggregates
+    intent: List CO2 emissions aggregates
+    question: What are the CO2 emissions aggregates for all facilities?
+  - id: getV2Co2EmissionsCo2EmissionsAggregatesFacet
+    intent: List facets for CO2 emissions aggregates
+    question: Which facets can I group CO2 emissions aggregates by?
+  - id: getV2Co2EmissionsCo2EmissionsAggregatesData
+    intent: Get CO2 emissions aggregates
+    question: What is the total CO2 emissions aggregated over a date range?
+  - id: postV2Co2EmissionsCo2EmissionsAggregatesData
+    intent: Query CO2 emissions aggregates with a POST body
+    question: Can I send a POST body to get CO2 emissions aggregates for a facility?
+  - id: getV2Co2EmissionsCo2EmissionsAndCarbonCoefficients
+    intent: List CO2 emissions and carbon coefficients
+    question: What are the CO2 emissions and carbon coefficients for all facilities?
+  - id: getV2Co2EmissionsCo2EmissionsAndCarbonCoefficientsFacet
+    intent: List facets for CO2 emissions and coefficients
+    question: Which facets can I group CO2 emissions and coefficients by?
+  phrasing_ops: 11
   slug: eia-emiss-api
 - baseURL: https://api.eia.gov/v2
   baseurl_source: declared
   description: Access to International Energy Outlook Data
   name: EIA IEO API
+  phrasing_intents:
+  - id: EIA\API\Controllers\Dataset\AeoIeo\IeoController::__construct
+    intent: List IEO data routes
+    question: Which IEO data routes are available for energy outlooks?
+  - id: EIA\API\Controllers\Dataset\AeoIeo\IeoController::route_facet
+    intent: List facets for an IEO route
+    question: What facets can I use to filter IEO data?
+  - id: EIA\API\Controllers\Dataset\AeoIeo\IeoController::route_facetId
+    intent: Get one facet for an IEO route
+    question: What does a specific IEO facet contain?
+  - id: EIA\API\Controllers\Dataset\AeoIeo\IeoController::get_data
+    intent: Query IEO data with GET
+    question: Can I query IEO data with query parameters?
+  - id: EIA\API\Controllers\Dataset\AeoIeo\IeoController::post_data
+    intent: Query IEO data with a POST body
+    question: Can I send IEO query filters in a POST body?
+  - id: EIA\API\Controllers\Dataset\AeoIeo\IeoController::ieo
+    intent: Get the IEO database
+    question: Is there an IEO database with investment estimates by year?
+  phrasing_ops: 6
   slug: eia-ieo-api
 - baseURL: https://api.eia.gov/v2
   baseurl_source: declared
   description: Access to International Data
   name: EIA INTL API
+  phrasing_intents:
+  - id: getV2InternationalFacetByFacetId
+    intent: Get one international data facet
+    question: What does a specific international data facet contain?
+  - id: getV2International
+    intent: List international data facets
+    question: Which facets are available for international data?
+  - id: getV2InternationalFacet
+    intent: Get the international data facet set
+    question: What is the complete set of international data facets?
+  - id: getV2InternationalData
+    intent: Get international energy data
+    question: How much international energy data is available for a frequency and date range?
+  - id: postV2InternationalData
+    intent: Query international data with a POST body
+    question: Can I send an international data query in a POST body?
+  phrasing_ops: 5
   slug: eia-intl-api
 - baseURL: https://api.eia.gov/v2
   baseurl_source: declared
   description: Access to Natural Gas Data
   name: EIA NG API
+  phrasing_intents:
+  - id: getV2NaturalGasByRoute1ByRoute2
+    intent: Get natural gas data for two route levels
+    question: Can I pull natural gas data for a specific pair of route levels?
+  - id: getV2NaturalGasByRoute1
+    intent: Get natural gas data by route
+    question: Can I get natural gas prices by route?
+  - id: getV2NaturalGasByRoute1ByRoute2FacetByFacetId
+    intent: Get a facet of natural gas data
+    question: Can I get one specific facet of natural gas data for two route levels?
+  - id: getV2NaturalGasByRoute1ByRoute2Facet
+    intent: List facets of natural gas data
+    question: Which facets exist for natural gas data at two route levels?
+  - id: getV2NaturalGasByRoute1ByRoute2Data
+    intent: Get natural gas data for two route levels
+    question: Can I get natural gas data for two route levels with query filters?
+  - id: postV2NaturalGasByRoute1ByRoute2Data
+    intent: Post a natural gas data request for two route levels
+    question: Can I send a POST request to get natural gas data for two route levels?
+  - id: getV2NaturalGas
+    intent: List natural gas data routes
+    question: What route paths exist for natural gas data?
+  phrasing_ops: 7
   slug: eia-ng-api
 - baseURL: https://api.eia.gov/v2
   baseurl_source: declared
   description: Access to Petroleum Data from the U.S. Energy Information Administration - crude oil and petroleum product supply, refinery inputs, capacity and operations, field production of crude oil, stocks, impo
   name: EIA PET API
+  phrasing_intents:
+  - id: getV2PetroleumByRoute1ByRoute2
+    intent: Get petroleum data for two sub-routes
+    question: Can I pull petroleum data for a specific pair of sub-routes?
+  - id: getV2PetroleumByRoute1
+    intent: Get petroleum data for one sub-route
+    question: Can I get petroleum data for a single sub-route?
+  - id: getV2PetroleumByRoute1ByRoute2FacetByFacetId
+    intent: Get a petroleum facet for two sub-routes
+    question: Can I get one specific facet of petroleum data for two sub-routes?
+  - id: getV2PetroleumByRoute1ByRoute2Facet
+    intent: List petroleum facets for two sub-routes
+    question: Which facets are available for petroleum data under two sub-routes?
+  - id: getV2PetroleumByRoute1ByRoute2Data
+    intent: Get petroleum flow data along a route
+    question: How much petroleum comes through a pipeline route each week?
+  - id: postV2PetroleumByRoute1ByRoute2Data
+    intent: Post a petroleum data request for two sub-routes
+    question: Can I send a JSON body to request petroleum data for two sub-routes?
+  - id: getV2Petroleum
+    intent: List petroleum data routes
+    question: What petroleum data routes are available?
+  phrasing_ops: 7
   slug: eia-pet-api
 - baseURL: https://api.eia.gov/v2
   baseurl_source: declared
   description: Access to Nuclear Outages Data
   name: EIA NUC STATUS API
+  phrasing_intents:
+  - id: getV2NuclearOutagesFacilityNuclearOutagesFacetByFacetId
+    intent: Get a facility nuclear outages facet
+    question: What does a single facility nuclear outages facet contain?
+  - id: getV2NuclearOutagesGeneratorNuclearOutagesFacetByFacetId
+    intent: Get a generator nuclear outages facet
+    question: What does a single generator nuclear outages facet contain?
+  - id: getV2NuclearOutagesUsNuclearOutagesFacetByFacetId
+    intent: Get a US nuclear outages facet
+    question: What does a single US nuclear outages facet contain?
+  - id: getV2NuclearOutagesFacilityNuclearOutages
+    intent: List facility nuclear outages
+    question: Which US nuclear plants have been out of service?
+  - id: getV2NuclearOutagesFacilityNuclearOutagesFacet
+    intent: List facility nuclear outages facets
+    question: What facet values can I group facility nuclear outages by?
+  - id: getV2NuclearOutagesFacilityNuclearOutagesData
+    intent: Query facility nuclear outages data
+    question: How many US nuclear plants went offline in 2023?
+  - id: postV2NuclearOutagesFacilityNuclearOutagesData
+    intent: Get nuclear reactor unit outage data
+    question: What is the outage history for each nuclear reactor unit?
+  - id: getV2NuclearOutagesGeneratorNuclearOutages
+    intent: List generator nuclear outages
+    question: Which nuclear generators have been offline?
+  phrasing_ops: 16
   slug: eia-nuc-status-api
 - baseURL: https://api.eia.gov/v2
   baseurl_source: declared
   description: Available EIA API Datasets
   name: EIA Root API
+  phrasing_intents:
+  - id: getV2
+    intent: Get the EIA APIv2 root
+    question: What does the EIA APIv2 root endpoint return?
+  phrasing_ops: 1
   slug: eia-root-api
 - baseURL: https://api.eia.gov/v2
   baseurl_source: declared
   description: Access to Daily Electricity Data
   name: EIA RTO API
+  phrasing_intents:
+  - id: getV2ElectricityRtoDailyInterchangeDataFacetByFacetId
+    intent: Get daily interchange data for one facet
+    question: Can I get daily interchange data for a single RTO interchange facet?
+  - id: getV2ElectricityRtoDailyFuelTypeDataFacetByFacetId
+    intent: Get daily fuel type data for one facet
+    question: Can I get daily fuel type data for a single RTO fuel type facet?
+  - id: getV2ElectricityRtoDailyRegionSubBaDataFacetByFacetId
+    intent: Get daily region sub-ba data for one facet
+    question: Can I get daily region sub-ba data for a single RTO sub-ba facet?
+  - id: getV2ElectricityRtoDailyRegionDataFacetByFacetId
+    intent: Get daily region data for one facet
+    question: Can I get daily region data for a single RTO region facet?
+  - id: getV2ElectricityRtoInterchangeDataFacetByFacetId
+    intent: Get interchange data for one facet
+    question: Can I get interchange data for a single RTO interchange facet?
+  - id: getV2ElectricityRtoFuelTypeDataFacetByFacetId
+    intent: Get fuel type data for one facet
+    question: Can I get fuel type data for a single RTO fuel type facet?
+  - id: getV2ElectricityRtoRegionSubBaDataFacetByFacetId
+    intent: Get region sub-ba data for one facet
+    question: Can I get region sub-ba data for a single RTO sub-ba facet?
+  - id: getV2ElectricityRtoRegionDataFacetByFacetId
+    intent: Get region data for one facet
+    question: Can I get region data for a single RTO region facet?
+  phrasing_ops: 41
   slug: eia-rto-api
 - baseURL: https://api.eia.gov/v2
   baseurl_source: declared
   description: Access to State Energy Data Systems (SEDS) Data
   name: EIA SEDS API
+  phrasing_intents:
+  - id: getV2Seds
+    intent: List SEDS data sets
+    question: Which data sets does SEDS offer?
+  - id: getV2SedsFacet
+    intent: List SEDS facets
+    question: What facets does SEDS support?
+  - id: getV2SedsFacetByFacetId
+    intent: Get one SEDS facet
+    question: What does a specific SEDS facet contain?
+  - id: getV2SedsData
+    intent: Query SEDS data
+    question: How do I get SEDS data for a frequency and date range?
+  - id: postV2SedsData
+    intent: Submit a SEDS data query
+    question: Can I send a SEDS data request in a JSON body?
+  phrasing_ops: 5
   slug: eia-seds-api
 - baseURL: https://api.eia.gov/v2
   baseurl_source: declared
   description: Access to State Electricity Profiles
   name: EIA SEP API
+  phrasing_intents:
+  - id: getV2ElectricityStateElectricityProfilesCapabilityFacetByFacetId
+    intent: Get one state electricity profile capability facet
+    question: What does a single state electricity profile capability facet contain?
+  - id: getV2ElectricityStateElectricityProfilesEmissionsByStateByFuelFacetByFacetId
+    intent: Get one state-by-fuel emissions facet
+    question: What does a single state-by-fuel emissions facet contain?
+  - id: getV2ElectricityStateElectricityProfilesEnergyEfficiencyFacetByFacetId
+    intent: Get one energy efficiency facet
+    question: What does a single energy efficiency facet contain?
+  - id: getV2ElectricityStateElectricityProfilesMetersFacetByFacetId
+    intent: Get one meters facet
+    question: What does a single meters facet contain?
+  - id: getV2ElectricityStateElectricityProfilesNetMeteringFacetByFacetId
+    intent: Get one net metering facet
+    question: What does a single net metering facet contain?
+  - id: getV2ElectricityStateElectricityProfilesSourceDispositionFacetByFacetId
+    intent: Get one source disposition facet
+    question: What does a single source disposition facet contain?
+  - id: getV2ElectricityStateElectricityProfilesSummaryFacetByFacetId
+    intent: Get one summary facet
+    question: What does a single summary facet contain?
+  - id: getV2ElectricityStateElectricityProfilesCapability
+    intent: List state electricity profile capability facets
+    question: Which facets are available for state electricity profile capability?
+  phrasing_ops: 36
   slug: eia-sep-api
 - baseURL: https://api.eia.gov/v2
   baseurl_source: declared
   description: Access to Short Term Energy Outlook Data
   name: EIA STEO API
+  phrasing_intents:
+  - id: getV2Steo
+    intent: Get the STEO dataset
+    question: What does the STEO dataset contain?
+  - id: getV2SteoFacet
+    intent: List STEO facets
+    question: What facets are available in STEO?
+  - id: getV2SteoFacetByFacetId
+    intent: Get one STEO facet
+    question: What does a specific STEO facet contain?
+  - id: getV2SteoData
+    intent: Query STEO data
+    question: Can I query STEO data by frequency and date range?
+  - id: postV2SteoData
+    intent: Post a STEO data query
+    question: Can I send a STEO data query in a POST body?
+  phrasing_ops: 5
   slug: eia-steo-api
 - baseURL: https://api.eia.gov/v2
   baseurl_source: declared
   description: Access to Total Energy Data
   name: EIA TOTAL API
+  phrasing_intents:
+  - id: getV2TotalEnergyFacetByFacetId
+    intent: Get a total energy facet
+    question: How do I look up one total energy facet by its ID?
+  - id: getV2TotalEnergy
+    intent: List total energy facets
+    question: Which total energy facets are available?
+  - id: getV2TotalEnergyFacet
+    intent: Get total energy facet metadata
+    question: What metadata is available for total energy facets?
+  - id: getV2TotalEnergyData
+    intent: Query total energy data
+    question: How do I get total energy data for a frequency and date range?
+  - id: postV2TotalEnergyData
+    intent: Submit a total energy data query
+    question: Can I send a total energy query in a POST body?
+  phrasing_ops: 5
   slug: eia-total-api
 artifact_total: 29
 collections:
@@ -495,7 +855,7 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
@@ -510,7 +870,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 57.4
+  previous_composite: 57.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -527,8 +887,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 27.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -551,10 +911,13 @@ skill_count: 3
 skills:
 - name: Bulk-download EIA datasets without an API key
   slug: eia-bulk-download
+  url: https://artifacts.apis.io/eia/skills/eia-bulk-download.md
 - name: discover-and-query-an-eia-dataset
   slug: eia-discover-and-query-a-dataset
+  url: https://artifacts.apis.io/eia/skills/eia-discover-and-query-a-dataset.md
 - name: pull-hourly-grid-operating-data-from-eia
   slug: eia-hourly-grid-operating-data
+  url: https://artifacts.apis.io/eia/skills/eia-hourly-grid-operating-data.md
 slug: eia
 tags:
 - Energy

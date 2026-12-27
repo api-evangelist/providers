@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 57.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 106
   human_in_the_loop: 0
@@ -1530,14 +1532,14 @@ scopes:
   summary_line: 19 scopes · authorizationCode
 score:
   band: strong
-  composite: 63.3
+  composite: 63.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.78
+      contribution: 4.95
       facet: regulatory
       mean: 15.1
-      score: 47.0
+      score: 48.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1547,7 +1549,7 @@ score:
       weight: 0.1
     base: 59.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.28
+    uncapped: 63.44
   coverage:
     artifact_dirs: 52
     catalog_earned: 72.0
@@ -1555,7 +1557,7 @@ score:
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.5
+  delta: 0.1
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
@@ -1563,7 +1565,7 @@ score:
     developer_ergonomics: 58.7
     discoverability: 83.3
     operational_transparency: 42.9
-  previous_composite: 56.8
+  previous_composite: 63.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1579,10 +1581,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 47.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+    score: 48.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -1604,14 +1606,19 @@ skill_count: 5
 skills:
 - name: zoom-account-create-and-get
   slug: zoom-account-create-and-get
+  url: https://artifacts.apis.io/zoom/skills/zoom-account-create-and-get.md
 - name: zoom-create-and-manage-meeting
   slug: zoom-create-and-manage-meeting
+  url: https://artifacts.apis.io/zoom/skills/zoom-create-and-manage-meeting.md
 - name: zoom-manage-meeting-registrants
   slug: zoom-manage-meeting-registrants
+  url: https://artifacts.apis.io/zoom/skills/zoom-manage-meeting-registrants.md
 - name: zoom-user-create-and-retrieve
   slug: zoom-user-create-and-retrieve
+  url: https://artifacts.apis.io/zoom/skills/zoom-user-create-and-retrieve.md
 - name: zoom-webinar-create-and-retrieve
   slug: zoom-webinar-create-and-retrieve
+  url: https://artifacts.apis.io/zoom/skills/zoom-webinar-create-and-retrieve.md
 slug: zoom
 tags:
 - Video

@@ -12,7 +12,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -25,7 +24,7 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
@@ -35,29 +34,55 @@ agent_readiness:
     model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: na
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.7
-  scored_at: '2026-12-20'
+  score: 32.5
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://api.birdsift.com
   baseurl_source: declared
-  conformant_ops: 0
-  description: BirdSift API provides lead generation and search endpoints.
-  name: BirdSift API
-  slug: birdsift-api
-artifact_total: 4
+  description: OAuth 2.0 discovery metadata
+  name: BirdSift Auth API
+  slug: birdsift-com-auth-api
+- baseURL: https://api.birdsift.com
+  baseurl_source: declared
+  description: Workspace credit balance
+  name: BirdSift Credits API
+  slug: birdsift-com-credits-api
+- baseURL: https://api.birdsift.com
+  baseurl_source: declared
+  description: Public reference material
+  name: BirdSift Docs API
+  slug: birdsift-com-docs-api
+- baseURL: https://api.birdsift.com
+  baseurl_source: declared
+  description: Saved workspace leads
+  name: BirdSift Leads API
+  slug: birdsift-com-leads-api
+- baseURL: https://api.birdsift.com
+  baseurl_source: declared
+  description: Model Context Protocol server
+  name: BirdSift MCP API
+  slug: birdsift-com-mcp-api
+- baseURL: https://api.birdsift.com
+  baseurl_source: declared
+  description: Bounded lead discovery
+  name: BirdSift Searches API
+  slug: birdsift-com-searches-api
+artifact_total: 9
 common:
 - group: other
   href: https://artifacts.apis.io/birdsift-com/capabilities/birdsift-com-capability-edges.yml
@@ -171,7 +196,7 @@ modified: '2026-11-02'
 name: BirdSift
 nav: Providers
 network: true
-overview: 'BirdSift publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API. Tagged areas include Lead Generation, Web Design, Software-as-a-Service, and Marketing.
+overview: 'BirdSift publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Auth API, Credits API, Docs API, and 3 more. Tagged areas include Lead Generation, Web Design, Software-as-a-Service, and Marketing.
 
 
   BirdSift''s developer surface includes documentation, pricing, and 17 more developer resources.'
@@ -182,7 +207,7 @@ plans:
 random_paper: 19
 score:
   band: thin
-  composite: 32.8
+  composite: 28.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -197,9 +222,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.31
+    base: 30.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.77
+    uncapped: 28.52
   coverage:
     artifact_dirs: 18
     catalog_earned: 40.0
@@ -207,15 +232,15 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: -4.3
   facets:
     access_clarity: 53.2
     contract_governance: 0.0
-    contract_quality: 52.7
+    contract_quality: 35.7
     developer_ergonomics: 20.3
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 32.5
+  previous_composite: 32.8
   provenance:
     contracts:
       callable: 100.0
@@ -230,8 +255,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 9.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -245,6 +270,7 @@ skill_count: 1
 skills:
 - name: lead-search
   slug: birdsift-com-lead-search
+  url: https://artifacts.apis.io/birdsift-com/skills/birdsift-com-lead-search.md
 slug: birdsift-com
 tags:
 - Lead Generation

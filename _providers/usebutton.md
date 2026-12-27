@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 5
 apis:
 - description: Brands report new orders, order updates (including partial returns), and cancellations to Button server-to-server, passing the Button Attribution Token (btn_ref) captured by the Merchant Library; docu
@@ -448,8 +450,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -476,10 +478,13 @@ skill_count: 3
 skills:
 - name: Reconcile commissions with the Billing API
   slug: usebutton-billing-reconciliation
+  url: https://artifacts.apis.io/usebutton/skills/usebutton-billing-reconciliation.md
 - name: Create attributed creator shortlinks
   slug: usebutton-creator-shortlinks
+  url: https://artifacts.apis.io/usebutton/skills/usebutton-creator-shortlinks.md
 - name: Fetch offers and generate an attributed link
   slug: usebutton-offers-to-link
+  url: https://artifacts.apis.io/usebutton/skills/usebutton-offers-to-link.md
 slug: usebutton
 tags:
 - Commerce

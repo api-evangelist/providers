@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 11
 apis:
 - description: RealPage's integration marketplace and partner API surface offering standardised APIs across RealPage products for ATS-like data exchange, property data, residents, leases, and financials. Access is p
@@ -250,18 +252,18 @@ rate_limits:
   slug: realpage-rate-limits
 score:
   band: emerging
-  composite: 21.1
+  composite: 21.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.68
+      contribution: 1.77
       facet: regulatory
       mean: 15.1
-      score: 26.3
+      score: 26.9
       weight: 0.15
     base: 19.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.08
+    uncapped: 21.17
   coverage:
     artifact_dirs: 19
     catalog_earned: 39.0
@@ -277,7 +279,7 @@ score:
     developer_ergonomics: 16.3
     discoverability: 64.3
     operational_transparency: 19.0
-  previous_composite: 21.0
+  previous_composite: 21.1
   provenance:
     mcp: unknown
   regulatory:
@@ -285,9 +287,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 26.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

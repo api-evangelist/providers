@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 49.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: Referral coupon API published as a public Postman collection. Checks and burns coupons for a referrer or a newly referred prospect, authenticated by a SHA-256 hash of the coupon code concatenated with
@@ -668,7 +670,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.3
+  delta: 0.0
   facets:
     access_clarity: 44.7
     contract_governance: 31.8
@@ -684,7 +686,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 62.2
+  previous_composite: 58.9
   provenance:
     conformance: first-party
     contracts:
@@ -700,8 +702,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 21.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -720,12 +722,16 @@ skill_count: 4
 skills:
 - name: splio-enroll-loyalty-member
   slug: splio-enroll-loyalty-member
+  url: https://artifacts.apis.io/splio/skills/splio-enroll-loyalty-member.md
 - name: splio-manage-consent-and-suppression
   slug: splio-manage-consent-and-suppression
+  url: https://artifacts.apis.io/splio/skills/splio-manage-consent-and-suppression.md
 - name: splio-send-transactional-email
   slug: splio-send-transactional-email
+  url: https://artifacts.apis.io/splio/skills/splio-send-transactional-email.md
 - name: splio-sync-ecommerce-data
   slug: splio-sync-ecommerce-data
+  url: https://artifacts.apis.io/splio/skills/splio-sync-ecommerce-data.md
 slug: splio
 tags:
 - Marketing Automation

@@ -16,7 +16,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -36,20 +36,22 @@ agent_readiness:
     model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: distinct
+    operation_distinctiveness: false
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-12-20'
+  score: 28.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 86
   human_in_the_loop: 0
@@ -57,7 +59,7 @@ agentic_access:
   operation_count: 157
   slug: dixa-agentic-access
   summary_line: 157 operations · 86 acting
-api_count: 1
+api_count: 3
 apis:
 - baseURL: https://dev.dixa.io/v1
   baseurl_source: declared
@@ -523,7 +525,27 @@ apis:
     question: Where can I see the delivery logs for one event type on a webhook subscription?
   phrasing_ops: 7
   slug: dixa-webhooks-api
-artifact_total: 64
+- baseURL: https://dev.dixa.io
+  baseurl_source: declared
+  description: The AI Agents API from Dixa, for ai agents.
+  name: Dixa AI Agents API
+  slug: dixa-ai-agents-api
+- baseURL: https://dev.dixa.io
+  baseurl_source: declared
+  description: The Commerce Events API from Dixa, for commerce events.
+  name: Dixa Commerce Events API
+  slug: dixa-commerce-events-api
+- baseURL: https://dev.dixa.io
+  baseurl_source: declared
+  description: Get the metrics and records behind analytics in Dixa. Find a metric or record and the filters it accepts with List metrics or List records, and look up the ids to filter on with List filter values. Th
+  name: Dixa Intelligence API
+  slug: dixa-intelligence-api
+- baseURL: https://dev.dixa.io
+  baseurl_source: declared
+  description: The WhatsApp Templates API from Dixa, for whatsapp templates.
+  name: Dixa WhatsApp Templates API
+  slug: dixa-whatsapp-templates-api
+artifact_total: 155
 collections:
 - collection_type: open
   name: Dixa Agents API
@@ -586,6 +608,118 @@ collections:
   name: Dixa Agents Webhooks API
   slug: open-dixa-webhooks-api
 common:
+- group: design
+  href: https://artifacts.apis.io/dixa/rules/dixa-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/dixa-rules.yml
+- group: design
+  href: https://artifacts.apis.io/dixa/rules/dixa-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/dixa-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/dixa/json-ld/dixa-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/dixa-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/dixa/vocabulary/dixa-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/dixa-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/dixa/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/dixa/data-model/dixa-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/dixa-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/dixa/changelog/dixa-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/dixa-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/dixa/errors/dixa-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/dixa-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/dixa/conformance/dixa-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/dixa-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/dixa/overlays/dixa-agents-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/dixa-agents-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/dixa/llms/dixa-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/dixa-llms.txt
+- group: other
+  href: https://artifacts.apis.io/dixa/hosts/dixa-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/dixa-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/dixa/integrations/dixa-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/dixa-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/dixa/vendors/dixa-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/dixa-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/dixa/packages/dixa-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/dixa-packages.yml
+- group: build
+  href: https://artifacts.apis.io/dixa/packages/dixa-packages.yml
+  title: ''
+  type: Packages
+  url: packages/dixa-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.dixa.com/legal/tos
+- group: operate
+  title: ''
+  type: Support
+  url: https://dixa.com/support
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.dixa.com/legal/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.dixa.com/newsroom
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.dixa.com/signin/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.dixa.io/docs/dixamcp/dixa-mcp
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.dixa.io/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.dixa.io/llms.txt
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -593,7 +727,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/dixa/capabilities/dixa-capability-edges.yml
   title: Dixa Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/dixa-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/dixa/agentic-access/dixa-agentic-access.yml
@@ -701,6 +835,252 @@ json_schemas:
 - name: Conversation
   property_count: 0
   slug: conversation
+- name: AgentsToTeamInput
+  property_count: 1
+  slug: dixa-agents-to-team-input
+- name: AnonymizeEntityInput
+  property_count: 4
+  slug: dixa-anonymize-entity-input
+- name: AnonymizeEntityOutput
+  property_count: 1
+  slug: dixa-anonymize-entity-output
+- name: BulkCreateInternalNoteInput
+  property_count: 1
+  slug: dixa-bulk-create-internal-note-input
+- name: BulkCreateNoteOutput
+  property_count: 1
+  slug: dixa-bulk-create-note-output
+- name: BulkPatchAgentInput
+  property_count: 9
+  slug: dixa-bulk-patch-agent-input
+- name: BulkQueueEndpointInput
+  property_count: 1
+  slug: dixa-bulk-queue-endpoint-input
+- name: BulkQueueEndpointOutput
+  property_count: 1
+  slug: dixa-bulk-queue-endpoint-output
+- name: BulkTagConversationInput
+  property_count: 1
+  slug: dixa-bulk-tag-conversation-input
+- name: BulkUpdateAgentInput
+  property_count: 9
+  slug: dixa-bulk-update-agent-input
+- name: ClaimConversationInput
+  property_count: 2
+  slug: dixa-claim-conversation-input
+- name: ConversationTagsOutput
+  property_count: 1
+  slug: dixa-conversation-tags-output
+- name: CreateAgentInput
+  property_count: 9
+  slug: dixa-create-agent-input
+- name: CreateEndUserInput
+  property_count: 10
+  slug: dixa-create-end-user-input
+- name: CreateInternalNoteInput
+  property_count: 3
+  slug: dixa-create-internal-note-input
+- name: CreateKnowledgeArticleInput
+  property_count: 4
+  slug: dixa-create-knowledge-article-input
+- name: CreateMessageInput
+  property_count: 0
+  slug: dixa-create-message-input
+- name: CreateMessageOutput
+  property_count: 1
+  slug: dixa-create-message-output
+- name: CreateNoteOutput
+  property_count: 1
+  slug: dixa-create-note-output
+- name: CreateQueueInput
+  property_count: 1
+  slug: dixa-create-queue-input
+- name: CreateRatingOfferInput
+  property_count: 4
+  slug: dixa-create-rating-offer-input
+- name: CreateRatingOfferOutput
+  property_count: 1
+  slug: dixa-create-rating-offer-output
+- name: CreateRatingResultInput
+  property_count: 4
+  slug: dixa-create-rating-result-input
+- name: CreateRatingResultOutput
+  property_count: 1
+  slug: dixa-create-rating-result-output
+- name: CreateTagInput
+  property_count: 2
+  slug: dixa-create-tag-input
+- name: CreateTagOutput
+  property_count: 1
+  slug: dixa-create-tag-output
+- name: CreateTeamOutput
+  property_count: 1
+  slug: dixa-create-team-output
+- name: CreateWebhookSubscriptionInput
+  property_count: 7
+  slug: dixa-create-webhook-subscription-input
+- name: CreateWebhookSubscriptionOutput
+  property_count: 1
+  slug: dixa-create-webhook-subscription-output
+- name: DeleteAgentsFromTeamInput
+  property_count: 1
+  slug: dixa-delete-agents-from-team-input
+- name: FollowupConversationInput
+  property_count: 2
+  slug: dixa-followup-conversation-input
+- name: GenericConversationImport
+  property_count: 10
+  slug: dixa-generic-conversation-import
+- name: GetBusinessHoursScheduleDefinitionOutput
+  property_count: 1
+  slug: dixa-get-business-hours-schedule-definition-output
+- name: GetBusinessOpenStatusOutput
+  property_count: 1
+  slug: dixa-get-business-open-status-output
+- name: GetContactPointByIdOutput
+  property_count: 1
+  slug: dixa-get-contact-point-by-id-output
+- name: GetCustomAttributesDefinitionsOutput
+  property_count: 1
+  slug: dixa-get-custom-attributes-definitions-output
+- name: GetFilterValuesOutput
+  property_count: 2
+  slug: dixa-get-filter-values-output
+- name: GetMetricDataInput
+  property_count: 0
+  slug: dixa-get-metric-data-input
+- name: GetMetricRecordsDataInput
+  property_count: 0
+  slug: dixa-get-metric-records-data-input
+- name: GetMetricRecordsDataOutput
+  property_count: 2
+  slug: dixa-get-metric-records-data-output
+- name: GetMetricRecordsOutput
+  property_count: 2
+  slug: dixa-get-metric-records-output
+- name: GetMetricsOutput
+  property_count: 2
+  slug: dixa-get-metrics-output
+- name: GetOrganizationOutput
+  property_count: 1
+  slug: dixa-get-organization-output
+- name: GetQueuedConversationPositionOutput
+  property_count: 1
+  slug: dixa-get-queued-conversation-position-output
+- name: GetTagOutput
+  property_count: 1
+  slug: dixa-get-tag-output
+- name: GetUpcomingBusinessHoursScheduleOutput
+  property_count: 1
+  slug: dixa-get-upcoming-business-hours-schedule-output
+- name: GetWebhookEventDeliveryLogsOutput
+  property_count: 1
+  slug: dixa-get-webhook-event-delivery-logs-output
+- name: GetWebhookLastDeliveryStatusOutput
+  property_count: 1
+  slug: dixa-get-webhook-last-delivery-status-output
+- name: ListBusinessHoursSchedulesOutput
+  property_count: 1
+  slug: dixa-list-business-hours-schedules-output
+- name: ListContactPointsOutput
+  property_count: 1
+  slug: dixa-list-contact-points-output
+- name: ListConversationRatingsOutput
+  property_count: 1
+  slug: dixa-list-conversation-ratings-output
+- name: ListCustomAttributesDefinitionsOutput
+  property_count: 1
+  slug: dixa-list-custom-attributes-definitions-output
+- name: ListEndUserConversationsOutput
+  property_count: 2
+  slug: dixa-list-end-user-conversations-output
+- name: ListEndUsersOutput
+  property_count: 2
+  slug: dixa-list-end-users-output
+- name: ListInternalNotesOutput
+  property_count: 1
+  slug: dixa-list-internal-notes-output
+- name: ListMessagesOutput
+  property_count: 1
+  slug: dixa-list-messages-output
+- name: ListPresenceOutput
+  property_count: 2
+  slug: dixa-list-presence-output
+- name: ListTagsOutput
+  property_count: 1
+  slug: dixa-list-tags-output
+- name: ListTeamMembersOutput
+  property_count: 1
+  slug: dixa-list-team-members-output
+- name: ListTeamsOutput
+  property_count: 1
+  slug: dixa-list-teams-output
+- name: ListTemplatesOutput
+  property_count: 2
+  slug: dixa-list-templates-output
+- name: ListWebhookSubscriptionsEndpointOutput
+  property_count: 1
+  slug: dixa-list-webhook-subscriptions-endpoint-output
+- name: Map_UUID_Option_AttributeValue
+  property_count: 0
+  slug: dixa-map-uuid-option-attribute-value
+- name: PatchAgentInput
+  property_count: 8
+  slug: dixa-patch-agent-input
+- name: PatchConversationCustomAttributesOutput
+  property_count: 1
+  slug: dixa-patch-conversation-custom-attributes-output
+- name: PatchEndUserCustomAttributesOutput
+  property_count: 1
+  slug: dixa-patch-end-user-custom-attributes-output
+- name: PatchEndUserInput
+  property_count: 10
+  slug: dixa-patch-end-user-input
+- name: PatchWebhookSubscriptionInput
+  property_count: 7
+  slug: dixa-patch-webhook-subscription-input
+- name: QueueAvailabilityOutput
+  property_count: 1
+  slug: dixa-queue-availability-output
+- name: QueueMembersOutput
+  property_count: 1
+  slug: dixa-queue-members-output
+- name: SearchConversationsWithFiltersOutput
+  property_count: 2
+  slug: dixa-search-conversations-with-filters-output
+- name: SearchOutput
+  property_count: 2
+  slug: dixa-search-output
+- name: SearchParametersInput
+  property_count: 2
+  slug: dixa-search-parameters-input
+- name: TransferConversationInput
+  property_count: 2
+  slug: dixa-transfer-conversation-input
+- name: UpdateAgentInput
+  property_count: 8
+  slug: dixa-update-agent-input
+- name: UpdateEndUserInput
+  property_count: 10
+  slug: dixa-update-end-user-input
+- name: UpdateKnowledgeArticleInput
+  property_count: 3
+  slug: dixa-update-knowledge-article-input
+- name: UpdateTranslationsInput
+  property_count: 1
+  slug: dixa-update-translations-input
+- name: UpdateTranslationsOutput
+  property_count: 2
+  slug: dixa-update-translations-output
+- name: UploadAttachmentsInput
+  property_count: 1
+  slug: dixa-upload-attachments-input
+- name: UploadAttachmentsOutput
+  property_count: 2
+  slug: dixa-upload-attachments-output
+- name: UserPresence
+  property_count: 6
+  slug: dixa-user-presence
 - name: EndUser
   property_count: 13
   slug: enduser
@@ -729,13 +1109,13 @@ modified: '2026-06-13'
 name: Dixa
 nav: Providers
 network: true
-overview: 'Dixa publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Agents API, Analytics API, Anonymization API, and 17 more. Tagged areas include Customer Service, Conversational AI, Omnichannel, Customer Experience, and Help Desk.
+overview: 'Dixa publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Agents API, Analytics API, Anonymization API, and 21 more. Tagged areas include Customer Service, Conversational AI, Omnichannel, Customer Experience, and Help Desk.
 
 
-  The Dixa catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Dixa catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Dixa''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, and 12 more developer resources.'
+  Dixa''s developer surface includes changelog, support, getting-started guide, API reference, authentication, documentation, engineering blog, and 34 more developer resources.'
 plans:
 - name: Dixa Plans Pricing
   plan_count: 4
@@ -760,16 +1140,28 @@ rules:
     info: 2
     warn: 3
   slug: dixa-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 96
+  extends:
+  - spectral:oas
+  name: Dixa API Rules
+  rule_count: 55
+  severity_counts:
+    error: 38
+    hint: 0
+    info: 5
+    warn: 12
+  slug: dixa-rules
 score:
-  band: developing
-  composite: 42.3
+  band: strong
+  composite: 62.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.82
+      contribution: 0.29
       facet: regulatory
       mean: 17.9
-      score: 12.4
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -777,41 +1169,48 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.82
+    base: 63.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.29
+    uncapped: 62.59
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 75.3
+    artifact_dirs: 37
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 39.8
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 20.3
   facets:
-    access_clarity: 40.4
-    contract_governance: 9.8
-    contract_quality: 64.7
-    developer_ergonomics: 24.4
-    discoverability: 73.2
+    access_clarity: 68.1
+    contract_governance: 35.6
+    contract_quality: 71.0
+    developer_ergonomics: 65.7
+    discoverability: 80.4
     operational_transparency: 47.6
-  previous_composite: 44.8
+  previous_composite: 42.3
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 20
+      total: 24
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 12.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -825,6 +1224,20 @@ security:
   name: Dixa Domain Security
   slug: dixa-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: dixa-add-list-anonymize-message
+  slug: dixa-add-list-anonymize-message
+  url: https://artifacts.apis.io/dixa/skills/dixa-add-list-anonymize-message.md
+- name: dixa-create-agent
+  slug: dixa-create-agent
+  url: https://artifacts.apis.io/dixa/skills/dixa-create-agent.md
+- name: dixa-create-and-retrieve-end-user
+  slug: dixa-create-and-retrieve-end-user
+  url: https://artifacts.apis.io/dixa/skills/dixa-create-and-retrieve-end-user.md
+- name: dixa-create-conversation-add-message-close
+  slug: dixa-create-conversation-add-message-close
+  url: https://artifacts.apis.io/dixa/skills/dixa-create-conversation-add-message-close.md
 slug: dixa
 tags:
 - Customer Service

@@ -224,6 +224,7 @@ skill_count: 1
 skills:
 - name: dataset-tools
   slug: answeringservicequotes-com-dataset-skill
+  url: https://artifacts.apis.io/answeringservicequotes-com/skills/answeringservicequotes-com-dataset-skill.md
 slug: answeringservicequotes-com
 tags:
 - Pricing

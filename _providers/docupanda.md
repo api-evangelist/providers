@@ -1,17 +1,23 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
+  - plans
   - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: platform
@@ -25,11 +31,11 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_registry_listing: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
@@ -38,16 +44,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-12-20'
+  score: 39.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 46
   human_in_the_loop: 0
@@ -55,7 +63,7 @@ agentic_access:
   operation_count: 90
   slug: docupanda-agentic-access
   summary_line: 90 operations · 46 acting
-api_count: 2
+api_count: 3
 apis:
 - description: Submit, retrieve, list, search, split, merge, bulk-download, and delete documents. DocuPipe parses files into searchable PDFs and structured page-level text, tables, and bounding boxes. Supports handw
   name: DocuPipe Documents API
@@ -350,12 +358,64 @@ apis:
     question: What workflows have I created?
   phrasing_ops: 5
   slug: docupanda-workflow-api
-artifact_total: 94
+- baseURL: https://app.docupipe.ai
+  baseurl_source: declared
+  description: The Health API from DocuPipe, for health.
+  name: DocuPipe Health API
+  slug: docupanda-health-api
+artifact_total: 101
+asyncapis:
+- description: ''
+  name: Docupanda Webhooks
+  slug: docupanda-webhooks
 common:
+- group: operate
+  href: https://artifacts.apis.io/docupanda/rate-limits/docupanda-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/docupanda-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/docupanda/plans/docupanda-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/docupanda-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/docupanda/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/docupanda/asyncapi/docupanda-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/docupanda-webhooks.yml
+- group: operate
+  href: https://artifacts.apis.io/docupanda/changelog/docupanda-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/docupanda-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/docupanda/overlays/docupanda-account-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/docupanda-account-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/docupanda/mcp/docupanda-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/docupanda-mcp.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.docupipe.ai/legal/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.docupipe.ai/legal/privacy-policy
 - group: other
   href: https://artifacts.apis.io/docupanda/capabilities/docupanda-capability-edges.yml
   title: DocuPipe Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/docupanda-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/docupanda/agentic-access/docupanda-agentic-access.yml
@@ -405,17 +465,17 @@ common:
 - group: other
   href: https://artifacts.apis.io/docupanda/hosts/docupanda-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/docupanda-hosts.yml
 - group: build
   href: https://artifacts.apis.io/docupanda/integrations/docupanda-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/docupanda-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/docupanda/vendors/docupanda-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/docupanda-vendors.yml
 - group: operate
   title: ''
@@ -690,41 +750,53 @@ jsonld:
   property_count: 204
   slug: docupanda-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at docs.docupipe.ai requiring an API key.
+  name: DocuPipe MCP Server
+  slug: docupanda-mcp-yml
 modified: '2026-10-06'
 name: DocuPipe
 nav: Providers
 network: true
-overview: 'DocuPipe publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Analysis API, Account API, Classification API, and 16 more. Tagged areas include Artificial Intelligence, Document Extraction, Document Intelligence, Intelligent Document Processing, and OCR.
+overview: 'DocuPipe publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Analysis API, Account API, Classification API, and 17 more. Tagged areas include Artificial Intelligence, Document Extraction, Document Intelligence, Intelligent Document Processing, and OCR.
 
 
-  The DocuPipe catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The DocuPipe catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  DocuPipe''s developer surface includes support, changelog, authentication, developer portal, documentation, API reference, getting-started guide, and 33 more developer resources.'
+  DocuPipe''s developer surface includes changelog, support, authentication, developer portal, documentation, API reference, getting-started guide, and 42 more developer resources.'
+plans:
+- name: DocuPipe Plans Pricing
+  plan_count: 4
+  slug: docupanda-plans-pricing
 random_paper: 23
+rate_limits:
+- limit_count: 2
+  name: DocuPipe Rate Limits
+  slug: docupanda-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 57
+  effective_rule_count: 96
   extends:
   - spectral:oas
   name: DocuPipe API Rules
-  rule_count: 16
+  rule_count: 55
   severity_counts:
-    error: 14
+    error: 41
     hint: 0
     info: 1
-    warn: 1
+    warn: 13
   slug: docupanda-rules
 score:
-  band: strong
-  composite: 55.2
+  band: exemplar
+  composite: 69.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.05
+      contribution: 2.09
       facet: regulatory
       mean: 15.1
-      score: 22.1
+      score: 29.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -732,43 +804,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.89
+    base: 67.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.23
+    uncapped: 69.01
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 62.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 52.3
+    artifact_dirs: 34
+    catalog_earned: 85.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 13.8
   facets:
-    access_clarity: 26.6
+    access_clarity: 69.1
     contract_governance: 22.0
-    contract_quality: 78.8
-    developer_ergonomics: 66.3
-    discoverability: 83.9
-    operational_transparency: 42.9
-  previous_composite: 54.9
+    contract_quality: 78.4
+    developer_ergonomics: 68.0
+    discoverability: 90.0
+    operational_transparency: 69.0
+  previous_composite: 55.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 11
-    mcp: derived
+      marker_coverage: 91.7
+      total: 12
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 29.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -785,7 +858,15 @@ security:
 - kind: trust-center
   name: DocuPipe Trust Center
   slug: docupanda-trust-center
-  summary_line: SOC 2, ISO 27001, HIPAA, GDPR
+  summary_line: trust center published
+skill_count: 2
+skills:
+- name: docupanda-create-and-retrieve-schema
+  slug: docupanda-create-and-retrieve-schema
+  url: https://artifacts.apis.io/docupanda/skills/docupanda-create-and-retrieve-schema.md
+- name: docupanda-standardize-and-retrieve
+  slug: docupanda-standardize-and-retrieve
+  url: https://artifacts.apis.io/docupanda/skills/docupanda-standardize-and-retrieve.md
 slug: docupanda
 tags:
 - Artificial Intelligence

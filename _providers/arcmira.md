@@ -39,16 +39,18 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: full
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: partial
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 69.3
-  scored_at: '2026-12-20'
+  score: 69.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -56,7 +58,7 @@ agentic_access:
   operation_count: 35
   slug: arcmira-agentic-access
   summary_line: 35 operations · 12 acting
-api_count: 2
+api_count: 1
 apis:
 - baseURL: https://api.arcmira.com
   baseurl_source: declared
@@ -594,7 +596,7 @@ modified: '2026-10-05'
 name: Arcmira
 nav: Providers
 network: true
-overview: 'Arcmira publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Channels API, Entities API, Feedback API, and 8 more. Tagged areas include Artificial Intelligence, Search, YouTube, Transcripts, and SDK.
+overview: 'Arcmira publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Channels API, Entities API, Feedback API, and 8 more. Tagged areas include Artificial Intelligence, Search, YouTube, Transcripts, and SDK.
 
 
   The Arcmira catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -649,7 +651,7 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
@@ -657,7 +659,7 @@ score:
     developer_ergonomics: 72.1
     discoverability: 85.0
     operational_transparency: 19.0
-  previous_composite: 68.4
+  previous_composite: 68.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -674,8 +676,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -694,16 +696,22 @@ skill_count: 6
 skills:
 - name: company-watch
   slug: arcmira-company-watch
+  url: https://artifacts.apis.io/arcmira/skills/arcmira-company-watch.md
 - name: compare-shows
   slug: arcmira-compare-shows
+  url: https://artifacts.apis.io/arcmira/skills/arcmira-compare-shows.md
 - name: find-quotes
   slug: arcmira-find-quotes
+  url: https://artifacts.apis.io/arcmira/skills/arcmira-find-quotes.md
 - name: person-research
   slug: arcmira-person-research
+  url: https://artifacts.apis.io/arcmira/skills/arcmira-person-research.md
 - name: sponsor-research
   slug: arcmira-sponsor-research
+  url: https://artifacts.apis.io/arcmira/skills/arcmira-sponsor-research.md
 - name: arcmira
   slug: arcmira
+  url: https://artifacts.apis.io/arcmira/skills/arcmira.md
 slug: arcmira
 tags:
 - Artificial Intelligence

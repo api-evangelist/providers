@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: served
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 62.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 55
   human_in_the_loop: 2
@@ -726,7 +728,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
     access_clarity: 87.2
     contract_governance: 31.8
@@ -734,7 +736,7 @@ score:
     developer_ergonomics: 69.8
     discoverability: 75.0
     operational_transparency: 57.1
-  previous_composite: 77.2
+  previous_composite: 76.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -751,8 +753,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 28.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -775,32 +777,46 @@ skill_count: 14
 skills:
 - name: Build, validate, and evaluate a Boom segment
   slug: boom-ai-build-and-evaluate-segment
+  url: https://artifacts.apis.io/boom-ai/skills/boom-ai-build-and-evaluate-segment.md
 - name: Ingest people and behavioral events into Boom
   slug: boom-ai-ingest-people-and-events
+  url: https://artifacts.apis.io/boom-ai/skills/boom-ai-ingest-people-and-events.md
 - name: analyze-results
   slug: boom-ai-published-analyze-results
+  url: https://artifacts.apis.io/boom-ai/skills/boom-ai-published-analyze-results.md
 - name: boom-overview
   slug: boom-ai-published-boom-overview
+  url: https://artifacts.apis.io/boom-ai/skills/boom-ai-published-boom-overview.md
 - name: build-knowledge-base
   slug: boom-ai-published-build-knowledge-base
+  url: https://artifacts.apis.io/boom-ai/skills/boom-ai-published-build-knowledge-base.md
 - name: cdp-and-segments
   slug: boom-ai-published-cdp-and-segments
+  url: https://artifacts.apis.io/boom-ai/skills/boom-ai-published-cdp-and-segments.md
 - name: connect-your-data
   slug: boom-ai-published-connect-your-data
+  url: https://artifacts.apis.io/boom-ai/skills/boom-ai-published-connect-your-data.md
 - name: design-journey
   slug: boom-ai-published-design-journey
+  url: https://artifacts.apis.io/boom-ai/skills/boom-ai-published-design-journey.md
 - name: launch-initiative
   slug: boom-ai-published-launch-initiative
+  url: https://artifacts.apis.io/boom-ai/skills/boom-ai-published-launch-initiative.md
 - name: manage-participants
   slug: boom-ai-published-manage-participants
+  url: https://artifacts.apis.io/boom-ai/skills/boom-ai-published-manage-participants.md
 - name: onboarding
   slug: boom-ai-published-onboarding
+  url: https://artifacts.apis.io/boom-ai/skills/boom-ai-published-onboarding.md
 - name: Boom
   slug: boom-ai-published-skill
+  url: https://artifacts.apis.io/boom-ai/skills/boom-ai-published-skill.md
 - name: whatsapp-templates
   slug: boom-ai-published-whatsapp-templates
+  url: https://artifacts.apis.io/boom-ai/skills/boom-ai-published-whatsapp-templates.md
 - name: Create and launch a WhatsApp initiative
   slug: boom-ai-run-whatsapp-initiative
+  url: https://artifacts.apis.io/boom-ai/skills/boom-ai-run-whatsapp-initiative.md
 slug: boom-ai
 tags:
 - Company

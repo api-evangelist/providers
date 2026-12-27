@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 6.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 9
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Matchpoint Therapeutics website at matchpointtx.com: the route index of the site''s content management system, catalogued as one site surface rather than '
@@ -249,8 +251,8 @@ score:
     regime: Health
     regime_id: health
     score: 14.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -270,10 +272,13 @@ skill_count: 3
 skills:
 - name: matchpoint-therapeutics-inventory-the-public-surface
   slug: matchpoint-therapeutics-inventory-the-public-surface
+  url: https://artifacts.apis.io/matchpoint-therapeutics/skills/matchpoint-therapeutics-inventory-the-public-surface.md
 - name: matchpoint-therapeutics-map-the-leadership-graph
   slug: matchpoint-therapeutics-map-the-leadership-graph
+  url: https://artifacts.apis.io/matchpoint-therapeutics/skills/matchpoint-therapeutics-map-the-leadership-graph.md
 - name: matchpoint-therapeutics-track-the-news-archive
   slug: matchpoint-therapeutics-track-the-news-archive
+  url: https://artifacts.apis.io/matchpoint-therapeutics/skills/matchpoint-therapeutics-track-the-news-archive.md
 slug: matchpoint-therapeutics
 tags:
 - Company

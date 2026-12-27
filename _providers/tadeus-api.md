@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,53 +50,203 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://app.tadeus.net/api/integration/v1
   baseurl_source: declared
   description: The attempts API from Tadeus API — 2 operation(s) for attempts.
   name: Tadeus API Attempts API
+  phrasing_intents:
+  - id: attempts_list
+    intent: List integration attempts
+    question: Which integration attempts have been made?
+  - id: attempts_read
+    intent: Get one integration attempt
+    question: What happened in a specific integration attempt?
+  phrasing_ops: 2
   slug: tadeus-api-attempts-api
 - baseURL: https://app.tadeus.net/api/integration/v1
   baseurl_source: declared
   description: The billing API from Tadeus API — 6 operation(s) for billing.
   name: Tadeus API Billing API
+  phrasing_intents:
+  - id: billing_balance_list
+    intent: List billing balances
+    question: What billing balances exist for my account?
+  - id: billing_balance_read
+    intent: Get a billing balance
+    question: How do I look up one billing balance by ID?
+  - id: billing_payments_list
+    intent: List billing payments
+    question: Which payments have been made against my billing?
+  - id: billing_payments_read
+    intent: Get a billing payment
+    question: How do I fetch one billing payment by ID?
+  - id: billing_transactions_list
+    intent: List billing transactions
+    question: What transactions have been recorded against my billing?
+  - id: billing_transactions_read
+    intent: Get a billing transaction
+    question: How do I look up one billing transaction by ID?
+  phrasing_ops: 6
   slug: tadeus-api-billing-api
 - baseURL: https://app.tadeus.net/api/integration/v1
   baseurl_source: declared
   description: The campaigns API from Tadeus API — 5 operation(s) for campaigns.
   name: Tadeus API Campaigns API
+  phrasing_intents:
+  - id: campaigns_list
+    intent: List campaigns
+    question: Which campaigns have been set up in the integration?
+  - id: campaigns_create
+    intent: Create a campaign
+    question: How do I create a new campaign from a template?
+  - id: campaigns_read
+    intent: Get a campaign
+    question: What template and settings does a particular campaign use?
+  - id: campaigns_update
+    intent: Replace a campaign's settings
+    question: How do I fully replace a campaign's settings with new ones?
+  - id: campaigns_partial_update
+    intent: Update a campaign's settings
+    question: Can I change just a campaign's access type or end date?
+  - id: campaigns_delete
+    intent: Delete a campaign
+    question: How do I delete a campaign?
+  - id: campaigns_bulk_invite
+    intent: Invite many participants to a campaign
+    question: Can I invite a whole list of participants to a campaign at once?
+  - id: campaigns_generate_insights
+    intent: Generate insights for a campaign
+    question: How do I trigger insights generation for a campaign?
+  phrasing_ops: 9
   slug: tadeus-api-campaigns-api
 - baseURL: https://app.tadeus.net/api/integration/v1
   baseurl_source: declared
   description: The insights API from Tadeus API — 6 operation(s) for insights.
   name: Tadeus API Insights API
+  phrasing_intents:
+  - id: insights_list
+    intent: List generated insights
+    question: What insights have been generated for my integrations?
+  - id: insights_create
+    intent: Create a generated insight
+    question: How do I save a generated insight from my integration analysis?
+  - id: insights_read
+    intent: Get a generated insight
+    question: How do I read one generated insight by its UUID?
+  - id: insights_update
+    intent: Replace a generated insight
+    question: How do I overwrite an entire generated insight?
+  - id: insights_partial_update
+    intent: Edit fields of a generated insight
+    question: Can I change just the executive summary of an insight?
+  - id: insights_delete
+    intent: Delete a generated insight
+    question: How do I delete a generated insight?
+  - id: insights_html
+    intent: Render an insight as HTML
+    question: How do I get an insight as a rendered HTML page?
+  - id: insights_lexical
+    intent: Get an insight in Lexical format
+    question: How do I export an insight as Lexical JSON?
+  phrasing_ops: 10
   slug: tadeus-api-insights-api
 - baseURL: https://app.tadeus.net/api/integration/v1
   baseurl_source: declared
   description: The organisation API from Tadeus API — 2 operation(s) for organisation.
   name: Tadeus API Organisation API
+  phrasing_intents:
+  - id: organisation_list
+    intent: List organisations
+    question: Which organisations are set up in Tadeus?
+  - id: organisation_read
+    intent: Get an organisation
+    question: How do I look up one organisation by ID?
+  phrasing_ops: 2
   slug: tadeus-api-organisation-api
 - baseURL: https://app.tadeus.net/api/integration/v1
   baseurl_source: declared
   description: The results API from Tadeus API — 4 operation(s) for results.
   name: Tadeus API Results API
+  phrasing_intents:
+  - id: results_list
+    intent: List integration results
+    question: What results have come back from my integrations?
+  - id: results_export_export_csv
+    intent: Export all results as CSV
+    question: How do I download every integration result as a CSV?
+  - id: results_export_export_json
+    intent: Export all results as JSON
+    question: Can I download all integration results as a JSON file?
+  - id: results_read
+    intent: Get one integration result
+    question: How do I read a single integration result by its UUID?
+  phrasing_ops: 4
   slug: tadeus-api-results-api
 - baseURL: https://app.tadeus.net/api/integration/v1
   baseurl_source: declared
   description: The sessions API from Tadeus API — 2 operation(s) for sessions.
   name: Tadeus API Sessions API
+  phrasing_intents:
+  - id: sessions_list
+    intent: List all sessions
+    question: Which sessions are currently open?
+  - id: sessions_create
+    intent: Create a session
+    question: How do I create a new session for a campaign?
+  - id: sessions_read
+    intent: Get a session
+    question: What is the status of a particular session?
+  - id: sessions_update
+    intent: Replace a session's details
+    question: How do I overwrite a session's status and attempts?
+  - id: sessions_partial_update
+    intent: Update a session's status or attempts
+    question: Can I change just a session's status without resending the rest?
+  - id: sessions_delete
+    intent: Delete a session
+    question: How do I delete a session?
+  phrasing_ops: 6
   slug: tadeus-api-sessions-api
 - baseURL: https://app.tadeus.net/api/integration/v1
   baseurl_source: declared
   description: The templates API from Tadeus API — 2 operation(s) for templates.
   name: Tadeus API Templates API
+  phrasing_intents:
+  - id: templates_list
+    intent: List interview templates
+    question: Which interview templates are available?
+  - id: templates_create
+    intent: Create an interview template
+    question: How do I create a new interview template?
+  - id: templates_read
+    intent: Get an interview template
+    question: What prompts and schema does a template use?
+  - id: templates_update
+    intent: Replace an interview template
+    question: How do I overwrite an interview template's prompts?
+  - id: templates_partial_update
+    intent: Update parts of an interview template
+    question: Can I change just the interview prompt of a template?
+  - id: templates_delete
+    intent: Delete an interview template
+    question: How do I delete an interview template?
+  phrasing_ops: 6
   slug: tadeus-api-templates-api
 - baseURL: https://app.tadeus.net/api/integration/v1
   baseurl_source: declared
   description: The transcripts API from Tadeus API — 2 operation(s) for transcripts.
   name: Tadeus API Transcripts API
+  phrasing_intents:
+  - id: transcripts_list
+    intent: List transcripts
+    question: Which transcripts have been processed?
+  - id: transcripts_read
+    intent: Get a transcript
+    question: How do I read one transcript?
+  phrasing_ops: 2
   slug: tadeus-api-transcripts-api
 artifact_total: 23
 collections:
@@ -352,8 +504,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 23.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -380,10 +532,13 @@ skill_count: 3
 skills:
 - name: tadeus-api-run-anonymous-pulse
   slug: tadeus-api-run-anonymous-pulse
+  url: https://artifacts.apis.io/tadeus-api/skills/tadeus-api-run-anonymous-pulse.md
 - name: tadeus-api-run-interview-campaign
   slug: tadeus-api-run-interview-campaign
+  url: https://artifacts.apis.io/tadeus-api/skills/tadeus-api-run-interview-campaign.md
 - name: tadeus-api-synthesize-campaign-insights
   slug: tadeus-api-synthesize-campaign-insights
+  url: https://artifacts.apis.io/tadeus-api/skills/tadeus-api-synthesize-campaign-insights.md
 slug: tadeus-api
 tags:
 - Voice AI

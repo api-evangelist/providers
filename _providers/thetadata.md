@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -591,14 +593,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.36
+      contribution: 0.39
       facet: regulatory
       mean: 20.6
-      score: 23.0
+      score: 23.2
       weight: 0.15
     base: 62.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.31
+    uncapped: 63.34
   coverage:
     artifact_dirs: 45
     catalog_earned: 69.8
@@ -630,9 +632,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 23.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -652,10 +654,13 @@ skill_count: 3
 skills:
 - name: pull-historical-option-data-for-research-or-backtesting
   slug: thetadata-historical-options-research
+  url: https://artifacts.apis.io/thetadata/skills/thetadata-historical-options-research.md
 - name: snapshot-a-live-option-chain-with-greeks
   slug: thetadata-option-chain-snapshot
+  url: https://artifacts.apis.io/thetadata/skills/thetadata-option-chain-snapshot.md
 - name: read-a-stock-s-market-day-calendar-history-live-snapshot
   slug: thetadata-stock-market-day
+  url: https://artifacts.apis.io/thetadata/skills/thetadata-stock-market-day.md
 slug: thetadata
 tags:
 - Finance

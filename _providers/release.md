@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 1
@@ -611,8 +613,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -639,10 +641,13 @@ skill_count: 3
 skills:
 - name: Trigger a build and monitor a deploy
   slug: release-build-and-deploy
+  url: https://artifacts.apis.io/release/skills/release-build-and-deploy.md
 - name: Create an app and spin up an ephemeral environment
   slug: release-create-environment
+  url: https://artifacts.apis.io/release/skills/release-create-environment.md
 - name: Pause, resume, extend, and tear down an environment
   slug: release-manage-environment-lifecycle
+  url: https://artifacts.apis.io/release/skills/release-manage-environment-lifecycle.md
 slug: release
 tags:
 - Company

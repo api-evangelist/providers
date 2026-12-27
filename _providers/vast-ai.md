@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 44.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 57
   human_in_the_loop: 2
@@ -66,56 +68,327 @@ apis:
   baseurl_source: declared
   description: The Accounts API from Vast.ai — 13 operation(s) for accounts.
   name: Vast.ai Accounts API
+  phrasing_intents:
+  - id: postApiV0AuthApikeys
+    intent: Create an API key
+    question: How do I create a new API key with limited permissions?
+  - id: getApiV0AuthApikeys
+    intent: List my API keys
+    question: Which API keys have I created?
+  - id: postApiV0Secrets
+    intent: Create an environment variable
+    question: How do I store a new secret as an encrypted environment variable?
+  - id: deleteUserSecret
+    intent: Delete an environment variable
+    question: How do I remove a secret from my account?
+  - id: getApiV0Secrets
+    intent: List my environment variables
+    question: What encrypted environment variables do I have stored?
+  - id: putApiV0Secrets
+    intent: Update an environment variable
+    question: How do I change the value of an existing secret?
+  - id: postApiV0Ssh
+    intent: Add an SSH key to my account
+    question: How do I add a new public SSH key to my account?
+  - id: getSshKeysUser
+    intent: List my SSH keys
+    question: Which SSH keys are attached to my account?
+  phrasing_ops: 39
   slug: vast-ai-accounts-api
 - baseURL: https://console.vast.ai/api/v0
   baseurl_source: declared
   description: The Billing API from Vast.ai — 4 operation(s) for billing.
   name: Vast.ai Billing API
+  phrasing_intents:
+  - id: getApiV0Invoices
+    intent: Search invoices
+    question: How do I search my invoices by type?
+  - id: getApiV0InstancesBalanceById
+    intent: Show an instance's deposit
+    question: How much deposit is left on an instance?
+  - id: getApiV0UsersByUserIdMachineEarnings
+    intent: Show a user's machine earnings
+    question: How much has each of my machines earned this month?
+  - id: getApiV0UsersByUserIdInvoices
+    intent: Show a user's billing history
+    question: What charges and credits has a user had?
+  - id: getApiV0Charges
+    intent: Show per-instance charges
+    question: How much has each instance cost me?
+  - id: getApiV1Invoices
+    intent: Show Stripe top-ups, transfers and payouts
+    question: Where can I see Stripe top-ups and payouts?
+  - id: showCharges
+    intent: Show per-instance charges (v0)
+    question: Can I see instance charges through the v0 charges endpoint?
+  - id: showDeposit
+    intent: Show an instance's deposit (v0)
+    question: How do I check an instance's deposit balance with the v0 endpoint?
+  phrasing_ops: 10
   slug: vast-ai-billing-api
 - baseURL: https://console.vast.ai/api/v0
   baseurl_source: declared
   description: The Instances API from Vast.ai — 14 operation(s) for instances.
   name: Vast.ai Instances API
+  phrasing_intents:
+  - id: postApiV0InstancesByIdSsh
+    intent: Attach an SSH key to an instance
+    question: How do I give myself SSH access to an instance by attaching an SSH key?
+  - id: cancelRemoteRsync
+    intent: Cancel a remote copy operation
+    question: How do I stop a remote copy that is still in progress?
+  - id: initiateRemoteRsync
+    intent: Copy data between instances or to the local machine
+    question: How do I copy a folder from one instance to another over the network?
+  - id: deleteApiV0CommandsRclone
+    intent: Cancel a remote sync
+    question: How do I stop a remote sync that's still in progress?
+  - id: postApiV0CommandsRclone
+    intent: Copy data to or from a cloud service
+    question: How do I copy files from an instance to a cloud storage bucket?
+  - id: putApiV0InstancesBidPriceById
+    intent: Change an instance's bid price
+    question: How do I raise the bid price on an instance I'm running?
+  - id: putApiV0AsksById
+    intent: Create an instance by accepting an ask
+    question: How do I launch a new instance by accepting a provider's ask?
+  - id: deleteApiV0InstancesById
+    intent: Destroy an instance permanently
+    question: How do I delete an instance and all its data for good?
+  phrasing_ops: 37
   slug: vast-ai-instances-api
 - baseURL: https://console.vast.ai/api/v0
   baseurl_source: declared
   description: The Machines API from Vast.ai — 10 operation(s) for machines.
   name: Vast.ai Machines API
+  phrasing_intents:
+  - id: putApiV0MachinesByMachineIdCancelMaint
+    intent: Cancel a machine's scheduled maintenance
+    question: How do I stop a maintenance window from running on a machine?
+  - id: putApiV0MachinesByMachineIdCleanup
+    intent: Clean up a machine's expired contracts
+    question: How do I clean up a machine that has expired contracts?
+  - id: putApiV0MachinesCreateAsks
+    intent: List a machine for rent
+    question: How do I list my machine for rent on the marketplace?
+  - id: deleteApiV0MachinesByMachineIdDefjob
+    intent: Remove a machine's default job
+    question: How do I stop background instances running on a machine?
+  - id: getApiV0MachinesByMachineIdReports
+    intent: Show a machine's recent reports
+    question: What problems has a machine reported recently?
+  - id: putApiV0MachinesByMachineIdDnotify
+    intent: Schedule maintenance on a machine
+    question: Can I schedule a maintenance window for my machine?
+  - id: putApiV0MachinesCreateBids
+    intent: Set a machine's default job
+    question: How do I set a background job that runs on a machine?
+  - id: putApiV0MachinesByMachineIdMinbid
+    intent: Set a machine's minimum bid price
+    question: How do I set the minimum bid price for a machine?
+  phrasing_ops: 22
   slug: vast-ai-machines-api
 - baseURL: https://console.vast.ai/api/v0
   baseurl_source: declared
   description: The Network Volumes API from Vast.ai — 4 operation(s) for network volumes.
   name: Vast.ai Network Volumes API
+  phrasing_intents:
+  - id: postApiV0NetworkDisk
+    intent: Add machines to a network disk
+    question: How do I attach machines to a network disk so they can share storage?
+  - id: putApiV0NetworkVolume
+    intent: Create a network volume from an offer
+    question: How do I turn a network volume ask into a mounted volume?
+  - id: postApiV0NetworkVolume
+    intent: List a network disk for rent
+    question: How do I rent out space on a network disk as network volumes?
+  - id: postApiV0NetworkVolumesSearch
+    intent: Search available network volumes
+    question: Which network volumes are available to rent?
+  - id: postApiV0NetworkVolumeUnlist
+    intent: Unlist a network volume
+    question: How do I stop renting out a network volume?
+  - id: postApiV0NetworkVolumesUnlist
+    intent: Unlist a network volume (legacy)
+    question: Is there an older endpoint for unlisting a network volume?
+  phrasing_ops: 6
   slug: vast-ai-network-volumes-api
 - baseURL: https://console.vast.ai/api/v0
   baseurl_source: declared
   description: The Search API from Vast.ai — 3 operation(s) for search.
   name: Vast.ai Search API
+  phrasing_intents:
+  - id: getApiV0Template
+    intent: Search GPU templates
+    question: Which GPU templates match a search query?
+  - id: getApiV0Benchmarks
+    intent: Search benchmark results
+    question: What benchmark results match a query?
+  - id: putApiV0SearchAsks
+    intent: Search offers (PUT endpoint)
+    question: Can I search offers with the PUT offers search?
+  - id: postApiV0Bundles
+    intent: Search GPU machine offers
+    question: How do I find GPU machines with a given number of GPUs?
+  - id: searchTemplates
+    intent: Search GPU templates
+    question: Can I search GPU templates by filter fields?
+  - id: searchBenchmarks
+    intent: Search benchmark results
+    question: What benchmark results match a query?
+  - id: searchOffers
+    intent: Search GPU machine offers
+    question: How do I find GPU machines with a given number of GPUs?
+  phrasing_ops: 7
   slug: vast-ai-search-api
 - baseURL: https://console.vast.ai/api/v0
   baseurl_source: declared
   description: The Serverless API from Vast.ai — 9 operation(s) for serverless.
   name: Vast.ai Serverless API
+  phrasing_intents:
+  - id: postApiV0Workergroups
+    intent: Create a serverless workergroup
+    question: How do I create a workergroup that scales workers for my endpoint?
+  - id: getApiV0Workergroups
+    intent: List my serverless workergroups
+    question: Which workergroups manage my serverless endpoints?
+  - id: postApiV0Endptjobs
+    intent: Create an auto-scale job endpoint
+    question: How do I create a serverless job endpoint that scales workers automatically?
+  - id: getApiV0Endptjobs
+    intent: List my serverless endpoints
+    question: What endpoints have I created for serverless inference?
+  - id: deleteApiV0WorkergroupsById
+    intent: Delete a serverless workergroup
+    question: How do I delete a workergroup I no longer need?
+  - id: putApiV0WorkergroupsById
+    intent: Update an existing worker group
+    question: Can I change the minimum load and GPU RAM of a worker group?
+  - id: deleteApiV0EndptjobsById
+    intent: Delete a serverless endpoint
+    question: How do I delete a serverless endpoint?
+  - id: putApiV0EndptjobsById
+    intent: Update a job endpoint
+    question: How do I change the target utilization of a job endpoint?
+  phrasing_ops: 30
   slug: vast-ai-serverless-api
 - baseURL: https://console.vast.ai/api/v0
   baseurl_source: declared
   description: The Team API from Vast.ai — 9 operation(s) for team.
   name: Vast.ai Team API
+  phrasing_intents:
+  - id: postApiV0Team
+    intent: Create a team from my account
+    question: How do I turn my personal Vast.ai account into a team?
+  - id: destroyTeam
+    intent: Delete a team
+    question: How do I delete a team and everything in it?
+  - id: postApiV0TeamRole
+    intent: Create a team role (v0)
+    question: Can I create a custom role with specific permissions for my team?
+  - id: deleteApiV0Team
+    intent: Delete a team (v0)
+    question: How do I delete a team using the v0 endpoint?
+  - id: postApiV0Team
+    intent: Create a team with defaults
+    question: Can I create a team with the default member, manager and owner roles?
+  - id: postApiV0TeamInvite
+    intent: Invite a team member (v0)
+    question: Can I invite someone to my team with a specific role using the v0 invite path?
+  - id: deleteApiV0TeamMembersById
+    intent: Remove a team member (v0)
+    question: How do I remove a member from my team with the v0 endpoint?
+  - id: deleteApiV0TeamRolesById
+    intent: Remove a team role (v0)
+    question: Can I delete a role from my team with the v0 endpoint?
+  phrasing_ops: 19
   slug: vast-ai-team-api
 - baseURL: https://console.vast.ai/api/v0
   baseurl_source: declared
   description: The Templates API from Vast.ai — 1 operation(s) for templates.
   name: Vast.ai Templates API
+  phrasing_intents:
+  - id: postApiV0Template
+    intent: Create a template for launching instances
+    question: How do I create a reusable template for launching Vast AI instances with my own Docker image?
+  - id: deleteApiV0Template
+    intent: Delete a template by numeric ID (v0)
+    question: How do I delete a template using its numeric ID in the v0 API?
+  - id: putApiV0Template
+    intent: Edit a template by hash ID (v0)
+    question: How do I edit a template using its hash ID in the v0 API?
+  - id: createTemplate
+    intent: Create a template (v1)
+    question: How do I create a template with a Docker image and environment variables?
+  - id: deleteTemplate
+    intent: Delete a template by numeric ID (v1)
+    question: How do I delete a template using its numeric ID in the v1 API?
+  - id: editTemplate
+    intent: Edit a template version (v1)
+    question: How do I edit a template version and get a new immutable version?
+  phrasing_ops: 6
   slug: vast-ai-templates-api
 - baseURL: https://console.vast.ai/api/v0
   baseurl_source: declared
   description: The Volumes API from Vast.ai — 4 operation(s) for volumes.
   name: Vast.ai Volumes API
+  phrasing_intents:
+  - id: deleteApiV0Volumes
+    intent: Delete a volume by ID
+    question: How do I delete a volume by its ID?
+  - id: rentVolume
+    intent: Rent a new volume
+    question: How do I rent a new persistent volume?
+  - id: listVolumes
+    intent: List my rented volumes
+    question: Which persistent volumes have I rented?
+  - id: putApiV0Volumes
+    intent: Rent a new volume (legacy)
+    question: Can I still rent a volume with the legacy volumes endpoint?
+  - id: getApiV0Volumes
+    intent: List my rented volumes (legacy)
+    question: Is there an older endpoint that lists my rented volumes?
+  - id: deleteApiV0Volumes
+    intent: Delete a volume by ID (legacy)
+    question: Can I still delete a volume by ID with the legacy volumes endpoint?
+  - id: postApiV0VolumesSearch
+    intent: Search available volumes
+    question: What volumes are currently available to rent?
+  - id: postApiV0VolumesUnlist
+    intent: Unlist a volume from the marketplace
+    question: How do I take my volume off the marketplace?
+  phrasing_ops: 10
   slug: vast-ai-volumes-api
 - baseURL: https://console.vast.ai
   baseurl_source: declared
   description: The Notifications API from Vast.ai, for notifications.
   name: Vast.ai Notifications API
+  phrasing_intents:
+  - id: listNotificationTypes
+    intent: List notification types and channels
+    question: Which notification types can I subscribe to and what channels do they support?
+  - id: getNotificationPreferences
+    intent: Get my notification preferences
+    question: Which notification channels are set for each notification type?
+  - id: updateNotificationPreferences
+    intent: Replace my notification preferences
+    question: How do I change which channels my notifications go to?
+  - id: listNotificationWebhooks
+    intent: List my notification webhooks
+    question: Which webhooks are set up to receive my notifications?
+  - id: createNotificationWebhook
+    intent: Create a notification webhook
+    question: How do I send notifications to my own server when something happens?
+  - id: updateNotificationWebhook
+    intent: Update a notification webhook
+    question: Can I change the URL or event types of an existing webhook?
+  - id: deleteNotificationWebhook
+    intent: Delete a notification webhook
+    question: How do I stop notifications from being delivered to a webhook URL?
+  - id: rotateNotificationWebhookSecret
+    intent: Rotate a webhook's signing secret
+    question: What do I do if my webhook secret is leaked?
+  phrasing_ops: 9
   slug: vast-ai-notifications-api
 artifact_total: 50
 collections:
@@ -519,13 +792,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 69.65
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 79.8
     catalog_earned_first_party: 12.0
     catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 12.7
+  delta: 0.0
   facets:
     access_clarity: 93.6
     contract_governance: 35.6
@@ -533,7 +806,7 @@ score:
     developer_ergonomics: 73.8
     discoverability: 90.0
     operational_transparency: 23.8
-  previous_composite: 56.9
+  previous_composite: 69.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -550,9 +823,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -574,10 +847,13 @@ skill_count: 3
 skills:
 - name: vast-ai-create-manage-instance
   slug: vast-ai-create-manage-instance
+  url: https://artifacts.apis.io/vast-ai/skills/vast-ai-create-manage-instance.md
 - name: vast-ai-create-subaccount
   slug: vast-ai-create-subaccount
+  url: https://artifacts.apis.io/vast-ai/skills/vast-ai-create-subaccount.md
 - name: vast-ai-volumes-rent-and-manage
   slug: vast-ai-volumes-rent-and-manage
+  url: https://artifacts.apis.io/vast-ai/skills/vast-ai-volumes-rent-and-manage.md
 slug: vast-ai
 tags:
 - Artificial Intelligence

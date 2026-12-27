@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 1
@@ -58,7 +60,7 @@ agentic_access:
   operation_count: 57
   slug: farmdash-agentic-access
   summary_line: 57 operations · 25 acting · 1 human-in-the-loop
-api_count: 6
+api_count: 4
 apis:
 - baseURL: https://www.farmdash.one/api
   baseurl_source: declared
@@ -727,7 +729,7 @@ modified: '2026-10-19'
 name: FarmDash.one
 nav: Providers
 network: true
-overview: 'FarmDash.one publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including FarmDash Agent Hub Account API, FarmDash Agent Hub Autopilot API, FarmDash Agent Hub Delegation API, and 15 more. Tagged areas include DeFi, DeFAI, AI Agents, MCP, and OpenAPI.
+overview: 'FarmDash.one publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including FarmDash Agent Hub Account API, FarmDash Agent Hub Autopilot API, FarmDash Agent Hub Delegation API, and 15 more. Tagged areas include DeFi, DeFAI, AI Agents, MCP, and OpenAPI.
 
 
   The FarmDash.one catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -786,7 +788,7 @@ score:
     catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
@@ -794,7 +796,7 @@ score:
     developer_ergonomics: 62.1
     discoverability: 83.3
     operational_transparency: 73.8
-  previous_composite: 69.0
+  previous_composite: 69.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -811,8 +813,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 30.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -835,32 +837,46 @@ skill_count: 14
 skills:
 - name: farmdash-autonomous-operator
   slug: farmdash-autonomous-operator
+  url: https://artifacts.apis.io/farmdash/skills/farmdash-autonomous-operator.md
 - name: farmdash-camp-guard
   slug: farmdash-camp-guard
+  url: https://artifacts.apis.io/farmdash/skills/farmdash-camp-guard.md
 - name: farmdash-futures-strategist
   slug: farmdash-futures-strategist
+  url: https://artifacts.apis.io/farmdash/skills/farmdash-futures-strategist.md
 - name: farmdash-guarded-futures
   slug: farmdash-guarded-futures
+  url: https://artifacts.apis.io/farmdash/skills/farmdash-guarded-futures.md
 - name: farmdash-hedge-warden
   slug: farmdash-hedge-warden
+  url: https://artifacts.apis.io/farmdash/skills/farmdash-hedge-warden.md
 - name: farmdash-ledger-keeper
   slug: farmdash-ledger-keeper
+  url: https://artifacts.apis.io/farmdash/skills/farmdash-ledger-keeper.md
 - name: farmdash-signal-architect
   slug: farmdash-signal-architect
+  url: https://artifacts.apis.io/farmdash/skills/farmdash-signal-architect.md
 - name: farmdash-supply-master
   slug: farmdash-supply-master
+  url: https://artifacts.apis.io/farmdash/skills/farmdash-supply-master.md
 - name: farmdash-trail-heat-research
   slug: farmdash-trail-heat-research
+  url: https://artifacts.apis.io/farmdash/skills/farmdash-trail-heat-research.md
 - name: farmdash-trail-intelligence
   slug: farmdash-trail-intelligence
+  url: https://artifacts.apis.io/farmdash/skills/farmdash-trail-intelligence.md
 - name: farmdash-trail-marshal
   slug: farmdash-trail-marshal
+  url: https://artifacts.apis.io/farmdash/skills/farmdash-trail-marshal.md
 - name: farmdash-wagon-steward
   slug: farmdash-wagon-steward
+  url: https://artifacts.apis.io/farmdash/skills/farmdash-wagon-steward.md
 - name: farmdash-x402-payment
   slug: farmdash-x402-payment
+  url: https://artifacts.apis.io/farmdash/skills/farmdash-x402-payment.md
 - name: farmdash-zero-custody-swap
   slug: farmdash-zero-custody-swap
+  url: https://artifacts.apis.io/farmdash/skills/farmdash-zero-custody-swap.md
 slug: farmdash
 tags:
 - DeFi
@@ -877,6 +893,6 @@ tags:
 - Machine Payments
 - Hyperliquid
 - Wallet Intelligence
-- zero custody
+- Zero Custody
 website: https://www.farmdash.one/
 ---

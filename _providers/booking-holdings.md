@@ -15,10 +15,10 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -28,7 +28,7 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -41,17 +41,19 @@ agent_readiness:
     operation_distinctiveness: distinct
     oss_agent_tooling: na
     oss_license_coverage: na
-    pagination_ratio: na
+    pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-12-20'
+  score: 36.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 39
   human_in_the_loop: 0
@@ -59,7 +61,7 @@ agentic_access:
   operation_count: 39
   slug: booking-holdings-agentic-access
   summary_line: 39 operations · 39 acting
-api_count: 9
+api_count: 1
 apis:
 - baseURL: https://demandapi.booking.com/3.1
   baseurl_source: declared
@@ -106,7 +108,27 @@ apis:
   description: Enables management of booking orders within the Demand API. </br></br>Use these endpoints to preview and create new orders, check order details, cancel or modify existing orders. This collection is re
   name: Booking Holdings Orders API
   slug: booking-holdings-orders-api
-artifact_total: 103
+- baseURL: https://supply-xml.booking.com/connections-api
+  baseurl_source: declared
+  description: Check the connection status of a property.
+  name: Booking Holdings Connection status API
+  slug: booking-holdings-connection-status-api
+- baseURL: https://supply-xml.booking.com/connections-api
+  baseurl_source: declared
+  description: Retrieve and deactivate active connections with properties.
+  name: Booking Holdings Connections API
+  slug: booking-holdings-connections-api
+- baseURL: https://supply-xml.booking.com/connections-api
+  baseurl_source: declared
+  description: Retrieve per-property summaries of partial and full disconnections.
+  name: Booking Holdings Disconnection summaries API
+  slug: booking-holdings-disconnection-summaries-api
+- baseURL: https://supply-xml.booking.com/connections-api
+  baseurl_source: declared
+  description: Retrieve, approve, and reject pending connection requests from properties.
+  name: Booking Holdings Requests API
+  slug: booking-holdings-requests-api
+artifact_total: 113
 collections:
 - collection_type: open
   name: Booking.com Demand Accommodations API
@@ -136,6 +158,95 @@ collections:
   name: Booking.com Demand Accommodations Orders API
   slug: open-booking-holdings-orders-api
 common:
+- group: design
+  href: https://artifacts.apis.io/booking-holdings/rules/booking-holdings-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/booking-holdings-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/booking-holdings/rules/booking-holdings-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/booking-holdings-rules.yml
+- group: design
+  href: https://artifacts.apis.io/booking-holdings/rules/booking-holdings-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/booking-holdings-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/booking-holdings/rules/booking-com-demand-api-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/booking-com-demand-api-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/booking-holdings/json-ld/booking-holdings-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/booking-holdings-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/booking-holdings/vocabulary/booking-holdings-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/booking-holdings-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/booking-holdings/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/booking-holdings/data-model/booking-holdings-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/booking-holdings-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/booking-holdings/errors/booking-holdings-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/booking-holdings-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/booking-holdings/conformance/booking-holdings-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/booking-holdings-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/booking-holdings/a2a/booking-holdings-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/booking-holdings-a2a.yml
+- group: other
+  href: https://artifacts.apis.io/booking-holdings/hosts/booking-holdings-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/booking-holdings-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/booking-holdings/vendors/booking-holdings-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/booking-holdings-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.bookingholdings.com/privacy-notice/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.bookingholdings.com/newsroom/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.bookingholdings.com/about/leadership/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.booking.com/connectivity/docs/payments-by-booking-onboarding-api/llms.txt
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developers.booking.com/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.booking.com/llms-full.txt
 - group: agent
   href: https://artifacts.apis.io/booking-holdings/agentic-access/booking-holdings-agentic-access.yml
   title: ''
@@ -171,10 +282,6 @@ common:
   title: ''
   type: Careers
   url: https://www.bookingholdings.com/careers/
-- group: operate
-  title: ''
-  type: Contact
-  url: https://www.bookingholdings.com/contact/
 - group: commercial
   href: https://artifacts.apis.io/booking-holdings/plans/booking-holdings-plans-pricing.yml
   title: ''
@@ -465,6 +572,10 @@ json_structures:
   property_count: 7
   slug: demand-api-trader-output-structure
 jsonld:
+- class_count: 21
+  name: Booking Holdings Context
+  property_count: 34
+  slug: booking-holdings-context
 - class_count: 37
   name: Booking Holdings Demand Api Context
   property_count: 284
@@ -474,13 +585,13 @@ modified: '2026-06-02'
 name: Booking Holdings
 nav: Providers
 network: true
-overview: 'Booking Holdings is listed with 9 APIs on the [APIs.io](https://apis.io/) network, including Accommodations API, Attachments API, Cars API, and 6 more. Tagged areas include Accommodation, Airlines, Car Rentals, Hospitality, and Hotels.
+overview: 'Booking Holdings publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Accommodations API, Attachments API, Cars API, and 10 more. Tagged areas include Accommodation, Airlines, Car Rentals, Hospitality, and Hotels.
 
 
-  The Booking Holdings catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
+  The Booking Holdings catalog on APIs.io includes 2 JSON-LD contexts and 4 Spectral governance rulesets.
 
 
-  Booking Holdings'' developer surface includes authentication, engineering blog, and 17 more developer resources.'
+  Booking Holdings'' developer surface includes getting-started guide, API reference, authentication, engineering blog, and 33 more developer resources.'
 plans:
 - name: Booking Holdings Plans Pricing
   plan_count: 2
@@ -514,6 +625,18 @@ rules:
     warn: 4
   slug: booking-holdings-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: Booking Holdings API Rules
+  rule_count: 65
+  severity_counts:
+    error: 57
+    hint: 0
+    info: 1
+    warn: 7
+  slug: booking-holdings-rules
+- authorship: generated
   effective_rule_count: 46
   extends:
   - spectral:oas
@@ -526,15 +649,15 @@ rules:
     warn: 4
   slug: booking-holdings-spectral-rules
 score:
-  band: emerging
-  composite: 20.1
+  band: thin
+  composite: 31.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.4
+      contribution: 0.15
       facet: regulatory
       mean: 15.1
-      score: 12.4
+      score: 16.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -542,41 +665,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 21.19
+    base: 31.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.08
+    uncapped: 31.14
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 65.0
+    artifact_dirs: 31
+    catalog_earned: 62.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 50.0
+    catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 11.0
   facets:
-    access_clarity: 4.3
-    contract_governance: 27.3
-    contract_quality: 24.2
-    developer_ergonomics: 11.6
-    discoverability: 71.4
+    access_clarity: 12.8
+    contract_governance: 31.8
+    contract_quality: 34.2
+    developer_ergonomics: 41.3
+    discoverability: 69.6
     operational_transparency: 11.9
-  previous_composite: 19.8
+  previous_composite: 20.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 10
-      marker_coverage: 100.0
-      total: 10
+      marker_coverage: 71.4
+      total: 14
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 16.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -590,6 +716,20 @@ security:
   name: Booking Holdings Domain Security
   slug: booking-holdings-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 4
+skills:
+- name: booking-holdings-accommodations-search-and-details
+  slug: booking-holdings-accommodations-search-and-details
+  url: https://artifacts.apis.io/booking-holdings/skills/booking-holdings-accommodations-search-and-details.md
+- name: booking-holdings-approve-request
+  slug: booking-holdings-approve-request
+  url: https://artifacts.apis.io/booking-holdings/skills/booking-holdings-approve-request.md
+- name: booking-holdings-create-order
+  slug: booking-holdings-create-order
+  url: https://artifacts.apis.io/booking-holdings/skills/booking-holdings-create-order.md
+- name: booking-holdings-messages-workflow
+  slug: booking-holdings-messages-workflow
+  url: https://artifacts.apis.io/booking-holdings/skills/booking-holdings-messages-workflow.md
 slug: booking-holdings
 tags:
 - Accommodation

@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 53.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -65,31 +67,91 @@ apis:
   baseurl_source: declared
   description: Getpaid accounts created for sellers so they can start accepting payments and receiving payouts.
   name: GetPaid Accounts API
+  phrasing_intents:
+  - id: query_accounts
+    intent: Query accounts
+    question: How do I find accounts that match certain filters?
+  - id: get_account_themes
+    intent: Get an account's themes
+    question: What themes are configured for a seller's account?
+  phrasing_ops: 2
   slug: getpaid-accounts-api
 - baseURL: https://api.getpaid.io
   baseurl_source: declared
   description: Onboarding applications to collect the necessary information from sellers to create their Getpaid accounts and start accepting payments.
   name: GetPaid Applications API
+  phrasing_intents:
+  - id: create_application
+    intent: Start a seller onboarding or change request
+    question: How do I start a new seller account onboarding?
+  - id: get_application
+    intent: Get an application's details
+    question: What information is in a specific application?
+  - id: refresh_application
+    intent: Extend an application's lifespan
+    question: How do I give a seller more time to finish an application?
+  - id: cancel_application
+    intent: Cancel an application
+    question: How do I cancel a duplicate or abandoned application?
+  - id: query_applications
+    intent: Search applications
+    question: Which applications are still in progress?
+  phrasing_ops: 5
   slug: getpaid-applications-api
 - baseURL: https://api.getpaid.io
   baseurl_source: declared
   description: <!-- markdownlint-disable link-fragments --> In order to authenticate with Getpaid API you need to request an OAuth 2.0 access token using your client ID and secret by calling the [Request access toke
   name: GetPaid Authentication API
+  phrasing_intents:
+  - id: request_access_token
+    intent: Request an OAuth access token
+    question: How do I get an access token to call the Getpaid API?
+  phrasing_ops: 1
   slug: getpaid-authentication-api
 - baseURL: https://api.getpaid.io
   baseurl_source: declared
   description: Payment checkout sessions for one-time payments that the buyer can complete using Getpaid hosted checkout.
   name: GetPaid Checkouts API
+  phrasing_intents:
+  - id: create_checkout
+    intent: Create a payment checkout
+    question: How do I create a checkout for a customer to pay a set amount?
+  - id: get_checkout
+    intent: Get a checkout
+    question: What is the status of a checkout I created?
+  - id: query_checkouts
+    intent: List checkouts
+    question: Which checkouts have been created in my account?
+  phrasing_ops: 3
   slug: getpaid-checkouts-api
 - baseURL: https://api.getpaid.io
   baseurl_source: declared
   description: Create and manage payments initiated by the platform on behalf of the buyer. For recurring and unscheduled payments based on a previous standing instruction.
   name: GetPaid Payments API
+  phrasing_intents:
+  - id: create_payment
+    intent: Create a payment for a buyer
+    question: How do I create a payment on behalf of a buyer?
+  - id: get_payment
+    intent: Get a payment
+    question: What is the status of a specific payment?
+  - id: refund_payment
+    intent: Refund a captured payment
+    question: Can I refund a captured payment?
+  - id: query_payments
+    intent: Query payments
+    question: Which payments have been captured?
+  phrasing_ops: 4
   slug: getpaid-payments-api
 - baseURL: https://api.getpaid.io
   baseurl_source: declared
   description: List resources filtering and sorting them as needed.
   name: GetPaid Queries API
+  phrasing_intents:
+  - id: query_resources
+    intent: Query checkouts or payments
+    question: How do I find a customer's checkouts or payments?
+  phrasing_ops: 1
   slug: getpaid-queries-api
 - baseURL: https://api.getpaid.io
   baseurl_source: declared
@@ -349,7 +411,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 23.4
     contract_governance: 31.8
@@ -362,7 +424,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 50.2
+  previous_composite: 50.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -385,8 +447,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 38.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -405,10 +467,13 @@ skill_count: 3
 skills:
 - name: Accept a payment with a hosted checkout
   slug: getpaid-accept-a-payment
+  url: https://artifacts.apis.io/getpaid/skills/getpaid-accept-a-payment.md
 - name: Onboard a seller
   slug: getpaid-onboard-a-seller
+  url: https://artifacts.apis.io/getpaid/skills/getpaid-onboard-a-seller.md
 - name: Refund a captured payment
   slug: getpaid-refund-a-payment
+  url: https://artifacts.apis.io/getpaid/skills/getpaid-refund-a-payment.md
 slug: getpaid
 tags:
 - Company

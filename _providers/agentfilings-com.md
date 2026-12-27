@@ -41,16 +41,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-12-20'
+  score: 37.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -277,8 +279,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 4.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -298,12 +300,16 @@ skill_count: 4
 skills:
 - name: get-earnings-summary
   slug: agentfilings-com-get-earnings-summary
+  url: https://artifacts.apis.io/agentfilings-com/skills/agentfilings-com-get-earnings-summary.md
 - name: get-insider-transactions
   slug: agentfilings-com-get-insider-transactions
+  url: https://artifacts.apis.io/agentfilings-com/skills/agentfilings-com-get-insider-transactions.md
 - name: get-latest-filings
   slug: agentfilings-com-get-latest-filings
+  url: https://artifacts.apis.io/agentfilings-com/skills/agentfilings-com-get-latest-filings.md
 - name: probe-coverage
   slug: agentfilings-com-probe-coverage
+  url: https://artifacts.apis.io/agentfilings-com/skills/agentfilings-com-probe-coverage.md
 slug: agentfilings-com
 tags:
 - SEC

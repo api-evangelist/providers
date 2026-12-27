@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://playcanvas.com/api
@@ -486,8 +488,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -506,10 +508,13 @@ skill_count: 3
 skills:
 - name: Branch and checkpoint a PlayCanvas project
   slug: playcanvas-branch-and-checkpoint
+  url: https://artifacts.apis.io/playcanvas/skills/playcanvas-branch-and-checkpoint.md
 - name: Export a project and download a self-hostable app
   slug: playcanvas-export-and-download
+  url: https://artifacts.apis.io/playcanvas/skills/playcanvas-export-and-download.md
 - name: Manage PlayCanvas project assets
   slug: playcanvas-manage-assets
+  url: https://artifacts.apis.io/playcanvas/skills/playcanvas-manage-assets.md
 slug: playcanvas
 tags:
 - Company

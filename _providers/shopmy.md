@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -64,26 +66,63 @@ apis:
   baseurl_source: declared
   description: Search the ShopMy catalog and resolve/rate product URLs (OAuth).
   name: ShopMy Catalog API
+  phrasing_intents:
+  - id: fetchUrlRate
+    intent: Get a user's merchant rate for a URL
+    question: What merchant rate does a user have for a product URL?
+  - id: searchCatalog
+    intent: Search or resolve products in the catalog
+    question: How do I find a product by name in the catalog?
+  phrasing_ops: 2
   slug: shopmy-catalog-api
 - baseURL: https://api.shopmy.us/v1/Partners
   baseurl_source: declared
   description: Create, edit and fetch a user's ShopMy shelf collections (OAuth).
   name: ShopMy Collections API
+  phrasing_intents:
+  - id: fetchCollections
+    intent: List a user's collections
+    question: Which collections does a user have saved?
+  - id: createCollection
+    intent: Create a public collection
+    question: How do I create a new public collection for a user?
+  - id: editCollection
+    intent: Edit a user's collection
+    question: How do I rename or edit an existing collection?
+  phrasing_ops: 3
   slug: shopmy-collections-api
 - baseURL: https://api.shopmy.us/v1/Partners
   baseurl_source: declared
   description: Create and fetch a user's ShopMy product links (OAuth).
   name: ShopMy Links API
+  phrasing_intents:
+  - id: fetchLinks
+    intent: List a user's product links
+    question: Which product links has a user created?
+  - id: createLink
+    intent: Create a product link from a URL
+    question: How do I add a product link from a URL?
+  phrasing_ops: 2
   slug: shopmy-links-api
 - baseURL: https://api.shopmy.us/v1/Partners
   baseurl_source: declared
   description: Brand Partner affiliate order reports (developer-key auth).
   name: ShopMy Order Reporting API
+  phrasing_intents:
+  - id: fetchOrderReport
+    intent: Report on orders to my brand
+    question: How do I pull a report of orders from my brand's affiliate programs?
+  phrasing_ops: 1
   slug: shopmy-order-reporting-api
 - baseURL: https://api.shopmy.us/v1/Partners
   baseurl_source: declared
   description: Read the authenticated user's public ShopMy profile (OAuth).
   name: ShopMy Profile API
+  phrasing_intents:
+  - id: fetchProfile
+    intent: Get my public profile
+    question: What public profile information is available for the user I'm authenticated as?
+  phrasing_ops: 1
   slug: shopmy-profile-api
 - description: Server-to-server affiliate tracking routes a brand calls to report completed orders to ShopMy for creator commission attribution, and to keep those commissions accurate through returns, edits and canc
   name: ShopMy Tracking API
@@ -92,6 +131,11 @@ apis:
   baseurl_source: declared
   description: OAuth token exchange for developer applications.
   name: ShopMy O Auth API
+  phrasing_intents:
+  - id: oauthExchangeToken
+    intent: Exchange an OAuth code for a long-term access token
+    question: How do I turn the authorization code from the OAuth redirect into a long-term access token?
+  phrasing_ops: 1
   slug: shopmy-oauth-api
 artifact_total: 26
 asyncapis:
@@ -374,7 +418,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 21.3
     contract_governance: 31.8
@@ -382,7 +426,7 @@ score:
     developer_ergonomics: 59.9
     discoverability: 73.2
     operational_transparency: 19.0
-  previous_composite: 47.3
+  previous_composite: 47.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -399,8 +443,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -419,12 +463,16 @@ skill_count: 4
 skills:
 - name: Build and edit a ShopMy collection
   slug: shopmy-build-collection
+  url: https://artifacts.apis.io/shopmy/skills/shopmy-build-collection.md
 - name: Create a ShopMy product link
   slug: shopmy-create-product-link
+  url: https://artifacts.apis.io/shopmy/skills/shopmy-create-product-link.md
 - name: Pull a ShopMy brand order report
   slug: shopmy-pull-order-report
+  url: https://artifacts.apis.io/shopmy/skills/shopmy-pull-order-report.md
 - name: Report a ShopMy order for commission attribution
   slug: shopmy-report-order-for-attribution
+  url: https://artifacts.apis.io/shopmy/skills/shopmy-report-order-for-attribution.md
 slug: shopmy
 tags:
 - Company

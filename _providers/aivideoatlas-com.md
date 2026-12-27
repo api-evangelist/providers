@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -243,8 +245,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 8.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -264,24 +266,34 @@ skill_count: 10
 skills:
 - name: best-prompt-skill
   slug: best-prompt-skill
+  url: https://artifacts.apis.io/aivideoatlas-com/skills/best-prompt-skill.md
 - name: find-shot-skill
   slug: find-shot-skill
+  url: https://artifacts.apis.io/aivideoatlas-com/skills/find-shot-skill.md
 - name: fix-prompt-skill
   slug: fix-prompt-skill
+  url: https://artifacts.apis.io/aivideoatlas-com/skills/fix-prompt-skill.md
 - name: get-guide-skill
   slug: get-guide-skill
+  url: https://artifacts.apis.io/aivideoatlas-com/skills/get-guide-skill.md
 - name: get-prices-skill
   slug: get-prices-skill
+  url: https://artifacts.apis.io/aivideoatlas-com/skills/get-prices-skill.md
 - name: get-workflow-skill
   slug: get-workflow-skill
+  url: https://artifacts.apis.io/aivideoatlas-com/skills/get-workflow-skill.md
 - name: plan-shots-skill
   slug: plan-shots-skill
+  url: https://artifacts.apis.io/aivideoatlas-com/skills/plan-shots-skill.md
 - name: recommend-model-skill
   slug: recommend-model-skill
+  url: https://artifacts.apis.io/aivideoatlas-com/skills/recommend-model-skill.md
 - name: refine-shot-skill
   slug: refine-shot-skill
+  url: https://artifacts.apis.io/aivideoatlas-com/skills/refine-shot-skill.md
 - name: whats-new-skill
   slug: whats-new-skill
+  url: https://artifacts.apis.io/aivideoatlas-com/skills/whats-new-skill.md
 slug: aivideoatlas-com
 tags:
 - Artificial Intelligence

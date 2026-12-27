@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,28 +51,54 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.kaedim3d.com/api/v1
   baseurl_source: declared
   description: Fetch generated assets and projects
   name: Kaedim Assets API
+  phrasing_intents:
+  - id: fetchRequest
+    intent: Check a generation request's status
+    question: Has my 2D-to-3D generation request finished?
+  - id: fetchAll
+    intent: List generated assets
+    question: Which generated assets did I create last month?
+  - id: fetchProjects
+    intent: List a developer's projects
+    question: What projects does my developer account have?
+  phrasing_ops: 3
   slug: kaedim-assets-api
 - baseURL: https://api.kaedim3d.com/api/v1
   baseurl_source: declared
   description: Token refresh
   name: Kaedim Auth API
+  phrasing_intents:
+  - id: refreshJWT
+    intent: Get a new JWT with a refresh token
+    question: How do I get a fresh access token when my JWT expires?
+  phrasing_ops: 1
   slug: kaedim-auth-api
 - baseURL: https://api.kaedim3d.com/api/v1
   baseurl_source: declared
   description: Submit images for 3D asset generation
   name: Kaedim Generation API
+  phrasing_intents:
+  - id: processImage
+    intent: Generate a 3D model from images
+    question: How do I turn a photo or sketch into a 3D model?
+  phrasing_ops: 1
   slug: kaedim-generation-api
 - baseURL: https://api.kaedim3d.com/api/v1
   baseurl_source: declared
   description: Register a webhook endpoint and obtain a JWT
   name: Kaedim Webhooks API
+  phrasing_intents:
+  - id: registerHook
+    intent: Register a webhook endpoint
+    question: How do I get Kaedim to send generation results to my own server?
+  phrasing_ops: 1
   slug: kaedim-webhooks-api
 artifact_total: 16
 asyncapis:
@@ -301,7 +329,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 70.2
     contract_governance: 31.8
@@ -309,7 +337,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 45.2
-  previous_composite: 48.9
+  previous_composite: 49.4
   provenance:
     conformance: first-party
     contracts:
@@ -329,8 +357,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 21.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -349,6 +377,7 @@ skill_count: 1
 skills:
 - name: Generate a 3D asset from images with Kaedim
   slug: kaedim-generate-3d-asset
+  url: https://artifacts.apis.io/kaedim/skills/kaedim-generate-3d-asset.md
 slug: kaedim
 tags:
 - Company

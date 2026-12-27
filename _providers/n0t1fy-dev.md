@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -65,21 +67,50 @@ apis:
   baseurl_source: declared
   description: The health API from n0t1fy-dev — 2 operation(s) for health.
   name: n0t1fy-dev Health API
+  phrasing_intents:
+  - id: healthz_healthz_get
+    intent: Check liveness of the service
+    question: Is the service up and running right now?
+  - id: readyz_readyz_get
+    intent: Check readiness of the service
+    question: Is the service ready to accept traffic?
+  phrasing_ops: 2
   slug: n0t1fy-dev-health-api
 - baseURL: https://api.n0t1fy.dev
   baseurl_source: declared
   description: The keys API from n0t1fy-dev — 1 operation(s) for keys.
   name: n0t1fy-dev Keys API
+  phrasing_intents:
+  - id: create_test_key_v1_test_keys_post
+    intent: Get a test API key without signing in
+    question: Can I get a test API key right away without creating an account?
+  phrasing_ops: 1
   slug: n0t1fy-dev-keys-api
 - baseURL: https://api.n0t1fy.dev
   baseurl_source: declared
   description: The messages API from n0t1fy-dev — 2 operation(s) for messages.
   name: n0t1fy-dev Messages API
+  phrasing_intents:
+  - id: create_message_route_v1_messages_post
+    intent: Send a transactional SMS
+    question: How do I send a one-time verification code by SMS?
+  - id: get_message_route_v1_messages__message_id__get
+    intent: Check an SMS delivery status
+    question: Has the verification code I sent been delivered?
+  phrasing_ops: 2
   slug: n0t1fy-dev-messages-api
 - baseURL: https://api.n0t1fy.dev
   baseurl_source: declared
   description: The verifications API from n0t1fy-dev — 2 operation(s) for verifications.
   name: n0t1fy-dev Verifications API
+  phrasing_intents:
+  - id: start_verification_route_v1_verifications_post
+    intent: Start a phone number verification by SMS
+    question: How do I send a six-digit code to a user's phone for verification?
+  - id: check_verification_route_v1_verifications__verification_id__check_post
+    intent: Check a user's verification code
+    question: How do I confirm the code a user typed matches the one they were sent?
+  phrasing_ops: 2
   slug: n0t1fy-dev-verifications-api
 artifact_total: 18
 common:
@@ -292,7 +323,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 44.95
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 67.0
     catalog_earned_first_party: 12.0
     catalog_gap: 48.0
@@ -328,8 +359,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 16.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

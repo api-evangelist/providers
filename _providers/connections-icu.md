@@ -46,8 +46,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: served
@@ -55,7 +57,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 67.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 224
   human_in_the_loop: 9
@@ -824,8 +826,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -847,12 +849,16 @@ skill_count: 4
 skills:
 - name: add-and-enrich-contact
   slug: connections-icu-add-and-enrich-contact
+  url: https://artifacts.apis.io/connections-icu/skills/connections-icu-add-and-enrich-contact.md
 - name: follow-up-triage
   slug: connections-icu-follow-up-triage
+  url: https://artifacts.apis.io/connections-icu/skills/connections-icu-follow-up-triage.md
 - name: host-an-event
   slug: connections-icu-host-an-event
+  url: https://artifacts.apis.io/connections-icu/skills/connections-icu-host-an-event.md
 - name: warm-introduction
   slug: connections-icu-warm-introduction
+  url: https://artifacts.apis.io/connections-icu/skills/connections-icu-warm-introduction.md
 slug: connections-icu
 tags:
 - Company

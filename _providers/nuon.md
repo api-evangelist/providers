@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 180
   human_in_the_loop: 8
@@ -932,8 +934,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -956,14 +958,19 @@ skill_count: 5
 skills:
 - name: Create an install and follow its provision workflow
   slug: nuon-create-and-provision-install
+  url: https://artifacts.apis.io/nuon/skills/nuon-create-and-provision-install.md
 - name: Create a BYOC app and manage its config
   slug: nuon-create-and-sync-app
+  url: https://artifacts.apis.io/nuon/skills/nuon-create-and-sync-app.md
 - name: Add and build app components
   slug: nuon-manage-components
+  url: https://artifacts.apis.io/nuon/skills/nuon-manage-components.md
 - name: Create an API token and identify the current account
   slug: nuon-provision-static-token
+  url: https://artifacts.apis.io/nuon/skills/nuon-provision-static-token.md
 - name: Subscribe to org workflow lifecycle webhooks
   slug: nuon-subscribe-org-webhooks
+  url: https://artifacts.apis.io/nuon/skills/nuon-subscribe-org-webhooks.md
 slug: nuon
 tags:
 - Company

@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 61
   human_in_the_loop: 11
@@ -369,8 +371,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -396,16 +398,22 @@ skill_count: 6
 skills:
 - name: obeliskgate-com-acknowledge-migration
   slug: obeliskgate-com-acknowledge-migration
+  url: https://artifacts.apis.io/obeliskgate-com/skills/obeliskgate-com-acknowledge-migration.md
 - name: obeliskgate-com-add-website-and-scan
   slug: obeliskgate-com-add-website-and-scan
+  url: https://artifacts.apis.io/obeliskgate-com/skills/obeliskgate-com-add-website-and-scan.md
 - name: obeliskgate-com-create-org-add-website-scan
   slug: obeliskgate-com-create-org-add-website-scan
+  url: https://artifacts.apis.io/obeliskgate-com/skills/obeliskgate-com-create-org-add-website-scan.md
 - name: obeliskgate-com-mcp-initialize-and-list-tools
   slug: obeliskgate-com-mcp-initialize-and-list-tools
+  url: https://artifacts.apis.io/obeliskgate-com/skills/obeliskgate-com-mcp-initialize-and-list-tools.md
 - name: obeliskgate-com-project-profile-update
   slug: obeliskgate-com-project-profile-update
+  url: https://artifacts.apis.io/obeliskgate-com/skills/obeliskgate-com-project-profile-update.md
 - name: obeliskgate-com-register-app
   slug: obeliskgate-com-register-app
+  url: https://artifacts.apis.io/obeliskgate-com/skills/obeliskgate-com-register-app.md
 slug: obeliskgate-com
 tags:
 - Authentication

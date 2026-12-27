@@ -32,7 +32,7 @@ agent_readiness:
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.5
-  scored_at: '2026-12-20'
+  score: 43.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 39
   human_in_the_loop: 2
@@ -96,16 +98,6 @@ apis:
   slug: google-chrome-challenge-api
 - baseURL: https://chromemanagement.googleapis.com
   baseurl_source: declared
-  description: The Customers API from Google Chrome — 71 operation(s) for customers.
-  name: Google Chrome Customers API
-  slug: google-chrome-customers-api
-- baseURL: https://chromepolicy.googleapis.com
-  baseurl_source: declared
-  description: The Media API from Google Chrome — 2 operation(s) for media.
-  name: Google Chrome Media API
-  slug: google-chrome-media-api
-- baseURL: https://chromemanagement.googleapis.com
-  baseurl_source: declared
   description: The Operations API from Google Chrome — 3 operation(s) for operations.
   name: Google Chrome Operations API
   slug: google-chrome-operations-api
@@ -124,7 +116,47 @@ apis:
   description: The Records API from Google Chrome — 2 operation(s) for records.
   name: Google Chrome Records API
   slug: google-chrome-records-api
-artifact_total: 135
+- baseURL: https://chromemanagement.googleapis.com/v1
+  baseurl_source: declared
+  description: Operations for retrieving information about Chrome apps, extensions, and Android apps available to managed devices.
+  name: Google Chrome App Details API
+  slug: google-chrome-app-details-api
+- baseURL: https://chromemanagement.googleapis.com/v1
+  baseurl_source: declared
+  description: Operations for generating reports about browsers, devices, installed apps, extensions, and app usage within the enterprise.
+  name: Google Chrome Reports API
+  slug: google-chrome-reports-api
+- baseURL: https://chromemanagement.googleapis.com/v1
+  baseurl_source: declared
+  description: Operations for retrieving telemetry data from managed ChromeOS devices including hardware specs, OS version, CPU, memory, storage, and network information.
+  name: Google Chrome Telemetry Devices API
+  slug: google-chrome-telemetry-devices-api
+- baseURL: https://chromemanagement.googleapis.com/v1
+  baseurl_source: declared
+  description: Operations for listing telemetry events from managed ChromeOS devices such as USB peripherals, audio, network state changes, and hardware status events.
+  name: Google Chrome Telemetry Events API
+  slug: google-chrome-telemetry-events-api
+- baseURL: https://chromemanagement.googleapis.com/v1
+  baseurl_source: declared
+  description: Operations for managing telemetry notification configurations that enable push notifications for telemetry events.
+  name: Google Chrome Telemetry Notification Configs API
+  slug: google-chrome-telemetry-notification-configs-api
+- baseURL: https://chromemanagement.googleapis.com/v1
+  baseurl_source: declared
+  description: Operations for retrieving telemetry information associated with managed users on ChromeOS devices.
+  name: Google Chrome Telemetry Users API
+  slug: google-chrome-telemetry-users-api
+- baseURL: https://chromemanagement.googleapis.com
+  baseurl_source: declared
+  description: The Customers API from Google Chrome, for customers.
+  name: Google Chrome Customers API
+  slug: google-chrome-customers-api
+- baseURL: https://chromepolicy.googleapis.com
+  baseurl_source: declared
+  description: The Media API from Google Chrome, for media.
+  name: Google Chrome Media API
+  slug: google-chrome-media-api
+artifact_total: 143
 collections:
 - collection_type: open
   name: Google Chrome Management App Details API
@@ -148,6 +180,16 @@ collections:
   name: Google Chrome Management App Details Telemetry Users API
   slug: open-google-chrome-telemetry-users-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/google-chrome/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://support.google.com/
+  title: ''
+  type: Support
+  url: https://support.google.com/?utm_source=about&utm_medium=referral&utm_campaign=footer-link
 - group: design
   href: https://artifacts.apis.io/google-chrome/rules/google-chrome-rules.yml
   title: ''
@@ -195,7 +237,7 @@ common:
 - group: build
   href: https://artifacts.apis.io/google-chrome/mcp/google-chrome-tool-crosswalk.yml
   title: ''
-  type: ToolCrosswalk
+  type: X-ToolCrosswalk
   url: mcp/google-chrome-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/google-chrome/mcp/google-chrome-mcp.yml
@@ -210,12 +252,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/google-chrome/hosts/google-chrome-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/google-chrome-hosts.yml
 - group: build
   href: https://artifacts.apis.io/google-chrome/integrations/google-chrome-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/google-chrome-integration-edges.yml
 - group: build
   href: https://artifacts.apis.io/google-chrome/packages/google-chrome-packages.yml
@@ -247,7 +289,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/google-chrome/capabilities/google-chrome-capability-edges.yml
   title: Google Chrome Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/google-chrome-capability-edges.yml
 - group: build
   title: ''
@@ -403,7 +445,7 @@ common:
   type: AgentSkills
   url: https://github.com/googlechrome/modern-web-guidance-src
 created: '2024'
-description: Collection of APIs and resources for the Google Chrome browser and Chrome platform.
+description: Google Docs is an online word processing application that allows individuals and businesses to create, edit, and collaborate on documents in real time. It integrates with other Google Workspace tools such as Drive, Gmail, and Chat, and includes AI features like Gemini for drafting and formatting assistance. The service is offered to users of Google Workspace plans, including business and enterprise customers.
 features:
 - Chrome Extensions Manifest V3 platform
 - Chrome DevTools Protocol for browser automation
@@ -676,13 +718,13 @@ modified: '2026-09-16'
 name: Google Chrome
 nav: Providers
 network: true
-overview: 'Google Chrome publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Challenge API, Customers API, Media API, and 13 more. Tagged areas include Browser, Chrome Extensions, Developer Tools, and Web Platform.
+overview: 'Google Chrome publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Challenge API, Operations API, Platforms API, and 19 more. Tagged areas include Browser, Chrome Extensions, Developer Tools, Web Platform, and Document Editing.
 
 
   The Google Chrome catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Chrome''s developer surface includes sandbox, authentication, engineering blog, YouTube channel, release notes, changelog, documentation, and 49 more developer resources.'
+  Google Chrome''s developer surface includes support, sandbox, authentication, engineering blog, YouTube channel, release notes, changelog, and 51 more developer resources.'
 plans:
 - name: Google Chrome Plans Pricing
   plan_count: 4
@@ -705,16 +747,16 @@ rules:
     warn: 3
   slug: google-chrome-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 107
+  effective_rule_count: 112
   extends:
   - spectral:oas
   name: Google Chrome API Rules
-  rule_count: 66
+  rule_count: 71
   severity_counts:
-    error: 57
+    error: 58
     hint: 0
-    info: 1
-    warn: 8
+    info: 4
+    warn: 9
   slug: google-chrome-rules
 scopes:
 - name: Google Chrome Scopes
@@ -723,7 +765,7 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: strong
-  composite: 56.9
+  composite: 56.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -733,7 +775,7 @@ score:
       score: 41.3
       weight: 0.15
     - against: base
-      contribution: -5.96
+      contribution: -5.93
       facet: open_source
       score: 0.0
       weight: 0.1
@@ -743,45 +785,46 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.62
+    base: 59.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.88
+    uncapped: 56.59
   coverage:
-    artifact_dirs: 43
-    catalog_earned: 51.8
+    artifact_dirs: 46
+    catalog_earned: 61.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 63.3
+    catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: -0.3
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 83.0
-    developer_ergonomics: 75.6
-    discoverability: 43.3
+    contract_quality: 80.0
+    developer_ergonomics: 72.7
+    discoverability: 53.3
     operational_transparency: 57.1
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 56.7
+  previous_composite: 56.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 7
+      marker_coverage: 53.8
+      total: 13
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -800,12 +843,24 @@ security:
   name: Google Chrome Vulnerability Disclosure
   slug: google-chrome-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: google-chrome-count-chrome-usage
+  slug: google-chrome-count-chrome-usage
+  url: https://artifacts.apis.io/google-chrome/skills/google-chrome-count-chrome-usage.md
+- name: google-chrome-query-records
+  slug: google-chrome-query-records
+  url: https://artifacts.apis.io/google-chrome/skills/google-chrome-query-records.md
 slug: google-chrome
 tags:
 - Browser
 - Chrome Extensions
 - Developer Tools
 - Web Platform
+- Document Editing
+- Collaboration
+- Cloud Storage
+- Productivity
 use_cases:
 - Building and publishing Chrome browser extensions
 - Automating browser testing and debugging

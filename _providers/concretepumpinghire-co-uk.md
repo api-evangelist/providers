@@ -237,6 +237,7 @@ skill_count: 1
 skills:
 - name: request-pump-hire-quote
   slug: concretepumpinghire-co-uk-request-pump-hire-quote
+  url: https://artifacts.apis.io/concretepumpinghire-co-uk/skills/concretepumpinghire-co-uk-request-pump-hire-quote.md
 slug: concretepumpinghire-co-uk
 tags:
 - Company

@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 2
@@ -89,101 +91,318 @@ apis:
   baseurl_source: declared
   description: Operations operations
   name: Azure Database for MySQL Operations API
+  phrasing_intents:
+  - id: Operations_List
+    intent: List Azure Database for MySQL provider operations
+    question: Which operations does the Azure Database for MySQL resource provider support?
+  phrasing_ops: 1
   slug: microsoft-azure-mysql-operations-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: Servers operations
   name: Azure Database for MySQL Servers API
+  phrasing_intents:
+  - id: Servers_List
+    intent: List all MySQL flexible servers in a subscription
+    question: Which Azure Database for MySQL flexible servers exist across my whole subscription?
+  - id: Servers_ListByResourceGroup
+    intent: List MySQL flexible servers in a resource group
+    question: What MySQL flexible servers are in one resource group?
+  - id: Servers_Get
+    intent: Get a MySQL flexible server
+    question: How do I look up one MySQL flexible server by name?
+  - id: Servers_Create
+    intent: Create or replace a MySQL flexible server
+    question: How do I create a new Azure Database for MySQL flexible server?
+  - id: Servers_Update
+    intent: Update a MySQL flexible server
+    question: How do I change the SKU or tags on an existing MySQL flexible server?
+  - id: Servers_Delete
+    intent: Delete a MySQL flexible server
+    question: How do I delete an Azure Database for MySQL flexible server?
+  - id: Servers_DetachVNet
+    intent: Detach a virtual network from a MySQL flexible server
+    question: How do I detach a VNet from a flexible MySQL server?
+  - id: Servers_Failover
+    intent: Fail over a MySQL flexible server
+    question: How do I manually fail over a flexible MySQL server to its replica?
+  phrasing_ops: 13
   slug: microsoft-azure-mysql-servers-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The AdvancedThreatProtectionSettings API from Azure Database for MySQL — 2 operation(s) for advancedthreatprotectionsettings.
   name: Azure Database for MySQL Advanced Threat Protection Settings API
+  phrasing_intents:
+  - id: AdvancedThreatProtectionSettings_List
+    intent: List MySQL flexible server threat protection settings
+    question: Is threat detection enabled for my MySQL flexible server?
+  - id: AdvancedThreatProtectionSettings_Get
+    intent: Get a MySQL flexible server threat protection setting
+    question: Is threat detection turned on for my MySQL flexible server?
+  - id: AdvancedThreatProtectionSettings_UpdatePut
+    intent: Replace a MySQL flexible server threat protection setting
+    question: How do I fully replace a threat protection setting on a MySQL flexible server?
+  - id: AdvancedThreatProtectionSettings_Update
+    intent: Patch a MySQL flexible server threat protection setting
+    question: Can I turn on threat detection on a MySQL flexible server without replacing the whole setting?
+  phrasing_ops: 4
   slug: microsoft-azure-mysql-advancedthreatprotectionsettings-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The AzureADAdministrators API from Azure Database for MySQL — 2 operation(s) for azureadadministrators.
   name: Azure Database for MySQL Azure AD Administrators API
+  phrasing_intents:
+  - id: AzureADAdministrators_ListByServer
+    intent: List Azure AD administrators on a MySQL flexible server
+    question: Which Azure AD users are configured as administrators on my MySQL flexible server?
+  - id: AzureADAdministrators_Get
+    intent: Get an Azure AD administrator on a MySQL flexible server
+    question: What role and object ID does a specific AAD administrator have on my MySQL flexible server?
+  - id: AzureADAdministrators_CreateOrUpdate
+    intent: Set an Azure AD administrator on a MySQL flexible server
+    question: How do I make an Azure AD user the administrator of my MySQL flexible server?
+  - id: AzureADAdministrators_Delete
+    intent: Remove an Azure AD administrator from a MySQL server
+    question: How do I remove a user who is set as an Azure AD administrator on my MySQL flexible server?
+  phrasing_ops: 4
   slug: microsoft-azure-mysql-azureadadministrators-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The BackupAndExport API from Azure Database for MySQL — 2 operation(s) for backupandexport.
   name: Azure Database for MySQL Backup And Export API
+  phrasing_intents:
+  - id: BackupAndExport_Create
+    intent: Export a flexible MySQL server backup
+    question: How do I export a backup of my flexible MySQL server to a storage account?
+  - id: BackupAndExport_ValidateBackup
+    intent: Validate a flexible MySQL backup
+    question: Is a backup possible for my flexible MySQL server right now?
+  phrasing_ops: 2
   slug: microsoft-azure-mysql-backupandexport-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Backups API from Azure Database for MySQL — 2 operation(s) for backups.
   name: Azure Database for MySQL Backups API
+  phrasing_intents:
+  - id: Backups_ListByServer
+    intent: List backups of a flexible MySQL server
+    question: What backups are available for my flexible MySQL server?
+  - id: Backups_Get
+    intent: Get a backup of a flexible MySQL server
+    question: How do I fetch one backup file from a flexible MySQL server?
+  - id: Backups_Put
+    intent: Create a backup on a flexible MySQL server
+    question: Can I create a new backup on a flexible MySQL server?
+  phrasing_ops: 3
   slug: microsoft-azure-mysql-backups-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Configurations API from Azure Database for MySQL — 3 operation(s) for configurations.
   name: Azure Database for MySQL Configurations API
+  phrasing_intents:
+  - id: Configurations_ListByServer
+    intent: List MySQL flexible server configurations
+    question: Which MySQL configuration settings are available on my flexible server?
+  - id: Configurations_Get
+    intent: Get a MySQL flexible server configuration
+    question: What is the current value of a specific MySQL flexible server configuration?
+  - id: Configurations_CreateOrUpdate
+    intent: Set a MySQL flexible server configuration
+    question: How do I change a MySQL flexible server configuration value?
+  - id: Configurations_Update
+    intent: Patch a MySQL flexible server configuration
+    question: Can I partially update a MySQL flexible server configuration without replacing it?
+  - id: Configurations_BatchUpdate
+    intent: Update many MySQL flexible server configurations at once
+    question: Can I change several MySQL flexible server configurations in one request?
+  phrasing_ops: 5
   slug: microsoft-azure-mysql-configurations-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Databases API from Azure Database for MySQL — 2 operation(s) for databases.
   name: Azure Database for MySQL Databases API
+  phrasing_intents:
+  - id: Databases_ListByServer
+    intent: List databases on a MySQL flexible server
+    question: Which databases exist on my Azure Database for MySQL flexible server?
+  - id: Databases_Get
+    intent: Get a MySQL flexible database
+    question: What are the details of one database on my MySQL flexible server?
+  - id: Databases_CreateOrUpdate
+    intent: Create or update a MySQL flexible database
+    question: How do I create a new database on a MySQL flexible server?
+  - id: Databases_Delete
+    intent: Delete a MySQL flexible database
+    question: How do I drop a database from a MySQL flexible server?
+  phrasing_ops: 4
   slug: microsoft-azure-mysql-databases-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The LocationBasedCapabilitySet API from Azure Database for MySQL — 2 operation(s) for locationbasedcapabilityset.
   name: Azure Database for MySQL Location Based Capability Set API
+  phrasing_intents:
+  - id: LocationBasedCapabilitySet_List
+    intent: List MySQL capabilities for a region
+    question: Which MySQL versions and SKUs are available in a given Azure region?
+  - id: LocationBasedCapabilitySet_Get
+    intent: Get a MySQL capability set for a region
+    question: What does a specific MySQL capability set in a region contain?
+  phrasing_ops: 2
   slug: microsoft-azure-mysql-locationbasedcapabilityset-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The LogFiles API from Azure Database for MySQL — 1 operation(s) for logfiles.
   name: Azure Database for MySQL Log Files API
+  phrasing_intents:
+  - id: LogFiles_ListByServer
+    intent: List MySQL server log files
+    question: Which log files are available on my MySQL flexible server?
+  phrasing_ops: 1
   slug: microsoft-azure-mysql-logfiles-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The LongRunningBackup API from Azure Database for MySQL — 1 operation(s) for longrunningbackup.
   name: Azure Database for MySQL Long Running Backup API
+  phrasing_intents:
+  - id: LongRunningBackup_Create
+    intent: Create a long-running backup of a MySQL flexible server
+    question: How do I create a backup of a MySQL flexible server that runs for a long time?
+  phrasing_ops: 1
   slug: microsoft-azure-mysql-longrunningbackup-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The LongRunningBackups API from Azure Database for MySQL — 2 operation(s) for longrunningbackups.
   name: Azure Database for MySQL Long Running Backups API
+  phrasing_intents:
+  - id: LongRunningBackups_List
+    intent: List long-running backups of a MySQL flexible server
+    question: Which long-running backups exist for my MySQL flexible server?
+  - id: LongRunningBackups_Get
+    intent: Get a long-running backup of a MySQL flexible server
+    question: How do I fetch one long-running backup by name?
+  phrasing_ops: 2
   slug: microsoft-azure-mysql-longrunningbackups-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Maintenances API from Azure Database for MySQL — 2 operation(s) for maintenances.
   name: Azure Database for MySQL Maintenances API
+  phrasing_intents:
+  - id: Maintenances_List
+    intent: List MySQL flexible server maintenance windows
+    question: What maintenance windows are scheduled for my MySQL flexible server?
+  - id: Maintenances_Read
+    intent: Get one MySQL flexible server maintenance window
+    question: When is a specific maintenance window on my MySQL flexible server?
+  - id: Maintenances_Update
+    intent: Update a MySQL flexible server maintenance window
+    question: Can I change the schedule of a maintenance window on my MySQL flexible server?
+  phrasing_ops: 3
   slug: microsoft-azure-mysql-maintenances-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The PrivateLinkResources API from Azure Database for MySQL — 2 operation(s) for privatelinkresources.
   name: Azure Database for MySQL Private Link Resources API
+  phrasing_intents:
+  - id: PrivateLinkResources_ListByServer
+    intent: List private link resources for a MySQL flexible server
+    question: Which private link groups are available for my MySQL flexible server?
+  - id: PrivateLinkResources_Get
+    intent: Get one private link resource for a MySQL flexible server
+    question: How do I look up a single private link group on my MySQL flexible server?
+  phrasing_ops: 2
   slug: microsoft-azure-mysql-privatelinkresources-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Providers API from Azure Database for MySQL — 1 operation(s) for providers.
   name: Azure Database for MySQL Providers API
+  phrasing_intents:
+  - id: GetPrivateDnsZoneSuffix_Execute
+    intent: Get the private DNS zone suffix for MySQL
+    question: What private DNS zone suffix should I use for private endpoints on MySQL?
+  phrasing_ops: 1
   slug: microsoft-azure-mysql-providers-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Replicas API from Azure Database for MySQL — 1 operation(s) for replicas.
   name: Azure Database for MySQL Replicas API
+  phrasing_intents:
+  - id: Replicas_ListByServer
+    intent: List replicas of a flexible MySQL server
+    question: Which replicas exist for my flexible MySQL server?
+  phrasing_ops: 1
   slug: microsoft-azure-mysql-replicas-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The ServersMigration API from Azure Database for MySQL — 1 operation(s) for serversmigration.
   name: Azure Database for MySQL Servers Migration API
+  phrasing_intents:
+  - id: ServersMigration_CutoverMigration
+    intent: Cutover a MySQL import migration
+    question: How do I switch the source DNS over to the flexible server after a MySQL import?
+  phrasing_ops: 1
   slug: microsoft-azure-mysql-serversmigration-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Subscriptions API from Azure Database for MySQL — 6 operation(s) for subscriptions.
   name: Azure Database for MySQL Subscriptions API
+  phrasing_intents:
+  - id: CheckNameAvailabilityWithoutLocation_Execute
+    intent: Check a MySQL server name for availability
+    question: Is a MySQL server name already taken in my subscription?
+  - id: LocationBasedCapabilities_List
+    intent: List MySQL capabilities for a region
+    question: What MySQL server versions and SKUs are offered in a given region?
+  - id: CheckNameAvailability_Execute
+    intent: Check if a MySQL server name is available
+    question: Is the MySQL server name I want to pick already taken?
+  - id: CheckVirtualNetworkSubnetUsage_Execute
+    intent: Check subnet usage for a virtual network
+    question: Is a subnet in my virtual network already used by another MySQL server?
+  - id: OperationProgress_Get
+    intent: Check progress of a long-running MySQL operation
+    question: Has my long-running MySQL operation finished yet?
+  - id: OperationResults_Get
+    intent: Get the result of a long-running MySQL operation
+    question: What was the outcome of a long-running MySQL operation?
+  phrasing_ops: 6
   slug: microsoft-azure-mysql-subscriptions-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Firewall Rules API from Azure Database for MySQL — 2 operation(s) for firewall rules.
   name: Azure Database for MySQL Firewall Rules API
+  phrasing_intents:
+  - id: FirewallRules_ListByServer
+    intent: List firewall rules on a MySQL flexible server
+    question: Which firewall rules are configured on my MySQL flexible server?
+  - id: FirewallRules_Get
+    intent: Get a MySQL flexible server firewall rule
+    question: What IP range does a specific firewall rule on my MySQL flexible server cover?
+  - id: FirewallRules_CreateOrUpdate
+    intent: Create or update a MySQL flexible server firewall rule
+    question: How do I allow a new IP range to connect to my MySQL flexible server?
+  - id: FirewallRules_Delete
+    intent: Delete a MySQL flexible server firewall rule
+    question: How do I block an IP range by removing its firewall rule?
+  phrasing_ops: 4
   slug: microsoft-azure-mysql-firewall-rules-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Private Endpoint Connections API from Azure Database for MySQL — 2 operation(s) for private endpoint connections.
   name: Azure Database for MySQL Private Endpoint Connections API
+  phrasing_intents:
+  - id: PrivateEndpointConnections_ListByServer
+    intent: List private endpoint connections on a MySQL flexible server
+    question: Which private endpoint connections are attached to my MySQL flexible server?
+  - id: PrivateEndpointConnections_Get
+    intent: Get a private endpoint connection on a MySQL flexible server
+    question: What is the approval state of one private endpoint connection on my MySQL flexible server?
+  - id: PrivateEndpointConnections_CreateOrUpdate
+    intent: Approve or reject a MySQL private endpoint connection
+    question: How do I approve a pending private endpoint connection on my MySQL Flexible Server?
+  - id: PrivateEndpointConnections_Delete
+    intent: Delete a private endpoint connection
+    question: How do I remove a private endpoint connection?
+  phrasing_ops: 4
   slug: microsoft-azure-mysql-private-endpoint-connections-api
 artifact_total: 89
 collections:
@@ -627,13 +846,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 62.08
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
@@ -641,7 +860,7 @@ score:
     developer_ergonomics: 65.7
     discoverability: 71.7
     operational_transparency: 83.3
-  previous_composite: 61.9
+  previous_composite: 62.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -658,8 +877,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -678,8 +897,10 @@ skill_count: 2
 skills:
 - name: create-mysql-database
   slug: microsoft-azure-mysql-create-database
+  url: https://artifacts.apis.io/microsoft-azure-mysql/skills/microsoft-azure-mysql-create-database.md
 - name: tune-server-parameter
   slug: microsoft-azure-mysql-tune-server-parameter
+  url: https://artifacts.apis.io/microsoft-azure-mysql/skills/microsoft-azure-mysql-tune-server-parameter.md
 slug: microsoft-azure-mysql
 tags:
 - Database

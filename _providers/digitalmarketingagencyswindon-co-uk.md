@@ -230,6 +230,7 @@ skill_count: 1
 skills:
 - name: submit-enquiry
   slug: digitalmarketingagencyswindon-co-uk-submit-enquiry
+  url: https://artifacts.apis.io/digitalmarketingagencyswindon-co-uk/skills/digitalmarketingagencyswindon-co-uk-submit-enquiry.md
 slug: digitalmarketingagencyswindon-co-uk
 tags:
 - Company

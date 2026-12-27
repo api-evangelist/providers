@@ -205,6 +205,7 @@ skill_count: 1
 skills:
 - name: eposvo-com-dataset-skill
   slug: eposvo-com-dataset-skill
+  url: https://artifacts.apis.io/eposvo-com/skills/eposvo-com-dataset-skill.md
 slug: eposvo-com
 tags:
 - Company

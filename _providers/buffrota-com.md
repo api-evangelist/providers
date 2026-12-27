@@ -193,8 +193,10 @@ skill_count: 2
 skills:
 - name: buffrota-com-dataset-search-and-stats
   slug: buffrota-com-dataset-search-and-stats
+  url: https://artifacts.apis.io/buffrota-com/skills/buffrota-com-dataset-search-and-stats.md
 - name: buffrota-com-enquiry-process
   slug: buffrota-com-enquiry-process
+  url: https://artifacts.apis.io/buffrota-com/skills/buffrota-com-enquiry-process.md
 slug: buffrota-com
 tags:
 - Data

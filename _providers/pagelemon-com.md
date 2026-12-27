@@ -39,16 +39,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.6
-  scored_at: '2026-12-20'
+  score: 54.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 201
   human_in_the_loop: 10
@@ -330,7 +332,7 @@ score:
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
@@ -344,7 +346,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.2
+  previous_composite: 56.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -361,8 +363,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 42.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -388,14 +390,19 @@ skill_count: 5
 skills:
 - name: pagelemon-com-book-a-visit
   slug: pagelemon-com-book-a-visit
+  url: https://artifacts.apis.io/pagelemon-com/skills/pagelemon-com-book-a-visit.md
 - name: pagelemon-com-create-and-render-view
   slug: pagelemon-com-create-and-render-view
+  url: https://artifacts.apis.io/pagelemon-com/skills/pagelemon-com-create-and-render-view.md
 - name: pagelemon-com-export-workspace
   slug: pagelemon-com-export-workspace
+  url: https://artifacts.apis.io/pagelemon-com/skills/pagelemon-com-export-workspace.md
 - name: pagelemon-com-purchase-checkout
   slug: pagelemon-com-purchase-checkout
+  url: https://artifacts.apis.io/pagelemon-com/skills/pagelemon-com-purchase-checkout.md
 - name: pagelemon-com-view-analytics
   slug: pagelemon-com-view-analytics
+  url: https://artifacts.apis.io/pagelemon-com/skills/pagelemon-com-view-analytics.md
 slug: pagelemon-com
 tags:
 - Website Builder

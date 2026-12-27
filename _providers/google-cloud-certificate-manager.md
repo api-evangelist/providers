@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 2
@@ -62,38 +64,53 @@ agentic_access:
   summary_line: 75 operations · 44 acting · 2 human-in-the-loop
 api_count: 3
 apis:
-- baseURL: https://certificatemanager.googleapis.com
+- baseURL: https://certificatemanager.googleapis.com/v1
   baseurl_source: declared
-  description: The Projects API from Google Cloud Certificate Manager — 44 operation(s) for projects.
+  description: Operations for managing certificate maps
+  name: Google Cloud Certificate Manager Certificate Maps API
+  slug: google-cloud-certificate-manager-certificatemaps-api
+- baseURL: https://certificatemanager.googleapis.com/v1
+  baseurl_source: declared
+  description: Operations for managing TLS certificates
+  name: Google Cloud Certificate Manager Certificates API
+  slug: google-cloud-certificate-manager-certificates-api
+- baseURL: https://certificatemanager.googleapis.com/v1
+  baseurl_source: declared
+  description: Operations for managing DNS authorizations
+  name: Google Cloud Certificate Manager Dns Authorizations API
+  slug: google-cloud-certificate-manager-dnsauthorizations-api
+- baseURL: https://privateca.googleapis.com
+  baseurl_source: declared
+  description: The Projects API from Google Cloud Certificate Manager, for projects.
   name: Google Cloud Certificate Manager Projects API
   phrasing_intents:
-  - id: certificatemanager.projects.locations.get
+  - id: privateca.projects.locations.get
     intent: Get a location
     question: What details are available for one location in Certificate Manager?
-  - id: certificatemanager.projects.locations.list
+  - id: privateca.projects.locations.list
     intent: List locations
     question: Which locations support Certificate Manager?
-  - id: certificatemanager.projects.locations.trustConfigs.create
-    intent: Create a trust config
-    question: How do I define a trust config for workload certificate validation?
-  - id: certificatemanager.projects.locations.trustConfigs.list
-    intent: List trust configs
-    question: What trust configs are defined in my project?
-  - id: certificatemanager.projects.locations.trustConfigs.delete
-    intent: Delete a trust config
-    question: Can I delete a trust config I no longer use?
-  - id: certificatemanager.projects.locations.trustConfigs.get
-    intent: Get a trust config
-    question: What trust stores and allowlisted certificates does a trust config use?
-  - id: certificatemanager.projects.locations.trustConfigs.patch
-    intent: Update a trust config
-    question: How do I change the trust stores on an existing trust config?
-  - id: certificatemanager.projects.locations.certificateIssuanceConfigs.create
-    intent: Create a certificate issuance config
-    question: How do I set up automatic certificate issuance for workloads?
+  - id: privateca.projects.locations.caPools.patch
+    intent: Update a private CA pool
+    question: How do I change the tier of a private CA pool?
+  - id: privateca.projects.locations.caPools.delete
+    intent: Delete a private CA pool
+    question: How do I delete a private CA pool?
+  - id: privateca.projects.locations.caPools.get
+    intent: Get a private CA pool
+    question: What are the details of one private CA pool?
+  - id: privateca.projects.locations.caPools.list
+    intent: List private CA pools
+    question: Which private CA pools exist in my project?
+  - id: privateca.projects.locations.caPools.create
+    intent: Create a private CA pool
+    question: How do I create a private CA pool in Certificate Authority Manager?
+  - id: privateca.projects.locations.caPools.getIamPolicy
+    intent: Get the IAM policy on a CA pool
+    question: Who has access to a private CA pool?
   phrasing_ops: 75
   slug: google-cloud-certificate-manager-projects-api
-artifact_total: 31
+artifact_total: 34
 collections:
 - collection_type: postman
   name: Google Cloud Certificate Manager CertificateMaps API
@@ -117,6 +134,11 @@ collections:
   name: Google Cloud Certificate Manager CertificateMaps DnsAuthorizations API
   slug: open-google-cloud-certificate-manager-dnsauthorizations-api
 common:
+- group: other
+  href: https://artifacts.apis.io/google-cloud-certificate-manager/overlays/google-cloud-certificate-manager-projects-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/google-cloud-certificate-manager-projects-api-phrasing-overlay.yaml
 - group: auth
   title: ''
   type: Security
@@ -198,12 +220,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/google-cloud-certificate-manager/hosts/google-cloud-certificate-manager-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/google-cloud-certificate-manager-hosts.yml
 - group: build
   href: https://artifacts.apis.io/google-cloud-certificate-manager/integrations/google-cloud-certificate-manager-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/google-cloud-certificate-manager-integration-edges.yml
 - group: build
   href: https://artifacts.apis.io/google-cloud-certificate-manager/packages/google-cloud-certificate-manager-packages.yml
@@ -395,13 +417,13 @@ modified: '2026-11-11'
 name: Google Cloud Certificate Manager
 nav: Providers
 network: true
-overview: 'Google Cloud Certificate Manager publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Projects API. Tagged areas include Certificate Management, Certificates, Load Balancing, Security, and SSL.
+overview: 'Google Cloud Certificate Manager publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Certificate Maps API, Certificates API, Dns Authorizations API, and 1 more. Tagged areas include Certificate Management, Certificates, Load Balancing, Security, and SSL.
 
 
   The Google Cloud Certificate Manager catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Certificate Manager''s developer surface includes CLI, changelog, sandbox, authentication, developer portal, getting-started guide, documentation, and 41 more developer resources.'
+  Google Cloud Certificate Manager''s developer surface includes CLI, changelog, sandbox, authentication, developer portal, getting-started guide, documentation, and 42 more developer resources.'
 plans:
 - name: Google Cloud Certificate Manager Plans Pricing
   plan_count: 5
@@ -424,16 +446,16 @@ rules:
     warn: 3
   slug: google-cloud-certificate-manager-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 104
+  effective_rule_count: 108
   extends:
   - spectral:oas
   name: Google Cloud Certificate Manager API Rules
-  rule_count: 63
+  rule_count: 67
   severity_counts:
-    error: 56
+    error: 55
     hint: 0
     info: 1
-    warn: 6
+    warn: 11
   slug: google-cloud-certificate-manager-rules
 scopes:
 - name: Google Cloud Certificate Manager Scopes
@@ -442,7 +464,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 73.5
+  composite: 72.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -457,9 +479,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 70.3
+    base: 69.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.52
+    uncapped: 72.79
   coverage:
     artifact_dirs: 45
     catalog_earned: 86.8
@@ -467,24 +489,24 @@ score:
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -1.8
   facets:
     access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 74.8
-    developer_ergonomics: 75.7
-    discoverability: 78.6
+    contract_quality: 70.0
+    developer_ergonomics: 72.7
+    discoverability: 89.3
     operational_transparency: 78.6
-  previous_composite: 73.4
+  previous_composite: 74.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 1
-    mcp: derived
+      marker_coverage: 25.0
+      total: 4
+    mcp: unknown
     skills: derived
   regulatory:
     applies: true
@@ -492,8 +514,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -516,6 +538,7 @@ skill_count: 1
 skills:
 - name: deploy-google-managed-certificate
   slug: google-cloud-certificate-manager-deploy-google-managed-certificate
+  url: https://artifacts.apis.io/google-cloud-certificate-manager/skills/google-cloud-certificate-manager-deploy-google-managed-certificate.md
 slug: google-cloud-certificate-manager
 tags:
 - Certificate Management

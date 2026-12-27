@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -131,7 +133,12 @@ apis:
   description: The Onchain Risk Oracle API from EveBrief, for onchain risk oracle.
   name: EveBrief Risk Oracle Onchain Risk Oracle API
   slug: evebrief-org-onchain-risk-oracle-api
-artifact_total: 25
+- baseURL: https://oracle.evebrief.org
+  baseurl_source: declared
+  description: The Stats API from EveBrief Risk Oracle, for stats.
+  name: EveBrief Risk Oracle Stats API
+  slug: evebrief-org-stats-api
+artifact_total: 26
 common:
 - group: other
   href: https://artifacts.apis.io/evebrief-org/capabilities/evebrief-org-capability-edges.yml
@@ -324,7 +331,7 @@ modified: '2026-12-06'
 name: EveBrief Risk Oracle
 nav: Providers
 network: true
-overview: 'EveBrief Risk Oracle publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Healthz API, .well Known API, Base API, and 11 more. Tagged areas include Agents, A2A, x402, XRPL, and Blockchain.
+overview: 'EveBrief Risk Oracle publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Healthz API, .well Known API, Base API, and 12 more. Tagged areas include Agents, A2A, x402, XRPL, and Blockchain.
 
 
   The EveBrief Risk Oracle catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -380,7 +387,7 @@ score:
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 35.6
@@ -388,7 +395,7 @@ score:
     developer_ergonomics: 20.3
     discoverability: 81.7
     operational_transparency: 28.6
-  previous_composite: 44.3
+  previous_composite: 44.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -405,8 +412,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -429,8 +436,10 @@ skill_count: 2
 skills:
 - name: check-an-address-for-on-chain-risk-with-ero
   slug: evebrief-org-onchain-risk-check
+  url: https://artifacts.apis.io/evebrief-org/skills/evebrief-org-onchain-risk-check.md
 - name: risk-check
   slug: evebrief-org-risk-check
+  url: https://artifacts.apis.io/evebrief-org/skills/evebrief-org-risk-check.md
 slug: evebrief-org
 tags:
 - Agents

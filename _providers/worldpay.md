@@ -16,7 +16,7 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -27,11 +27,11 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
     mcp_registry_listing: na
-    mcp_server: documented
+    mcp_server: false
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
@@ -40,16 +40,18 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 45.8
-  scored_at: '2026-12-20'
+  score: 47.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 69
   human_in_the_loop: 0
@@ -68,16 +70,9 @@ apis:
 - description: Send funds to customer bank accounts with search capabilities for tracking. Supports bank transfer payouts with beneficiary account verification integration.
   name: Worldpay Account Payouts API
   slug: worldpay-account-payouts-api
-- baseURL: https://access.worldpay.com
-  baseurl_source: declared
-  description: Standalone risk assessment API for advanced fraud prevention. Returns risk scores and recommendations that link with the Card Payments API via riskProfile to reduce chargebacks and fraudulent transact
+- description: Standalone risk assessment API for advanced fraud prevention. Returns risk scores and recommendations that link with the Card Payments API via riskProfile to reduce chargebacks and fraudulent transact
   name: Worldpay FraudSight API
-  phrasing_intents:
-  - id: assessment
-    intent: Get a fraud risk assessment
-    question: How do I check whether a transaction is likely fraudulent?
-  phrasing_ops: 1
-  slug: worldpay-fraudsight-api
+  slug: worldpay-fraudsight-api-2
 - description: Identity verification for regulatory compliance supporting 3D Secure authentication. Enables Strong Customer Authentication (SCA) required under PSD2 regulations in Europe.
   name: Worldpay 3DS API
   slug: worldpay-3ds-api
@@ -90,7 +85,9 @@ apis:
 - description: Low-code secure payment integration using hosted payment pages. Minimal PCI scope integration option allowing merchants to embed a secure payment form without handling raw card data.
   name: Worldpay Hosted Payment Pages API
   slug: worldpay-hosted-payment-pages-api
-- description: Configure webhooks to receive real-time status updates for payment events. Requires HTTPS endpoints with SHA-256 or stronger TLS certificates.
+- baseURL: https://access.worldpay.com
+  baseurl_source: declared
+  description: Configure webhooks to receive real-time status updates for payment events. Requires HTTPS endpoints with SHA-256 or stronger TLS certificates.
   name: Worldpay Events API
   slug: worldpay-events-api
 - description: Validate beneficiary bank account details before initiating payouts to reduce failed transfers and fraud. Supports SSL/TLS client certificate authentication as an alternative method.
@@ -115,25 +112,6 @@ apis:
     question: How do I finish the 3D Secure challenge after the user answers?
   phrasing_ops: 2
   slug: worldpay-3ds-actions-api
-- baseURL: https://access.worldpay.com
-  baseurl_source: declared
-  description: The Accounts API from Worldpay — 4 operation(s) for accounts.
-  name: Worldpay Accounts API
-  phrasing_intents:
-  - id: ReceiveTransferRequestForAccount
-    intent: Get one account's details
-    question: What are the details of a single account number?
-  - id: ReceiveTransferRequest
-    intent: List my accounts
-    question: Which accounts do I have access to?
-  - id: GetStatements
-    intent: Query account statement items
-    question: What transactions happened on an account between two dates?
-  - id: postAccountsTransfer
-    intent: Transfer funds between accounts
-    question: How do I move money from one of my accounts to another?
-  phrasing_ops: 4
-  slug: worldpay-accounts-api
 - baseURL: https://access.worldpay.com
   baseurl_source: declared
   description: The AchVerifications API from Worldpay — 1 operation(s) for achverifications.
@@ -265,37 +243,6 @@ apis:
     question: Has this party passed identity verification?
   phrasing_ops: 2
   slug: worldpay-identity-verification-api
-- baseURL: https://access.worldpay.com
-  baseurl_source: declared
-  description: The Manage payments API from Worldpay — 15 operation(s) for manage payments.
-  name: Worldpay Manage payments API
-  phrasing_intents:
-  - id: settle
-    intent: Settle a payment for its full amount
-    question: How do I collect all the funds from a customer's authorized payment?
-  - id: partialSettlement
-    intent: Settle a payment for a partial amount
-    question: Can I collect only part of a customer's authorized funds?
-  - id: refund
-    intent: Refund a settled payment in full
-    question: How do I refund the full amount of a settled payment?
-  - id: partialRefund
-    intent: Refund part of a settled payment
-    question: Can I refund only part of a settled payment?
-  - id: cancel
-    intent: Cancel a full authorization
-    question: Can I cancel an authorized payment that I'm not going to settle?
-  - id: partialCancel
-    intent: Cancel part of an authorization
-    question: Can I cancel only part of an authorized amount?
-  - id: increaseAuthorize
-    intent: Increase an estimated authorization
-    question: Can I raise the amount of an estimated authorization?
-  - id: reversal
-    intent: Reverse a sale
-    question: How do I reverse a sale that was submitted too soon?
-  phrasing_ops: 15
-  slug: worldpay-manage-payments-api
 - baseURL: https://access.worldpay.com
   baseurl_source: declared
   description: The MoneyTransfers API from Worldpay — 2 operation(s) for moneytransfers.
@@ -546,9 +493,28 @@ apis:
     question: Can I create a verified token for a single one-click purchase?
   phrasing_ops: 2
   slug: worldpay-verifiedtokens-api
-- baseURL: https://access.worldpay.com
+- baseURL: https://try.access.worldpay.com
   baseurl_source: declared
-  description: The Card Payments API from Worldpay — 2 operation(s) for card payments.
+  description: The Accounts API from Worldpay, for accounts.
+  name: Worldpay Accounts API
+  phrasing_intents:
+  - id: ReceiveTransferRequest
+    intent: Transfer funds between accounts
+    question: How do I move money from one of my accounts to another?
+  - id: ReceiveTransferRequestForAccount
+    intent: Get one account's details
+    question: What are the details of a single account number?
+  - id: ReceiveTransferRequest
+    intent: List my accounts
+    question: Which accounts do I have access to?
+  - id: GetStatements
+    intent: Query account statement items
+    question: What transactions happened on an account between two dates?
+  phrasing_ops: 4
+  slug: worldpay-accounts-api
+- baseURL: https://try.access.worldpay.com
+  baseurl_source: declared
+  description: The Card Payments API from Worldpay, for card payments.
   name: Worldpay Card Payments API
   phrasing_intents:
   - id: authorize
@@ -559,9 +525,9 @@ apis:
     question: How do I charge a customer's card again for a repeat payment without them present?
   phrasing_ops: 2
   slug: worldpay-card-payments-api
-- baseURL: https://access.worldpay.com
+- baseURL: https://try.access.worldpay.com
   baseurl_source: declared
-  description: The Foreign Exchange API from Worldpay — 5 operation(s) for foreign exchange.
+  description: The Foreign Exchange API from Worldpay, for foreign exchange.
   name: Worldpay Foreign Exchange API
   phrasing_intents:
   - id: getFXrates
@@ -587,9 +553,40 @@ apis:
     question: What markup is applied to my FX rates as an MCP customer?
   phrasing_ops: 7
   slug: worldpay-foreign-exchange-api
-- baseURL: https://access.worldpay.com
+- baseURL: https://try.access.worldpay.com
   baseurl_source: declared
-  description: The Payment Queries API from Worldpay — 3 operation(s) for payment queries.
+  description: The Manage Payments API from Worldpay, for manage payments.
+  name: Worldpay Manage Payments API
+  phrasing_intents:
+  - id: settle
+    intent: Settle a payment for its full amount
+    question: How do I collect all the funds from a customer's authorized payment?
+  - id: partialSettlement
+    intent: Settle a payment for a partial amount
+    question: Can I collect only part of a customer's authorized funds?
+  - id: refund
+    intent: Refund a settled payment in full
+    question: How do I refund the full amount of a settled payment?
+  - id: partialRefund
+    intent: Refund part of a settled payment
+    question: Can I refund only part of a settled payment?
+  - id: cancel
+    intent: Cancel a full authorization
+    question: Can I cancel an authorized payment that I'm not going to settle?
+  - id: partialCancel
+    intent: Cancel part of an authorization
+    question: Can I cancel only part of an authorized amount?
+  - id: increaseAuthorize
+    intent: Increase an estimated authorization
+    question: Can I raise the amount of an estimated authorization?
+  - id: reversal
+    intent: Reverse a sale
+    question: How do I reverse a sale that was submitted too soon?
+  phrasing_ops: 15
+  slug: worldpay-manage-payments-api
+- baseURL: https://try.access.worldpay.com
+  baseurl_source: declared
+  description: The Payment Queries API from Worldpay, for payment queries.
   name: Worldpay Payment Queries API
   phrasing_intents:
   - id: queryByDateRange
@@ -603,7 +600,11 @@ apis:
     question: How do I find a payment that was processed before 25 June 2024?
   phrasing_ops: 3
   slug: worldpay-payment-queries-api
-artifact_total: 87
+artifact_total: 210
+asyncapis:
+- description: ''
+  name: Worldpay Webhooks
+  slug: worldpay-webhooks
 collections:
 - collection_type: open
   name: 3DS 3DS actions API
@@ -705,6 +706,114 @@ collections:
   name: 3DS 3DS actions VerifiedTokens API
   slug: open-worldpay-verifiedtokens-api
 common:
+- group: design
+  href: https://artifacts.apis.io/worldpay/rules/worldpay-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/worldpay-rules.yml
+- group: design
+  href: https://artifacts.apis.io/worldpay/json-ld/worldpay-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/worldpay-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/worldpay/vocabulary/worldpay-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/worldpay-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/worldpay/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/worldpay/asyncapi/worldpay-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/worldpay-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/worldpay/data-model/worldpay-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/worldpay-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/worldpay/conventions/worldpay-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/worldpay-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/worldpay/conventions/worldpay-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/worldpay-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/worldpay/security/worldpay-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/worldpay-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/worldpay/errors/worldpay-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/worldpay-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/worldpay/conformance/worldpay-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/worldpay-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/worldpay/overlays/worldpay-3ds-actions-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/worldpay-3ds-actions-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/worldpay/llms/worldpay-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/worldpay-llms.txt
+- group: other
+  href: https://artifacts.apis.io/worldpay/a2a/worldpay-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/worldpay-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/worldpay/well-known/worldpay-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/worldpay-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/worldpay/hosts/worldpay-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/worldpay-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/worldpay/integrations/worldpay-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/worldpay-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/worldpay/vendors/worldpay-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/worldpay-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/worldpay/packages/worldpay-packages.yml
+  title: ''
+  type: Packages
+  url: packages/worldpay-packages.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://privacy.worldpay.com/policies/en
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.worldpay.com/en-AE/news
+- group: auth
+  href: https://artifacts.apis.io/worldpay/security/worldpay-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/worldpay-vulnerability-disclosure.yml
 - group: company
   title: ''
   type: Blog
@@ -720,7 +829,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/worldpay/capabilities/worldpay-capability-edges.yml
   title: Worldpay Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/worldpay-capability-edges.yml
 - group: operate
   title: ''
@@ -814,6 +923,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/worldpay-data-license.yml
+coverage:
+  checked: '2026-12-24'
+  detail: OpenAPI specifications are behind authentication on docs.worldpay.com.
+  evidence:
+  - status: 200
+    url: https://docs.worldpay.com/access/products/3ds/openapi
+  reason: auth-required
+  state: gated
 created: '2026-06-13'
 description: Worldpay is a global payment processing platform (part of FIS) offering REST APIs for payment acceptance, transaction management, tokenization, recurring billing, fraud prevention, and global acquiring services. It supports card payments, digital wallets, alternative payment methods, payouts, foreign exchange, and hosted payment pages across more than 146 countries.
 finops:
@@ -825,6 +942,354 @@ finops:
   slug: finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/worldpay.png
+json_schemas:
+- name: authenticationFailed
+  property_count: 7
+  slug: worldpay-3-ds-authenticate-200-response-authentication-failed
+- name: authenticated (Cartes Bancaires)
+  property_count: 7
+  slug: worldpay-3-ds-authenticate-200-response-cartes-bancaires
+- name: authenticated
+  property_count: 7
+  slug: worldpay-3-ds-authenticate-200-response
+- name: challenged
+  property_count: 5
+  slug: worldpay-3-ds-authenticate-challenged-200-response
+- name: 3DS_authenticate
+  property_count: 6
+  slug: worldpay-3-ds-authenticate
+- name: 3DS_verify
+  property_count: 3
+  slug: worldpay-3-ds-verify
+- name: AccountByEntityResponse
+  property_count: 3
+  slug: worldpay-account-by-entity-response
+- name: Matched name inquiry and declined CVC (not verified result)
+  property_count: 5
+  slug: worldpay-account-name-inquiry-response-with-outcome-not-verified
+- name: Card unsupported for name inquiry and not verified result
+  property_count: 5
+  slug: worldpay-account-name-inquiry-response-with-outcome-not-verified-with-refusal-code
+- name: Matched name inquiry including risk factors (verified result)
+  property_count: 3
+  slug: worldpay-account-name-inquiry-response-with-risk-factors
+- name: AccountResponse
+  property_count: 2
+  slug: worldpay-account-response
+- name: ApmPaymentRequestV2
+  property_count: 4
+  slug: worldpay-apm-payment-request-v2
+- name: ApmPaymentResourceNoActions
+  property_count: 5
+  slug: worldpay-apm-payment-resource-no-actions
+- name: ApmPaymentResourceNoActionsSettlement
+  property_count: 5
+  slug: worldpay-apm-payment-resource-no-actions-settlement
+- name: ApmPaymentResourceQuery
+  property_count: 4
+  slug: worldpay-apm-payment-resource-query
+- name: ApmPaymentResourceWithRedirectV2
+  property_count: 8
+  slug: worldpay-apm-payment-resource-with-redirect-v2
+- name: BalanceAccount
+  property_count: 11
+  slug: worldpay-balance-account
+- name: BankAccount
+  property_count: 16
+  slug: worldpay-bank-account
+- name: BeneficialOwners
+  property_count: 15
+  slug: worldpay-beneficial-owners
+- name: BrowsePartiesPage
+  property_count: 2
+  slug: worldpay-browse-parties-page
+- name: Card
+  property_count: 9
+  slug: worldpay-card
+- name: ChallengeResponse201
+  property_count: 2
+  slug: worldpay-challenge-response201
+- name: ChallengeResponse202
+  property_count: 0
+  slug: worldpay-challenge-response202
+- name: Company
+  property_count: 26
+  slug: worldpay-company
+- name: customerInitiatedTransaction
+  property_count: 13
+  slug: worldpay-customer-initiated-transaction
+- name: DeactivateParty
+  property_count: 4
+  slug: worldpay-deactivate-party
+- name: DeviceDataRequest
+  property_count: 1
+  slug: worldpay-device-data-request
+- name: DeviceDataResponse201
+  property_count: 2
+  slug: worldpay-device-data-response201
+- name: DeviceDataResponse202
+  property_count: 2
+  slug: worldpay-device-data-response202
+- name: exemptions_assessment_200_response
+  property_count: 4
+  slug: worldpay-exemptions-assessment-200-response
+- name: exemptions_assessment
+  property_count: 7
+  slug: worldpay-exemptions-assessment
+- name: ExternalGetMarkupResponse
+  property_count: 5
+  slug: worldpay-external-get-markup-response
+- name: ExternalPostContractResponse
+  property_count: 7
+  slug: worldpay-external-post-contract-response
+- name: ExternalPostQuoteResponse
+  property_count: 3
+  slug: worldpay-external-post-quote-response
+- name: ExternalStatementResponseV2
+  property_count: 7
+  slug: worldpay-external-statement-response-v2
+- name: fraudsight_assess_200_response
+  property_count: 6
+  slug: worldpay-fraudsight-assess-200-response
+- name: fraudsight_assess
+  property_count: 8
+  slug: worldpay-fraudsight-assess
+- name: fraudsight_updateChargeback
+  property_count: 8
+  slug: worldpay-fraudsight-update-chargeback
+- name: fraudsight_updateFraud
+  property_count: 8
+  slug: worldpay-fraudsight-update-fraud
+- name: fraudsight_updatePayment
+  property_count: 9
+  slug: worldpay-fraudsight-update-payment
+- name: FulfillmentsRequest
+  property_count: 4
+  slug: worldpay-fulfillments-request
+- name: FulfillmentsResponse
+  property_count: 1
+  slug: worldpay-fulfillments-response
+- name: IdentityVerificationResponse
+  property_count: 9
+  slug: worldpay-identity-verification-response
+- name: IdentityVerification
+  property_count: 1
+  slug: worldpay-identity-verification
+- name: ItemFulfillmentsRequest
+  property_count: 4
+  slug: worldpay-item-fulfillments-request
+- name: ItemFulfillmentsResponse
+  property_count: 1
+  slug: worldpay-item-fulfillments-response
+- name: merchantInitiatedTransaction
+  property_count: 10
+  slug: worldpay-merchant-initiated-transaction
+- name: moneyTransfers_pushToCard_201_response
+  property_count: 3
+  slug: worldpay-money-transfers-push-to-card-201-response
+- name: moneyTransfers_pushToCard
+  property_count: 3
+  slug: worldpay-money-transfers-push-to-card
+- name: moneyTransfers_query_200_response
+  property_count: 3
+  slug: worldpay-money-transfers-query-200-response
+- name: paymentInstrument
+  property_count: 10
+  slug: worldpay-payment-instrument-card-details
+- name: PaymentRequest
+  property_count: 5
+  slug: worldpay-payment-request
+- name: payments_authorize_201_refusal_mit
+  property_count: 10
+  slug: worldpay-payments-authorize-201-refusal-mit
+- name: payments_authorize_201_refusal
+  property_count: 11
+  slug: worldpay-payments-authorize-201-refusal
+- name: payments_authorize_201_response
+  property_count: 11
+  slug: worldpay-payments-authorize-201-response
+- name: payments_events_200_response
+  property_count: 1
+  slug: worldpay-payments-events-200-response
+- name: payments_events_recovery_200_response
+  property_count: 1
+  slug: worldpay-payments-events-recovery-200-response
+- name: payments_increaseAuthorize_response
+  property_count: 5
+  slug: worldpay-payments-increase-authorize-response
+- name: payments_partialRefund
+  property_count: 4
+  slug: worldpay-payments-partial-refund
+- name: payments_partialSettle
+  property_count: 8
+  slug: worldpay-payments-partial-settle
+- name: payments_refund
+  property_count: 2
+  slug: worldpay-payments-refund
+- name: PaymentsResponse201
+  property_count: 2
+  slug: worldpay-payments-response201
+- name: PaymentsResponse202
+  property_count: 2
+  slug: worldpay-payments-response202
+- name: payments_sentForSettlement_201_response
+  property_count: 10
+  slug: worldpay-payments-sent-for-settlement-201-response
+- name: payments_settle
+  property_count: 7
+  slug: worldpay-payments-settle
+- name: payouts_basicDisbursement_201_response
+  property_count: 3
+  slug: worldpay-payouts-basic-disbursement-201-response
+- name: payouts_basicDisbursement
+  property_count: 3
+  slug: worldpay-payouts-basic-disbursement
+- name: payouts_fastAccess_201_response
+  property_count: 4
+  slug: worldpay-payouts-fast-access-201-response
+- name: payouts_fastAccess
+  property_count: 3
+  slug: worldpay-payouts-fast-access
+- name: payouts_payouts_200_response
+  property_count: 3
+  slug: worldpay-payouts-payouts-200-response
+- name: payouts_query_200_response
+  property_count: 3
+  slug: worldpay-payouts-query-200-response
+- name: Person
+  property_count: 25
+  slug: worldpay-person
+- name: postCreateContractItems
+  property_count: 6
+  slug: worldpay-post-create-contract-items
+- name: postCreateQuoteItems
+  property_count: 4
+  slug: worldpay-post-create-quote-items
+- name: pq_querybydaterange_200_response
+  property_count: 2
+  slug: worldpay-pq-querybydaterange-200-response
+- name: pq_querybypaymentid_200_response
+  property_count: 15
+  slug: worldpay-pq-querybypaymentid-200-response
+- name: pq_queryhistoricalpayments_200_response
+  property_count: 2
+  slug: worldpay-pq-queryhistoricalpayments-200-response
+- name: putMarkupRequestItems
+  property_count: 3
+  slug: worldpay-put-markup-request-items
+- name: QueryEventsResponse
+  property_count: 2
+  slug: worldpay-query-events-response
+- name: ReactivateParty
+  property_count: 2
+  slug: worldpay-reactivate-party
+- name: response200
+  property_count: 9
+  slug: worldpay-response200
+- name: riskFactors
+  property_count: 0
+  slug: worldpay-risk-factors
+- name: SoleTrader
+  property_count: 25
+  slug: worldpay-sole-trader
+- name: SplitRequest
+  property_count: 6
+  slug: worldpay-split-request
+- name: SplitResponse
+  property_count: 2
+  slug: worldpay-split-response
+- name: SuccessfulCreateTransactionResponse
+  property_count: 2
+  slug: worldpay-successful-create-transaction-response
+- name: token_creation
+  property_count: 6
+  slug: worldpay-token-creation
+- name: tokens_network_cryptograms_200_response
+  property_count: 2
+  slug: worldpay-tokens-network-cryptograms-200-response
+- name: tokens_network_cryptograms
+  property_count: 1
+  slug: worldpay-tokens-network-cryptograms
+- name: tokens_network_provision_200_response
+  property_count: 5
+  slug: worldpay-tokens-network-provision-200-response
+- name: tokens_network_provision
+  property_count: 2
+  slug: worldpay-tokens-network-provision
+- name: tokens_network_query_200_response
+  property_count: 4
+  slug: worldpay-tokens-network-query-200-response
+- name: tokens_token_200_response
+  property_count: 8
+  slug: worldpay-tokens-token-200-response
+- name: tokens_token_201_response
+  property_count: 8
+  slug: worldpay-tokens-token-201-response
+- name: tokens_token
+  property_count: 12
+  slug: worldpay-tokens-token
+- name: Transaction
+  property_count: 19
+  slug: worldpay-transaction
+- name: TransferRequest
+  property_count: 5
+  slug: worldpay-transfer-request
+- name: TransferResponse
+  property_count: 0
+  slug: worldpay-transfer-response
+- name: UpdateBalanceAccountRequest
+  property_count: 11
+  slug: worldpay-update-balance-account-request
+- name: verifications_ach_201_response
+  property_count: 3
+  slug: worldpay-verifications-ach-201-response
+- name: verifications_ach
+  property_count: 3
+  slug: worldpay-verifications-ach
+- name: verifiedTokens_cardOnFile_request
+  property_count: 7
+  slug: worldpay-verified-tokens-card-on-file-request
+- name: verifiedTokens_cardOnFile_response
+  property_count: 1
+  slug: worldpay-verified-tokens-card-on-file-response
+- name: verifiedTokens_oneTime_200_response
+  property_count: 1
+  slug: worldpay-verified-tokens-one-time-200-response
+- name: verifiedTokens_oneTime_201_response
+  property_count: 1
+  slug: worldpay-verified-tokens-one-time-201-response
+- name: verifiedTokens_oneTime_206_response
+  property_count: 1
+  slug: worldpay-verified-tokens-one-time-206-response
+- name: Wallet
+  property_count: 7
+  slug: worldpay-wallet
+- name: WP.FXT.SinglePayoutApi.Domain.PayoutBatch.V2.Models.BatchIdentifier
+  property_count: 2
+  slug: worldpay-wp-fxt-single-payout-api-domain-payout-batch-v2-models-batch-identifier
+- name: WP.FXT.SinglePayoutApi.Domain.PayoutBatch.V2.Models.PayoutBatchRequest
+  property_count: 3
+  slug: worldpay-wp-fxt-single-payout-api-domain-payout-batch-v2-models-payout-batch-request
+- name: WP.FXT.SinglePayoutApi.Domain.PayoutBatch.V2.Models.PayoutBatchUniqueIdAndUbrV3
+  property_count: 2
+  slug: worldpay-wp-fxt-single-payout-api-domain-payout-batch-v2-models-payout-batch-unique-id-and-ubr-v3
+- name: WP.FXT.SinglePayoutApi.Domain.PayoutItemSearch.V3.Models.GetOriginalItemResponse
+  property_count: 2
+  slug: worldpay-wp-fxt-single-payout-api-domain-payout-item-search-v3-models-get-original-item-response
+- name: WP.FXT.SinglePayoutApi.Domain.PayoutItemSearch.V3.Models.OriginalItem
+  property_count: 22
+  slug: worldpay-wp-fxt-single-payout-api-domain-payout-item-search-v3-models-original-item
+- name: WP.FXT.SinglePayoutApi.Domain.Payout.V3.Models.IndividualPayout
+  property_count: 4
+  slug: worldpay-wp-fxt-single-payout-api-domain-payout-v3-models-individual-payout
+- name: WP.FXT.SinglePayoutApi.Domain.Payout.V3.Models.SuccessResponseV3
+  property_count: 3
+  slug: worldpay-wp-fxt-single-payout-api-domain-payout-v3-models-success-response-v3
+jsonld:
+- class_count: 120
+  name: Worldpay Context
+  property_count: 135
+  slug: worldpay-context
 layout: provider
 mcp_servers:
 - description: ''
@@ -834,17 +1299,20 @@ modified: '2026-10-06'
 name: Worldpay
 nav: Providers
 network: true
-overview: 'Worldpay publishes 20 API contracts, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including FraudSight API, 3DS actions API, Accounts API, and 42 more. Tagged areas include Payments, Payment Processing, Payment Gateway, Tokenization, and Fraud Prevention.
+overview: 'Worldpay publishes 20 API contracts, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including Events API, 3DS actions API, AchVerifications API, and 42 more. Tagged areas include Payments, Payment Processing, Payment Gateway, Tokenization, and Fraud Prevention.
 
 
-  The Worldpay catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Worldpay catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Worldpay''s developer surface includes engineering blog, pricing, support, getting-started guide, authentication, documentation, signup flow, and 18 more developer resources.'
+  Worldpay''s developer surface includes engineering blog, pricing, support, getting-started guide, authentication, documentation, signup flow, and 40 more developer resources.'
 plans:
 - name: Plans
   plan_count: 6
   slug: plans
+- name: Worldpay Plans Pricing
+  plan_count: 0
+  slug: worldpay-plans-pricing
 - name: Worldpay Price Estimates
   plan_count: 0
   slug: worldpay-price-estimates
@@ -867,15 +1335,15 @@ rules:
     warn: 18
   slug: worldpay-rules
 score:
-  band: developing
-  composite: 50.2
+  band: strong
+  composite: 62.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.69
+      contribution: 1.98
       facet: regulatory
       mean: 19.5
-      score: 14.9
+      score: 32.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -883,41 +1351,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.6
+    base: 61.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.2
+    uncapped: 62.46
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 67.5
+    artifact_dirs: 42
+    catalog_earned: 88.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 47.5
+    catalog_gap: 26.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 12.3
   facets:
-    access_clarity: 66.0
-    contract_governance: 13.6
-    contract_quality: 55.6
-    developer_ergonomics: 51.2
-    discoverability: 76.7
-    operational_transparency: 38.1
-  previous_composite: 49.8
+    access_clarity: 74.5
+    contract_governance: 22.0
+    contract_quality: 71.6
+    developer_ergonomics: 52.9
+    discoverability: 80.4
+    operational_transparency: 54.8
+  previous_composite: 50.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 97.1
       derived: 0
       marker_coverage: 0.0
       total: 34
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 14.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 32.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -931,6 +1402,27 @@ security:
   name: Worldpay Domain Security
   slug: worldpay-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Worldpay Vulnerability Disclosure
+  slug: worldpay-vulnerability-disclosure
+  summary_line: Hackerone
+skill_count: 5
+skills:
+- name: worldpay-create-and-view-party
+  slug: worldpay-create-and-view-party
+  url: https://artifacts.apis.io/worldpay/skills/worldpay-create-and-view-party.md
+- name: worldpay-manage-payments-refund
+  slug: worldpay-manage-payments-refund
+  url: https://artifacts.apis.io/worldpay/skills/worldpay-manage-payments-refund.md
+- name: worldpay-payout-create-and-retrieve
+  slug: worldpay-payout-create-and-retrieve
+  url: https://artifacts.apis.io/worldpay/skills/worldpay-payout-create-and-retrieve.md
+- name: worldpay-settle-apm-payment
+  slug: worldpay-settle-apm-payment
+  url: https://artifacts.apis.io/worldpay/skills/worldpay-settle-apm-payment.md
+- name: worldpay-transfer-funds-between-accounts
+  slug: worldpay-transfer-funds-between-accounts
+  url: https://artifacts.apis.io/worldpay/skills/worldpay-transfer-funds-between-accounts.md
 slug: worldpay
 tags:
 - Payments

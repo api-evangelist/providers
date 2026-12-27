@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 48.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -69,47 +71,173 @@ apis:
   baseurl_source: declared
   description: The analytics-controller API from Moirai Labs — 7 operation(s) for analytics-controller.
   name: Moirai Labs Analytics Controller API
+  phrasing_intents:
+  - id: getTokenAnalysis
+    intent: Get token info for a contract
+    question: How do I see which tokens are on a contract I registered?
+  - id: getProductDashboard
+    intent: Get a product analytics dashboard
+    question: How do I get a product analytics dashboard for a contract?
+  - id: getProductMetrics
+    intent: Calculate product metrics
+    question: What are the total transactions, unique wallets, DAU, MAU and retention for a contract?
+  - id: getMethodAnalysis
+    intent: Calculate method usage on a contract
+    question: Which contract methods are used most?
+  - id: getDashboardAnalytics
+    intent: Get the legacy analytics dashboard
+    question: What does the legacy dashboard load endpoint return for a contract?
+  - id: getCohortAnalysis
+    intent: Calculate cohort analysis for a contract
+    question: How do I calculate cohort retention for a contract?
+  - id: getCohortTransactions
+    intent: Get cohort transaction data
+    question: Can I see cohort transaction history for a contract?
+  phrasing_ops: 7
   slug: moirailabs-com-analytics-controller-api
 - baseURL: https://api.moirailabs.com/api/v1
   baseurl_source: declared
   description: The analytics-invocation-controller API from Moirai Labs — 4 operation(s) for analytics-invocation-controller.
   name: Moirai Labs Analytics Invocation Controller API
+  phrasing_intents:
+  - id: create
+    intent: Submit a durable analytics calculation
+    question: How do I start a long-running analytics calculation that persists?
+  - id: cancel
+    intent: Cancel an analytics invocation
+    question: How do I stop an analytics calculation that is still running?
+  - id: status
+    intent: Check an analytics invocation's status
+    question: Has my analytics calculation finished yet?
+  - id: result
+    intent: Get an analytics invocation's stored result
+    question: Where do I fetch the result of a finished analytics calculation?
+  phrasing_ops: 4
   slug: moirailabs-com-analytics-invocation-controller-api
 - baseURL: https://api.moirailabs.com/api/v1
   baseurl_source: declared
   description: The contract-info-controller API from Moirai Labs — 6 operation(s) for contract-info-controller.
   name: Moirai Labs Contract Info Controller API
+  phrasing_intents:
+  - id: registerContract
+    intent: Register a contract for analytics
+    question: How do I register a smart contract so analytics start tracking it?
+  - id: getContract
+    intent: Get a registered contract
+    question: What information is stored for a contract I registered?
+  - id: fetchDataContract
+    intent: Fetch recent blockchain data for a contract
+    question: How do I pull the latest transaction data for a contract?
+  - id: getUserContracts
+    intent: List all my registered contracts
+    question: Which contracts have I registered for analytics?
+  - id: getContractStatus
+    intent: Check a contract's sync status
+    question: Is my contract's data up to date with the blockchain?
+  - id: deleteContract
+    intent: Delete a contract from analytics
+    question: How do I stop analytics on a contract?
+  phrasing_ops: 6
   slug: moirailabs-com-contract-info-controller-api
 - baseURL: https://api.moirailabs.com/api/v1
   baseurl_source: declared
   description: The functions-controller API from Moirai Labs — 1 operation(s) for functions-controller.
   name: Moirai Labs Functions Controller API
+  phrasing_intents:
+  - id: getTokensBalance
+    intent: Check token balances on a chain
+    question: How much token balance does a wallet have on a given chain?
+  phrasing_ops: 1
   slug: moirailabs-com-functions-controller-api
 - baseURL: https://api.moirailabs.com/api/v1
   baseurl_source: declared
   conformant_ops: 0
   description: The plan-controller API from Moirai Labs — 3 operation(s) for plan-controller.
   name: Moirai Labs Plan Controller API
+  phrasing_intents:
+  - id: getPlan
+    intent: Get a billing plan
+    question: What is the price and period of a particular billing plan?
+  - id: updatePlan
+    intent: Update a billing plan
+    question: How do I change the price or period of an existing plan?
+  - id: deletePlan
+    intent: Delete a billing plan
+    question: How do I remove a billing plan?
+  - id: getAllPlans
+    intent: List all billing plans
+    question: Which billing plans exist in my account?
+  - id: createPlan
+    intent: Create a billing plan
+    question: How do I add a new billing plan?
+  - id: getActivePlans
+    intent: List active billing plans
+    question: What plans are currently active?
+  phrasing_ops: 6
   slug: moirailabs-com-plan-controller-api
 - baseURL: https://api.moirailabs.com/api/v1
   baseurl_source: declared
   description: The report-controller API from Moirai Labs — 1 operation(s) for report-controller.
   name: Moirai Labs Report Controller API
+  phrasing_intents:
+  - id: getReports
+    intent: Get daily reports for a contract
+    question: How do I pull the daily report for a contract address?
+  phrasing_ops: 1
   slug: moirailabs-com-report-controller-api
 - baseURL: https://api.moirailabs.com/api/v1
   baseurl_source: declared
   description: The subscription-controller API from Moirai Labs — 2 operation(s) for subscription-controller.
   name: Moirai Labs Subscription Controller API
+  phrasing_intents:
+  - id: getSubscription
+    intent: Get a subscription
+    question: What plan and status does a subscription have?
+  - id: updateSubscription
+    intent: Change a subscription's plan or dates
+    question: How do I change the plan a subscription is on?
+  - id: createSubscription
+    intent: Create a subscription
+    question: How do I sign a user up for a plan?
+  phrasing_ops: 3
   slug: moirailabs-com-subscription-controller-api
 - baseURL: https://api.moirailabs.com/api/v1
   baseurl_source: declared
   description: The user-info-controller API from Moirai Labs — 3 operation(s) for user-info-controller.
   name: Moirai Labs User Info Controller API
+  phrasing_intents:
+  - id: getUser
+    intent: Get a user's profile
+    question: How do I look up a user's profile by UUID?
+  - id: updateUser
+    intent: Update a user's profile
+    question: How do I change a user's company or country?
+  - id: createUser
+    intent: Create a new user
+    question: How do I register a new user with the backend?
+  - id: getRegistrationStatus
+    intent: Check if a user is registered
+    question: Has a user already registered with the backend?
+  phrasing_ops: 4
   slug: moirailabs-com-user-info-controller-api
 - baseURL: https://api.moirailabs.com/api/v1
   baseurl_source: declared
   description: The wallet-profiling-controller API from Moirai Labs — 4 operation(s) for wallet-profiling-controller.
   name: Moirai Labs Wallet Profiling Controller API
+  phrasing_intents:
+  - id: simpleProfile
+    intent: Get a simple wallet profile
+    question: Can I get a basic profile for a wallet address on a chain?
+  - id: enrichedProfile
+    intent: Get an enriched wallet profile
+    question: Can I get a richer profile for a wallet address?
+  - id: getRequestStatus
+    intent: Check a wallet profiling request
+    question: Has my wallet profiling request finished?
+  - id: getCurrentQuota
+    intent: Check my wallet profiling quota
+    question: How many wallet profiling requests do I have left?
+  phrasing_ops: 4
   slug: moirailabs-com-wallet-profiling-controller-api
 artifact_total: 23
 common:
@@ -404,8 +532,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 23.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -428,10 +556,13 @@ skill_count: 3
 skills:
 - name: moirailabs-com-async-analytics-invocation
   slug: moirailabs-com-async-analytics-invocation
+  url: https://artifacts.apis.io/moirailabs-com/skills/moirailabs-com-async-analytics-invocation.md
 - name: moirailabs-com-cohort-and-method-report
   slug: moirailabs-com-cohort-and-method-report
+  url: https://artifacts.apis.io/moirailabs-com/skills/moirailabs-com-cohort-and-method-report.md
 - name: moirailabs-com-register-contract
   slug: moirailabs-com-register-contract
+  url: https://artifacts.apis.io/moirailabs-com/skills/moirailabs-com-register-contract.md
 slug: moirailabs-com
 tags:
 - Company

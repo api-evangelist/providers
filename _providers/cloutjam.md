@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'The v1 REST API behind Cloutdesk''s Agent Platform — the programmatic surface agencies, brands, and talent representatives use to run influencer marketing through AI agents. Cursor-paginated, URI-path '
@@ -227,7 +229,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 19.1
     contract_governance: 18.2
@@ -242,7 +244,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 27.1
+  previous_composite: 27.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -253,8 +255,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -274,36 +276,52 @@ skill_count: 16
 skills:
 - name: campaign-brief-drafting
   slug: cloutjam-campaign-brief-drafting
+  url: https://artifacts.apis.io/cloutjam/skills/cloutjam-campaign-brief-drafting.md
 - name: campaign-recap-reporting
   slug: cloutjam-campaign-recap-reporting
+  url: https://artifacts.apis.io/cloutjam/skills/cloutjam-campaign-recap-reporting.md
 - name: client-reporting
   slug: cloutjam-client-reporting
+  url: https://artifacts.apis.io/cloutjam/skills/cloutjam-client-reporting.md
 - name: compliance-check
   slug: cloutjam-compliance-check
+  url: https://artifacts.apis.io/cloutjam/skills/cloutjam-compliance-check.md
 - name: content-performance-analysis
   slug: cloutjam-content-performance-analysis
+  url: https://artifacts.apis.io/cloutjam/skills/cloutjam-content-performance-analysis.md
 - name: content-strategy
   slug: cloutjam-content-strategy
+  url: https://artifacts.apis.io/cloutjam/skills/cloutjam-content-strategy.md
 - name: deliverable-tracking
   slug: cloutjam-deliverable-tracking
+  url: https://artifacts.apis.io/cloutjam/skills/cloutjam-deliverable-tracking.md
 - name: influencer-contract-drafting
   slug: cloutjam-influencer-contract-drafting
+  url: https://artifacts.apis.io/cloutjam/skills/cloutjam-influencer-contract-drafting.md
 - name: influencer-contract-negotiation
   slug: cloutjam-influencer-contract-negotiation
+  url: https://artifacts.apis.io/cloutjam/skills/cloutjam-influencer-contract-negotiation.md
 - name: influencer-contract-review
   slug: cloutjam-influencer-contract-review
+  url: https://artifacts.apis.io/cloutjam/skills/cloutjam-influencer-contract-review.md
 - name: invoice-management
   slug: cloutjam-invoice-management
+  url: https://artifacts.apis.io/cloutjam/skills/cloutjam-invoice-management.md
 - name: media-kit-creation
   slug: cloutjam-media-kit-creation
+  url: https://artifacts.apis.io/cloutjam/skills/cloutjam-media-kit-creation.md
 - name: payout-orchestration
   slug: cloutjam-payout-orchestration
+  url: https://artifacts.apis.io/cloutjam/skills/cloutjam-payout-orchestration.md
 - name: proposal-drafting
   slug: cloutjam-proposal-drafting
+  url: https://artifacts.apis.io/cloutjam/skills/cloutjam-proposal-drafting.md
 - name: talent-communications
   slug: cloutjam-talent-communications
+  url: https://artifacts.apis.io/cloutjam/skills/cloutjam-talent-communications.md
 - name: talent-discovery
   slug: cloutjam-talent-discovery
+  url: https://artifacts.apis.io/cloutjam/skills/cloutjam-talent-discovery.md
 slug: cloutjam
 tags:
 - Company

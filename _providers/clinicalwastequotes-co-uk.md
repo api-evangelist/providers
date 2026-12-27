@@ -244,6 +244,7 @@ skill_count: 1
 skills:
 - name: submit-a-clinical-waste-enquiry
   slug: clinicalwastequotes-co-uk-submit-a-clinical-waste-enquiry
+  url: https://artifacts.apis.io/clinicalwastequotes-co-uk/skills/clinicalwastequotes-co-uk-submit-a-clinical-waste-enquiry.md
 slug: clinicalwastequotes-co-uk
 tags:
 - Company

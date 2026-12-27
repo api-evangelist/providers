@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: full
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: partial
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.0
-  scored_at: '2026-12-20'
+  score: 42.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -524,13 +526,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 57.37
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 35.6
@@ -544,7 +546,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 57.5
+  previous_composite: 57.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -565,8 +567,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 33.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -589,8 +591,10 @@ skill_count: 2
 skills:
 - name: gloom-sh-exposure-analysis
   slug: gloom-sh-exposure-analysis
+  url: https://artifacts.apis.io/gloom-sh/skills/gloom-sh-exposure-analysis.md
 - name: gloom-sh-reference-list-and-estimate
   slug: gloom-sh-reference-list-and-estimate
+  url: https://artifacts.apis.io/gloom-sh/skills/gloom-sh-reference-list-and-estimate.md
 slug: gloom-sh
 tags:
 - Finance

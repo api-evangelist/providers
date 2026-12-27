@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,43 +50,141 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://app.coordinatehq.com/api/v1
   baseurl_source: declared
   description: Discussion entries on projects, tasks, and goals.
   name: Coordinate Comments API
+  phrasing_intents:
+  - id: listProjectDiscussionEntries
+    intent: List a project's discussion entries
+    question: What comments have been posted on a project's discussion page?
+  - id: listTaskDiscussionEntries
+    intent: List comments on a task
+    question: How do I see the discussion on a specific task?
+  - id: createTaskDiscussionEntry
+    intent: Comment on a task
+    question: How do I post a comment on a task?
+  - id: listGoalDiscussionEntries
+    intent: List comments on a goal
+    question: What comments have been posted on a goal?
+  - id: listProjectComments
+    intent: List all comments on a project
+    question: Can I see every comment across a project's tasks and goals in one list?
+  phrasing_ops: 5
   slug: coordinate-comments-api
 - baseURL: https://app.coordinatehq.com/api/v1
   baseurl_source: declared
   description: Cross-entity bulk export firehose.
   name: Coordinate Entity API
+  phrasing_intents:
+  - id: listEntities
+    intent: Export all entities across types
+    question: How do I pull every project, task and stakeholder from Coordinate into my data warehouse?
+  phrasing_ops: 1
   slug: coordinate-entity-api
 - baseURL: https://app.coordinatehq.com/api/v1
   baseurl_source: declared
   description: Project goals / milestones with target dates.
   name: Coordinate Goals API
+  phrasing_intents:
+  - id: listGoals
+    intent: List a project's goals
+    question: What goals are set for a project?
+  - id: createGoal
+    intent: Create a goal for a project
+    question: How do I add a new goal to a project?
+  - id: getGoal
+    intent: Get one goal
+    question: What are the details of a single goal?
+  - id: updateGoal
+    intent: Update a goal
+    question: How do I change a goal's title or target date?
+  - id: downloadGoalFile
+    intent: Download a goal's file
+    question: How do I download a file attached to a goal?
+  phrasing_ops: 5
   slug: coordinate-goals-api
 - baseURL: https://app.coordinatehq.com/api/v1
   baseurl_source: declared
   description: Task groups (internally "Milestone").
   name: Coordinate Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List task groups in a project
+    question: What task groups are in a project?
+  - id: createGroup
+    intent: Create a task group
+    question: How do I create a task group in a project?
+  - id: getGroup
+    intent: Get one task group
+    question: What is the title and target date of a task group?
+  - id: updateGroup
+    intent: Update a task group
+    question: How do I rename a task group?
+  phrasing_ops: 4
   slug: coordinate-groups-api
 - baseURL: https://app.coordinatehq.com/api/v1
   baseurl_source: declared
   description: Customer organizations linking projects and stakeholders.
   name: Coordinate Organizations API
+  phrasing_intents:
+  - id: listOrganizations
+    intent: List organizations
+    question: Which organizations exist in my Coordinate account?
+  - id: createOrganization
+    intent: Create an organization
+    question: How do I create a new organization for a client?
+  - id: getOrganization
+    intent: Get an organization
+    question: What details are stored for one organization?
+  - id: listOrganizationStakeholders
+    intent: List stakeholders linked to an organization
+    question: Who are the stakeholders linked to an organization?
+  - id: addOrganizationStakeholder
+    intent: Add a stakeholder to an organization
+    question: How do I add a stakeholder to an organization?
+  - id: removeOrganizationStakeholder
+    intent: Remove a stakeholder from an organization
+    question: How do I remove a stakeholder from an organization?
+  - id: listOrganizationProjects
+    intent: List projects linked to an organization
+    question: Which projects are linked to an organization?
+  - id: linkOrganizationProject
+    intent: Link an existing project to an organization
+    question: How do I attach an existing project to an organization?
+  phrasing_ops: 9
   slug: coordinate-organizations-api
 - baseURL: https://app.coordinatehq.com/api/v1
   baseurl_source: declared
   description: Read-only progress reports on a project.
   name: Coordinate Progress Reports API
+  phrasing_intents:
+  - id: listProgressReports
+    intent: List a project's progress reports
+    question: What progress reports have been filed on a project?
+  - id: getProgressReport
+    intent: Get one progress report
+    question: How do I read a single progress report?
+  phrasing_ops: 2
   slug: coordinate-progress-reports-api
 - baseURL: https://app.coordinatehq.com/api/v1
   baseurl_source: declared
   description: Rich-text pages attached to a project.
   name: Coordinate Project Pages API
+  phrasing_intents:
+  - id: listProjectPages
+    intent: List a project's page names
+    question: What pages exist in a project?
+  - id: getProjectPage
+    intent: Get a project page
+    question: How do I read the content of one page in a project?
+  - id: upsertProjectPage
+    intent: Create or overwrite a project page
+    question: How do I create a new page in a project?
+  phrasing_ops: 3
   slug: coordinate-project-pages-api
 - baseURL: https://app.coordinatehq.com/api/v1
   baseurl_source: declared
@@ -95,26 +195,81 @@ apis:
   baseurl_source: declared
   description: Client-side collaborators on a project.
   name: Coordinate Stakeholders API
+  phrasing_intents:
+  - id: listStakeholders
+    intent: List stakeholders on a project
+    question: Who are the stakeholders on a project?
+  - id: inviteStakeholder
+    intent: Invite a stakeholder to a project
+    question: How do I invite a new person to a project?
+  - id: getStakeholder
+    intent: Get one stakeholder on a project
+    question: What role and title does a specific stakeholder hold?
+  phrasing_ops: 3
   slug: coordinate-stakeholders-api
 - baseURL: https://app.coordinatehq.com/api/v1
   baseurl_source: declared
   description: Per-vendor JSON scratch storage.
   name: Coordinate Storage API
+  phrasing_intents:
+  - id: getJsonStorage
+    intent: Read the per-vendor JSON scratch blob
+    question: What is stored in my vendor's JSON scratch blob?
+  - id: setJsonStorage
+    intent: Overwrite the per-vendor JSON scratch blob
+    question: How do I save a JSON blob for my vendor?
+  phrasing_ops: 2
   slug: coordinate-storage-api
 - baseURL: https://app.coordinatehq.com/api/v1
   baseurl_source: declared
   description: Tasks within a project.
   name: Coordinate Tasks API
+  phrasing_intents:
+  - id: listTasks
+    intent: List tasks in a project
+    question: What tasks are in my project?
+  - id: createTask
+    intent: Create a task in a project
+    question: How do I add a new task to a project?
+  - id: getTask
+    intent: Get one task in a project
+    question: What are the details of a specific task?
+  - id: updateTask
+    intent: Update a task in a project
+    question: How do I change a task's status or description?
+  - id: getTasksByExternalId
+    intent: Find tasks by external object ID
+    question: Can I look up tasks that were imported from another system?
+  - id: attachTaskFiles
+    intent: Attach files to a task
+    question: How do I attach files to a task?
+  - id: downloadTaskFile
+    intent: Download a file attached to a task
+    question: How do I download an attachment from a task?
+  phrasing_ops: 7
   slug: coordinate-tasks-api
 - baseURL: https://app.coordinatehq.com/api/v1
   baseurl_source: declared
   description: Vendor users.
   name: Coordinate Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users in the vendor
+    question: Which users exist in my vendor account?
+  phrasing_ops: 1
   slug: coordinate-users-api
 - baseURL: https://app.coordinatehq.com/api/v1
   baseurl_source: declared
   description: Webhook subscription management.
   name: Coordinate Webhooks API
+  phrasing_intents:
+  - id: subscribeWebhook
+    intent: Subscribe an HTTPS endpoint to events
+    question: How do I get create and update events sent to my own HTTPS endpoint?
+  - id: unsubscribeWebhook
+    intent: Unsubscribe a webhook endpoint
+    question: How do I stop events being sent to an endpoint I no longer use?
+  phrasing_ops: 2
   slug: coordinate-webhooks-api
 - baseURL: https://app.coordinatehq.com/api/v1
   baseurl_source: declared
@@ -379,7 +534,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
@@ -387,7 +542,7 @@ score:
     developer_ergonomics: 45.9
     discoverability: 73.2
     operational_transparency: 7.1
-  previous_composite: 50.1
+  previous_composite: 50.2
   provenance:
     conformance: derived
     contracts:
@@ -403,8 +558,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -423,8 +578,10 @@ skill_count: 2
 skills:
 - name: Onboard a client project
   slug: coordinate-onboard-client-project
+  url: https://artifacts.apis.io/coordinate/skills/coordinate-onboard-client-project.md
 - name: Sync activity and track task progress
   slug: coordinate-sync-and-track
+  url: https://artifacts.apis.io/coordinate/skills/coordinate-sync-and-track.md
 slug: coordinate
 tags:
 - Company

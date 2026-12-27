@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 0
@@ -66,96 +68,323 @@ apis:
   baseurl_source: declared
   description: This set of APIs shall allow user to generate Access Token and refresh Access Token to perform any action on CMP via the API gateway.
   name: Bharti Airtel Account Authorization API
+  phrasing_intents:
+  - id: generateAccessTokenUsingPOST
+    intent: Generate an access token
+    question: How do I get an access token to call the Airtel IoT APIs?
+  - id: refreshAccessTokenUsingPOST
+    intent: Refresh an access token
+    question: How do I renew my access token before it expires?
+  phrasing_ops: 2
   slug: bharti-airtel-account-authorization-api
 - baseURL: https://iqsms.airtel.in/api/v1
   baseurl_source: declared
   description: This set of APIs fetch various details about a Billable Customer Account including Customer Profile, Plan details, User details and so on.
   name: Bharti Airtel Account Details API
+  phrasing_intents:
+  - id: fetchCustomerProfileUsingGET
+    intent: Get a customer's onboarding profile
+    question: What profile details were recorded when my IoT account was onboarded?
+  - id: fetchCustomerStatsUsingGET
+    intent: Get SIM inventory statistics
+    question: How many SIMs are in my account, and what states are they in?
+  - id: fetchCustomerPlansUsingGET_1
+    intent: List plans on the customer account
+    question: Which data plans are associated with my IoT account?
+  phrasing_ops: 3
   slug: bharti-airtel-account-details-api
 - baseURL: https://iqsms.airtel.in/api/v1
   baseurl_source: declared
   description: <strong>Call Detail Record (CDR)</strong> is the detailed record of the call, which contains various call details such as Time, Date, Duration, Caller_ID, Destination_Number, Status, recording URL, et
   name: Bharti Airtel IQ Sample CDR(Call Data Record) API
+  phrasing_intents:
+  - id: postSampleCdrUsingPOST
+    intent: Post a sample call data record
+    question: Can I send a sample CDR to test my inbound call integration with Airtel IQ?
+  phrasing_ops: 1
   slug: bharti-airtel-airtel-iq-sample-cdr-call-data-record-api-api
 - baseURL: https://iqsms.airtel.in/api/v1
   baseurl_source: declared
   description: This API will help you to generate token from the client credentials shared upon subscription to location services. In case you have not yet subscribed to location service, email us to locate.support@
   name: Bharti Airtel Authorization API
+  phrasing_intents:
+  - id: getOrCreateOauthTokenUsingPOST_2
+    intent: Get an access token for Airtel Locate
+    question: How do I get an access token to call the Airtel Locate APIs?
+  phrasing_ops: 1
   slug: bharti-airtel-authorization-api-api
 - baseURL: https://iqsms.airtel.in/api/v1
   baseurl_source: declared
   description: These APIs can be used to send Bulk SMS in different ways as documented below
   name: Bharti Airtel Bulk SMS APIs API
+  phrasing_intents:
+  - id: sendSmsUsingPOST
+    intent: Send multiple SMS requests at once
+    question: How do I send many SMS messages in one request?
+  - id: sendSmsViaCsvUsingPOST
+    intent: Send SMS to many numbers without DLT details
+    question: Can I send SMS to a long list of numbers without DLT template details?
+  - id: sendSmsViaCsvUsingPOST_1
+    intent: Send SMS from a CSV file
+    question: How do I send SMS to a list of numbers uploaded in a CSV file?
+  phrasing_ops: 3
   slug: bharti-airtel-bulk-sms-apis-api
 - baseURL: https://iqsms.airtel.in/api/v1
   baseurl_source: declared
   description: To data usage on a specific SIM, this API will allow user to get total data allocation, available data, used data, device information & session information for the SIM.
   name: Bharti Airtel Device & Session Information API
+  phrasing_intents:
+  - id: fetchDeviceInfoUsingGET
+    intent: Get device parameters for a SIM
+    question: What IMEI and device model is a SIM currently reporting?
+  - id: fetchDataUsageUsingGET
+    intent: Get data usage for a SIM
+    question: How much data has a specific SIM used and how much is left?
+  - id: deviceDiagnoseRadiusUsingGET
+    intent: Get AAA session attributes for a SIM
+    question: Can I pull AAA session attributes for a SIM over a date range?
+  - id: downloadDataUsagesUsingPOST
+    intent: Download a bulk data usage file for a basket
+    question: How do I download a bulk data usage file for a basket?
+  phrasing_ops: 4
   slug: bharti-airtel-device-session-information-api
 - baseURL: https://iqsms.airtel.in/api/v1
   baseurl_source: declared
   description: These APIs can be used to send a single SMS in a single request as documented below
   name: Bharti Airtel Individual SMS APIs API
+  phrasing_intents:
+  - id: sendSmsUsingGET
+    intent: Send an SMS using a GET request
+    question: How do I send a single SMS with a GET request?
+  - id: sendSmsUsingPOST_2
+    intent: Send an SMS using a POST request
+    question: How do I send a single SMS with a POST request?
+  phrasing_ops: 2
   slug: bharti-airtel-individual-sms-apis-api
 - baseURL: https://iqsms.airtel.in/api/v1
   baseurl_source: declared
   description: This set of APIs fetch various details about Sim details, Basket details and so on in the account.
   name: Bharti Airtel Inventory Management API
+  phrasing_intents:
+  - id: fetchDownloadHistoryUsingGET
+    intent: List files ready to download
+    question: Which files have been processed for download on the SIM inventory portal?
+  - id: downloadTemplateFileUsingGET
+    intent: Download a processed SIM inventory file
+    question: How do I download a SIM inventory file that is ready?
+  - id: downloadSimInventoryOrderUsingGET
+    intent: Download the SIM inventory file
+    question: Can I export the SIM inventory for my billable account as an Excel file?
+  - id: fetchCustomerBasketsUsingGET
+    intent: List SIM baskets on a customer account
+    question: Which SIM baskets exist on my customer account?
+  - id: fetchCustomerSimsUsingGET
+    intent: List SIMs in a basket
+    question: What SIMs are in a particular basket?
+  phrasing_ops: 5
   slug: bharti-airtel-inventory-management-api
 - baseURL: https://iqsms.airtel.in/api/v1
   baseurl_source: declared
   description: This API will allow user to fetch Job details for any operations being performed in that Billable account.
   name: Bharti Airtel Job Status API
+  phrasing_intents:
+  - id: fetchJobsUsingGET
+    intent: List jobs initiated on CMP
+    question: Which jobs have been initiated on my CMP account?
+  - id: fetchOrdersUsingGET
+    intent: List orders in a job
+    question: What order IDs were created in a particular job?
+  phrasing_ops: 2
   slug: bharti-airtel-job-status-api
 - baseURL: https://iqsms.airtel.in/api/v1
   baseurl_source: declared
   description: This set of APIs to manage SIM KYC details.
   name: Bharti Airtel KYC Manager API
+  phrasing_intents:
+  - id: fetchSimKycDetailsListUsingGET
+    intent: List SIM KYC compliance status
+    question: Which of my SIMs are non-compliant with KYC?
+  - id: updateSimKycDetailsUsingPOST
+    intent: Update SIM KYC details
+    question: How do I register a device and its custodian with Airtel for IoT SIM KYC?
+  phrasing_ops: 2
   slug: bharti-airtel-kyc-manager-api
 - baseURL: https://iqsms.airtel.in/api/v1
   baseurl_source: declared
   description: This API will return location of MSISDN including Latitude and Longitude.
   name: Bharti Airtel Location API
+  phrasing_intents:
+  - id: getLocationUsingGET_3
+    intent: Get a registered device's location
+    question: How do I get the location of a device I registered with Airtel Locate?
+  phrasing_ops: 1
   slug: bharti-airtel-location-api-api
 - baseURL: https://iqsms.airtel.in/api/v1
   baseurl_source: declared
   description: These set of APIs allow lifecycle management of the Messaging Centre functionality
   name: Bharti Airtel Messaging Centre API
+  phrasing_intents:
+  - id: fetchSMSQuotaDetailsUsingGET
+    intent: Check the SMS quota balance
+    question: How many SMS messages are left on my IoT account?
+  - id: fetchPurchaseHistoryUsingGET
+    intent: List plan subscription history
+    question: When did I subscribe to or unsubscribe from a plan?
+  - id: fetchTemplatesUsingGET
+    intent: List SMS templates
+    question: Which SMS templates have I created for sending messages?
+  - id: sendSMSUsingPOST
+    intent: Send an SMS to M2M SIMs
+    question: How do I send a text message to my IoT devices?
+  - id: sendCustomSMSUsingPOST
+    intent: Send a custom text or binary SMS
+    question: Can I send a custom text message to my SIMs instead of using a template?
+  - id: downloadBulkSMSTemplateUsingPOST
+    intent: Download the batch SMS template
+    question: Where do I get the Excel template to send a large number of SMS?
+  - id: sendBatchSMSUsingPOST
+    intent: Send an SMS to many SIMs in a batch
+    question: How do I send an SMS to thousands of SIMs at once?
+  - id: fetchMessageHistoryUsingGET
+    intent: List incoming and outgoing SMS messages
+    question: What messages have been sent to or received from my SIMs?
+  phrasing_ops: 10
   slug: bharti-airtel-messaging-centre-api
 - baseURL: https://iqsms.airtel.in/api/v1
   baseurl_source: declared
   description: This set of APIs allow customer initiate consent, fetch consent details, delete resource, fetch list of msisdn for consent was initiated and various other API to handle consumer msisdn's and their con
   name: Bharti Airtel Resource Consent API
+  phrasing_intents:
+  - id: findAllUsingGET_2
+    intent: List MSISDNs registered for location tracking
+    question: Which mobile numbers has my customer registered for location tracking?
+  - id: initiateConsentUsingPOST_3
+    intent: Initiate location consent for a number
+    question: How do I get a customer's consent to track their mobile location?
+  - id: searchUsingGET_2
+    intent: Get tracking details for one MSISDN
+    question: Is a particular number still being tracked and what is its consent status?
+  - id: deleteResourceUsingDELETE_3
+    intent: Remove a number from location tracking
+    question: How do I stop tracking a mobile number?
+  - id: patchResourceUsingPATCH_3
+    intent: Rename or pause tracking for a number
+    question: Can I change the alias name shown for a tracked number?
+  - id: getConsentUsingGET_2
+    intent: Get consent status and events for a number
+    question: Has a customer consented to location tracking yet?
+  phrasing_ops: 6
   slug: bharti-airtel-resource-consent-api-api
 - baseURL: https://iqsms.airtel.in/api/v1
   baseurl_source: declared
   description: This API shall allow user to change the state of SIMs.
   name: Bharti Airtel SIM LifeCycle API
+  phrasing_intents:
+  - id: activateTestSimsUsingPOST
+    intent: Activate SIMs in test mode
+    question: How do I put new SIMs into test mode before full activation?
+  - id: activateSimFromTestUsingPOST
+    intent: Activate test SIMs on a commercial plan
+    question: How do I move a SIM from test mode onto the commercial plan?
+  - id: changePlanUsingPOST
+    intent: Change a SIM's bill plan
+    question: How do I switch a SIM to a different bill plan?
+  - id: activateSimsUsingPOST
+    intent: Activate SIMs with the account plan
+    question: How do I activate SIMs on the account's default plan?
+  - id: swapSimUsingPOST
+    intent: Swap a SIM card on a number
+    question: How do I replace a faulty SIM card on a mobile number?
+  - id: safeCustodyUsingPOST
+    intent: Put SIMs in safe custody
+    question: How do I voluntarily suspend SIMs for a while?
+  - id: outOfSafeCustodyUsingPOST
+    intent: Bring SIMs out of safe custody
+    question: How do I reactivate SIMs that are in safe custody?
+  - id: tempDisconnectionUsingPOST
+    intent: Temporarily disconnect SIMs
+    question: How do I temporarily disconnect SIMs for a few days?
+  phrasing_ops: 9
   slug: bharti-airtel-sim-lifecycle-api
 - baseURL: https://iqsms.airtel.in/api/v1
   baseurl_source: declared
   description: This API shall allow user to change the state of SIMs.
   name: Bharti Airtel SIM LifeCycle Bulk API
+  phrasing_intents:
+  - id: downloadBulkOrderTemplateUsingPOST
+    intent: Download a bulk SIM order template
+    question: Where do I get the Excel template for bulk SIM operations?
+  - id: bulkUploadUsingPOST
+    intent: Upload a bulk SIM operations file
+    question: How do I upload a bulk SIM operations file?
+  phrasing_ops: 2
   slug: bharti-airtel-sim-lifecycle-bulk-api
 - baseURL: https://iqsms.airtel.in/api/v1
   baseurl_source: declared
   description: These set of Tenant APIs allow customer to initiate consent, fetch consent details, delete consent, fetch list of msisdn for consent was initiated and various other API to handle tenant msisdn's and t
   name: Bharti Airtel Tenant API
+  phrasing_intents:
+  - id: getCustomerTenantsUsingGET_1
+    intent: List tenants registered by a customer
+    question: Which tenants has my customer registered for location tracking?
+  - id: getAllConsentPurposeUsingGET_1
+    intent: List consent purposes for location tracking
+    question: What consent purposes can I use when asking a user for location tracking?
+  - id: findAllUsingGET_3
+    intent: List MSISDNs registered for location tracking
+    question: Which mobile numbers have I registered for location tracking?
+  - id: initiateConsentUsingPOST_4
+    intent: Initiate location consent for a number
+    question: How do I ask a user to allow location tracking for their number?
+  - id: searchUsingGET_3
+    intent: Look up a registered MSISDN
+    question: What consent and tracking status does a specific number have?
+  - id: deleteResourceUsingDELETE_4
+    intent: Remove a number from location tracking
+    question: How do I stop tracking a number I registered?
+  - id: patchResourceUsingPATCH_4
+    intent: Rename or pause tracking for a number
+    question: Can I rename a tracked number or pause its tracking?
+  - id: getConsentUsingGET_3
+    intent: Get consent details for a number
+    question: Has a user allowed location tracking on their number?
+  phrasing_ops: 10
   slug: bharti-airtel-tenant-api-api
 - baseURL: https://iqsms.airtel.in/api/v1
   baseurl_source: declared
   description: These set of APIs allow customer to validate a physical address against network fetched live location. To get access to these API's please email to locate.support@airtel.com
   name: Bharti Airtel Validation API
+  phrasing_intents:
+  - id: addressValidationUsingPOST_1
+    intent: Check how far a device is from a given address
+    question: How far is a device from a given address?
+  phrasing_ops: 1
   slug: bharti-airtel-validation-api-api
 - baseURL: https://iqsms.airtel.in/api/v1
   baseurl_source: declared
   description: This set of APIs to manage whitelisting numbers on Airtel IoT portal in Batch
   name: Bharti Airtel Whitelisting API
+  phrasing_intents:
+  - id: fetchSMSWhitelistedNumbersUsingGET
+    intent: List SMS whitelisted numbers
+    question: Which MSISDNs are on my SMS whitelist?
+  - id: smsWhitelistedNumbersBatchUsingPOST
+    intent: Whitelist SMS numbers in bulk
+    question: How do I add several numbers to my SMS whitelist at once?
+  - id: fetchVoiceWhitelistedNumbersUsingGET
+    intent: List voice whitelisted numbers
+    question: Which numbers are on my voice whitelist?
+  phrasing_ops: 3
   slug: bharti-airtel-whitelisting-api
 - baseURL: https://iqsms.airtel.in/api/v1
   baseurl_source: declared
   description: The Whitelisting APIs API from Bharti Airtel — 1 operation(s) for whitelisting apis.
   name: Bharti Airtel Whitelisting APIs API
+  phrasing_intents:
+  - id: updateVoiceWhitelistNumberUsingPOST
+    intent: Update the voice whitelist numbers
+    question: How do I add a number to the voice whitelist?
+  phrasing_ops: 1
   slug: bharti-airtel-whitelisting-apis-api
 artifact_total: 83
 asyncapis:
@@ -638,7 +867,7 @@ score:
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
@@ -653,7 +882,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 50.9
+  previous_composite: 49.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -670,8 +899,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 31.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -694,10 +923,13 @@ skill_count: 3
 skills:
 - name: locate-a-device-with-subscriber-consent-using-airtel-locate
   slug: bharti-airtel-locate-device-with-consent
+  url: https://artifacts.apis.io/bharti-airtel/skills/bharti-airtel-locate-device-with-consent.md
 - name: manage-the-airtel-iot-sim-lifecycle
   slug: bharti-airtel-manage-iot-sim-lifecycle
+  url: https://artifacts.apis.io/bharti-airtel/skills/bharti-airtel-manage-iot-sim-lifecycle.md
 - name: send-a-dlt-compliant-sms-with-airtel-iq
   slug: bharti-airtel-send-compliant-sms
+  url: https://artifacts.apis.io/bharti-airtel/skills/bharti-airtel-send-compliant-sms.md
 slug: bharti-airtel
 tags:
 - Telecommunications

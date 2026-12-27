@@ -36,8 +36,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -45,10 +47,15 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 0
 common:
+- group: other
+  href: https://artifacts.apis.io/noble-energy/hosts/noble-energy-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/noble-energy-hosts.yml
 - group: other
   title: Chevron
   type: ParentCompany
@@ -61,6 +68,13 @@ common:
   title: ''
   type: Website
   url: https://www.noble-energy.com
+coverage:
+  detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
+  evidence:
+  - status: null
+    url: https://www.noble-energy.com
+  reason: no-developer-program
+  state: none
 created: '2025-02-08'
 description: Noble Energy was an independent oil and natural gas exploration and production company with operations in the United States and several international locations before being acquired by Chevron in 2020.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/noble-energy.png
@@ -102,7 +116,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 1.95
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 22.0
     catalog_earned_first_party: 0.0
     catalog_gap: 93.0
@@ -116,22 +130,17 @@ score:
     developer_ergonomics: 0.0
     discoverability: 39.3
     operational_transparency: 0.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: never_enriched
   previous_composite: 1.9
-  provenance: null
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 0.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

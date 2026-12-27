@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: REST API for sending and receiving Bitcoin/Lightning payments. Manage wallets, create send/receive payments (BOLT11, on-chain, BIP21), lock BTC/USD exchange rates with quotes, view lines of credit, an
@@ -336,8 +338,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 32.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -361,10 +363,13 @@ skill_count: 3
 skills:
 - name: Subscribe to Voltage payment webhooks
   slug: voltage-manage-webhooks
+  url: https://artifacts.apis.io/voltage/skills/voltage-manage-webhooks.md
 - name: Receive a Lightning payment with Voltage
   slug: voltage-receive-payment
+  url: https://artifacts.apis.io/voltage/skills/voltage-receive-payment.md
 - name: Send a Lightning payment with Voltage
   slug: voltage-send-payment
+  url: https://artifacts.apis.io/voltage/skills/voltage-send-payment.md
 slug: voltage
 tags:
 - Company

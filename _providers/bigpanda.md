@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 53.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 161
   human_in_the_loop: 2
@@ -1285,7 +1287,7 @@ score:
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
@@ -1298,7 +1300,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 72.1
+  previous_composite: 72.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1315,8 +1317,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1339,14 +1341,19 @@ skill_count: 5
 skills:
 - name: configure-an-outbound-webhook
   slug: bigpanda-configure-an-outbound-webhook
+  url: https://artifacts.apis.io/bigpanda/skills/bigpanda-configure-an-outbound-webhook.md
 - name: ingest-alerts-and-changes
   slug: bigpanda-ingest-alerts-and-changes
+  url: https://artifacts.apis.io/bigpanda/skills/bigpanda-ingest-alerts-and-changes.md
 - name: provision-users-with-scim
   slug: bigpanda-provision-users-with-scim
+  url: https://artifacts.apis.io/bigpanda/skills/bigpanda-provision-users-with-scim.md
 - name: schedule-a-maintenance-window
   slug: bigpanda-schedule-a-maintenance-window
+  url: https://artifacts.apis.io/bigpanda/skills/bigpanda-schedule-a-maintenance-window.md
 - name: triage-and-resolve-an-incident
   slug: bigpanda-triage-and-resolve-an-incident
+  url: https://artifacts.apis.io/bigpanda/skills/bigpanda-triage-and-resolve-an-incident.md
 slug: bigpanda
 tags:
 - Incidents

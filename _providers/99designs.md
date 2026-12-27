@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -413,8 +415,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -437,10 +439,13 @@ skill_count: 3
 skills:
 - name: Find and evaluate a 99designs designer
   slug: 99designs-find-and-book-designer
+  url: https://artifacts.apis.io/99designs/skills/99designs-find-and-book-designer.md
 - name: List partner products and order the right one
   slug: 99designs-list-products-and-order
+  url: https://artifacts.apis.io/99designs/skills/99designs-list-products-and-order.md
 - name: Submit a brief and place a 99designs order
   slug: 99designs-submit-brief-and-order
+  url: https://artifacts.apis.io/99designs/skills/99designs-submit-brief-and-order.md
 slug: 99designs
 tags:
 - Company

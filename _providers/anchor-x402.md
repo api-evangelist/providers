@@ -42,107 +42,223 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.7
-  scored_at: '2026-12-20'
+  score: 43.5
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.anchor-x402.com
   baseurl_source: declared
   description: The Anchor API from anchor-x402 — 1 operation(s) for anchor.
   name: anchor-x402 Anchor API
+  phrasing_intents:
+  - id: anchor_v1_anchor_post
+    intent: Anchor a hash on both chains
+    question: How do I create a dual-chain proof anchoring a hash?
+  phrasing_ops: 1
   slug: anchor-x402-anchor-api
 - baseURL: https://api.anchor-x402.com
   baseurl_source: declared
   description: The Attest API from anchor-x402 — 2 operation(s) for attest.
   name: anchor-x402 Attest API
+  phrasing_intents:
+  - id: attest_v1_attest_post
+    intent: Anchor an AI decision to a receipt
+    question: How do I get a signed receipt for an AI agent's decision?
+  - id: attest_verify_v1_attest_verify_post
+    intent: Verify an anchored decision attestation
+    question: How do I prove an AI decision was anchored on-chain?
+  phrasing_ops: 2
   slug: anchor-x402-attest-api
 - baseURL: https://api.anchor-x402.com
   baseurl_source: declared
   description: The Aura API from anchor-x402 — 1 operation(s) for aura.
   name: anchor-x402 Aura API
+  phrasing_intents:
+  - id: aura_v1_aura_post
+    intent: Read a wallet's aura color, tier and score
+    question: What aura color and tier does a wallet have?
+  phrasing_ops: 1
   slug: anchor-x402-aura-api
 - baseURL: https://api.anchor-x402.com
   baseurl_source: declared
   description: The Decode API from anchor-x402 — 2 operation(s) for decode.
   name: anchor-x402 Decode API
+  phrasing_intents:
+  - id: decode_tx_v1_decode_tx_post
+    intent: Parse a Base or Solana transaction
+    question: Can I get a plain-English summary of a Base transaction?
+  - id: decode_calldata_v1_decode_calldata_post
+    intent: Decode EVM calldata into a function call
+    question: How do I turn raw EVM calldata into a named function call?
+  phrasing_ops: 2
   slug: anchor-x402-decode-api
 - baseURL: https://api.anchor-x402.com
   baseurl_source: declared
   description: The Grade API from anchor-x402 — 1 operation(s) for grade.
   name: anchor-x402 Grade API
+  phrasing_intents:
+  - id: grade_v1_grade_post
+    intent: Give a letter grade and notes to text
+    question: Can I get a letter grade and margin notes for a student's essay?
+  phrasing_ops: 1
   slug: anchor-x402-grade-api
 - baseURL: https://api.anchor-x402.com
   baseurl_source: declared
   description: The Health API from anchor-x402 — 1 operation(s) for health.
   name: anchor-x402 Health API
+  phrasing_intents:
+  - id: health_health_get
+    intent: Check service health and version
+    question: Is the x402 service up and what version is it running?
+  phrasing_ops: 1
   slug: anchor-x402-health-api
 - baseURL: https://api.anchor-x402.com
   baseurl_source: declared
   description: The Intel API from anchor-x402 — 1 operation(s) for intel.
   name: anchor-x402 Intel API
+  phrasing_intents:
+  - id: intel_wallet_post_v1_intel_wallet_post
+    intent: Check a wallet's sanctions, balance and activity
+    question: Is this wallet address sanctioned?
+  phrasing_ops: 1
   slug: anchor-x402-intel-api
 - baseURL: https://api.anchor-x402.com
   baseurl_source: declared
   description: The Investigate API from anchor-x402 — 2 operation(s) for investigate.
   name: anchor-x402 Investigate API
+  phrasing_intents:
+  - id: investigate_dispatch_v1_investigate_post
+    intent: Start a wallet due-diligence investigation
+    question: How do I get a private agent to screen a wallet for risks?
+  - id: investigate_status_v1_investigate_status__job_id__get
+    intent: Check an investigation's status and report
+    question: Has my wallet investigation finished?
+  phrasing_ops: 2
   slug: anchor-x402-investigate-api
 - baseURL: https://api.anchor-x402.com
   baseurl_source: declared
   description: The Ledger API from anchor-x402 — 3 operation(s) for ledger.
   name: anchor-x402 Ledger API
+  phrasing_intents:
+  - id: ledger_summary_v1_ledger_summary_post
+    intent: Reconstruct a wallet's x402 spend
+    question: Can I get categorized x402 spend for a wallet computed at request time?
+  - id: ledger_summary_get_v1_ledger_summary_get
+    intent: Summarize a wallet's ledger totals
+    question: How much has a wallet spent on x402 services over a period?
+  - id: ledger_report_dispatch_v1_ledger_report_post
+    intent: Build a wallet spend ledger report
+    question: How do I get a full accounting report of x402 spend for one wallet on Base?
+  - id: ledger_report_dispatch_get_v1_ledger_report_get
+    intent: Start an async ledger accounting report
+    question: How do I generate a full accounting report for a wallet ledger?
+  - id: ledger_report_status_v1_ledger_report__job_id__get
+    intent: Check a ledger report job
+    question: Has my ledger report finished building?
+  phrasing_ops: 5
   slug: anchor-x402-ledger-api
 - baseURL: https://api.anchor-x402.com
   baseurl_source: declared
   description: The Oracle API from anchor-x402 — 1 operation(s) for oracle.
   name: anchor-x402 Oracle API
+  phrasing_intents:
+  - id: oracle_v1_oracle_post
+    intent: Get a signed verdict on a yes/no question
+    question: Can I get a signed oracle verdict on a yes/no question?
+  phrasing_ops: 1
   slug: anchor-x402-oracle-api
 - baseURL: https://api.anchor-x402.com
   baseurl_source: declared
   description: The Parse API from anchor-x402 — 1 operation(s) for parse.
   name: anchor-x402 Parse API
+  phrasing_intents:
+  - id: parse_datetime_v1_parse_datetime_post
+    intent: Parse a natural-language date
+    question: How do I turn a messy date string into a normalized datetime?
+  phrasing_ops: 1
   slug: anchor-x402-parse-api
 - baseURL: https://api.anchor-x402.com
   baseurl_source: declared
   description: The Price API from anchor-x402 — 1 operation(s) for price.
   name: anchor-x402 Price API
+  phrasing_intents:
+  - id: token_price_post_v1_price_token_post
+    intent: Get a token's price in US dollars
+    question: What is the current price of a token in US dollars?
+  phrasing_ops: 1
   slug: anchor-x402-price-api
 - baseURL: https://api.anchor-x402.com
   baseurl_source: declared
   description: The Resolve API from anchor-x402 — 1 operation(s) for resolve.
   name: anchor-x402 Resolve API
+  phrasing_intents:
+  - id: resolve_name_post_v1_resolve_name_post
+    intent: Resolve an ENS or Solana name to a wallet address
+    question: How do I turn a human-readable ENS name like vitalik.eth into a wallet address?
+  phrasing_ops: 1
   slug: anchor-x402-resolve-api
 - baseURL: https://api.anchor-x402.com
   baseurl_source: declared
   description: The Roast API from anchor-x402 — 1 operation(s) for roast.
   name: anchor-x402 Roast API
+  phrasing_intents:
+  - id: roast_v1_roast_post
+    intent: Roast a wallet's trading history
+    question: Can I get a funny roast of a crypto wallet's trades?
+  phrasing_ops: 1
   slug: anchor-x402-roast-api
 - baseURL: https://api.anchor-x402.com
   baseurl_source: declared
   description: The Roll API from anchor-x402 — 1 operation(s) for roll.
   name: anchor-x402 Roll API
+  phrasing_intents:
+  - id: roll_v1_roll_post
+    intent: Roll verifiable dice
+    question: Can I roll a random number between 1 and 100 with a signed result?
+  phrasing_ops: 1
   slug: anchor-x402-roll-api
 - baseURL: https://api.anchor-x402.com
   baseurl_source: declared
   description: The Screen API from anchor-x402 — 1 operation(s) for screen.
   name: anchor-x402 Screen API
+  phrasing_intents:
+  - id: screen_post_v1_screen_post
+    intent: Screen a wallet address for sanctions and risk
+    question: Is this wallet address on any sanctions lists?
+  phrasing_ops: 1
   slug: anchor-x402-screen-api
 - baseURL: https://api.anchor-x402.com
   baseurl_source: declared
   description: The Tldr API from anchor-x402 — 1 operation(s) for tldr.
   name: anchor-x402 Tldr API
+  phrasing_intents:
+  - id: tldr_v1_tldr_post
+    intent: Summarize long text into a short TL;DR
+    question: How do I turn a long article into a one-sentence summary?
+  phrasing_ops: 1
   slug: anchor-x402-tldr-api
 - baseURL: https://api.anchor-x402.com
   baseurl_source: declared
   description: The Feedback API from anchor-x402 — 1 operation(s) for feedback.
   name: anchor-x402 Feedback API
+  phrasing_intents:
+  - id: feedback_help_v1_feedback_get
+    intent: Get help reporting a problem with a route
+    question: How do I report a bug in an anchor-x402 route?
+  - id: feedback_v1_feedback_post
+    intent: Report a problem with an anchor-x402 route
+    question: How do I report a route that returned an error or wrong result?
+  phrasing_ops: 2
   slug: anchor-x402-feedback-api
 artifact_total: 36
 common:
@@ -384,7 +500,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 46.8
     contract_governance: 31.8
@@ -401,7 +517,7 @@ score:
   open_source:
     applies: true
     score: 35.0
-  previous_composite: 49.1
+  previous_composite: 49.0
   provenance:
     conformance: first-party
     contracts:
@@ -417,8 +533,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 24.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -445,22 +561,31 @@ skill_count: 9
 skills:
 - name: calldata-decode
   slug: anchor-x402-calldata-decode
+  url: https://artifacts.apis.io/anchor-x402/skills/anchor-x402-calldata-decode.md
 - name: datetime-parse
   slug: anchor-x402-datetime-parse
+  url: https://artifacts.apis.io/anchor-x402/skills/anchor-x402-datetime-parse.md
 - name: decision-attest
   slug: anchor-x402-decision-attest
+  url: https://artifacts.apis.io/anchor-x402/skills/anchor-x402-decision-attest.md
 - name: dual-chain
   slug: anchor-x402-dual-chain
+  url: https://artifacts.apis.io/anchor-x402/skills/anchor-x402-dual-chain.md
 - name: intel-wallet
   slug: anchor-x402-intel-wallet
+  url: https://artifacts.apis.io/anchor-x402/skills/anchor-x402-intel-wallet.md
 - name: name-resolve
   slug: anchor-x402-name-resolve
+  url: https://artifacts.apis.io/anchor-x402/skills/anchor-x402-name-resolve.md
 - name: token-price
   slug: anchor-x402-token-price
+  url: https://artifacts.apis.io/anchor-x402/skills/anchor-x402-token-price.md
 - name: tx-decode
   slug: anchor-x402-tx-decode
+  url: https://artifacts.apis.io/anchor-x402/skills/anchor-x402-tx-decode.md
 - name: wallet-screen
   slug: anchor-x402-wallet-screen
+  url: https://artifacts.apis.io/anchor-x402/skills/anchor-x402-wallet-screen.md
 slug: anchor-x402
 tags:
 - Company

@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 57.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -337,7 +339,7 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -358,7 +360,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.5
+  previous_composite: 59.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -375,8 +377,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -398,10 +400,13 @@ skill_count: 3
 skills:
 - name: sitesplaced-com-manage-connection
   slug: sitesplaced-com-manage-connection
+  url: https://artifacts.apis.io/sitesplaced-com/skills/sitesplaced-com-manage-connection.md
 - name: sitesplaced-com-manage-webhooks
   slug: sitesplaced-com-manage-webhooks
+  url: https://artifacts.apis.io/sitesplaced-com/skills/sitesplaced-com-manage-webhooks.md
 - name: sitesplaced-com-upsert-and-get-order
   slug: sitesplaced-com-upsert-and-get-order
+  url: https://artifacts.apis.io/sitesplaced-com/skills/sitesplaced-com-upsert-and-get-order.md
 slug: sitesplaced-com
 tags:
 - E-Commerce

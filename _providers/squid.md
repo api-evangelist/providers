@@ -28,7 +28,7 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-12-20'
+  score: 22.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -110,6 +112,45 @@ collections:
   name: Squid Cache Manager Cache Statistics Operations API
   slug: open-squid-operations-api
 common:
+- group: design
+  href: https://artifacts.apis.io/squid/rules/squid-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/squid-rules.yml
+- group: design
+  href: https://artifacts.apis.io/squid/rules/squid-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/squid-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/squid/json-ld/squid-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/squid-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/squid/vocabulary/squid-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/squid-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/squid/errors/squid-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/squid-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/squid/conformance/squid-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/squid-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/squid/hosts/squid-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/squid-hosts.yml
+- group: operate
+  title: ''
+  type: Support
+  url: http://www.squid-cache.org/Support/
 - group: commercial
   href: https://artifacts.apis.io/squid/plans/squid-plans-pricing.yml
   title: ''
@@ -164,30 +205,18 @@ common:
   title: ''
   type: Mailing List
   url: http://www.squid-cache.org/Support/mailing-lists.html
-- group: docs
-  title: ''
-  type: OpenAPI
-  url: https://raw.githubusercontent.com/api-evangelist/squid/refs/heads/main/openapi/squid-cache-manager-openapi.yml
-- group: docs
-  title: ''
-  type: JSONSchema
-  url: https://raw.githubusercontent.com/api-evangelist/squid/refs/heads/main/json-schema/squid-cache-stats-schema.json
 - group: design
   title: ''
   type: JSONStructure
   url: https://raw.githubusercontent.com/api-evangelist/squid/refs/heads/main/json-structure/squid-cache-stats-structure.json
-- group: design
-  title: ''
-  type: JSONLDContext
-  url: https://raw.githubusercontent.com/api-evangelist/squid/refs/heads/main/json-ld/squid-context.jsonld
-- group: design
-  title: ''
-  type: SpectralRules
-  url: https://raw.githubusercontent.com/api-evangelist/squid/refs/heads/main/rules/squid-rules.yml
-- group: design
-  title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/squid/refs/heads/main/vocabulary/squid-vocabulary.yml
+coverage:
+  checked: '2026-12-21'
+  detail: Documentation is provided as HTML pages without a machine‑readable OpenAPI or other contract.
+  evidence:
+  - status: 0
+    url: http://api.squid-cache.org/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-03-27'
 description: Squid is a high-performance caching and forwarding HTTP web proxy used for content caching, access control, and bandwidth management. It supports HTTP, HTTPS, FTP, and other protocols, providing caching proxy features, access control lists, SSL/TLS inspection, and web content filtering for enterprises and internet service providers.
 examples:
@@ -230,7 +259,7 @@ overview: 'Squid publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Squid catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Squid''s developer surface includes authentication, documentation, changelog, FAQ, and 14 more developer resources.'
+  Squid''s developer surface includes support, authentication, documentation, changelog, FAQ, and 16 more developer resources.'
 plans:
 - name: Squid Plans Pricing
   plan_count: 3
@@ -266,7 +295,7 @@ rules:
   slug: squid-rules
 score:
   band: thin
-  composite: 33.0
+  composite: 34.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -275,40 +304,42 @@ score:
       mean: 15.1
       score: 11.3
       weight: 0.15
-    base: 33.52
+    base: 35.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.95
+    uncapped: 34.43
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 28
     catalog_earned: 55.9
     catalog_earned_first_party: 0.0
     catalog_gap: 59.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 1.4
   facets:
     access_clarity: 6.4
-    contract_governance: 13.6
+    contract_governance: 18.2
     contract_quality: 59.9
-    developer_ergonomics: 32.6
+    developer_ergonomics: 37.2
     discoverability: 57.1
     operational_transparency: 26.2
-  previous_composite: 32.9
+  previous_composite: 33.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

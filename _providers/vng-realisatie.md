@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 143
   human_in_the_loop: 0
@@ -641,7 +643,7 @@ score:
     catalog_gap: 56.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 12.8
     contract_governance: 28.0
@@ -663,7 +665,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.0
+  previous_composite: 46.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -680,8 +682,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -704,18 +706,25 @@ skill_count: 7
 skills:
 - name: look-up-a-woz-object
   slug: vng-realisatie-look-up-a-woz-object
+  url: https://artifacts.apis.io/vng-realisatie/skills/vng-realisatie-look-up-a-woz-object.md
 - name: publish-a-zaaktype
   slug: vng-realisatie-publish-a-zaaktype
+  url: https://artifacts.apis.io/vng-realisatie/skills/vng-realisatie-publish-a-zaaktype.md
 - name: record-a-besluit
   slug: vng-realisatie-record-a-besluit
+  url: https://artifacts.apis.io/vng-realisatie/skills/vng-realisatie-record-a-besluit.md
 - name: register-a-klantcontact
   slug: vng-realisatie-register-a-klantcontact
+  url: https://artifacts.apis.io/vng-realisatie/skills/vng-realisatie-register-a-klantcontact.md
 - name: register-a-zaak
   slug: vng-realisatie-register-a-zaak
+  url: https://artifacts.apis.io/vng-realisatie/skills/vng-realisatie-register-a-zaak.md
 - name: store-a-document
   slug: vng-realisatie-store-a-document
+  url: https://artifacts.apis.io/vng-realisatie/skills/vng-realisatie-store-a-document.md
 - name: subscribe-to-notifications
   slug: vng-realisatie-subscribe-to-notifications
+  url: https://artifacts.apis.io/vng-realisatie/skills/vng-realisatie-subscribe-to-notifications.md
 slug: vng-realisatie
 tags:
 - Company

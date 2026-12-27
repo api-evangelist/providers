@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: full
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 52.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -63,36 +65,116 @@ apis:
   baseurl_source: declared
   description: OAuth2 token management
   name: SignNow Authentication API
+  phrasing_intents:
+  - id: createOAuthToken
+    intent: Get an OAuth access token
+    question: How do I get an access token for the SignNow API?
+  phrasing_ops: 1
   slug: signnow-authentication-api
 - baseURL: https://api.signnow.com
   baseurl_source: declared
   description: Upload, manage, and retrieve documents
   name: SignNow Documents API
+  phrasing_intents:
+  - id: listDocuments
+    intent: List my documents
+    question: Which documents have I uploaded to SignNow?
+  - id: uploadDocument
+    intent: Upload a document for signing
+    question: How do I upload a PDF so it can be signed?
+  - id: getDocument
+    intent: Get a document's status and signers
+    question: Who are the signers on a document and what is its status?
+  - id: deleteDocument
+    intent: Delete a document
+    question: Can I permanently delete a document?
+  - id: downloadDocument
+    intent: Download a signed document
+    question: How do I download a document with signatures?
+  phrasing_ops: 5
   slug: signnow-documents-api
 - baseURL: https://api.signnow.com
   baseurl_source: declared
   description: Document group envelope management
   name: SignNow Envelopes API
+  phrasing_intents:
+  - id: listEnvelopes
+    intent: List envelopes
+    question: Which envelopes have I sent out?
+  - id: createEnvelope
+    intent: Create an envelope with documents
+    question: How do I send several documents out for signature at once?
+  - id: getEnvelope
+    intent: Get an envelope
+    question: What are the details of one envelope?
+  phrasing_ops: 3
   slug: signnow-envelopes-api
 - baseURL: https://api.signnow.com
   baseurl_source: declared
   description: Send signature invitations and manage signers
   name: SignNow Signing API
+  phrasing_intents:
+  - id: sendSignatureInvite
+    intent: Send signature invites to recipients
+    question: How do I invite a signer to sign a document?
+  - id: cancelSignatureInvite
+    intent: Cancel pending signature invites
+    question: How do I cancel signature invites that are still pending?
+  - id: sendBulkInvite
+    intent: Send bulk signature invites from a CSV
+    question: How do I send signature invites to many recipients at once using a CSV?
+  phrasing_ops: 3
   slug: signnow-signing-api
 - baseURL: https://api.signnow.com
   baseurl_source: declared
   description: Create and manage document templates
   name: SignNow Templates API
+  phrasing_intents:
+  - id: listTemplates
+    intent: List my document templates
+    question: What reusable templates have I saved for signing?
+  - id: createTemplate
+    intent: Create a template from a document
+    question: How do I turn an uploaded document into a reusable template?
+  - id: getTemplate
+    intent: Get a document template
+    question: What fields and placeholders does a specific template have?
+  - id: deleteTemplate
+    intent: Delete a document template
+    question: How do I remove a template I no longer use?
+  phrasing_ops: 4
   slug: signnow-templates-api
 - baseURL: https://api.signnow.com
   baseurl_source: declared
   description: User account management
   name: SignNow Users API
+  phrasing_intents:
+  - id: createUser
+    intent: Create a new user account
+    question: How do I create a new SignNow user account?
+  - id: getCurrentUser
+    intent: Get my own user profile
+    question: What profile details are stored for the user I'm signed in as?
+  - id: getUser
+    intent: Get another user's profile
+    question: How do I look up a user's profile by ID?
+  phrasing_ops: 3
   slug: signnow-users-api
 - baseURL: https://api.signnow.com
   baseurl_source: declared
   description: Event subscription and notification management
   name: SignNow Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List registered webhook subscriptions
+    question: Which webhook endpoints am I subscribed to?
+  - id: createWebhook
+    intent: Subscribe a webhook to an event
+    question: How do I get notified when a document is signed?
+  - id: deleteWebhook
+    intent: Remove a webhook subscription
+    question: How do I stop a webhook from receiving events?
+  phrasing_ops: 3
   slug: signnow-webhooks-api
 artifact_total: 38
 collections:
@@ -360,13 +442,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 48.94
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 62.5
     catalog_earned_first_party: 12.0
     catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 59.6
     contract_governance: 13.6
@@ -374,7 +456,7 @@ score:
     developer_ergonomics: 44.2
     discoverability: 66.7
     operational_transparency: 35.7
-  previous_composite: 48.8
+  previous_composite: 48.9
   provenance:
     agentic_access: derived
     contracts:
@@ -389,8 +471,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

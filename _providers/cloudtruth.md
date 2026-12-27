@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 37.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 119
   human_in_the_loop: 0
@@ -62,106 +64,460 @@ apis:
   baseurl_source: declared
   description: The audit API from CloudTruth — 3 operation(s) for audit.
   name: CloudTruth Audit API
+  phrasing_intents:
+  - id: audit_list
+    intent: List audit log entries
+    question: Who changed a parameter in our account recently?
+  - id: audit_retrieve
+    intent: Get one audit log entry
+    question: What exactly happened in a specific audit log entry?
+  - id: audit_summary_retrieve
+    intent: Summarize the audit trail
+    question: How much has changed across the account overall?
+  phrasing_ops: 3
   slug: cloudtruth-audit-api
 - baseURL: https://api.cloudtruth.io
   baseurl_source: declared
   description: The backup API from CloudTruth — 1 operation(s) for backup.
   name: CloudTruth Backup API
+  phrasing_intents:
+  - id: backup_snapshot_create
+    intent: Take a snapshot of all projects
+    question: Can I back up every project and parameter in one snapshot?
+  phrasing_ops: 1
   slug: cloudtruth-backup-api
 - baseURL: https://api.cloudtruth.io
   baseurl_source: declared
   description: The environments API from CloudTruth — 6 operation(s) for environments.
   name: CloudTruth Environments API
+  phrasing_intents:
+  - id: environments_list
+    intent: List configuration environments
+    question: What configuration environments exist in CloudTruth?
+  - id: environments_create
+    intent: Create a configuration environment
+    question: How do I create a new environment for staging?
+  - id: environments_pushes_list
+    intent: List push operations for an environment
+    question: Which pushes have been made to a given environment?
+  - id: environments_tags_list
+    intent: List tags on an environment
+    question: What tags mark stable points in an environment's configuration?
+  - id: environments_tags_create
+    intent: Tag an environment's configuration
+    question: How do I mark a stable point in an environment's configuration?
+  - id: environments_tags_retrieve
+    intent: Get an environment tag
+    question: What does a specific tag on an environment record?
+  - id: environments_tags_update
+    intent: Replace an environment tag
+    question: Can I overwrite an environment tag's name and description?
+  - id: environments_tags_partial_update
+    intent: Edit an environment tag
+    question: Can I change just the description of an environment tag?
+  phrasing_ops: 14
   slug: cloudtruth-environments-api
 - baseURL: https://api.cloudtruth.io
   baseurl_source: declared
   description: The features API from CloudTruth — 1 operation(s) for features.
   name: CloudTruth Features API
+  phrasing_intents:
+  - id: features_retrieve
+    intent: Check which features are enabled
+    question: Which CloudTruth features are currently enabled?
+  phrasing_ops: 1
   slug: cloudtruth-features-api
 - baseURL: https://api.cloudtruth.io
   baseurl_source: declared
   description: The grants API from CloudTruth — 3 operation(s) for grants.
   name: CloudTruth Grants API
+  phrasing_intents:
+  - id: grants_list
+    intent: List access control grants
+    question: Who has access to my CloudTruth environments and projects?
+  - id: grants_create
+    intent: Create an access control grant
+    question: How do I give a user or group access to a project or environment?
+  - id: grants_retrieve
+    intent: Get an access control grant
+    question: What role does a specific grant give?
+  - id: grants_update
+    intent: Replace an access control grant
+    question: How do I overwrite an existing grant with a new principal or role?
+  - id: grants_partial_update
+    intent: Change a grant's role or scope
+    question: Can I change just the role on a grant without resending everything?
+  - id: grants_destroy
+    intent: Delete an access control grant
+    question: How do I revoke one user's access to a project by removing their grant?
+  - id: grants_multi_destroy
+    intent: Delete grants matching a query
+    question: How do I remove all grants for a user at once?
+  phrasing_ops: 7
   slug: cloudtruth-grants-api
 - baseURL: https://api.cloudtruth.io
   baseurl_source: declared
   description: The groups API from CloudTruth — 4 operation(s) for groups.
   name: CloudTruth Groups API
+  phrasing_intents:
+  - id: groups_list
+    intent: List user groups
+    question: Which user groups are defined in CloudTruth?
+  - id: groups_create
+    intent: Create a user group
+    question: How do I create a group of users for assigning grants?
+  - id: groups_retrieve
+    intent: Get a user group
+    question: What users are in a particular group?
+  - id: groups_update
+    intent: Replace a user group
+    question: How do I overwrite a group's users and description?
+  - id: groups_partial_update
+    intent: Change a user group's users
+    question: Can I add or remove users from a group without resending the whole group?
+  - id: groups_destroy
+    intent: Delete a user group
+    question: How do I delete a group?
+  - id: groups_add_create
+    intent: Add a user to a group
+    question: How do I add a user to an existing group?
+  - id: groups_remove_create
+    intent: Remove a user from a group
+    question: How do I take a user out of a group?
+  phrasing_ops: 8
   slug: cloudtruth-groups-api
 - baseURL: https://api.cloudtruth.io
   baseurl_source: declared
   description: The import API from CloudTruth — 1 operation(s) for import.
   name: CloudTruth Import API
+  phrasing_intents:
+  - id: import_create
+    intent: Import parameters from text
+    question: How do I import a block of text into CloudTruth as parameters?
+  phrasing_ops: 1
   slug: cloudtruth-import-api
 - baseURL: https://api.cloudtruth.io
   baseurl_source: declared
   description: The integrations API from CloudTruth — 44 operation(s) for integrations.
   name: CloudTruth Integrations API
+  phrasing_intents:
+  - id: integrations_aws_list
+    intent: List AWS integrations
+    question: Which AWS accounts have integrations set up in CloudTruth?
+  - id: integrations_aws_create
+    intent: Set up an AWS integration
+    question: How do I connect CloudTruth to an AWS account?
+  - id: integrations_aws_pulls_list
+    intent: List AWS integration pulls
+    question: What external value pulls are set up on an AWS integration?
+  - id: integrations_aws_pulls_create
+    intent: Create an AWS integration pull
+    question: How do I pull AWS Secrets Manager values into CloudTruth?
+  - id: integrations_aws_pulls_tasks_list
+    intent: List tasks of an AWS integration pull
+    question: Did the last run of an AWS integration pull succeed?
+  - id: integrations_aws_pulls_tasks_steps_list
+    intent: List steps of an AWS integration pull task
+    question: What did each step of an AWS integration pull task do?
+  - id: integrations_aws_pulls_tasks_steps_retrieve
+    intent: Get one step of an AWS integration pull task
+    question: What did a specific step of an AWS integration pull task change?
+  - id: integrations_aws_pulls_tasks_retrieve
+    intent: Get an AWS integration pull task
+    question: What is the status of a specific task in an AWS integration pull?
+  phrasing_ops: 72
   slug: cloudtruth-integrations-api
 - baseURL: https://api.cloudtruth.io
   baseurl_source: declared
   description: The _internal API from CloudTruth — 1 operation(s) for _internal.
   name: CloudTruth Internal API
+  phrasing_intents:
+  - id: _internal_mev_lag_retrieve
+    intent: Check MEV worker event lag
+    question: How far behind is the MEV worker on processing scheduled events?
+  phrasing_ops: 1
   slug: cloudtruth-internal-api
 - baseURL: https://api.cloudtruth.io
   baseurl_source: declared
   description: The invitations API from CloudTruth — 5 operation(s) for invitations.
   name: CloudTruth Invitations API
+  phrasing_intents:
+  - id: invitations_list
+    intent: List pending organization invitations
+    question: Who has been invited to my organization and what role do they have?
+  - id: invitations_create
+    intent: Invite someone to the organization
+    question: How do I invite a colleague to join my organization?
+  - id: invitations_retrieve
+    intent: Get an organization invitation
+    question: What are the details of a specific invitation?
+  - id: invitations_update
+    intent: Replace an organization invitation
+    question: Can I overwrite an invitation's details in full?
+  - id: invitations_partial_update
+    intent: Change part of an organization invitation
+    question: Can I change just the role on an invitation without resending it?
+  - id: invitations_destroy
+    intent: Cancel an organization invitation
+    question: How do I withdraw an invitation before it is accepted?
+  - id: invitations_accept_create
+    intent: Accept an organization invitation
+    question: How do I accept an invitation to join an organization?
+  - id: invitations_public_retrieve
+    intent: Get an invitation's landing page details
+    question: What does the unauthenticated invitation landing page show?
+  phrasing_ops: 9
   slug: cloudtruth-invitations-api
 - baseURL: https://api.cloudtruth.io
   baseurl_source: declared
   description: The log-destinations API from CloudTruth — 3 operation(s) for log-destinations.
   name: CloudTruth Log Destinations API
+  phrasing_intents:
+  - id: log_destinations_list
+    intent: List audit log destinations
+    question: Which SIEM destinations are configured to receive audit log exports?
+  - id: log_destinations_create
+    intent: Create a log destination
+    question: How do I send CloudTruth audit events to a SIEM like Splunk or Datadog?
+  - id: log_destinations_retrieve
+    intent: Get a log destination
+    question: What URL and configuration does one log destination have?
+  - id: log_destinations_update
+    intent: Replace a log destination
+    question: How do I overwrite a log destination's URL and configuration in one call?
+  - id: log_destinations_partial_update
+    intent: Update fields of a log destination
+    question: Can I disable a log destination without resending its URL and configuration?
+  - id: log_destinations_destroy
+    intent: Remove a log destination
+    question: Can I remove a SIEM log destination I no longer export to?
+  - id: log_destinations_test_create
+    intent: Send a test record to a log destination
+    question: How do I test that a log destination is reachable before saving it?
+  phrasing_ops: 7
   slug: cloudtruth-log-destinations-api
 - baseURL: https://api.cloudtruth.io
   baseurl_source: declared
   description: The memberships API from CloudTruth — 2 operation(s) for memberships.
   name: CloudTruth Memberships API
+  phrasing_intents:
+  - id: memberships_list
+    intent: List organization memberships
+    question: Who are the members of my organization and what roles do they hold?
+  - id: memberships_create
+    intent: Add a member to an organization
+    question: How do I invite a new user to my organization?
+  - id: memberships_retrieve
+    intent: Get an organization membership
+    question: What role does a specific user hold in my organization?
+  - id: memberships_update
+    intent: Replace an organization membership
+    question: How do I fully replace an existing membership record?
+  - id: memberships_partial_update
+    intent: Change a member's role
+    question: Can I change just a member's role without resending the rest of their membership?
+  - id: memberships_destroy
+    intent: Remove a member from an organization
+    question: How do I remove someone from my organization?
+  phrasing_ops: 6
   slug: cloudtruth-memberships-api
 - baseURL: https://api.cloudtruth.io
   baseurl_source: declared
   description: The organizations API from CloudTruth — 2 operation(s) for organizations.
   name: CloudTruth Organizations API
+  phrasing_intents:
+  - id: organizations_list
+    intent: List organizations
+    question: Which organizations exist in my CloudTruth account?
+  - id: organizations_create
+    intent: Create an organization
+    question: How do I create a new organization?
+  - id: organizations_retrieve
+    intent: Get an organization
+    question: What are the settings of one organization?
+  - id: organizations_update
+    intent: Replace an organization's settings
+    question: How do I fully replace an organization's settings?
+  - id: organizations_partial_update
+    intent: Update an organization's settings
+    question: Can I change just the SSO domain of an organization?
+  - id: organizations_destroy
+    intent: Delete an organization
+    question: How do I delete an organization?
+  phrasing_ops: 6
   slug: cloudtruth-organizations-api
 - baseURL: https://api.cloudtruth.io
   baseurl_source: declared
   description: The projects API from CloudTruth — 20 operation(s) for projects.
   name: CloudTruth Projects API
+  phrasing_intents:
+  - id: projects_list
+    intent: List configuration projects
+    question: Which configuration projects exist in CloudTruth?
+  - id: projects_create
+    intent: Create a configuration project
+    question: How do I create a new project to group configuration parameters?
+  - id: projects_retrieve
+    intent: Get a configuration project
+    question: What are the details of one configuration project?
+  - id: projects_update
+    intent: Replace a configuration project
+    question: How do I overwrite a whole project's settings at once?
+  - id: projects_partial_update
+    intent: Rename or edit a configuration project
+    question: Can I rename a project without resending everything?
+  - id: projects_destroy
+    intent: Delete a configuration project
+    question: How do I delete a configuration project?
+  - id: projects_copy_create
+    intent: Copy a configuration project
+    question: How do I duplicate a project with its parameters?
+  - id: projects_parameter_export_list
+    intent: Export a project's parameters
+    question: How do I export all parameters in a project as dotenv or shell variables?
+  phrasing_ops: 40
   slug: cloudtruth-projects-api
 - baseURL: https://api.cloudtruth.io
   baseurl_source: declared
   description: The reports API from CloudTruth — 2 operation(s) for reports.
   name: CloudTruth Reports API
+  phrasing_intents:
+  - id: reports_expired_values_retrieve
+    intent: Report values that have already expired
+    question: Which secrets have already expired in my account?
+  - id: reports_expiring_values_retrieve
+    intent: Report values that expire soon
+    question: Which secrets are about to expire?
+  phrasing_ops: 2
   slug: cloudtruth-reports-api
 - baseURL: https://api.cloudtruth.io
   baseurl_source: declared
   description: The Schema API from CloudTruth — 1 operation(s) for schema.
   name: CloudTruth Schema API
+  phrasing_intents:
+  - id: api_schema_retrieve
+    intent: Get the API's OpenAPI schema
+    question: Where can I download the OpenAPI schema for this API?
+  phrasing_ops: 1
   slug: cloudtruth-schema-api
 - baseURL: https://api.cloudtruth.io
   baseurl_source: declared
   description: The types API from CloudTruth — 4 operation(s) for types.
   name: CloudTruth Types API
+  phrasing_intents:
+  - id: types_list
+    intent: List parameter types
+    question: Which parameter types are defined in CloudTruth?
+  - id: types_create
+    intent: Create a parameter type
+    question: How do I define a new parameter type with its own rules?
+  - id: types_rules_list
+    intent: List rules on a parameter type
+    question: What validation rules apply to a parameter type?
+  - id: types_rules_create
+    intent: Add a rule to a parameter type
+    question: How do I require a parameter value to be at least a minimum length?
+  - id: types_rules_retrieve
+    intent: Get a parameter type rule
+    question: How do I read the rule applied to a parameter type?
+  - id: types_rules_update
+    intent: Replace a parameter type rule
+    question: How do I overwrite a rule on a parameter type with new constraints?
+  - id: types_rules_partial_update
+    intent: Change some fields of a parameter type rule
+    question: Can I change just the constraint on a parameter type rule without resending the rest?
+  - id: types_rules_destroy
+    intent: Delete a parameter type rule
+    question: Can I remove a rule from a parameter type?
+  phrasing_ops: 12
   slug: cloudtruth-types-api
 - baseURL: https://api.cloudtruth.io
   baseurl_source: declared
   description: The users API from CloudTruth — 3 operation(s) for users.
   name: CloudTruth Users API
+  phrasing_intents:
+  - id: users_list
+    intent: List users
+    question: Who are the users in my CloudTruth organization?
+  - id: users_retrieve
+    intent: Get a user
+    question: How do I look up one user by ID?
+  - id: users_update
+    intent: Replace a user's ChatGPT threads
+    question: How do I overwrite a user's ChatGPT threads?
+  - id: users_partial_update
+    intent: Update a user's ChatGPT threads
+    question: Can I add or remove a few ChatGPT threads for a user?
+  - id: users_destroy
+    intent: Delete a user
+    question: How do I remove a user from an organization?
+  - id: users_current_retrieve
+    intent: Get the current user
+    question: How do I find out which user my token belongs to?
+  phrasing_ops: 6
   slug: cloudtruth-users-api
 - baseURL: https://api.cloudtruth.io
   baseurl_source: declared
   description: The utils API from CloudTruth — 1 operation(s) for utils.
   name: CloudTruth Utils API
+  phrasing_intents:
+  - id: utils_generate_password_create
+    intent: Generate a random password
+    question: Can CloudTruth generate a random password for me?
+  phrasing_ops: 1
   slug: cloudtruth-utils-api
 - baseURL: https://api.cloudtruth.io
   baseurl_source: declared
   description: The webhooks API from CloudTruth — 2 operation(s) for webhooks.
   name: CloudTruth Webhooks API
+  phrasing_intents:
+  - id: webhooks_list
+    intent: List webhooks
+    question: Which webhooks are configured for my organization?
+  - id: webhooks_create
+    intent: Create a webhook
+    question: How do I send a Slack notification every time a secret is rotated?
+  - id: webhooks_retrieve
+    intent: Get a webhook
+    question: What events and URL does a specific webhook use?
+  - id: webhooks_update
+    intent: Replace a webhook
+    question: How do I overwrite a webhook's URL and events in one call?
+  - id: webhooks_partial_update
+    intent: Update a webhook's fields
+    question: Can I change just the URL of an existing webhook?
+  - id: webhooks_destroy
+    intent: Delete a webhook
+    question: How do I stop a webhook from firing by deleting it?
+  phrasing_ops: 6
   slug: cloudtruth-webhooks-api
 - baseURL: https://api.cloudtruth.io
   baseurl_source: declared
   description: The Service Accounts API from CloudTruth — 3 operation(s) for service accounts.
   name: CloudTruth Service Accounts API
+  phrasing_intents:
+  - id: serviceaccounts_list
+    intent: List service accounts
+    question: Which service accounts exist for my build systems?
+  - id: serviceaccounts_create
+    intent: Create a service account
+    question: How do I create a service account for a build system?
+  - id: serviceaccounts_retrieve
+    intent: Get a service account
+    question: What role and owner does a given service account have?
+  - id: serviceaccounts_update
+    intent: Replace a service account's role
+    question: How do I change the role of an existing service account?
+  - id: serviceaccounts_partial_update
+    intent: Change a service account's owner or description
+    question: Can I change just the owner of a service account?
+  - id: serviceaccounts_destroy
+    intent: Delete a service account
+    question: How do I delete a service account?
+  - id: serviceaccounts_rekey_create
+    intent: Rotate a service account's API key
+    question: How do I rotate the API key of a service account?
+  phrasing_ops: 7
   slug: cloudtruth-service-accounts-api
 artifact_total: 91
 asyncapis:
@@ -563,7 +919,7 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
@@ -571,7 +927,7 @@ score:
     developer_ergonomics: 50.6
     discoverability: 73.2
     operational_transparency: 11.9
-  previous_composite: 42.7
+  previous_composite: 43.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -588,8 +944,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -608,8 +964,10 @@ skill_count: 2
 skills:
 - name: cloudtruth-create-aws-integration
   slug: cloudtruth-create-aws-integration
+  url: https://artifacts.apis.io/cloudtruth/skills/cloudtruth-create-aws-integration.md
 - name: cloudtruth-create-project-with-parameter
   slug: cloudtruth-create-project-with-parameter
+  url: https://artifacts.apis.io/cloudtruth/skills/cloudtruth-create-project-with-parameter.md
 slug: cloudtruth
 tags:
 - Company

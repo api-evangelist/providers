@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
@@ -61,11 +63,27 @@ apis:
   baseurl_source: declared
   description: Submit commands that trigger access workflows.
   name: P0 Security Command API
+  phrasing_intents:
+  - id: submitCommand
+    intent: Submit a command to P0
+    question: How do I submit a command to P0 from a CI pipeline?
+  phrasing_ops: 1
   slug: p0-security-command-api
 - baseURL: https://api.p0.app
   baseurl_source: declared
   description: Approve, deny, or revoke just-in-time access requests.
   name: P0 Security Permission Requests API
+  phrasing_intents:
+  - id: approveRequest
+    intent: Approve a permission request
+    question: How do I grant a user temporary access through a permission request?
+  - id: denyRequest
+    intent: Deny a permission request
+    question: How do I turn down a user's request for temporary access?
+  - id: revokeRequest
+    intent: Revoke a granted permission
+    question: How do I take back access that was already granted through a permission request?
+  phrasing_ops: 3
   slug: p0-security-permission-requests-api
 artifact_total: 11
 collections:
@@ -303,7 +321,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 31.8
@@ -311,7 +329,7 @@ score:
     developer_ergonomics: 55.2
     discoverability: 71.7
     operational_transparency: 19.0
-  previous_composite: 46.1
+  previous_composite: 46.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -328,8 +346,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -352,6 +370,7 @@ skill_count: 1
 skills:
 - name: Request and approve just-in-time access with P0
   slug: p0-security-request-and-approve-access
+  url: https://artifacts.apis.io/p0-security/skills/p0-security-request-and-approve-access.md
 slug: p0-security
 tags:
 - Company

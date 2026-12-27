@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 51.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 2
@@ -508,8 +510,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -528,12 +530,16 @@ skill_count: 4
 skills:
 - name: coverage
   slug: coverage
+  url: https://artifacts.apis.io/restosignals-com/skills/coverage.md
 - name: new-openings
   slug: new-openings
+  url: https://artifacts.apis.io/restosignals-com/skills/new-openings.md
 - name: venue-signals
   slug: venue-signals
+  url: https://artifacts.apis.io/restosignals-com/skills/venue-signals.md
 - name: watch-area
   slug: watch-area
+  url: https://artifacts.apis.io/restosignals-com/skills/watch-area.md
 slug: restosignals-com
 tags:
 - Restaurant

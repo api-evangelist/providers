@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Lance provides AI agent services for hotels but does not publish a public developer API or documentation.
@@ -158,8 +160,7 @@ coverage:
   reason: no-developer-program
   state: none
 created: '2026-07-17'
-description: 'Lance (Lance AI, Inc.) is a Y Combinator Winter 2026 company building autonomous AI agents for hotel operations. Its platform handles guest interactions and back-of-house coordination end to end: a Receptionist agent answers guest calls, SMS, email, and hotel messaging platforms 24/7 in multiple languages, resolving questions and routing service requests; a Sales agent responds to booking inquiries and RFPs, qualifies leads, and follows up on opportunities; and Lance Pad is a tablet-based coordination surface that replaces walkie-talkies and tracks guest requests, housekeeping, work orders, and scheduling in real time. Lance reports use across brands including Marriott, Hilton, and Hyatt and more than 50 hotels, citing an 89% call success rate and a 30%+ reduction in front-desk call volume. Architecturally the company is notable for deliberately avoiding integration APIs: it uses computer-use and computer-vision agents to drive legacy property management, task, and reservation
-  systems through their user interfaces rather than through vendor APIs. Lance is surfaced here as a portfolio company of Y Combinator. It publishes no public developer API, OpenAPI definition, SDKs, developer portal, or documentation surface.'
+description: 'Lance (Lance AI, Inc.) is a Y Combinator Winter 2026 company building autonomous AI agents for hotel operations. Its platform handles guest interactions and back-of-house coordination end to end: a Receptionist agent answers guest calls, SMS, email, and hotel messaging platforms 24/7 in multiple languages, resolving questions and routing service requests; a Sales agent responds to booking inquiries and RFPs, qualifies leads, and follows up on opportunities; and Lance Pad is a tablet-based coordination surface that replaces walkie-talkies and tracks guest requests, housekeeping, work orders, and scheduling in real time. Lance reports use across brands including Marriott, Hilton, and Hyatt and more than 50 hotels, citing an 89% call success rate and a 30%+ reduction in front-desk call volume. Lance is surfaced here as a portfolio company of Y Combinator. It publishes no public developer API, OpenAPI definition, SDKs, developer portal, or documentation surface.'
 image: https://www.lance.live/og-image.png
 layout: provider
 modified: '2026-10-06'
@@ -192,7 +193,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 44.7
     contract_governance: 18.2
@@ -200,7 +201,7 @@ score:
     developer_ergonomics: 23.3
     discoverability: 67.9
     operational_transparency: 9.5
-  previous_composite: 25.2
+  previous_composite: 25.5
   provenance:
     conformance: first-party
     mcp: unknown
@@ -214,8 +215,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 29.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

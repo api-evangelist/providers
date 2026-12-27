@@ -229,6 +229,7 @@ skill_count: 1
 skills:
 - name: dataset-search
   slug: clauselane-com-dataset-search-skill
+  url: https://artifacts.apis.io/clauselane-com/skills/clauselane-com-dataset-search-skill.md
 slug: clauselane-com
 tags:
 - Legal Tech

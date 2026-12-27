@@ -177,6 +177,7 @@ skill_count: 1
 skills:
 - name: enquiry
   slug: enginerebuildcost-co-uk-enquiry
+  url: https://artifacts.apis.io/enginerebuildcost-co-uk/skills/enginerebuildcost-co-uk-enquiry.md
 slug: enginerebuildcost-co-uk
 tags:
 - Company

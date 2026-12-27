@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://api.sg.cosmose.co/deal-hunter-registration-api
@@ -306,8 +308,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -326,8 +328,10 @@ skill_count: 2
 skills:
 - name: cosmose-ai-erase-and-restore-a-user-account
   slug: cosmose-ai-erase-and-restore-a-user-account
+  url: https://artifacts.apis.io/cosmose-ai/skills/cosmose-ai-erase-and-restore-a-user-account.md
 - name: cosmose-ai-invite-and-onboard-a-kaikai-user
   slug: cosmose-ai-invite-and-onboard-a-kaikai-user
+  url: https://artifacts.apis.io/cosmose-ai/skills/cosmose-ai-invite-and-onboard-a-kaikai-user.md
 slug: cosmose-ai
 tags:
 - Retail Intelligence

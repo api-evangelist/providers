@@ -36,22 +36,24 @@ agent_readiness:
     mcp_server: verified
     mcp_tool_quality: na
     model_metadata: na
-    onboarding_descriptor: false
+    onboarding_descriptor: true
     openapi_examples: verified
-    operation_distinctiveness: false
+    operation_distinctiveness: mostly
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.0
-  scored_at: '2026-12-20'
+  score: 64.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 586
   human_in_the_loop: 16
@@ -76,6 +78,7 @@ apis:
   slug: infobip-ai-hub-api
 - baseURL: https://api.infobip.com
   baseurl_source: declared
+  conformant_ops: 11
   description: Create a perfect customer experience by using the channels your customer already use and love.
   name: Infobip Channels API
   phrasing_intents:
@@ -138,6 +141,7 @@ apis:
   slug: infobip-connectivity-api
 - baseURL: https://api.infobip.com
   baseurl_source: declared
+  conformant_ops: 7
   description: Complete solutions that will help you drive better outcomes for your customers and business across the entire customer journey.
   name: Infobip Customer Engagement API
   phrasing_intents:
@@ -169,6 +173,7 @@ apis:
   slug: infobip-customer-engagement-api
 - baseURL: https://api.infobip.com
   baseurl_source: declared
+  conformant_ops: 6
   description: Modular tools to scale and automate your business.
   name: Infobip Platform API
   phrasing_intents:
@@ -200,6 +205,7 @@ apis:
   slug: infobip-platform-api
 - baseURL: https://api.infobip.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Developer utilities to help you integrate and work with Infobip APIs more efficiently.
   name: Infobip Tools API
   phrasing_intents:
@@ -214,7 +220,7 @@ apis:
     question: Which product identifiers can I use when fetching a per-product OpenAPI spec?
   phrasing_ops: 3
   slug: infobip-tools-api
-artifact_total: 151
+artifact_total: 154
 asyncapis:
 - description: AsyncAPI projection of the 102 webhooks published in the Infobip platform OpenAPI 3.1 document (the "webhooks" object). Each channel is an Infobip-originated HTTP callback delivered to a customer-conf
   name: Infobip platform webhooks
@@ -503,6 +509,30 @@ collections:
   name: Infobip OpenAPI Specification
   slug: open-infobip-zalo
 common:
+- group: start
+  href: https://artifacts.apis.io/infobip/well-known/infobip-api-onboarding.json
+  title: API Onboarding Descriptor (derived from a recorded agent onboarding, 2026-12-26)
+  type: APIOnboarding
+  url: well-known/infobip-api-onboarding.json
+- group: auth
+  title: Operation Certification (live-call conformance, own trial account, 2026-12-26)
+  type: Certification
+  url: https://artifacts.apis.io/infobip/certification/status.yml
+- group: design
+  href: https://artifacts.apis.io/infobip/json-ld/infobip-agent-onboarding-howto.jsonld
+  title: 'HowTo: set up phone verification (2FA) with Infobip as an AI agent over MCP'
+  type: JSONLD
+  url: json-ld/infobip-agent-onboarding-howto.jsonld
+- group: design
+  href: https://artifacts.apis.io/infobip/json-ld/infobip-agent-onboarding-faq.jsonld
+  title: 'FAQ: agent onboarding with Infobip'
+  type: JSONLD
+  url: json-ld/infobip-agent-onboarding-faq.jsonld
+- group: agent
+  href: https://artifacts.apis.io/infobip/skills/infobip-agent-2fa-over-mcp.md
+  title: 'Skill: run 2FA phone verification over Infobip''s MCP'
+  type: AgentSkill
+  url: skills/infobip-agent-2fa-over-mcp.md
 - group: other
   href: https://artifacts.apis.io/infobip/hosts/infobip-hosts.yml
   title: ''
@@ -1267,6 +1297,14 @@ json_schemas:
   property_count: 4
   slug: infobip-d76a8e2b7d80b5cb0751e11a31b96eabeaf6b2ec1de2932507f7f2749e61e91c-segment-update-dto
 jsonld:
+- class_count: 0
+  name: Infobip Agent Onboarding Faq Context
+  property_count: 0
+  slug: infobip-agent-onboarding-faq
+- class_count: 0
+  name: Infobip Agent Onboarding Howto Context
+  property_count: 0
+  slug: infobip-agent-onboarding-howto
 - class_count: 120
   name: Infobip Context
   property_count: 193
@@ -1287,10 +1325,10 @@ network: true
 overview: 'Infobip publishes 50 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including AI Hub API, Channels API, Connectivity API, and 3 more. Tagged areas include Telecommunications, Croatia, CPaaS, Messaging, and SMS.
 
 
-  The Infobip catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The Infobip catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 3 JSON-LD contexts, and 1 Spectral governance ruleset.
 
 
-  Infobip''s developer surface includes authentication, documentation, API reference, SDKs, signup flow, pricing, changelog, and 133 more developer resources.'
+  Infobip''s developer surface includes authentication, documentation, API reference, SDKs, signup flow, pricing, changelog, and 138 more developer resources.'
 plans:
 - name: Infobip Plans Pricing
   plan_count: 4
@@ -1320,14 +1358,14 @@ scopes:
   summary_line: 159 scopes · clientCredentials/authorizationCode
 score:
   band: exemplar
-  composite: 86.1
+  composite: 85.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 6.89
+      contribution: 7.49
       facet: regulatory
       mean: 20.4
-      score: 66.3
+      score: 70.3
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -1335,9 +1373,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 73.85
+    base: 72.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 86.14
+    uncapped: 85.64
   coverage:
     artifact_dirs: 48
     catalog_earned: 83.8
@@ -1345,11 +1383,11 @@ score:
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: -0.5
   facets:
     access_clarity: 97.9
     contract_governance: 35.6
-    contract_quality: 79.7
+    contract_quality: 75.3
     developer_ergonomics: 66.9
     discoverability: 83.3
     operational_transparency: 64.3
@@ -1361,14 +1399,14 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 87.1
+  previous_composite: 86.1
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 33.3
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 6
     mcp: first-party
     skills: derived
@@ -1381,9 +1419,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 66.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 70.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1406,24 +1444,35 @@ security:
   name: Infobip Trust Center
   slug: infobip-trust-center
   summary_line: ISO 9001, ISO 22301, ISO 27001, ISO 27017, ISO 27018, SOC 2 Type 2, PCI DSS, CSA STAR Level 1, ENS Category Basic, GSMA Open Connectivity Certified, GSMA Mobile Connect Certified, Mobile Ecosystem Forum Certified, Philippines National Privacy Commission Seal of Registration
-skill_count: 8
+skill_count: 9
 skills:
+- name: infobip-agent-2fa-over-mcp
+  slug: infobip-agent-2fa-over-mcp
+  url: https://artifacts.apis.io/infobip/skills/infobip-agent-2fa-over-mcp.md
 - name: manage-customer-profiles-in-people
   slug: infobip-manage-people-profiles
+  url: https://artifacts.apis.io/infobip/skills/infobip-manage-people-profiles.md
 - name: send-omnichannel-with-failover
   slug: infobip-omnichannel-send-with-failover
+  url: https://artifacts.apis.io/infobip/skills/infobip-omnichannel-send-with-failover.md
 - name: provision-number-and-wire-up-webhooks
   slug: infobip-provision-numbers-and-webhooks
+  url: https://artifacts.apis.io/infobip/skills/infobip-provision-numbers-and-webhooks.md
 - name: send-email-and-manage-deliverability
   slug: infobip-send-email-and-manage-deliverability
+  url: https://artifacts.apis.io/infobip/skills/infobip-send-email-and-manage-deliverability.md
 - name: send-sms-and-confirm-delivery
   slug: infobip-send-sms-and-confirm-delivery
+  url: https://artifacts.apis.io/infobip/skills/infobip-send-sms-and-confirm-delivery.md
 - name: send-whatsapp-template-message-and-handle-session
   slug: infobip-send-whatsapp-template-message
+  url: https://artifacts.apis.io/infobip/skills/infobip-send-whatsapp-template-message.md
 - name: two-factor-authentication
   slug: infobip-two-factor-authentication
+  url: https://artifacts.apis.io/infobip/skills/infobip-two-factor-authentication.md
 - name: verify-identity-with-network-apis
   slug: infobip-verify-identity-with-network-apis
+  url: https://artifacts.apis.io/infobip/skills/infobip-verify-identity-with-network-apis.md
 slug: infobip
 tags:
 - Telecommunications

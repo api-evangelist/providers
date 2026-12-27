@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: REST API for programmatically managing campaigns, affiliates, referrals, commissions, payouts, and webhooks within a Rewardful account.
@@ -328,7 +330,7 @@ score:
     catalog_gap: 39.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
@@ -336,7 +338,7 @@ score:
     developer_ergonomics: 62.8
     discoverability: 75.0
     operational_transparency: 64.3
-  previous_composite: 66.4
+  previous_composite: 66.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -353,8 +355,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -378,12 +380,16 @@ skill_count: 4
 skills:
 - name: Onboard an affiliate into a Rewardful campaign
   slug: rewardful-onboard-affiliate
+  url: https://artifacts.apis.io/rewardful/skills/rewardful-onboard-affiliate.md
 - name: Reconcile Rewardful commissions and settle a payout
   slug: rewardful-reconcile-commissions-and-payouts
+  url: https://artifacts.apis.io/rewardful/skills/rewardful-reconcile-commissions-and-payouts.md
 - name: SaaS Affiliate Marketing Expert Skill Powered by Rewardful
   slug: rewardful-saas-affiliate-marketing-expert
+  url: https://artifacts.apis.io/rewardful/skills/rewardful-saas-affiliate-marketing-expert.md
 - name: Verify and consume Rewardful webhooks
   slug: rewardful-verify-and-consume-webhooks
+  url: https://artifacts.apis.io/rewardful/skills/rewardful-verify-and-consume-webhooks.md
 slug: rewardful
 tags:
 - Affiliate Tracking

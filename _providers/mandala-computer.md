@@ -39,16 +39,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: partial
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 58.5
-  scored_at: '2026-12-20'
+  score: 58.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 62
   human_in_the_loop: 11
@@ -447,8 +449,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -471,14 +473,19 @@ skill_count: 5
 skills:
 - name: mandala-computer-control-screenshot-and-input
   slug: mandala-computer-control-screenshot-and-input
+  url: https://artifacts.apis.io/mandala-computer/skills/mandala-computer-control-screenshot-and-input.md
 - name: mandala-computer-create-and-retrieve-workspace
   slug: mandala-computer-create-and-retrieve-workspace
+  url: https://artifacts.apis.io/mandala-computer/skills/mandala-computer-create-and-retrieve-workspace.md
 - name: mandala-computer-create-and-start-computer
   slug: mandala-computer-create-and-start-computer
+  url: https://artifacts.apis.io/mandala-computer/skills/mandala-computer-create-and-start-computer.md
 - name: mandala-computer-create-and-test-webhook
   slug: mandala-computer-create-and-test-webhook
+  url: https://artifacts.apis.io/mandala-computer/skills/mandala-computer-create-and-test-webhook.md
 - name: mandala-computer-run-agent-run
   slug: mandala-computer-run-agent-run
+  url: https://artifacts.apis.io/mandala-computer/skills/mandala-computer-run-agent-run.md
 slug: mandala-computer
 tags:
 - Artificial Intelligence

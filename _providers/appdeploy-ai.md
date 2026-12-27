@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 59.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -66,12 +68,25 @@ apis:
   baseurl_source: declared
   description: Streamable HTTP transport for MCP JSON-RPC messages
   name: appdeploy-ai MCP API
+  phrasing_intents:
+  - id: sendMcpMessage
+    intent: Send an MCP JSON-RPC message
+    question: How do I call an MCP tool over JSON-RPC?
+  phrasing_ops: 1
   slug: appdeploy-ai-mcp-api
 - baseURL: https://api-v2.appdeploy.ai
   baseurl_source: declared
   conformant_ops: 2
   description: RFC 8414 authorization-server metadata and RFC 9728 protected-resource metadata
   name: appdeploy-ai OAuth discovery API
+  phrasing_intents:
+  - id: getProtectedResourceMetadata
+    intent: Get MCP resource authorization metadata
+    question: Which OAuth scopes and bearer-token delivery methods does the AppDeploy MCP resource support?
+  - id: getAuthorizationServerMetadata
+    intent: Get MCP authorization server metadata
+    question: What authorization, token and dynamic client registration endpoints does the MCP authorization server expose?
+  phrasing_ops: 2
   slug: appdeploy-ai-oauth-discovery-api
 artifact_total: 15
 common:
@@ -330,7 +345,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 55.33
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
@@ -367,8 +382,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -387,6 +402,7 @@ skill_count: 1
 skills:
 - name: mcp
   slug: appdeploy-ai-mcp
+  url: https://artifacts.apis.io/appdeploy-ai/skills/appdeploy-ai-mcp.md
 slug: appdeploy-ai
 tags:
 - Company

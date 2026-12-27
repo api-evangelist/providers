@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -70,116 +72,258 @@ apis:
   baseurl_source: declared
   description: Property Attributes
   name: REA Group Attributes API
+  phrasing_intents:
+  - id: properties-attributes
+    intent: Get a property's attributes and features
+    question: What are the features and attributes of a property?
+  phrasing_ops: 1
   slug: rea-group-attributes-api
 - baseURL: https://data.proptrack.com
   baseurl_source: declared
   description: The Auction Results API from REA Group — 1 operation(s) for auction results.
   name: REA Group Auction Results API
+  phrasing_intents:
+  - id: get-api-v2-market-auctions
+    intent: Get auction results for a suburb or state
+    question: What auction clearance rates and prices did a suburb achieve over the last quarter?
+  phrasing_ops: 1
   slug: rea-group-auction-results-api
 - baseURL: https://data.proptrack.com
   baseurl_source: declared
   description: AVM
   name: REA Group AVM API
+  phrasing_intents:
+  - id: v1-properties-valuation-sale
+    intent: Estimate a property's sale price by address
+    question: How do I get a PropTrack sale AVM estimate for a property from its address?
+  - id: avm-propertyId
+    intent: Estimate a property's sale price by propertyId
+    question: Can I get a sale price estimate for a property I already have a propertyId for?
+  - id: avm-propertyId-enquiry
+    intent: Estimate a property's rental price by propertyId
+    question: How do I get a rental price estimate for a property from its propertyId?
+  - id: v1-properties-valuation-sale-plus
+    intent: Estimate a property's sale price with rental insights
+    question: Can I get a sale AVM that also includes rental insights from an address?
+  - id: avm-propertyId-plus
+    intent: Estimate a property's sale price with rental insights
+    question: Can I get a sale AVM with rental insights for a property I already have a propertyId for?
+  - id: v1-properties-valuation-sale-pro
+    intent: Estimate a property's sale price with hazards insights
+    question: Can I get a sale AVM that also includes environmental hazards insights from an address?
+  - id: avm-propertyId-pro
+    intent: Get an AVM Pro sale valuation by propertyId
+    question: What goes into the AVM Pro price estimate for a property, such as attributes, rental yield and hazards?
+  phrasing_ops: 7
   slug: rea-group-avm-api
 - baseURL: https://data.proptrack.com
   baseurl_source: declared
   description: The AVM Report API from REA Group — 1 operation(s) for avm report.
   name: REA Group AVM Report API
+  phrasing_intents:
+  - id: reports-valuations-pdf
+    intent: Download a valuation report PDF
+    question: Can I download the valuation report for a sale or rent AVM request?
+  phrasing_ops: 1
   slug: rea-group-avm-report-api
 - baseURL: https://data.proptrack.com
   baseurl_source: declared
   description: The Demographics API from REA Group — 1 operation(s) for demographics.
   name: REA Group Demographics API
+  phrasing_intents:
+  - id: /api/v2/market/demographics
+    intent: Get census demographics for a suburb or region
+    question: What are the demographics of a suburb, like age and household makeup, from the latest census?
+  phrasing_ops: 1
   slug: rea-group-demographics-api
 - baseURL: https://data.proptrack.com
   baseurl_source: declared
   description: The Disclaimers API from REA Group — 1 operation(s) for disclaimers.
   name: REA Group Disclaimers API
+  phrasing_intents:
+  - id: get-api-v1-disclaimers
+    intent: Get data source disclaimers
+    question: Where do I get the disclaimer text for PropTrack data?
+  phrasing_ops: 1
   slug: rea-group-disclaimers-api
 - baseURL: https://data.proptrack.com
   baseurl_source: declared
   description: The Listing by listingId API from REA Group — 1 operation(s) for listing by listingid.
   name: REA Group Listing by listingId API
+  phrasing_intents:
+  - id: listings
+    intent: Get a listing by ID
+    question: How do I look up a property listing by its ID?
+  phrasing_ops: 1
   slug: rea-group-listing-by-listingid-api
 - baseURL: https://data.proptrack.com
   baseurl_source: declared
   description: Property Listings
   name: REA Group Listings API
+  phrasing_intents:
+  - id: listings
+    intent: List a property's current and past listings
+    question: What has a property been listed for over time?
+  phrasing_ops: 1
   slug: rea-group-listings-api
 - baseURL: https://data.proptrack.com
   baseurl_source: declared
   description: The Match API from REA Group — 1 operation(s) for match.
   name: REA Group Match API
+  phrasing_intents:
+  - id: address.match
+    intent: Match an address to PropTrack's master file
+    question: How do I find the master PropTrack record for an address?
+  phrasing_ops: 1
   slug: rea-group-match-api
 - baseURL: https://data.proptrack.com
   baseurl_source: declared
   description: Property Planning Overlays
   name: REA Group Planning API
+  phrasing_intents:
+  - id: get-api-v2-properties-planning
+    intent: Get a property's zoning and permitted use
+    question: What zoning is a property zoned for?
+  phrasing_ops: 1
   slug: rea-group-planning-api
 - baseURL: https://data.proptrack.com
   baseurl_source: declared
   description: The Point & Radius Search API from REA Group — 2 operation(s) for point & radius search.
   name: REA Group Point & Radius Search API
+  phrasing_intents:
+  - id: listings-point-and-radius-search
+    intent: Find listings within a radius of a point
+    question: Can I find current and sold listings within a radius of a property?
+  - id: get-transactions-propertyId
+    intent: Find sold transactions near a property
+    question: Which sold transactions happened near a property?
+  phrasing_ops: 2
   slug: rea-group-point-radius-search-api
 - baseURL: https://data.proptrack.com
   baseurl_source: declared
   description: The Property Report API from REA Group — 1 operation(s) for property report.
   name: REA Group Property Report API
+  phrasing_intents:
+  - id: reports-property-report
+    intent: Generate a property report for a property
+    question: How do I generate a property report for a property?
+  phrasing_ops: 1
   slug: rea-group-property-report-api
 - baseURL: https://data.proptrack.com
   baseurl_source: declared
   description: The Rent History API from REA Group — 1 operation(s) for rent history.
   name: REA Group Rent History API
+  phrasing_intents:
+  - id: market.rent-history
+    intent: Get historic rent transaction statistics for a suburb
+    question: What was the median rent in a suburb over the last year?
+  phrasing_ops: 1
   slug: rea-group-rent-history-api
 - baseURL: https://data.proptrack.com
   baseurl_source: declared
   description: The Sale History API from REA Group — 1 operation(s) for sale history.
   name: REA Group Sale History API
+  phrasing_intents:
+  - id: market.sale-history
+    intent: Get historic sale transaction statistics for a suburb
+    question: What is the median sale price for houses in a suburb over the last year?
+  phrasing_ops: 1
   slug: rea-group-sale-history-api
 - baseURL: https://data.proptrack.com
   baseurl_source: declared
   description: The Schools API from REA Group — 1 operation(s) for schools.
   name: REA Group Schools API
+  phrasing_intents:
+  - id: get-api-v2-properties-propertyId-nearby-education-facilities
+    intent: Find schools near a property
+    question: Which schools are zoned for a property and which are nearby?
+  phrasing_ops: 1
   slug: rea-group-schools-api
 - baseURL: https://data.proptrack.com
   baseurl_source: declared
   description: Property Search
   name: REA Group Search API
+  phrasing_intents:
+  - id: get-api-v2-properties-summaries-search
+    intent: Search residential properties by suburb or postcode
+    question: How do I find houses for sale in a suburb by postcode?
+  - id: get-api-v2-properties-geopoints-pins
+    intent: Get property pin locations on a map
+    question: How do I get the lat/long pins of houses for sale in a suburb?
+  phrasing_ops: 2
   slug: rea-group-search-api
 - baseURL: https://data.proptrack.com
   baseurl_source: declared
   description: The Suburb & Postcode Search API from REA Group — 2 operation(s) for suburb & postcode search.
   name: REA Group Suburb & Postcode Search API
+  phrasing_intents:
+  - id: get-api-v2-listings-search-suburb-and-postcode
+    intent: Search current and historic listings in a suburb
+    question: How many current and sold listings are there in a suburb?
+  - id: get-transactions-propertyId-suburb
+    intent: Search sold property transactions in a suburb
+    question: What properties sold in a suburb last year?
+  phrasing_ops: 2
   slug: rea-group-suburb-postcode-search-api
 - baseURL: https://data.proptrack.com
   baseurl_source: declared
   description: The Suggest API from REA Group — 1 operation(s) for suggest.
   name: REA Group Suggest API
+  phrasing_intents:
+  - id: address.suggest
+    intent: Suggest matching addresses for a search
+    question: How do I get address suggestions for a partial street name?
+  phrasing_ops: 1
   slug: rea-group-suggest-api
 - baseURL: https://data.proptrack.com
   baseurl_source: declared
   description: Property Summary
   name: REA Group Summary API
+  phrasing_intents:
+  - id: get-v2-summary
+    intent: Get a property summary
+    question: What is the current market status of a property?
+  phrasing_ops: 1
   slug: rea-group-summary-api
 - baseURL: https://data.proptrack.com
   baseurl_source: declared
   description: The Supply & Demand API from REA Group — 1 operation(s) for supply & demand.
   name: REA Group Supply & Demand API
+  phrasing_intents:
+  - id: market.supply-and-demand
+    intent: Get supply and demand for a suburb
+    question: Is there a shortage of houses for sale in a suburb compared with demand?
+  phrasing_ops: 1
   slug: rea-group-supply-demand-api
 - baseURL: https://data.proptrack.com
   baseurl_source: declared
   description: Property Tenure Type History
   name: REA Group Tenure Type API
+  phrasing_intents:
+  - id: get-api-v2-properties-tenure
+    intent: Get a property's tenure type history
+    question: Has this property been owner-occupied or rented over time?
+  phrasing_ops: 1
   slug: rea-group-tenure-type-api
 - baseURL: https://data.proptrack.com
   baseurl_source: declared
   description: Property Transactions
   name: REA Group Transactions API
+  phrasing_intents:
+  - id: transactions
+    intent: List sold transactions for a property
+    question: What did a property sell for and when?
+  phrasing_ops: 1
   slug: rea-group-transactions-api
 - baseURL: https://reaxml.realestate.com.au
   baseurl_source: declared
   description: The Oauth2 API from REA Group — 1 operation(s) for oauth2.
   name: REA Group Oauth2 API
+  phrasing_intents:
+  - id: auth-token
+    intent: Get an OAuth 2.0 access token
+    question: How do I get an access token before calling the REA Group API?
+  phrasing_ops: 1
   slug: rea-group-oauth2-api
 artifact_total: 45
 collections:
@@ -507,7 +651,7 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
@@ -522,7 +666,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 53.6
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -539,8 +683,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -563,10 +707,13 @@ skill_count: 3
 skills:
 - name: Order a PropTrack AVM valuation and retrieve the report
   slug: rea-group-order-avm-valuation
+  url: https://artifacts.apis.io/rea-group/skills/rea-group-order-avm-valuation.md
 - name: Resolve an Australian address to a PropTrack property profile
   slug: rea-group-resolve-address-to-property
+  url: https://artifacts.apis.io/rea-group/skills/rea-group-resolve-address-to-property.md
 - name: Search PropTrack listings, sold transactions and suburb market trends
   slug: rea-group-search-listings-and-market
+  url: https://artifacts.apis.io/rea-group/skills/rea-group-search-listings-and-market.md
 slug: rea-group
 tags:
 - Real Estate

@@ -252,8 +252,10 @@ skill_count: 2
 skills:
 - name: compare-answering-services
   slug: compareanswering-com-compare-answering-services
+  url: https://artifacts.apis.io/compareanswering-com/skills/compareanswering-com-compare-answering-services.md
 - name: submit-an-enquiry
   slug: compareanswering-com-submit-an-enquiry
+  url: https://artifacts.apis.io/compareanswering-com/skills/compareanswering-com-submit-an-enquiry.md
 slug: compareanswering-com
 tags:
 - Company

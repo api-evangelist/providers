@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -29,7 +29,7 @@ agent_readiness:
     idempotency: false
     markdown_negotiation: na
     mcp_registry_listing: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
@@ -38,16 +38,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.1
-  scored_at: '2026-12-20'
+  score: 6.5
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: ENS-PSL runs its own Shibboleth identity provider under its own registrable domain. The SAML 2.0 entity descriptor is served at https://federation.ens.psl.eu/idp/shibboleth (HTTP 200, application/xml)
@@ -59,8 +61,55 @@ apis:
 - description: ENS research output is deposited into the ENS-PARIS collection of HAL, the French national open archive operated by CCSD (CNRS). The collection is real and substantial — HAL's ENS-scoped Search API re
   name: HAL-ENS Open Archive — ENS-PARIS collection
   slug: hal-ens
-artifact_total: 9
+artifact_total: 10
 common:
+- group: design
+  href: https://artifacts.apis.io/ens-paris/json-ld/ens-paris-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ens-paris-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ens-paris/vocabulary/ens-paris-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ens-paris-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/ens-paris/mcp/ens-paris-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/ens-paris-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/ens-paris/well-known/ens-paris-services-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ens-paris-services-security.txt
+- group: agent
+  href: https://artifacts.apis.io/ens-paris/well-known/ens-paris-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ens-paris-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ens-paris/hosts/ens-paris-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/ens-paris-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ens-paris/integrations/ens-paris-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/ens-paris-integration-edges.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.ens.psl.eu/politique-de-confidentialite
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://doc.archives-ouvertes.fr/
+- group: company
+  title: ''
+  type: Website
+  url: https://www.ens.psl.eu
 - group: company
   title: ''
   type: Website
@@ -167,6 +216,10 @@ jsonld:
   property_count: 4
   slug: ens-paris-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at api.archives-ouvertes.fr.
+  name: École Normale Supérieure de Paris MCP Server
+  slug: ens-paris-mcp-yml
 modified: '2026-08-30'
 name: École Normale Supérieure de Paris
 nav: Providers
@@ -177,7 +230,7 @@ overview: 'École Normale Supérieure de Paris is listed with 3 APIs on the [API
   The École Normale Supérieure de Paris catalog on APIs.io includes 1 JSON-LD context.
 
 
-  École Normale Supérieure de Paris'' developer surface includes authentication and 18 more developer resources.'
+  École Normale Supérieure de Paris'' developer surface includes documentation, authentication, and 27 more developer resources.'
 plans:
 - name: École Normale Supérieure de Paris Plans Pricing
   plan_count: 2
@@ -189,33 +242,33 @@ rate_limits:
   slug: ens-paris-rate-limits
 score:
   band: emerging
-  composite: 19.6
+  composite: 25.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.34
+      contribution: 1.05
       facet: regulatory
       mean: 18.4
-      score: 16.1
+      score: 25.4
       weight: 0.15
-    base: 19.96
+    base: 24.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.62
+    uncapped: 25.79
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 52.0
+    artifact_dirs: 20
+    catalog_earned: 56.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 63.0
+    catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 4.9
   facets:
-    access_clarity: 19.1
-    contract_governance: 0.0
+    access_clarity: 27.7
+    contract_governance: 13.6
     contract_quality: 16.8
     developer_ergonomics: 20.9
-    discoverability: 71.4
-    operational_transparency: 4.8
+    discoverability: 73.3
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -224,17 +277,18 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 19.4
+  previous_composite: 20.9
   provenance:
     conformance: first-party
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 16.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 25.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -262,5 +316,5 @@ tags:
 - Library
 - Open Access
 - OAI-PMH
-website: https://www.ens.psl.eu/en
+website: https://www.ens.psl.eu
 ---

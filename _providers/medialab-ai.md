@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 9.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: 'The Genius API exposes the music knowledge community behind genius.com: annotations (crowd-sourced explanations attached to a fragment of a document), referents (the fragments annotations attach to), '
@@ -348,8 +350,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -373,12 +375,16 @@ skill_count: 4
 skills:
 - name: Annotate a public web page with Genius
   slug: medialab-ai-genius-annotate-web-page
+  url: https://artifacts.apis.io/medialab-ai/skills/medialab-ai-genius-annotate-web-page.md
 - name: Look up a song and read its Genius annotations
   slug: medialab-ai-genius-lookup-song-annotations
+  url: https://artifacts.apis.io/medialab-ai/skills/medialab-ai-genius-lookup-song-annotations.md
 - name: Search and read the Imgur public gallery
   slug: medialab-ai-imgur-search-gallery
+  url: https://artifacts.apis.io/medialab-ai/skills/medialab-ai-imgur-search-gallery.md
 - name: Upload images to Imgur and collect them in an album
   slug: medialab-ai-imgur-upload-and-album
+  url: https://artifacts.apis.io/medialab-ai/skills/medialab-ai-imgur-upload-and-album.md
 slug: medialab-ai
 tags:
 - Company

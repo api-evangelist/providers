@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: served
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 1
@@ -66,11 +68,51 @@ apis:
   baseurl_source: declared
   description: The Operations API from Google Cloud Endpoints — 3 operation(s) for operations.
   name: Google Cloud Endpoints Operations API
+  phrasing_intents:
+  - id: servicemanagement.operations.list
+    intent: List long-running operations
+    question: Which long-running operations have been run on my API services?
+  - id: servicemanagement.operations.get
+    intent: Get a long-running operation
+    question: Has my long-running operation finished yet?
+  - id: serviceusage.operations.delete
+    intent: Delete a long-running operation
+    question: How do I remove a long-running operation from the list?
+  - id: serviceusage.operations.cancel
+    intent: Cancel a long-running operation
+    question: Can I cancel an operation that is still running?
+  phrasing_ops: 4
   slug: google-cloud-endpoints-operations-api
 - baseURL: https://servicecontrol.googleapis.com
   baseurl_source: declared
   description: The Services API from Google Cloud Endpoints — 24 operation(s) for services.
   name: Google Cloud Endpoints Services API
+  phrasing_intents:
+  - id: servicecontrol.services.report
+    intent: Report telemetry operations to Service Infrastructure
+    question: How do I send telemetry for operations that have already run?
+  - id: servicecontrol.services.check
+    intent: Check whether an operation should be allowed
+    question: Can I check an operation against the service configuration before it runs?
+  - id: servicemanagement.services.get
+    intent: Get a managed service
+    question: How do I look up a managed service by name?
+  - id: servicemanagement.services.delete
+    intent: Delete a managed service
+    question: How do I delete a managed service?
+  - id: servicemanagement.services.create
+    intent: Create a managed service
+    question: How do I register a new managed service?
+  - id: servicemanagement.services.list
+    intent: List managed services
+    question: Which managed services exist in my project?
+  - id: servicemanagement.services.getIamPolicy
+    intent: Get the IAM policy for a managed service
+    question: What IAM permissions are set on a managed service?
+  - id: servicemanagement.services.undelete
+    intent: Restore a deleted managed service
+    question: Can I bring back a service I deleted by mistake?
+  phrasing_ops: 28
   slug: google-cloud-endpoints-services-api
 artifact_total: 16
 collections:
@@ -372,7 +414,7 @@ score:
     catalog_gap: 34.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
@@ -380,7 +422,7 @@ score:
     developer_ergonomics: 57.0
     discoverability: 78.6
     operational_transparency: 35.7
-  previous_composite: 64.1
+  previous_composite: 64.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -395,8 +437,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

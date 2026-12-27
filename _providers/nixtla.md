@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -61,41 +63,87 @@ apis:
   baseurl_source: declared
   description: The Anomaly Detection API from Nixtla — 1 operation(s) for anomaly detection.
   name: Nixtla Anomaly Detection API
+  phrasing_intents:
+  - id: v2_anomaly_detection_v2_anomaly_detection_post
+    intent: Detect anomalies in multiple time series
+    question: Can I detect anomalies across many time series at once?
+  phrasing_ops: 1
   slug: nixtla-anomaly-detection-api
 - baseURL: https://api.nixtla.io
   baseurl_source: declared
   description: The Cross Validation API from Nixtla — 1 operation(s) for cross validation.
   name: Nixtla Cross Validation API
+  phrasing_intents:
+  - id: v2_cross_validation_v2_cross_validation_post
+    intent: Cross-validate forecasts across series
+    question: How do I cross-validate a multi-series forecast with a given horizon?
+  phrasing_ops: 1
   slug: nixtla-cross-validation-api
 - baseURL: https://api.nixtla.io
   baseurl_source: declared
   description: The excluded API from Nixtla — 1 operation(s) for excluded.
   name: Nixtla Excluded API
+  phrasing_intents:
+  - id: get_model_params_model_params_get
+    intent: Get TimeGPT model parameters
+    question: What hyperparameters does TimeGPT accept for a given frequency?
+  phrasing_ops: 1
   slug: nixtla-excluded-api
 - baseURL: https://api.nixtla.io
   baseurl_source: declared
   description: The Finetune API from Nixtla — 1 operation(s) for finetune.
   name: Nixtla Finetune API
+  phrasing_intents:
+  - id: v2_finetune_v2_finetune_post
+    intent: Fine-tune a large time series model
+    question: How do I train a large time model on my own multivariate time series?
+  phrasing_ops: 1
   slug: nixtla-finetune-api
 - baseURL: https://api.nixtla.io
   baseurl_source: declared
   description: The Finetuned Models API from Nixtla — 2 operation(s) for finetuned models.
   name: Nixtla Finetuned Models API
+  phrasing_intents:
+  - id: v2_finetuned_models_v2_finetuned_models_get
+    intent: List my fine-tuned models
+    question: Which fine-tuned models have I saved for forecasting?
+  - id: v2_finetuned_model_v2_finetuned_models__finetuned_model_id__get
+    intent: Get a fine-tuned model's metadata
+    question: What metadata is stored for one of my fine-tuned models?
+  - id: v2_finetuned_models_delete_v2_finetuned_models__finetuned_model_id__delete
+    intent: Delete a fine-tuned model
+    question: How do I delete a forecast model I no longer need?
+  phrasing_ops: 3
   slug: nixtla-finetuned-models-api
 - baseURL: https://api.nixtla.io
   baseurl_source: declared
   description: The Forecast API from Nixtla — 1 operation(s) for forecast.
   name: Nixtla Forecast API
+  phrasing_intents:
+  - id: v2_forecast_v2_forecast_post
+    intent: Forecast many time series at once
+    question: How do I forecast several time series together from a single request?
+  phrasing_ops: 1
   slug: nixtla-forecast-api
 - baseURL: https://api.nixtla.io
   baseurl_source: declared
   description: The Online Anomaly Detection API from Nixtla — 1 operation(s) for online anomaly detection.
   name: Nixtla Online Anomaly Detection API
+  phrasing_intents:
+  - id: v2_online_anomaly_detection_v2_online_anomaly_detection_post
+    intent: Detect anomalies in a time series
+    question: Can I detect anomalies in a multivariate time series with cross-validation?
+  phrasing_ops: 1
   slug: nixtla-online-anomaly-detection-api
 - baseURL: https://api.nixtla.io
   baseurl_source: declared
   description: The Validate Api Key API from Nixtla — 1 operation(s) for validate api key.
   name: Nixtla Validate Api Key API
+  phrasing_intents:
+  - id: validate_api_key_validate_api_key_get
+    intent: Check that my API key works
+    question: Is my Nixtla API key valid?
+  phrasing_ops: 1
   slug: nixtla-validate-api-key-api
 artifact_total: 27
 collections:
@@ -372,7 +420,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
@@ -380,7 +428,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 71.7
     operational_transparency: 33.3
-  previous_composite: 52.0
+  previous_composite: 52.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -397,8 +445,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 20.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -421,10 +469,13 @@ skill_count: 3
 skills:
 - name: Detect anomalies in time series with TimeGPT
   slug: nixtla-anomaly-detection
+  url: https://artifacts.apis.io/nixtla/skills/nixtla-anomaly-detection.md
 - name: Fine-tune and reuse a TimeGPT model
   slug: nixtla-finetune
+  url: https://artifacts.apis.io/nixtla/skills/nixtla-finetune.md
 - name: Forecast a time series with TimeGPT
   slug: nixtla-forecast
+  url: https://artifacts.apis.io/nixtla/skills/nixtla-forecast.md
 slug: nixtla
 tags:
 - Company

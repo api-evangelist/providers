@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 50.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
@@ -924,9 +926,9 @@ score:
       score: 24.2
       weight: 0.15
     - against: base
-      contribution: 1.94
+      contribution: 1.95
       facet: open_source
-      score: 69.0
+      score: 69.1
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -936,7 +938,7 @@ score:
       weight: 0.1
     base: 49.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.52
+    uncapped: 51.53
   coverage:
     artifact_dirs: 43
     catalog_earned: 58.0
@@ -944,7 +946,7 @@ score:
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
     access_clarity: 14.9
     contract_governance: 10.6
@@ -967,8 +969,8 @@ score:
     - latin-america
   open_source:
     applies: true
-    score: 69.0
-  previous_composite: 50.8
+    score: 69.1
+  previous_composite: 51.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -985,8 +987,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 24.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1005,14 +1007,19 @@ skill_count: 5
 skills:
 - name: mercado-pago-create-and-retrieve-payment
   slug: mercado-pago-create-and-retrieve-payment
+  url: https://artifacts.apis.io/mercado-pago/skills/mercado-pago-create-and-retrieve-payment.md
 - name: mercado-pago-create-update-customer
   slug: mercado-pago-create-update-customer
+  url: https://artifacts.apis.io/mercado-pago/skills/mercado-pago-create-update-customer.md
 - name: mercado-pago-merchant-order-workflow
   slug: mercado-pago-merchant-order-workflow
+  url: https://artifacts.apis.io/mercado-pago/skills/mercado-pago-merchant-order-workflow.md
 - name: mercado-pago-order-create-and-capture
   slug: mercado-pago-order-create-and-capture
+  url: https://artifacts.apis.io/mercado-pago/skills/mercado-pago-order-create-and-capture.md
 - name: mercado-pago-refund-payment
   slug: mercado-pago-refund-payment
+  url: https://artifacts.apis.io/mercado-pago/skills/mercado-pago-refund-payment.md
 slug: mercado-pago
 tags:
 - Payments

@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: partial
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 54.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -295,7 +297,7 @@ rules:
   slug: thecoop-media-rules
 score:
   band: developing
-  composite: 48.9
+  composite: 49.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -304,9 +306,9 @@ score:
       mean: 15.1
       score: 24.3
       weight: 0.15
-    base: 47.52
+    base: 48.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.9
+    uncapped: 49.57
   coverage:
     artifact_dirs: 23
     catalog_earned: 78.8
@@ -320,7 +322,7 @@ score:
     contract_governance: 22.0
     contract_quality: 79.3
     developer_ergonomics: 30.2
-    discoverability: 85.0
+    discoverability: 91.7
     operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -328,7 +330,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.9
+  previous_composite: 49.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -345,8 +347,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -365,6 +367,7 @@ skill_count: 1
 skills:
 - name: coop-research
   slug: thecoop-media-coop-research
+  url: https://artifacts.apis.io/thecoop-media/skills/thecoop-media-coop-research.md
 slug: thecoop-media
 tags:
 - Journalism

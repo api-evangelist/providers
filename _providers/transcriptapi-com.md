@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 53.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -62,50 +64,157 @@ apis:
   baseurl_source: declared
   description: 'Size up a channel and pull everything it publishes: subscriber and video counts, uploads, Shorts, live streams, playlists, community posts, sections, and available tabs, from any @handle, URL, or chan'
   name: transcriptapi-com YouTube channel API
+  phrasing_intents:
+  - id: resolve_channel_api_v2_youtube_channel_resolve_get
+    intent: Resolve a channel handle to its UC ID
+    question: How do I turn a YouTube @handle into its UC... channel ID?
+  - id: channel_info_api_v2_youtube_channel_info_get
+    intent: Get a channel's profile and identity
+    question: What is a channel's title, handle and subscriber count?
+  - id: channel_playlists_api_v2_youtube_channel_playlists_get
+    intent: List a channel's playlists
+    question: Which playlists does a channel have?
+  - id: channel_posts_api_v2_youtube_channel_posts_get
+    intent: List a channel's community posts
+    question: What community posts has a channel published?
+  - id: channel_sections_api_v2_youtube_channel_sections_get
+    intent: Get a channel's curated sections
+    question: What videos and playlists does a channel feature on its home page?
+  - id: channel_search_api_v2_youtube_channel_search_get
+    intent: Search videos within a channel
+    question: How do I search a channel's videos by keyword?
+  - id: channel_videos_api_v2_youtube_channel_videos_get
+    intent: List a channel's videos
+    question: What videos has a channel uploaded?
+  - id: channel_latest_api_v2_youtube_channel_latest_get
+    intent: Get the latest 15 videos from a channel
+    question: What are the 15 most recent videos from a channel?
+  phrasing_ops: 8
   slug: transcriptapi-com-youtube-channel-api
 - baseURL: https://transcriptapi.com
   baseurl_source: declared
   description: 'Walk every video in a playlist, paginated: a full course, season, or collection, ready to process.'
   name: transcriptapi-com YouTube playlist API
+  phrasing_intents:
+  - id: playlist_videos_api_v2_youtube_playlist_videos_get
+    intent: List videos in a YouTube playlist
+    question: How do I get the videos in a YouTube playlist?
+  phrasing_ops: 1
   slug: transcriptapi-com-youtube-playlist-api
 - baseURL: https://transcriptapi.com
   baseurl_source: declared
   description: 'Find the videos, channels, playlists, or movies worth processing: search a topic, then filter by popularity, upload date, or duration to build a work queue.'
   name: transcriptapi-com YouTube search API
+  phrasing_intents:
+  - id: search_api_v2_youtube_search_get
+    intent: Search YouTube videos and channels
+    question: How do I search YouTube videos by keyword and sort them by views?
+  phrasing_ops: 1
   slug: transcriptapi-com-youtube-search-api
 - baseURL: https://transcriptapi.com
   baseurl_source: declared
   description: Pull any video's transcript by URL or 11-character ID, with or without timestamps, as JSON or text. Check available languages first, then pull the exact track.
   name: transcriptapi-com YouTube transcript API
+  phrasing_intents:
+  - id: get_transcript_v2_api_v2_youtube_transcript_get
+    intent: Get a YouTube video's transcript
+    question: How do I get the transcript of a YouTube video with timestamps?
+  - id: get_video_info_v2_api_v2_youtube_info_get
+    intent: List a video's transcript languages
+    question: Which languages are available for a video's transcript?
+  phrasing_ops: 2
   slug: transcriptapi-com-youtube-transcript-api
 - baseURL: https://transcriptapi.com
   baseurl_source: declared
   description: 'Get a video''s stats and context without transcribing: view and like counts, publish date, the full description with its links extracted, and related videos. Add include=details for duration, category,'
   name: transcriptapi-com YouTube video API
+  phrasing_intents:
+  - id: get_video_metadata_api_v2_youtube_video_metadata_get
+    intent: Get a YouTube video's metadata
+    question: How many views and likes does a video have?
+  phrasing_ops: 1
   slug: transcriptapi-com-youtube-video-api
 - description: The Auth API from transcriptapi-com, for auth.
   name: transcriptapi-com Auth API
+  phrasing_intents:
+  - id: login_auth_login_post
+    intent: Log in to Transcript API
+    question: How do I authenticate against Transcript API with a JWT?
+  phrasing_ops: 1
   slug: transcriptapi-com-auth-api
 - description: The Channels API from transcriptapi-com, for channels.
   name: transcriptapi-com Channels API
+  phrasing_intents:
+  - id: channel_videos_channel_videos_get
+    intent: List a channel's videos
+    question: What videos has a YouTube channel uploaded?
+  - id: channel_search_channel_search_get
+    intent: Search a channel's videos
+    question: Can I search a YouTube channel's videos by keyword?
+  phrasing_ops: 2
   slug: transcriptapi-com-channels-api
 - description: The Health API from transcriptapi-com, for health.
   name: transcriptapi-com Health API
+  phrasing_intents:
+  - id: health_health_get
+    intent: Check the transcript service health
+    question: Is the transcript extraction service up?
+  phrasing_ops: 1
   slug: transcriptapi-com-health-api
 - description: The Playlists API from transcriptapi-com, for playlists.
   name: transcriptapi-com Playlists API
+  phrasing_intents:
+  - id: get_playlist_playlist_get
+    intent: Get a YouTube playlist
+    question: What videos are in a YouTube playlist?
+  phrasing_ops: 1
   slug: transcriptapi-com-playlists-api
 - description: The Public tools API from transcriptapi-com, for public tools.
   name: transcriptapi-com Public tools API
+  phrasing_intents:
+  - id: tool_transcript_tool_transcript_post
+    intent: Get a transcript for a video
+    question: Can I get a transcript of a YouTube video by its URL?
+  - id: tool_channel_tool_channel_post
+    intent: List a channel's videos
+    question: How do I get the latest videos from a YouTube channel?
+  - id: tool_playlist_tool_playlist_post
+    intent: List a playlist's videos
+    question: Can I get the videos in a YouTube playlist?
+  - id: tool_translate_tool_translate_post
+    intent: Translate a video transcript
+    question: Can I translate a video's transcript into another language?
+  - id: tool_summarize_tool_summarize_post
+    intent: Summarize a video transcript
+    question: Can I get a short summary of a video's transcript?
+  phrasing_ops: 5
   slug: transcriptapi-com-public-tools-api
 - description: The Search API from transcriptapi-com, for search.
   name: transcriptapi-com Search API
+  phrasing_intents:
+  - id: search_search_get
+    intent: Search videos by keyword
+    question: How do I find videos about a given topic?
+  phrasing_ops: 1
   slug: transcriptapi-com-search-api
 - description: The Transcripts API from transcriptapi-com, for transcripts.
   name: transcriptapi-com Transcripts API
+  phrasing_intents:
+  - id: get_transcript_transcript_get
+    intent: Get a video's transcript
+    question: Can I pull the transcript of a YouTube video in a specific language?
+  phrasing_ops: 1
   slug: transcriptapi-com-transcripts-api
 - description: The Webhooks API from transcriptapi-com, for webhooks.
   name: transcriptapi-com Webhooks API
+  phrasing_intents:
+  - id: subscribe_channel_subscribe_post
+    intent: Subscribe a channel to a webhook
+    question: How do I get webhook notifications when a new video is posted to a channel?
+  - id: unsubscribe_channel_subscribe_delete
+    intent: Unsubscribe a channel from a webhook
+    question: How do I stop webhook notifications for a channel?
+  phrasing_ops: 2
   slug: transcriptapi-com-webhooks-api
 artifact_total: 33
 common:
@@ -396,8 +505,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -416,6 +525,7 @@ skill_count: 1
 skills:
 - name: get-transcript
   slug: transcriptapi-com-get-transcript
+  url: https://artifacts.apis.io/transcriptapi-com/skills/transcriptapi-com-get-transcript.md
 slug: transcriptapi-com
 tags:
 - Transcripts

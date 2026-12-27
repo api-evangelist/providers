@@ -39,16 +39,18 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: false
+    per_operation_cost_declared: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.5
-  scored_at: '2026-12-20'
+  score: 37.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 63
   human_in_the_loop: 0
@@ -1069,7 +1071,7 @@ score:
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 11.7
+  delta: 0.0
   facets:
     access_clarity: 70.2
     contract_governance: 22.0
@@ -1083,7 +1085,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.4
+  previous_composite: 55.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1100,9 +1102,9 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 35.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -1128,14 +1130,19 @@ skill_count: 5
 skills:
 - name: remove-an-image-background-with-picsart
   slug: picsart-socialin-remove-background
+  url: https://artifacts.apis.io/picsart-socialin/skills/picsart-socialin-remove-background.md
 - name: picsart-run-model
   slug: picsart-socialin-run-model
+  url: https://artifacts.apis.io/picsart-socialin/skills/picsart-socialin-run-model.md
 - name: generate-an-image-from-text-with-picsart-genai
   slug: picsart-socialin-text2image
+  url: https://artifacts.apis.io/picsart-socialin/skills/picsart-socialin-text2image.md
 - name: transcribe-a-video-s-audio-with-picsart
   slug: picsart-socialin-transcribe-video
+  url: https://artifacts.apis.io/picsart-socialin/skills/picsart-socialin-transcribe-video.md
 - name: upscale-and-enhance-an-image-with-picsart
   slug: picsart-socialin-upscale-enhance
+  url: https://artifacts.apis.io/picsart-socialin/skills/picsart-socialin-upscale-enhance.md
 slug: picsart-socialin
 tags:
 - Company

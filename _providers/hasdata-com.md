@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 6
 apis:
 - baseURL: https://api.hasdata.com
@@ -348,8 +350,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -369,8 +371,10 @@ skill_count: 2
 skills:
 - name: hasdata-com-hasdata-cli
   slug: hasdata-com-hasdata-cli
+  url: https://artifacts.apis.io/hasdata-com/skills/hasdata-com-hasdata-cli.md
 - name: hasdata-com-hasdata
   slug: hasdata-com-hasdata
+  url: https://artifacts.apis.io/hasdata-com/skills/hasdata-com-hasdata.md
 slug: hasdata-com
 tags:
 - Web Scraping

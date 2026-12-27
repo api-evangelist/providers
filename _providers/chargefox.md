@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Chargefox's Open Charge Point Interface implementation in the Charge Point Operator role, used for roaming so that another network's drivers can authorise, charge and be billed on Chargefox infrastruc
@@ -58,6 +60,20 @@ apis:
   baseurl_source: declared
   description: The Fleets API from Chargefox — 4 operation(s) for fleets.
   name: Chargefox Fleets API
+  phrasing_intents:
+  - id: getApiFleetsV1Usage
+    intent: List fleet charge sessions on the network
+    question: How do I see all the charge sessions completed by my fleet's vehicles on the Chargefox network?
+  - id: getApiFleetsV1Sessions
+    intent: List charge sessions at fleet-owned stations
+    question: Which charge sessions happened at my fleet's own charge stations?
+  - id: getApiFleetsV1Vehicles
+    intent: List vehicles managed by a fleet
+    question: Which vehicles are managed by my fleet on the Chargefox platform?
+  - id: getApiFleetsV1Invoices
+    intent: List fleet invoices
+    question: What invoices have been issued to my fleet's organisation?
+  phrasing_ops: 4
   slug: chargefox-fleets-api
 artifact_total: 15
 collections:
@@ -296,7 +312,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 31.8
@@ -311,7 +327,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 50.7
+  previous_composite: 51.0
   provenance:
     conformance: first-party
     contracts:
@@ -327,8 +343,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 21.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -352,10 +368,13 @@ skill_count: 3
 skills:
 - name: Audit a Chargefox fleet's vehicle register and RFID cards
   slug: chargefox-audit-fleet-vehicle-register
+  url: https://artifacts.apis.io/chargefox/skills/chargefox-audit-fleet-vehicle-register.md
 - name: Reconcile fleet charging costs against a Chargefox invoice
   slug: chargefox-reconcile-fleet-charging-costs
+  url: https://artifacts.apis.io/chargefox/skills/chargefox-reconcile-fleet-charging-costs.md
 - name: Report charge-station revenue for a Chargefox site host
   slug: chargefox-report-site-host-revenue
+  url: https://artifacts.apis.io/chargefox/skills/chargefox-report-site-host-revenue.md
 slug: chargefox
 tags:
 - Energy

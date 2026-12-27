@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Photo optimization
@@ -54,6 +56,37 @@ apis:
   slug: resmushit
 artifact_total: 2
 common:
+- group: other
+  href: https://artifacts.apis.io/resmush-it/hosts/resmush-it-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/resmush-it-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/resmush-it/packages/resmush-it-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/resmush-it-packages.yml
+- group: build
+  href: https://artifacts.apis.io/resmush-it/packages/resmush-it-packages.yml
+  title: ''
+  type: Packages
+  url: packages/resmush-it-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://resmush.it/terms-and-conditions/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://resmush.it/status/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://resmush.it/privacy-policy/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/charlyie
 - group: auth
   href: https://artifacts.apis.io/resmush-it/security/resmush-it-domain-security.yml
   title: ''
@@ -67,6 +100,16 @@ common:
   title: ''
   type: PublicAPIsListing
   url: https://github.com/public-apis/public-apis
+coverage:
+  checked: '2026-12-22'
+  detail: API documentation is HTML only and provides no machine‑readable OpenAPI/Swagger spec.
+  evidence:
+  - status: 404
+    url: https://resmush.it/api/openapi.json
+  - status: 404
+    url: https://resmush.it/api/swagger.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-28'
 description: Photo optimization
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/resmush-it.png
@@ -75,48 +118,49 @@ modified: '2026-05-28'
 name: ReSmush.it
 nav: Providers
 network: true
-overview: ReSmush.it is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Photography and Public APIs.
+overview: ReSmush.it is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Photography, Public APIs, Image Compression, API, and Free Service.
 random_paper: 1
 score:
-  band: minimal
-  composite: 3.7
+  band: emerging
+  composite: 13.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.1
+      contribution: -0.99
       facet: regulatory
       mean: 15.1
-      score: 1.1
+      score: 8.5
       weight: 0.15
-    base: 5.79
+    base: 13.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 3.69
+    uncapped: 12.96
   coverage:
-    artifact_dirs: 4
-    catalog_earned: 22.0
+    artifact_dirs: 11
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 93.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 9.3
   facets:
-    access_clarity: 0.0
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.3
-    discoverability: 39.3
-    operational_transparency: 0.0
-  previous_composite: 3.5
-  provenance: null
+    developer_ergonomics: 16.3
+    discoverability: 48.2
+    operational_transparency: 19.0
+  previous_composite: 3.7
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 1.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 8.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -131,5 +175,11 @@ slug: resmush-it
 tags:
 - Photography
 - Public APIs
+- Image Compression
+- API
+- Free Service
+- JPG PNG GIF
+- EXIF
+- Web Service - Photography - Public APIs
 website: https://resmush.it/api
 ---

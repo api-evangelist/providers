@@ -1,12 +1,15 @@
 ---
 access_model:
-  confidence: medium
-  label: Freemium
+  confidence: high
+  label: Paid
   onboarding: unknown
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
+  - authentication
+  - rate-limits
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -38,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +52,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 66.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -61,6 +66,32 @@ apis:
   baseurl_source: declared
   description: Asynchronous pre-recorded speech-to-text. Upload or reference audio by URL, submit a transcription job with options such as speaker labels, language detection and PII redaction, then poll or receive a
   name: AssemblyAI Transcript API
+  phrasing_intents:
+  - id: uploadFile
+    intent: Upload a media file for transcription
+    question: How do I upload an audio or video file so it can be transcribed?
+  - id: createTranscript
+    intent: Transcribe an audio file from a URL
+    question: How do I transcribe a podcast episode from a URL?
+  - id: listTranscripts
+    intent: List my transcripts
+    question: Which of my transcripts have finished?
+  - id: getTranscript
+    intent: Get a transcript's text
+    question: What does the full transcript say?
+  - id: deleteTranscript
+    intent: Delete a transcript
+    question: How do I permanently remove a transcript?
+  - id: getSubtitles
+    intent: Export a transcript as SRT or VTT
+    question: How do I get closed captions for a video?
+  - id: getTranscriptSentences
+    intent: Split a transcript into sentences
+    question: How do I read a transcript sentence by sentence?
+  - id: getTranscriptParagraphs
+    intent: Split a transcript into paragraphs
+    question: How do I group a transcript into paragraphs?
+  phrasing_ops: 10
   slug: assemblyai-transcript-api
 - description: Official hosted Model Context Protocol server (Streamable HTTP) that lets AI clients submit transcriptions of public audio URLs, read and delete transcripts, run Speech Understanding and summarize com
   name: AssemblyAI MCP Server
@@ -464,13 +495,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 72.38
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.1
+  delta: 0.0
   facets:
     access_clarity: 85.1
     contract_governance: 22.0
@@ -484,7 +515,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 67.3
+  previous_composite: 72.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -501,9 +532,9 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 34.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

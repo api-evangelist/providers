@@ -34,22 +34,24 @@ agent_readiness:
     mcp_server: documented
     mcp_tool_quality: na
     model_metadata: na
-    onboarding_descriptor: false
+    onboarding_descriptor: true
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.2
-  scored_at: '2026-12-20'
+  score: 58.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -61,6 +63,7 @@ api_count: 2
 apis:
 - baseURL: https://api.zerobounce.net/v2
   baseurl_source: declared
+  conformant_ops: 10
   description: ZeroBounce's main v2 REST API for real-time and batch email validation, credit balance, API usage, file submission and retrieval, email finder, domain search, activity data, list evaluation and AI sco
   name: ZeroBounce Email Validation API
   slug: email-validation-api
@@ -89,7 +92,7 @@ apis:
 - description: Official ZeroBounce Model Context Protocol server. ZeroBounce hosts a remote server at https://mcp.zerobounce.net/mcp (Streamable HTTP, OAuth 2.1 with dynamic client registration, described by a publi
   name: ZeroBounce MCP Server
   slug: mcp
-artifact_total: 33
+artifact_total: 35
 asyncapis:
 - description: ''
   name: Zerobounce Webhooks
@@ -102,6 +105,25 @@ collections:
   name: ZeroBounce Validate Email plugin
   slug: open-zerobounce
 common:
+- group: start
+  href: https://artifacts.apis.io/zerobounce/well-known/zerobounce-api-onboarding.json
+  title: API Onboarding Descriptor (derived from a recorded agent onboarding, 2026-12-21)
+  type: APIOnboarding
+  url: well-known/zerobounce-api-onboarding.json
+- group: auth
+  title: Operation Certification (live-call conformance, 10 operations, 2026-12-21)
+  type: Certification
+  url: https://artifacts.apis.io/zerobounce/certification/status.yml
+- group: design
+  href: https://artifacts.apis.io/zerobounce/json-ld/zerobounce-agent-onboarding-howto.jsonld
+  title: 'HowTo: validate an email address with ZeroBounce as an AI agent'
+  type: JSONLD
+  url: json-ld/zerobounce-agent-onboarding-howto.jsonld
+- group: design
+  href: https://artifacts.apis.io/zerobounce/json-ld/zerobounce-agent-onboarding-faq.jsonld
+  title: 'FAQ: agent onboarding with ZeroBounce'
+  type: JSONLD
+  url: json-ld/zerobounce-agent-onboarding-faq.jsonld
 - group: commercial
   href: https://artifacts.apis.io/zerobounce/finops/zerobounce-finops.yml
   title: ''
@@ -404,6 +426,14 @@ json_schemas:
   property_count: 6
   slug: zerobounce-warmup-add-account
 jsonld:
+- class_count: 0
+  name: Zerobounce Agent Onboarding Faq Context
+  property_count: 0
+  slug: zerobounce-agent-onboarding-faq
+- class_count: 0
+  name: Zerobounce Agent Onboarding Howto Context
+  property_count: 0
+  slug: zerobounce-agent-onboarding-howto
 - class_count: 46
   name: Zerobounce Context
   property_count: 169
@@ -420,10 +450,10 @@ network: true
 overview: 'ZeroBounce publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Email Validation API, Validate Email Plugin API (legacy), and 4 more. Tagged areas include Email Verification, Email Deliverability, Marketing, Lead Scoring, and Anti-Spam.
 
 
-  The ZeroBounce catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The ZeroBounce catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 1 Spectral governance ruleset.
 
 
-  ZeroBounce''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, GitHub presence, and 49 more developer resources.'
+  ZeroBounce''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, GitHub presence, and 53 more developer resources.'
 plans:
 - name: ZeroBounce Plans Pricing
   plan_count: 3
@@ -470,13 +500,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 78.52
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 45
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 93.6
     contract_governance: 35.6
@@ -484,7 +514,7 @@ score:
     developer_ergonomics: 72.7
     discoverability: 75.0
     operational_transparency: 85.7
-  previous_composite: 78.1
+  previous_composite: 78.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -507,8 +537,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -535,10 +565,13 @@ skill_count: 3
 skills:
 - name: zerobounce-bulk-validate-file
   slug: zerobounce-bulk-validate-file
+  url: https://artifacts.apis.io/zerobounce/skills/zerobounce-bulk-validate-file.md
 - name: zerobounce-find-and-verify-contact
   slug: zerobounce-find-and-verify-contact
+  url: https://artifacts.apis.io/zerobounce/skills/zerobounce-find-and-verify-contact.md
 - name: zerobounce-validate-single-email
   slug: zerobounce-validate-single-email
+  url: https://artifacts.apis.io/zerobounce/skills/zerobounce-validate-single-email.md
 slug: zerobounce
 tags:
 - Email Verification

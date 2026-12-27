@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 51.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 131
   human_in_the_loop: 2
@@ -1024,8 +1026,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1048,16 +1050,22 @@ skill_count: 6
 skills:
 - name: postiz
   slug: postiz-agent-SKILL
+  url: https://artifacts.apis.io/postiz/skills/postiz-agent-SKILL.md
 - name: postiz-audit-channels
   slug: postiz-audit-channels
+  url: https://artifacts.apis.io/postiz/skills/postiz-audit-channels.md
 - name: postiz-generate-video-post
   slug: postiz-generate-video-post
+  url: https://artifacts.apis.io/postiz/skills/postiz-generate-video-post.md
 - name: postiz
   slug: postiz-provider-skill
+  url: https://artifacts.apis.io/postiz/skills/postiz-provider-skill.md
 - name: postiz-reconcile-published-posts
   slug: postiz-reconcile-published-posts
+  url: https://artifacts.apis.io/postiz/skills/postiz-reconcile-published-posts.md
 - name: postiz-schedule-post-with-media
   slug: postiz-schedule-post-with-media
+  url: https://artifacts.apis.io/postiz/skills/postiz-schedule-post-with-media.md
 slug: postiz
 tags:
 - Social Media

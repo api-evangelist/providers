@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 56.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 1
@@ -621,7 +623,7 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 78.7
     contract_governance: 18.2
@@ -629,7 +631,7 @@ score:
     developer_ergonomics: 36.6
     discoverability: 75.0
     operational_transparency: 40.5
-  previous_composite: 58.3
+  previous_composite: 58.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -646,8 +648,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -670,10 +672,13 @@ skill_count: 3
 skills:
 - name: Create a Gumloop agent and run a session
   slug: gumloop-agent-session
+  url: https://artifacts.apis.io/gumloop/skills/gumloop-agent-session.md
 - name: Discover and call MCP tools through Gumloop
   slug: gumloop-call-mcp-tools
+  url: https://artifacts.apis.io/gumloop/skills/gumloop-call-mcp-tools.md
 - name: Run a Gumloop flow and collect its output
   slug: gumloop-run-a-flow
+  url: https://artifacts.apis.io/gumloop/skills/gumloop-run-a-flow.md
 slug: gumloop
 tags:
 - Company

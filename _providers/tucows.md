@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Wholesale reseller API for domain-name lookup, registration, transfer, renewal, DNS-zone management and TLS/SSL certificate ordering. An XML-over-HTTPS POST protocol authenticated with a reseller user
@@ -251,8 +253,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 16.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -272,10 +274,13 @@ skill_count: 3
 skills:
 - name: Order an SSL/TLS certificate
   slug: tucows-order-ssl-certificate
+  url: https://artifacts.apis.io/tucows/skills/tucows-order-ssl-certificate.md
 - name: Register a domain with OpenSRS
   slug: tucows-register-a-domain
+  url: https://artifacts.apis.io/tucows/skills/tucows-register-a-domain.md
 - name: Find expiring domains and renew them
   slug: tucows-renew-and-manage-domains
+  url: https://artifacts.apis.io/tucows/skills/tucows-renew-and-manage-domains.md
 slug: tucows
 tags:
 - Company

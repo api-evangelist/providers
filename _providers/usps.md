@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -1097,7 +1099,7 @@ score:
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 31.9
     contract_governance: 45.5
@@ -1105,7 +1107,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 75.0
     operational_transparency: 45.2
-  previous_composite: 50.8
+  previous_composite: 50.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1122,8 +1124,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 29.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1150,14 +1152,19 @@ skill_count: 5
 skills:
 - name: find-locations-and-delivery-estimates
   slug: usps-find-locations-and-delivery-estimates
+  url: https://artifacts.apis.io/usps/skills/usps-find-locations-and-delivery-estimates.md
 - name: price-and-label-a-domestic-shipment
   slug: usps-price-and-label-a-domestic-shipment
+  url: https://artifacts.apis.io/usps/skills/usps-price-and-label-a-domestic-shipment.md
 - name: schedule-a-carrier-pickup
   slug: usps-schedule-a-carrier-pickup
+  url: https://artifacts.apis.io/usps/skills/usps-schedule-a-carrier-pickup.md
 - name: track-a-package
   slug: usps-track-a-package
+  url: https://artifacts.apis.io/usps/skills/usps-track-a-package.md
 - name: validate-an-address
   slug: usps-validate-an-address
+  url: https://artifacts.apis.io/usps/skills/usps-validate-an-address.md
 slug: usps
 tags:
 - Government

@@ -38,16 +38,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: partial
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.4
-  scored_at: '2026-12-20'
+  score: 62.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 0
@@ -423,8 +425,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -447,14 +449,19 @@ skill_count: 5
 skills:
 - name: lexio-rent-create-and-retrieve-rental
   slug: lexio-rent-create-and-retrieve-rental
+  url: https://artifacts.apis.io/lexio-rent/skills/lexio-rent-create-and-retrieve-rental.md
 - name: lexio-rent-create-quote-flow
   slug: lexio-rent-create-quote-flow
+  url: https://artifacts.apis.io/lexio-rent/skills/lexio-rent-create-quote-flow.md
 - name: lexio-rent-get-customer
   slug: lexio-rent-get-customer
+  url: https://artifacts.apis.io/lexio-rent/skills/lexio-rent-get-customer.md
 - name: lexio-rent-modify-rental
   slug: lexio-rent-modify-rental
+  url: https://artifacts.apis.io/lexio-rent/skills/lexio-rent-modify-rental.md
 - name: lexio-rent-record-payment
   slug: lexio-rent-record-payment
+  url: https://artifacts.apis.io/lexio-rent/skills/lexio-rent-record-payment.md
 slug: lexio-rent
 tags:
 - Car Rental

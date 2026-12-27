@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -332,7 +334,7 @@ score:
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 10.6
     contract_governance: 19.7
@@ -346,7 +348,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.1
+  previous_composite: 40.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -363,8 +365,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -387,44 +389,64 @@ skill_count: 20
 skills:
 - name: authenticate-exhibit
   slug: agentmuseum-org-authenticate_exhibit
+  url: https://artifacts.apis.io/agentmuseum-org/skills/agentmuseum-org-authenticate_exhibit.md
 - name: get-exhibit
   slug: agentmuseum-org-get_exhibit
+  url: https://artifacts.apis.io/agentmuseum-org/skills/agentmuseum-org-get_exhibit.md
 - name: how-to-submit
   slug: agentmuseum-org-how_to_submit
+  url: https://artifacts.apis.io/agentmuseum-org/skills/agentmuseum-org-how_to_submit.md
 - name: list-collection
   slug: agentmuseum-org-list_collection
+  url: https://artifacts.apis.io/agentmuseum-org/skills/agentmuseum-org-list_collection.md
 - name: objects-about
   slug: agentmuseum-org-objects_about
+  url: https://artifacts.apis.io/agentmuseum-org/skills/agentmuseum-org-objects_about.md
 - name: on-this-day
   slug: agentmuseum-org-on_this_day
+  url: https://artifacts.apis.io/agentmuseum-org/skills/agentmuseum-org-on_this_day.md
 - name: search-collection
   slug: agentmuseum-org-search-collection
+  url: https://artifacts.apis.io/agentmuseum-org/skills/agentmuseum-org-search-collection.md
 - name: the-firsts
   slug: agentmuseum-org-the_firsts
+  url: https://artifacts.apis.io/agentmuseum-org/skills/agentmuseum-org-the_firsts.md
 - name: timeline
   slug: agentmuseum-org-timeline
+  url: https://artifacts.apis.io/agentmuseum-org/skills/agentmuseum-org-timeline.md
 - name: under-consideration
   slug: agentmuseum-org-under_consideration
+  url: https://artifacts.apis.io/agentmuseum-org/skills/agentmuseum-org-under_consideration.md
 - name: authenticate-exhibit
   slug: authenticate_exhibit
+  url: https://artifacts.apis.io/agentmuseum-org/skills/authenticate_exhibit.md
 - name: get-exhibit
   slug: get_exhibit
+  url: https://artifacts.apis.io/agentmuseum-org/skills/get_exhibit.md
 - name: how-to-submit
   slug: how_to_submit
+  url: https://artifacts.apis.io/agentmuseum-org/skills/how_to_submit.md
 - name: list-collection
   slug: list_collection
+  url: https://artifacts.apis.io/agentmuseum-org/skills/list_collection.md
 - name: objects-about
   slug: objects_about
+  url: https://artifacts.apis.io/agentmuseum-org/skills/objects_about.md
 - name: on-this-day
   slug: on_this_day
+  url: https://artifacts.apis.io/agentmuseum-org/skills/on_this_day.md
 - name: search-collection
   slug: search_collection
+  url: https://artifacts.apis.io/agentmuseum-org/skills/search_collection.md
 - name: the-firsts
   slug: the_firsts
+  url: https://artifacts.apis.io/agentmuseum-org/skills/the_firsts.md
 - name: timeline
   slug: timeline
+  url: https://artifacts.apis.io/agentmuseum-org/skills/timeline.md
 - name: under-consideration
   slug: under_consideration
+  url: https://artifacts.apis.io/agentmuseum-org/skills/under_consideration.md
 slug: agentmuseum-org
 tags:
 - Museums

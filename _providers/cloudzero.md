@@ -20,7 +20,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: bearer
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
@@ -39,16 +39,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.9
-  scored_at: '2026-12-20'
+  score: 34.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -80,31 +82,100 @@ apis:
   baseurl_source: declared
   description: Send, edit, and delete allocation telemetry data for splitting cloud cost data through custom allocation dimensions.
   name: CloudZero Allocation Telemetry API
+  phrasing_intents:
+  - id: postAllocationTelemetrySum
+    intent: Sum allocation telemetry records into a stream
+    question: How do I add allocation telemetry data to a stream by summing it with existing data?
+  - id: postAllocationTelemetryReplace
+    intent: Replace allocation telemetry records
+    question: How do I send allocation telemetry records that overwrite the existing ones at each timestamp?
+  - id: deleteAllocationTelemetry
+    intent: Delete allocation telemetry records from a stream
+    question: How do I remove allocation telemetry data from a stream?
+  phrasing_ops: 3
   slug: cloudzero-allocation-telemetry-api
 - baseURL: https://api.cloudzero.com
   baseurl_source: declared
   description: Ingest cost data from any source using the AnyCost Stream Adaptor and Common Bill Format (CBF).
   name: CloudZero AnyCost API
+  phrasing_intents:
+  - id: createAnyCostBillingDrop
+    intent: Send AnyCost billing data to a stream
+    question: How do I send cost data in Common Bill Format to an AnyCost Stream connection?
+  phrasing_ops: 1
   slug: cloudzero-anycost-api
 - baseURL: https://api.cloudzero.com
   baseurl_source: declared
   description: Retrieve cost and dimension data for billing analysis.
   name: CloudZero Billing API
+  phrasing_intents:
+  - id: getBillingCosts
+    intent: Get cloud cost data for a date range
+    question: How much did my cloud spend cost last month?
+  - id: getBillingDimensions
+    intent: List dimensions available for cost queries
+    question: What dimensions can I group or filter cloud costs by?
+  phrasing_ops: 2
   slug: cloudzero-billing-api
 - baseURL: https://api.cloudzero.com
   baseurl_source: declared
   description: Create, read, update, and delete budgets for cost tracking.
   name: CloudZero Budgets API
+  phrasing_intents:
+  - id: getBudgets
+    intent: List spend budgets
+    question: Which budgets have I set up for tracking spend against views?
+  - id: createBudget
+    intent: Create a spend budget
+    question: How do I set up a budget to track spend against a business view?
+  - id: getOneBudget
+    intent: Get a spend budget
+    question: What amount and period does one specific budget have?
+  - id: updateOneBudget
+    intent: Update a spend budget
+    question: Can I change the amount or period of an existing budget?
+  - id: deleteOneBudget
+    intent: Delete a spend budget
+    question: How do I remove a budget I no longer track?
+  phrasing_ops: 5
   slug: cloudzero-budgets-api
 - baseURL: https://api.cloudzero.com
   baseurl_source: declared
   description: Create, read, update, and delete cost insights.
   name: CloudZero Insights API
+  phrasing_intents:
+  - id: getInsights
+    intent: List cost anomaly insights
+    question: Which cost anomalies and patterns am I tracking?
+  - id: createInsight
+    intent: Create a cost anomaly insight
+    question: How do I start tracking a recurring cost spike?
+  - id: getOneInsight
+    intent: Get a cost anomaly insight
+    question: What filters and groupings does one insight use?
+  - id: updateOneInsight
+    intent: Update a cost anomaly insight
+    question: Can I change the filters on an existing insight?
+  - id: deleteOneInsight
+    intent: Delete a cost anomaly insight
+    question: How do I stop tracking a cost anomaly?
+  phrasing_ops: 5
   slug: cloudzero-insights-api
 - baseURL: https://api.cloudzero.com
   baseurl_source: declared
   description: Send, edit, and delete unit metric telemetry data related to your system operations.
   name: CloudZero Unit Metric Telemetry API
+  phrasing_intents:
+  - id: postMetricTelemetry
+    intent: Send unit metric telemetry records
+    question: How do I send unit metric telemetry data for my operations?
+  - id: deleteMetricTelemetry
+    intent: Delete unit metric telemetry records
+    question: How do I delete unit metric records from a stream?
+  - id: deleteMetricTelemetryStream
+    intent: Delete a unit metric telemetry stream
+    question: How do I delete an entire unit metric telemetry stream?
+  phrasing_ops: 3
   slug: cloudzero-unit-metric-telemetry-api
 artifact_total: 50
 collections:
@@ -387,13 +458,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 45.86
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 68.5
     catalog_earned_first_party: 8.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 36.2
     contract_governance: 13.6
@@ -401,7 +472,7 @@ score:
     developer_ergonomics: 40.0
     discoverability: 75.0
     operational_transparency: 21.4
-  previous_composite: 45.7
+  previous_composite: 45.9
   provenance:
     agentic_access: derived
     contracts:
@@ -416,8 +487,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

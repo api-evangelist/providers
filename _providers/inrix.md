@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: Real-time, historical and predicted speed, travel time and reference speed for INRIX XD and TMC road segments, queried by bounding box, radius, point, segment set or corridor.
@@ -100,71 +102,282 @@ apis:
   baseurl_source: declared
   description: The accounts API from INRIX — 1 operation(s) for accounts.
   name: INRIX Accounts API
+  phrasing_intents:
+  - id: accounts_mobile_delete_delete
+    intent: Delete a user account from the mobile app
+    question: How do I delete a user's account from the mobile app?
+  phrasing_ops: 1
   slug: inrix-accounts-api
 - baseURL: https://uas-api.inrix.com
   baseurl_source: declared
   description: The Application API from INRIX — 9 operation(s) for application.
   name: INRIX Application API
+  phrasing_intents:
+  - id: Application_Get
+    intent: List applications
+    question: What applications are registered in the system?
+  - id: Application_Post
+    intent: Create an application
+    question: How do I register a new application with the system?
+  - id: getV1ApplicationsByAppId
+    intent: Get an application
+    question: What are the details of one application?
+  - id: Application_Put
+    intent: Update an application
+    question: How do I change an application's name or status?
+  - id: Application_Delete
+    intent: Delete an application
+    question: How do I remove an application?
+  - id: Application_GetByVendor
+    intent: Find an application by vendor
+    question: Which application is registered to a given vendor?
+  - id: Application_GetAppToken
+    intent: Get an application's token
+    question: How do I get the token for an application?
+  - id: Application_OAuth2Token
+    intent: Get an OAuth2 token for an application
+    question: How do I get an OAuth2 access token for an application?
+  phrasing_ops: 17
   slug: inrix-application-api
 - baseURL: https://uas-api.inrix.com
   baseurl_source: declared
   description: The Auth API from INRIX — 6 operation(s) for auth.
   name: INRIX Auth API
+  phrasing_intents:
+  - id: Auth_CheckToken
+    intent: Check whether a token is valid
+    question: Is my current user token still valid?
+  - id: Auth_Signin
+    intent: Sign in with a hash token
+    question: How do I sign in a user with a hash token?
+  - id: Auth_OAuth2Token
+    intent: Get an OAuth2 token for a user
+    question: How do I exchange a username and password for an OAuth2 access token?
+  - id: Auth_SocialSignin
+    intent: Sign in a user with a social provider
+    question: How do I sign in a user who logged in with a social account?
+  - id: Auth_Signout
+    intent: Sign out the current user
+    question: How do I sign the current user out?
+  - id: Auth_RenewToken
+    intent: Renew an expired access token
+    question: How do I get a new access token with a refresh token?
+  phrasing_ops: 6
   slug: inrix-auth-api
 - baseURL: https://uas-api.inrix.com
   baseurl_source: declared
   description: The Developer API from INRIX — 2 operation(s) for developer.
   name: INRIX Developer API
+  phrasing_intents:
+  - id: Developer_Get
+    intent: Get my developer account
+    question: How do I look up my own developer account details?
+  - id: Developer_Post
+    intent: Create a developer account
+    question: How do I create a new developer account?
+  - id: getV1DevelopersByDevId
+    intent: Get a developer account
+    question: How do I look up a developer account by its ID?
+  - id: Developer_Put
+    intent: Update a developer account
+    question: How do I change the details on an existing developer account?
+  phrasing_ops: 4
   slug: inrix-developer-api
 - baseURL: https://uas-api.inrix.com
   baseurl_source: declared
   description: The Device API from INRIX — 3 operation(s) for device.
   name: INRIX Device API
+  phrasing_intents:
+  - id: Device_Put
+    intent: Update or register a device
+    question: How do I register a new mobile device with push notifications?
+  - id: Device_GetUserDevices
+    intent: List a user's connected devices
+    question: Which devices are registered to a user?
+  - id: Device_DeleteDevices
+    intent: Remove a user's registered devices
+    question: How do I unregister all devices for a user?
+  - id: Device_ConnHeartbeat
+    intent: Send a device connection heartbeat
+    question: How do I keep a device connection alive?
+  phrasing_ops: 4
   slug: inrix-device-api
 - baseURL: https://uas-api.inrix.com
   baseurl_source: declared
   description: The Metadata API from INRIX — 1 operation(s) for metadata.
   name: INRIX Metadata API
+  phrasing_intents:
+  - id: intersectionMetadata
+    intent: Get intersection metadata
+    question: How do I get metadata for a set of intersections?
+  phrasing_ops: 1
   slug: inrix-metadata-api
 - baseURL: https://uas-api.inrix.com
   baseurl_source: declared
   description: The Metrics API from INRIX — 2 operation(s) for metrics.
   name: INRIX Metrics API
+  phrasing_intents:
+  - id: intersectionAvailability
+    intent: Check availability of intersection metrics
+    question: Are intersection metrics available for a given date range?
+  - id: intersectionMetrics
+    intent: Request intersection metrics
+    question: How do I get traffic metrics for a set of intersections?
+  phrasing_ops: 2
   slug: inrix-metrics-api
 - baseURL: https://uas-api.inrix.com
   baseurl_source: declared
   description: APIs for managing intersection namespace subscriptions
   name: INRIX Namespace Management API
+  phrasing_intents:
+  - id: deleteNamespace
+    intent: Delete a namespace and its data
+    question: How do I delete a namespace and all its intersection subscription data?
+  - id: updateNamespace
+    intent: Update a namespace's subscription status
+    question: How do I change the subscription status of a namespace?
+  - id: searchNamespaces
+    intent: Check intersection subscription status across namespaces
+    question: Which of my namespaces are provisioned and at which map version?
+  phrasing_ops: 3
   slug: inrix-namespace-management-api
 - baseURL: https://uas-api.inrix.com
   baseurl_source: declared
   description: The User API from INRIX — 18 operation(s) for user.
   name: INRIX User API
+  phrasing_intents:
+  - id: User_GetPrincipalsByResource
+    intent: List users with a permission on a resource
+    question: Which users have a given permission on a resource?
+  - id: User_Post
+    intent: Create a user account
+    question: How do I create a new user account with an email and password?
+  - id: User_GetPrincipalsByResource2
+    intent: List users with a permission on a resource (legacy)
+    question: Can I list users who hold a permission on a resource using the older endpoint?
+  - id: User_GetMultipleUsers2
+    intent: Look up several users by device status
+    question: How do I fetch several users whose devices are offline?
+  - id: User_getusersbydeveloper
+    intent: List users created by a developer
+    question: Which users were created by a particular developer?
+  - id: User_Get
+    intent: Get a user account
+    question: How do I look up one user's account details?
+  - id: User_Post1
+    intent: Create a user account on the RDS1 endpoint
+    question: How do I create a user account through the RDS1 endpoint?
+  - id: User_Post2
+    intent: Create a user account on the RDS2 endpoint
+    question: How do I create a user account through the RDS2 endpoint?
+  phrasing_ops: 24
   slug: inrix-user-api
 - baseURL: https://segment-api.inrix.com
   baseurl_source: declared
   description: The Caniparkhere API from INRIX — 1 operation(s) for caniparkhere.
   name: INRIX Caniparkhere API
+  phrasing_intents:
+  - id: api_caniparkhere_list
+    intent: Find the nearest parking segments and rates
+    question: Which parking segments are nearest to a coordinate?
+  phrasing_ops: 1
   slug: inrix-caniparkhere-api
 - baseURL: https://segment-api.inrix.com
   baseurl_source: declared
   description: The Openspots API from INRIX — 2 operation(s) for openspots.
   name: INRIX Openspots API
+  phrasing_intents:
+  - id: api_openspots_events_list
+    intent: Search open parking spots events
+    question: Which open parking spots events match a keyword?
+  - id: api_openspots_events_read
+    intent: Get an open parking spots event
+    question: What details are in one open parking spots event?
+  phrasing_ops: 2
   slug: inrix-openspots-api
 - baseURL: https://segment-api.inrix.com
   baseurl_source: declared
   description: The Application Management API from INRIX — 9 operation(s) for application management.
   name: INRIX Application Management API
+  phrasing_intents:
+  - id: ApplicationManagement_Ping
+    intent: Ping the application management service
+    question: Is the application management service up?
+  - id: ApplicationManagement_GetApplicationContext
+    intent: Get the application context
+    question: What application context is the service running in?
+  - id: ApplicationManagement_GetApplicationStatus
+    intent: Get the application status
+    question: Is the application running and healthy?
+  - id: ApplicationManagement_GetCaches
+    intent: List application caches
+    question: Which caches does the application manage?
+  - id: ApplicationManagement_ClearCache
+    intent: Clear an application cache
+    question: How do I clear a stale cache?
+  - id: ApplicationManagement_RefreshCache
+    intent: Refresh an application cache
+    question: Can I force a cache to reload its data?
+  - id: ApplicationManagement_GetCacheContent
+    intent: Get an application cache's content
+    question: What is stored in a particular cache?
+  - id: ApplicationManagement_RecycleApplication
+    intent: Recycle the application
+    question: How do I restart the application process?
+  phrasing_ops: 9
   slug: inrix-application-management-api
 - baseURL: https://segment-api.inrix.com
   baseurl_source: declared
   description: The Email Template API from INRIX — 2 operation(s) for email template.
   name: INRIX Email Template API
+  phrasing_intents:
+  - id: EmailTemplate_Get
+    intent: Get an email template
+    question: How do I fetch a stored email template by id?
+  - id: EmailTemplate_Put
+    intent: Update an email template
+    question: How do I change the subject or body of an existing email template?
+  - id: EmailTemplate_Delete
+    intent: Delete an email template
+    question: How do I delete an email template I no longer use?
+  - id: getV1Emailtemplates
+    intent: List email templates
+    question: Which email templates are saved in the system?
+  - id: EmailTemplate_Post
+    intent: Create an email template
+    question: How do I save a new email template with a subject and body?
+  phrasing_ops: 5
   slug: inrix-email-template-api
 - baseURL: https://segment-api.inrix.com
   baseurl_source: declared
   description: The User Group API from INRIX — 8 operation(s) for user group.
   name: INRIX User Group API
+  phrasing_intents:
+  - id: UserGroup_Get
+    intent: Get a user group
+    question: How do I look up a user group by id?
+  - id: UserGroup_GetByName
+    intent: Find a user group by name
+    question: How do I find a user group when I only know its name?
+  - id: UserGroup_Post
+    intent: Create a user group
+    question: How do I create a new user group?
+  - id: UserGroup_GetMembers
+    intent: List the members of a user group
+    question: Who belongs to a particular user group?
+  - id: UserGroup_AddMembers
+    intent: Add members to a user group
+    question: How do I add users to an existing user group?
+  - id: UserGroup_GetUserGroupsByAdmin
+    intent: Find user groups a user administers
+    question: Which user groups is a given user an admin of?
+  - id: UserGroup_DeleteMembers
+    intent: Remove a member from a user group
+    question: How do I remove a user from a group?
+  - id: UserGroup_Put
+    intent: Update a user group
+    question: How do I rename an existing user group?
+  phrasing_ops: 14
   slug: inrix-user-group-api
 artifact_total: 38
 collections:
@@ -459,7 +672,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 38.3
     contract_governance: 31.8
@@ -474,7 +687,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 49.9
+  previous_composite: 50.1
   provenance:
     conformance: first-party
     contracts:
@@ -490,8 +703,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -510,10 +723,13 @@ skill_count: 3
 skills:
 - name: Authenticate against INRIX and call a product API
   slug: inrix-authenticate-and-call
+  url: https://artifacts.apis.io/inrix/skills/inrix-authenticate-and-call.md
 - name: Provision INRIX applications, users and groups
   slug: inrix-manage-applications-and-users
+  url: https://artifacts.apis.io/inrix/skills/inrix-manage-applications-and-users.md
 - name: Query INRIX Signals intersection metrics
   slug: inrix-query-signals-intersection-metrics
+  url: https://artifacts.apis.io/inrix/skills/inrix-query-signals-intersection-metrics.md
 slug: inrix
 tags:
 - Transportation

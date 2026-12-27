@@ -223,8 +223,10 @@ skill_count: 2
 skills:
 - name: research-rd-tax-relief-fees
   slug: corptaxcalculator-co-uk-research-rd-fees
+  url: https://artifacts.apis.io/corptaxcalculator-co-uk/skills/corptaxcalculator-co-uk-research-rd-fees.md
 - name: submit-corporation-tax-enquiry
   slug: corptaxcalculator-co-uk-submit-enquiry
+  url: https://artifacts.apis.io/corptaxcalculator-co-uk/skills/corptaxcalculator-co-uk-submit-enquiry.md
 slug: corptaxcalculator-co-uk
 tags:
 - Company

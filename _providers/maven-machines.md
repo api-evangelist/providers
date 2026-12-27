@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 21
 apis:
 - baseURL: https://integrations.mavenmachines.com
@@ -453,8 +455,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -473,14 +475,19 @@ skill_count: 5
 skills:
 - name: maven-machines-consume-return-events
   slug: maven-machines-consume-return-events
+  url: https://artifacts.apis.io/maven-machines/skills/maven-machines-consume-return-events.md
 - name: maven-machines-feed-shipments-and-manifests
   slug: maven-machines-feed-shipments-and-manifests
+  url: https://artifacts.apis.io/maven-machines/skills/maven-machines-feed-shipments-and-manifests.md
 - name: maven-machines-hos-and-telematics
   slug: maven-machines-hos-and-telematics
+  url: https://artifacts.apis.io/maven-machines/skills/maven-machines-hos-and-telematics.md
 - name: maven-machines-linehaul-commands
   slug: maven-machines-linehaul-commands
+  url: https://artifacts.apis.io/maven-machines/skills/maven-machines-linehaul-commands.md
 - name: maven-machines-onboard-fleet-master-data
   slug: maven-machines-onboard-fleet-master-data
+  url: https://artifacts.apis.io/maven-machines/skills/maven-machines-onboard-fleet-master-data.md
 slug: maven-machines
 tags:
 - Transportation

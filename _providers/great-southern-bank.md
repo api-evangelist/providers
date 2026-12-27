@@ -16,7 +16,7 @@ agent_readiness:
   dimensions:
     agent_card: false
     agent_skills: documented
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     cli: na
@@ -39,16 +39,25 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.9
-  scored_at: '2026-12-20'
+  score: 44.8
+  scored_at: '2026-12-26'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: Great Southern Bank Agentic Access
+  operation_count: 19
+  slug: great-southern-bank-agentic-access
+  summary_line: 19 operations
 api_count: 1
 apis:
 - baseURL: https://api.open-banking.greatsouthernbank.com.au/cds-au/v1/banking/products
@@ -86,7 +95,7 @@ apis:
   description: Banking Product endpoints
   name: Great Southern Bank Banking Products API
   slug: great-southern-bank-banking-products-api
-artifact_total: 19
+artifact_total: 34
 collections:
 - collection_type: open
   name: CDR Banking Banking Account Balances API
@@ -110,11 +119,54 @@ collections:
   name: CDR Banking Banking Account Balances Banking Products API
   slug: open-great-southern-bank-banking-products-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/great-southern-bank/agentic-access/great-southern-bank-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/great-southern-bank-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/great-southern-bank/rules/great-southern-bank-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/great-southern-bank-rules.yml
+- group: design
+  href: https://artifacts.apis.io/great-southern-bank/json-ld/great-southern-bank-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/great-southern-bank-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/great-southern-bank/vocabulary/great-southern-bank-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/great-southern-bank-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/great-southern-bank/hosts/great-southern-bank-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/great-southern-bank-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/great-southern-bank/integrations/great-southern-bank-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/great-southern-bank-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/great-southern-bank/vendors/great-southern-bank-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/great-southern-bank-vendors.yml
+- group: other
+  title: ''
+  type: x-coverage
+  url: https://www.greatsouthernbank.com.au/open-banking
 - group: other
   href: https://artifacts.apis.io/great-southern-bank/capabilities/great-southern-bank-capability-edges.yml
   title: Great Southern Bank Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/great-southern-bank-capability-edges.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.greatsouthernbank.com.au
 - group: auth
   href: https://artifacts.apis.io/great-southern-bank/security/great-southern-bank-domain-security.yml
   title: ''
@@ -186,11 +238,6 @@ common:
   type: X-MCPServerCandidate
   url: mcp/great-southern-bank-mcp.yml
 - group: agent
-  href: https://artifacts.apis.io/great-southern-bank/llms/great-southern-bank-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/great-southern-bank-llms.txt
-- group: agent
   href: https://artifacts.apis.io/great-southern-bank/skills/great-southern-bank-lookup-products.md
   title: ''
   type: AgentSkill
@@ -244,6 +291,51 @@ created: '2026-07-20'
 description: Great Southern Bank is one of Australia's largest customer-owned (mutual) banks, operating as a business name of Credit Union Australia Ltd (ABN 44 087 650 959, AFSL and Australian Credit Licence 238317). Formerly known as Credit Union Australia (CUA) before rebranding to Great Southern Bank in 2021, it is owned by its customers rather than shareholders and serves retail and small-business members with transaction accounts, savings, term deposits, home loans, credit cards, and insurance. As an Australian authorised deposit-taking institution (ADI) it participates in the Consumer Data Right (CDR / Open Banking) as a data holder, exposing public, unauthenticated Product Reference Data (PRD) APIs for both its retail and Business+ brands that conform to the Data Standards Body (DSB) Consumer Data Standards (CDS). Authenticated consumer data sharing is available only to accredited data recipients (ADRs) via the CDR ecosystem; the bank does not operate a self-serve public developer
   portal.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/great-southern-bank.png
+json_schemas:
+- name: ResponseBankingAccountByIdV5
+  property_count: 3
+  slug: great-southern-bank-response-banking-account-by-id-v5
+- name: ResponseBankingAccountListV3
+  property_count: 3
+  slug: great-southern-bank-response-banking-account-list-v3
+- name: ResponseBankingAccountsBalanceById
+  property_count: 3
+  slug: great-southern-bank-response-banking-accounts-balance-by-id
+- name: ResponseBankingAccountsBalanceList
+  property_count: 3
+  slug: great-southern-bank-response-banking-accounts-balance-list
+- name: ResponseBankingDirectDebitAuthorisationList
+  property_count: 3
+  slug: great-southern-bank-response-banking-direct-debit-authorisation-list
+- name: ResponseBankingInstalmentPlanList
+  property_count: 3
+  slug: great-southern-bank-response-banking-instalment-plan-list
+- name: ResponseBankingPayeeByIdV2
+  property_count: 3
+  slug: great-southern-bank-response-banking-payee-by-id-v2
+- name: ResponseBankingPayeeListV2
+  property_count: 3
+  slug: great-southern-bank-response-banking-payee-list-v2
+- name: ResponseBankingProductByIdV7
+  property_count: 3
+  slug: great-southern-bank-response-banking-product-by-id-v7
+- name: ResponseBankingProductListV4
+  property_count: 3
+  slug: great-southern-bank-response-banking-product-list-v4
+- name: ResponseBankingScheduledPaymentsListV2
+  property_count: 3
+  slug: great-southern-bank-response-banking-scheduled-payments-list-v2
+- name: ResponseBankingTransactionByIdV3
+  property_count: 3
+  slug: great-southern-bank-response-banking-transaction-by-id-v3
+- name: ResponseBankingTransactionListV2
+  property_count: 3
+  slug: great-southern-bank-response-banking-transaction-list-v2
+jsonld:
+- class_count: 95
+  name: Great Southern Bank Context
+  property_count: 280
+  slug: great-southern-bank-context
 layout: provider
 modified: '2026-07-22'
 name: Great Southern Bank
@@ -252,10 +344,10 @@ network: true
 overview: 'Great Southern Bank publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 4 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Banking.
 
 
-  The Great Southern Bank catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Great Southern Bank catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Great Southern Bank''s developer surface includes authentication, API reference, developer portal, documentation, support, engineering blog, and 22 more developer resources.'
+  Great Southern Bank''s developer surface includes authentication, API reference, developer portal, documentation, support, engineering blog, and 30 more developer resources.'
 random_paper: 1
 rules:
 - authorship: generated
@@ -277,7 +369,7 @@ scopes:
   summary_line: 13 scopes · authorizationCode
 score:
   band: developing
-  composite: 46.8
+  composite: 50.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -286,21 +378,21 @@ score:
       mean: 20.4
       score: 32.8
       weight: 0.15
-    base: 44.91
+    base: 49.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.77
+    uncapped: 50.93
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 41.5
+    artifact_dirs: 35
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 58.5
+    catalog_gap: 37.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 4.1
   facets:
     access_clarity: 56.5
-    contract_governance: 31.8
-    contract_quality: 49.5
+    contract_governance: 35.6
+    contract_quality: 64.3
     developer_ergonomics: 45.9
     discoverability: 73.2
     operational_transparency: 7.1
@@ -311,8 +403,9 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 47.2
+  previous_composite: 46.8
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 0.0
@@ -327,8 +420,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 32.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -346,8 +439,9 @@ security:
   summary_line: TLSv1.3 · DMARC
 skill_count: 1
 skills:
-- name: Look up Great Southern Bank products
+- name: look-up-great-southern-bank-products
   slug: great-southern-bank-lookup-products
+  url: https://artifacts.apis.io/great-southern-bank/skills/great-southern-bank-lookup-products.md
 slug: great-southern-bank
 tags:
 - Finance
@@ -358,5 +452,5 @@ tags:
 - Australia
 - Customer Owned
 - Product Reference Data
-website: https://www.greatsouthernbank.com.au/
+website: https://www.greatsouthernbank.com.au
 ---

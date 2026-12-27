@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -62,51 +64,140 @@ apis:
   baseurl_source: spec_template
   description: The Cluster API from Camunda — 1 operation(s) for cluster.
   name: Camunda Cluster API
+  phrasing_intents:
+  - id: getTopology
+    intent: Get the cluster topology
+    question: Which nodes are in my Camunda cluster right now?
+  phrasing_ops: 1
   slug: camunda-cluster-api
 - baseURL_template: '{baseUrl}/v2'
   baseurl_source: spec_template
   description: The Decisions API from Camunda — 2 operation(s) for decisions.
   name: Camunda Decisions API
+  phrasing_intents:
+  - id: searchDecisionDefinitions
+    intent: Search DMN decision definitions
+    question: Which decision tables are available to evaluate?
+  - id: evaluateDecision
+    intent: Evaluate a DMN decision
+    question: How do I run a decision table with input variables?
+  phrasing_ops: 2
   slug: camunda-decisions-api
 - baseURL_template: '{baseUrl}/v2'
   baseurl_source: spec_template
   description: The Deployments API from Camunda — 2 operation(s) for deployments.
   name: Camunda Deployments API
+  phrasing_intents:
+  - id: createDeployment
+    intent: Deploy BPMN, DMN and forms
+    question: How do I deploy a BPMN process or DMN decision to Camunda 8?
+  - id: searchDeployments
+    intent: Search deployments
+    question: Which deployments have been made in my tenant?
+  phrasing_ops: 2
   slug: camunda-deployments-api
 - baseURL_template: '{baseUrl}/v2'
   baseurl_source: spec_template
   description: The Incidents API from Camunda — 2 operation(s) for incidents.
   name: Camunda Incidents API
+  phrasing_intents:
+  - id: searchIncidents
+    intent: Search process engine incidents
+    question: Which process engine incidents are still open?
+  - id: resolveIncident
+    intent: Resolve an incident to retry
+    question: How do I retry a failed operation by resolving its incident?
+  phrasing_ops: 2
   slug: camunda-incidents-api
 - baseURL_template: '{baseUrl}/v2'
   baseurl_source: spec_template
   description: The Jobs API from Camunda — 4 operation(s) for jobs.
   name: Camunda Jobs API
+  phrasing_intents:
+  - id: activateJobs
+    intent: Activate jobs of a type for processing
+    question: How do I activate jobs of a certain type so they can be processed?
+  - id: completeJob
+    intent: Complete a job in a decision engine
+    question: How do I finish a decision job and pass it variables?
+  - id: failJob
+    intent: Fail a job and set retry count
+    question: How do I report a job as failed so it retries?
+  - id: throwError
+    intent: Throw a BPMN error for a job
+    question: How do I throw a BPMN error from a job?
+  phrasing_ops: 4
   slug: camunda-jobs-api
 - baseURL_template: '{baseUrl}/v2'
   baseurl_source: spec_template
   description: The Messages API from Camunda — 1 operation(s) for messages.
   name: Camunda Messages API
+  phrasing_intents:
+  - id: publishMessage
+    intent: Publish a message to correlate with waiting subscriptions
+    question: How do I publish a message so waiting process instances can correlate with it?
+  phrasing_ops: 1
   slug: camunda-messages-api
 - baseURL_template: '{baseUrl}/v2'
   baseurl_source: spec_template
   description: The Process Definitions API from Camunda — 3 operation(s) for process definitions.
   name: Camunda Process Definitions API
+  phrasing_intents:
+  - id: searchProcessDefinitions
+    intent: Search process definitions
+    question: Which process definitions match a given filter?
+  - id: getProcessDefinition
+    intent: Get a process definition by key
+    question: How do I look up a process definition by its key?
+  - id: getProcessDefinitionXml
+    intent: Get a process definition's BPMN XML
+    question: Where do I get the BPMN XML of a process definition?
+  phrasing_ops: 3
   slug: camunda-process-definitions-api
 - baseURL_template: '{baseUrl}/v2'
   baseurl_source: spec_template
   description: The Process Instances API from Camunda — 3 operation(s) for process instances.
   name: Camunda Process Instances API
+  phrasing_intents:
+  - id: createProcessInstance
+    intent: Start a process instance
+    question: How do I start a new instance of a process definition?
+  - id: searchProcessInstances
+    intent: Search process instances
+    question: Which process instances are currently running?
+  - id: getProcessInstance
+    intent: Get a process instance
+    question: What is the current state of a process instance?
+  - id: cancelProcessInstance
+    intent: Cancel a running process instance
+    question: How do I stop a process instance that is still running?
+  phrasing_ops: 4
   slug: camunda-process-instances-api
 - baseURL_template: '{baseUrl}/v2'
   baseurl_source: spec_template
   description: The Signals API from Camunda — 1 operation(s) for signals.
   name: Camunda Signals API
+  phrasing_intents:
+  - id: broadcastSignal
+    intent: Broadcast a signal to all matching subscriptions
+    question: How do I broadcast a signal so every process instance waiting on it resumes?
+  phrasing_ops: 1
   slug: camunda-signals-api
 - baseURL_template: '{baseUrl}/v2'
   baseurl_source: spec_template
   description: The User Tasks API from Camunda — 3 operation(s) for user tasks.
   name: Camunda User Tasks API
+  phrasing_intents:
+  - id: searchUserTasks
+    intent: Find user tasks
+    question: Which user tasks are waiting for me to act on?
+  - id: assignUserTask
+    intent: Assign a user task
+    question: How do I assign a user task to a colleague?
+  - id: completeUserTask
+    intent: Complete a user task
+    question: How do I mark a user task as done?
+  phrasing_ops: 3
   slug: camunda-user-tasks-api
 artifact_total: 30
 collections:
@@ -348,13 +439,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 53.72
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 62.0
     catalog_earned_first_party: 27.0
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 66.0
     contract_governance: 45.5
@@ -362,7 +453,7 @@ score:
     developer_ergonomics: 55.1
     discoverability: 64.3
     operational_transparency: 21.4
-  previous_composite: 53.5
+  previous_composite: 53.7
   provenance:
     agentic_access: derived
     contracts:
@@ -376,8 +467,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

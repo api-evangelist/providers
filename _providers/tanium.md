@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 1
@@ -65,106 +67,343 @@ apis:
   baseurl_source: spec_template
   description: Deploy and manage actions on endpoints
   name: Tanium Actions API
+  phrasing_intents:
+  - id: createSavedAction
+    intent: Create and run a saved action
+    question: How do I deploy a package to a group of endpoints with an approval workflow?
+  - id: getActionGroupByName
+    intent: Look up an action group
+    question: What approval policies and targets does a given action group have?
+  phrasing_ops: 2
   slug: tanium-actions-api
 - baseURL_template: https://{tanium_server}
   baseurl_source: spec_template
   description: Manage threat alerts
   name: Tanium Alerts API
+  phrasing_intents:
+  - id: listAlerts
+    intent: List threat response alerts
+    question: Which threat alerts are showing up on my endpoints?
+  - id: getAlert
+    intent: Get a threat alert
+    question: What computer and intel document are linked to a specific threat alert?
+  - id: updateAlertState
+    intent: Update threat alert state
+    question: How do I mark a threat alert as resolved or dismissed?
+  phrasing_ops: 3
   slug: tanium-alerts-api
 - baseURL_template: https://{tanium_server}
   baseurl_source: spec_template
   description: Session and token management
   name: Tanium Authentication API
+  phrasing_intents:
+  - id: createSession
+    intent: Log in with username and password
+    question: How do I get a session token to call the Tanium API with a username and password?
+  - id: createApiToken
+    intent: Create an API token
+    question: How do I generate an API token for my integration?
+  phrasing_ops: 2
   slug: tanium-authentication-api
 - baseURL_template: https://{tanium_server}
   baseurl_source: spec_template
   description: Manage data delivery connections
   name: Tanium Connections API
+  phrasing_intents:
+  - id: listConnections
+    intent: List configured data connections
+    question: Which data sources are connected to external destinations in Tanium Connect?
+  - id: createConnection
+    intent: Create a data connection
+    question: How do I send data from a Tanium data source to an external destination?
+  - id: getConnection
+    intent: Get a configured connection
+    question: What source, destination and schedule does a particular connection use?
+  - id: updateConnection
+    intent: Update a connection
+    question: Can I change the schedule or filter on an existing connection?
+  - id: deleteConnection
+    intent: Delete a connection
+    question: How do I permanently remove a connection?
+  - id: runConnection
+    intent: Run a connection on demand
+    question: Can I trigger a connection immediately instead of waiting for its schedule?
+  - id: enableConnection
+    intent: Enable a disabled connection
+    question: How do I turn a disabled connection back on?
+  - id: disableConnection
+    intent: Disable a connection
+    question: Can I pause a connection without deleting it?
+  phrasing_ops: 13
   slug: tanium-connections-api
 - baseURL_template: https://{tanium_server}
   baseurl_source: spec_template
   description: Manage connection destinations
   name: Tanium Destinations API
+  phrasing_intents:
+  - id: listDestinations
+    intent: List data delivery destinations
+    question: Which destinations are set up to receive connection data?
+  - id: createDestination
+    intent: Create a destination for connection data
+    question: How do I set up a new destination for connection data?
+  - id: getDestination
+    intent: Get a destination's configuration
+    question: What type and configuration does a specific destination have?
+  - id: updateDestination
+    intent: Update a destination's configuration
+    question: How do I change an existing destination's settings?
+  - id: deleteDestination
+    intent: Delete a destination
+    question: Can I delete a destination that a connection still uses?
+  phrasing_ops: 5
   slug: tanium-destinations-api
 - baseURL_template: https://{tanium_server}
   baseurl_source: spec_template
   description: Retrieve Recorder events from endpoints
   name: Tanium Events API
+  phrasing_intents:
+  - id: listEvents
+    intent: List Recorder events from an endpoint
+    question: What file, network or registry events has an endpoint generated?
+  - id: getEventsSummary
+    intent: Count Recorder events by type
+    question: How many events of each type has an endpoint generated?
+  phrasing_ops: 2
   slug: tanium-events-api
 - baseURL_template: https://{tanium_server}
   baseurl_source: spec_template
   description: Collect and manage investigation evidence
   name: Tanium Evidence API
+  phrasing_intents:
+  - id: listEvidence
+    intent: List evidence from investigations
+    question: Which files and processes were collected as evidence in an investigation?
+  - id: createEvidence
+    intent: Record evidence from a process
+    question: How do I save a process as evidence during an investigation?
+  - id: getEvidence
+    intent: Get an evidence item
+    question: What process and timestamps are stored for a piece of evidence?
+  - id: deleteEvidence
+    intent: Delete evidence items
+    question: How do I remove evidence I collected during an investigation?
+  - id: getEvidenceProperties
+    intent: List evidence property definitions
+    question: Which fields can I filter investigation evidence by?
+  phrasing_ops: 5
   slug: tanium-evidence-api
 - baseURL_template: https://{tanium_server}
   baseurl_source: spec_template
   description: Download and manage files from endpoints
   name: Tanium File Downloads API
+  phrasing_intents:
+  - id: listFileDownloads
+    intent: List files downloaded from endpoints
+    question: Which files were captured from endpoints during investigations?
+  - id: getFileDownload
+    intent: Get metadata of a downloaded file
+    question: What hash and size does a captured file have?
+  - id: deleteFileDownload
+    intent: Delete a downloaded file
+    question: How do I free storage by deleting a captured file?
+  - id: downloadFileContent
+    intent: Download the content of a captured file
+    question: How do I download the actual content of a captured file?
+  phrasing_ops: 4
   slug: tanium-file-downloads-api
 - baseURL_template: https://{tanium_server}
   baseurl_source: spec_template
   description: Browse and manage files on connected endpoints
   name: Tanium File Operations API
+  phrasing_intents:
+  - id: requestFileFromEndpoint
+    intent: Request a file download from an endpoint
+    question: How do I pull a file off a connected endpoint for analysis?
+  phrasing_ops: 1
   slug: tanium-file-operations-api
 - baseURL_template: https://{tanium_server}
   baseurl_source: spec_template
   description: Manage computer and action groups
   name: Tanium Groups API
+  phrasing_intents:
+  - id: getGroupByName
+    intent: Look up a computer group by name
+    question: How do I find the details of a computer group by its name?
+  - id: listGroups
+    intent: List all computer groups
+    question: Which computer groups are configured on my Tanium server?
+  phrasing_ops: 2
   slug: tanium-groups-api
 - baseURL_template: https://{tanium_server}
   baseurl_source: spec_template
   description: Manage threat intelligence documents
   name: Tanium Intel Documents API
+  phrasing_intents:
+  - id: uploadIntelDocument
+    intent: Upload a threat intelligence document
+    question: How do I upload a YARA rule or STIX file as threat intel?
+  - id: listIntelDocuments
+    intent: List threat intelligence documents
+    question: Which threat intel documents are configured in Threat Response?
+  - id: getIntelDocument
+    intent: Get a threat intelligence document
+    question: How many alerts has a particular intel document generated?
+  phrasing_ops: 3
   slug: tanium-intel-documents-api
 - baseURL_template: https://{tanium_server}
   baseurl_source: spec_template
   description: Manage classification labels for intel documents
   name: Tanium Labels API
+  phrasing_intents:
+  - id: listIntelDocumentLabels
+    intent: List labels on an intel document
+    question: Which labels are attached to a specific intel document?
+  - id: addLabelToIntelDocument
+    intent: Label an intel document
+    question: How do I tag an intel document with a label?
+  - id: listLabels
+    intent: List all threat response labels
+    question: What labels are available for categorizing intel documents?
+  - id: getLabel
+    intent: Get a label's details
+    question: How many indicators and signals are attached to a label?
+  phrasing_ops: 4
   slug: tanium-labels-api
 - baseURL_template: https://{tanium_server}
   baseurl_source: spec_template
   description: Manage deployment packages
   name: Tanium Packages API
+  phrasing_intents:
+  - id: getPackageByName
+    intent: Get a package by name
+    question: How do I look up a deployment package by its name?
+  - id: listPackages
+    intent: List all deployment packages
+    question: Which deployment packages are configured on my Tanium server?
+  phrasing_ops: 2
   slug: tanium-packages-api
 - baseURL_template: https://{tanium_server}
   baseurl_source: spec_template
   description: Inspect endpoint processes and process trees
   name: Tanium Processes API
+  phrasing_intents:
+  - id: getProcessEvents
+    intent: Get events for a process
+    question: What events happened on a process on a connected endpoint?
+  - id: getProcessTree
+    intent: Get a process tree
+    question: Who are the parent, child and sibling processes of a process?
+  phrasing_ops: 2
   slug: tanium-processes-api
 - baseURL_template: https://{tanium_server}
   baseurl_source: spec_template
   description: Ask and retrieve questions from endpoints
   name: Tanium Questions API
+  phrasing_intents:
+  - id: createQuestion
+    intent: Ask a question across endpoints
+    question: How do I ask a question across all my managed endpoints?
+  - id: getQuestion
+    intent: Get a question's status and sensors
+    question: Has my question finished running yet?
+  - id: getQuestionResults
+    intent: Get the results of a question
+    question: What did each endpoint return for a question?
+  - id: parseQuestion
+    intent: Parse plain text into a question
+    question: How do I turn a plain text question into a structured one?
+  phrasing_ops: 4
   slug: tanium-questions-api
 - baseURL_template: https://{tanium_server}
   baseurl_source: spec_template
   description: Manage saved questions
   name: Tanium Saved Questions API
+  phrasing_intents:
+  - id: listSavedQuestions
+    intent: List saved questions
+    question: Which saved questions are configured on my Tanium server?
+  - id: getSavedQuestionByName
+    intent: Get a saved question by name
+    question: How do I look up a saved question when I only know its name?
+  - id: getSavedQuestionResults
+    intent: Get the latest results of a saved question
+    question: What data did my saved question return most recently?
+  phrasing_ops: 3
   slug: tanium-saved-questions-api
 - baseURL_template: https://{tanium_server}
   baseurl_source: spec_template
   description: Manage connection schedules
   name: Tanium Schedules API
+  phrasing_intents:
+  - id: listSchedules
+    intent: List all connection schedules
+    question: Which connection schedules are defined in Tanium Connect?
+  - id: getSchedule
+    intent: Get a connection schedule
+    question: How often does a specific schedule run?
+  phrasing_ops: 2
   slug: tanium-schedules-api
 - baseURL_template: https://{tanium_server}
   baseurl_source: spec_template
   description: Manage endpoint sensors
   name: Tanium Sensors API
+  phrasing_intents:
+  - id: getSensorByName
+    intent: Look up a sensor by name
+    question: How do I see the details of a sensor by its name?
+  - id: listSensors
+    intent: List all sensors
+    question: Which sensors are configured on my Tanium server?
+  phrasing_ops: 2
   slug: tanium-sensors-api
 - baseURL_template: https://{tanium_server}
   baseurl_source: spec_template
   description: Capture and manage endpoint memory snapshots
   name: Tanium Snapshots API
+  phrasing_intents:
+  - id: createSnapshot
+    intent: Capture a point-in-time endpoint snapshot
+    question: How do I capture Recorder data from an endpoint for an investigation?
+  - id: listSnapshots
+    intent: List endpoint investigation snapshots
+    question: Which endpoint snapshots have been captured for investigations?
+  - id: deleteSnapshots
+    intent: Delete several endpoint snapshots
+    question: How do I delete multiple snapshots at once?
+  - id: deleteLocalSnapshot
+    intent: Delete one endpoint snapshot
+    question: How do I free disk space by deleting a local snapshot?
+  phrasing_ops: 4
   slug: tanium-snapshots-api
 - baseURL_template: https://{tanium_server}
   baseurl_source: spec_template
   description: Manage connection data sources
   name: Tanium Sources API
+  phrasing_intents:
+  - id: listSources
+    intent: List data sources for connections
+    question: Which saved questions and system status data can I use as a source for a connection?
+  - id: getSource
+    intent: Get a data source's details
+    question: How do I see the columns and configuration of one data source?
+  phrasing_ops: 2
   slug: tanium-sources-api
 - baseURL_template: https://{tanium_server}
   baseurl_source: spec_template
   description: Connect service status and logs
   name: Tanium Status API
+  phrasing_intents:
+  - id: getConnectStatus
+    intent: Check the Tanium Connect service status
+    question: Is the Tanium Connect service up and what version is it running?
+  - id: listConnectionLogs
+    intent: List data connection execution logs
+    question: Which data connections failed to deliver data recently?
+  - id: getThreatResponseStatus
+    intent: Check the Threat Response service status
+    question: Is the Threat Response service operational?
+  phrasing_ops: 3
   slug: tanium-status-api
 arazzos:
 - description: Parse question text, ask it across endpoints, poll until answered, then read the result data.
@@ -635,13 +874,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 48.67
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 56.0
     catalog_earned_first_party: 0.0
     catalog_gap: 59.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 44.7
     contract_governance: 27.3
@@ -649,7 +888,7 @@ score:
     developer_ergonomics: 52.3
     discoverability: 69.6
     operational_transparency: 23.8
-  previous_composite: 48.3
+  previous_composite: 48.7
   provenance:
     agentic_access: derived
     contracts:
@@ -663,8 +902,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

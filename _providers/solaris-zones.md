@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 106
   human_in_the_loop: 12
@@ -150,21 +152,6 @@ apis:
   slug: solaris-zones-statistics-retrieval-api
 - baseURL: https://solaris-host.example.com/api/v1
   baseurl_source: declared
-  description: System-wide performance statistics
-  name: Solaris Zones System Statistics API
-  slug: solaris-zones-system-statistics-api
-- baseURL: https://solaris-host.example.com/api/v1
-  baseurl_source: declared
-  description: Read-only zone information and status queries
-  name: Solaris Zones Zone Info API
-  slug: solaris-zones-zone-info-api
-- baseURL: https://solaris-host.example.com/api/v1
-  baseurl_source: declared
-  description: System-wide zone management operations including creation, deletion, and evacuation
-  name: Solaris Zones Zone Manager API
-  slug: solaris-zones-zone-manager-api
-- baseURL: https://solaris-host.example.com/api/v1
-  baseurl_source: declared
   description: Live and cold zone migration operations between Solaris hosts
   name: Solaris Zones Zone Migration API
   slug: solaris-zones-zone-migration-api
@@ -180,15 +167,30 @@ apis:
   slug: solaris-zones-zone-state-api
 - baseURL: https://solaris-host.example.com/api/v1
   baseurl_source: declared
+  description: System-wide performance statistics
+  name: Solaris Zones System Statistics API
+  slug: solaris-zones-system-statistics-api
+- baseURL: https://solaris-host.example.com/api/v1
+  baseurl_source: declared
+  description: Read-only zone information and status queries
+  name: Solaris Zones Zone Info API
+  slug: solaris-zones-zone-info-api
+- baseURL: https://solaris-host.example.com/api/v1
+  baseurl_source: declared
+  description: System-wide zone management operations including creation, deletion, and evacuation
+  name: Solaris Zones Zone Manager API
+  slug: solaris-zones-zone-manager-api
+- baseURL: https://solaris-host.example.com/api/v1
+  baseurl_source: declared
   description: Per-zone resource utilization statistics
   name: Solaris Zones Zone Statistics API
   slug: solaris-zones-zone-statistics-api
 - baseURL: https://solaris-host.example.com/api/v1
   baseurl_source: declared
   description: Individual zone operations including configuration, lifecycle, and resource management
-  name: Solaris Zones API
+  name: Solaris Zones Zones API
   slug: solaris-zones-zones-api
-artifact_total: 413
+artifact_total: 443
 collections:
 - collection_type: open
   name: Solaris Zones Oracle Solaris Kernel Zones API
@@ -296,6 +298,105 @@ collections:
   name: Solaris Oracle Solaris Kernel Archive Creation Zones API
   slug: open-solaris-zones-zones-api
 common:
+- group: company
+  title: ''
+  type: Website
+  url: https://www.oracle.com/solaris/
+- group: design
+  href: https://artifacts.apis.io/solaris-zones/rules/solaris-zones-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/solaris-zones-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/solaris-zones/rules/solaris-zones-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/solaris-zones-rules.yml
+- group: design
+  href: https://artifacts.apis.io/solaris-zones/rules/solaris-zones-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/solaris-zones-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/solaris-zones/json-ld/solaris-zones-management-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/solaris-zones-management-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/solaris-zones/json-ld/solaris-zones-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/solaris-zones-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/solaris-zones/json-ld/solaris-zone-stats-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/solaris-zone-stats-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/solaris-zones/json-ld/solaris-zone-monitoring-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/solaris-zone-monitoring-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/solaris-zones/json-ld/solaris-zone-configuration-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/solaris-zone-configuration-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/solaris-zones/json-ld/solaris-zone-administration-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/solaris-zone-administration-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/solaris-zones/json-ld/solaris-unified-archives-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/solaris-unified-archives-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/solaris-zones/json-ld/solaris-statsstore-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/solaris-statsstore-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/solaris-zones/json-ld/solaris-rad-zonemgr-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/solaris-rad-zonemgr-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/solaris-zones/json-ld/solaris-kernel-zones-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/solaris-kernel-zones-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/solaris-zones/vocabulary/solaris-zones-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/solaris-zones-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/solaris-zones/data-model/solaris-zones-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/solaris-zones-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/solaris-zones/errors/solaris-zones-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/solaris-zones-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/solaris-zones/conformance/solaris-zones-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/solaris-zones-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/solaris-zones/hosts/solaris-zones-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/solaris-zones-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/solaris-zones/vendors/solaris-zones-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/solaris-zones-vendors.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -318,7 +419,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/solaris-zones/capabilities/solaris-zones-capability-edges.yml
   title: Solaris Zones Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/solaris-zones-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/solaris-zones/agentic-access/solaris-zones-agentic-access.yml
@@ -343,10 +444,6 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.oracle.com/legal/privacy/
-- group: auth
-  title: ''
-  type: Authentication
-  url: https://docs.oracle.com/en/cloud/paas/api-platform/authentication.html
 - group: operate
   title: ''
   type: Support
@@ -1074,13 +1171,25 @@ json_schemas:
   slug: solaris-zone-stats-zone-misc-stats
 - name: CpuCapStats
   property_count: 7
+  slug: solaris-zones-cpu-cap-stats
+- name: CpuInfo
+  property_count: 9
+  slug: solaris-zones-cpu-info
+- name: CpuCapStats
+  property_count: 7
   slug: solaris-zones-cpucapstats
 - name: CpuInfo
   property_count: 9
   slug: solaris-zones-cpuinfo
 - name: CreateZoneRequest
   property_count: 3
+  slug: solaris-zones-create-zone-request
+- name: CreateZoneRequest
+  property_count: 3
   slug: solaris-zones-createzonerequest
+- name: EvacuationResult
+  property_count: 3
+  slug: solaris-zones-evacuation-result
 - name: EvacuationMigrationResult
   property_count: 5
   slug: solaris-zones-evacuationmigrationresult
@@ -1089,13 +1198,28 @@ json_schemas:
   slug: solaris-zones-evacuationresult
 - name: HistoricalStatistic
   property_count: 3
+  slug: solaris-zones-historical-statistic
+- name: HistoricalStatistic
+  property_count: 3
   slug: solaris-zones-historicalstatistic
+- name: KernelZoneResource
+  property_count: 3
+  slug: solaris-zones-kernel-zone-resource
+- name: KernelZone
+  property_count: 6
+  slug: solaris-zones-kernel-zone
 - name: KernelZone
   property_count: 6
   slug: solaris-zones-kernelzone
 - name: KernelZoneResource
   property_count: 3
   slug: solaris-zones-kernelzoneresource
+- name: KstatData
+  property_count: 6
+  slug: solaris-zones-kstat-data
+- name: KstatInterface
+  property_count: 5
+  slug: solaris-zones-kstat-interface
 - name: KstatData
   property_count: 6
   slug: solaris-zones-kstatdata
@@ -1140,7 +1264,13 @@ json_schemas:
   slug: solaris-zones-management-zone
 - name: MemoryCapStats
   property_count: 6
+  slug: solaris-zones-memory-cap-stats
+- name: MemoryCapStats
+  property_count: 6
   slug: solaris-zones-memorycapstats
+- name: MigrateZoneRequest
+  property_count: 3
+  slug: solaris-zones-migrate-zone-request
 - name: MigrateZoneRequest
   property_count: 3
   slug: solaris-zones-migratezonerequest
@@ -1150,6 +1280,12 @@ json_schemas:
 - name: Property
   property_count: 5
   slug: solaris-zones-property
+- name: RadInterface
+  property_count: 2
+  slug: solaris-zones-rad-interface
+- name: RadResult
+  property_count: 2
+  slug: solaris-zones-rad-result
 - name: RadError
   property_count: 2
   slug: solaris-zones-raderror
@@ -1162,12 +1298,24 @@ json_schemas:
 - name: Resource
   property_count: 3
   slug: solaris-zones-resource
+- name: ResultResponse
+  property_count: 2
+  slug: solaris-zones-result-response
 - name: Result
   property_count: 4
   slug: solaris-zones-result
 - name: ResultResponse
   property_count: 2
   slug: solaris-zones-resultresponse
+- name: StatisticIdentifier
+  property_count: 3
+  slug: solaris-zones-statistic-identifier
+- name: StatisticMetadata
+  property_count: 6
+  slug: solaris-zones-statistic-metadata
+- name: StatisticValue
+  property_count: 4
+  slug: solaris-zones-statistic-value
 - name: StatisticIdentifier
   property_count: 3
   slug: solaris-zones-statisticidentifier
@@ -1179,7 +1327,16 @@ json_schemas:
   slug: solaris-zones-statisticvalue
 - name: SwapCapStats
   property_count: 3
+  slug: solaris-zones-swap-cap-stats
+- name: SwapCapStats
+  property_count: 3
   slug: solaris-zones-swapcapstats
+- name: SystemMemoryStats
+  property_count: 7
+  slug: solaris-zones-system-memory-stats
+- name: SystemStatistic
+  property_count: 4
+  slug: solaris-zones-system-statistic
 - name: SystemMemoryStats
   property_count: 7
   slug: solaris-zones-systemmemorystats
@@ -1188,10 +1345,37 @@ json_schemas:
   slug: solaris-zones-systemstatistic
 - name: VmCpuStats
   property_count: 5
+  slug: solaris-zones-vm-cpu-stats
+- name: VmCpuStats
+  property_count: 5
   slug: solaris-zones-vmcpustats
+- name: ZoneCapStats
+  property_count: 8
+  slug: solaris-zones-zone-cap-stats
+- name: ZoneDetail
+  property_count: 6
+  slug: solaris-zones-zone-detail
+- name: ZoneInfo
+  property_count: 5
+  slug: solaris-zones-zone-info
+- name: ZoneInterface
+  property_count: 6
+  slug: solaris-zones-zone-interface
+- name: ZoneManagerDetail
+  property_count: 1
+  slug: solaris-zones-zone-manager-detail
+- name: ZoneMiscStats
+  property_count: 6
+  slug: solaris-zones-zone-misc-stats
+- name: ZoneResult
+  property_count: 2
+  slug: solaris-zones-zone-result
 - name: Zone
   property_count: 6
   slug: solaris-zones-zone
+- name: ZoneStatistic
+  property_count: 6
+  slug: solaris-zones-zone-statistic
 - name: ZoneCapStats
   property_count: 8
   slug: solaris-zones-zonecapstats
@@ -1456,10 +1640,10 @@ network: true
 overview: 'Solaris Zones publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Archive Creation API, Archive Deployment API, Archive Information API, and 23 more. Tagged areas include Containers, Kernel Zones, Operating System, Oracle, and RAD.
 
 
-  The Solaris Zones catalog on APIs.io includes 11 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Solaris Zones catalog on APIs.io includes 11 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Solaris Zones'' developer surface includes authentication, support, engineering blog, developer portal, getting-started guide, documentation, and 20 more developer resources.'
+  Solaris Zones'' developer surface includes authentication, support, engineering blog, developer portal, getting-started guide, documentation, and 39 more developer resources.'
 plans:
 - name: Solaris Zones Plans Pricing
   plan_count: 1
@@ -1482,6 +1666,18 @@ rules:
     warn: 4
   slug: solaris-zones-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 114
+  extends:
+  - spectral:oas
+  name: Solaris Zones API Rules
+  rule_count: 73
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 3
+    warn: 10
+  slug: solaris-zones-rules
+- authorship: generated
   effective_rule_count: 56
   extends:
   - spectral:oas
@@ -1494,8 +1690,8 @@ rules:
     warn: 7
   slug: solaris-zones-spectral-rules
 score:
-  band: thin
-  composite: 37.0
+  band: developing
+  composite: 40.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1510,40 +1706,42 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.88
+    base: 40.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.05
+    uncapped: 40.81
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 51.5
+    artifact_dirs: 28
+    catalog_earned: 65.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 63.5
+    catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 1.9
   facets:
     access_clarity: 21.3
-    contract_governance: 13.6
-    contract_quality: 63.3
+    contract_governance: 31.8
+    contract_quality: 69.6
     developer_ergonomics: 38.4
     discoverability: 62.5
     operational_transparency: 9.5
-  previous_composite: 36.7
+  previous_composite: 38.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 26
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1581,5 +1779,5 @@ use_cases:
   name: Performance Monitoring
 - description: Programmatically create, configure, and deploy zones using RAD REST APIs for automated infrastructure provisioning.
   name: Automated Provisioning
-website: https://docs.oracle.com/en/operating-systems/solaris/oracle-solaris/11.4/index.html
+website: https://www.oracle.com/solaris/
 ---

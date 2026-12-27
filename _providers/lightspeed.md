@@ -37,22 +37,24 @@ agent_readiness:
     mcp_server: platform
     mcp_tool_quality: na
     model_metadata: na
-    onboarding_descriptor: false
+    onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.9
-  scored_at: '2026-12-20'
+  score: 44.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 133
   human_in_the_loop: 0
@@ -85,6 +87,7 @@ apis:
   slug: golf-g-series
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 1
   description: Audit and security operations
   name: Lightspeed Commerce Audit API
   phrasing_intents:
@@ -98,6 +101,7 @@ apis:
   slug: lightspeed-audit-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 2
   description: Brand operations
   name: Lightspeed Commerce Brands API
   phrasing_intents:
@@ -120,6 +124,7 @@ apis:
   slug: lightspeed-brands-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 0
   description: A log of requests and responses between Lightspeed and an integration channel.
   name: Lightspeed Commerce Channel Request Log API
   phrasing_intents:
@@ -161,6 +166,7 @@ apis:
   slug: lightspeed-consignment-products-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 0
   description: Stock control operations
   name: Lightspeed Commerce Consignments API
   phrasing_intents:
@@ -186,6 +192,7 @@ apis:
   slug: lightspeed-consignments-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 1
   description: Customer Address operations
   name: Lightspeed Commerce Customer Addresses API
   phrasing_intents:
@@ -208,6 +215,7 @@ apis:
   slug: lightspeed-customer-addresses-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 3
   description: Customer Group operations
   name: Lightspeed Commerce Customer Groups API
   phrasing_intents:
@@ -236,6 +244,7 @@ apis:
   slug: lightspeed-customer-groups-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 2
   description: Customer operations
   name: Lightspeed Commerce Customers API
   phrasing_intents:
@@ -308,6 +317,7 @@ apis:
   slug: lightspeed-financialv2-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 0
   description: Fulfillment operations
   name: Lightspeed Commerce Fulfillments API
   phrasing_intents:
@@ -333,6 +343,7 @@ apis:
   slug: lightspeed-fulfillments-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 0
   description: Gift Card operations
   name: Lightspeed Commerce Gift Cards API
   phrasing_intents:
@@ -377,6 +388,7 @@ apis:
   slug: lightspeed-id-cards-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 2
   description: Inventory operations
   name: Lightspeed Commerce Inventory API
   phrasing_intents:
@@ -496,6 +508,7 @@ apis:
   slug: lightspeed-order-and-pay-webhook-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 0
   description: Outlet Product Tax operations
   name: Lightspeed Commerce Outlet Product Taxes API
   phrasing_intents:
@@ -506,6 +519,7 @@ apis:
   slug: lightspeed-outlet-product-taxes-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 0
   description: Outlet operations
   name: Lightspeed Commerce Outlets API
   phrasing_intents:
@@ -532,6 +546,7 @@ apis:
   slug: lightspeed-packing-slips-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 1
   description: Partner Billing operations
   name: Lightspeed Commerce Partner Billing API
   phrasing_intents:
@@ -554,6 +569,7 @@ apis:
   slug: lightspeed-partner-billing-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 1
   description: Payment Type operations
   name: Lightspeed Commerce Payment Types API
   phrasing_intents:
@@ -594,6 +610,7 @@ apis:
   slug: lightspeed-pms-integration-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 1
   description: Price Book operations
   name: Lightspeed Commerce Price Books API
   phrasing_intents:
@@ -625,6 +642,7 @@ apis:
   slug: lightspeed-price-books-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 1
   description: Product Categories operations
   name: Lightspeed Commerce Product Categories API
   phrasing_intents:
@@ -657,6 +675,7 @@ apis:
   slug: lightspeed-product-images-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 2
   description: Product Type operations
   name: Lightspeed Commerce Product Types API
   phrasing_intents:
@@ -670,6 +689,7 @@ apis:
   slug: lightspeed-product-types-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 1
   description: Product operations
   name: Lightspeed Commerce Products API
   phrasing_intents:
@@ -714,6 +734,7 @@ apis:
   slug: lightspeed-promo-code-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 0
   description: Promotion operations
   name: Lightspeed Commerce Promotions API
   phrasing_intents:
@@ -745,6 +766,7 @@ apis:
   slug: lightspeed-promotions-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 0
   description: Purchase order operations
   name: Lightspeed Commerce Purchase Orders API
   phrasing_intents:
@@ -767,6 +789,7 @@ apis:
   slug: lightspeed-purchase-orders-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 1
   description: Quotes operations
   name: Lightspeed Commerce Quotes API
   phrasing_intents:
@@ -780,6 +803,7 @@ apis:
   slug: lightspeed-quotes-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 4
   description: Register operations
   name: Lightspeed Commerce Registers API
   phrasing_intents:
@@ -839,6 +863,7 @@ apis:
   slug: lightspeed-reservations-for-platforms-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 0
   description: Retailer operations
   name: Lightspeed Commerce Retailers API
   phrasing_intents:
@@ -880,6 +905,7 @@ apis:
   slug: lightspeed-rich-item-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 0
   description: Sale operations
   name: Lightspeed Commerce Sales API
   phrasing_intents:
@@ -902,6 +928,7 @@ apis:
   slug: lightspeed-sales-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 1
   description: Search related operations
   name: Lightspeed Commerce Search API
   phrasing_intents:
@@ -912,6 +939,7 @@ apis:
   slug: lightspeed-search-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 0
   description: Serial number related operations
   name: Lightspeed Commerce Serial Numbers API
   phrasing_intents:
@@ -931,6 +959,7 @@ apis:
   slug: lightspeed-serial-numbers-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 1
   description: Service orders and Job management
   name: Lightspeed Commerce Service Orders API
   phrasing_intents:
@@ -962,6 +991,7 @@ apis:
   slug: lightspeed-service-orders-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 0
   description: The Shifts API from Lightspeed Commerce — 1 operation(s) for shifts.
   name: Lightspeed Commerce Shifts API
   phrasing_intents:
@@ -1003,6 +1033,7 @@ apis:
   slug: lightspeed-staff-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 2
   description: Store Credit operations
   name: Lightspeed Commerce Store Credits API
   phrasing_intents:
@@ -1034,6 +1065,7 @@ apis:
   slug: lightspeed-store-credits-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 2
   description: Supplier operations
   name: Lightspeed Commerce Suppliers API
   phrasing_intents:
@@ -1056,6 +1088,7 @@ apis:
   slug: lightspeed-suppliers-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 2
   description: Tag operations
   name: Lightspeed Commerce Tags API
   phrasing_intents:
@@ -1088,6 +1121,7 @@ apis:
   slug: lightspeed-tax-breakdown-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 2
   description: Tax operations
   name: Lightspeed Commerce Taxes API
   phrasing_intents:
@@ -1104,6 +1138,7 @@ apis:
   slug: lightspeed-taxes-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 1
   description: User operations
   name: Lightspeed Commerce Users API
   phrasing_intents:
@@ -1132,6 +1167,7 @@ apis:
   slug: lightspeed-users-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 2
   description: The Variant Attributes API from Lightspeed Commerce — 2 operation(s) for variant attributes.
   name: Lightspeed Commerce Variant Attributes API
   phrasing_intents:
@@ -1154,6 +1190,7 @@ apis:
   slug: lightspeed-variant-attributes-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 0
   description: Webhook operations
   name: Lightspeed Commerce Webhooks API
   phrasing_intents:
@@ -1176,6 +1213,7 @@ apis:
   slug: lightspeed-webhooks-api
 - baseURL: https://{domain_prefix}.retail.lightspeed.app
   baseurl_source: declared
+  conformant_ops: 0
   description: Workflow operations
   name: Lightspeed Commerce Workflows API
   phrasing_intents:
@@ -1205,7 +1243,7 @@ apis:
     question: How do I register my own service URL as a remote business rule?
   phrasing_ops: 12
   slug: lightspeed-workflows-api
-artifact_total: 261
+artifact_total: 271
 asyncapis:
 - description: ''
   name: Lightspeed Webhooks
@@ -1517,6 +1555,25 @@ common:
   title: ''
   type: Blog
   url: https://www.lightspeedhq.com/blog/feed/
+- group: start
+  href: https://artifacts.apis.io/lightspeed/well-known/lightspeed-api-onboarding.json
+  title: API Onboarding Descriptor (derived from a recorded agent onboarding, 2026-12-19)
+  type: APIOnboarding
+  url: well-known/lightspeed-api-onboarding.json
+- group: auth
+  title: Operation Certification (live-call conformance, 36 operations, 2026-12-19)
+  type: Certification
+  url: https://artifacts.apis.io/lightspeed/certification/status.yml
+- group: design
+  href: https://artifacts.apis.io/lightspeed/json-ld/lightspeed-agent-onboarding-howto.jsonld
+  title: 'HowTo: onboard an AI agent with Lightspeed Retail X-Series'
+  type: JSONLD
+  url: json-ld/lightspeed-agent-onboarding-howto.jsonld
+- group: design
+  href: https://artifacts.apis.io/lightspeed/json-ld/lightspeed-agent-onboarding-faq.jsonld
+  title: 'FAQ: agent onboarding with Lightspeed'
+  type: JSONLD
+  url: json-ld/lightspeed-agent-onboarding-faq.jsonld
 created: '2026-06-13'
 description: Omnichannel commerce platform with REST APIs for retail and restaurant POS, inventory management, loyalty programs, and e-commerce integrations. Lightspeed serves retailers and restaurateurs with cloud-based point-of-sale systems, enabling custom integrations through APIs for sales, inventory, customers, orders, payments, and loyalty programs across multiple product lines including Retail X-Series, Retail R-Series, Restaurant K-Series, and eCom.
 finops:
@@ -2079,6 +2136,14 @@ json_schemas:
   property_count: 5
   slug: lightspeed-webhook
 jsonld:
+- class_count: 0
+  name: Lightspeed Agent Onboarding Faq Context
+  property_count: 0
+  slug: lightspeed-agent-onboarding-faq
+- class_count: 0
+  name: Lightspeed Agent Onboarding Howto Context
+  property_count: 0
+  slug: lightspeed-agent-onboarding-howto
 - class_count: 120
   name: Lightspeed Context
   property_count: 311
@@ -2095,10 +2160,10 @@ network: true
 overview: 'Lightspeed Commerce publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 60 APIs, including Lightspeed eCom API, Audit API, Brands API, and 57 more. Tagged areas include Commerce, Point-of-Sale, Retail, Restaurant, and Inventory.
 
 
-  The Lightspeed Commerce catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The Lightspeed Commerce catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 1 Spectral governance ruleset.
 
 
-  Lightspeed Commerce''s developer surface includes authentication, documentation, engineering blog, pricing, support, signup flow, sandbox, and 58 more developer resources.'
+  Lightspeed Commerce''s developer surface includes authentication, documentation, engineering blog, pricing, support, signup flow, sandbox, and 62 more developer resources.'
 plans:
 - name: Lightspeed Commerce Plans Pricing
   plan_count: 6
@@ -2188,8 +2253,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 47.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2212,16 +2277,26 @@ security:
   name: Lightspeed Commerce Trust Center
   slug: lightspeed-trust-center
   summary_line: PCI DSS, SOC 2, SOC 3, GDPR
-skill_count: 4
+skill_count: 6
 skills:
+- name: lightspeed-connect-store
+  slug: lightspeed-connect-store
+  url: https://artifacts.apis.io/lightspeed/skills/lightspeed-connect-store.md
 - name: lightspeed-gift-card-transaction
   slug: lightspeed-gift-card-transaction
+  url: https://artifacts.apis.io/lightspeed/skills/lightspeed-gift-card-transaction.md
+- name: lightspeed-record-sale
+  slug: lightspeed-record-sale
+  url: https://artifacts.apis.io/lightspeed/skills/lightspeed-record-sale.md
 - name: lightspeed-restaurant-online-order
   slug: lightspeed-restaurant-online-order
+  url: https://artifacts.apis.io/lightspeed/skills/lightspeed-restaurant-online-order.md
 - name: lightspeed-sync-external-sale
   slug: lightspeed-sync-external-sale
+  url: https://artifacts.apis.io/lightspeed/skills/lightspeed-sync-external-sale.md
 - name: lightspeed-webhook-subscription
   slug: lightspeed-webhook-subscription
+  url: https://artifacts.apis.io/lightspeed/skills/lightspeed-webhook-subscription.md
 slug: lightspeed
 tags:
 - Commerce
@@ -2234,5 +2309,18 @@ tags:
 - E-Commerce
 - Omnichannel
 - Canada
+use_cases:
+- description: Create sales with line items, taxes and payments on a register, and read them back for reporting or reconciliation.
+  name: Record in-store sales and payments
+- description: Keep product and inventory counts consistent across store locations and outside systems.
+  name: Sync inventory across outlets
+- description: Manage customers, customer groups, loyalty adjustments, store credit and gift cards from your own app.
+  name: Customer loyalty
+- description: Run online and in-store selling from one catalog, with sales and inventory flowing between the two.
+  name: Unified ecommerce and point of sale
+- description: Take orders and payments for restaurants through the K-Series APIs, including order-and-pay flows.
+  name: Restaurant ordering
+- description: Create consignments and purchase orders against suppliers to restock outlets.
+  name: Purchase orders and suppliers
 website: https://www.lightspeedhq.com/
 ---

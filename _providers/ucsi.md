@@ -15,11 +15,11 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     cli: na
@@ -42,16 +42,25 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.1
-  scored_at: '2026-12-20'
+  score: 5.2
+  scored_at: '2026-12-26'
+agentic_access:
+- acting_count: 16
+  human_in_the_loop: 1
+  name: UCSI University Agentic Access
+  operation_count: 46
+  slug: ucsi-agentic-access
+  summary_line: 46 operations · 16 acting · 1 human-in-the-loop
 api_count: 4
 apis:
 - description: The Tan Sri Musa Mohamad Library runs a Koha open-source integrated library system whose OPAC is served from koha.ucsiuniversity.edu.my — UCSI's own registrable domain, so the deployment is the instit
@@ -66,7 +75,7 @@ apis:
 - description: UCSI University is registered in the Research Organization Registry as ror.org/019787q29, active, located in Kuala Lumpur, Malaysia, established 1986, typed education and funder, and cross-walked to C
   name: UCSI University ROR Registration
   slug: ror-registration
-artifact_total: 10
+artifact_total: 13
 common:
 - group: company
   title: ''
@@ -124,50 +133,6 @@ common:
   title: ''
   type: Review
   url: review.yml
-coverage:
-  detail: 'UCSI''s own hosts cannot be read by any automated client. Every probe against ucsiuniversity.edu.my and its subdomains on 2026-09-01 returned HTTP 403 from Cloudflare — with a plain client and again with a full Chrome User-Agent, Accept, Accept-Language and Upgrade-Insecure-Requests header set — and the main site''s response carries `cf-mitigated: challenge`. The hosts are LIVE (Google indexes the Koha catalogue as "UCSI University Library catalog"); they are unreadable to us. That is a finding about our access, not a claim that UCSI publishes nothing there, and the Koha OAI-PMH / ILS-DI / REST question is therefore recorded as unverifiable in conformance/ rather than as absent. The surfaces that COULD be read were all read off-host and are all recorded: the Entra ID identity tenant, the CourseNetworking LMS tenancy, the ROR registration, and the confirmed absence of eduGAIN/SIFULAN, Crossref and DataCite records. No contract was saved for any of them, because none of them is
-    UCSI''s engineering.'
-  evidence:
-  - status: 403
-    url: https://www.ucsiuniversity.edu.my/
-  - status: 403
-    url: https://lib.ucsiuniversity.edu.my/
-  - status: 403
-    url: https://koha.ucsiuniversity.edu.my/
-  - status: 403
-    url: https://koha.ucsiuniversity.edu.my/cgi-bin/koha/oai.pl?verb=Identify
-  - status: 403
-    url: https://koha.ucsiuniversity.edu.my/api/v1/
-  - status: 403
-    url: https://iis.ucsiuniversity.edu.my/
-  - status: 403
-    url: https://www.ucsiuniversity.edu.my/llms.txt
-  - status: 403
-    url: https://www.ucsiuniversity.edu.my/.well-known/security.txt
-  - status: 200
-    url: https://login.microsoftonline.com/ucsiuniversity.edu.my/v2.0/.well-known/openid-configuration
-  - status: 200
-    url: https://login.microsoftonline.com/3c5f2d31-81d8-4455-a2bf-531fbc398144/federationmetadata/2007-06/federationmetadata.xml
-  - status: 200
-    url: https://ucsi.thecn.com/
-  - status: 200
-    url: https://api.ror.org/v2/organizations/019787q29
-  - status: 200
-    url: https://api.crossref.org/members?query=UCSI
-  - status: 200
-    url: https://api.datacite.org/clients?query=UCSI
-  - status: 200
-    url: https://md.seamlessaccess.org/entities/?q=ucsi
-  - status: 0
-    url: https://api.ucsiuniversity.edu.my/
-  - status: 0
-    url: https://developer.ucsiuniversity.edu.my/
-  - status: 0
-    url: https://data.ucsiuniversity.edu.my/
-  - status: 0
-    url: https://courses.ucsiuniversity.edu.my/
-  reason: bot_blocked
-  state: unreadable
 created: '2026-06-03'
 description: 'UCSI University is a private, multi-campus university in Kuala Lumpur, Terengganu and Sarawak, Malaysia, established in 1986 and ranked #265 in the QS World University Rankings 2025. It operates no developer portal, no public API programme, no open data portal, no institutional repository on its own domain and no verifiable public code: the GitHub organisations matching "UCSI" carry no identifying metadata and zero public repositories. Its entire ucsiuniversity.edu.my estate — the main site, the library services site, the Koha catalogue, the IIS student portal, the alumni and mobile hosts — sits behind a Cloudflare bot-management challenge that answers HTTP 403 to every automated client, including one presenting full browser headers, so nothing hosted by the institution can be read programmatically. Three surfaces are nonetheless established off-host: a Microsoft Entra ID tenant (3c5f2d31-81d8-4455-a2bf-531fbc398144, branded "UCSI University") whose SAML 2.0 and OpenID Connect
   metadata are publicly retrievable and which is the institution''s own identity provider; a CourseNetworking learning-management tenancy at ucsi.thecn.com that lms.ucsiuniversity.edu.my redirects into; and a ROR registration. UCSI is NOT in eduGAIN and holds no entity in Malaysia''s SIFULAN federation, and no Crossref or DataCite membership exists under its name. The Koha library catalogue is institution-operated and may expose OAI-PMH, ILS-DI or REST services, but that cannot be confirmed through the bot challenge and is recorded as unverifiable rather than as either present or absent.'
@@ -193,7 +158,7 @@ network: true
 overview: 'UCSI University is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Education, Higher Education, University, Private University, and Malaysia.
 
 
-  The UCSI University catalog on APIs.io includes 1 JSON-LD context.
+  The UCSI University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   UCSI University''s developer surface includes authentication and 11 more developer resources.'
@@ -206,9 +171,22 @@ rate_limits:
 - limit_count: 1
   name: UCSI University Rate Limits
   slug: ucsi-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 92
+  extends:
+  - spectral:oas
+  name: UCSI University API Rules
+  rule_count: 51
+  severity_counts:
+    error: 41
+    hint: 0
+    info: 3
+    warn: 7
+  slug: ucsi-rules
 score:
   band: emerging
-  composite: 17.2
+  composite: 18.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -217,20 +195,20 @@ score:
       mean: 18.4
       score: 11.3
       weight: 0.15
-    base: 18.23
+    base: 19.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.17
+    uncapped: 18.8
   coverage:
-    artifact_dirs: 10
-    catalog_earned: 47.0
+    artifact_dirs: 23
+    catalog_earned: 51.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.0
+    catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 1.6
   facets:
     access_clarity: 14.9
-    contract_governance: 0.0
+    contract_governance: 13.6
     contract_quality: 16.8
     developer_ergonomics: 20.9
     discoverability: 62.5
@@ -242,17 +220,20 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 17.1
+  previous_composite: 17.2
   provenance:
+    agentic_access: derived
     conformance: first-party
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 11.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -268,6 +249,11 @@ security:
   name: UCSI University Domain Security
   slug: ucsi-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: ucsi-create-doi-workflow
+  slug: ucsi-create-doi-workflow
+  url: https://artifacts.apis.io/ucsi/skills/ucsi-create-doi-workflow.md
 slug: ucsi
 tags:
 - Education

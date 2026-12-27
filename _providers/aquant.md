@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -63,56 +65,117 @@ apis:
   baseurl_source: declared
   description: The Agent Data API from Aquant — 1 operation(s) for agent data.
   name: Aquant Agent Data API
+  phrasing_intents:
+  - id: agent_data
+    intent: Find agents and their proficiency scores for an observation
+    question: Which agents have the highest proficiency scores for a given observation name?
+  phrasing_ops: 1
   slug: aquant-agent-data-api
 - baseURL: https://mcp.aquant.ai
   baseurl_source: declared
   description: The Asset Location API from Aquant — 1 operation(s) for asset location.
   name: Aquant Asset Location API
+  phrasing_intents:
+  - id: asset_location
+    intent: Get an asset's location
+    question: Where is a given asset right now?
+  phrasing_ops: 1
   slug: aquant-asset-location-api
 - baseURL: https://mcp.aquant.ai
   baseurl_source: declared
   description: The Health API from Aquant — 3 operation(s) for health.
   name: Aquant Health API
+  phrasing_intents:
+  - id: health_check
+    intent: Check the service is up
+    question: Is the service up and responding?
+  - id: liveness_health_live_get
+    intent: Check the process is running
+    question: Is the process running, regardless of whether it accepts traffic?
+  - id: readiness_health_ready_get
+    intent: Check readiness before accepting traffic
+    question: Is the database and Redis up before the service accepts traffic?
+  phrasing_ops: 3
   slug: aquant-health-api
 - baseURL: https://mcp.aquant.ai
   baseurl_source: declared
   description: The Next Symptom API from Aquant — 1 operation(s) for next symptom.
   name: Aquant Next Symptom API
+  phrasing_intents:
+  - id: next_symptom
+    intent: Predict the next symptom for an asset
+    question: What symptom is most likely to happen next on an asset?
+  phrasing_ops: 1
   slug: aquant-next-symptom-api
 - baseURL: https://mcp.aquant.ai
   baseurl_source: declared
   description: The Observation Existence API from Aquant — 1 operation(s) for observation existence.
   name: Aquant Observation Existence API
+  phrasing_intents:
+  - id: observation_existence
+    intent: Check whether an observation exists
+    question: Has a particular observation already been loaded into the data?
+  phrasing_ops: 1
   slug: aquant-observation-existence-api
 - baseURL: https://mcp.aquant.ai
   baseurl_source: declared
   description: The Part Catalog Lookup API from Aquant — 1 operation(s) for part catalog lookup.
   name: Aquant Part Catalog Lookup API
+  phrasing_intents:
+  - id: part_catalog_lookup
+    intent: Look up a triage product in the part catalog
+    question: What part information is in the catalog for a triage product ID?
+  phrasing_ops: 1
   slug: aquant-part-catalog-lookup-api
 - baseURL: https://mcp.aquant.ai
   baseurl_source: declared
   description: The Part Info API from Aquant — 1 operation(s) for part info.
   name: Aquant Part Info API
+  phrasing_intents:
+  - id: part_info
+    intent: Look up detailed part information
+    question: How do I get detailed specs for a part from its catalog data?
+  phrasing_ops: 1
   slug: aquant-part-info-api
 - baseURL: https://mcp.aquant.ai
   baseurl_source: declared
   description: The Part Sources API from Aquant — 1 operation(s) for part sources.
   name: Aquant Part Sources API
+  phrasing_intents:
+  - id: part_sources
+    intent: Find sources for a part catalog question
+    question: Which sources back a question about a part catalog?
+  phrasing_ops: 1
   slug: aquant-part-sources-api
 - baseURL: https://mcp.aquant.ai
   baseurl_source: declared
   description: The Preventive Maintenance Check List API from Aquant — 1 operation(s) for preventive maintenance check list.
   name: Aquant Preventive Maintenance Check List API
+  phrasing_intents:
+  - id: preventive_maintenance_check_list
+    intent: Generate a preventive maintenance check list
+    question: Can I get a preventive maintenance checklist for a model or asset?
+  phrasing_ops: 1
   slug: aquant-preventive-maintenance-check-list-api
 - baseURL: https://mcp.aquant.ai
   baseurl_source: declared
   description: The Summary Report API from Aquant — 1 operation(s) for summary report.
   name: Aquant Summary Report API
+  phrasing_intents:
+  - id: summary_report
+    intent: Summarize a chat history
+    question: Can I get a short summary of a long chat conversation?
+  phrasing_ops: 1
   slug: aquant-summary-report-api
 - baseURL: https://mcp.aquant.ai
   baseurl_source: declared
   description: The Technician Proximity API from Aquant — 1 operation(s) for technician proximity.
   name: Aquant Technician Proximity API
+  phrasing_intents:
+  - id: technician_proximity
+    intent: Find technicians near an asset location
+    question: Which technicians are closest to an asset location?
+  phrasing_ops: 1
   slug: aquant-technician-proximity-api
 arazzos:
 - description: Confirm a symptom, predict the next symptom, then look up, detail and source the part.
@@ -439,7 +502,7 @@ score:
     catalog_gap: 56.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.8
+  delta: 0.0
   facets:
     access_clarity: 53.2
     contract_governance: 19.7
@@ -447,7 +510,7 @@ score:
     developer_ergonomics: 55.2
     discoverability: 75.0
     operational_transparency: 28.6
-  previous_composite: 52.8
+  previous_composite: 52.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -474,8 +537,8 @@ score:
     regime: Health
     regime_id: health
     score: 24.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -498,10 +561,13 @@ skill_count: 3
 skills:
 - name: aquant-diagnose-and-source-part
   slug: aquant-diagnose-and-source-part
+  url: https://artifacts.apis.io/aquant/skills/aquant-diagnose-and-source-part.md
 - name: aquant-dispatch-nearest-technician
   slug: aquant-dispatch-nearest-technician
+  url: https://artifacts.apis.io/aquant/skills/aquant-dispatch-nearest-technician.md
 - name: aquant-preventive-maintenance-visit
   slug: aquant-preventive-maintenance-visit
+  url: https://artifacts.apis.io/aquant/skills/aquant-preventive-maintenance-visit.md
 slug: aquant
 tags:
 - Company

@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Taizen's remote Model Context Protocol server — the company's only machine-callable surface. Per the provider's own manifest it lets an agent connect once instead of wiring fifteen-plus individual MCP
@@ -249,8 +251,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -274,52 +276,76 @@ skill_count: 30
 skills:
 - name: account-lifecycle
   slug: taizen-account-lifecycle
+  url: https://artifacts.apis.io/taizen/skills/taizen-account-lifecycle.md
 - name: account-research
   slug: taizen-account-research
+  url: https://artifacts.apis.io/taizen/skills/taizen-account-research.md
 - name: brand-voice
   slug: taizen-brand-voice
+  url: https://artifacts.apis.io/taizen/skills/taizen-brand-voice.md
 - name: buyer-profiles
   slug: taizen-buyer-profiles
+  url: https://artifacts.apis.io/taizen/skills/taizen-buyer-profiles.md
 - name: case-study-builder
   slug: taizen-case-study-builder
+  url: https://artifacts.apis.io/taizen/skills/taizen-case-study-builder.md
 - name: community-signals
   slug: taizen-community-signals
+  url: https://artifacts.apis.io/taizen/skills/taizen-community-signals.md
 - name: competitive-intelligence
   slug: taizen-competitive-intelligence
+  url: https://artifacts.apis.io/taizen/skills/taizen-competitive-intelligence.md
 - name: content-reviewer
   slug: taizen-content-reviewer
+  url: https://artifacts.apis.io/taizen/skills/taizen-content-reviewer.md
 - name: copywriting
   slug: taizen-copywriting
+  url: https://artifacts.apis.io/taizen/skills/taizen-copywriting.md
 - name: customer-advocacy
   slug: taizen-customer-advocacy
+  url: https://artifacts.apis.io/taizen/skills/taizen-customer-advocacy.md
 - name: customer-research
   slug: taizen-customer-research
+  url: https://artifacts.apis.io/taizen/skills/taizen-customer-research.md
 - name: discovery-prep
   slug: taizen-discovery-prep
+  url: https://artifacts.apis.io/taizen/skills/taizen-discovery-prep.md
 - name: email-sequences
   slug: taizen-email-sequences
+  url: https://artifacts.apis.io/taizen/skills/taizen-email-sequences.md
 - name: executive-briefings
   slug: taizen-executive-briefings
+  url: https://artifacts.apis.io/taizen/skills/taizen-executive-briefings.md
 - name: feedback-collector
   slug: taizen-feedback-collector
+  url: https://artifacts.apis.io/taizen/skills/taizen-feedback-collector.md
 - name: go-to-market
   slug: taizen-go-to-market
+  url: https://artifacts.apis.io/taizen/skills/taizen-go-to-market.md
 - name: gtm-messaging
   slug: taizen-gtm-messaging
+  url: https://artifacts.apis.io/taizen/skills/taizen-gtm-messaging.md
 - name: industry-insights
   slug: taizen-industry-insights
+  url: https://artifacts.apis.io/taizen/skills/taizen-industry-insights.md
 - name: messaging-positioning
   slug: taizen-messaging-positioning
+  url: https://artifacts.apis.io/taizen/skills/taizen-messaging-positioning.md
 - name: newsletter-writer
   slug: taizen-newsletter-writer
+  url: https://artifacts.apis.io/taizen/skills/taizen-newsletter-writer.md
 - name: objections-prep
   slug: taizen-objections-prep
+  url: https://artifacts.apis.io/taizen/skills/taizen-objections-prep.md
 - name: outreach-templates
   slug: taizen-outreach-templates
+  url: https://artifacts.apis.io/taizen/skills/taizen-outreach-templates.md
 - name: pricing-packaging
   slug: taizen-pricing-packaging
+  url: https://artifacts.apis.io/taizen/skills/taizen-pricing-packaging.md
 - name: product-context
   slug: taizen-product-context
+  url: https://artifacts.apis.io/taizen/skills/taizen-product-context.md
 slug: taizen
 tags:
 - Company

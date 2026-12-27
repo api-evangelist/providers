@@ -243,6 +243,7 @@ skill_count: 1
 skills:
 - name: request-colorado-roofing-quotes
   slug: coloradoroofreplacementcost-com-request-colorado-roofing-quotes
+  url: https://artifacts.apis.io/coloradoroofreplacementcost-com/skills/coloradoroofreplacementcost-com-request-colorado-roofing-quotes.md
 slug: coloradoroofreplacementcost-com
 tags:
 - Company

@@ -35,7 +35,7 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
-    mcp_registry_listing: hosted
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
     model_metadata: na
@@ -45,16 +45,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.3
-  scored_at: '2026-12-20'
+  score: 53.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -142,7 +144,7 @@ apis:
     question: How do I remove all the package dependencies Compass recorded from one lock file?
   phrasing_ops: 2
   slug: atlassian-compass-package-dependencies-api
-artifact_total: 46
+artifact_total: 45
 asyncapis:
 - description: ''
   name: Atlassian Compass Webhooks
@@ -182,11 +184,6 @@ common:
   title: ''
   type: CLI
   url: cli/atlassian-compass-cli.yml
-- group: agent
-  href: https://artifacts.apis.io/atlassian-compass/mcp/atlassian-compass-mcp.yml
-  title: ''
-  type: MCPServer
-  url: mcp/atlassian-compass-mcp.yml
 - group: build
   href: https://artifacts.apis.io/atlassian-compass/mcp/atlassian-compass-tool-crosswalk.yml
   title: ''
@@ -470,10 +467,6 @@ integrations:
 - description: Manage Compass resources via the Atlassian Operations Terraform provider for infrastructure-as-code workflows.
   name: Terraform
 layout: provider
-mcp_servers:
-- description: The official Atlassian Model Context Protocol server. It is a cloud-hosted bridge between an Atlassian Cloud site and an MCP client, and Atlassian's own README lists Compass among the supported produc
-  name: Atlassian Rovo MCP Server
-  slug: atlassian-rovo-mcp-server
 modified: '2026-09-06'
 name: Atlassian Compass
 nav: Providers
@@ -484,7 +477,7 @@ overview: 'Atlassian Compass publishes 2 API contracts, indexed on the [APIs.io]
   The Atlassian Compass catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Atlassian Compass'' developer surface includes CLI, changelog, API reference, authentication, developer portal, documentation, getting-started guide, and 52 more developer resources.'
+  Atlassian Compass'' developer surface includes CLI, changelog, API reference, authentication, developer portal, documentation, getting-started guide, and 51 more developer resources.'
 plans:
 - name: Atlassian Compass Plans Pricing
   plan_count: 3
@@ -536,13 +529,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 77.28
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 43
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
@@ -555,7 +548,7 @@ score:
     countries:
     - australia
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 77.2
+  previous_composite: 77.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -572,8 +565,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -600,10 +593,13 @@ skill_count: 3
 skills:
 - name: atlassian-compass-attach-api-spec
   slug: atlassian-compass-attach-api-spec
+  url: https://artifacts.apis.io/atlassian-compass/skills/atlassian-compass-attach-api-spec.md
 - name: atlassian-compass-push-metric-value
   slug: atlassian-compass-push-metric-value
+  url: https://artifacts.apis.io/atlassian-compass/skills/atlassian-compass-push-metric-value.md
 - name: atlassian-compass-send-deployment-event
   slug: atlassian-compass-send-deployment-event
+  url: https://artifacts.apis.io/atlassian-compass/skills/atlassian-compass-send-deployment-event.md
 slug: atlassian-compass
 solutions:
 - description: Provide engineering teams with a centralized platform to understand, manage, and improve the health of their software systems.

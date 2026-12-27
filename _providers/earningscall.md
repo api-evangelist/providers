@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -52,43 +54,81 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 7
 apis:
 - baseURL: https://api.earningscall.dev
   baseurl_source: declared
   description: The Audio API from EarningsCall — 1 operation(s) for audio.
   name: EarningsCall Audio API
+  phrasing_intents:
+  - id: get_audio
+    intent: Stream the original earnings call audio
+    question: Can I stream the original MP3 of an earnings call?
+  phrasing_ops: 1
   slug: earningscall-audio-api
 - baseURL: https://api.earningscall.dev
   baseurl_source: declared
   description: The Calendar API from EarningsCall — 1 operation(s) for calendar.
   name: EarningsCall Calendar API
+  phrasing_intents:
+  - id: get_calendar
+    intent: List scheduled earnings calls
+    question: Which earnings calls are scheduled for a given date?
+  phrasing_ops: 1
   slug: earningscall-calendar-api
 - baseURL: https://api.earningscall.dev
   baseurl_source: declared
   description: The Events API from EarningsCall — 2 operation(s) for events.
   name: EarningsCall Events API
+  phrasing_intents:
+  - id: get_events
+    intent: List earnings call events (legacy)
+    question: Which companies have earnings calls scheduled for today?
+  - id: get_v4_events
+    intent: List earnings call events (v4)
+    question: What does the v4 earnings call events endpoint return?
+  phrasing_ops: 2
   slug: earningscall-events-api
 - baseURL: https://api.earningscall.dev
   baseurl_source: declared
   description: The Live API from EarningsCall — 1 operation(s) for live.
   name: EarningsCall Live API
+  phrasing_intents:
+  - id: get_live
+    intent: Check the live earnings call stream
+    question: Is there a live earnings call happening right now?
+  phrasing_ops: 1
   slug: earningscall-live-api
 - baseURL: https://api.earningscall.dev
   baseurl_source: declared
   description: The Slides API from EarningsCall — 1 operation(s) for slides.
   name: EarningsCall Slides API
+  phrasing_intents:
+  - id: get_slides
+    intent: Get earnings call slides for a stock
+    question: Where can I get the slide deck from a company's earnings call?
+  phrasing_ops: 1
   slug: earningscall-slides-api
 - baseURL: https://api.earningscall.dev
   baseurl_source: declared
   description: The Symbols API from EarningsCall — 1 operation(s) for symbols.
   name: EarningsCall Symbols API
+  phrasing_intents:
+  - id: get_symbols
+    intent: Look up company symbols
+    question: What is the ticker symbol for a company?
+  phrasing_ops: 1
   slug: earningscall-symbols-api
 - baseURL: https://api.earningscall.dev
   baseurl_source: declared
   description: The Transcript API from EarningsCall — 1 operation(s) for transcript.
   name: EarningsCall Transcript API
+  phrasing_intents:
+  - id: get_transcript
+    intent: Get a transcript with word timings
+    question: Can I get the raw text of a call with word-by-word timings?
+  phrasing_ops: 1
   slug: earningscall-transcript-api
 artifact_total: 18
 asyncapis:
@@ -334,13 +374,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 47.1
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 66.2
     catalog_earned_first_party: 12.0
     catalog_gap: 48.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
@@ -348,7 +388,7 @@ score:
     developer_ergonomics: 58.1
     discoverability: 69.6
     operational_transparency: 11.9
-  previous_composite: 46.9
+  previous_composite: 47.1
   provenance:
     conformance: derived
     contracts:
@@ -363,8 +403,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

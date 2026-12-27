@@ -44,16 +44,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 86.4
-  scored_at: '2026-12-20'
+  score: 86.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 4
@@ -61,7 +63,7 @@ agentic_access:
   operation_count: 16
   slug: smklog-com-agentic-access
   summary_line: 16 operations · 6 acting · 4 human-in-the-loop
-api_count: 3
+api_count: 4
 apis:
 - baseURL: https://quote-api.smklog.com
   baseurl_source: declared
@@ -98,6 +100,7 @@ apis:
   slug: smklog-com-holiday-shipping-api
 - baseURL: https://quote-api.smklog.com
   baseurl_source: declared
+  conformant_ops: 3
   description: 'Agentic checkout for shipping labels: an agent prepares a hosted payment session and hands the human a payment link; the human pays on smklog.com through Stripe Checkout. Create, create-or-update by y'
   name: SMKlog Payments API
   phrasing_intents:
@@ -131,6 +134,7 @@ apis:
   slug: smklog-com-price-index-api
 - baseURL: https://quote-api.smklog.com
   baseurl_source: declared
+  conformant_ops: 1
   description: 'Refund status for label payments, the after-sale question a customer asks: whether the payment behind a session was refunded, why and how much. Unused USPS labels are refunded automatically, and a pai'
   name: SMKlog Refunds API
   phrasing_intents:
@@ -180,7 +184,7 @@ apis:
     question: How do I know when a payment session reaches paid or delivered?
   phrasing_ops: 1
   slug: smklog-com-webhooks-api
-artifact_total: 45
+artifact_total: 47
 asyncapis:
 - description: 'What SMKlog sends to an agent''s endpoint after a payment session is created with a callback_url (createPaymentSession, upsertPaymentSession or updatePaymentSession on https://quote-api.smklog.com): on'
   name: SMKlog payment-session webhooks
@@ -190,6 +194,20 @@ collections:
   name: SMKlog Quote API 1.6.0
   slug: postman-smklog-com-quote-api
 common:
+- group: auth
+  title: Operation Certification (live-call conformance, 9 operations, 2026-12-23)
+  type: Certification
+  url: https://artifacts.apis.io/smklog-com/certification/status.yml
+- group: design
+  href: https://artifacts.apis.io/smklog-com/json-ld/smklog-com-agent-onboarding-howto.jsonld
+  title: 'HowTo: get live parcel rates and prepare a label checkout with SMKlog as an AI agent (no human step)'
+  type: JSONLD
+  url: json-ld/smklog-com-agent-onboarding-howto.jsonld
+- group: design
+  href: https://artifacts.apis.io/smklog-com/json-ld/smklog-com-agent-onboarding-faq.jsonld
+  title: 'FAQ: agent onboarding with SMKlog'
+  type: JSONLD
+  url: json-ld/smklog-com-agent-onboarding-faq.jsonld
 - group: design
   href: https://artifacts.apis.io/smklog-com/rules/smklog-com-rules.yml
   title: ''
@@ -771,6 +789,14 @@ json_schemas:
   property_count: 5
   slug: smklog-com-webhook-event
 jsonld:
+- class_count: 0
+  name: Smklog Com Agent Onboarding Faq Context
+  property_count: 0
+  slug: smklog-com-agent-onboarding-faq
+- class_count: 0
+  name: Smklog Com Agent Onboarding Howto Context
+  property_count: 0
+  slug: smklog-com-agent-onboarding-howto
 - class_count: 9
   name: Smklog Com Context
   property_count: 65
@@ -784,13 +810,13 @@ modified: '2026-12-07'
 name: SMKlog
 nav: Providers
 network: true
-overview: 'SMKlog publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Operations API, Dimensional Weight API, Holiday Shipping API, and 7 more. Tagged areas include Company, Shipping, Logistics, Parcel Shipping, and Shipping Rates.
+overview: 'SMKlog publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Operations API, Dimensional Weight API, Holiday Shipping API, and 7 more. Tagged areas include Company, Shipping, Logistics, Parcel Shipping, and Shipping Rates.
 
 
-  The SMKlog catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
+  The SMKlog catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  SMKlog''s developer surface includes authentication, pricing, signup flow, documentation, API reference, getting-started guide, support, and 113 more developer resources.'
+  SMKlog''s developer surface includes authentication, pricing, signup flow, documentation, API reference, getting-started guide, support, and 116 more developer resources.'
 plans:
 - name: SMKlog Plans Pricing
   plan_count: 5
@@ -885,8 +911,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 90.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -913,8 +939,10 @@ skill_count: 2
 skills:
 - name: create-checkout-link
   slug: smklog-com-create-checkout-link
+  url: https://artifacts.apis.io/smklog-com/skills/smklog-com-create-checkout-link.md
 - name: get-parcel-quote
   slug: smklog-com-get-parcel-quote
+  url: https://artifacts.apis.io/smklog-com/skills/smklog-com-get-parcel-quote.md
 slug: smklog-com
 tags:
 - Company

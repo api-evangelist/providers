@@ -21,13 +21,13 @@ agent_readiness:
     agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: quarter
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-12-20'
+  score: 38.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 1
@@ -134,7 +136,7 @@ apis:
   description: The Wallets API from Algorand — 1 operation(s) for wallets.
   name: Algorand Wallets API
   slug: algorand-wallets-api
-artifact_total: 85
+artifact_total: 130
 collections:
 - collection_type: postman
   name: Algod REST API. common API
@@ -245,6 +247,89 @@ collections:
   name: Algod REST API. common Wallets API
   slug: open-algorand-wallets-api
 common:
+- group: design
+  href: https://artifacts.apis.io/algorand/rules/algorand-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/algorand-rules.yml
+- group: design
+  href: https://artifacts.apis.io/algorand/rules/algorand-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/algorand-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/algorand/json-ld/algorand-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/algorand-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/algorand/vocabulary/algorand-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/algorand-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/algorand/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/algorand/data-model/algorand-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/algorand-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/algorand/errors/algorand-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/algorand-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/algorand/conformance/algorand-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/algorand-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/algorand/llms/algorand-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/algorand-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/algorand/well-known/algorand-nodely-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/algorand-nodely-security.txt
+- group: agent
+  href: https://artifacts.apis.io/algorand/well-known/algorand-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/algorand-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/algorand/hosts/algorand-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/algorand-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/algorand/integrations/algorand-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/algorand-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/algorand/vendors/algorand-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/algorand-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/algorand/packages/algorand-packages.yml
+  title: ''
+  type: Packages
+  url: packages/algorand-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://algorand.co/news
+- group: other
+  title: ''
+  type: Leadership
+  url: https://algorand.co/team
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -325,10 +410,6 @@ common:
   type: PrivacyPolicy
   url: https://algorand.co/privacy-policy
 - group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://algorand.co/terms
-- group: commercial
   href: https://artifacts.apis.io/algorand/plans/algorand-plans.yml
   title: ''
   type: Plans
@@ -407,15 +488,132 @@ integrations:
 - description: DeFi analytics platform querying Algorand pools and assets via Indexer
   name: Vestige
 json_schemas:
+- name: Account
+  property_count: 30
+  slug: algorand-account
 - name: Algod REST API.
   property_count: 0
   slug: algorand-algod
+- name: ApplicationLocalState
+  property_count: 6
+  slug: algorand-application-local-state
+- name: ApplicationParams
+  property_count: 9
+  slug: algorand-application-params
+- name: Application
+  property_count: 5
+  slug: algorand-application
+- name: AssetHolding
+  property_count: 6
+  slug: algorand-asset-holding
+- name: AssetParams
+  property_count: 15
+  slug: algorand-asset-params
+- name: Asset
+  property_count: 5
+  slug: algorand-asset
+- name: Block
+  property_count: 21
+  slug: algorand-block
+- name: BoxDescriptor
+  property_count: 1
+  slug: algorand-box-descriptor
+- name: CreateWalletRequest
+  property_count: 4
+  slug: algorand-create-wallet-request
+- name: algod mutex and blocking profiling state.
+  property_count: 2
+  slug: algorand-debug-settings-prof
+- name: DeleteKeyRequest
+  property_count: 3
+  slug: algorand-delete-key-request
+- name: DeleteMultisigRequest
+  property_count: 3
+  slug: algorand-delete-multisig-request
+- name: DryrunRequest
+  property_count: 7
+  slug: algorand-dryrun-request
+- name: ExportKeyRequest
+  property_count: 3
+  slug: algorand-export-key-request
+- name: ExportMasterKeyRequest
+  property_count: 2
+  slug: algorand-export-master-key-request
+- name: ExportMultisigRequest
+  property_count: 2
+  slug: algorand-export-multisig-request
+- name: GenerateKeyRequest
+  property_count: 2
+  slug: algorand-generate-key-request
+- name: HealthCheck
+  property_count: 7
+  slug: algorand-health-check
+- name: ImportKeyRequest
+  property_count: 2
+  slug: algorand-import-key-request
+- name: ImportMultisigRequest
+  property_count: 4
+  slug: algorand-import-multisig-request
 - name: Indexer
   property_count: 0
   slug: algorand-indexer
+- name: InitWalletHandleTokenRequest
+  property_count: 2
+  slug: algorand-init-wallet-handle-token-request
 - name: for KMD HTTP API
   property_count: 0
   slug: algorand-kmd
+- name: ListKeysRequest
+  property_count: 1
+  slug: algorand-list-keys-request
+- name: ListMultisigRequest
+  property_count: 1
+  slug: algorand-list-multisig-request
+- name: ListWalletsRequest
+  property_count: 0
+  slug: algorand-list-wallets-request
+- name: MiniAssetHolding
+  property_count: 6
+  slug: algorand-mini-asset-holding
+- name: ParticipationKey
+  property_count: 8
+  slug: algorand-participation-key
+- name: PendingTransactionResponse
+  property_count: 14
+  slug: algorand-pending-transaction-response
+- name: ReleaseWalletHandleTokenRequest
+  property_count: 1
+  slug: algorand-release-wallet-handle-token-request
+- name: RenameWalletRequest
+  property_count: 3
+  slug: algorand-rename-wallet-request
+- name: RenewWalletHandleTokenRequest
+  property_count: 1
+  slug: algorand-renew-wallet-handle-token-request
+- name: SignMultisigRequest
+  property_count: 6
+  slug: algorand-sign-multisig-request
+- name: SignProgramMultisigRequest
+  property_count: 7
+  slug: algorand-sign-program-multisig-request
+- name: SignProgramRequest
+  property_count: 4
+  slug: algorand-sign-program-request
+- name: SignTransactionRequest
+  property_count: 4
+  slug: algorand-sign-transaction-request
+- name: SimulateRequest
+  property_count: 8
+  slug: algorand-simulate-request
+- name: Transaction
+  property_count: 35
+  slug: algorand-transaction
+- name: VersionsRequest
+  property_count: 0
+  slug: algorand-versions-request
+- name: WalletInfoRequest
+  property_count: 1
+  slug: algorand-wallet-info-request
 jsonld:
 - class_count: 4
   name: Algorand Context
@@ -429,10 +627,10 @@ network: true
 overview: 'Algorand publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Common API, Key API, Lookup API, and 12 more. Tagged areas include Blockchain, Cryptocurrency, Proof of Stake, DeFi, and Smart Contracts.
 
 
-  The Algorand catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Algorand catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Algorand''s developer surface includes authentication, developer portal, documentation, getting-started guide, CLI, engineering blog, support, and 19 more developer resources.'
+  Algorand''s developer surface includes authentication, developer portal, documentation, getting-started guide, CLI, engineering blog, support, and 35 more developer resources.'
 plans:
 - name: Algorand Plans
   plan_count: 4
@@ -454,16 +652,28 @@ rules:
     info: 2
     warn: 4
   slug: algorand-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 96
+  extends:
+  - spectral:oas
+  name: Algorand API Rules
+  rule_count: 55
+  severity_counts:
+    error: 38
+    hint: 0
+    info: 5
+    warn: 12
+  slug: algorand-rules
 score:
   band: developing
-  composite: 42.8
+  composite: 49.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.15
+      contribution: 0.99
       facet: regulatory
       mean: 15.1
-      score: 16.1
+      score: 21.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -471,40 +681,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.35
+    base: 48.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.8
+    uncapped: 49.01
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 52.3
+    artifact_dirs: 38
+    catalog_earned: 63.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 62.8
+    catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 1.9
   facets:
     access_clarity: 25.5
-    contract_governance: 9.8
-    contract_quality: 51.6
-    developer_ergonomics: 81.9
-    discoverability: 62.5
-    operational_transparency: 11.9
-  previous_composite: 42.6
+    contract_governance: 22.0
+    contract_quality: 57.4
+    developer_ergonomics: 77.3
+    discoverability: 83.9
+    operational_transparency: 21.4
+  previous_composite: 47.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 35.7
       total: 14
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 21.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -519,6 +732,23 @@ security:
   name: Algorand Domain Security
   slug: algorand-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 5
+skills:
+- name: algorand-get-account-summary
+  slug: algorand-get-account-summary
+  url: https://artifacts.apis.io/algorand/skills/algorand-get-account-summary.md
+- name: algorand-key-management
+  slug: algorand-key-management
+  url: https://artifacts.apis.io/algorand/skills/algorand-key-management.md
+- name: algorand-manage-participation-keys
+  slug: algorand-manage-participation-keys
+  url: https://artifacts.apis.io/algorand/skills/algorand-manage-participation-keys.md
+- name: algorand-multisig-workflow
+  slug: algorand-multisig-workflow
+  url: https://artifacts.apis.io/algorand/skills/algorand-multisig-workflow.md
+- name: algorand-wallet-setup
+  slug: algorand-wallet-setup
+  url: https://artifacts.apis.io/algorand/skills/algorand-wallet-setup.md
 slug: algorand
 tags:
 - Blockchain

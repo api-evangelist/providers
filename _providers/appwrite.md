@@ -40,22 +40,24 @@ agent_readiness:
     mcp_server: documented
     mcp_tool_quality: na
     model_metadata: na
-    onboarding_descriptor: false
+    onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
     usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 63.5
-  scored_at: '2026-12-20'
+  score: 65.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 665
   human_in_the_loop: 1
@@ -63,10 +65,11 @@ agentic_access:
   operation_count: 1022
   slug: appwrite-agentic-access
   summary_line: 1022 operations · 665 acting · 1 human-in-the-loop
-api_count: 2
+api_count: 3
 apis:
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: The Project service allows you to manage all the projects in your Appwrite server. 109 operations across 97 paths in the Appwrite 2.0.0 OpenAPI.
   name: Appwrite Project API
   phrasing_intents:
@@ -98,6 +101,7 @@ apis:
   slug: appwrite-project-api
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: The TablesDB service allows you to create structured tables of columns, query and filter lists of rows. 80 operations across 59 paths in the Appwrite 2.0.0 OpenAPI.
   name: Appwrite TablesDB API
   phrasing_intents:
@@ -160,6 +164,7 @@ apis:
   slug: appwrite-account-api
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: The Databases service allows you to create structured collections of documents, query and filter lists of documents. 70 operations across 51 paths in the Appwrite 2.0.0 OpenAPI.
   name: Appwrite Databases API
   phrasing_intents:
@@ -222,6 +227,7 @@ apis:
   slug: appwrite-domains-api
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Messaging service allows you to send messages to any provider type (SMTP, push notification, SMS, etc.). 46 operations across 39 paths in the Appwrite 2.0.0 OpenAPI.
   name: Appwrite Messaging API
   phrasing_intents:
@@ -284,6 +290,7 @@ apis:
   slug: appwrite-organizations-api
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Users service allows you to manage your project users. 45 operations across 35 paths in the Appwrite 2.0.0 OpenAPI.
   name: Appwrite Users API
   phrasing_intents:
@@ -315,6 +322,7 @@ apis:
   slug: appwrite-users-api
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Managed PostgreSQL hosting with pgvector, Prisma support, backups, replicas and point-in-time recovery. 37 operations across 25 paths in the Appwrite 2.0.0 OpenAPI.
   name: Appwrite PostgreSQL API
   phrasing_intents:
@@ -346,6 +354,7 @@ apis:
   slug: appwrite-postgresql-api
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: DocumentsDB — schemaless document storage with documents that evolve with the application, announced 2026-09-02. 36 operations across 18 paths in the Appwrite 2.0.0 OpenAPI.
   name: Appwrite DocumentsDB API
   phrasing_intents:
@@ -377,6 +386,7 @@ apis:
   slug: appwrite-documentsdb-api
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: VectorsDB — similarity search as a first-class Appwrite database, announced 2026-09-02. 35 operations across 17 paths in the Appwrite 2.0.0 OpenAPI.
   name: Appwrite VectorsDB API
   phrasing_intents:
@@ -408,6 +418,7 @@ apis:
   slug: appwrite-vectorsdb-api
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Managed MySQL databases — bring your own MySQL or run Appwrite-hosted instances, announced 2026-09-02. 34 operations across 23 paths in the Appwrite 2.0.0 OpenAPI.
   name: Appwrite MySQL API
   phrasing_intents:
@@ -439,6 +450,7 @@ apis:
   slug: appwrite-mysql-api
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Managed MongoDB databases, with backup policies, archives and restorations. 31 operations across 21 paths in the Appwrite 2.0.0 OpenAPI.
   name: Appwrite MongoDB API
   phrasing_intents:
@@ -470,6 +482,7 @@ apis:
   slug: appwrite-mongo-api
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
+  conformant_ops: 4
   description: The Functions Service allows you view, create and manage your Cloud Functions. 28 operations across 18 paths in the Appwrite 2.0.0 OpenAPI.
   name: Appwrite Functions API
   phrasing_intents:
@@ -501,6 +514,7 @@ apis:
   slug: appwrite-functions-api
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
+  conformant_ops: 3
   description: The Sites Service allows you view, create and manage your web applications. 27 operations across 18 paths in the Appwrite 2.0.0 OpenAPI.
   name: Appwrite Sites API
   phrasing_intents:
@@ -532,6 +546,7 @@ apis:
   slug: appwrite-sites-api
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Organization service allows you to manage organization-level projects. 23 operations across 9 paths in the Appwrite 2.0.0 OpenAPI.
   name: Appwrite Organization API
   phrasing_intents:
@@ -563,6 +578,7 @@ apis:
   slug: appwrite-organization-api
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Apps service allows you to manage OAuth2 applications, their keys, secrets, scopes, and installations. 22 operations across 14 paths in the Appwrite 2.0.0 OpenAPI.
   name: Appwrite Apps API
   phrasing_intents:
@@ -594,7 +610,7 @@ apis:
   slug: appwrite-apps-api
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
-  conformant_ops: 4
+  conformant_ops: 5
   description: The Console service allows you to interact with console relevant information. 19 operations across 19 paths in the Appwrite 2.0.0 OpenAPI.
   name: Appwrite Console API
   phrasing_intents:
@@ -657,6 +673,7 @@ apis:
   slug: appwrite-manager-api
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Teams service allows you to group users of your project and to enable them to share read and write access to your project resources. 19 operations across 9 paths in the Appwrite 2.0.0 OpenAPI.
   name: Appwrite Teams API
   phrasing_intents:
@@ -719,6 +736,7 @@ apis:
   slug: appwrite-projects-api
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Migrations service allows you to migrate third-party data to your Appwrite project. 16 operations across 14 paths in the Appwrite 2.0.0 OpenAPI.
   name: Appwrite Migrations API
   phrasing_intents:
@@ -750,6 +768,7 @@ apis:
   slug: appwrite-migrations-api
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Storage service allows you to manage your project files. 13 operations across 7 paths in the Appwrite 2.0.0 OpenAPI.
   name: Appwrite Storage API
   phrasing_intents:
@@ -781,6 +800,7 @@ apis:
   slug: appwrite-storage-api
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Appwrite Firewall — traffic control and WAF rules for a project, announced 2026-09-04. 13 operations across 12 paths in the Appwrite 2.0.0 OpenAPI.
   name: Appwrite Firewall (WAF) API
   phrasing_intents:
@@ -843,6 +863,7 @@ apis:
   slug: appwrite-backups-api
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The VCS service allows you to interact with providers like GitHub, GitLab etc. 11 operations across 9 paths in the Appwrite 2.0.0 OpenAPI.
   name: Appwrite VCS API
   phrasing_intents:
@@ -905,6 +926,7 @@ apis:
   slug: appwrite-avatars-api
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Proxy Service allows you to configure actions for your domains beyond DNS configuration. 9 operations across 8 paths in the Appwrite 2.0.0 OpenAPI.
   name: Appwrite Proxy API
   phrasing_intents:
@@ -936,6 +958,7 @@ apis:
   slug: appwrite-proxy-api
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
+  conformant_ops: 8
   description: The Locale service allows you to customize your app based on your users' location. 8 operations across 8 paths in the Appwrite 2.0.0 OpenAPI.
   name: Appwrite Locale API
   phrasing_intents:
@@ -995,6 +1018,7 @@ apis:
   slug: appwrite-affiliates-api
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Presences service allows you to track and manage real-time user presence in your project. 6 operations across 3 paths in the Appwrite 2.0.0 OpenAPI.
   name: Appwrite Presences API
   phrasing_intents:
@@ -1045,6 +1069,7 @@ apis:
   slug: appwrite-regions-api
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Webhooks service allows you to manage your project webhooks. 6 operations across 3 paths in the Appwrite 2.0.0 OpenAPI.
   name: Appwrite Webhooks API
   phrasing_intents:
@@ -1070,6 +1095,7 @@ apis:
   slug: appwrite-webhooks-api
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Advisor service surfaces actionable reports about your project resources, with CTA descriptors for one-click remediation in the console. 5 operations across 4 paths in the Appwrite 2.0.0 OpenAPI.
   name: Appwrite Advisor API
   phrasing_intents:
@@ -1114,6 +1140,7 @@ apis:
   slug: appwrite-tokens-api
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Activities service allows you to list and inspect project activity events. 2 operations across 2 paths in the Appwrite 2.0.0 OpenAPI.
   name: Appwrite Activities API
   phrasing_intents:
@@ -1224,6 +1251,41 @@ apis:
   slug: appwrite-oauth2-api
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
+  conformant_ops: 0
+  description: The Analytics service from Appwrite. 17 operations in the Appwrite 2.8.0 OpenAPI.
+  name: Appwrite Analytics API
+  slug: appwrite-analytics-api
+- baseURL: https://cloud.appwrite.io/v1
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Monitors service watches your project's usage and raises an alert when a monitor's rules hold, announced by email, in the console or to a webhook. 13 operations in the Appwrite 2.8.0 OpenAPI.
+  name: Appwrite Monitors API
+  slug: appwrite-monitors-api
+- baseURL: https://cloud.appwrite.io/v1
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Sandboxes service allows you to create isolated workspaces that run commands and hold files. 16 operations in the Appwrite 2.8.0 OpenAPI.
+  name: Appwrite Sandboxes API
+  slug: appwrite-sandboxes-api
+- baseURL: https://cloud.appwrite.io/v1
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The Videos service allows you to transcode video files into adaptive HLS and DASH streams. 21 operations in the Appwrite 2.8.0 OpenAPI.
+  name: Appwrite Videos API
+  slug: appwrite-videos-api
+- baseURL: https://cloud.appwrite.io/v1
+  baseurl_source: declared
+  conformant_ops: 0
+  description: 'The Alerts service lists the alerts your monitors raised: when each fired, the readings while it fired, and when it resolved. 3 operations in the Appwrite 2.8.0 OpenAPI.'
+  name: Appwrite Alerts API
+  slug: appwrite-alerts-api
+- baseURL: https://cloud.appwrite.io/v1
+  baseurl_source: declared
+  description: The Logs service allows you to read the log lines your functions and sites write to stdout and stderr. 2 operations in the Appwrite 2.8.0 OpenAPI.
+  name: Appwrite Logs API
+  slug: appwrite-logs-api
+- baseURL: https://cloud.appwrite.io/v1
+  baseurl_source: declared
   description: The GraphQL API allows you to query and mutate your Appwrite server using GraphQL.
   name: Appwrite Graph QL API
   phrasing_intents:
@@ -1235,7 +1297,7 @@ apis:
     question: How do I change data through a GraphQL mutation?
   phrasing_ops: 2
   slug: appwrite-graph-ql-api
-artifact_total: 83
+artifact_total: 91
 asyncapis:
 - description: AsyncAPI specification for the Appwrite Realtime WebSocket API. Appwrite Realtime lets clients subscribe to channels and receive callbacks whenever a subscribed resource changes. Subscriptions are sco
   name: Appwrite Realtime API
@@ -1269,6 +1331,30 @@ collections:
   name: Appwrite Account Users API
   slug: open-appwrite-users-api
 common:
+- group: start
+  href: https://artifacts.apis.io/appwrite/well-known/appwrite-api-onboarding.json
+  title: API Onboarding Descriptor (derived from a recorded agent onboarding, 2026-12-26)
+  type: APIOnboarding
+  url: well-known/appwrite-api-onboarding.json
+- group: auth
+  title: Operation Certification (live-call conformance, own project, 2026-12-26)
+  type: Certification
+  url: https://artifacts.apis.io/appwrite/certification/status.yml
+- group: design
+  href: https://artifacts.apis.io/appwrite/json-ld/appwrite-agent-onboarding-howto.jsonld
+  title: 'HowTo: give an AI agent an Appwrite database and write a row'
+  type: JSONLD
+  url: json-ld/appwrite-agent-onboarding-howto.jsonld
+- group: design
+  href: https://artifacts.apis.io/appwrite/json-ld/appwrite-agent-onboarding-faq.jsonld
+  title: 'FAQ: agent onboarding with Appwrite'
+  type: JSONLD
+  url: json-ld/appwrite-agent-onboarding-faq.jsonld
+- group: agent
+  href: https://artifacts.apis.io/appwrite/skills/appwrite-agent-database-onboarding.md
+  title: 'Skill: give an agent an Appwrite database'
+  type: AgentSkill
+  url: skills/appwrite-agent-database-onboarding.md
 - group: other
   href: https://artifacts.apis.io/appwrite/capabilities/appwrite-capability-edges.yml
   title: Appwrite Business Capability Map
@@ -1608,6 +1694,14 @@ json_structures:
   property_count: 0
   slug: user-structure
 jsonld:
+- class_count: 0
+  name: Appwrite Agent Onboarding Faq Context
+  property_count: 0
+  slug: appwrite-agent-onboarding-faq
+- class_count: 0
+  name: Appwrite Agent Onboarding Howto Context
+  property_count: 0
+  slug: appwrite-agent-onboarding-howto
 - class_count: 10
   name: Appwrite Context
   property_count: 0
@@ -1621,13 +1715,13 @@ modified: '2026-09-12'
 name: Appwrite
 nav: Providers
 network: true
-overview: 'Appwrite publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 44 APIs, including Project API, TablesDB API, Account API, and 41 more. Tagged areas include Application, Backend, Mobile, Open Source, and Database.
+overview: 'Appwrite publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including Project API, TablesDB API, Account API, and 47 more. Tagged areas include Application, Backend, Mobile, Open Source, and Database.
 
 
-  The Appwrite catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Appwrite catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 3 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Appwrite''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 62 more developer resources.'
+  Appwrite''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 67 more developer resources.'
 plans:
 - name: Appwrite Plans Pricing
   plan_count: 14
@@ -1683,7 +1777,7 @@ scopes:
   summary_line: 144 scopes · authorization_code/device_code
 score:
   band: exemplar
-  composite: 84.9
+  composite: 85.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1693,7 +1787,7 @@ score:
       score: 44.8
       weight: 0.15
     - against: base
-      contribution: 2.46
+      contribution: 2.41
       facet: open_source
       score: 100.0
       weight: 0.1
@@ -1703,28 +1797,28 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 75.37
+    base: 75.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 84.91
+    uncapped: 85.41
   coverage:
     artifact_dirs: 52
-    catalog_earned: 74.4
+    catalog_earned: 77.4
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.6
+    catalog_gap: 37.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.5
   facets:
     access_clarity: 91.5
     contract_governance: 45.5
-    contract_quality: 72.0
+    contract_quality: 72.2
     developer_ergonomics: 87.2
-    discoverability: 75.0
+    discoverability: 80.0
     operational_transparency: 66.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 85.0
+  previous_composite: 84.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1732,7 +1826,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 44
+      total: 50
     mcp: first-party
     skills: first-party
   regulatory:
@@ -1749,8 +1843,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 44.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

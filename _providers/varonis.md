@@ -16,18 +16,19 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
@@ -42,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-12-20'
+  score: 44.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -134,7 +137,7 @@ arazzos:
 - description: Find a user's high-severity alerts, pull the top alert's events, and annotate it.
   name: Varonis User High-Severity Investigation
   slug: varonis-user-high-severity-investigation-workflow
-artifact_total: 89
+artifact_total: 91
 collections:
 - collection_type: postman
   name: Varonis DatAlert API
@@ -153,6 +156,93 @@ collections:
   slug: open-varonis-threat-models-api
 common:
 - group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.varonis.com/terms-of-use
+- group: design
+  href: https://artifacts.apis.io/varonis/rules/varonis-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/varonis-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/varonis/rules/varonis-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/varonis-rules.yml
+- group: design
+  href: https://artifacts.apis.io/varonis/rules/varonis-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/varonis-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/varonis/json-ld/varonis-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/varonis-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/varonis/vocabulary/varonis-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/varonis-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/varonis/data-model/varonis-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/varonis-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/varonis/changelog/varonis-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/varonis-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.varonis.com/
+- group: design
+  href: https://artifacts.apis.io/varonis/errors/varonis-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/varonis-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/varonis/conformance/varonis-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/varonis-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/varonis/overlays/varonis-alerts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/varonis-alerts-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/varonis/llms/varonis-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/varonis-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/varonis/well-known/varonis-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/varonis-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/varonis/hosts/varonis-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/varonis-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/varonis/integrations/varonis-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/varonis-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/varonis/vendors/varonis-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/varonis-vendors.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://help.varonis.com/
+- group: commercial
   href: https://artifacts.apis.io/varonis/plans/varonis-plans-pricing.yml
   title: ''
   type: Plans
@@ -170,7 +260,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/varonis/capabilities/varonis-capability-edges.yml
   title: Varonis Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/varonis-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/varonis/agentic-access/varonis-agentic-access.yml
@@ -245,10 +335,6 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/varonis
-- group: start
-  title: ''
-  type: Portal
-  url: https://www.varonis.com/developers
 - group: company
   title: ''
   type: Website
@@ -265,10 +351,6 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.varonis.com/trust/privacy
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.varonis.com/terms
 - group: operate
   title: ''
   type: StatusPage
@@ -305,10 +387,6 @@ common:
   title: ''
   type: Training
   url: https://www.varonis.com/product-training
-- group: build
-  title: ''
-  type: ContentLibrary
-  url: https://www.varonis.com/resources
 - group: build
   title: ''
   type: GitHubOrganization
@@ -500,6 +578,10 @@ json_structures:
   slug: varonis-datalert-update-alert-status-request-structure
 jsonld:
 - class_count: 13
+  name: Varonis Context
+  property_count: 45
+  slug: varonis-context
+- class_count: 13
   name: Varonis Datalert Context
   property_count: 43
   slug: varonis-datalert-context
@@ -511,10 +593,10 @@ network: true
 overview: 'Varonis publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Alerts API, Events API, Threat Models API, and 3 more. Tagged areas include Cloud Security, Compliance, Data Analytics, Data Governance, and Data Security.
 
 
-  The Varonis catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Varonis catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Varonis'' developer surface includes authentication, developer portal, support, engineering blog, changelog, signup flow, training material, and 35 more developer resources.'
+  Varonis'' developer surface includes changelog, documentation, authentication, support, engineering blog, signup flow, training material, and 50 more developer resources.'
 plans:
 - name: Varonis Plans Pricing
   plan_count: 1
@@ -537,6 +619,18 @@ rules:
     warn: 3
   slug: varonis-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Varonis API Rules
+  rule_count: 62
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 1
+  slug: varonis-rules
+- authorship: generated
   effective_rule_count: 78
   extends:
   - spectral:oas
@@ -550,7 +644,7 @@ rules:
   slug: varonis-spectral-rules
 score:
   band: developing
-  composite: 50.7
+  composite: 50.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -565,40 +659,42 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.51
+    base: 48.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.65
+    uncapped: 50.62
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 40
     catalog_earned: 63.2
     catalog_earned_first_party: 0.0
     catalog_gap: 51.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: -0.1
   facets:
-    access_clarity: 38.3
-    contract_governance: 17.4
+    access_clarity: 44.7
+    contract_governance: 22.0
     contract_quality: 73.1
-    developer_ergonomics: 39.5
+    developer_ergonomics: 30.2
     discoverability: 73.2
     operational_transparency: 40.5
-  previous_composite: 50.2
+  previous_composite: 50.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -620,7 +716,7 @@ security:
 - kind: trust-center
   name: Varonis Trust Center
   slug: varonis-trust-center
-  summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, GDPR, CSA STAR
+  summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, GDPR
 slug: varonis
 tags:
 - Cloud Security

@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 45.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 105
   human_in_the_loop: 3
@@ -1750,7 +1752,7 @@ score:
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.5
+  delta: 0.0
   facets:
     access_clarity: 23.4
     contract_governance: 45.5
@@ -1758,7 +1760,7 @@ score:
     developer_ergonomics: 52.9
     discoverability: 87.5
     operational_transparency: 42.9
-  previous_composite: 51.2
+  previous_composite: 56.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1775,9 +1777,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -1795,12 +1797,16 @@ skill_count: 4
 skills:
 - name: samsara-create-and-list-carrier-proposed-assignments
   slug: samsara-create-and-list-carrier-proposed-assignments
+  url: https://artifacts.apis.io/samsara/skills/samsara-create-and-list-carrier-proposed-assignments.md
 - name: samsara-create-and-retrieve-contact
   slug: samsara-create-and-retrieve-contact
+  url: https://artifacts.apis.io/samsara/skills/samsara-create-and-retrieve-contact.md
 - name: samsara-create-retrieve-user
   slug: samsara-create-retrieve-user
+  url: https://artifacts.apis.io/samsara/skills/samsara-create-retrieve-user.md
 - name: samsara-routes-crud
   slug: samsara-routes-crud
+  url: https://artifacts.apis.io/samsara/skills/samsara-routes-crud.md
 slug: samsara
 tags:
 - Asset Tracking

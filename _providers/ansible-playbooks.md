@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -80,61 +82,184 @@ apis:
   baseurl_source: declared
   description: OAuth2 token management.
   name: Ansible Playbooks Auth API
+  phrasing_intents:
+  - id: listTokens
+    intent: List my personal access tokens
+    question: Which OAuth2 personal access tokens have I created?
+  - id: createToken
+    intent: Create a personal access token
+    question: How do I generate a personal access token for the Automation Controller API?
+  phrasing_ops: 2
   slug: ansible-playbooks-auth-api
 - baseURL: https://your-aap-instance/api/v2/
   baseurl_source: declared
   description: The Credentials API from Ansible Playbooks — 1 operation(s) for credentials.
   name: Ansible Playbooks Credentials API
+  phrasing_intents:
+  - id: listCredentials
+    intent: List credentials
+    question: Which credentials are configured in Ansible Automation Controller?
+  - id: createCredential
+    intent: Create a credential
+    question: How do I add a new credential type like AWS or GitHub?
+  phrasing_ops: 2
   slug: ansible-playbooks-credentials-api
 - baseURL: https://your-aap-instance/api/v2/
   baseurl_source: declared
   description: The Hosts API from Ansible Playbooks — 1 operation(s) for hosts.
   name: Ansible Playbooks Hosts API
+  phrasing_intents:
+  - id: listHosts
+    intent: List hosts
+    question: Which hosts are known to Ansible Tower?
+  - id: createHost
+    intent: Add a host to an inventory
+    question: How do I add a new host to an inventory?
+  phrasing_ops: 2
   slug: ansible-playbooks-hosts-api
 - baseURL: https://your-aap-instance/api/v2/
   baseurl_source: declared
   description: The Inventories API from Ansible Playbooks — 2 operation(s) for inventories.
   name: Ansible Playbooks Inventories API
+  phrasing_intents:
+  - id: listInventories
+    intent: List automation inventories
+    question: What host inventories are available in Ansible Automation Controller?
+  - id: createInventory
+    intent: Create an inventory
+    question: How do I create a new inventory for a group of hosts?
+  - id: getInventory
+    intent: Retrieve an inventory
+    question: What variables and hosts does a specific inventory contain?
+  - id: deleteInventory
+    intent: Delete an inventory
+    question: How do I remove an inventory source?
+  phrasing_ops: 4
   slug: ansible-playbooks-inventories-api
 - baseURL: https://your-aap-instance/api/v2/
   baseurl_source: declared
   description: The Job Templates API from Ansible Playbooks — 3 operation(s) for job templates.
   name: Ansible Playbooks Job Templates API
+  phrasing_intents:
+  - id: listJobTemplates
+    intent: List job templates
+    question: Which job templates are available to run in Automation Controller?
+  - id: createJobTemplate
+    intent: Create a playbook job template
+    question: How do I create a job template that runs a playbook on a project?
+  - id: getJobTemplate
+    intent: Retrieve a job template
+    question: What playbook and inventory does a given job template use?
+  - id: launchJobTemplate
+    intent: Launch a job template
+    question: How do I run a playbook job template right now?
+  phrasing_ops: 4
   slug: ansible-playbooks-job-templates-api
 - baseURL: https://your-aap-instance/api/v2/
   baseurl_source: declared
   description: The Jobs API from Ansible Playbooks — 4 operation(s) for jobs.
   name: Ansible Playbooks Jobs API
+  phrasing_intents:
+  - id: listJobs
+    intent: List playbook jobs
+    question: Which playbook runs are currently running or have finished?
+  - id: getJob
+    intent: Get a playbook job
+    question: What is the status and output of one playbook run?
+  - id: cancelJob
+    intent: Cancel a playbook job
+    question: Can I stop a playbook run that is still in progress?
+  - id: getJobStdout
+    intent: Get a playbook job's output
+    question: Where can I read the output of a playbook run?
+  phrasing_ops: 4
   slug: ansible-playbooks-jobs-api
 - baseURL: https://your-aap-instance/api/v2/
   baseurl_source: declared
   description: The Organizations API from Ansible Playbooks — 2 operation(s) for organizations.
   name: Ansible Playbooks Organizations API
+  phrasing_intents:
+  - id: listOrganizations
+    intent: List organizations
+    question: Which organizations exist in my Automation Controller?
+  - id: createOrganization
+    intent: Create an organization
+    question: How do I create a new organization for my teams?
+  - id: getOrganization
+    intent: Get an organization
+    question: What are the details of a specific organization?
+  - id: patchOrganization
+    intent: Rename or resize an organization
+    question: Can I rename an existing organization?
+  - id: deleteOrganization
+    intent: Delete an organization
+    question: How do I delete an organization I no longer need?
+  phrasing_ops: 5
   slug: ansible-playbooks-organizations-api
 - baseURL: https://your-aap-instance/api/v2/
   baseurl_source: declared
   description: The Projects API from Ansible Playbooks — 3 operation(s) for projects.
   name: Ansible Playbooks Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List SCM projects
+    question: Which SCM projects are configured in Automation Controller?
+  - id: createProject
+    intent: Create an SCM project
+    question: How do I add a new project that pulls playbooks from Git?
+  - id: getProject
+    intent: Retrieve an SCM project
+    question: What SCM type and branch does a given project use?
+  - id: updateProject
+    intent: Update an SCM project
+    question: How do I refresh a project's SCM content on demand?
+  phrasing_ops: 4
   slug: ansible-playbooks-projects-api
 - baseURL: https://your-aap-instance/api/v2/
   baseurl_source: declared
   description: The Schedules API from Ansible Playbooks — 1 operation(s) for schedules.
   name: Ansible Playbooks Schedules API
+  phrasing_intents:
+  - id: listSchedules
+    intent: List playbook schedules
+    question: Which scheduled runs exist for my playbooks?
+  phrasing_ops: 1
   slug: ansible-playbooks-schedules-api
 - baseURL: https://your-aap-instance/api/v2/
   baseurl_source: declared
   description: The Users API from Ansible Playbooks — 1 operation(s) for users.
   name: Ansible Playbooks Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users in Automation Controller
+    question: Who are the users in my Automation Controller instance?
+  - id: createUser
+    intent: Create a user
+    question: How do I add a new user to Automation Controller?
+  phrasing_ops: 2
   slug: ansible-playbooks-users-api
 - baseURL: https://your-aap-instance/api/v2/
   baseurl_source: declared
   description: The Workflow Job Templates API from Ansible Playbooks — 2 operation(s) for workflow job templates.
   name: Ansible Playbooks Workflow Job Templates API
+  phrasing_intents:
+  - id: listWorkflowJobTemplates
+    intent: List workflow job templates
+    question: Which workflow job templates are available to run?
+  - id: launchWorkflowJobTemplate
+    intent: Launch a workflow job template
+    question: How do I run a workflow job template?
+  phrasing_ops: 2
   slug: ansible-playbooks-workflow-job-templates-api
 - baseURL: https://your-aap-instance/api/v2/
   baseurl_source: declared
   description: The Workflow Jobs API from Ansible Playbooks — 1 operation(s) for workflow jobs.
   name: Ansible Playbooks Workflow Jobs API
+  phrasing_intents:
+  - id: listWorkflowJobs
+    intent: List workflow jobs
+    question: Which workflow jobs have run in my automation controller?
+  phrasing_ops: 1
   slug: ansible-playbooks-workflow-jobs-api
 artifact_total: 61
 collections:
@@ -412,7 +537,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 47.97
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 59.3
     catalog_earned_first_party: 8.0
     catalog_gap: 55.8
@@ -440,8 +565,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

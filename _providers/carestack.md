@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: RESTful API surface for CareStack dental practice management, covering patient resources (patient information, health conditions, payment summaries, communications, treatment codes, documents) and pra
@@ -236,18 +238,18 @@ rules:
   slug: carestack-rules
 score:
   band: developing
-  composite: 40.2
+  composite: 40.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.46
+      contribution: 0.54
       facet: regulatory
       mean: 12.1
-      score: 15.2
+      score: 15.7
       weight: 0.15
     base: 39.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.22
+    uncapped: 40.29
   coverage:
     artifact_dirs: 25
     catalog_earned: 45.8
@@ -255,7 +257,7 @@ score:
     catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.1
   facets:
     access_clarity: 85.1
     contract_governance: 35.6
@@ -263,7 +265,7 @@ score:
     developer_ergonomics: 25.0
     discoverability: 66.1
     operational_transparency: 7.1
-  previous_composite: 41.4
+  previous_composite: 40.2
   provenance:
     conformance: first-party
     contracts:
@@ -284,9 +286,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 15.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 15.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -306,6 +308,7 @@ skill_count: 1
 skills:
 - name: carestack-create-and-cancel-appointment
   slug: carestack-create-and-cancel-appointment
+  url: https://artifacts.apis.io/carestack/skills/carestack-create-and-cancel-appointment.md
 slug: carestack
 tags:
 - Company

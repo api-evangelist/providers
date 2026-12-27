@@ -178,6 +178,7 @@ skill_count: 1
 skills:
 - name: get-enquiry
   slug: forkliftcoursefinder-co-uk-get-enquiry
+  url: https://artifacts.apis.io/forkliftcoursefinder-co-uk/skills/forkliftcoursefinder-co-uk-get-enquiry.md
 slug: forkliftcoursefinder-co-uk
 tags:
 - Forklift

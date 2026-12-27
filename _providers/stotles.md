@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 66.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Hosted, remote Model Context Protocol server exposing Stotles public sector market data to AI chat tools and agents. Streamable-HTTP transport at api.stotles.com/mcp, authenticated with the same x-api
@@ -317,7 +319,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
@@ -334,7 +336,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 58.0
+  previous_composite: 58.2
   provenance:
     conformance: first-party
     contracts:
@@ -354,8 +356,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -379,12 +381,16 @@ skill_count: 4
 skills:
 - name: Analyse a competitor's public sector wins
   slug: stotles-analyse-a-competitor
+  url: https://artifacts.apis.io/stotles/skills/stotles-analyse-a-competitor.md
 - name: Map a framework agreement and the call-offs made under it
   slug: stotles-map-a-framework
+  url: https://artifacts.apis.io/stotles/skills/stotles-map-a-framework.md
 - name: Profile a public sector buyer and its procurement history
   slug: stotles-profile-a-buyer
+  url: https://artifacts.apis.io/stotles/skills/stotles-profile-a-buyer.md
 - name: Track open tenders in your market
   slug: stotles-track-open-tenders
+  url: https://artifacts.apis.io/stotles/skills/stotles-track-open-tenders.md
 slug: stotles
 tags:
 - Company

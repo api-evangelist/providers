@@ -10,12 +10,12 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: verified
     agentic_access: false
-    agentic_commerce: false
+    agentic_commerce: platform
     auth_clarity: false
     cli: na
     consent_identity: false
@@ -37,19 +37,67 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.2
-  scored_at: '2026-12-20'
+  score: 7.6
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 56
 common:
+- group: design
+  href: https://artifacts.apis.io/pafa/json-ld/pafa-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/pafa-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/pafa/vocabulary/pafa-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/pafa-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/pafa/llms/pafa-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/pafa-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/pafa/well-known/pafa-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/pafa-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/pafa/hosts/pafa-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/pafa-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/pafa/vendors/pafa-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/pafa-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: http://www.pafa.org/terms-use
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: http://www.pafa.org/privacy-policy-and-copyright-statement
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.pafa.org/about/news
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.pafa.org/about/leadership/womens-committee
 - group: company
   title: ''
   type: Blog
@@ -79,10 +127,6 @@ common:
   title: ''
   type: Exhibitions
   url: https://www.pafa.org/museum/exhibitions
-- group: build
-  title: Permanent collection focused on American art; includes the Linda Lee Alter Collection of Art by Women
-  type: Collection
-  url: https://www.pafa.org/museum/collection
 - group: other
   title: Hours, admission ($25 adults / $23 seniors / $10 students / $5 youth / free for members and children 12 and under), location
   type: Visit
@@ -295,48 +339,48 @@ overview: 'Pennsylvania Academy of the Fine Arts (PAFA) is profiled on the [APIs
   The Pennsylvania Academy of the Fine Arts (PAFA) catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Pennsylvania Academy of the Fine Arts (PAFA)''s developer surface includes engineering blog, support, YouTube channel, and 20 more developer resources.'
+  Pennsylvania Academy of the Fine Arts (PAFA)''s developer surface includes engineering blog, support, YouTube channel, and 29 more developer resources.'
 random_paper: 8
 score:
-  band: minimal
-  composite: 9.6
+  band: emerging
+  composite: 16.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.72
+      contribution: -0.61
       facet: regulatory
       mean: 18.4
-      score: 6.9
+      score: 14.3
       weight: 0.15
-    base: 11.28
+    base: 17.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.55
+    uncapped: 16.77
   coverage:
-    artifact_dirs: 7
-    catalog_earned: 35.0
+    artifact_dirs: 13
+    catalog_earned: 39.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 80.0
+    catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 7.2
   facets:
-    access_clarity: 0.0
-    contract_governance: 0.0
+    access_clarity: 17.0
+    contract_governance: 13.6
     contract_quality: 12.7
     developer_ergonomics: 13.3
-    discoverability: 48.2
+    discoverability: 58.9
     operational_transparency: 4.8
-  previous_composite: 9.3
+  previous_composite: 9.6
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 6.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 14.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

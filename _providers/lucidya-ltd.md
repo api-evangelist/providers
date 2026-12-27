@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 5
 apis:
 - description: Receive real-time push notifications when specific events or conditions are met across your monitors.
@@ -870,7 +872,7 @@ score:
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
@@ -885,7 +887,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - mena
-  previous_composite: 69.5
+  previous_composite: 69.9
   provenance:
     conformance: first-party
     contracts:
@@ -905,8 +907,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -933,14 +935,19 @@ skill_count: 5
 skills:
 - name: lucidya-analyze-arabic-text
   slug: lucidya-ltd-analyze-arabic-text
+  url: https://artifacts.apis.io/lucidya-ltd/skills/lucidya-ltd-analyze-arabic-text.md
 - name: lucidya-manage-cdp-profiles-and-segments
   slug: lucidya-ltd-manage-cdp-profiles-and-segments
+  url: https://artifacts.apis.io/lucidya-ltd/skills/lucidya-ltd-manage-cdp-profiles-and-segments.md
 - name: lucidya-pull-social-listening-widget-data
   slug: lucidya-ltd-pull-social-listening-widget-data
+  url: https://artifacts.apis.io/lucidya-ltd/skills/lucidya-ltd-pull-social-listening-widget-data.md
 - name: lucidya-run-omniserve-analytics-job
   slug: lucidya-ltd-run-omniserve-analytics-job
+  url: https://artifacts.apis.io/lucidya-ltd/skills/lucidya-ltd-run-omniserve-analytics-job.md
 - name: lucidya-transcribe-audio
   slug: lucidya-ltd-transcribe-audio
+  url: https://artifacts.apis.io/lucidya-ltd/skills/lucidya-ltd-transcribe-audio.md
 slug: lucidya-ltd
 tags:
 - Company

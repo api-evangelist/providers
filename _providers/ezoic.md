@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 54.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -66,41 +68,114 @@ apis:
   baseurl_source: declared
   description: The Access API from ezoic — 1 operation(s) for access.
   name: ezoic Access API
+  phrasing_intents:
+  - id: checkAccess
+    intent: Check a reader's paid access
+    question: Can I check whether a reader has paid access to a subscription product?
+  phrasing_ops: 1
   slug: ezoic-access-api
 - baseURL: https://api-gateway.ezoic.com/subscriptions/v1
   baseurl_source: declared
   description: The Products API from ezoic — 1 operation(s) for products.
   name: ezoic Products API
+  phrasing_intents:
+  - id: listProducts
+    intent: List subscription product handles
+    question: Which subscription products are configured on my domain?
+  phrasing_ops: 1
   slug: ezoic-products-api
 - baseURL: https://api-gateway.ezoic.com/subscriptions/v1
   baseurl_source: declared
   description: The Purchases API from ezoic — 1 operation(s) for purchases.
   name: ezoic Purchases API
+  phrasing_intents:
+  - id: listPurchases
+    intent: List a reader's purchases
+    question: Which subscriptions and one-time purchases has a reader made?
+  phrasing_ops: 1
   slug: ezoic-purchases-api
 - baseURL: https://api-gateway.ezoic.com
   baseurl_source: declared
   description: The CDN REST API clears and purges cached content on the Ezoic CDN — a single URL, a batch of URLs in groups of 100, a comma-separated set of surrogate keys, or a whole domain — plus a ping liveness c
   name: ezoic CDN API
+  phrasing_intents:
+  - id: cdnPing
+    intent: Ping the CDN service
+    question: Is the Ezoic CDN service responding right now?
+  - id: clearCache
+    intent: Clear the cache for one URL
+    question: How do I clear the cached copy of a single page?
+  - id: bulkClearCache
+    intent: Purge the cache for many URLs at once
+    question: Can I clear the cached version of many pages in one CDN purge request?
+  - id: clearBySurrogateKeys
+    intent: Clear the cache by surrogate key
+    question: How do I clear pages cached under a surrogate key?
+  - id: purgeCache
+    intent: Purge the whole cache for a domain
+    question: How do I clear every cached page for a domain?
+  phrasing_ops: 5
   slug: ezoic-cdn-api
 - baseURL: https://api-gateway.ezoic.com
   baseurl_source: contract
   description: Pulling report data and ad-hoc custom data.
   name: ezoic Data API
+  phrasing_intents:
+  - id: getData
+    intent: Pull rows for a saved report
+    question: How do I pull the rows of a saved custom report?
+  - id: getCustomData
+    intent: Pull custom report data without a saved report
+    question: Can I get revenue and pageviews for a date range without saving a custom report?
+  phrasing_ops: 2
   slug: ezoic-data-api
 - baseURL: https://api-gateway.ezoic.com
   baseurl_source: contract
   description: Multifilters and multifilter types used to build segments.
   name: ezoic Filters API
+  phrasing_intents:
+  - id: getMultiFilters
+    intent: List multifilters for building segments
+    question: Which multifilters are available for building segments in Ezoic?
+  - id: getMultiFilterTypes
+    intent: List multifilter types and their options
+    question: Which option keys does each multifilter type support?
+  phrasing_ops: 2
   slug: ezoic-filters-api
 - baseURL: https://api-gateway.ezoic.com
   baseurl_source: contract
   description: Predefined and custom report definitions.
   name: ezoic Reports API
+  phrasing_intents:
+  - id: getReports
+    intent: List predefined report names
+    question: What standard reports come with my Ezoic account?
+  - id: getReport
+    intent: Get a predefined report definition
+    question: What date range does a predefined report carry?
+  - id: getCustomReports
+    intent: List custom reports on the account
+    question: What custom reports have I built on my account?
+  - id: createCustomReport
+    intent: Create a custom report
+    question: Can I save a custom report with its own date range?
+  - id: getColumns
+    intent: List columns available for custom reports
+    question: Which dimensions and metrics can I use to build a custom report?
+  phrasing_ops: 5
   slug: ezoic-reports-api
 - baseURL: https://api-gateway.ezoic.com
   baseurl_source: contract
   description: Segments that split report data into categories.
   name: ezoic Segments API
+  phrasing_intents:
+  - id: getSegments
+    intent: List custom and premade segments
+    question: What custom segments and premade segments are on my account?
+  - id: createSegment
+    intent: Create a custom segment
+    question: How do I create a custom segment from multifilters and filters?
+  phrasing_ops: 2
   slug: ezoic-segments-api
 artifact_total: 25
 collections:
@@ -445,8 +520,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -469,12 +544,16 @@ skill_count: 4
 skills:
 - name: Build a custom Ezoic report with a segment
   slug: ezoic-build-custom-report
+  url: https://artifacts.apis.io/ezoic/skills/ezoic-build-custom-report.md
 - name: Pull an Ezoic analytics report
   slug: ezoic-pull-analytics-report
+  url: https://artifacts.apis.io/ezoic/skills/ezoic-pull-analytics-report.md
 - name: Clear or purge the Ezoic CDN cache
   slug: ezoic-purge-cdn-cache
+  url: https://artifacts.apis.io/ezoic/skills/ezoic-purge-cdn-cache.md
 - name: Verify an Ezoic Subscriptions reader's access
   slug: ezoic-verify-reader-access
+  url: https://artifacts.apis.io/ezoic/skills/ezoic-verify-reader-access.md
 slug: ezoic
 tags:
 - Company

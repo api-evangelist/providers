@@ -211,6 +211,7 @@ skill_count: 1
 skills:
 - name: dataset-search
   slug: bankcodelookup-com-dataset-search-skill
+  url: https://artifacts.apis.io/bankcodelookup-com/skills/bankcodelookup-com-dataset-search-skill.md
 slug: bankcodelookup-com
 tags:
 - Banking

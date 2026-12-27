@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 0
@@ -62,116 +64,405 @@ apis:
   baseurl_source: declared
   description: The Accounts API from Ascend — 2 operation(s) for accounts.
   name: Ascend Accounts API
+  phrasing_intents:
+  - id: getV1Accounts
+    intent: List organization accounts
+    question: Which organization accounts were created or updated recently?
+  - id: postV1Accounts
+    intent: Create an organization account
+    question: How do I create a new organization account?
+  - id: getV1AccountsById
+    intent: Get an organization account
+    question: What are the details of one organization account?
+  - id: patchV1AccountsById
+    intent: Update an organization account
+    question: How do I update an existing organization account?
+  phrasing_ops: 4
   slug: ascend-accounts-api
 - baseURL: https://api.useascend.com
   baseurl_source: declared
   description: Represents a file that is associated with a program.
   name: Ascend Attachments API
+  phrasing_intents:
+  - id: createAttachment
+    intent: Upload a document attachment
+    question: How do I attach a file to an insured's record?
+  - id: deleteAttachment
+    intent: Delete a document attachment
+    question: How do I remove an attachment I uploaded?
+  - id: getAttachment
+    intent: Get a document attachment
+    question: How do I download an attachment I uploaded?
+  phrasing_ops: 3
   slug: ascend-attachments-api
 - baseURL: https://api.useascend.com
   baseurl_source: declared
   description: Represents an insurance quote or endorsement to be billed to the insured.
   name: Ascend Billables API
+  phrasing_intents:
+  - id: createBillable
+    intent: Create a billable
+    question: How do I bill a customer for a quote or endorsement?
+  - id: listBillables
+    intent: List billables
+    question: Which billables belong to a given program?
+  - id: deleteBillable
+    intent: Delete a billable
+    question: Can I delete a billable I no longer need?
+  - id: getBillable
+    intent: Get a billable
+    question: What are the details of a specific billable?
+  - id: updateBillable
+    intent: Update a billable
+    question: How do I change the premium on an existing billable?
+  phrasing_ops: 5
   slug: ascend-billables-api
 - baseURL: https://api.useascend.com
   baseurl_source: declared
   description: Represents the cancelation of an insurance quote
   name: Ascend CancelationReturns API
+  phrasing_intents:
+  - id: createCancelationReturns
+    intent: Issue a cancelation return
+    question: How do I issue a refund of unearned premium when a policy is canceled?
+  - id: getCancelationReturns
+    intent: List cancelation returns
+    question: Which cancelation returns have been issued for a program?
+  - id: getCancelationReturn
+    intent: Get a cancelation return
+    question: What does one cancelation return contain?
+  - id: updateCancelationReturn
+    intent: Update a cancelation return
+    question: Can I add supporting documents to a cancelation return?
+  phrasing_ops: 4
   slug: ascend-cancelationreturns-api
 - baseURL: https://api.useascend.com
   baseurl_source: declared
   description: Represents the carriers Ascend supports for quote creation.
   name: Ascend Carriers API
+  phrasing_intents:
+  - id: listCarriers
+    intent: List carriers
+    question: Which carriers are available for billing and invoicing?
+  phrasing_ops: 1
   slug: ascend-carriers-api
 - baseURL: https://api.useascend.com
   baseurl_source: declared
   description: Represents the contacts that may be associated with an Insured account.
   name: Ascend Contacts API
+  phrasing_intents:
+  - id: getV1Contacts
+    intent: List contacts
+    question: Who are the contacts in my account?
+  - id: postV1Contacts
+    intent: Create a contact
+    question: How do I add a new contact to Ascend?
+  - id: getV1ContactsById
+    intent: Get a contact
+    question: How do I look up one contact by ID?
+  - id: patchV1ContactsById
+    intent: Update a contact
+    question: Can I change a contact's phone number?
+  phrasing_ops: 4
   slug: ascend-contacts-api
 - baseURL: https://api.useascend.com
   baseurl_source: declared
   description: Represents the coverage types Ascend supports for quote creation.
   name: Ascend CoverageTypes API
+  phrasing_intents:
+  - id: listCoverageTypes
+    intent: List coverage types
+    question: What coverage types are available for underwriting?
+  phrasing_ops: 1
   slug: ascend-coveragetypes-api
 - baseURL: https://api.useascend.com
   baseurl_source: declared
   description: Estimated financing terms.
   name: Ascend FinanceEstimate API
+  phrasing_intents:
+  - id: postV1FinanceEstimates
+    intent: Estimate a policy's finance charges
+    question: How much would a customer pay over time for a policy with a given premium?
+  phrasing_ops: 1
   slug: ascend-financeestimate-api
 - baseURL: https://api.useascend.com
   baseurl_source: declared
   description: An single installment on a installment plan
   name: Ascend Installments API
+  phrasing_intents:
+  - id: getV1InstallmentsById
+    intent: Get an installment
+    question: What are the details of one installment?
+  - id: patchV1InstallmentsById
+    intent: Update an installment
+    question: Can I change the due date of an installment?
+  phrasing_ops: 2
   slug: ascend-installments-api
 - baseURL: https://api.useascend.com
   baseurl_source: declared
   description: Represents the person or business entity that is purchasing the collection of insurance quotes.
   name: Ascend Insureds API
+  phrasing_intents:
+  - id: createInsured
+    intent: Create an insured
+    question: How do I add a new insured to Ascend?
+  - id: listInsureds
+    intent: List insureds
+    question: Which insureds are on file in Ascend?
+  - id: getInsured
+    intent: Get an insured
+    question: What details are stored for one insured?
+  - id: updateInsured
+    intent: Update an insured
+    question: How do I change an insured's address or contacts?
+  - id: listInsuredPaymentMethods
+    intent: List an insured's payment methods
+    question: Which payment methods has an insured used?
+  phrasing_ops: 5
   slug: ascend-insureds-api
 - baseURL: https://api.useascend.com
   baseurl_source: declared
   description: Represents records of a transaction between the insured and Ascend.
   name: Ascend Invoices API
+  phrasing_intents:
+  - id: createInvoice
+    intent: Create an invoice
+    question: How do I create an invoice for an insured?
+  - id: listInvoices
+    intent: List invoices
+    question: Which invoices are due between two dates?
+  - id: getInvoice
+    intent: Get an invoice
+    question: How do I view one invoice?
+  - id: updateInvoice
+    intent: Update an invoice
+    question: Can I change the due date on an invoice?
+  - id: voidInvoice
+    intent: Void an invoice
+    question: Can I cancel an invoice before it's paid?
+  - id: chargeInvoice
+    intent: Charge an invoice
+    question: How do I charge an insured's stored card for an invoice?
+  phrasing_ops: 6
   slug: ascend-invoices-api
 - baseURL: https://api.useascend.com
   baseurl_source: declared
   description: Loan details for a financed program
   name: Ascend Loans API
+  phrasing_intents:
+  - id: listLoans
+    intent: List loans
+    question: Which loans are outstanding on a program?
+  - id: getLoan
+    intent: Get a loan
+    question: What are the details of one loan?
+  phrasing_ops: 2
   slug: ascend-loans-api
 - baseURL: https://api.useascend.com
   baseurl_source: declared
   description: The Organization Account Users API from Ascend — 2 operation(s) for organization account users.
   name: Ascend Organization Account Users API
+  phrasing_intents:
+  - id: createOrgAccountUser
+    intent: Add a user to an organization account
+    question: How do I add a new user to my organization account?
+  - id: listOrgAccountUsers
+    intent: List users on an organization account
+    question: Who are the users on my organization account?
+  - id: getOrgAccountUser
+    intent: Get an account user
+    question: What role and phone does a specific account user have?
+  phrasing_ops: 3
   slug: ascend-organization-account-users-api
 - baseURL: https://api.useascend.com
   baseurl_source: declared
   description: The PaymentProposals API from Ascend — 1 operation(s) for paymentproposals.
   name: Ascend PaymentProposals API
+  phrasing_intents:
+  - id: createPaymentProposal
+    intent: Generate a payment proposal document
+    question: Can I generate a payment proposal document for a program?
+  phrasing_ops: 1
   slug: ascend-paymentproposals-api
 - baseURL: https://api.useascend.com
   baseurl_source: declared
   description: Money transfers between accounts triggered after an insured pays a quote.
   name: Ascend Payouts API
+  phrasing_intents:
+  - id: listPayouts
+    intent: List payouts
+    question: Which payouts have been paid out?
+  phrasing_ops: 1
   slug: ascend-payouts-api
 - baseURL: https://api.useascend.com
   baseurl_source: declared
   description: Represents a premium reducing endorsement for an insurance quote.
   name: Ascend PremiumReducingEndorsements (Beta) API
+  phrasing_intents:
+  - id: postV1PremiumReducingEndorsements
+    intent: Issue a premium reduction endorsement
+    question: How do I reduce the premium on a policy with an endorsement?
+  - id: deleteV1PremiumReducingEndorsementsById
+    intent: Delete a premium reducing endorsement
+    question: Can I remove a premium reduction endorsement?
+  - id: getV1PremiumReducingEndorsementsById
+    intent: Get a premium reducing endorsement
+    question: What premium reduction was issued on a policy?
+  - id: patchV1PremiumReducingEndorsementsById
+    intent: Update a premium reducing endorsement
+    question: Can I change the effective date of an existing premium reduction?
+  phrasing_ops: 4
   slug: ascend-premiumreducingendorsements-beta-api
 - baseURL: https://api.useascend.com
   baseurl_source: declared
   description: A collection of insurance quotes pooled to produce 1 checkout link.
   name: Ascend Programs API
+  phrasing_intents:
+  - id: createProgram
+    intent: Create a premium finance program
+    question: How do I set up a premium finance program for an insured?
+  - id: listPrograms
+    intent: List premium finance programs
+    question: Which premium finance programs do I have?
+  - id: deleteProgram
+    intent: Archive a premium finance program
+    question: How do I archive a program I no longer need?
+  - id: getProgram
+    intent: Get a premium finance program
+    question: What are the details of one premium finance program?
+  - id: updateProgram
+    intent: Update a premium finance program
+    question: Can I change the due date on an active program?
+  - id: createProgramLoanPayoff
+    intent: Create a loan payoff invoice
+    question: How do I generate a payoff invoice for a program?
+  - id: getProgramLoanPayoff
+    intent: Get a program's loan payoff invoice
+    question: What is the payoff amount on a program's loan?
+  - id: voidProgramLoanPayoff
+    intent: Void a program's loan payoff invoice
+    question: How do I cancel a payoff invoice I created by mistake?
+  phrasing_ops: 11
   slug: ascend-programs-api
 - baseURL: https://api.useascend.com
   baseurl_source: declared
   description: A collection of refunds to the insured.
   name: Ascend Refunds API
+  phrasing_intents:
+  - id: getV1Refunds
+    intent: List refunds
+    question: Which refunds have been issued for a particular billable?
+  phrasing_ops: 1
   slug: ascend-refunds-api
 - baseURL: https://api.useascend.com
   baseurl_source: declared
   description: A collection of returns on one time payments or installment plans.
   name: Ascend Returns API
+  phrasing_intents:
+  - id: getV1InstallmentPlansByInstallmentPlanIdReturns
+    intent: List returns on an installment plan
+    question: What refunds have been issued against an installment plan?
+  - id: postV1InstallmentPlansByInstallmentPlanIdReturns
+    intent: Refund an amount on an installment plan
+    question: How do I refund money back to a payer on an installment plan?
+  - id: deleteV1InstallmentPlansByInstallmentPlanIdReturnsByReturnId
+    intent: Void an installment plan refund
+    question: Can I cancel a refund that was issued on an installment plan?
+  - id: getV1InstallmentPlansByInstallmentPlanIdReturnsByReturnId
+    intent: Get one installment plan return
+    question: What are the details of a specific refund on an installment plan?
+  - id: patchV1InstallmentPlansByInstallmentPlanIdReturnsByReturnId
+    intent: Update an installment plan refund
+    question: Can I change the amount of a refund already issued on an installment plan?
+  - id: getV1OneTimePaymentsByOneTimePaymentIdReturns
+    intent: Get returns on a one-time payment
+    question: What refunds have been processed against a one-time payment?
+  - id: postV1OneTimePaymentsByOneTimePaymentIdReturns
+    intent: Refund an amount on a one-time payment
+    question: How do I refund money back to a payer on a one-time payment?
+  - id: deleteV1OneTimePaymentsByOneTimePaymentIdReturnsByReturnId
+    intent: Void a one-time payment refund
+    question: Can I cancel a refund that was issued on a one-time payment?
+  phrasing_ops: 10
   slug: ascend-returns-api
 - baseURL: https://api.useascend.com
   baseurl_source: declared
   description: Represent users that manage programs. They can be analysts, producers, support & admins.
   name: Ascend Users API
+  phrasing_intents:
+  - id: createUser
+    intent: Create a user
+    question: How do I add a new user to my account?
+  - id: listUsers
+    intent: List users
+    question: Who are the users in my Ascend account?
+  - id: getUser
+    intent: Get a user
+    question: What are the details of one user?
+  - id: updateUser
+    intent: Update a user
+    question: How do I change an existing user's phone number?
+  phrasing_ops: 4
   slug: ascend-users-api
 - baseURL: https://api.useascend.com
   baseurl_source: declared
   description: The Wholesalers API from Ascend — 1 operation(s) for wholesalers.
   name: Ascend Wholesalers API
+  phrasing_intents:
+  - id: listWholesalers
+    intent: List wholesale distributors
+    question: Which insurance wholesale distributors are in my account?
+  phrasing_ops: 1
   slug: ascend-wholesalers-api
 - baseURL: https://api.useascend.com
   baseurl_source: declared
   description: A payment plan broken down over a seriies of regular installments
   name: Ascend Installment Plans API
+  phrasing_intents:
+  - id: postV1InstallmentPlans
+    intent: Create an installment plan
+    question: How do I set up installment payments for an insured?
+  - id: archiveInstallmentPlan
+    intent: Archive an installment plan
+    question: How do I void an installment plan no one has bought yet?
+  - id: getV1InstallmentPlansById
+    intent: Get an installment plan
+    question: What installments are in a plan?
+  - id: updateInstallmentPlan
+    intent: Update an installment plan
+    question: Can I change the account manager on an installment plan?
+  - id: cancelInstallmentPlan
+    intent: Cancel a purchased installment plan
+    question: How do I cancel an installment plan after it has been purchased?
+  - id: sendInstallmentPlanReminder
+    intent: Send a reminder for an installment plan
+    question: Can I remind the insured about an installment plan?
+  phrasing_ops: 6
   slug: ascend-installment-plans-api
 - baseURL: https://api.useascend.com
   baseurl_source: declared
   description: Represents records of a transaction between an insured and an agency or MGA.
   name: Ascend One-Time Payments API
+  phrasing_intents:
+  - id: createOneTimePayment
+    intent: Issue a one-time payment
+    question: How do I bill an insured for a one-time charge?
+  - id: listOneTimePayments
+    intent: List one-time payments
+    question: Which one-time payments are due between two dates?
+  - id: getOneTimePayment
+    intent: Get a one-time payment
+    question: What are the details of a one-time payment?
+  - id: updateOneTimePayment
+    intent: Update a one-time payment
+    question: Can I change the due date or items on a one-time payment?
+  - id: voidOneTimePayment
+    intent: Void a one-time payment
+    question: How do I cancel a one-time payment before it's paid?
+  - id: sendOneTimePaymentReminder
+    intent: Send a reminder for a one-time payment
+    question: How do I remind an insured about a one-time payment?
+  phrasing_ops: 6
   slug: ascend-one-time-payments-api
 artifact_total: 78
 asyncapis:
@@ -600,8 +891,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -624,10 +915,13 @@ skill_count: 3
 skills:
 - name: bill-and-invoice-an-insured
   slug: ascend-bill-and-invoice-an-insured
+  url: https://artifacts.apis.io/ascend/skills/ascend-bill-and-invoice-an-insured.md
 - name: reconcile-payouts-and-invoices
   slug: ascend-reconcile-payouts
+  url: https://artifacts.apis.io/ascend/skills/ascend-reconcile-payouts.md
 - name: set-up-premium-financing-for-a-program
   slug: ascend-set-up-premium-financing
+  url: https://artifacts.apis.io/ascend/skills/ascend-set-up-premium-financing.md
 slug: ascend
 tags:
 - Company

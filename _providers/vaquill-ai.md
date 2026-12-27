@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 66.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 82
   human_in_the_loop: 0
@@ -1277,7 +1279,7 @@ score:
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
@@ -1292,7 +1294,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 75.8
+  previous_composite: 75.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1309,8 +1311,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 45.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1337,12 +1339,16 @@ skill_count: 4
 skills:
 - name: vaquill-ai-citation-resolution
   slug: vaquill-ai-citation-resolution
+  url: https://artifacts.apis.io/vaquill-ai/skills/vaquill-ai-citation-resolution.md
 - name: vaquill-ai-india-act-lookup
   slug: vaquill-ai-india-act-lookup
+  url: https://artifacts.apis.io/vaquill-ai/skills/vaquill-ai-india-act-lookup.md
 - name: vaquill-ai-law-change-watch
   slug: vaquill-ai-law-change-watch
+  url: https://artifacts.apis.io/vaquill-ai/skills/vaquill-ai-law-change-watch.md
 - name: vaquill-ai-statute-search
   slug: vaquill-ai-statute-search
+  url: https://artifacts.apis.io/vaquill-ai/skills/vaquill-ai-statute-search.md
 slug: vaquill-ai
 tags:
 - Legal

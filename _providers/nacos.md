@@ -18,7 +18,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -28,7 +28,7 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.6
-  scored_at: '2026-12-20'
+  score: 19.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -91,7 +93,7 @@ apis:
   description: Service definition management
   name: Nacos Service Management API
   slug: nacos-service-management-api
-artifact_total: 20
+artifact_total: 26
 collections:
 - collection_type: open
   name: Nacos Open Auth API
@@ -115,6 +117,61 @@ collections:
   name: Nacos Open Auth Service Management API
   slug: open-nacos-service-management-api
 common:
+- group: design
+  href: https://artifacts.apis.io/nacos/rules/nacos-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/nacos-rules.yml
+- group: design
+  href: https://artifacts.apis.io/nacos/json-ld/nacos-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/nacos-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/nacos/vocabulary/nacos-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/nacos-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/nacos/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/nacos/data-model/nacos-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/nacos-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/nacos/errors/nacos-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/nacos-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/nacos/conformance/nacos-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/nacos-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/nacos/hosts/nacos-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/nacos-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/nacos/integrations/nacos-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/nacos-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/nacos/packages/nacos-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/nacos-packages.yml
+- group: build
+  href: https://artifacts.apis.io/nacos/packages/nacos-packages.yml
+  title: ''
+  type: Packages
+  url: packages/nacos-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/nacos/plans/nacos-plans-pricing.yml
   title: ''
@@ -133,7 +190,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/nacos/capabilities/nacos-capability-edges.yml
   title: Nacos Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/nacos-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/nacos/agentic-access/nacos-agentic-access.yml
@@ -183,7 +240,7 @@ common:
   type: Issues
   url: https://github.com/alibaba/nacos/issues
 created: '2026-03-26'
-description: Nacos is an easy-to-use dynamic service discovery, configuration, and service management platform from Alibaba for building cloud-native applications, supporting Dubbo, gRPC, Spring Cloud RESTful, and Kubernetes services.
+description: Nacos is an open‑source platform from Alibaba that provides dynamic service discovery, configuration management, and service management for cloud‑native applications. It supports multiple protocols such as Dubbo, gRPC, Spring Cloud RESTful, and Kubernetes, enabling users to build, deploy, and operate micro‑service architectures with high availability and scalability across private, hybrid, and public cloud environments.
 finops:
 - has_sources: false
   method: generated
@@ -193,6 +250,24 @@ finops:
   slug: nacos-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/nacos.png
+json_schemas:
+- name: ConfigHistoryItem
+  property_count: 12
+  slug: nacos-config-history-item
+- name: Instance
+  property_count: 13
+  slug: nacos-instance
+- name: Namespace
+  property_count: 6
+  slug: nacos-namespace
+- name: ServiceDetail
+  property_count: 6
+  slug: nacos-service-detail
+jsonld:
+- class_count: 4
+  name: Nacos Context
+  property_count: 36
+  slug: nacos-context
 layout: provider
 modified: '2026-05-19'
 name: Nacos
@@ -201,10 +276,10 @@ network: true
 overview: 'Nacos publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Auth API, Configuration API, Namespace API, and 3 more. Tagged areas include Alibaba, Cloud-Native, Configuration Management, DNS, and Java.
 
 
-  The Nacos catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Nacos catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Nacos'' developer surface includes authentication, documentation, getting-started guide, GitHub presence, engineering blog, release notes, and 9 more developer resources.'
+  Nacos'' developer surface includes authentication, documentation, getting-started guide, GitHub presence, engineering blog, release notes, and 20 more developer resources.'
 plans:
 - name: Nacos Plans Pricing
   plan_count: 3
@@ -229,14 +304,14 @@ rules:
   slug: nacos-rules
 score:
   band: thin
-  composite: 29.8
+  composite: 35.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.43
+      contribution: -0.74
       facet: regulatory
       mean: 15.1
-      score: 5.6
+      score: 10.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -244,40 +319,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.93
+    base: 37.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.8
+    uncapped: 35.71
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 42.5
+    artifact_dirs: 30
+    catalog_earned: 57.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 72.5
+    catalog_gap: 57.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.9
   facets:
     access_clarity: 6.4
-    contract_governance: 13.6
-    contract_quality: 51.7
-    developer_ergonomics: 34.9
+    contract_governance: 22.0
+    contract_quality: 61.6
+    developer_ergonomics: 43.6
     discoverability: 57.1
     operational_transparency: 26.2
-  previous_composite: 29.8
+  previous_composite: 31.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 10.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -292,6 +370,11 @@ security:
   name: Nacos Domain Security
   slug: nacos-domain-security
   summary_line: TLSv1.3
+skill_count: 1
+skills:
+- name: nacos-publish-and-retrieve-configuration
+  slug: nacos-publish-and-retrieve-configuration
+  url: https://artifacts.apis.io/nacos/skills/nacos-publish-and-retrieve-configuration.md
 slug: nacos
 tags:
 - Alibaba

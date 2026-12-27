@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -93,7 +95,7 @@ apis:
   description: SMART on FHIR launch and discovery endpoints.
   name: Children's Hospital of Philadelphia SMART API
   slug: childrens-hospital-of-philadelphia-smart-api
-artifact_total: 51
+artifact_total: 52
 collections:
 - collection_type: open
   name: Children's Hospital of Philadelphia FHIR R4 Bulk Data API
@@ -111,6 +113,41 @@ collections:
   name: Children's Hospital of Philadelphia FHIR R4 API
   slug: open-chop-fhir-r4
 common:
+- group: design
+  href: https://artifacts.apis.io/childrens-hospital-of-philadelphia/rules/chop-fhir-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/chop-fhir-rules.yml
+- group: design
+  href: https://artifacts.apis.io/childrens-hospital-of-philadelphia/rules/childrens-hospital-of-philadelphia-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/childrens-hospital-of-philadelphia-rules.yml
+- group: design
+  href: https://artifacts.apis.io/childrens-hospital-of-philadelphia/rules/childrens-hospital-of-philadelphia-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/childrens-hospital-of-philadelphia-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/childrens-hospital-of-philadelphia/conformance/childrens-hospital-of-philadelphia-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/childrens-hospital-of-philadelphia-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/childrens-hospital-of-philadelphia/hosts/childrens-hospital-of-philadelphia-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/childrens-hospital-of-philadelphia-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/childrens-hospital-of-philadelphia/integrations/childrens-hospital-of-philadelphia-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/childrens-hospital-of-philadelphia-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/childrens-hospital-of-philadelphia/vendors/childrens-hospital-of-philadelphia-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/childrens-hospital-of-philadelphia-vendors.yml
 - group: company
   title: ''
   type: Website
@@ -118,7 +155,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/childrens-hospital-of-philadelphia/capabilities/childrens-hospital-of-philadelphia-capability-edges.yml
   title: Children's Hospital of Philadelphia Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/childrens-hospital-of-philadelphia-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/childrens-hospital-of-philadelphia/agentic-access/childrens-hospital-of-philadelphia-agentic-access.yml
@@ -164,14 +201,6 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.chop.edu/pages/privacy-policy
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.chop.edu/pages/terms-and-conditions
-- group: auth
-  title: ''
-  type: Compliance
-  url: https://www.chop.edu/health-resources/cms-interoperability-and-patient-access
 - group: operate
   title: ''
   type: Support
@@ -265,10 +294,10 @@ network: true
 overview: 'Children''s Hospital of Philadelphia publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Bulk Data API, Patient Access API, Provider Directory API, and 5 more. Tagged areas include Healthcare, Pediatrics, FHIR, SMART on FHIR, and Patient Access.
 
 
-  The Children''s Hospital of Philadelphia catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Children''s Hospital of Philadelphia catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Children''s Hospital of Philadelphia''s developer surface includes authentication, developer portal, engineering blog, support, and 14 more developer resources.'
+  Children''s Hospital of Philadelphia''s developer surface includes authentication, developer portal, engineering blog, support, and 19 more developer resources.'
 random_paper: 25
 rules:
 - authorship: generated
@@ -282,6 +311,18 @@ rules:
     info: 2
     warn: 3
   slug: childrens-hospital-of-philadelphia-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 91
+  extends:
+  - spectral:oas
+  name: Children's Hospital of Philadelphia API Rules
+  rule_count: 50
+  severity_counts:
+    error: 46
+    hint: 0
+    info: 1
+    warn: 3
+  slug: childrens-hospital-of-philadelphia-rules
 - authorship: unmarked
   effective_rule_count: 45
   extends:
@@ -301,29 +342,29 @@ scopes:
   summary_line: 6 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 40.9
+  composite: 41.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.92
+      contribution: 2.06
       facet: regulatory
       mean: 12.1
-      score: 24.9
+      score: 25.8
       weight: 0.15
-    base: 38.95
+    base: 39.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.87
+    uncapped: 41.55
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 25
     catalog_earned: 58.0
     catalog_earned_first_party: 0.0
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 8.5
-    contract_governance: 27.3
+    contract_governance: 31.8
     contract_quality: 69.6
     developer_ergonomics: 51.2
     discoverability: 57.1
@@ -331,19 +372,21 @@ score:
   previous_composite: 40.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 24.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 25.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

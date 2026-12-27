@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 14
@@ -1622,8 +1624,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 32.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1650,10 +1652,13 @@ skill_count: 3
 skills:
 - name: import-export-keys
   slug: amazon-payment-cryptography-import-export-keys
+  url: https://artifacts.apis.io/amazon-payment-cryptography/skills/amazon-payment-cryptography-import-export-keys.md
 - name: manage-key-lifecycle
   slug: amazon-payment-cryptography-manage-key-lifecycle
+  url: https://artifacts.apis.io/amazon-payment-cryptography/skills/amazon-payment-cryptography-manage-key-lifecycle.md
 - name: pin-and-card-verification
   slug: amazon-payment-cryptography-pin-and-card-verification
+  url: https://artifacts.apis.io/amazon-payment-cryptography/skills/amazon-payment-cryptography-pin-and-card-verification.md
 slug: amazon-payment-cryptography
 tags:
 - Amazon Web Services

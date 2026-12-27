@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 13.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -173,7 +175,7 @@ score:
     catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
     access_clarity: 31.9
     contract_governance: 18.2
@@ -181,7 +183,7 @@ score:
     developer_ergonomics: 1.7
     discoverability: 78.3
     operational_transparency: 28.6
-  previous_composite: 18.9
+  previous_composite: 19.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -193,8 +195,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -213,14 +215,19 @@ skill_count: 5
 skills:
 - name: check-agent-readiness
   slug: burs-ia-com-check-agent-readiness
+  url: https://artifacts.apis.io/burs-ia-com/skills/burs-ia-com-check-agent-readiness.md
 - name: colombian-business-calendar
   slug: burs-ia-com-colombian-business-calendar
+  url: https://artifacts.apis.io/burs-ia-com/skills/burs-ia-com-colombian-business-calendar.md
 - name: discover-a-utility
   slug: burs-ia-com-discover-a-utility
+  url: https://artifacts.apis.io/burs-ia-com/skills/burs-ia-com-discover-a-utility.md
 - name: plan-resilient-agent-calls
   slug: burs-ia-com-plan-resilient-agent-calls
+  url: https://artifacts.apis.io/burs-ia-com/skills/burs-ia-com-plan-resilient-agent-calls.md
 - name: validate-latam-tax-ids
   slug: burs-ia-com-validate-latam-tax-ids
+  url: https://artifacts.apis.io/burs-ia-com/skills/burs-ia-com-validate-latam-tax-ids.md
 slug: burs-ia-com
 tags:
 - Artificial Intelligence

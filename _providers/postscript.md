@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -486,7 +488,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 18.2
@@ -494,7 +496,7 @@ score:
     developer_ergonomics: 58.7
     discoverability: 75.0
     operational_transparency: 57.1
-  previous_composite: 68.4
+  previous_composite: 65.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -515,8 +517,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 30.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -543,14 +545,19 @@ skill_count: 5
 skills:
 - name: Subscribe to and verify Postscript webhooks
   slug: postscript-receive-webhooks
+  url: https://artifacts.apis.io/postscript/skills/postscript-receive-webhooks.md
 - name: Send a custom event into Postscript Flows
   slug: postscript-send-custom-event
+  url: https://artifacts.apis.io/postscript/skills/postscript-send-custom-event.md
 - name: Send a message to a Postscript subscriber
   slug: postscript-send-message
+  url: https://artifacts.apis.io/postscript/skills/postscript-send-message.md
 - name: Sync and segment Postscript subscribers
   slug: postscript-sync-subscribers
+  url: https://artifacts.apis.io/postscript/skills/postscript-sync-subscribers.md
 - name: Honour an opt-out or erasure request in Postscript
   slug: postscript-unsubscribe-and-redact
+  url: https://artifacts.apis.io/postscript/skills/postscript-unsubscribe-and-redact.md
 slug: postscript
 tags:
 - SMS

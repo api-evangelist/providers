@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Also called the Timeline API. Lets third-party clients upload data to Process Intelligence projects, drive program modules without the UI, and retrieve processed results such as timeline statistics an
@@ -56,86 +58,309 @@ apis:
   baseurl_source: declared
   description: The Calendars API from Blue Prism — 8 operation(s) for calendars.
   name: Blue Prism Calendars API
+  phrasing_intents:
+  - id: getCalendars
+    intent: List calendars
+    question: Which calendars are configured in Blue Prism?
+  - id: postApiV7Calendars
+    intent: Create a calendar
+    question: How do I create a new calendar?
+  - id: getApiV7CalendarsByCalendarId
+    intent: Get a calendar
+    question: What are the details of one calendar?
+  - id: deleteApiV7CalendarsByCalendarId
+    intent: Delete a calendar
+    question: How do I delete a calendar?
+  - id: updateCalendar
+    intent: Update a calendar
+    question: Can I change the working week of an existing calendar?
+  - id: postApiV7CalendarsByCalendarIdClones
+    intent: Clone a calendar
+    question: How do I copy a calendar to a new one?
+  - id: getApiV7CalendarsByCalendarIdOtherHolidays
+    intent: List a calendar's other holidays
+    question: What other holidays are set on a calendar?
+  - id: deleteApiV7CalendarsByCalendarIdOtherHolidaysBatch
+    intent: Remove other holidays from a calendar
+    question: How do I remove several other holidays from a calendar?
+  phrasing_ops: 12
   slug: blue-prism-calendars-api
 - baseURL: https://{address}/api/v7
   baseurl_source: declared
   description: The Dashboards API from Blue Prism — 5 operation(s) for dashboards.
   name: Blue Prism Dashboards API
+  phrasing_intents:
+  - id: getWorkQueueData
+    intent: Get aggregate work queue data
+    question: How busy are the work queues right now?
+  - id: getResourceUtilization
+    intent: Get runtime resource utilization
+    question: What is the utilization of my runtime resources today?
+  - id: getResourceSummaryUtilizationByDate
+    intent: Get resource utilization summary by date
+    question: What was the average resource utilization over a date range?
+  - id: getApiV7DashboardsLicensesEntitlement
+    intent: Get aggregated license entitlement data
+    question: How many licenses do we have entitlement to?
+  - id: getLicenseLimits
+    intent: Get current license limits and usage
+    question: What are our current license limits and how much are we using?
+  phrasing_ops: 5
   slug: blue-prism-dashboards-api
 - baseURL: https://{address}/api/v7
   baseurl_source: declared
   description: The Encryption Schemes API from Blue Prism — 1 operation(s) for encryption schemes.
   name: Blue Prism Encryption Schemes API
+  phrasing_intents:
+  - id: getEncryptionSchemes
+    intent: List encryption schemes
+    question: Which encryption schemes are configured in my environment?
+  phrasing_ops: 1
   slug: blue-prism-encryption-schemes-api
 - baseURL: https://{address}/api/v7
   baseurl_source: declared
   description: The Environment Variables API from Blue Prism — 3 operation(s) for environment variables.
   name: Blue Prism Environment Variables API
+  phrasing_intents:
+  - id: getEnvironmentVariables
+    intent: List environment variables
+    question: Which environment variables are defined in Blue Prism?
+  - id: createEnvironmentVariable
+    intent: Create an environment variable
+    question: How do I add a new environment variable?
+  - id: getEnvironmentVariableReferences
+    intent: List where an environment variable is used
+    question: Which processes use a given environment variable?
+  - id: deleteEnvironmentVariable
+    intent: Delete an environment variable
+    question: How do I remove an environment variable?
+  - id: updateEnvironmentVariable
+    intent: Update an environment variable
+    question: How do I change the value of an existing environment variable?
+  phrasing_ops: 5
   slug: blue-prism-environment-variables-api
 - baseURL: https://{address}/api/v7
   baseurl_source: declared
   description: The Health API from Blue Prism — 1 operation(s) for health.
   name: Blue Prism Health API
+  phrasing_intents:
+  - id: getApiV7Health
+    intent: Check the API health endpoint
+    question: Is the Blue Prism API up and responding?
+  phrasing_ops: 1
   slug: blue-prism-health-api
 - baseURL: https://{address}/api/v7
   baseurl_source: declared
   description: The Licenses API from Blue Prism — 2 operation(s) for licenses.
   name: Blue Prism Licenses API
+  phrasing_intents:
+  - id: getLicenses
+    intent: List licenses
+    question: Which licenses are currently active in my Blue Prism tenant?
+  - id: createLicense
+    intent: Add a license
+    question: How do I add a new license to my tenant?
+  - id: deleteLicense
+    intent: Delete a license
+    question: How do I remove a license I no longer need?
+  phrasing_ops: 3
   slug: blue-prism-licenses-api
 - baseURL: https://{address}/api/v7
   baseurl_source: declared
   description: The Pools API from Blue Prism — 1 operation(s) for pools.
   name: Blue Prism Pools API
+  phrasing_intents:
+  - id: getResourcePools
+    intent: List resource pools
+    question: What resource pools are available in Blue Prism?
+  phrasing_ops: 1
   slug: blue-prism-pools-api
 - baseURL: https://{address}/api/v7
   baseurl_source: declared
   description: The Processes API from Blue Prism — 2 operation(s) for processes.
   name: Blue Prism Processes API
+  phrasing_intents:
+  - id: GetProcesses
+    intent: List processes in the environment
+    question: Which processes are defined in my Blue Prism environment?
+  - id: getAllProcessGroupItems
+    intent: List processes and process groups in the tree
+    question: What processes and process groups sit under a given process group?
+  phrasing_ops: 2
   slug: blue-prism-processes-api
 - baseURL: https://{address}/api/v7
   baseurl_source: declared
   description: The Resources API from Blue Prism — 2 operation(s) for resources.
   name: Blue Prism Resources API
+  phrasing_intents:
+  - id: getResources
+    intent: List resources in the environment
+    question: Which resources are available in my Blue Prism environment?
+  - id: updateResource
+    intent: Retire or unretire a resource
+    question: How do I retire a resource so it stops accepting new sessions?
+  phrasing_ops: 2
   slug: blue-prism-resources-api
 - baseURL: https://{address}/api/v7
   baseurl_source: declared
   description: The ScheduleLogs API from Blue Prism — 2 operation(s) for schedulelogs.
   name: Blue Prism Schedule Logs API
+  phrasing_intents:
+  - id: getScheduleLogs
+    intent: List logs for all schedules
+    question: How do I see the execution logs of every schedule?
+  - id: getScheduleLogsById
+    intent: List logs for one schedule
+    question: What ran in a particular schedule's past runs?
+  phrasing_ops: 2
   slug: blue-prism-schedulelogs-api
 - baseURL: https://{address}/api/v7
   baseurl_source: declared
   description: The Schedules API from Blue Prism — 14 operation(s) for schedules.
   name: Blue Prism Schedules API
+  phrasing_intents:
+  - id: getSchedules
+    intent: List scheduled tasks
+    question: Which tasks are scheduled to run in my environment?
+  - id: createSchedule
+    intent: Create a scheduled task
+    question: How do I schedule a task to run every hour?
+  - id: getSchedule
+    intent: Get a scheduled task
+    question: What interval and time zone does a given schedule use?
+  - id: updateSchedule
+    intent: Update a scheduled task
+    question: Can I change the start date of an existing schedule?
+  - id: deleteSchedule
+    intent: Delete a scheduled task
+    question: How do I delete a scheduled task?
+  - id: CloneSchedule
+    intent: Clone a scheduled task
+    question: Can I copy an existing schedule to a new one?
+  - id: startSchedule
+    intent: Run a schedule immediately
+    question: Can I make a schedule run right now instead of waiting for its next run?
+  - id: stopSchedule
+    intent: Stop a running schedule
+    question: How do I halt a schedule that is currently running?
+  phrasing_ops: 23
   slug: blue-prism-schedules-api
 - baseURL: https://{address}/api/v7
   baseurl_source: declared
   description: The Sessions API from Blue Prism — 6 operation(s) for sessions.
   name: Blue Prism Sessions API
+  phrasing_intents:
+  - id: GetSessions
+    intent: List running sessions
+    question: Which sessions are running on a given resource right now?
+  - id: createSession
+    intent: Start a session on a resource and process
+    question: How do I start a new session on a resource for a process?
+  - id: getSession
+    intent: Get a session's details
+    question: What are the details of a session I started?
+  - id: deleteSession
+    intent: Delete a pending session
+    question: Can I cancel a session that hasn't started yet?
+  - id: updateSession
+    intent: Change a session's status
+    question: Can I change the status of a session?
+  - id: getSessionStartUpParameters
+    intent: Get a session's start-up parameters
+    question: What start-up parameters were passed to a session?
+  - id: updateSessionStartupParameters
+    intent: Update a session's start-up parameters
+    question: Can I change the start-up parameters of a session?
+  - id: getSessionLogs
+    intent: Get full logs for a session
+    question: Where can I see the full log output of a session?
+  phrasing_ops: 10
   slug: blue-prism-sessions-api
 - baseURL: https://{address}/api/v7
   baseurl_source: declared
   description: The Subscriptions API from Blue Prism — 1 operation(s) for subscriptions.
   name: Blue Prism Subscriptions API
+  phrasing_intents:
+  - id: updatesubscription
+    intent: Update a subscription
+    question: How do I change the plan or settings of an existing subscription?
+  phrasing_ops: 1
   slug: blue-prism-subscriptions-api
 - baseURL: https://{address}/api/v7
   baseurl_source: declared
   description: The User API from Blue Prism — 1 operation(s) for user.
   name: Blue Prism User API
+  phrasing_intents:
+  - id: getPermissionsForUser
+    intent: List my permissions
+    question: Which permissions does the user I'm signed in as have?
+  phrasing_ops: 1
   slug: blue-prism-user-api
 - baseURL: https://{address}/api/v7
   baseurl_source: declared
   description: The Work Queue Groups API from Blue Prism — 5 operation(s) for work queue groups.
   name: Blue Prism Work Queue Groups API
+  phrasing_intents:
+  - id: getWorkQueueGroup
+    intent: Get a work queue group
+    question: How do I see the details of a work queue group?
+  - id: updateWorkQueueGroup
+    intent: Update a work queue group
+    question: How do I rename a work queue group?
+  - id: createWorkQueueGroup
+    intent: Create a work queue group
+    question: How do I create a new work queue group?
+  - id: deleteWorkQueueGroup
+    intent: Delete a work queue group
+    question: How do I delete a work queue group?
+  - id: getWorkQueuesInGroup
+    intent: List work queues in a group
+    question: Which work queues belong to a given work queue group?
+  - id: getChildGroupsInWorkQueueGroup
+    intent: List child groups of a work queue group
+    question: What child groups sit under a work queue group?
+  phrasing_ops: 6
   slug: blue-prism-work-queue-groups-api
 - baseURL: https://{address}/api/v7
   baseurl_source: declared
   description: The Work Queues API from Blue Prism — 12 operation(s) for work queues.
   name: Blue Prism Work Queues API
+  phrasing_intents:
+  - id: getWorkqueues
+    intent: List work queues
+    question: Which work queues exist in my environment?
+  - id: createWorkQueue
+    intent: Create a work queue
+    question: How do I create a new work queue?
+  - id: getWorkqueuesLight
+    intent: List work queues with light fields
+    question: Can I get a quick list of work queues with just basic fields?
+  - id: getWorkQueueConfiguration
+    intent: List work queue configurations
+    question: What work queue configurations are available?
+  - id: getWorkQueue
+    intent: Get a work queue's details
+    question: What are the details of a specific work queue?
+  - id: updateWorkQueue
+    intent: Change settings of a work queue
+    question: Can I rename a work queue or change its settings?
+  - id: deleteWorkQueue
+    intent: Delete a work queue
+    question: How do I delete a work queue?
+  - id: getWorkQueueReferences
+    intent: List references to a work queue
+    question: Which processes and resources reference a given work queue?
+  phrasing_ops: 18
   slug: blue-prism-work-queues-api
 - baseURL: https://{your.instance}/open-api/1.0
   baseurl_source: declared
   description: The Timezones API from Blue Prism — 1 operation(s) for timezones.
   name: Blue Prism Timezones API
+  phrasing_intents:
+  - id: getTimezones
+    intent: List time zones
+    question: Which time zones can I set on a resource?
+  phrasing_ops: 1
   slug: blue-prism-timezones-api
 artifact_total: 31
 asyncapis:
@@ -459,8 +684,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 44.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -487,10 +712,13 @@ skill_count: 3
 skills:
 - name: blue-prism-run-a-process-and-read-its-logs
   slug: blue-prism-run-a-process-and-read-its-logs
+  url: https://artifacts.apis.io/blue-prism/skills/blue-prism-run-a-process-and-read-its-logs.md
 - name: blue-prism-schedule-automation-against-a-calendar
   slug: blue-prism-schedule-automation-against-a-calendar
+  url: https://artifacts.apis.io/blue-prism/skills/blue-prism-schedule-automation-against-a-calendar.md
 - name: blue-prism-submit-work-and-await-completion
   slug: blue-prism-submit-work-and-await-completion
+  url: https://artifacts.apis.io/blue-prism/skills/blue-prism-submit-work-and-await-completion.md
 slug: blue-prism
 tags:
 - AI Automation

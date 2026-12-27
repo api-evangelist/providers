@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 54.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 52
   human_in_the_loop: 1
@@ -66,108 +68,426 @@ apis:
   baseurl_source: declared
   description: The admin API from Mixedbread — 1 operation(s) for admin.
   name: Mixedbread Admin API
+  phrasing_intents:
+  - id: reingest_all_stores
+    intent: Reingest all files in a store
+    question: How do I force a full reindex of every file in a store?
+  phrasing_ops: 1
   slug: mixedbread-ai-admin-api
 - baseURL: https://api.mixedbread.com
   baseurl_source: declared
   description: The api_keys API from Mixedbread — 4 operation(s) for api_keys.
   name: Mixedbread API Keys API
+  phrasing_intents:
+  - id: list_api_keys
+    intent: List my API keys
+    question: Which API keys have I created?
+  - id: create_api_key
+    intent: Create an API key
+    question: How do I generate a new API key?
+  - id: retrieve_api_key
+    intent: Get an API key's details
+    question: What scope and expiry does a particular API key have?
+  - id: delete_api_key
+    intent: Delete an API key
+    question: How do I permanently delete an API key?
+  - id: update_api_key
+    intent: Rename or expire an API key
+    question: Can I rename an existing API key?
+  - id: revoke_api_key
+    intent: Revoke an API key
+    question: How do I revoke an API key so it stops working?
+  - id: reroll_api_key
+    intent: Rotate an API key's secret
+    question: How do I rotate an API key so the old secret stops working?
+  phrasing_ops: 7
   slug: mixedbread-ai-api-keys-api
 - baseURL: https://api.mixedbread.com
   baseurl_source: declared
   description: The data_sources API from Mixedbread — 6 operation(s) for data_sources.
   name: Mixedbread Data Sources API
+  phrasing_intents:
+  - id: list_data_sources
+    intent: List data sources
+    question: Which data sources are connected to my account?
+  - id: create_data_source
+    intent: Create a data source
+    question: How do I add a new data source?
+  - id: get_data_source
+    intent: Get a data source
+    question: What type and auth settings does a data source have?
+  - id: update_data_source
+    intent: Update a data source
+    question: Can I rename an existing data source?
+  - id: delete_data_source
+    intent: Delete a data source
+    question: How do I remove a data source I no longer use?
+  - id: authorize_data_source
+    intent: Start OAuth2 for a data source
+    question: How do I connect a data source with OAuth2?
+  - id: oauth2_callback
+    intent: Complete OAuth2 authorization
+    question: Where does the OAuth2 callback send the authorization code?
+  - id: list_connectors
+    intent: List connectors for a data source
+    question: Which connectors are attached to a data source?
+  phrasing_ops: 12
   slug: mixedbread-ai-data-sources-api
 - baseURL: https://api.mixedbread.com
   baseurl_source: declared
   description: The Embeddings API from Mixedbread — 1 operation(s) for embeddings.
   name: Mixedbread Embeddings API
+  phrasing_intents:
+  - id: create_embeddings
+    intent: Create text and image embeddings
+    question: How do I turn a piece of text into vector embeddings?
+  phrasing_ops: 1
   slug: mixedbread-ai-embeddings-api
 - baseURL: https://api.mixedbread.com
   baseurl_source: declared
   description: The extractions API from Mixedbread — 6 operation(s) for extractions.
   name: Mixedbread Extractions API
+  phrasing_intents:
+  - id: create_extraction_job
+    intent: Start an extraction job on a file
+    question: How do I extract structured data from a file with a JSON schema?
+  - id: retrieve_extraction_job
+    intent: Get the result of an extraction job
+    question: Did my extraction job finish, and what did it return?
+  - id: create_schema
+    intent: Create a JSON schema for extraction
+    question: How do I define the structure of data I want to extract?
+  - id: enhance_schema
+    intent: Improve a schema's descriptions for extraction
+    question: Can I make an existing schema easier to extract from by enriching its descriptions?
+  - id: validate_schema
+    intent: Validate a JSON schema
+    question: Is my JSON schema valid before I use it for extraction?
+  - id: extract_content
+    intent: Extract content from a text string
+    question: Can I extract structured data from plain text without a file?
+  phrasing_ops: 6
   slug: mixedbread-ai-extractions-api
 - baseURL: https://api.mixedbread.com
   baseurl_source: declared
   description: The files API from Mixedbread — 7 operation(s) for files.
   name: Mixedbread Files API
+  phrasing_intents:
+  - id: list_files
+    intent: List my uploaded files
+    question: Which files have I uploaded to Mixedbread?
+  - id: create_file
+    intent: Upload a file
+    question: How do I upload a document for embedding?
+  - id: list_multipart_uploads
+    intent: List in-progress multipart uploads
+    question: Which large file uploads are still in progress?
+  - id: create_multipart_upload
+    intent: Start a multipart upload
+    question: How do I upload a large file in parts?
+  - id: complete_multipart_upload
+    intent: Finish a multipart upload
+    question: How do I turn uploaded parts into a file?
+  - id: abort_multipart_upload
+    intent: Abort a multipart upload
+    question: How do I cancel a large file upload?
+  - id: get_multipart_upload
+    intent: Get a multipart upload's details
+    question: What parts are still missing from my multipart upload?
+  - id: retrieve_file
+    intent: Get a file's details
+    question: What are the details of a specific file?
+  phrasing_ops: 11
   slug: mixedbread-ai-files-api
 - baseURL: https://api.mixedbread.com
   baseurl_source: declared
   description: The parsing API from Mixedbread — 2 operation(s) for parsing.
   name: Mixedbread Parsing API
+  phrasing_intents:
+  - id: list_parsing_jobs
+    intent: List parsing jobs
+    question: Which parsing jobs have I started?
+  - id: create_parsing_job
+    intent: Start parsing a file
+    question: How do I parse a document I uploaded?
+  - id: retrieve_parsing_job
+    intent: Get the result of a parsing job
+    question: What did my parsing job extract?
+  - id: delete_parsing_job
+    intent: Delete a parsing job
+    question: Can I permanently delete a parsing job?
+  - id: cancel_parsing_job
+    intent: Cancel a parsing job
+    question: How do I stop a parsing job that is still running?
+  phrasing_ops: 5
   slug: mixedbread-ai-parsing-api
 - baseURL: https://api.mixedbread.com
   baseurl_source: declared
   description: The Reranking API from Mixedbread — 1 operation(s) for reranking.
   name: Mixedbread Reranking API
+  phrasing_intents:
+  - id: rerank
+    intent: Rerank documents for a query
+    question: How do I rerank a batch of documents against a search query?
+  phrasing_ops: 1
   slug: mixedbread-ai-reranking-api
 - baseURL: https://api.mixedbread.com
   baseurl_source: declared
   conformant_ops: 0
   description: The schemas API from Mixedbread — 1 operation(s) for schemas.
   name: Mixedbread Schemas API
+  phrasing_intents:
+  - id: get_mxbai_json_schema
+    intent: Get the mxbai JSON schema
+    question: Where can I get the mxbai JSON schema?
+  phrasing_ops: 1
   slug: mixedbread-ai-schemas-api
 - baseURL: https://api.mixedbread.com
   baseurl_source: declared
   description: The buckets API from Mixedbread, for buckets.
   name: Mixedbread Buckets API
+  phrasing_intents:
+  - id: list_buckets
+    intent: List connected storage buckets
+    question: Which storage buckets are connected to my organization?
+  - id: create_bucket
+    intent: Attach a customer-owned storage bucket
+    question: How do I connect my own S3 or Azure Blob bucket to Mixedbread?
+  - id: rotate_bucket_credentials
+    intent: Rotate access credentials for a bucket
+    question: How do I rotate the access key on a bucket I attached?
+  - id: validate_bucket
+    intent: Re-run the access check on a bucket
+    question: My bucket was marked error — how do I re-run the access check?
+  phrasing_ops: 4
   slug: mixedbread-ai-buckets-api
 - baseURL: https://api.mixedbread.com
   baseurl_source: declared
   description: The events API from Mixedbread, for events.
   name: Mixedbread Events API
+  phrasing_intents:
+  - id: list_events
+    intent: List events across stores
+    question: How do I see every search and ingestion event across all stores?
+  - id: get_event_metrics
+    intent: Aggregate events into time buckets
+    question: How many files and chunks were ingested per hour?
+  phrasing_ops: 2
   slug: mixedbread-ai-events-api
 - baseURL: https://api.mixedbread.com
   baseurl_source: declared
   description: The integrations API from Mixedbread, for integrations.
   name: Mixedbread Integrations API
+  phrasing_intents:
+  - id: list_integration_providers
+    intent: List supported integration providers
+    question: Which connectors like Gmail, Google Drive, Slack and Granola can I connect?
+  - id: list_integration_installations
+    intent: List connected accounts
+    question: Which Gmail, Google Drive, Slack and Granola accounts are connected?
+  - id: list_data_source_installations
+    intent: List connected data sources
+    question: Which data sources are connected across all my providers?
+  - id: get_integration_installation
+    intent: Describe a connected account
+    question: Which provider and store does a connected account feed?
+  - id: disconnect_integration_installation
+    intent: Disconnect a connected account
+    question: How do I stop a connected account's syncs?
+  - id: list_integration_installation_resources
+    intent: List what a connected account can sync
+    question: Which labels, folders, files, conversations or notes can a connected account sync?
+  - id: update_integration_installation_resources
+    intent: Set which resources sync into the store
+    question: How do I choose which emails, files or notes sync into my store?
+  - id: list_integration_installation_failed_resources
+    intent: List resources whose sync failed
+    question: Which resources failed to sync in a connected account?
+  phrasing_ops: 83
   slug: mixedbread-ai-integrations-api
 - baseURL: https://api.mixedbread.com
   baseurl_source: declared
   description: The Mxbai Omni API from Mixedbread, for mxbai omni.
   name: Mixedbread Mxbai Omni API
+  phrasing_intents:
+  - id: info
+    intent: Get service information
+    question: What name and version does the service report?
+  phrasing_ops: 1
   slug: mixedbread-ai-mxbai-omni-api
 - baseURL: https://api.mixedbread.com
   baseurl_source: declared
   description: The responses API from Mixedbread, for responses.
   name: Mixedbread Responses API
+  phrasing_intents:
+  - id: retrieve_response
+    intent: Get a generated response
+    question: How do I fetch a response I generated earlier?
+  - id: delete_response
+    intent: Delete a generated response
+    question: How do I delete a response I generated?
+  - id: list_response_input_items
+    intent: List the input items behind a response
+    question: Which inputs did my response use?
+  - id: create_response
+    intent: Generate a response from input
+    question: How do I generate a response from a prompt?
+  phrasing_ops: 4
   slug: mixedbread-ai-responses-api
 - baseURL: https://api.mixedbread.com
   baseurl_source: declared
   description: The trace_destinations API from Mixedbread, for trace_destinations.
   name: Mixedbread Trace Destinations API
+  phrasing_intents:
+  - id: list_trace_destinations
+    intent: List trace destinations
+    question: Which OpenTelemetry backends are my agent traces being sent to?
+  - id: create_trace_destination
+    intent: Send agent traces to an OpenTelemetry backend
+    question: How do I send my agent's traces to a Langfuse project?
+  - id: retrieve_trace_destination
+    intent: Get a trace destination
+    question: Why did my last trace export to a destination fail?
+  - id: delete_trace_destination
+    intent: Stop exporting to a trace destination
+    question: How do I stop sending traces to a destination?
+  - id: update_trace_destination
+    intent: Change a trace destination
+    question: Can I rotate the credentials of a trace destination?
+  phrasing_ops: 5
   slug: mixedbread-ai-trace-destinations-api
 - baseURL: https://api.mixedbread.com
   baseurl_source: declared
   description: The Billing API from Mixedbread, for billing.
   name: Mixedbread Billing API
+  phrasing_intents:
+  - id: get_billing_summary
+    intent: Get a billing summary
+    question: What does my overall billing summary look like?
+  - id: list_store_cost_info
+    intent: List store cost information
+    question: Which of my stores have the highest costs?
+  - id: get_store_cost_histogram
+    intent: Get a store's cost histogram
+    question: How have my costs for one store changed over time?
+  - id: get_parsing_cost_histogram
+    intent: Get a parsing cost histogram
+    question: What does my parsing cost histogram look like?
+  - id: get_cost_breakdown
+    intent: Break down costs by store
+    question: Which stores cost the most in a given month?
+  phrasing_ops: 5
   slug: mixedbread-ai-billing-api
 - baseURL: https://api.mixedbread.com
   baseurl_source: declared
   description: The Chat Completions API from Mixedbread, for chat completions.
   name: Mixedbread Chat Completions API
+  phrasing_intents:
+  - id: list_chat_completions
+    intent: List my chat completions
+    question: Which of my chat completions are stored?
+  - id: create_chat_completion
+    intent: Chat with a model
+    question: How do I send a chat message to a model and get a reply?
+  - id: retrieve_chat_completion
+    intent: Get a chat completion
+    question: What did the model say in a particular chat completion?
+  - id: delete_chat_completion
+    intent: Delete a chat completion and its conversation
+    question: How do I delete a chat completion and every turn in its conversation?
+  - id: list_chat_completion_turns
+    intent: List the turns of a conversation
+    question: What turns make up a stored chat completion?
+  - id: list_chat_completion_messages
+    intent: List the messages of a stored chat completion
+    question: Which messages were sent in a stored chat completion?
+  - id: close_chat_completion_transcript
+    intent: Close a stored completion transcript
+    question: How do I close a stored completion transcript with an answer?
+  phrasing_ops: 7
   slug: mixedbread-ai-chat-completions-api
 - baseURL: https://api.mixedbread.com
   baseurl_source: declared
   description: The deprecated_vector_stores API from Mixedbread, for deprecated_vector_stores.
   name: Mixedbread Deprecated Vector Stores API
+  phrasing_intents:
+  - id: create_vector_store_file
+    intent: Upload a file to a deprecated vector store
+    question: How do I add a file to a vector store using the deprecated endpoint?
+  - id: list_vector_store_files
+    intent: List files in a deprecated vector store
+    question: Which files are in my old vector store?
+  - id: list_vector_store_files_with_metadata_filter
+    intent: List files in a deprecated vector store
+    question: Which documents are in a vector store that match certain metadata?
+  - id: retrieve_vector_store_file
+    intent: Get a file from a deprecated vector store
+    question: How do I fetch one file from a deprecated vector store?
+  - id: delete_vector_store_file
+    intent: Delete a file from a deprecated vector store
+    question: How do I remove a file from a deprecated vector store?
+  - id: deprecated_create_search_rule
+    intent: Create a search rule on a deprecated vector store
+    question: How do I create a search rule on a deprecated vector store?
+  - id: deprecated_retrieve_search_rule
+    intent: Get a search rule from a deprecated vector store
+    question: How do I read one search rule from a deprecated vector store?
+  - id: deprecated_update_search_rule
+    intent: Update a search rule on a deprecated vector store
+    question: How do I change an existing search rule on a deprecated vector store?
+  phrasing_ops: 17
   slug: mixedbread-ai-deprecated-vector-stores-api
 - baseURL: https://api.mixedbread.com
   baseurl_source: declared
   description: The Stores API from Mixedbread, for stores.
   name: Mixedbread Stores API
+  phrasing_intents:
+  - id: list_store_events
+    intent: List events for a store
+    question: What events have happened in my store recently?
+  - id: get_store_event_histogram
+    intent: Chart a store's events over time
+    question: How many events did my store have each day last month?
+  - id: create_store_file
+    intent: Upload a file to a store
+    question: How do I upload a PDF into a vector store?
+  - id: list_store_files
+    intent: List files in a store (deprecated)
+    question: Is there a deprecated way to list files in a store by status?
+  - id: upload_store_file
+    intent: Upload a file into a store
+    question: How do I upload a file into a store for indexing?
+  - id: list_store_files_with_metadata_filter
+    intent: List files in a store with metadata filtering
+    question: Which files in a store match a metadata filter?
+  - id: retrieve_store_file
+    intent: Get a file from a store
+    question: How do I fetch one file from a vector store?
+  - id: update_store_file
+    intent: Update a file's metadata in a store
+    question: How do I change the metadata on a file in a store?
+  phrasing_ops: 28
   slug: mixedbread-ai-stores-api
 - baseURL: https://api.mixedbread.com
   baseurl_source: declared
   description: The Completions API from Mixedbread, for completions.
   name: Mixedbread Completions API
+  phrasing_intents:
+  - id: create_chat_completion
+    intent: Generate a chat completion
+    question: How do I get a model to reply to a chat conversation?
+  phrasing_ops: 1
   slug: mixedbread-ai-completions-api
 - baseURL: https://api.mixedbread.com
   baseurl_source: declared
   conformant_ops: 1
   description: The Mixedbread Embeddings API API from Mixedbread, for mixedbread embeddings api.
   name: Mixedbread Mixedbread Embeddings API
+  phrasing_intents:
+  - id: info
+    intent: Get service information
+    question: What name and version does the Mixedbread service report?
+  phrasing_ops: 1
   slug: mixedbread-ai-mixedbread-embeddings-api-api
 artifact_total: 112
 collections:
@@ -761,7 +1081,7 @@ score:
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.4
+  delta: 0.0
   facets:
     access_clarity: 68.1
     contract_governance: 45.5
@@ -777,7 +1097,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 67.5
+  previous_composite: 65.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -798,8 +1118,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 19.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -818,12 +1138,16 @@ skill_count: 4
 skills:
 - name: mixedbread-ai-connect-slack-manual
   slug: mixedbread-ai-connect-slack-manual
+  url: https://artifacts.apis.io/mixedbread-ai/skills/mixedbread-ai-connect-slack-manual.md
 - name: mixedbread-ai-create-and-authorize-data-source
   slug: mixedbread-ai-create-and-authorize-data-source
+  url: https://artifacts.apis.io/mixedbread-ai/skills/mixedbread-ai-create-and-authorize-data-source.md
 - name: mixedbread-ai-create-store-and-upload-files
   slug: mixedbread-ai-create-store-and-upload-files
+  url: https://artifacts.apis.io/mixedbread-ai/skills/mixedbread-ai-create-store-and-upload-files.md
 - name: mixedbread-ai-upload-and-retrieve-file
   slug: mixedbread-ai-upload-and-retrieve-file
+  url: https://artifacts.apis.io/mixedbread-ai/skills/mixedbread-ai-upload-and-retrieve-file.md
 slug: mixedbread-ai
 tags:
 - Artificial Intelligence

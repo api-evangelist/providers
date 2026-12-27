@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 42.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -592,7 +594,7 @@ rules:
   slug: polymarket-rules
 score:
   band: strong
-  composite: 58.5
+  composite: 59.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -602,9 +604,9 @@ score:
       score: 36.8
       weight: 0.15
     - against: base
-      contribution: 3.68
+      contribution: 3.34
       facet: open_source
-      score: 89.9
+      score: 87.5
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -612,9 +614,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.14
+    base: 54.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.54
+    uncapped: 59.2
   coverage:
     artifact_dirs: 38
     catalog_earned: 69.8
@@ -626,21 +628,21 @@ score:
   facets:
     access_clarity: 34.0
     contract_governance: 22.0
-    contract_quality: 70.1
+    contract_quality: 74.1
     developer_ergonomics: 62.2
     discoverability: 78.6
     operational_transparency: 45.2
   open_source:
     applies: true
-    score: 89.9
-  previous_composite: 57.8
+    score: 87.5
+  previous_composite: 58.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 78.6
       total: 14
     mcp: derived
     skills: derived
@@ -650,8 +652,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 36.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -670,14 +672,19 @@ skill_count: 5
 skills:
 - name: polymarket-create-and-cancel-orders
   slug: polymarket-create-and-cancel-orders
+  url: https://artifacts.apis.io/polymarket/skills/polymarket-create-and-cancel-orders.md
 - name: polymarket-get-live-activity-markets
   slug: polymarket-get-live-activity-markets
+  url: https://artifacts.apis.io/polymarket/skills/polymarket-get-live-activity-markets.md
 - name: polymarket-get-market-data
   slug: polymarket-get-market-data
+  url: https://artifacts.apis.io/polymarket/skills/polymarket-get-market-data.md
 - name: polymarket-manage-api-keys
   slug: polymarket-manage-api-keys
+  url: https://artifacts.apis.io/polymarket/skills/polymarket-manage-api-keys.md
 - name: polymarket-trade-order
   slug: polymarket-trade-order
+  url: https://artifacts.apis.io/polymarket/skills/polymarket-trade-order.md
 slug: polymarket
 tags:
 - Prediction Markets

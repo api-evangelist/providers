@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 5
 apis:
 - description: PSD2-compliant Account Information Service. Returns account lists, balances, and transaction history for Rabobank payment accounts after the account-holder grants explicit consent. Aligned with the Be
@@ -66,6 +68,21 @@ apis:
   slug: notifications
 artifact_total: 6
 common:
+- group: other
+  href: https://artifacts.apis.io/rabobank/hosts/rabobank-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/rabobank-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/rabobank/integrations/rabobank-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/rabobank-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/rabobank/vendors/rabobank-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/rabobank-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/rabobank/security/rabobank-domain-security.yml
   title: ''
@@ -87,14 +104,18 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://docs.developer.rabobank.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.developer.rabobank.com/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.developer.rabobank.com/
 - group: start
   title: ''
   type: LegacyDeveloperPortal
   url: https://developer.rabobank.nl/
-- group: other
-  title: ''
-  type: Standards
-  url: https://www.berlin-group.org/nextgenpsd2-downloads
 coverage:
   checked: '2026-12-19'
   detail: Access to OpenAPI specifications is blocked by 403 Forbidden, requiring authentication.
@@ -111,11 +132,14 @@ modified: '2026-05-09'
 name: Rabobank
 nav: Providers
 network: true
-overview: Rabobank is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Banks, Banking, Open Banking, and PSD2.
+overview: 'Rabobank is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Banks, Banking, Open Banking, and PSD2.
+
+
+  Rabobank''s developer surface includes documentation, API reference, and 9 more developer resources.'
 random_paper: 32
 score:
   band: minimal
-  composite: 7.1
+  composite: 10.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -124,22 +148,22 @@ score:
       mean: 20.4
       score: 3.6
       weight: 0.15
-    base: 9.62
+    base: 12.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.1
+    uncapped: 10.36
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 3.3
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.3
+    developer_ergonomics: 25.6
     discoverability: 71.4
     operational_transparency: 4.8
   jurisdiction:
@@ -150,16 +174,17 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 6.6
-  provenance: null
+  previous_composite: 7.1
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 3.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

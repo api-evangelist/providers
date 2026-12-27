@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -100,26 +102,78 @@ apis:
   baseurl_source: declared
   description: Operations for accessing and managing triggered alerts for SAP HANA Cloud instances, including alert state queries, severity filtering, and alert rule configuration.
   name: SAP HANA Alerts API
+  phrasing_intents:
+  - id: listAlertEvents
+    intent: List triggered alert events for a service instance
+    question: Which alerts have been triggered on my HANA Cloud service recently?
+  - id: listAlertRules
+    intent: List the alert rules configured for a service instance
+    question: What alert rules are configured on my HANA Cloud service instance?
+  - id: updateAlertRules
+    intent: Update alert rules on a service instance
+    question: How do I change the thresholds of alert rules on my service instance?
+  phrasing_ops: 3
   slug: sap-hana-alerts-api
 - baseURL: https://api.cf.{region}.hana.ondemand.com
   baseurl_source: declared
   description: Operations for creating and managing instance mappings that associate SAP HANA Cloud instances across subaccounts and environments.
   name: SAP HANA Instance Mappings API
+  phrasing_intents:
+  - id: listInstanceMappings
+    intent: List instance mappings for a service instance
+    question: Which instances are mapped to my SAP HANA Cloud service instance?
+  - id: createInstanceMapping
+    intent: Map a service instance to a subaccount or environment
+    question: How do I give another subaccount access to my SAP HANA Cloud instance?
+  - id: deleteInstanceMapping
+    intent: Delete an instance mapping
+    question: How do I remove an instance mapping?
+  phrasing_ops: 3
   slug: sap-hana-instance-mappings-api
 - baseURL: https://api.cf.{region}.hana.ondemand.com
   baseurl_source: declared
   description: Operations for managing SAP HANA Cloud database instances including provisioning, configuration, lifecycle management, and status retrieval.
   name: SAP HANA Instances API
+  phrasing_intents:
+  - id: listServiceInstances
+    intent: List SAP HANA Cloud service instances
+    question: Which SAP HANA Cloud databases are provisioned in my subaccount?
+  - id: createServiceInstance
+    intent: Provision a new SAP HANA Cloud instance
+    question: How do I provision a new SAP HANA Cloud database instance?
+  - id: getServiceInstance
+    intent: Get a SAP HANA Cloud service instance
+    question: What are the connection endpoints and status of one HANA Cloud instance?
+  - id: updateServiceInstance
+    intent: Update a SAP HANA Cloud service instance
+    question: Can I scale memory or vCPU on an existing HANA Cloud instance?
+  - id: deleteServiceInstance
+    intent: Delete a SAP HANA Cloud instance
+    question: How do I permanently delete a SAP HANA Cloud database and all its data?
+  - id: listInventoryInstances
+    intent: List all HANA Cloud instances across the subaccount
+    question: What does the consolidated inventory of all HANA Cloud instances show?
+  phrasing_ops: 6
   slug: sap-hana-instances-api
 - baseURL: https://api.cf.{region}.hana.ondemand.com
   baseurl_source: declared
   description: Operations for accessing consumption metering data used for billing and capacity planning for SAP HANA Cloud instances.
   name: SAP HANA Metering API
+  phrasing_intents:
+  - id: getMeteringValues
+    intent: Get metering data for a service instance
+    question: How many compute unit hours has my HANA Cloud service instance used?
+  phrasing_ops: 1
   slug: sap-hana-metering-api
 - baseURL: https://api.cf.{region}.hana.ondemand.com
   baseurl_source: declared
   description: Operations for retrieving database performance metrics and resource utilization data for SAP HANA Cloud instances.
   name: SAP HANA Metrics API
+  phrasing_intents:
+  - id: getMetricValues
+    intent: Get performance metrics for a service instance
+    question: How much CPU and memory is my HANA Cloud service instance using?
+  phrasing_ops: 1
   slug: sap-hana-metrics-api
 artifact_total: 156
 collections:
@@ -692,7 +746,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 45.98
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 55.5
     catalog_earned_first_party: 0.0
     catalog_gap: 59.5
@@ -720,8 +774,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

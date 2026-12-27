@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 1
@@ -65,21 +67,56 @@ apis:
   baseurl_source: declared
   description: The Analytics API from toolaby-app — 2 operation(s) for analytics.
   name: toolaby-app Analytics API
+  phrasing_intents:
+  - id: getApiV1ToolsBySlugAnalytics
+    intent: Get a tool's analytics summary
+    question: How many devices are active in my tool today and over the last 30 days?
+  - id: getApiV1ToolsBySlugAnalyticsByTable
+    intent: Get an analytics table
+    question: Can I download the devices or revenue table for my tool?
+  phrasing_ops: 2
   slug: toolaby-app-analytics-api
 - baseURL: https://toolaby.app/api/v1
   baseurl_source: declared
   description: The Customers API from toolaby-app — 2 operation(s) for customers.
   name: toolaby-app Customers API
+  phrasing_intents:
+  - id: getApiV1ToolsBySlugCustomers
+    intent: List everyone who holds a tool
+    question: Who currently holds a given tool?
+  - id: getApiV1ToolsBySlugCustomersByEmail
+    intent: Check whether an email holds a tool
+    question: Does a particular email address currently hold a tool?
+  phrasing_ops: 2
   slug: toolaby-app-customers-api
 - baseURL: https://toolaby.app/api/v1
   baseurl_source: declared
   description: The Grants API from toolaby-app — 2 operation(s) for grants.
   name: toolaby-app Grants API
+  phrasing_intents:
+  - id: getApiV1ToolsBySlugGrants
+    intent: List who holds a tool
+    question: Who has been given access to a particular tool?
+  - id: postApiV1ToolsBySlugGrants
+    intent: Grant a user access to a tool
+    question: How do I give someone access to a tool without charging them?
+  - id: deleteApiV1ToolsBySlugGrantsById
+    intent: Revoke a tool grant
+    question: How do I take away someone's access to a tool?
+  phrasing_ops: 3
   slug: toolaby-app-grants-api
 - baseURL: https://toolaby.app/api/v1
   baseurl_source: declared
   description: The Uses API from toolaby-app — 1 operation(s) for uses.
   name: toolaby-app Uses API
+  phrasing_intents:
+  - id: getApiV1ToolsBySlugUses
+    intent: Check a buyer's remaining uses of a tool
+    question: How many free uses of a tool does the buyer have left?
+  - id: postApiV1ToolsBySlugUses
+    intent: Count a buyer's uses of a tool
+    question: How do I count a use of a tool for a buyer?
+  phrasing_ops: 2
   slug: toolaby-app-uses-api
 artifact_total: 18
 common:
@@ -338,13 +375,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 55.78
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
@@ -358,7 +395,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.4
+  previous_composite: 55.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -374,8 +411,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 30.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 93
   human_in_the_loop: 5
@@ -370,13 +372,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 45.94
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 57.8
     catalog_earned_first_party: 12.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 41.8
+  delta: 0.0
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
@@ -384,7 +386,7 @@ score:
     developer_ergonomics: 59.9
     discoverability: 90.0
     operational_transparency: 57.1
-  previous_composite: 4.1
+  previous_composite: 45.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -396,9 +398,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -420,10 +422,13 @@ skill_count: 3
 skills:
 - name: browse-mcp-server-listings
   slug: skills-hub-ai-browse-mcp-server-listings
+  url: https://artifacts.apis.io/skills-hub-ai/skills/skills-hub-ai-browse-mcp-server-listings.md
 - name: discover-and-install-a-skill
   slug: skills-hub-ai-discover-and-install-a-skill
+  url: https://artifacts.apis.io/skills-hub-ai/skills/skills-hub-ai-discover-and-install-a-skill.md
 - name: vet-a-skill-before-use
   slug: skills-hub-ai-vet-a-skill-before-use
+  url: https://artifacts.apis.io/skills-hub-ai/skills/skills-hub-ai-vet-a-skill-before-use.md
 slug: skills-hub-ai
 tags:
 - Company

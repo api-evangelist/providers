@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: API for creating video renders, managing projects, templates, and teams.
@@ -58,26 +60,72 @@ apis:
   baseurl_source: declared
   description: A project is what someone builds in the editor and what renders are made from. Projects are read-only through the API.
   name: Edit Square Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List a team's projects
+    question: Which projects does my team have?
+  - id: getProject
+    intent: Get a project
+    question: How do I look up one project?
+  phrasing_ops: 2
   slug: editsquare-projects-api
 - baseURL: https://api.editsquare.com
   baseurl_source: declared
   description: A render turns a project into a video file. Create one, then poll it or wait for the webhook.
   name: Edit Square Renders API
+  phrasing_intents:
+  - id: listRenders
+    intent: List renders of a project
+    question: Which renders have been queued or completed for a project?
+  - id: createRender
+    intent: Render a project
+    question: How do I generate a video from a project template?
+  - id: getRender
+    intent: Get a render's status and output
+    question: Has my queued render finished, and where are the output videos?
+  phrasing_ops: 3
   slug: editsquare-renders-api
 - baseURL: https://api.editsquare.com
   baseurl_source: declared
   description: A team owns projects and is what renders are billed to. An API key reaches the teams its owner belongs to, plus every team under an account they administer.
   name: Edit Square Teams API
+  phrasing_intents:
+  - id: listTeams
+    intent: List teams
+    question: Which teams can my API key access?
+  - id: getTeam
+    intent: Get a team
+    question: How do I look up one team by its ID?
+  phrasing_ops: 2
   slug: editsquare-teams-api
 - baseURL: https://api.editsquare.com
   baseurl_source: declared
   description: A template is the set of fields a project exposes for filling in when creating a render.
   name: Edit Square Templates API
+  phrasing_intents:
+  - id: listTemplates
+    intent: List a project's templates
+    question: Which templates does my project expose?
+  - id: getTemplate
+    intent: Get a template's fields
+    question: What values can I set on a template?
+  phrasing_ops: 2
   slug: editsquare-templates-api
 - baseURL: https://api.editsquare.com
   baseurl_source: declared
   description: The people on a team. `GET /v1/me` resolves the user an API key acts as - the quickest way to see what a key can reach.
   name: Edit Square Users API
+  phrasing_intents:
+  - id: getMe
+    intent: Get the user behind my API key
+    question: Which Edit Square user does my current API key belong to?
+  - id: listUsers
+    intent: List the members of a team
+    question: Who are the members of my team?
+  - id: getUser
+    intent: Get a team member I share a team with
+    question: How do I look up a team member's details?
+  phrasing_ops: 3
   slug: editsquare-users-api
 artifact_total: 22
 asyncapis:
@@ -321,7 +369,7 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
@@ -329,7 +377,7 @@ score:
     developer_ergonomics: 27.9
     discoverability: 60.7
     operational_transparency: 7.1
-  previous_composite: 49.5
+  previous_composite: 49.4
   provenance:
     conformance: derived
     contracts:
@@ -344,8 +392,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

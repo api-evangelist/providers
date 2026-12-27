@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -62,21 +64,44 @@ apis:
   baseurl_source: declared
   description: Minute-by-minute precipitation forecasting operations
   name: Rainbow.AI Nowcast API
+  phrasing_intents:
+  - id: getNowcast
+    intent: Get a 4-hour precipitation nowcast
+    question: What is the minute-by-minute rainfall forecast for the next four hours at a location?
+  phrasing_ops: 1
   slug: rainbow-ai-nowcast-api
 - baseURL: https://api.rainbow.ai/v1
   baseurl_source: declared
   description: Real-time radar data operations
   name: Rainbow.AI Radar API
+  phrasing_intents:
+  - id: getRadarData
+    intent: Get radar precipitation data for a location
+    question: What is the current precipitation intensity and type at a given latitude and longitude?
+  phrasing_ops: 1
   slug: rainbow-ai-radar-api
 - baseURL: https://api.rainbow.ai/v1
   baseurl_source: declared
   description: Map snapshot and static image operations
   name: Rainbow.AI Snapshots API
+  phrasing_intents:
+  - id: getMapSnapshot
+    intent: Get a weather map preview for a bounding box
+    question: Can I get a static weather map thumbnail for a bounding box?
+  phrasing_ops: 1
   slug: rainbow-ai-snapshots-api
 - baseURL: https://api.rainbow.ai/v1
   baseurl_source: declared
   description: Weather map tile retrieval operations
   name: Rainbow.AI Tiles API
+  phrasing_intents:
+  - id: getMapTile
+    intent: Get a weather map tile
+    question: How do I get a precipitation map tile for a zoom level and tile coordinates?
+  - id: getAvailableTimestamps
+    intent: List available weather tile timestamps
+    question: Which timestamps have weather map tiles available for an animation slider?
+  phrasing_ops: 2
   slug: rainbow-ai-tiles-api
 artifact_total: 29
 collections:
@@ -304,13 +329,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 48.97
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 80.4
     catalog_earned_first_party: 12.0
     catalog_gap: 34.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 68.1
     contract_governance: 27.3
@@ -318,7 +343,7 @@ score:
     developer_ergonomics: 22.1
     discoverability: 73.2
     operational_transparency: 26.2
-  previous_composite: 48.8
+  previous_composite: 49.0
   provenance:
     agentic_access: derived
     contracts:
@@ -332,8 +357,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -63,36 +65,161 @@ apis:
   baseurl_source: contract
   description: Account management
   name: Safello Account API
+  phrasing_intents:
+  - id: acceptTerms
+    intent: Accept the Terms and Conditions
+    question: How do I accept the Terms and Conditions so I can trade?
+  - id: sendVerificationEmail
+    intent: Send a verification email
+    question: How do I get a code sent to my email to verify it?
+  - id: verifyEmail
+    intent: Verify an email address
+    question: How do I verify my email address with the code I received?
+  - id: requireKyc
+    intent: Check whether KYC is required
+    question: Do I need to complete the KYC questionnaire before trading?
+  - id: kycQuestions
+    intent: Get the KYC questionnaire questions
+    question: What questions do I need to answer for KYC?
+  - id: answerKYC
+    intent: Answer the KYC questionnaire
+    question: How do I complete the Know Your Customer questionnaire?
+  - id: getUser
+    intent: Get the logged-in user's profile
+    question: What information is stored about the user who is logged in?
+  - id: putV2AccountTerms
+    intent: Accept the Terms and Conditions (v2)
+    question: How do I accept the Terms and Conditions using the v2 endpoint?
+  phrasing_ops: 15
   slug: safello-account-api
 - baseURL: https://app.safello.com
   baseurl_source: contract
   description: Authentication flow
   name: Safello Auth API
+  phrasing_intents:
+  - id: startAuth
+    intent: Start a BankID authentication request
+    question: How do I start a BankID login for a user?
+  - id: checkAuthStatus
+    intent: Check a BankID authentication request
+    question: Has the user finished authenticating with BankID yet?
+  - id: getUser
+    intent: Get the logged-in user
+    question: Who is the user currently logged in to the app?
+  - id: postOauth2Bankid
+    intent: Start a BankID authorization request
+    question: How do I start a BankID authorization request from my app?
+  - id: obtainToken
+    intent: Request an access token
+    question: How do I exchange a BankID request ID for an access token?
+  phrasing_ops: 5
   slug: safello-auth-api
 - baseURL: https://api.safello.com
   baseurl_source: declared
   description: User's compliance information/status
   name: Safello Compliance API
+  phrasing_intents:
+  - id: verifySellOrderCompliance
+    intent: Check compliance for a sell order
+    question: Is a sell order compliant before I create it?
+  - id: verifyBuyOrderCompliance
+    intent: Check compliance for a buy order
+    question: Is a buy order compliant before I create it?
+  phrasing_ops: 2
   slug: safello-compliance-api
 - baseURL: https://api.safello.com
   baseurl_source: declared
   description: Market endpoints
   name: Safello Market API
+  phrasing_intents:
+  - id: listCryptoSymbols
+    intent: List supported cryptocurrencies
+    question: Which cryptocurrencies can I trade on Safello?
+  - id: listFiatSymbols
+    intent: List supported fiat currencies
+    question: Which fiat currencies are supported for trading?
+  - id: listTradingPairs
+    intent: List supported trading pairs
+    question: What trading pairs are available on Safello?
+  - id: getMarketChart
+    intent: Get a market chart for a pair
+    question: Can I get a price chart for BTC/SEK over a time interval?
+  - id: getPrice
+    intent: Get the price of one cryptocurrency
+    question: How much is one Bitcoin worth in US dollars?
+  - id: getPrices
+    intent: Get prices for all supported cryptocurrencies
+    question: What are the current prices of all supported cryptocurrencies?
+  - id: getTradePairTicker
+    intent: Get the current price of a trading pair
+    question: What is the current price of BTC/SEK?
+  - id: getTradePairTickers
+    intent: Get current prices for all trading pairs
+    question: What are the latest prices for every trading pair?
+  phrasing_ops: 13
   slug: safello-market-api
 - baseURL: https://app.safello.com
   baseurl_source: contract
   description: Buy and sell crypto
   name: Safello Orders API
+  phrasing_intents:
+  - id: createBuyOrder
+    intent: Buy crypto with fiat money
+    question: How do I buy Bitcoin with Swedish krona?
+  - id: checkOrderStatus
+    intent: Check a buy or sell order's status
+    question: Has my buy order been completed yet?
+  - id: createSellOrder
+    intent: Sell crypto for fiat money
+    question: How do I sell my Ethereum for euros?
+  - id: listOrders
+    intent: List my order history
+    question: What buy and sell orders have I placed?
+  - id: postV2OrdersBuy
+    intent: Buy crypto with fiat via v2
+    question: How do I buy Bitcoin with SEPA bank transfer through the v2 endpoint?
+  - id: createTradeOrder
+    intent: Trade crypto for crypto
+    question: How do I exchange Bitcoin for Ethereum at a set price?
+  - id: cancelTradeOrder
+    intent: Cancel a limit trade order
+    question: Can I cancel a limit order before it fills?
+  - id: editTradeOrder
+    intent: Change a trade order's price or amount
+    question: Can I raise the price of an open limit order?
+  phrasing_ops: 11
   slug: safello-orders-api
 - baseURL: https://app.safello.com
   baseurl_source: contract
   description: Price endpoints
   name: Safello Prices API
+  phrasing_intents:
+  - id: getPriceHistory
+    intent: Get historical price history for a crypto
+    question: Can I get the price history for Bitcoin over the last day?
+  - id: getPrice
+    intent: Get the current price of a crypto
+    question: What is the current price of Bitcoin in Swedish krona?
+  phrasing_ops: 2
   slug: safello-prices-api
 - baseURL: https://app.safello.com
   baseurl_source: contract
   description: User's wallet
   name: Safello Wallet API
+  phrasing_intents:
+  - id: getWallet
+    intent: Get the user's wallet balance
+    question: What is the current balance in my Safello wallet?
+  - id: getV2Wallet
+    intent: Get the v2 wallet balance
+    question: Is there a v2 wallet endpoint that returns my balance?
+  - id: getWalletPerformance
+    intent: Get current wallet performance
+    question: What is my wallet's performance right now?
+  - id: getWalletPerformanceHistory
+    intent: Get wallet performance history
+    question: How has my wallet performed over time?
+  phrasing_ops: 4
   slug: safello-wallet-api
 arazzos:
 - description: Verify buy compliance, quote fees, create a buy order, and poll it to completion.
@@ -378,8 +505,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 36.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -402,12 +529,16 @@ skill_count: 4
 skills:
 - name: Place a Safello buy order
   slug: safello-buy-crypto
+  url: https://artifacts.apis.io/safello/skills/safello-buy-crypto.md
 - name: Read Safello market data
   slug: safello-market-data
+  url: https://artifacts.apis.io/safello/skills/safello-market-data.md
 - name: Onboard a Safello customer with BankID
   slug: safello-onboard-customer-bankid
+  url: https://artifacts.apis.io/safello/skills/safello-onboard-customer-bankid.md
 - name: Place a Safello sell order
   slug: safello-sell-crypto
+  url: https://artifacts.apis.io/safello/skills/safello-sell-crypto.md
 slug: safello
 tags:
 - Company

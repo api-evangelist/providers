@@ -12,6 +12,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -29,7 +30,7 @@ agent_readiness:
     idempotency: false
     markdown_negotiation: na
     mcp_registry_listing: na
-    mcp_server: false
+    mcp_server: verified
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
@@ -38,16 +39,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-12-20'
+  score: 45.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -72,7 +75,10 @@ apis:
   description: Events igli sends to your webhook_url.
   name: igli.app Webhooks API
   slug: igli-app-webhooks-api
-artifact_total: 15
+- description: First-party remote MCP server (Streamable HTTP) that lets agents extract slide text, make PDFs and read conversion results from public Instagram carousels, authenticated with the igli API key as a Bea
+  name: igli MCP Server
+  slug: igli-app-mcp-server
+artifact_total: 17
 asyncapis:
 - description: ''
   name: Igli App Webhooks
@@ -131,12 +137,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/igli-app/hosts/igli-app-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/igli-app-hosts.yml
 - group: other
   href: https://artifacts.apis.io/igli-app/vendors/igli-app-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/igli-app-vendors.yml
 - group: start
   title: ''
@@ -208,11 +214,15 @@ jsonld:
   property_count: 31
   slug: igli-app-context
 layout: provider
-modified: '2026-12-16'
+mcp_servers:
+- description: Remote MCP server at www.igli.app requiring an API key; 7 tools listed.
+  name: igli MCP server
+  slug: igli-mcp-server
+modified: '2026-12-21'
 name: igli.app
 nav: Providers
 network: true
-overview: 'igli.app publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Conversions API, Profiles API, and Webhooks API. Tagged areas include Content Conversion, Instagram, and LinkedIn.
+overview: 'igli.app publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Conversions API, Profiles API, Webhooks API, and 1 more. Tagged areas include Content Conversion, Instagram, and LinkedIn.
 
 
   The igli.app catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -235,14 +245,14 @@ rules:
   slug: igli-app-rules
 score:
   band: developing
-  composite: 41.4
+  composite: 41.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.79
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 20.4
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -250,22 +260,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.32
+    base: 41.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.41
+    uncapped: 41.56
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.2
   facets:
     access_clarity: 25.5
     contract_governance: 22.0
     contract_quality: 73.3
     developer_ergonomics: 39.5
-    discoverability: 64.3
+    discoverability: 66.7
     operational_transparency: 7.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -273,6 +284,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 41.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -281,15 +293,16 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 3
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

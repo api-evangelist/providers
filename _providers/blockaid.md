@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 69
   human_in_the_loop: 0
@@ -739,14 +741,14 @@ rules:
   slug: blockaid-rules
 score:
   band: developing
-  composite: 42.1
+  composite: 42.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.21
+      contribution: -0.13
       facet: regulatory
       mean: 19.5
-      score: 18.1
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -756,7 +758,7 @@ score:
       weight: 0.1
     base: 43.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.13
+    uncapped: 42.2
   coverage:
     artifact_dirs: 39
     catalog_earned: 62.8
@@ -772,7 +774,7 @@ score:
     developer_ergonomics: 27.3
     discoverability: 73.2
     operational_transparency: 26.2
-  previous_composite: 42.0
+  previous_composite: 42.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -788,9 +790,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 18.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 18.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -809,10 +811,13 @@ skill_count: 3
 skills:
 - name: screen-an-address-for-risk-and-compliance-exposure
   slug: blockaid-address-risk-screening
+  url: https://artifacts.apis.io/blockaid/skills/blockaid-address-risk-screening.md
 - name: scan-an-evm-transaction-before-signing
   slug: blockaid-scan-evm-transaction
+  url: https://artifacts.apis.io/blockaid/skills/blockaid-scan-evm-transaction.md
 - name: screen-a-dapp-site-and-token-before-interacting
   slug: blockaid-screen-site-and-token
+  url: https://artifacts.apis.io/blockaid/skills/blockaid-screen-site-and-token.md
 slug: blockaid
 tags:
 - Company

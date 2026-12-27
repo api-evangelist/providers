@@ -1,15 +1,17 @@
 ---
 access_model:
   confidence: medium
-  label: Self-serve signup
+  gated: none
+  gated_source:
+  - onboarding
+  label: Enterprise · Self-serve signup
   onboarding: self-serve
-  pricing: unknown
+  pricing: enterprise
   public: false
   source:
   - authentication
   - scopes
   - security
-  - sandbox
   trial: false
   try_now: false
 agent_readiness:
@@ -41,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 0
@@ -918,14 +922,14 @@ scopes:
   summary_line: 11 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 58.4
+  composite: 58.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.62
+      contribution: 4.75
       facet: regulatory
       mean: 15.1
-      score: 45.9
+      score: 46.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -935,7 +939,7 @@ score:
       weight: 0.1
     base: 54.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.38
+    uncapped: 58.51
   coverage:
     artifact_dirs: 47
     catalog_earned: 65.8
@@ -964,7 +968,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 58.3
+  previous_composite: 58.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -980,9 +984,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 46.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1005,14 +1009,19 @@ skill_count: 5
 skills:
 - name: create-a-pexa-workspace-and-take-it-to-settlement
   slug: pexa-create-workspace-and-settle
+  url: https://artifacts.apis.io/pexa/skills/pexa-create-workspace-and-settle.md
 - name: discharge-a-mortgage-through-pexa
   slug: pexa-discharge-a-mortgage
+  url: https://artifacts.apis.io/pexa/skills/pexa-discharge-a-mortgage.md
 - name: order-a-title-search-and-reconcile-billing-on-pexa-plus-marketpl
   slug: pexa-order-a-title-search
+  url: https://artifacts.apis.io/pexa/skills/pexa-order-a-title-search.md
 - name: settle-a-multi-lot-development-through-pexa-projects
   slug: pexa-settle-a-multi-lot-project
+  url: https://artifacts.apis.io/pexa/skills/pexa-settle-a-multi-lot-project.md
 - name: subscribe-to-pexa-workspace-events-over-webhooks
   slug: pexa-subscribe-to-workspace-events
+  url: https://artifacts.apis.io/pexa/skills/pexa-subscribe-to-workspace-events.md
 slug: pexa
 tags:
 - Real Estate

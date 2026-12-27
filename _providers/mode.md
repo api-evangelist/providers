@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 45
   human_in_the_loop: 0
@@ -62,56 +64,231 @@ apis:
   baseurl_source: declared
   description: The Account API from Mode — 1 operation(s) for account.
   name: Mode Account API
+  phrasing_intents:
+  - id: getCurrentUser
+    intent: Get the current user
+    question: Who am I authenticated as on the Mode API?
+  phrasing_ops: 1
   slug: mode-account-api
 - baseURL: https://app.mode.com/api
   baseurl_source: declared
   description: The Audit Logs API from Mode — 1 operation(s) for audit logs.
   name: Mode Audit Logs API
+  phrasing_intents:
+  - id: getAuditLogs
+    intent: List audit log events
+    question: Who changed a report or space in my workspace last week?
+  phrasing_ops: 1
   slug: mode-audit-logs-api
 - baseURL: https://app.mode.com/api
   baseurl_source: declared
   description: The Data Sources API from Mode — 6 operation(s) for data sources.
   name: Mode Data Sources API
+  phrasing_intents:
+  - id: listDatasetsUsingDataSource
+    intent: List datasets using a data source
+    question: Which datasets in a workspace use a given data source?
+  - id: createDataSourceSchemaUpdate
+    intent: Queue a data source schema update
+    question: How do I queue a schema change for a data source?
+  - id: listDataSources
+    intent: List data sources in a workspace
+    question: What data sources does a workspace own?
+  - id: getDataSource
+    intent: Get a data source
+    question: What are the details of one data source?
+  - id: updateDataSource
+    intent: Update a data source
+    question: How do I change the settings of a data source?
+  - id: purgeForDataSource
+    intent: Purge all report results using a data source
+    question: How do I clear every cached report result for a data source?
+  - id: listReportsUsingDataSource
+    intent: List reports using a data source
+    question: Which reports in a workspace use a particular data source?
+  phrasing_ops: 7
   slug: mode-data-sources-api
 - baseURL: https://app.mode.com/api
   baseurl_source: declared
   description: The Datasets API from Mode — 8 operation(s) for datasets.
   name: Mode Datasets API
+  phrasing_intents:
+  - id: getDatasetFields
+    intent: List a dataset's fields
+    question: What columns does a dataset currently have?
+  - id: getDatasetFieldDescriptions
+    intent: Get field descriptions for a dataset
+    question: How do I read the human-readable descriptions for a dataset's columns?
+  - id: createDatasetFieldDescriptions
+    intent: Add a description to a dataset field
+    question: How do I add a description to a column in a dataset?
+  - id: updateDatasetFieldDescription
+    intent: Update a dataset field description
+    question: How do I correct a column description on a dataset?
+  - id: deleteDatasetFieldDescription
+    intent: Delete a dataset field description
+    question: How do I remove a column description from a dataset?
+  - id: updateDataset
+    intent: Update a dataset
+    question: How do I rename a dataset or change its attributes?
+  - id: getDataset
+    intent: Get a dataset
+    question: What are the details of a dataset?
+  - id: deleteDataset
+    intent: Delete a dataset
+    question: How do I delete a dataset?
+  phrasing_ops: 13
   slug: mode-datasets-api
 - baseURL: https://app.mode.com/api
   baseurl_source: declared
   description: The Definitions API from Mode — 2 operation(s) for definitions.
   name: Mode Definitions API
+  phrasing_intents:
+  - id: listDefinitions
+    intent: List saved definitions in a workspace
+    question: Which saved definitions exist in my workspace?
+  - id: createDefinition
+    intent: Create a saved definition
+    question: How do I save a new definition in Mode?
+  - id: getDefinition
+    intent: Get a saved definition
+    question: What does a particular saved definition contain?
+  - id: updateDefinition
+    intent: Update a saved definition
+    question: Can I change the details of an existing definition?
+  - id: deleteDefinition
+    intent: Delete a saved definition
+    question: How do I remove a saved definition?
+  phrasing_ops: 5
   slug: mode-definitions-api
 - baseURL: https://app.mode.com/api
   baseurl_source: declared
   description: The Groups API from Mode — 4 operation(s) for groups.
   name: Mode Groups API
+  phrasing_intents:
+  - id: listGroupMemberships
+    intent: List who belongs to a group
+    question: Who are the members of a user group?
+  - id: createGroupMembership
+    intent: Add a user to a group
+    question: How do I add a person to a user group?
+  - id: getGroupMembership
+    intent: Get one group membership
+    question: What are the details of a single group membership?
+  - id: deleteGroupMembership
+    intent: Remove a user from a group
+    question: How do I take someone out of a user group?
+  - id: listGroups
+    intent: List user groups in a workspace
+    question: Which user groups exist in my workspace?
+  - id: createGroup
+    intent: Create a user group
+    question: How do I create a new user group?
+  - id: getGroup
+    intent: Get a user group
+    question: What are the details of a user group?
+  - id: deleteGroup
+    intent: Delete a user group
+    question: How do I delete a user group?
+  phrasing_ops: 9
   slug: mode-groups-api
 - baseURL: https://app.mode.com/api
   baseurl_source: declared
   description: The Invites API from Mode — 1 operation(s) for invites.
   name: Mode Invites API
+  phrasing_intents:
+  - id: createOrganizationInvite
+    intent: Invite a user to a workspace
+    question: How do I invite a colleague to a Mode workspace?
+  phrasing_ops: 1
   slug: mode-invites-api
 - baseURL: https://app.mode.com/api
   baseurl_source: declared
   description: The Memberships API from Mode — 2 operation(s) for memberships.
   name: Mode Memberships API
+  phrasing_intents:
+  - id: listMemberships
+    intent: List memberships in a workspace
+    question: Who are the members of a workspace?
+  - id: getMembership
+    intent: Get a workspace membership
+    question: How do I look up one membership in a workspace?
+  - id: deleteMembership
+    intent: Remove a workspace membership
+    question: How do I remove someone from a workspace?
+  phrasing_ops: 3
   slug: mode-memberships-api
 - baseURL: https://app.mode.com/api
   baseurl_source: declared
   description: The Reports API from Mode — 27 operation(s) for reports.
   name: Mode Reports API
+  phrasing_intents:
+  - id: listChartsInQuery
+    intent: List charts in a report query
+    question: Which charts are in a particular query of my report?
+  - id: getChart
+    intent: Get one chart from a report query
+    question: How do I fetch a single chart from a report query?
+  - id: listQueriesInReport
+    intent: List queries in a report
+    question: What queries make up a report?
+  - id: createQueryInReport
+    intent: Create a query in a report
+    question: How do I add a new query to an existing report?
+  - id: getQueryInReport
+    intent: Get a query from a report
+    question: How do I fetch one query from a report?
+  - id: updateQueryInReport
+    intent: Update a query in a report
+    question: How do I change the SQL of a query in a report?
+  - id: deleteQueryInReport
+    intent: Delete a query from a report
+    question: How do I remove a query from a report?
+  - id: listQueryRunsForReportRun
+    intent: List query runs for a report run
+    question: Which queries were run in a particular report run?
+  phrasing_ops: 42
   slug: mode-reports-api
 - baseURL: https://app.mode.com/api
   baseurl_source: declared
   description: The Spaces API from Mode — 6 operation(s) for spaces.
   name: Mode Spaces API
+  phrasing_intents:
+  - id: listDatasetsInSpace
+    intent: List the datasets in a space
+    question: Which datasets live in a particular space?
+  - id: listReportsInSpace
+    intent: List the reports in a space
+    question: What reports are in a given space?
+  - id: createSpaceMemberships
+    intent: Add a member to a space
+    question: How do I invite someone to a space?
+  - id: listSpaceMemberships
+    intent: List the members of a space
+    question: Who has access to a particular space?
+  - id: getSpaceMembership
+    intent: Get a space membership
+    question: What role does a specific member hold in a space?
+  - id: deleteSpaceMembership
+    intent: Remove a member from a space
+    question: How do I remove someone from a space?
+  - id: listCollections
+    intent: List the collections in a workspace
+    question: Which collections are in my workspace?
+  - id: createCollection
+    intent: Create a collection
+    question: How do I create a new collection in my workspace?
+  phrasing_ops: 11
   slug: mode-spaces-api
 - baseURL: https://app.mode.com/api
   baseurl_source: declared
   description: The Verify API from Mode — 1 operation(s) for verify.
   name: Mode Verify API
+  phrasing_intents:
+  - id: verifyCurrentUser
+    intent: Check that my API token is valid
+    question: Is my API token still working?
+  phrasing_ops: 1
   slug: mode-verify-api
 artifact_total: 31
 collections:
@@ -363,7 +540,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
     access_clarity: 74.5
     contract_governance: 18.2
@@ -371,7 +548,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 19.0
-  previous_composite: 51.8
+  previous_composite: 52.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -388,8 +565,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -408,10 +585,13 @@ skill_count: 3
 skills:
 - name: Explore Mode data sources and run datasets
   slug: mode-manage-data-sources-and-datasets
+  url: https://artifacts.apis.io/mode/skills/mode-manage-data-sources-and-datasets.md
 - name: Run a Mode report and download its results
   slug: mode-run-report-and-download-results
+  url: https://artifacts.apis.io/mode/skills/mode-run-report-and-download-results.md
 - name: Schedule a Mode report and manage subscriptions
   slug: mode-schedule-and-subscribe-report
+  url: https://artifacts.apis.io/mode/skills/mode-schedule-and-subscribe-report.md
 slug: mode
 tags:
 - Company

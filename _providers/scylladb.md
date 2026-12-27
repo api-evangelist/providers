@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -70,36 +72,149 @@ apis:
   baseurl_source: declared
   description: The Account Cluster Network API from ScyllaDB — 4 operation(s) for account cluster network.
   name: ScyllaDB Account Cluster Network API
+  phrasing_intents:
+  - id: createFirewallAllowedRule
+    intent: Allow an IP address on a cluster's firewall
+    question: How do I let a specific IP address connect to my cluster?
+  - id: getFirewallAllowedRules
+    intent: List a cluster's firewall allowed rules
+    question: Which IP addresses are allowed to reach my cluster's firewall?
+  - id: deleteFirewallAllowedRule
+    intent: Remove a firewall allowed rule
+    question: Can I block an IP address that's already allowed on my cluster?
+  - id: getVPCPeeringList
+    intent: List VPC peering connections for a cluster
+    question: Which VPCs is my cluster peered with?
+  - id: createVPCPeering
+    intent: Create VPC peering to a cluster
+    question: How do I peer my VPC with a ScyllaDB Cloud cluster?
+  - id: getVPCPeeringInfo
+    intent: Get a VPC peering connection
+    question: What are the details of one VPC peering connection?
+  - id: updateVPCPeering
+    intent: Update a VPC peering connection
+    question: Can I change the CIDR block of an existing VPC peering?
+  - id: deleteVPCPeering
+    intent: Delete a VPC peering connection
+    question: Can I remove a VPC peering connection from my cluster?
+  phrasing_ops: 8
   slug: scylladb-account-cluster-network-api
 - baseURL: https://api.cloud.scylladb.com
   baseurl_source: declared
   description: The Account network cluster connection API from ScyllaDB — 2 operation(s) for account network cluster connection.
   name: ScyllaDB Account network cluster connection API
+  phrasing_intents:
+  - id: getConnections
+    intent: List VPC connections to a cluster
+    question: Which VPC connections exist between my cluster and my VPC?
+  - id: createConnection
+    intent: Create a VPC connection to a cluster
+    question: How do I connect my VPC to a ScyllaDB cluster?
+  - id: getConnection
+    intent: Get a VPC connection
+    question: What CIDR ranges does a specific VPC connection allow?
+  - id: updateConnection
+    intent: Update a VPC connection
+    question: Can I change the CIDR ranges on an existing connection?
+  - id: recreateConnection
+    intent: Recreate a VPC connection
+    question: Can I recreate a cluster connection's cloud objects and update its external ID?
+  - id: deleteConnection
+    intent: Delete a VPC connection
+    question: How do I disconnect my VPC from a cluster?
+  phrasing_ops: 6
   slug: scylladb-account-network-cluster-connection-api
 - baseURL: https://api.cloud.scylladb.com
   baseurl_source: declared
   description: The Cluster API from ScyllaDB — 10 operation(s) for cluster.
   name: ScyllaDB Cluster API
+  phrasing_intents:
+  - id: getClusters
+    intent: List clusters in an account
+    question: Which ScyllaDB clusters belong to my account?
+  - id: deleteCluster
+    intent: Delete a cluster asynchronously
+    question: How do I delete a cluster I no longer need?
+  - id: resizeCluster
+    intent: Resize a cluster's node count
+    question: Can I scale a cluster up or down by changing the number of nodes?
+  - id: updateDcScalingPolicy
+    intent: Update a data center's scaling policy
+    question: How do I change the instance types a data center scales to?
+  - id: createCluster
+    intent: Create a new cluster
+    question: How do I spin up a new ScyllaDB cluster?
+  - id: getClusterDetails
+    intent: Get full details of one cluster
+    question: What are the full details of a specific cluster?
+  - id: getClusterNodes
+    intent: List the nodes in a cluster
+    question: Which nodes are running in my cluster?
+  - id: getClusterDCs
+    intent: List the data centers of a cluster
+    question: Which data centers does my cluster span?
+  phrasing_ops: 10
   slug: scylladb-cluster-api
 - baseURL: https://api.cloud.scylladb.com
   baseurl_source: declared
   description: The Cluster Request API from ScyllaDB — 2 operation(s) for cluster request.
   name: ScyllaDB Cluster Request API
+  phrasing_intents:
+  - id: getClusterRequests
+    intent: List cluster requests for a cluster
+    question: What cluster requests have been made for my cluster?
+  - id: getClusterRequestById
+    intent: Get a cluster request
+    question: What are the details of a specific cluster request?
+  phrasing_ops: 2
   slug: scylladb-cluster-request-api
 - baseURL: https://api.cloud.scylladb.com
   baseurl_source: declared
   description: The Deployment API from ScyllaDB — 4 operation(s) for deployment.
   name: ScyllaDB Deployment API
+  phrasing_intents:
+  - id: getCloudProviders
+    intent: List cloud providers supported for deployments
+    question: Which cloud providers can I deploy ScyllaDB Cloud on?
+  - id: getScyllaVersions
+    intent: List available ScyllaDB Cloud service versions
+    question: Which ScyllaDB Cloud service versions can I deploy?
+  - id: getCloudProviderRegions
+    intent: List regions available for a cloud provider
+    question: Which regions does a given cloud provider support for deployments?
+  - id: getCloudProviderRegion
+    intent: List instance types for a cloud provider region
+    question: Which instance types are available in a specific region of a cloud provider?
+  phrasing_ops: 4
   slug: scylladb-deployment-api
 - baseURL: https://api.cloud.scylladb.com
   baseurl_source: declared
   description: The Pricing API from ScyllaDB — 1 operation(s) for pricing.
   name: ScyllaDB Pricing API
+  phrasing_intents:
+  - id: searchPricing
+    intent: Search pricing items
+    question: What does a given infrastructure cost in ScyllaDB Cloud?
+  phrasing_ops: 1
   slug: scylladb-pricing-api
 - baseURL: http://localhost:10000
   baseurl_source: declared
   description: The Vector Search API from ScyllaDB — 1 operation(s) for vector search.
   name: ScyllaDB Vector Search API
+  phrasing_intents:
+  - id: installVectorSearch
+    intent: Install vector search nodes in a datacenter
+    question: How do I add vector search nodes to a datacenter?
+  - id: deleteVectorSearch
+    intent: Remove vector search nodes from a datacenter
+    question: How do I remove vector search nodes from a datacenter?
+  - id: getVectorSearchInfo
+    intent: Get vector search node info for a datacenter
+    question: Which vector search nodes are running in my cluster's datacenter?
+  - id: resizeVectorSearch
+    intent: Resize vector search nodes in a datacenter
+    question: Can I resize vector search nodes in a datacenter?
+  phrasing_ops: 4
   slug: scylladb-vector-search-api
 artifact_total: 56
 collections:
@@ -405,13 +520,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 48.26
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 73.8
     catalog_earned_first_party: 12.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
     access_clarity: 44.7
     contract_governance: 23.5
@@ -419,7 +534,7 @@ score:
     developer_ergonomics: 44.7
     discoverability: 57.1
     operational_transparency: 38.1
-  previous_composite: 47.6
+  previous_composite: 48.3
   provenance:
     agentic_access: derived
     contracts:
@@ -433,8 +548,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

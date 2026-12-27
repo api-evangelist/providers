@@ -7,7 +7,6 @@ access_model:
   public: false
   source:
   - authentication
-  - rate-limits
   - security
   - sandbox
   trial: false
@@ -40,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 0
@@ -62,31 +63,6 @@ apis:
 - description: REST data-integration API for Crunchtime's Inventory Management, Labor & Scheduling, and Cruise products. GET and POST operations move employees, locations, budgets, categories, products, recipes, sal
   name: Crunchtime Inventory & Labor APIs
   slug: crunchtime-inventory-labor-apis
-- baseURL: https://webservices.net-chef.com
-  baseurl_source: declared
-  description: The Application User service is used to create and retrieve user profiles where each user is assigned a unique User ID and password for logging in to Enterprise Manager, Net-Chef, or the Teamworx Mana
-  name: Crunchtime Information Systems Application User Service API
-  phrasing_intents:
-  - id: getAllApplicationUsersV1UsingGET
-    intent: List application users with basic details
-    question: Which application users are active at a site?
-  - id: getApplicationUsersByPageV1UsingGET
-    intent: Page through application users with details
-    question: Can I page through every application user with full details?
-  - id: saveApplicationUsersV1UsingPOST
-    intent: Create or update an application user (cruise path)
-    question: How do I create a new application user at a site using the cruise path?
-  - id: getApplicationuserV1GetAllApplicationUsers
-    intent: List application users (applicationuser path)
-    question: Which application users exist at a site using the applicationuser path?
-  - id: getApplicationuserV1GetApplicationUsersByPage
-    intent: Page through application users on the main inventory API
-    question: Can I page through application users from the main inventory API endpoint?
-  - id: postApplicationuserV1SaveApplicationUser
-    intent: Create or update an application user
-    question: Can I create a new application user?
-  phrasing_ops: 6
-  slug: crunchtime-information-systems-application-user-service-api
 - baseURL: https://webservices.net-chef.com
   baseurl_source: declared
   description: The Authentication Service is allowing to validate user access to a franchisee site using a username and password.
@@ -160,31 +136,6 @@ apis:
   slug: crunchtime-information-systems-commissary-order-service-api
 - baseURL: https://webservices.net-chef.com
   baseurl_source: declared
-  description: The Company Product Service allows you to create and retrieve the global, above store list of products that can be used elsewhere in the application, including recipe components (see the Recipe Enhanc
-  name: Crunchtime Information Systems Company Product Enhanced Service API
-  phrasing_intents:
-  - id: getAllCompanyProductsEnhancedV1UsingGET
-    intent: List all company products with optional details
-    question: Which company products are set up across our company?
-  - id: getCompanyProductsEnhancedByPageV1UsingGET
-    intent: List company products one page at a time
-    question: How do I page through enhanced company product records when there are too many for one response?
-  - id: saveCompanyProductEnhancedV1UsingPOST
-    intent: Create or update a company product (cruise platform)
-    question: How do I create a company product on the cruise platform?
-  - id: getCompanyproductV1GetAllCompanyProductsEnhanced
-    intent: Search company products (company product service)
-    question: How do I find company products by name or category?
-  - id: getCompanyproductV1GetCompanyProductsEnhancedByPage
-    intent: Search company products by category
-    question: Which company products belong to a product category?
-  - id: postCompanyproductV1SaveCompanyProductsEnhanced
-    intent: Create or update company products (company product service)
-    question: How do I create a company product in the company product service?
-  phrasing_ops: 6
-  slug: crunchtime-information-systems-company-product-enhanced-service-api
-- baseURL: https://webservices.net-chef.com
-  baseurl_source: declared
   description: The Confirm Receipt Standard Service allows you to create and retrieve confirmation receipts.
   name: Crunchtime Information Systems Confirm Receipt Standard Service API
   phrasing_intents:
@@ -201,31 +152,6 @@ apis:
   slug: crunchtime-information-systems-confirm-receipt-standard-service-api
 - baseURL: https://webservices.net-chef.com
   baseurl_source: declared
-  description: The Currency Ratios Service is used to enter the exchange rates that will to convert monetary values from one currency to another. The "toCurrencyCode" is equal to the base currency in Enterprise Mana
-  name: Crunchtime Information Systems Currency Ratio Service API
-  phrasing_intents:
-  - id: getAllCurrencyRatioV1UsingGET_1
-    intent: List currency exchange ratios (cruise)
-    question: What exchange rates are set up for a location on the cruise platform?
-  - id: getCurrencyRatioByPageV1UsingGET_1
-    intent: List cruise currency ratios page by page
-    question: Can I page through cruise currency ratios with a page number?
-  - id: saveCurrencyRatioUsingPOST_1
-    intent: Set a cruise currency exchange rate
-    question: How do I set the exchange rate for a location on the cruise platform?
-  - id: getAllCurrencyRatioV1UsingGET
-    intent: Get a single currency exchange rate
-    question: What is the current exchange rate between two currencies?
-  - id: getCurrencyRatioByPageV1UsingGET
-    intent: List currency ratios page by page
-    question: Can I page through all currency exchange rates?
-  - id: saveCurrencyRatioUsingPOST
-    intent: Save or update a currency exchange ratio
-    question: How do I set the exchange rate between two currencies?
-  phrasing_ops: 6
-  slug: crunchtime-information-systems-currency-ratio-service-api
-- baseURL: https://webservices.net-chef.com
-  baseurl_source: declared
   description: The Customer Order Enhanced service allows you to create and retrieve customer orders.
   name: Crunchtime Information Systems Customer Order Enhanced Service API
   phrasing_intents:
@@ -240,31 +166,6 @@ apis:
     question: How do I create a new customer order?
   phrasing_ops: 3
   slug: crunchtime-information-systems-customer-order-enhanced-service-api
-- baseURL: https://webservices.net-chef.com
-  baseurl_source: declared
-  description: The Customer Service can be used to create a “Customer” that is an establishment or outlet to which a Crunchtime Location sells or distributes products and/or produced Recipe items. It may be an outle
-  name: Crunchtime Information Systems Customer Service API
-  phrasing_intents:
-  - id: getAllCustomerRecordsV1UsingGET
-    intent: List cruise customers
-    question: How do I list all cruise customers at a location?
-  - id: getCustomerRecordsByPageV1UsingGET
-    intent: List cruise customers page by page
-    question: How do I page through cruise customers?
-  - id: saveCustomerRecordsUsingPOST
-    intent: Create or update a cruise customer
-    question: How do I create a new cruise customer?
-  - id: getCustomerV1GetAllCustomers
-    intent: List inventory-labor customers
-    question: How do I list all inventory-labor customers?
-  - id: getCustomerV1GetCustomersByPage
-    intent: List inventory-labor customers page by page
-    question: How do I page through inventory-labor customers?
-  - id: postCustomerV1SaveCustomers
-    intent: Create or update an inventory-labor customer
-    question: How do I create a new inventory-labor customer?
-  phrasing_ops: 6
-  slug: crunchtime-information-systems-customer-service-api
 - baseURL: https://webservices.net-chef.com
   baseurl_source: declared
   description: The Daily Prep Service allows you to create, update, finalize, cancel, or retrieve daily prep transactions.
@@ -313,131 +214,6 @@ apis:
     question: How do I add a new employee to the system?
   phrasing_ops: 5
   slug: crunchtime-information-systems-employee-service-api
-- baseURL: https://webservices.net-chef.com
-  baseurl_source: declared
-  description: The General Ledger services allows the Crunchtime applications to be aligned with the company’s accounting and bookkeeping systems. General Ledger codes and descriptions are associated with P&L groupi
-  name: Crunchtime Information Systems General Ledger Service API
-  phrasing_intents:
-  - id: getAllGeneralLedgersV1UsingGET
-    intent: List general ledger entries (cruise)
-    question: Can I pull all the general ledger entries for the cruise site?
-  - id: saveGeneralLedgerV1UsingPOST
-    intent: Create or update a general ledger entry (cruise)
-    question: How do I post a new general ledger entry to the cruise platform?
-  - id: getGeneralledgerV1GetAllGeneralLedgers
-    intent: List all inventory and labor general ledger entries
-    question: What general ledger entries exist in the inventory and labor system?
-  - id: postGeneralledgerV1SaveGeneralLedger
-    intent: Create or update a general ledger entry (inventory)
-    question: How do I create a new ledger entry in the inventory system?
-  phrasing_ops: 4
-  slug: crunchtime-information-systems-general-ledger-service-api
-- baseURL: https://webservices.net-chef.com
-  baseurl_source: declared
-  description: The Hierarchy Service is used to group locations together for reporting purposes. For example, if the company is a national restaurant chain divided into six regions, setting up the hierarchy configur
-  name: Crunchtime Information Systems Hierarchy Service API
-  phrasing_intents:
-  - id: getHierarchiesV1UsingGET
-    intent: List hierarchies (v1)
-    question: Which hierarchies are defined in the v1 cruise platform API?
-  - id: getHierarchyDetailsV1UsingGET
-    intent: Get a hierarchy's details (v1)
-    question: What does a specific hierarchy contain, per the v1 cruise platform API?
-  - id: saveHierarchyV1UsingPOST
-    intent: Create, update or delete a hierarchy (v1)
-    question: How do I create a new hierarchy with the v1 cruise platform API?
-  - id: getHierarchiesV2UsingGET
-    intent: List hierarchies (v2)
-    question: Which hierarchies exist in the v2 API?
-  - id: getHierarchyDetailsV2UsingGET
-    intent: Get a hierarchy's details (v2)
-    question: What does a specific hierarchy contain, per the v2 API?
-  - id: saveHierarchyV2UsingPOST
-    intent: Create, update or delete a hierarchy (v2)
-    question: How do I create a hierarchy with the v2 API?
-  phrasing_ops: 6
-  slug: crunchtime-information-systems-hierarchy-service-api
-- baseURL: https://webservices.net-chef.com
-  baseurl_source: declared
-  description: 'The Inventory Service combines a series of get and post calls used to update and review the quantity and value of a location stock on hand including: -Inventory Adjustments (Waste) -Value Adjustments '
-  name: Crunchtime Information Systems Inventory Service API
-  phrasing_intents:
-  - id: getAllInventoryAdjustmentV1UsingGET
-    intent: List waste transactions by date and location
-    question: How do I pull inventory waste transactions for a location on a given day?
-  - id: getInventoryAdjustmentByPageV1UsingGET
-    intent: Page through waste transactions by date and location
-    question: Can I page through inventory waste transactions for a location?
-  - id: saveInventoryAdjustmentUsingPOST
-    intent: Create or update an inventory adjustment
-    question: How do I record a waste transaction in inventory?
-  - id: getAllInventoryValueAdjustmentV1UsingGET
-    intent: List inventory value adjustments by date and location
-    question: How do I list inventory value adjustments for a location?
-  - id: getInventoryValueAdjustmentByPageV1UsingGET
-    intent: Get a cruise inventory value adjustment
-    question: How do I see waste transactions between the cruise ships for a date?
-  - id: saveInventoryValueAdjustmentUsingPOST
-    intent: Record or update a cruise inventory value adjustment
-    question: How do I log a waste transaction for the cruise ships?
-  - id: getAllPhysicalInventoryStandardUsingGET
-    intent: List physical inventory counts by date and location
-    question: How do I get the physical count of a product at a location?
-  - id: getPhysicalInventoryStandardByPageV1UsingGET
-    intent: Page through physical inventory counts by date and location
-    question: Can I page through a location's physical inventory counts?
-  phrasing_ops: 21
-  slug: crunchtime-information-systems-inventory-service-api
-- baseURL: https://webservices.net-chef.com
-  baseurl_source: declared
-  description: The Location Product Pricing Service API from Crunchtime Information Systems — 6 operation(s) for location product pricing service.
-  name: Crunchtime Information Systems Location Product Pricing Service API
-  phrasing_intents:
-  - id: getAllLocationProductPricingV1UsingGET
-    intent: Get all product pricing for a location
-    question: How do I pull every product price for a cruise location?
-  - id: getLocationProductPricingByPageV1UsingGET
-    intent: Get product pricing for a location, page by page
-    question: Can I page through a location's product pricing?
-  - id: saveLocationProductPricingUsingPOST
-    intent: Set or update a product's price at a location
-    question: How do I set a product's price at a cruise location?
-  - id: getLocationproductpricingV1GetAllLocationProductPricing
-    intent: Get all product pricing for a location (legacy)
-    question: What does the older legacy endpoint return for a location's product pricing?
-  - id: getLocationproductpricingV1GetLocationProductPricingByPage
-    intent: Get product pricing for a location, page by page (legacy)
-    question: Can I page through a location's product pricing with the legacy endpoint?
-  - id: postLocationproductpricingV1SaveLocationProductPricing
-    intent: Save a product's price at a location
-    question: How do I set a product price for a location?
-  phrasing_ops: 6
-  slug: crunchtime-information-systems-location-product-pricing-service-api
-- baseURL: https://webservices.net-chef.com
-  baseurl_source: declared
-  description: 'The Locations Service allows you to review and configure general information about each location (restaurant, venue etc.) such as the address and phone number, as well as detailed preference settings '
-  name: Crunchtime Information Systems Location Service API
-  phrasing_intents:
-  - id: getAllLocationsV1UsingGET
-    intent: List all cruise locations
-    question: How do I get every location from the cruise platform?
-  - id: getLocationsByPageV1UsingGET
-    intent: List cruise locations page by page
-    question: How do I page through cruise locations when there are many?
-  - id: saveLocationV1UsingPOST
-    intent: Create or update a cruise location
-    question: How do I create a new location on the cruise platform?
-  - id: getLocationV1GetAllLocations
-    intent: List all locations
-    question: How do I get every location from the main location service?
-  - id: getLocationV1GetLocationsByPage
-    intent: Search and list locations
-    question: Which company locations are active or closed?
-  - id: postLocationV1SaveLocation
-    intent: Create or update a location
-    question: How do I add a new company location?
-  phrasing_ops: 6
-  slug: crunchtime-information-systems-location-service-api
 - baseURL: https://webservices.net-chef.com
   baseurl_source: declared
   description: The Nutrition Service is used to create and retrieve data for Nutrition Product records.
@@ -491,31 +267,6 @@ apis:
   slug: crunchtime-information-systems-pbi-service-api
 - baseURL: https://webservices.net-chef.com
   baseurl_source: declared
-  description: The Projected Consumption service is used to get Consumption data that has been systematically calculated based on a Location's Suggested Order configuration, or post Projected Consumption, overriding
-  name: Crunchtime Information Systems Projected Consumption Service API
-  phrasing_intents:
-  - id: getAllProjectedConsumptionV1UsingGET
-    intent: Get all projected consumption entries
-    question: How do I pull every projected consumption entry for a location on a date?
-  - id: getProjectedConsumptionByPageV1UsingGET
-    intent: Get projected consumption by page
-    question: How do I page through projected consumption entries for a location?
-  - id: saveProjectedConsumptionUsingPOST
-    intent: Create or update projected consumption
-    question: How do I create a projected consumption entry for a location?
-  - id: getProjectedconsumptionV1GetAllProjectedConsumption
-    intent: Get all projected consumption (legacy path)
-    question: Is there an older path that returns all projected consumption entries for a location?
-  - id: getProjectedconsumptionV1GetProjectedConsumptionByPage
-    intent: Get projected consumption by page (legacy path)
-    question: Is there an older path that pages projected consumption entries for a location?
-  - id: postProjectedconsumptionV1SaveProjectedConsumption
-    intent: Create or update projected consumption (legacy path)
-    question: Is there an older path that creates or updates projected consumption?
-  phrasing_ops: 6
-  slug: crunchtime-information-systems-projected-consumption-service-api
-- baseURL: https://webservices.net-chef.com
-  baseurl_source: declared
   description: The Purchase Order Service allows you to create and retrieve vendor order records.
   name: Crunchtime Information Systems Purchase Order Service API
   phrasing_intents:
@@ -533,31 +284,6 @@ apis:
     question: How do I save a batch of purchase order rows?
   phrasing_ops: 4
   slug: crunchtime-information-systems-purchase-order-service-api
-- baseURL: https://webservices.net-chef.com
-  baseurl_source: declared
-  description: The Recipe Service is used to create or extract recipe data including the header and component details. Recipes are created in Crunchtime for the purpose of inventory depletion. They are used to deple
-  name: Crunchtime Information Systems Recipe Enhanced Service API
-  phrasing_intents:
-  - id: getAllRecipesEnhancedV1UsingGET_1
-    intent: List enhanced recipes (v1)
-    question: Can I get every enhanced recipe for a cruise location?
-  - id: getRecipesEnhancedByPageV1UsingGET_1
-    intent: List recipes page by page (v1)
-    question: Can I page through recipes with the v1 cruise recipe endpoint?
-  - id: saveRecipesUsingPOST_1
-    intent: Save enhanced recipes (v1)
-    question: How do I create or update recipes through the v1 endpoint?
-  - id: getAllRecipesEnhancedV2UsingGET
-    intent: List all recipes (v2)
-    question: How do I get every recipe from the v2 recipe endpoint?
-  - id: getRecipesEnhancedByPageV2UsingGET
-    intent: List recipes page by page (v2)
-    question: Can I page through recipes with the v2 recipe endpoint?
-  - id: saveRecipesV2UsingPOST
-    intent: Save enhanced recipes (v2)
-    question: How do I save enhanced recipes with the v2 endpoint?
-  phrasing_ops: 6
-  slug: crunchtime-information-systems-recipe-enhanced-service-api
 - baseURL: https://webservices.net-chef.com
   baseurl_source: declared
   description: The Recipe Location Service allows you to create and retrieve location specific recipes.
@@ -623,34 +349,6 @@ apis:
   slug: crunchtime-information-systems-sales-mix-service-api
 - baseURL: https://webservices.net-chef.com
   baseurl_source: declared
-  description: The Scheduled Export service is an API that Crunchtime customers can use to download export files that have been generated via Scheduled Events in Enterprise Manager and convert the file content to JS
-  name: Crunchtime Information Systems Scheduled Export Service API
-  phrasing_intents:
-  - id: downloadScheduledExportsV1UsingGET
-    intent: Download a scheduled export (v1)
-    question: How do I download a scheduled export file using the v1 endpoint?
-  - id: getAllScheduledExportsV1UsingGET
-    intent: List scheduled exports (v1)
-    question: Which scheduled exports are waiting to be downloaded?
-  - id: markScheduledExportsV1UsingPUT
-    intent: Mark a scheduled export as downloaded (v1)
-    question: How do I mark a scheduled export as downloaded using the v1 endpoint?
-  - id: getScheduledexportV1DownloadScheduledExport
-    intent: Download a scheduled export (v1, legacy path)
-    question: Is there an older path to download scheduled exports?
-  - id: getScheduledexportV1GetAllScheduledExports
-    intent: List scheduled exports (v1, legacy path)
-    question: Can I list scheduled exports using the older scheduledexport path?
-  - id: putScheduledexportV1MarkScheduledExport
-    intent: Mark scheduled exports as processed
-    question: How do I flag scheduled exports as processed after downloading them?
-  - id: downloadScheduledExportsV2UsingGET
-    intent: Download a scheduled export (v2)
-    question: How do I download a scheduled export with its file content in the response?
-  phrasing_ops: 7
-  slug: crunchtime-information-systems-scheduled-export-service-api
-- baseURL: https://webservices.net-chef.com
-  baseurl_source: declared
   description: The Storage Location service offers viewing and managing data associated with primary and secondary storage locations.
   name: Crunchtime Information Systems Storage Location Service API
   phrasing_intents:
@@ -712,31 +410,6 @@ apis:
   slug: crunchtime-information-systems-uda-service-api
 - baseURL: https://webservices.net-chef.com
   baseurl_source: declared
-  description: The Vendor Location Service enables for quick setup of vendor locations for companies with large amounts of locationspecific information per vendor, such as payment terms, order minimums, email addres
-  name: Crunchtime Information Systems Vendor Location Service API
-  phrasing_intents:
-  - id: getAllVendorLocationV1UsingGET
-    intent: List vendor locations (cruise path)
-    question: Which vendors are located at a given location code?
-  - id: getVendorLocationByPageV1UsingGET
-    intent: List vendor locations by page (cruise path)
-    question: Can I page through vendor location records?
-  - id: saveVendorLocationV1UsingPOST
-    intent: Create or update a vendor location (cruise path)
-    question: How do I add a vendor location for a location code?
-  - id: getVendorlocationV1GetAllVendorLocation
-    intent: List vendor locations by vendor or location code
-    question: Which locations does a particular vendor code serve in Crunchtime?
-  - id: getVendorlocationV1GetVendorLocationByPage
-    intent: List vendor locations by page
-    question: Can I page through many vendor locations?
-  - id: postVendorlocationV1SaveVendorLocation
-    intent: Create or update a vendor location
-    question: How do I add a vendor location?
-  phrasing_ops: 6
-  slug: crunchtime-information-systems-vendor-location-service-api
-- baseURL: https://webservices.net-chef.com
-  baseurl_source: declared
   description: The Vendor Payment service allows you to create and retrieve payment information that typically comes from an Accounts Payable system. The Post call will update reconciled Vendor Orders and Purchase b
   name: Crunchtime Information Systems Vendor Payment Service API
   phrasing_intents:
@@ -766,6 +439,334 @@ apis:
   slug: crunchtime-information-systems-vendor-product-pricing-service-api
 - baseURL: https://webservices.net-chef.com
   baseurl_source: declared
+  description: The Application User service is used to create and retrieve user profiles where each user is assigned a unique User ID and password for logging in to Enterprise Manager, Net-Chef, or the Teamworx Mana
+  name: Crunchtime Information Systems Application User Service API
+  phrasing_intents:
+  - id: getAllApplicationUsersV1UsingGET
+    intent: List application users with basic details
+    question: Which application users are active at a site?
+  - id: getApplicationUsersByPageV1UsingGET
+    intent: Page through application users with details
+    question: Can I page through every application user with full details?
+  - id: saveApplicationUsersV1UsingPOST
+    intent: Create or update an application user (cruise path)
+    question: How do I create a new application user at a site using the cruise path?
+  - id: getAllApplicationUsersV1UsingGET
+    intent: List application users (applicationuser path)
+    question: Which application users exist at a site using the applicationuser path?
+  - id: getApplicationUsersByPageV1UsingGET
+    intent: Page through application users on the main inventory API
+    question: Can I page through application users from the main inventory API endpoint?
+  - id: saveApplicationUsersV1UsingPOST
+    intent: Create or update an application user
+    question: Can I create a new application user?
+  phrasing_ops: 6
+  slug: crunchtime-information-systems-application-user-service-api
+- baseURL: https://webservices.net-chef.com
+  baseurl_source: declared
+  description: The Company Product Service allows you to create and retrieve the global, above store list of products that can be used elsewhere in the application, including recipe components (see the Recipe Enhanc
+  name: Crunchtime Information Systems Company Product Enhanced Service API
+  phrasing_intents:
+  - id: getAllCompanyProductsEnhancedV1UsingGET
+    intent: List all company products with optional details
+    question: Which company products are set up across our company?
+  - id: getCompanyProductsEnhancedByPageV1UsingGET
+    intent: List company products one page at a time
+    question: How do I page through enhanced company product records when there are too many for one response?
+  - id: saveCompanyProductEnhancedV1UsingPOST
+    intent: Create or update a company product (cruise platform)
+    question: How do I create a company product on the cruise platform?
+  - id: getAllCompanyProductsEnhancedV1UsingGET
+    intent: Search company products (company product service)
+    question: How do I find company products by name or category?
+  - id: getCompanyProductsEnhancedByPageV1UsingGET
+    intent: Search company products by category
+    question: Which company products belong to a product category?
+  - id: saveCompanyProductEnhancedV1UsingPOST
+    intent: Create or update company products (company product service)
+    question: How do I create a company product in the company product service?
+  phrasing_ops: 6
+  slug: crunchtime-information-systems-company-product-enhanced-service-api
+- baseURL: https://webservices.net-chef.com
+  baseurl_source: declared
+  description: The Currency Ratios Service is used to enter the exchange rates that will to convert monetary values from one currency to another. The "toCurrencyCode" is equal to the base currency in Enterprise Mana
+  name: Crunchtime Information Systems Currency Ratio Service API
+  phrasing_intents:
+  - id: getAllCurrencyRatioV1UsingGET_1
+    intent: List currency exchange ratios (cruise)
+    question: What exchange rates are set up for a location on the cruise platform?
+  - id: getCurrencyRatioByPageV1UsingGET_1
+    intent: List cruise currency ratios page by page
+    question: Can I page through cruise currency ratios with a page number?
+  - id: saveCurrencyRatioUsingPOST_1
+    intent: Set a cruise currency exchange rate
+    question: How do I set the exchange rate for a location on the cruise platform?
+  - id: getAllCurrencyRatioV1UsingGET
+    intent: Get a single currency exchange rate
+    question: What is the current exchange rate between two currencies?
+  - id: getCurrencyRatioByPageV1UsingGET
+    intent: List currency ratios page by page
+    question: Can I page through all currency exchange rates?
+  - id: saveCurrencyRatioUsingPOST
+    intent: Save or update a currency exchange ratio
+    question: How do I set the exchange rate between two currencies?
+  phrasing_ops: 6
+  slug: crunchtime-information-systems-currency-ratio-service-api
+- baseURL: https://webservices.net-chef.com
+  baseurl_source: declared
+  description: The Customer Service can be used to create a “Customer” that is an establishment or outlet to which a Crunchtime Location sells or distributes products and/or produced Recipe items. It may be an outle
+  name: Crunchtime Information Systems Customer Service API
+  phrasing_intents:
+  - id: getAllCustomerRecordsV1UsingGET
+    intent: List cruise customers
+    question: How do I list all cruise customers at a location?
+  - id: getCustomerRecordsByPageV1UsingGET
+    intent: List cruise customers page by page
+    question: How do I page through cruise customers?
+  - id: saveCustomerRecordsUsingPOST
+    intent: Create or update a cruise customer
+    question: How do I create a new cruise customer?
+  - id: getAllCustomerRecordsV1UsingGET
+    intent: List inventory-labor customers
+    question: How do I list all inventory-labor customers?
+  - id: getCustomerRecordsByPageV1UsingGET
+    intent: List inventory-labor customers page by page
+    question: How do I page through inventory-labor customers?
+  - id: saveCustomerRecordsUsingPOST
+    intent: Create or update an inventory-labor customer
+    question: How do I create a new inventory-labor customer?
+  phrasing_ops: 6
+  slug: crunchtime-information-systems-customer-service-api
+- baseURL: https://webservices.net-chef.com
+  baseurl_source: declared
+  description: The General Ledger services allows the Crunchtime applications to be aligned with the company’s accounting and bookkeeping systems. General Ledger codes and descriptions are associated with P&L groupi
+  name: Crunchtime Information Systems General Ledger Service API
+  phrasing_intents:
+  - id: getAllGeneralLedgersV1UsingGET
+    intent: List general ledger entries (cruise)
+    question: Can I pull all the general ledger entries for the cruise site?
+  - id: saveGeneralLedgerV1UsingPOST
+    intent: Create or update a general ledger entry (cruise)
+    question: How do I post a new general ledger entry to the cruise platform?
+  - id: getAllGeneralLedgersV1UsingGET
+    intent: List all inventory and labor general ledger entries
+    question: What general ledger entries exist in the inventory and labor system?
+  - id: saveGeneralLedgerV1UsingPOST
+    intent: Create or update a general ledger entry (inventory)
+    question: How do I create a new ledger entry in the inventory system?
+  phrasing_ops: 4
+  slug: crunchtime-information-systems-general-ledger-service-api
+- baseURL: https://webservices.net-chef.com
+  baseurl_source: declared
+  description: The Hierarchy Service is used to group locations together for reporting purposes. For example, if the company is a national restaurant chain divided into six regions, setting up the hierarchy configur
+  name: Crunchtime Information Systems Hierarchy Service API
+  phrasing_intents:
+  - id: getHierarchiesV1UsingGET
+    intent: List hierarchies (v1)
+    question: Which hierarchies are defined in the v1 cruise platform API?
+  - id: getHierarchyDetailsV1UsingGET
+    intent: Get a hierarchy's details (v1)
+    question: What does a specific hierarchy contain, per the v1 cruise platform API?
+  - id: saveHierarchyV1UsingPOST
+    intent: Create, update or delete a hierarchy (v1)
+    question: How do I create a new hierarchy with the v1 cruise platform API?
+  - id: getHierarchiesV2UsingGET
+    intent: List hierarchies (v2)
+    question: Which hierarchies exist in the v2 API?
+  - id: getHierarchyDetailsV2UsingGET
+    intent: Get a hierarchy's details (v2)
+    question: What does a specific hierarchy contain, per the v2 API?
+  - id: saveHierarchyV2UsingPOST
+    intent: Create, update or delete a hierarchy (v2)
+    question: How do I create a hierarchy with the v2 API?
+  phrasing_ops: 6
+  slug: crunchtime-information-systems-hierarchy-service-api
+- baseURL: https://webservices.net-chef.com
+  baseurl_source: declared
+  description: 'The Inventory Service combines a series of get and post calls used to update and review the quantity and value of a location stock on hand including: -Inventory Adjustments (Waste) -Value Adjustments '
+  name: Crunchtime Information Systems Inventory Service API
+  phrasing_intents:
+  - id: getAllInventoryAdjustmentV1UsingGET
+    intent: List waste transactions by date and location
+    question: How do I pull inventory waste transactions for a location on a given day?
+  - id: getInventoryAdjustmentByPageV1UsingGET
+    intent: Page through waste transactions by date and location
+    question: Can I page through inventory waste transactions for a location?
+  - id: saveInventoryAdjustmentUsingPOST
+    intent: Create or update an inventory adjustment
+    question: How do I record a waste transaction in inventory?
+  - id: getAllInventoryValueAdjustmentV1UsingGET
+    intent: List inventory value adjustments by date and location
+    question: How do I list inventory value adjustments for a location?
+  - id: getInventoryValueAdjustmentByPageV1UsingGET
+    intent: Get a cruise inventory value adjustment
+    question: How do I see waste transactions between the cruise ships for a date?
+  - id: saveInventoryValueAdjustmentUsingPOST
+    intent: Record or update a cruise inventory value adjustment
+    question: How do I log a waste transaction for the cruise ships?
+  - id: getAllPhysicalInventoryStandardUsingGET
+    intent: List physical inventory counts by date and location
+    question: How do I get the physical count of a product at a location?
+  - id: getPhysicalInventoryStandardByPageV1UsingGET
+    intent: Page through physical inventory counts by date and location
+    question: Can I page through a location's physical inventory counts?
+  phrasing_ops: 21
+  slug: crunchtime-information-systems-inventory-service-api
+- baseURL: https://webservices.net-chef.com
+  baseurl_source: declared
+  description: The Location Product Pricing Service API from Crunchtime Information Systems, for location product pricing service.
+  name: Crunchtime Information Systems Location Product Pricing Service API
+  phrasing_intents:
+  - id: getAllLocationProductPricingV1UsingGET
+    intent: Get all product pricing for a location
+    question: How do I pull every product price for a cruise location?
+  - id: getLocationProductPricingByPageV1UsingGET
+    intent: Get product pricing for a location, page by page
+    question: Can I page through a location's product pricing?
+  - id: saveLocationProductPricingUsingPOST
+    intent: Set or update a product's price at a location
+    question: How do I set a product's price at a cruise location?
+  - id: getAllLocationProductPricingV1UsingGET
+    intent: Get all product pricing for a location (legacy)
+    question: What does the older legacy endpoint return for a location's product pricing?
+  - id: getLocationProductPricingByPageV1UsingGET
+    intent: Get product pricing for a location, page by page (legacy)
+    question: Can I page through a location's product pricing with the legacy endpoint?
+  - id: saveLocationProductPricingUsingPOST
+    intent: Save a product's price at a location
+    question: How do I set a product price for a location?
+  phrasing_ops: 6
+  slug: crunchtime-information-systems-location-product-pricing-service-api
+- baseURL: https://webservices.net-chef.com
+  baseurl_source: declared
+  description: 'The Locations Service allows you to review and configure general information about each location (restaurant, venue etc.) such as the address and phone number, as well as detailed preference settings '
+  name: Crunchtime Information Systems Location Service API
+  phrasing_intents:
+  - id: getAllLocationsV1UsingGET
+    intent: List all cruise locations
+    question: How do I get every location from the cruise platform?
+  - id: getLocationsByPageV1UsingGET
+    intent: List cruise locations page by page
+    question: How do I page through cruise locations when there are many?
+  - id: saveLocationV1UsingPOST
+    intent: Create or update a cruise location
+    question: How do I create a new location on the cruise platform?
+  - id: getAllLocationsV1UsingGET
+    intent: List all locations
+    question: How do I get every location from the main location service?
+  - id: getLocationsByPageV1UsingGET
+    intent: Search and list locations
+    question: Which company locations are active or closed?
+  - id: saveLocationV1UsingPOST
+    intent: Create or update a location
+    question: How do I add a new company location?
+  phrasing_ops: 6
+  slug: crunchtime-information-systems-location-service-api
+- baseURL: https://webservices.net-chef.com
+  baseurl_source: declared
+  description: The Projected Consumption service is used to get Consumption data that has been systematically calculated based on a Location's Suggested Order configuration, or post Projected Consumption, overriding
+  name: Crunchtime Information Systems Projected Consumption Service API
+  phrasing_intents:
+  - id: getAllProjectedConsumptionV1UsingGET
+    intent: Get all projected consumption entries
+    question: How do I pull every projected consumption entry for a location on a date?
+  - id: getProjectedConsumptionByPageV1UsingGET
+    intent: Get projected consumption by page
+    question: How do I page through projected consumption entries for a location?
+  - id: saveProjectedConsumptionUsingPOST
+    intent: Create or update projected consumption
+    question: How do I create a projected consumption entry for a location?
+  - id: getAllProjectedConsumptionV1UsingGET
+    intent: Get all projected consumption (legacy path)
+    question: Is there an older path that returns all projected consumption entries for a location?
+  - id: getProjectedConsumptionByPageV1UsingGET
+    intent: Get projected consumption by page (legacy path)
+    question: Is there an older path that pages projected consumption entries for a location?
+  - id: saveProjectedConsumptionUsingPOST
+    intent: Create or update projected consumption (legacy path)
+    question: Is there an older path that creates or updates projected consumption?
+  phrasing_ops: 6
+  slug: crunchtime-information-systems-projected-consumption-service-api
+- baseURL: https://webservices.net-chef.com
+  baseurl_source: declared
+  description: The Recipe Service is used to create or extract recipe data including the header and component details. Recipes are created in Crunchtime for the purpose of inventory depletion. They are used to deple
+  name: Crunchtime Information Systems Recipe Enhanced Service API
+  phrasing_intents:
+  - id: getAllRecipesEnhancedV1UsingGET_1
+    intent: List enhanced recipes (v1)
+    question: Can I get every enhanced recipe for a cruise location?
+  - id: getRecipesEnhancedByPageV1UsingGET_1
+    intent: List recipes page by page (v1)
+    question: Can I page through recipes with the v1 cruise recipe endpoint?
+  - id: saveRecipesUsingPOST_1
+    intent: Save enhanced recipes (v1)
+    question: How do I create or update recipes through the v1 endpoint?
+  - id: getAllRecipesEnhancedV2UsingGET
+    intent: List all recipes (v2)
+    question: How do I get every recipe from the v2 recipe endpoint?
+  - id: getRecipesEnhancedByPageV2UsingGET
+    intent: List recipes page by page (v2)
+    question: Can I page through recipes with the v2 recipe endpoint?
+  - id: saveRecipesV2UsingPOST
+    intent: Save enhanced recipes (v2)
+    question: How do I save enhanced recipes with the v2 endpoint?
+  phrasing_ops: 6
+  slug: crunchtime-information-systems-recipe-enhanced-service-api
+- baseURL: https://webservices.net-chef.com
+  baseurl_source: declared
+  description: The Scheduled Export service is an API that Crunchtime customers can use to download export files that have been generated via Scheduled Events in Enterprise Manager and convert the file content to JS
+  name: Crunchtime Information Systems Scheduled Export Service API
+  phrasing_intents:
+  - id: downloadScheduledExportsV1UsingGET
+    intent: Download a scheduled export (v1)
+    question: How do I download a scheduled export file using the v1 endpoint?
+  - id: getAllScheduledExportsV1UsingGET
+    intent: List scheduled exports (v1)
+    question: Which scheduled exports are waiting to be downloaded?
+  - id: markScheduledExportsV1UsingPUT
+    intent: Mark a scheduled export as downloaded (v1)
+    question: How do I mark a scheduled export as downloaded using the v1 endpoint?
+  - id: downloadScheduledExportsV1UsingGET
+    intent: Download a scheduled export (v1, legacy path)
+    question: Is there an older path to download scheduled exports?
+  - id: getAllScheduledExportsV1UsingGET
+    intent: List scheduled exports (v1, legacy path)
+    question: Can I list scheduled exports using the older scheduledexport path?
+  - id: markScheduledExportsV1UsingPUT
+    intent: Mark scheduled exports as processed
+    question: How do I flag scheduled exports as processed after downloading them?
+  - id: downloadScheduledExportsV2UsingGET
+    intent: Download a scheduled export (v2)
+    question: How do I download a scheduled export with its file content in the response?
+  phrasing_ops: 7
+  slug: crunchtime-information-systems-scheduled-export-service-api
+- baseURL: https://webservices.net-chef.com
+  baseurl_source: declared
+  description: The Vendor Location Service enables for quick setup of vendor locations for companies with large amounts of locationspecific information per vendor, such as payment terms, order minimums, email addres
+  name: Crunchtime Information Systems Vendor Location Service API
+  phrasing_intents:
+  - id: getAllVendorLocationV1UsingGET
+    intent: List vendor locations (cruise path)
+    question: Which vendors are located at a given location code?
+  - id: getVendorLocationByPageV1UsingGET
+    intent: List vendor locations by page (cruise path)
+    question: Can I page through vendor location records?
+  - id: saveVendorLocationV1UsingPOST
+    intent: Create or update a vendor location (cruise path)
+    question: How do I add a vendor location for a location code?
+  - id: getAllVendorLocationV1UsingGET
+    intent: List vendor locations by vendor or location code
+    question: Which locations does a particular vendor code serve in Crunchtime?
+  - id: getVendorLocationByPageV1UsingGET
+    intent: List vendor locations by page
+    question: Can I page through many vendor locations?
+  - id: saveVendorLocationV1UsingPOST
+    intent: Create or update a vendor location
+    question: How do I add a vendor location?
+  phrasing_ops: 6
+  slug: crunchtime-information-systems-vendor-location-service-api
+- baseURL: https://webservices.net-chef.com
+  baseurl_source: declared
   description: The Vendor Service is used to create/review records of all Vendors that can be used to record expenses in Crunchtime. Typically, a third-party system is the system of record for Vendors and vendor dat
   name: Crunchtime Information Systems Vendor Service API
   phrasing_intents:
@@ -775,20 +776,25 @@ apis:
   - id: saveVendorV1UsingPOST
     intent: Create or update vendors via the cruise vendor path
     question: How do I create a new vendor with the cruise vendor endpoint?
-  - id: getVendorV1GetAllVendors
+  - id: getAllVendorsV1UsingGET
     intent: List all vendors
     question: Can I get every vendor in the inventory and labor system?
-  - id: postVendorV1SaveVendor
+  - id: saveVendorV1UsingPOST
     intent: Create or update vendors via the inventory vendor path
     question: How do I create or update vendors through the inventory vendor path?
   phrasing_ops: 4
   slug: crunchtime-information-systems-vendor-service-api
-artifact_total: 118
+artifact_total: 144
 common:
+- group: other
+  href: https://artifacts.apis.io/crunchtime-information-systems/overlays/crunchtime-information-systems-application-user-service-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/crunchtime-information-systems-application-user-service-api-phrasing-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/crunchtime-information-systems/capabilities/crunchtime-information-systems-capability-edges.yml
   title: Crunchtime Information Systems Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/crunchtime-information-systems-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/crunchtime-information-systems/agentic-access/crunchtime-information-systems-agentic-access.yml
@@ -828,12 +834,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/crunchtime-information-systems/hosts/crunchtime-information-systems-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/crunchtime-information-systems-hosts.yml
 - group: other
   href: https://artifacts.apis.io/crunchtime-information-systems/vendors/crunchtime-information-systems-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/crunchtime-information-systems-vendors.yml
 - group: commercial
   title: ''
@@ -915,11 +921,6 @@ common:
   type: Conventions
   url: conventions/crunchtime-information-systems-conventions.yml
 - group: operate
-  href: https://artifacts.apis.io/crunchtime-information-systems/rate-limits/crunchtime-information-systems-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/crunchtime-information-systems-rate-limits.yml
-- group: operate
   href: https://artifacts.apis.io/crunchtime-information-systems/changelog/crunchtime-information-systems-changelog.yml
   title: ''
   type: ChangeLog
@@ -979,6 +980,12 @@ json_schemas:
 - name: ApplicationUserDetails
   property_count: 13
   slug: crunchtime-information-systems-application-user-details
+- name: BaseLocationDto
+  property_count: 4
+  slug: crunchtime-information-systems-base-location-dto
+- name: BaseVendorDto
+  property_count: 4
+  slug: crunchtime-information-systems-base-vendor-dto
 - name: BudgetBatchResponseDto
   property_count: 3
   slug: crunchtime-information-systems-budget-batch-response-dto
@@ -1174,12 +1181,84 @@ json_schemas:
 - name: RecipeEnhancedDetailsList
   property_count: 10
   slug: crunchtime-information-systems-recipe-enhanced-details-list
+- name: RecipeLocationBatchResponseDto
+  property_count: 3
+  slug: crunchtime-information-systems-recipe-location-batch-response-dto
+- name: RecipeLocationDetailsGet
+  property_count: 2
+  slug: crunchtime-information-systems-recipe-location-details-get
+- name: RecipeLocationDetailsList
+  property_count: 2
+  slug: crunchtime-information-systems-recipe-location-details-list
+- name: SalesForecastBatchResponseDto
+  property_count: 3
+  slug: crunchtime-information-systems-sales-forecast-batch-response-dto
+- name: SalesForecastDayDetailsList
+  property_count: 1
+  slug: crunchtime-information-systems-sales-forecast-day-details-list
+- name: SalesForecastDto
+  property_count: 5
+  slug: crunchtime-information-systems-sales-forecast-dto
+- name: SalesMixBatchResponseDto
+  property_count: 3
+  slug: crunchtime-information-systems-sales-mix-batch-response-dto
+- name: SalesMixDetailsGet
+  property_count: 2
+  slug: crunchtime-information-systems-sales-mix-details-get
+- name: SalesMixDetailsList
+  property_count: 2
+  slug: crunchtime-information-systems-sales-mix-details-list
 - name: ScheduledBatchExportFiles
   property_count: 9
   slug: crunchtime-information-systems-scheduled-batch-export-files
+- name: StorageLocationBatchResponseDto
+  property_count: 3
+  slug: crunchtime-information-systems-storage-location-batch-response-dto
+- name: StorageLocationDetailsList
+  property_count: 2
+  slug: crunchtime-information-systems-storage-location-details-list
+- name: StorageLocationDetails
+  property_count: 1
+  slug: crunchtime-information-systems-storage-location-details
+- name: SupplementalWageBatchResponseDto
+  property_count: 3
+  slug: crunchtime-information-systems-supplemental-wage-batch-response-dto
+- name: SupplementalWageDetailsList
+  property_count: 2
+  slug: crunchtime-information-systems-supplemental-wage-details-list
+- name: SupplementalWageDetails
+  property_count: 2
+  slug: crunchtime-information-systems-supplemental-wage-details
+- name: TimeClockEnhancedBatchResponseDto
+  property_count: 3
+  slug: crunchtime-information-systems-time-clock-enhanced-batch-response-dto
+- name: TimeClockEnhancedDetailsGet
+  property_count: 2
+  slug: crunchtime-information-systems-time-clock-enhanced-details-get
+- name: TimeClockEnhancedDetailsList
+  property_count: 1
+  slug: crunchtime-information-systems-time-clock-enhanced-details-list
 - name: VendorGetDto
   property_count: 58
   slug: crunchtime-information-systems-vendor-get-dto
+- name: VendorLocationBatchResponseDto
+  property_count: 3
+  slug: crunchtime-information-systems-vendor-location-batch-response-dto
+- name: VendorLocationDetailsList
+  property_count: 2
+  slug: crunchtime-information-systems-vendor-location-details-list
+- name: VendorLocationDetails
+  property_count: 5
+  slug: crunchtime-information-systems-vendor-location-details
+- name: VendorPaymentBatchResponseDto
+  property_count: 3
+  slug: crunchtime-information-systems-vendor-payment-batch-response-dto
+- name: VendorPaymentDetails
+  property_count: 1
+  slug: crunchtime-information-systems-vendor-payment-details
+- name: VendorProductPricingBatchResponseDto
+  property_count: 3
+  slug: crunchtime-information-systems-vendor-product-pricing-batch-response-dto
 jsonld:
 - class_count: 120
   name: Crunchtime Information Systems Context
@@ -1190,7 +1269,7 @@ modified: '2026-07-18'
 name: Crunchtime Information Systems
 nav: Providers
 network: true
-overview: 'Crunchtime Information Systems publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Application User Service API, Authentication Service API, Budget Service API, and 35 more. Tagged areas include Company, Restaurant, Food Service, Hospitality, and Inventory.
+overview: 'Crunchtime Information Systems publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Authentication Service API, Budget Service API, Category Service API, and 35 more. Tagged areas include Company, Restaurant, Food Service, Hospitality, and Inventory.
 
 
   The Crunchtime Information Systems catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -1199,25 +1278,25 @@ overview: 'Crunchtime Information Systems publishes 4 API contracts, indexed on 
   Crunchtime Information Systems'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 33 more developer resources.'
 random_paper: 26
 rate_limits:
-- limit_count: 1
+- limit_count: 0
   name: Crunchtime Information Systems Rate Limits
   slug: crunchtime-information-systems-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 59
+  effective_rule_count: 108
   extends:
   - spectral:oas
   name: Crunchtime Information Systems API Rules
-  rule_count: 18
+  rule_count: 67
   severity_counts:
-    error: 13
+    error: 49
     hint: 0
     info: 1
-    warn: 4
+    warn: 17
   slug: crunchtime-information-systems-rules
 score:
   band: strong
-  composite: 62.3
+  composite: 59.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1232,24 +1311,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.42
+    base: 57.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.28
+    uncapped: 59.61
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 73.8
-    catalog_earned_first_party: 8.0
-    catalog_gap: 41.3
+    artifact_dirs: 37
+    catalog_earned: 65.8
+    catalog_earned_first_party: 0.0
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: -2.7
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 75.1
+    contract_quality: 74.3
     developer_ergonomics: 64.5
     discoverability: 80.4
-    operational_transparency: 57.1
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1257,7 +1336,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 61.6
+  previous_composite: 62.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1274,8 +1353,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1298,12 +1377,16 @@ skill_count: 4
 skills:
 - name: Incrementally pull changed records
   slug: crunchtime-information-systems-incremental-pull
+  url: https://artifacts.apis.io/crunchtime-information-systems/skills/crunchtime-information-systems-incremental-pull.md
 - name: Onboard a new employee
   slug: crunchtime-information-systems-onboard-employee
-- name: Sync physical inventory counts
+  url: https://artifacts.apis.io/crunchtime-information-systems/skills/crunchtime-information-systems-onboard-employee.md
+- name: sync-physical-inventory-counts
   slug: crunchtime-information-systems-sync-inventory
+  url: https://artifacts.apis.io/crunchtime-information-systems/skills/crunchtime-information-systems-sync-inventory.md
 - name: Terminate an employee
   slug: crunchtime-information-systems-terminate-employee
+  url: https://artifacts.apis.io/crunchtime-information-systems/skills/crunchtime-information-systems-terminate-employee.md
 slug: crunchtime-information-systems
 tags:
 - Company

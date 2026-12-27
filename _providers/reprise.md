@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: The Reprise MCP server is a remote Model Context Protocol endpoint that lets any MCP-compatible AI assistant — Claude, ChatGPT, Codex, Microsoft Copilot, Gemini, Cursor — drive the whole Reprise platf
@@ -299,7 +301,7 @@ score:
     catalog_gap: 54.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 66.0
     contract_governance: 18.2
@@ -307,7 +309,7 @@ score:
     developer_ergonomics: 41.9
     discoverability: 80.0
     operational_transparency: 38.1
-  previous_composite: 43.4
+  previous_composite: 43.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -318,8 +320,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -343,18 +345,25 @@ skill_count: 7
 skills:
 - name: reprise-clone-config
   slug: reprise-clone-config
+  url: https://artifacts.apis.io/reprise/skills/reprise-clone-config.md
 - name: reprise-injection
   slug: reprise-injection
+  url: https://artifacts.apis.io/reprise/skills/reprise-injection.md
 - name: reprise-mcp
   slug: reprise-mcp
+  url: https://artifacts.apis.io/reprise/skills/reprise-mcp.md
 - name: reprise-session-close
   slug: reprise-session-close
+  url: https://artifacts.apis.io/reprise/skills/reprise-session-close.md
 - name: reprise-tour-capture
   slug: reprise-tour-capture
+  url: https://artifacts.apis.io/reprise/skills/reprise-tour-capture.md
 - name: reprise-tour-edit
   slug: reprise-tour-edit
+  url: https://artifacts.apis.io/reprise/skills/reprise-tour-edit.md
 - name: reprise-tour-id-model
   slug: reprise-tour-id-model
+  url: https://artifacts.apis.io/reprise/skills/reprise-tour-id-model.md
 slug: reprise
 tags:
 - Demo Automation

@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -62,16 +64,37 @@ apis:
   baseurl_source: contract
   description: Contribute, retrieve, and look up scam reports.
   name: TRM Labs Reports API
+  phrasing_intents:
+  - id: GetReports
+    intent: Check whether an address or domain is reported
+    question: Has this wallet been reported as a scam?
+  - id: CreateReports
+    intent: Report a scam address or domain
+    question: How do I report a wallet that scammed people?
+  - id: Report
+    intent: Get one scam report
+    question: What does a specific scam report say?
+  phrasing_ops: 3
   slug: trm-labs-reports-api
 - baseURL: https://api.chainabuse.com/v0
   baseurl_source: contract
   description: Check whether an address is sanctioned.
   name: TRM Labs Sanctions API
+  phrasing_intents:
+  - id: CheckSanctionedAddress
+    intent: Check whether an address is on sanctions lists
+    question: Is this address on any sanctions lists?
+  phrasing_ops: 1
   slug: trm-labs-sanctions-api
 - baseURL: https://api.trmlabs.com
   baseurl_source: declared
   description: The Sanctions Screening API from TRM Labs — 1 operation(s) for sanctions screening.
   name: TRM Labs Sanctions Screening API
+  phrasing_intents:
+  - id: PublicV1SanctionsScreeningPost
+    intent: Screen blockchain addresses for sanctions exposure
+    question: Is this wallet address on any sanctions list?
+  phrasing_ops: 1
   slug: trm-labs-sanctions-screening-api
 artifact_total: 15
 collections:
@@ -286,7 +309,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 36.2
     contract_governance: 18.2
@@ -300,7 +323,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.1
+  previous_composite: 50.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -321,8 +344,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -349,8 +372,10 @@ skill_count: 2
 skills:
 - name: Look up and contribute Chainabuse scam reports
   slug: trm-labs-scam-reports
+  url: https://artifacts.apis.io/trm-labs/skills/trm-labs-scam-reports.md
 - name: Screen a blockchain address for sanctions exposure
   slug: trm-labs-screen-sanctions
+  url: https://artifacts.apis.io/trm-labs/skills/trm-labs-screen-sanctions.md
 slug: trm-labs
 tags:
 - Company

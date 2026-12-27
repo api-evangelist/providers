@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 77
   human_in_the_loop: 1
@@ -1335,7 +1337,7 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.8
+  delta: 0.0
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
@@ -1351,7 +1353,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 61.9
+  previous_composite: 61.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1368,8 +1370,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 46.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1392,16 +1394,22 @@ skill_count: 6
 skills:
 - name: charge-a-purchase-to-the-mobile-bill-and-refund-it
   slug: gsma-carrier-billing-payment
+  url: https://artifacts.apis.io/gsma/skills/gsma-carrier-billing-payment.md
 - name: verify-where-a-device-is-and-whether-the-identity-behind-it-matc
   slug: gsma-device-location-and-kyc
+  url: https://artifacts.apis.io/gsma/skills/gsma-device-location-and-kyc.md
 - name: run-a-mobile-money-transaction-with-correlation-id-idempotency
   slug: gsma-mobile-money-transaction
+  url: https://artifacts.apis.io/gsma/skills/gsma-mobile-money-transaction.md
 - name: verify-a-mobile-number-silently-with-an-sms-otp-fallback
   slug: gsma-number-verification
+  url: https://artifacts.apis.io/gsma/skills/gsma-number-verification.md
 - name: request-and-manage-a-prioritised-network-quality-session
   slug: gsma-quality-on-demand-session
+  url: https://artifacts.apis.io/gsma/skills/gsma-quality-on-demand-session.md
 - name: check-a-subscriber-line-for-sim-swap-and-device-swap-fraud-signa
   slug: gsma-sim-swap-fraud-check
+  url: https://artifacts.apis.io/gsma/skills/gsma-sim-swap-fraud-check.md
 slug: gsma
 tags:
 - Telecommunications

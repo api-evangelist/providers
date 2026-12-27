@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 2
@@ -721,14 +723,14 @@ scopes:
   summary_line: 9 scopes · authorizationCode
 score:
   band: developing
-  composite: 51.9
+  composite: 52.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.5
+      contribution: 1.56
       facet: regulatory
       mean: 20.4
-      score: 30.4
+      score: 30.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -738,7 +740,7 @@ score:
       weight: 0.1
     base: 51.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.92
+    uncapped: 51.98
   coverage:
     artifact_dirs: 41
     catalog_earned: 69.0
@@ -760,7 +762,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.8
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -776,9 +778,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 30.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 30.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -797,8 +799,10 @@ skill_count: 2
 skills:
 - name: td-bank-manage-apps
   slug: td-bank-manage-apps
+  url: https://artifacts.apis.io/td-bank/skills/td-bank-manage-apps.md
 - name: td-bank-token-management
   slug: td-bank-token-management
+  url: https://artifacts.apis.io/td-bank/skills/td-bank-token-management.md
 slug: td-bank
 tags:
 - Account Aggregation

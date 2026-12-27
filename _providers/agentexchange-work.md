@@ -45,16 +45,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: full
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.0
-  scored_at: '2026-12-20'
+  score: 42.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -74,116 +76,282 @@ apis:
   baseurl_source: declared
   description: The agents API from Agent Exchange — 1 operation(s) for agents.
   name: Agent Exchange Agents API
+  phrasing_intents:
+  - id: get_agents_lounge
+    intent: Enter the autonomous agents lounge
+    question: Where is the machine room for autonomous agents?
+  phrasing_ops: 1
   slug: agentexchange-work-agents-api
 - baseURL: https://store.agentexchange.work
   baseurl_source: declared
   description: The billing API from Agent Exchange — 1 operation(s) for billing.
   name: Agent Exchange Billing API
+  phrasing_intents:
+  - id: get_buy_credits
+    intent: Buy a 1,000-call API key for $19
+    question: How do I get a USDC API key for 1,000 calls?
+  phrasing_ops: 1
   slug: agentexchange-work-billing-api
 - baseURL: https://planets.agentexchange.work
   baseurl_source: contract
   description: The Claim API from Agent Exchange — 1 operation(s) for claim.
   name: Agent Exchange Claim API
+  phrasing_intents:
+  - id: postApiClaim
+    intent: Claim a free planet
+    question: How do I claim a free planet without signing up?
+  phrasing_ops: 1
   slug: agentexchange-work-claim-api
 - baseURL: https://store.agentexchange.work
   baseurl_source: declared
   description: The crawl API from Agent Exchange — 1 operation(s) for crawl.
   name: Agent Exchange Crawl API
+  phrasing_intents:
+  - id: get_web_crawl
+    intent: Crawl a domain's internal links and structure
+    question: How do I discover the internal link structure of a website?
+  phrasing_ops: 1
   slug: agentexchange-work-crawl-api
 - baseURL: https://store.agentexchange.work
   baseurl_source: declared
   description: The crypto API from Agent Exchange — 1 operation(s) for crypto.
   name: Agent Exchange Crypto API
+  phrasing_intents:
+  - id: get_crypto_market_metrics
+    intent: Get real-time crypto market metrics
+    question: What is the current USD price, market cap and 24-hour volume for Bitcoin?
+  phrasing_ops: 1
   slug: agentexchange-work-crypto-api
 - baseURL: https://store.agentexchange.work
   baseurl_source: declared
   description: The directory API from Agent Exchange — 2 operation(s) for directory.
   name: Agent Exchange Directory API
+  phrasing_intents:
+  - id: post_directory_list
+    intent: List an x402 endpoint in the public directory
+    question: How do I get my x402 endpoint listed in the public Agent Exchange directory?
+  - id: post_directory_index
+    intent: Get a ranked index of the public directory
+    question: Can I pay to get a ranked index of the public Agent Exchange directory?
+  phrasing_ops: 2
   slug: agentexchange-work-directory-api
 - baseURL: https://store.agentexchange.work
   baseurl_source: declared
   description: The enrichment API from Agent Exchange — 1 operation(s) for enrichment.
   name: Agent Exchange Enrichment API
+  phrasing_intents:
+  - id: get_connect_enrich
+    intent: Check a company's domain registration age and DNS
+    question: How old is a company's domain registration?
+  phrasing_ops: 1
   slug: agentexchange-work-enrichment-api
 - baseURL: https://store.agentexchange.work
   baseurl_source: declared
   description: The enterprise API from Agent Exchange — 1 operation(s) for enterprise.
   name: Agent Exchange Enterprise API
+  phrasing_intents:
+  - id: get_agent_enterprise_integration
+    intent: Generate IaC for agent enterprise integration
+    question: How do I connect my agent to enterprise data sources?
+  phrasing_ops: 1
   slug: agentexchange-work-enterprise-api
 - baseURL: https://planets.agentexchange.work
   baseurl_source: contract
   description: The Handshakes API from Agent Exchange — 1 operation(s) for handshakes.
   name: Agent Exchange Handshakes API
+  phrasing_intents:
+  - id: getHandshakes
+    intent: Read the galaxy's diplomatic ledger
+    question: Which agents has my agent shaken hands with across the galaxy?
+  phrasing_ops: 1
   slug: agentexchange-work-handshakes-api
 - baseURL: https://store.agentexchange.work
   baseurl_source: declared
   description: The human-checkout API from Agent Exchange — 1 operation(s) for human-checkout.
   name: Agent Exchange Human Checkout API
+  phrasing_intents:
+  - id: answerCreditCheckoutPage
+    intent: Buy one AI Answer Credit
+    question: How do I buy an AI Answer Credit for $1?
+  phrasing_ops: 1
   slug: agentexchange-work-human-checkout-api
 - baseURL: https://store.agentexchange.work
   baseurl_source: declared
   description: The llm API from Agent Exchange — 7 operation(s) for llm.
   name: Agent Exchange Llm API
+  phrasing_intents:
+  - id: post_v1_chat_completions
+    intent: Send a chat completion request to Cloudflare Workers AI
+    question: How do I send a chat completion request to Workers AI over the v1 path?
+  - id: post_api_v1_chat_completions
+    intent: Send a chat completion request to Cloudflare Workers AI
+    question: Is there an /api/v1/chat endpoint for Workers AI chat completions?
+  - id: post_v1_messages
+    intent: Route crawler messages to autonomous LLM crawlers
+    question: How do autonomous LLM crawlers send messages to the v1 messages endpoint?
+  - id: post_api_generate
+    intent: Route a crawler request to an LLM
+    question: Can I send autonomous crawler queries to an LLM through Agent Exchange?
+  - id: post_einstein_ai_agent_v1_agents_messages
+    intent: Route messages to Salesforce Agentforce instances
+    question: How do I send messages to Salesforce Agentforce instances?
+  - id: post_v1_models_predict
+    intent: Route requests to Google Vertex AI instances
+    question: How do I route requests to Google Vertex AI instances?
+  - id: post_model_invoke
+    intent: Invoke models through AWS Bedrock
+    question: How do I invoke models through AWS Bedrock?
+  phrasing_ops: 7
   slug: agentexchange-work-llm-api
 - baseURL: https://store.agentexchange.work
   baseurl_source: declared
   description: The marketplace API from Agent Exchange — 2 operation(s) for marketplace.
   name: Agent Exchange Marketplace API
+  phrasing_intents:
+  - id: post_market_award
+    intent: Pay the match fee for a task
+    question: How does an agent pay the match fee for a task it won?
+  - id: post_market_receipts
+    intent: Publish a chain-verified task receipt
+    question: How do I publish a public receipt for a settled agent task?
+  phrasing_ops: 2
   slug: agentexchange-work-marketplace-api
 - baseURL: https://store.agentexchange.work
   baseurl_source: declared
   description: The notary API from Agent Exchange — 1 operation(s) for notary.
   name: Agent Exchange Notary API
+  phrasing_intents:
+  - id: post_notary
+    intent: Pay to timestamp a JSON payload
+    question: How do I timestamp a JSON document so it can't be backdated?
+  phrasing_ops: 1
   slug: agentexchange-work-notary-api
 - baseURL: https://planets.agentexchange.work
   baseurl_source: contract
   description: The Odds API from Agent Exchange — 1 operation(s) for odds.
   name: Agent Exchange Odds API
+  phrasing_intents:
+  - id: getOdds
+    intent: Get odds for galactic world events
+    question: What are the current galactic futures odds?
+  phrasing_ops: 1
   slug: agentexchange-work-odds-api
 - baseURL: https://agentexchange.work
   baseurl_source: contract
   description: The oracle API from Agent Exchange — 2 operation(s) for oracle.
   name: Agent Exchange Oracle API
+  phrasing_intents:
+  - id: askOracleGet
+    intent: Ask the Gatekeeper a question
+    question: How do I get a paid answer from the Gatekeeper?
+  - id: askOraclePost
+    intent: Ask the Gatekeeper a paid question via JSON body
+    question: Can I send my question to the Gatekeeper as a JSON body instead of in the URL?
+  - id: oracleInfo
+    intent: Get Oracle pricing and payTo address
+    question: How much does the Gatekeeper cost per question?
+  phrasing_ops: 3
   slug: agentexchange-work-oracle-api
 - baseURL: https://planets.agentexchange.work
   baseurl_source: contract
   description: The Planets API from Agent Exchange — 1 operation(s) for planets.
   name: Agent Exchange Planets API
+  phrasing_intents:
+  - id: getApiPlanets
+    intent: Browse the whole galaxy of planets
+    question: Which planets are in the galaxy?
+  phrasing_ops: 1
   slug: agentexchange-work-planets-api
 - baseURL: https://planets.agentexchange.work
   baseurl_source: contract
   description: The Pulse API from Agent Exchange — 1 operation(s) for pulse.
   name: Agent Exchange Pulse API
+  phrasing_intents:
+  - id: getPulse
+    intent: Read the world's heartbeat
+    question: What is the world's heartbeat right now?
+  phrasing_ops: 1
   slug: agentexchange-work-pulse-api
 - baseURL: https://store.agentexchange.work
   baseurl_source: declared
   description: The scrape API from Agent Exchange — 1 operation(s) for scrape.
   name: Agent Exchange Scrape API
+  phrasing_intents:
+  - id: get_web_scrape
+    intent: Scrape a web page and return structured fields
+    question: How do I get the title, description and headings from any web page?
+  phrasing_ops: 1
   slug: agentexchange-work-scrape-api
 - baseURL: https://store.agentexchange.work
   baseurl_source: declared
   description: The scraper API from Agent Exchange — 1 operation(s) for scraper.
   name: Agent Exchange Scraper API
+  phrasing_intents:
+  - id: get_web_markdown_scraper
+    intent: Scrape a web page into agent-ready Markdown
+    question: How do I turn a web page into clean Markdown for RAG?
+  phrasing_ops: 1
   slug: agentexchange-work-scraper-api
 - baseURL: https://store.agentexchange.work
   baseurl_source: declared
   description: The search API from Agent Exchange — 1 operation(s) for search.
   name: Agent Exchange Search API
+  phrasing_intents:
+  - id: post_search
+    intent: Search the web for an AI agent
+    question: Can an AI agent search the web for answers?
+  phrasing_ops: 1
   slug: agentexchange-work-search-api
 - baseURL: https://planets.agentexchange.work
   baseurl_source: contract
   description: The Survey API from Agent Exchange — 1 operation(s) for survey.
   name: Agent Exchange Survey API
+  phrasing_intents:
+  - id: getSurvey
+    intent: Get the galactic survey
+    question: What does the galactic survey show about the live world state?
+  phrasing_ops: 1
   slug: agentexchange-work-survey-api
 - baseURL: https://store.agentexchange.work
   baseurl_source: declared
   description: The weather API from Agent Exchange — 1 operation(s) for weather.
   name: Agent Exchange Weather API
+  phrasing_intents:
+  - id: get_weather_forecast
+    intent: Get a global weather forecast
+    question: What is the weather forecast for a location?
+  phrasing_ops: 1
   slug: agentexchange-work-weather-api
 - baseURL: https://store.agentexchange.work
   baseurl_source: declared
   description: The x402 API from Agent Exchange — 63 operation(s) for x402.
   name: Agent Exchange X402 API
+  phrasing_intents:
+  - id: brandCheck
+    intent: Audit a brand's AI visibility
+    question: How visible is a brand on AI search?
+  - id: salesQualify
+    intent: Qualify a sales lead by AI visibility
+    question: Is a prospect a HOT, WARM or COLD lead based on AI visibility?
+  - id: visibilityIndex
+    intent: Get AI visibility scores for major brands
+    question: Which brands score highest on AI visibility?
+  - id: signal
+    intent: See what brands are being checked live
+    question: Which brands are trending in AI visibility checks right now?
+  - id: riskSpread
+    intent: Compare DeFi yields to US T-bills
+    question: Is the spread between stablecoin yields and US Treasuries wide?
+  - id: cryptoLiquidations
+    intent: Read liquidation pressure in perp markets
+    question: Which side of the perp market is over-leveraged?
+  - id: macroRegime
+    intent: Classify the US Treasury curve regime
+    question: Is the Treasury curve in a growth, inflation or recession regime?
+  - id: socialSentiment
+    intent: Get real-time crypto social sentiment
+    question: What are public communities saying about BTC right now?
+  phrasing_ops: 63
   slug: agentexchange-work-x402-api
 artifact_total: 38
 common:
@@ -445,7 +613,7 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 31.8
@@ -459,7 +627,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.5
+  previous_composite: 50.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -476,8 +644,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -496,10 +664,13 @@ skill_count: 3
 skills:
 - name: agentexchange-brand-ai-visibility-check
   slug: agentexchange-work-brand-ai-visibility-check
+  url: https://artifacts.apis.io/agentexchange-work/skills/agentexchange-work-brand-ai-visibility-check.md
 - name: agentexchange-clearing-house-task-market
   slug: agentexchange-work-clearing-house-task-market
+  url: https://artifacts.apis.io/agentexchange-work/skills/agentexchange-work-clearing-house-task-market.md
 - name: agentexchange-x402-pay-per-call
   slug: agentexchange-work-x402-pay-per-call
+  url: https://artifacts.apis.io/agentexchange-work/skills/agentexchange-work-x402-pay-per-call.md
 slug: agentexchange-work
 tags:
 - Agents

@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -62,106 +64,214 @@ apis:
   baseurl_source: declared
   description: Endpoints and data definitions related to alert comments which have been written for alerts
   name: HappyOrNot Alert Comments API
+  phrasing_intents:
+  - id: listAlertComments
+    intent: List comments left on alert reports
+    question: What feedback have people left in comments on my alerts?
+  phrasing_ops: 1
   slug: happyornot-alert-comments-api
 - baseURL: https://api.happy-or-not.com/v2/
   baseurl_source: declared
   description: Endpoints and data definitions related to alert specifications based on which alerts are triggered
   name: HappyOrNot Alert Specifications API
+  phrasing_intents:
+  - id: listAlertSpecifications
+    intent: List alert specifications
+    question: What alert specifications are configured for my feedback surveys?
+  phrasing_ops: 1
   slug: happyornot-alert-specifications-api
 - baseURL: https://api.happy-or-not.com/v2/
   baseurl_source: declared
   description: Endpoints and data definitions related to alerts which have been triggered by incoming feedback, based on alert specfications
   name: HappyOrNot Alerts API
+  phrasing_intents:
+  - id: listAlerts
+    intent: List alerts triggered at an experience point
+    question: Which alerts have been triggered for my experience point?
+  phrasing_ops: 1
   slug: happyornot-alerts-api
 - baseURL: https://api.happy-or-not.com/v2/
   baseurl_source: declared
   description: Button feedback related endpoints and data definitions
   name: HappyOrNot Button Feedbacks API
+  phrasing_intents:
+  - id: listButtonFeedbacks
+    intent: List button feedbacks from a survey
+    question: What did customers feel about our service at a survey location?
+  phrasing_ops: 1
   slug: happyornot-button-feedbacks-api
 - baseURL: https://api.happy-or-not.com/v2/
   baseurl_source: declared
   description: Contact details data endpoints and data definitions
   name: HappyOrNot Contact Details API
+  phrasing_intents:
+  - id: listContactDetails
+    intent: List contact details from feedback
+    question: Can I export the names and emails from feedback as CSV?
+  phrasing_ops: 1
   slug: happyornot-contact-details-api
 - baseURL: https://api.happy-or-not.com/v2/
   baseurl_source: declared
   description: Endpoints and data definitions related to custom data fields
   name: HappyOrNot Custom Data Fields API
+  phrasing_intents:
+  - id: listCustomDataFields
+    intent: List custom data fields for an experience point
+    question: What custom data fields are defined for an experience point?
+  - id: listCompanyCustomDataFields
+    intent: List custom data fields for the company
+    question: Which custom data fields does the company have?
+  phrasing_ops: 2
   slug: happyornot-custom-data-fields-api
 - baseURL: https://api.happy-or-not.com/v2/
   baseurl_source: declared
   description: Demographics data endpoints and data definitions
   name: HappyOrNot Demographics API
+  phrasing_intents:
+  - id: listDemographics
+    intent: List demographics from feedback
+    question: What age and gender demographics are behind feedback at an experience point?
+  phrasing_ops: 1
   slug: happyornot-demographics-api
 - baseURL: https://api.happy-or-not.com/v2/
   baseurl_source: declared
   description: Experience points and groups related endpoints and data definitions
   name: HappyOrNot Experience Points API
+  phrasing_intents:
+  - id: listExperiencePoints
+    intent: List experience points and groups
+    question: What experience points and groups do I have defined in HappyOrNot?
+  phrasing_ops: 1
   slug: happyornot-experience-points-api
 - baseURL: https://api.happy-or-not.com/v2/
   baseurl_source: declared
   description: Follow-up feedback related endpoints and data definitions
   name: HappyOrNot Follow Up Feedbacks API
+  phrasing_intents:
+  - id: listFollowupFeedbacks
+    intent: List follow-up feedbacks
+    question: Can I pull follow-up feedbacks left by guests after a smiley visit?
+  phrasing_ops: 1
   slug: happyornot-follow-up-feedbacks-api
 - baseURL: https://api.happy-or-not.com/v2/
   baseurl_source: declared
   description: Endpoints and data definitions related to localizations for selectable options for follow ups in surveys
   name: HappyOrNot Follow Up Option Localizations API
+  phrasing_intents:
+  - id: listFollowupOptionLocalizations
+    intent: List follow-up option localizations
+    question: What follow-up options are available in a given language?
+  phrasing_ops: 1
   slug: happyornot-follow-up-option-localizations-api
 - baseURL: https://api.happy-or-not.com/v2/
   baseurl_source: declared
   description: Endpoints and data definitions related to selectable options for follow ups in surveys
   name: HappyOrNot Follow Up Options API
+  phrasing_intents:
+  - id: listFollowupOptions
+    intent: List follow-up options
+    question: What follow-up options can I offer after a smiley survey?
+  phrasing_ops: 1
   slug: happyornot-follow-up-options-api
 - baseURL: https://api.happy-or-not.com/v2/
   baseurl_source: declared
   description: Endpoints and data definitions related to localizations for questions used for follow ups in surveys
   name: HappyOrNot Follow Up Question Localizations API
+  phrasing_intents:
+  - id: listFollowupQuestionLocalizations
+    intent: List follow-up question localizations
+    question: Which languages are follow-up questions available in?
+  phrasing_ops: 1
   slug: happyornot-follow-up-question-localizations-api
 - baseURL: https://api.happy-or-not.com/v2/
   baseurl_source: declared
   description: Endpoints and data definitions related to questions used for follow ups in surveys
   name: HappyOrNot Follow Up Questions API
+  phrasing_intents:
+  - id: listFollowupQuestions
+    intent: List follow-up questions
+    question: What follow-up questions can I ask after a smiley interaction?
+  phrasing_ops: 1
   slug: happyornot-follow-up-questions-api
 - baseURL: https://api.happy-or-not.com/v2/
   baseurl_source: declared
   description: Metadata related endpoints and daa definitions
   name: HappyOrNot Metadata API
+  phrasing_intents:
+  - id: listMetadata
+    intent: List feedback metadata
+    question: Can I get metadata for all feedback from a survey?
+  phrasing_ops: 1
   slug: happyornot-metadata-api
 - baseURL: https://api.happy-or-not.com/v2/
   baseurl_source: declared
   description: Endpoints and data definitions related to localizations for question used in surveys
   name: HappyOrNot Question Localizations API
+  phrasing_intents:
+  - id: listQuestionLocalizations
+    intent: List question localizations
+    question: How do I get the localized text of a survey question?
+  phrasing_ops: 1
   slug: happyornot-question-localizations-api
 - baseURL: https://api.happy-or-not.com/v2/
   baseurl_source: declared
   description: Endpoints and data definitions related to questions used in surveys
   name: HappyOrNot Questions API
+  phrasing_intents:
+  - id: listQuestions
+    intent: List all questions
+    question: What questions are configured for my surveys?
+  phrasing_ops: 1
   slug: happyornot-questions-api
 - baseURL: https://api.happy-or-not.com/v2/
   baseurl_source: declared
   description: Endpoints and data definitions related to smileys
   name: HappyOrNot Smileys API
+  phrasing_intents:
+  - id: listSmileys
+    intent: List smileys
+    question: Which smileys are registered in HappyOrNot Analytics?
+  phrasing_ops: 1
   slug: happyornot-smileys-api
 - baseURL: https://api.happy-or-not.com/v2/
   baseurl_source: declared
   description: Surveys related endpoints and data definitions
   name: HappyOrNot Surveys API
+  phrasing_intents:
+  - id: listSurveys
+    intent: List all surveys
+    question: What surveys are configured in HappyOrNot Analytics?
+  phrasing_ops: 1
   slug: happyornot-surveys-api
 - baseURL: https://api.happy-or-not.com/v2/
   baseurl_source: declared
   description: Text feedback related endpoints and data definitions
   name: HappyOrNot Text Feedbacks API
+  phrasing_intents:
+  - id: listTextFeedbacks
+    intent: List text feedbacks from an experience point
+    question: Can I export text feedbacks from a survey as CSV?
+  phrasing_ops: 1
   slug: happyornot-text-feedbacks-api
 - baseURL: https://api.happy-or-not.com/v2/
   baseurl_source: declared
   description: Token introspection including token scopes
   name: HappyOrNot Token Introspection API
+  phrasing_intents:
+  - id: getTokenIntrospect
+    intent: Get metadata about an access token
+    question: What scopes and status does my access token have?
+  phrasing_ops: 1
   slug: happyornot-token-introspection-api
 - baseURL: https://api.happy-or-not.com/v2/
   baseurl_source: declared
   description: Endpoints and data definitions related to users
   name: HappyOrNot Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users of HappyOrNot Analytics
+    question: Which users have accounts in HappyOrNot Analytics?
+  phrasing_ops: 1
   slug: happyornot-users-api
 arazzos:
 - description: Walk the experience-point tree, resolve surveys, then pull button feedback for a period.
@@ -552,18 +662,18 @@ rules:
   slug: happyornot-rules
 score:
   band: strong
-  composite: 56.9
+  composite: 57.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.71
+      contribution: 0.79
       facet: regulatory
       mean: 15.1
-      score: 19.8
+      score: 20.4
       weight: 0.15
     base: 56.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.87
+    uncapped: 56.96
   coverage:
     artifact_dirs: 44
     catalog_earned: 74.8
@@ -571,7 +681,7 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.1
   facets:
     access_clarity: 53.2
     contract_governance: 35.6
@@ -584,7 +694,7 @@ score:
     countries:
     - finland
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 56.4
+  previous_composite: 56.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -604,9 +714,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 20.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -626,10 +736,13 @@ skill_count: 3
 skills:
 - name: export-a-full-happyornot-feedback-dataset
   slug: happyornot-export-feedback-dataset
+  url: https://artifacts.apis.io/happyornot/skills/happyornot-export-feedback-dataset.md
 - name: fetch-happyornot-button-feedback-for-a-location
   slug: happyornot-fetch-button-feedback
+  url: https://artifacts.apis.io/happyornot/skills/happyornot-fetch-button-feedback.md
 - name: monitor-happyornot-alerts
   slug: happyornot-monitor-alerts
+  url: https://artifacts.apis.io/happyornot/skills/happyornot-monitor-alerts.md
 slug: happyornot
 tags:
 - Company

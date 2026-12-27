@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -75,36 +77,71 @@ apis:
   baseurl_source: declared
   description: The BattleDeaths API from Uppsala University — 1 operation(s) for battledeaths.
   name: Uppsala University BattleDeaths API
+  phrasing_intents:
+  - id: getApiBattleDeathsByVersion
+    intent: Get battle deaths data
+    question: How many battle deaths were recorded in a given year?
+  phrasing_ops: 1
   slug: uppsala-battledeaths-api
 - baseURL: https://ucdpapi.pcr.uu.se/api/
   baseurl_source: declared
   description: The Dyadic API from Uppsala University — 1 operation(s) for dyadic.
   name: Uppsala University Dyadic API
+  phrasing_intents:
+  - id: getApiDyadicByVersion
+    intent: Get dyadic conflict data
+    question: Can I get dyadic conflict data for a specific year?
+  phrasing_ops: 1
   slug: uppsala-dyadic-api
 - baseURL: https://ucdpapi.pcr.uu.se/api/
   baseurl_source: declared
   description: The GEDEvents API from Uppsala University — 1 operation(s) for gedevents.
   name: Uppsala University GEDEvents API
+  phrasing_intents:
+  - id: getApiGEDEventsByVersion
+    intent: Get georeferenced armed conflict events
+    question: How many battle-related deaths were recorded in a country in a given year?
+  phrasing_ops: 1
   slug: uppsala-gedevents-api
 - baseURL: https://ucdpapi.pcr.uu.se/api/
   baseurl_source: declared
   description: The NonState API from Uppsala University — 1 operation(s) for nonstate.
   name: Uppsala University NonState API
+  phrasing_intents:
+  - id: getApiNonStateByVersion
+    intent: Get non-state conflict data for a version
+    question: Where can I get non-state conflict events for a given year?
+  phrasing_ops: 1
   slug: uppsala-nonstate-api
 - baseURL: https://ucdpapi.pcr.uu.se/api/
   baseurl_source: declared
   description: The OneSided API from Uppsala University — 1 operation(s) for onesided.
   name: Uppsala University OneSided API
+  phrasing_intents:
+  - id: getApiOneSidedByVersion
+    intent: Get one-sided violence data
+    question: How many one-sided attacks happened in a country in a given year?
+  phrasing_ops: 1
   slug: uppsala-onesided-api
 - baseURL: https://ucdpapi.pcr.uu.se/api/
   baseurl_source: declared
   description: The OrganizedViolenceCY API from Uppsala University — 1 operation(s) for organizedviolencecy.
   name: Uppsala University OrganizedViolenceCY API
+  phrasing_intents:
+  - id: getApiOrganizedviolencecyByVersion
+    intent: Get organized violence country-year data
+    question: Can I get organized violence country-year data for a single year?
+  phrasing_ops: 1
   slug: uppsala-organizedviolencecy-api
 - baseURL: https://ucdpapi.pcr.uu.se/api/
   baseurl_source: declared
   description: The UcdpPrioConflict API from Uppsala University — 1 operation(s) for ucdpprioconflict.
   name: Uppsala University UcdpPrioConflict API
+  phrasing_intents:
+  - id: getApiUcdpPrioConflictByVersion
+    intent: Get the UCDP/PRIO conflict dataset
+    question: Where can I download the UCDP/PRIO armed conflict dataset?
+  phrasing_ops: 1
   slug: uppsala-ucdpprioconflict-api
 artifact_total: 40
 collections:
@@ -130,6 +167,64 @@ collections:
   name: UCDP - The Public BattleDeaths UcdpPrioConflict API
   slug: open-uppsala-ucdpprioconflict-api
 common:
+- group: design
+  href: https://artifacts.apis.io/uppsala/rules/uppsala-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/uppsala-rules.yml
+- group: design
+  href: https://artifacts.apis.io/uppsala/rules/uppsala-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/uppsala-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/uppsala/data-model/uppsala-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/uppsala-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/uppsala/security/uppsala-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/uppsala-vulnerability-disclosure.yml
+- group: other
+  href: https://artifacts.apis.io/uppsala/overlays/uppsala-battledeaths-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/uppsala-battledeaths-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/uppsala/llms/uppsala-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/uppsala-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/uppsala/well-known/uppsala-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/uppsala-security.txt
+- group: agent
+  href: https://artifacts.apis.io/uppsala/well-known/uppsala-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/uppsala-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/uppsala/hosts/uppsala-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/uppsala-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/uppsala/integrations/uppsala-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/uppsala-integration-edges.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.uu.se/press
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.uppmax.uu.se/getting_started/get_started/
 - group: company
   title: ''
   type: Website
@@ -236,6 +331,30 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/uppsala-privacy-policy.yml
+coverage:
+  checked: '2026-08-30'
+  detail: 'Uppsala operates real, first-party machine-readable surfaces and all of them were reached live. The UCDP API answers 401 without the free x-ucdp-access-token header, which is the documented behaviour and grades live rather than dead. Norse World returns application/json and valid GeoJSON. DiVA answers a full OAI-PMH 2.0 Identify with adminEmail diva-support@ub.uu.se, eight metadata prefixes and eight sets. weblogin.uu.se serves a signed SAML 2.0 EntityDescriptor registered by SWAMID. What Uppsala does NOT have is a central developer portal or an open-data portal: data.uu.se, opendata.uu.se and api.uu.se do not resolve, and the course catalog at uu.se/en/study/course is a human-readable listing with no published API. The /.well-known/ security.txt served on uu.se is the SiteVision CMS vendor''s boilerplate (contact soc@sitevision.se), not an Uppsala vulnerability-disclosure programme, and is recorded as x-operator vendor so it is not credited to the institution.'
+  evidence:
+  - status: 401
+    url: https://ucdpapi.pcr.uu.se/api/gedevents/24.1?pagesize=1
+  - status: 200
+    url: https://ucdp.uu.se/apidocs/
+  - status: 200
+    url: https://norseworld.nordiska.uu.se/shared/getLocationAPI.php?format=geojson
+  - status: 200
+    url: https://uu.diva-portal.org/dice/oai?verb=Identify
+  - status: 200
+    url: https://weblogin.uu.se/idp/shibboleth
+  - status: 200
+    url: https://docs.uppmax.uu.se/
+  - status: 0
+    url: https://data.uu.se/
+  - status: 0
+    url: https://api.uu.se/
+  - status: 404
+    url: https://www.uu.se/llms.txt
+  reason: auth-required
+  state: gated
 created: '2026-06-03'
 description: 'Uppsala University (Uppsala universitet) is Sweden''s oldest university, founded in 1477, and a public research university ranked #103 in the QS World University Rankings 2025. It operates no central developer portal and no institution-wide open-data portal — data.uu.se, opendata.uu.se and api.uu.se do not resolve — so its programmable footprint is decentralized, sitting inside individual research infrastructures, the university library, and IT services. Four surfaces were verified live as institution-operated: the Uppsala Conflict Data Program (UCDP) REST API at ucdpapi.pcr.uu.se, which is the university''s most substantial public API and requires a free token; the Norse World REST-API at norseworld.nordiska.uu.se, returning JSON, GeoJSON and JSON-LD; the DiVA OAI-PMH endpoint at uu.diva-portal.org, notable because Uppsala University Library builds and hosts the DiVA platform for the whole Swedish DiVA consortium rather than renting it from a vendor; and the university''s
   SWAMID-registered Shibboleth SAML 2.0 identity provider at weblogin.uu.se, which publishes machine-readable federation metadata. No Figshare, Elsevier Pure, Ex Libris or Dataverse contract is attributed to Uppsala in this profile.'
@@ -306,7 +425,7 @@ overview: 'Uppsala University publishes 1 API contract, indexed on the [APIs.io]
   The Uppsala University catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Uppsala University''s developer surface includes documentation, API reference, support, engineering blog, GitHub presence, authentication, and 18 more developer resources.'
+  Uppsala University''s developer surface includes getting-started guide, documentation, API reference, support, engineering blog, GitHub presence, authentication, and 29 more developer resources.'
 plans:
 - name: Uppsala University Plans Pricing
   plan_count: 3
@@ -341,8 +460,8 @@ rules:
     warn: 4
   slug: uppsala-rules
 score:
-  band: developing
-  composite: 51.3
+  band: strong
+  composite: 54.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -351,23 +470,23 @@ score:
       mean: 18.4
       score: 34.6
       weight: 0.15
-    base: 48.91
+    base: 52.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.34
+    uncapped: 54.91
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 80.2
     catalog_earned_first_party: 24.0
     catalog_gap: 34.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.6
   facets:
     access_clarity: 38.3
     contract_governance: 35.6
     contract_quality: 68.4
-    developer_ergonomics: 34.9
-    discoverability: 73.2
+    developer_ergonomics: 46.5
+    discoverability: 85.7
     operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -386,14 +505,15 @@ score:
       derived: 0
       marker_coverage: 100.0
       total: 7
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 34.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

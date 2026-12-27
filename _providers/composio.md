@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 55.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 58
   human_in_the_loop: 3
@@ -1271,7 +1273,7 @@ rules:
   slug: composio-rules
 score:
   band: exemplar
-  composite: 75.2
+  composite: 75.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1281,9 +1283,9 @@ score:
       score: 37.8
       weight: 0.15
     - against: base
-      contribution: 0.21
+      contribution: 0.0
       facet: open_source
-      score: 72.2
+      score: 70.1
       weight: 0.1
     - against: peer mean
       contribution: 1.51
@@ -1293,7 +1295,7 @@ score:
       weight: 0.1
     base: 70.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.19
+    uncapped: 74.98
   coverage:
     artifact_dirs: 53
     catalog_earned: 81.0
@@ -1301,7 +1303,7 @@ score:
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -0.2
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
@@ -1311,8 +1313,8 @@ score:
     operational_transparency: 61.9
   open_source:
     applies: true
-    score: 72.2
-  previous_composite: 75.1
+    score: 70.1
+  previous_composite: 75.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1329,8 +1331,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1353,14 +1355,19 @@ skill_count: 5
 skills:
 - name: composio-create-and-execute-tool-router-session
   slug: composio-create-and-execute-tool-router-session
+  url: https://artifacts.apis.io/composio/skills/composio-create-and-execute-tool-router-session.md
 - name: composio-create-and-list-connected-accounts
   slug: composio-create-and-list-connected-accounts
+  url: https://artifacts.apis.io/composio/skills/composio-create-and-list-connected-accounts.md
 - name: composio-create-and-list-webhook-endpoints
   slug: composio-create-and-list-webhook-endpoints
+  url: https://artifacts.apis.io/composio/skills/composio-create-and-list-webhook-endpoints.md
 - name: composio-execute-tool
   slug: composio-execute-tool
+  url: https://artifacts.apis.io/composio/skills/composio-execute-tool.md
 - name: composio-manage-webhook-subscriptions
   slug: composio-manage-webhook-subscriptions
+  url: https://artifacts.apis.io/composio/skills/composio-manage-webhook-subscriptions.md
 slug: composio
 tags:
 - AI Agents

@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 1
@@ -62,86 +64,309 @@ apis:
   baseurl_source: declared
   description: Anti-malware scanning configuration
   name: Trellix Web Gateway Anti-Malware API
+  phrasing_intents:
+  - id: listAntiMalwareEngines
+    intent: List anti-malware scanning engines
+    question: Which anti-malware engines are configured on the web gateway?
+  - id: getAntiMalwareSettings
+    intent: Get anti-malware scanning settings
+    question: What anti-malware settings are currently configured?
+  - id: updateAntiMalwareSettings
+    intent: Update anti-malware scanning settings
+    question: How do I turn malware scanning on or off?
+  phrasing_ops: 3
   slug: trellix-web-gateway-anti-malware-api
 - baseURL: https://<mwg-server>:<port>/Konfigurator/REST
   baseurl_source: declared
   description: Authentication policy settings
   name: Trellix Web Gateway Authentication API
+  phrasing_intents:
+  - id: getAuthenticationSettings
+    intent: Get the Web Gateway authentication settings
+    question: Which authentication methods and directory servers are configured on the Web Gateway?
+  - id: updateAuthenticationSettings
+    intent: Update the Web Gateway authentication settings
+    question: How do I change the primary authentication method on the Web Gateway?
+  - id: login
+    intent: Log in to the Web Gateway
+    question: How do I authenticate as an administrator and get a session cookie?
+  - id: logout
+    intent: End the Web Gateway session
+    question: How do I sign out of the Web Gateway?
+  phrasing_ops: 4
   slug: trellix-web-gateway-authentication-api
 - baseURL: https://<mwg-server>:<port>/Konfigurator/REST
   baseurl_source: declared
   description: Configuration management and commit operations
   name: Trellix Web Gateway Configuration API
+  phrasing_intents:
+  - id: getConfiguration
+    intent: Get the running configuration
+    question: What does the Web Gateway appliance currently look like in XML?
+  - id: commitConfiguration
+    intent: Commit pending configuration changes
+    question: How do I make my pending changes take effect?
+  - id: rollbackConfiguration
+    intent: Discard pending configuration changes
+    question: Can I throw away all my pending changes and go back to the last committed state?
+  - id: createBackup
+    intent: Create a configuration backup
+    question: Can I back up the current configuration before making changes?
+  - id: restoreBackup
+    intent: Restore a configuration backup
+    question: Can I restore the appliance to a previous configuration?
+  phrasing_ops: 5
   slug: trellix-web-gateway-configuration-api
 - baseURL: https://<mwg-server>:<port>/Konfigurator/REST
   baseurl_source: declared
   description: Dashboard data for visualization
   name: Trellix Web Gateway Dashboards API
+  phrasing_intents:
+  - id: getDashboardOverview
+    intent: Get the main reporting dashboard overview
+    question: How many threats were detected on the web gateway in the last period?
+  phrasing_ops: 1
   slug: trellix-web-gateway-dashboards-api
 - baseURL: https://<mwg-server>:<port>/Konfigurator/REST
   baseurl_source: declared
   description: DLP policy configuration
   name: Trellix Web Gateway Data Loss Prevention API
+  phrasing_intents:
+  - id: getDlpSettings
+    intent: Get the Data Loss Prevention settings
+    question: What classifiers and actions are currently enabled for Data Loss Prevention?
+  - id: updateDlpSettings
+    intent: Update the Data Loss Prevention settings
+    question: How do I turn on Data Loss Prevention scanning of file uploads?
+  - id: listDlpClassifiers
+    intent: List Data Loss Prevention classifiers
+    question: Which data classifiers are available for content inspection?
+  phrasing_ops: 3
   slug: trellix-web-gateway-data-loss-prevention-api
 - baseURL: https://<mwg-server>:<port>/Konfigurator/REST
   baseurl_source: declared
   description: File upload and download operations
   name: Trellix Web Gateway Files API
+  phrasing_intents:
+  - id: listFiles
+    intent: List files on the appliance
+    question: Which rule set exports and configuration files are available on the appliance?
+  - id: downloadFile
+    intent: Download a file from the appliance
+    question: How do I download a rule set export from the appliance?
+  - id: uploadFile
+    intent: Upload a file to the appliance
+    question: How do I upload a rule set import to the appliance?
+  - id: deleteFile
+    intent: Delete a file from the appliance
+    question: How do I remove a stale configuration file from the appliance?
+  phrasing_ops: 4
   slug: trellix-web-gateway-files-api
 - baseURL: https://<mwg-server>:<port>/Konfigurator/REST
   baseurl_source: declared
   description: Manage custom lists used in policy rules
   name: Trellix Web Gateway Lists API
+  phrasing_intents:
+  - id: listCustomLists
+    intent: List custom lists
+    question: What URL whitelists and blacklists are configured on the appliance?
+  - id: getCustomList
+    intent: Get a custom list
+    question: What entries are in a specific custom list?
+  - id: updateCustomList
+    intent: Replace a custom list's entries
+    question: How do I overwrite all entries in a custom list?
+  - id: addListEntry
+    intent: Add an entry to a custom list
+    question: How do I add a single URL to an existing list?
+  - id: deleteListEntry
+    intent: Delete an entry from a custom list
+    question: How do I remove one entry from a custom list?
+  phrasing_ops: 5
   slug: trellix-web-gateway-lists-api
 - baseURL: https://<mwg-server>:<port>/Konfigurator/REST
   baseurl_source: declared
   description: Report generation and retrieval
   name: Trellix Web Gateway Reports API
+  phrasing_intents:
+  - id: listReports
+    intent: List available reports
+    question: Which report definitions and generated reports are available?
+  - id: generateReport
+    intent: Generate a report
+    question: How do I generate a report of blocked requests for a time range?
+  - id: getReport
+    intent: Check a report's status
+    question: Has my report finished generating?
+  - id: deleteReport
+    intent: Delete a generated report
+    question: How do I delete a report I no longer need?
+  - id: downloadReport
+    intent: Download a generated report
+    question: How do I download a generated report as CSV?
+  phrasing_ops: 5
   slug: trellix-web-gateway-reports-api
 - baseURL: https://<mwg-server>:<port>/Konfigurator/REST
   baseurl_source: declared
   description: Manage individual policy rules within rule sets
   name: Trellix Web Gateway Rules API
+  phrasing_intents:
+  - id: listRules
+    intent: List the rules in a rule set
+    question: What rules are in a given rule set?
+  - id: createRule
+    intent: Add a rule to a rule set
+    question: How do I block a category of websites in a rule set?
+  - id: getRule
+    intent: Get one rule from a rule set
+    question: What condition and action does a specific rule have?
+  - id: updateRule
+    intent: Update a rule in a rule set
+    question: How do I change the action of an existing rule?
+  - id: deleteRule
+    intent: Delete a rule from a rule set
+    question: How do I remove a rule from a rule set?
+  phrasing_ops: 5
   slug: trellix-web-gateway-rules-api
 - baseURL: https://<mwg-server>:<port>/Konfigurator/REST
   baseurl_source: declared
   description: Security event and threat detection data
   name: Trellix Web Gateway Security Events API
+  phrasing_intents:
+  - id: getSecurityEvents
+    intent: Query security events
+    question: Which malware detections and policy violations were logged in a time range?
+  - id: getSecurityEvent
+    intent: Get a security event
+    question: What threat analysis data is attached to one security event?
+  phrasing_ops: 2
   slug: trellix-web-gateway-security-events-api
 - baseURL: https://<mwg-server>:<port>/Konfigurator/REST
   baseurl_source: declared
   description: SSL/TLS inspection configuration
   name: Trellix Web Gateway SSL Scanning API
+  phrasing_intents:
+  - id: getSslSettings
+    intent: Get the SSL inspection settings
+    question: Is SSL inspection currently enabled on the web gateway?
+  - id: updateSslSettings
+    intent: Update the SSL inspection settings
+    question: How do I turn on SSL inspection for outbound traffic?
+  - id: listSslCertificates
+    intent: List the SSL inspection certificates
+    question: Which SSL certificates are installed for SSL inspection?
+  - id: uploadSslCertificate
+    intent: Upload an SSL certificate for inspection
+    question: How do I upload a new certificate for SSL inspection?
+  phrasing_ops: 4
   slug: trellix-web-gateway-ssl-scanning-api
 - baseURL: https://<mwg-server>:<port>/Konfigurator/REST
   baseurl_source: declared
   description: Aggregated traffic and security statistics
   name: Trellix Web Gateway Statistics API
+  phrasing_intents:
+  - id: getTrafficStatistics
+    intent: Get aggregated traffic statistics
+    question: How many requests went through the web gateway last week?
+  - id: getThreatStatistics
+    intent: Get aggregated threat statistics
+    question: How many malware detections and blocked URLs did the gateway log?
+  - id: getTopUrls
+    intent: Find the most visited URLs
+    question: Which URLs were visited most this month?
+  - id: getTopCategories
+    intent: Find the most accessed URL categories
+    question: Which website categories were accessed most in a period?
+  phrasing_ops: 4
   slug: trellix-web-gateway-statistics-api
 - baseURL: https://<mwg-server>:<port>/Konfigurator/REST
   baseurl_source: declared
   description: System information and appliance management
   name: Trellix Web Gateway System API
+  phrasing_intents:
+  - id: getSystemInfo
+    intent: Get Web Gateway system information
+    question: Which version of Web Gateway is this appliance running?
+  - id: listAppliances
+    intent: List managed Web Gateway appliances
+    question: Which Web Gateway appliances are in my management cluster?
+  - id: getAppliance
+    intent: Get details of one managed appliance
+    question: What are the details of a specific managed appliance?
+  phrasing_ops: 3
   slug: trellix-web-gateway-system-api
 - baseURL: https://<mwg-server>:<port>/Konfigurator/REST
   baseurl_source: declared
   description: Web traffic log access and search
   name: Trellix Web Gateway Traffic Logs API
+  phrasing_intents:
+  - id: getTrafficLogs
+    intent: Query web traffic access logs
+    question: Which URLs did a user request through the web gateway yesterday?
+  - id: getTrafficLogEntry
+    intent: Get one traffic log entry
+    question: What happened in a specific web traffic log entry?
+  phrasing_ops: 2
   slug: trellix-web-gateway-traffic-logs-api
 - baseURL: https://<mwg-server>:<port>/Konfigurator/REST
   baseurl_source: declared
   description: Log access and diagnostic operations
   name: Trellix Web Gateway Troubleshooting API
+  phrasing_intents:
+  - id: getLogs
+    intent: Retrieve system and audit logs
+    question: Where can I pull system logs from the Web Gateway for troubleshooting?
+  - id: getFeedbackFiles
+    intent: List diagnostic feedback files
+    question: Which feedback and diagnostic files are available on the appliance?
+  phrasing_ops: 2
   slug: trellix-web-gateway-troubleshooting-api
 - baseURL: https://<mwg-server>:<port>/Konfigurator/REST
   baseurl_source: declared
   description: URL categorization and filtering settings
   name: Trellix Web Gateway URL Filtering API
+  phrasing_intents:
+  - id: listUrlCategories
+    intent: List URL categories for filtering
+    question: What URL categories can I block or allow in web filtering?
+  - id: lookupUrl
+    intent: Look up a URL's category and reputation
+    question: Is a given URL blocked by my web filtering policy?
+  - id: getUrlFilterSettings
+    intent: Get the current URL filtering settings
+    question: Which URL categories are currently blocked by my filtering settings?
+  - id: updateUrlFilterSettings
+    intent: Update URL filtering settings
+    question: How do I block uncategorized URLs or allow exceptions in filtering?
+  phrasing_ops: 4
   slug: trellix-web-gateway-url-filtering-api
 - baseURL: https://<mwg-server>:<port>/Konfigurator/REST
   baseurl_source: declared
   description: Manage policy rule sets
   name: Trellix Web Gateway Rulesets API
+  phrasing_intents:
+  - id: listRuleSets
+    intent: List web filtering rule sets
+    question: Which rule sets are configured on my web gateway?
+  - id: createRuleSet
+    intent: Create a web filtering rule set
+    question: How do I create a new rule set for URL filtering?
+  - id: getRuleSet
+    intent: Get a web filtering rule set
+    question: What rules and conditions are in a specific rule set?
+  - id: updateRuleSet
+    intent: Update a web filtering rule set
+    question: How do I change the order of a rule set?
+  - id: deleteRuleSet
+    intent: Delete a web filtering rule set
+    question: How do I remove a rule set and its rules?
+  - id: enableRuleSet
+    intent: Enable a web filtering rule set
+    question: How do I turn on a disabled rule set?
+  - id: disableRuleSet
+    intent: Disable a web filtering rule set
+    question: How do I turn off a rule set without deleting it?
+  phrasing_ops: 7
   slug: trellix-web-gateway-rulesets-api
 artifact_total: 67
 collections:
@@ -463,13 +688,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 36.45
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 58.0
     catalog_earned_first_party: 0.0
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 21.3
     contract_governance: 27.3
@@ -477,7 +702,7 @@ score:
     developer_ergonomics: 16.3
     discoverability: 71.4
     operational_transparency: 19.0
-  previous_composite: 36.1
+  previous_composite: 36.4
   provenance:
     agentic_access: derived
     contracts:
@@ -491,8 +716,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

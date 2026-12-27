@@ -41,16 +41,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: full
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.8
-  scored_at: '2026-12-20'
+  score: 41.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 0
@@ -67,51 +69,233 @@ apis:
   baseurl_source: declared
   description: Read your account balance, usage, and payment history. Free.
   name: redditapis-com Account API
+  phrasing_intents:
+  - id: account-me
+    intent: Get my account info and balance
+    question: What is my current account balance and usage summary?
+  - id: account-payments
+    intent: List my top-up payment history
+    question: How do I see the payments I've made to my account?
+  phrasing_ops: 2
   slug: redditapis-com-account-api
 - baseURL: https://api.redditapis.com
   baseurl_source: declared
   description: Log in with a username + password to obtain the session cookies used by write, vote, profile, and DM actions.
   name: redditapis-com Auth API
+  phrasing_intents:
+  - id: reddit-login
+    intent: Log in to Reddit and get session cookies
+    question: How do I log in to Reddit with a username and password and get the session cookies I need for writes?
+  - id: reddit-session-connect
+    intent: Store a Reddit session server-side
+    question: How do I store my Reddit session cookies so an agent never carries them?
+  - id: reddit-session-status
+    intent: Check whether a Reddit session is stored
+    question: Is a Reddit session stored for my account?
+  - id: reddit-session-disconnect
+    intent: Delete the stored Reddit session
+    question: How do I delete the stored Reddit session for my account?
+  phrasing_ops: 4
   slug: redditapis-com-auth-api
 - baseURL: https://api.redditapis.com
   baseurl_source: declared
   description: Send DMs and read the logged-in account's DM threads and messages.
   name: redditapis-com Direct Messages API
+  phrasing_intents:
+  - id: reddit-dm-send
+    intent: Send a direct message to a user
+    question: How do I send a private message to a Reddit user?
+  - id: reddit-dm-threads
+    intent: List direct message threads
+    question: Which direct message threads does my account have?
+  - id: reddit-dm-messages
+    intent: Fetch messages in one DM thread
+    question: How do I read the messages in one direct message thread?
+  phrasing_ops: 3
   slug: redditapis-com-direct-messages-api
 - baseURL: https://api.redditapis.com
   baseurl_source: declared
   description: 'Send a bug, idea or missing-capability report to the RedditAPIs team and read its status later. Built for AI agents: the official MCP server drafts reports locally and sends them only after the user r'
   name: redditapis-com Feedback API
+  phrasing_intents:
+  - id: feedback-create
+    intent: Report a bug, idea or missing capability
+    question: How do I report a bug in an endpoint to RedditAPIs?
+  - id: feedback-list
+    intent: List my feedback reports
+    question: Which bug reports and ideas have I sent to RedditAPIs?
+  - id: feedback-get
+    intent: Check a feedback report's status
+    question: Has the team responded to a feedback report I sent?
+  phrasing_ops: 3
   slug: redditapis-com-feedback-api
 - baseURL: https://api.redditapis.com
   baseurl_source: declared
   description: Subreddit post listings and full-text search across posts, communities, comments, media, and users.
   name: redditapis-com Listings & Search API
+  phrasing_intents:
+  - id: reddit-posts
+    intent: List posts from a subreddit
+    question: How do I get the latest posts from a subreddit?
+  - id: reddit-sub-top
+    intent: Get a subreddit's top posts
+    question: What are the most upvoted posts in a subreddit?
+  - id: reddit-sub-comments
+    intent: Stream a subreddit's newest comments
+    question: How can I see every new comment across a subreddit?
+  - id: reddit-sub-about
+    intent: Get a subreddit's public metadata
+    question: What is a subreddit's title, description and subscriber count?
+  - id: reddit-sub-rules
+    intent: Get a subreddit's posting rules
+    question: What are the posting rules of a subreddit?
+  - id: reddit-sub-can-post
+    intent: Check whether I can post in a subreddit
+    question: Will a post I submit to this subreddit go through?
+  - id: reddit-sub-flairs
+    intent: List a subreddit's post flairs
+    question: What post flairs does a subreddit offer?
+  - id: reddit-sub-moderators
+    intent: List a subreddit's moderators
+    question: Who are the moderators of a subreddit?
+  phrasing_ops: 22
   slug: redditapis-com-listings-search-api
 - baseURL: https://api.redditapis.com
   baseurl_source: declared
   description: Manage monitors that watch subreddits, or all of Reddit at once, for matching posts and push them to a webhook, plus register/test/delete webhooks and read delivery history. Billed as a flat monthly p
   name: redditapis-com Monitoring API
+  phrasing_intents:
+  - id: monitor-add
+    intent: Create a monitor to watch Reddit
+    question: How do I watch every post on Reddit for a given keyword?
+  - id: monitor-list
+    intent: List my monitors
+    question: Which monitors do I have set up?
+  - id: monitor-update
+    intent: Update a monitor's filter or cadence
+    question: Can I change the cadence of an existing monitor?
+  - id: monitor-remove
+    intent: Delete a monitor
+    question: How do I stop a monitor from matching posts forever?
+  - id: monitor-health
+    intent: Check a monitor's delivery health
+    question: Has my monitor hit its daily delivery cap?
+  - id: monitor-deliveries
+    intent: List a monitor's delivered posts
+    question: What posts has a monitor actually delivered to my webhook?
+  - id: monitor-webhook-create
+    intent: Register a webhook for monitor deliveries
+    question: How do I get monitor matches sent to my own server?
+  - id: monitor-webhook-list
+    intent: List my delivery webhooks
+    question: Which webhooks have I registered for monitor deliveries?
+  phrasing_ops: 11
   slug: redditapis-com-monitoring-api
 - baseURL: https://api.redditapis.com
   baseurl_source: declared
   description: Single post details and full comment trees.
   name: redditapis-com Posts API
+  phrasing_intents:
+  - id: reddit-post-by-id
+    intent: Get a single Reddit post by id
+    question: Can I fetch one Reddit post's details when I only have its id?
+  - id: reddit-comments
+    intent: Get the full comment tree of a post
+    question: How do I read every comment and reply on a Reddit post?
+  - id: reddit-post-comments-by-id
+    intent: Get a post's comment tree by id
+    question: Can I get the full comment thread of a post when I have its id?
+  - id: reddit-post-duplicates
+    intent: Find other posts about the same link
+    question: Which other Reddit posts discuss the same link as this one?
+  - id: reddit-post-comments-expanded
+    intent: Read a post's full comment thread
+    question: How do I read a Reddit post's comment tree with collapsed replies expanded?
+  - id: reddit-comments-by-post-id
+    intent: Get a post's comment tree by id (alias)
+    question: Is there an alias for fetching a post's comments by id?
+  - id: reddit-comment-by-id
+    intent: Get a single comment by id
+    question: Can I fetch one comment's body and score by its id?
+  - id: reddit-by-id
+    intent: Fetch several posts by id in one call
+    question: Can I fetch a batch of Reddit posts by their fullnames in a single call?
+  phrasing_ops: 10
   slug: redditapis-com-posts-api
 - baseURL: https://api.redditapis.com
   baseurl_source: declared
   description: Update the logged-in account's bio, display name, avatar, and banner.
   name: redditapis-com Profile API
+  phrasing_intents:
+  - id: reddit-profile-description
+    intent: Update my profile bio
+    question: How do I change the bio text on my Reddit profile?
+  - id: reddit-profile-display-name
+    intent: Set my profile display name
+    question: How do I change the name people see next to my username?
+  - id: reddit-profile-avatar
+    intent: Upload an avatar or banner
+    question: How do I upload a new profile picture?
+  phrasing_ops: 3
   slug: redditapis-com-profile-api
 - baseURL: https://api.redditapis.com
   baseurl_source: declared
   description: Public user profiles and recent comments.
   name: redditapis-com Users API
+  phrasing_intents:
+  - id: reddit-users-batch
+    intent: Look up many Reddit accounts by fullname
+    question: Can I fetch up to 100 Reddit users' karma and profile images in one call?
+  - id: reddit-user
+    intent: Get a Reddit user's public profile
+    question: How old is a Reddit user and how much karma do they have?
+  - id: reddit-user-comments
+    intent: List a Reddit user's recent comments
+    question: What has a Reddit user been commenting on recently?
+  - id: reddit-user-submitted
+    intent: List a Reddit user's submitted posts
+    question: What posts has a Reddit user submitted?
+  - id: reddit-user-upvoted
+    intent: List what a user has upvoted
+    question: What has a Reddit user upvoted?
+  - id: reddit-user-saved
+    intent: List a user's saved posts and comments
+    question: What has a Reddit user saved to their library?
+  - id: reddit-user-hidden
+    intent: List a user's hidden posts and comments
+    question: What has a Reddit user hidden from their feed?
+  - id: reddit-user-gilded
+    intent: List a user's gilded posts and comments
+    question: What has a Reddit user gilded?
+  phrasing_ops: 9
   slug: redditapis-com-users-api
 - baseURL: https://api.redditapis.com
   baseurl_source: declared
   description: Post comments and cast votes on behalf of a logged-in account.
   name: redditapis-com Write API
+  phrasing_intents:
+  - id: reddit-schedule-create
+    intent: Schedule a post or comment
+    question: How do I schedule a comment to be posted later?
+  - id: reddit-schedule-list
+    intent: List scheduled posts and comments
+    question: Which posts and comments have I scheduled to go out later?
+  - id: reddit-schedule-cancel
+    intent: Cancel a scheduled post or comment
+    question: How do I cancel a scheduled post before it runs?
+  - id: reddit-comment
+    intent: Comment on a post via the legacy path
+    question: Can I post a comment on a Reddit post through the older v1 write path?
+  - id: reddit-submit
+    intent: Create a post
+    question: How do I create a self post, link post or poll on Reddit?
+  - id: reddit-comment-v2
+    intent: Comment on a post via the v2 path
+    question: Is there a v2 write path for posting comments on Reddit?
+  - id: reddit-vote
+    intent: Vote on a post or comment
+    question: How do I upvote or downvote a Reddit post or comment?
+  phrasing_ops: 7
   slug: redditapis-com-write-api
 artifact_total: 20
 common:
@@ -336,7 +520,7 @@ score:
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
@@ -350,7 +534,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.5
+  previous_composite: 56.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -373,8 +557,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -393,6 +577,7 @@ skill_count: 1
 skills:
 - name: redditapis-com-search
   slug: redditapis-com-search
+  url: https://artifacts.apis.io/redditapis-com/skills/redditapis-com-search.md
 slug: redditapis-com
 tags:
 - Company

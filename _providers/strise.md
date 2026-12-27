@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: GraphQL API for programmatic access to core Strise functionality — search companies and persons, screen for PEP/sanctions/ownership, run reviews, manage a monitoring portfolio, and subscribe to webhoo
@@ -238,7 +240,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 34.0
     contract_governance: 18.2
@@ -254,7 +256,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 47.8
+  previous_composite: 48.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -269,8 +271,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -298,10 +300,13 @@ skill_count: 3
 skills:
 - name: Consume monitoring alerts over the Connect API
   slug: strise-consume-monitoring-alerts
+  url: https://artifacts.apis.io/strise/skills/strise-consume-monitoring-alerts.md
 - name: Onboard a business customer with Strise
   slug: strise-onboard-business-customer
+  url: https://artifacts.apis.io/strise/skills/strise-onboard-business-customer.md
 - name: Run a review and fetch its PDF report
   slug: strise-run-review-and-fetch-report
+  url: https://artifacts.apis.io/strise/skills/strise-run-review-and-fetch-report.md
 slug: strise
 tags:
 - Company

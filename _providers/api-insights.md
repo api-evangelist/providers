@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'API Insights analyzes OpenAPI specifications (OAS v3, JSON or YAML) and produces detailed scorecards across AI Readiness, Design, Performance, and Security dimensions. Each category receives a letter '
@@ -55,6 +57,16 @@ apis:
   slug: api-insights-analysis
 artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/api-insights/hosts/api-insights-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/api-insights-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/api-insights/vendors/api-insights-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/api-insights-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/api-insights/plans/api-insights-plans-pricing.yml
   title: ''
@@ -115,7 +127,7 @@ network: true
 overview: 'API Insights is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include AI Readiness, Analysis, Analytics, API Design, and Dashboards.
 
 
-  API Insights'' developer surface includes support and 5 more developer resources.'
+  API Insights'' developer surface includes support and 7 more developer resources.'
 plans:
 - name: API Insights Plans Pricing
   plan_count: 3
@@ -140,7 +152,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 6.59
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 38.0
     catalog_earned_first_party: 0.0
     catalog_gap: 77.0
@@ -155,15 +167,16 @@ score:
     discoverability: 57.1
     operational_transparency: 7.1
   previous_composite: 6.6
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

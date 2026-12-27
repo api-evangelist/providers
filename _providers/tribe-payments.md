@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 70
   human_in_the_loop: 1
@@ -83,179 +85,552 @@ apis:
   baseurl_source: spec
   description: The 3DS authentication required API from Tribe Payments — 1 operation(s) for 3ds authentication required.
   name: Tribe Payments 3DS authentication required API
+  phrasing_intents:
+  - id: post3DS-submit
+    intent: Submit an address for 3D Secure authentication
+    question: How do I send the shopper's address for 3D Secure authentication?
+  phrasing_ops: 1
   slug: tribe-payments-3ds-authentication-required-api
 - baseURL: '%tpp_api_url%/tpp/v2'
   baseurl_source: spec
   description: Endpoints for confirming funds in the account.
   name: Tribe Payments Account API
+  phrasing_intents:
+  - id: getAccounts
+    intent: List accounts I can access at a bank
+    question: Which bank accounts have I granted access to through open banking?
+  - id: getAccountsByAccountId
+    intent: Get one account's details
+    question: What are the details of a single account I can access?
+  - id: getAccountsByAccountIdBalances
+    intent: Get an account's balances
+    question: What is the current balance of an account?
+  - id: getAccountsByAccountIdTransactions
+    intent: List an account's transactions
+    question: Which transactions have been booked or are still pending on an account?
+  phrasing_ops: 4
   slug: tribe-payments-account-api
 - description: The Accounts API from Tribe Payments — 4 operation(s) for accounts.
   name: Tribe Payments Accounts API
+  phrasing_intents:
+  - id: postV2Accounts
+    intent: List the authenticated user's accounts
+    question: Which accounts does the authenticated user have access to?
+  - id: postV2Account
+    intent: Get a single account's details
+    question: What are the details of one specific account?
+  - id: postV2AccountBalances
+    intent: Get balances for an account
+    question: What is the current balance of an account?
+  - id: postV2AccountTransactions
+    intent: List an account's transactions
+    question: How do I list the transactions on an account?
+  phrasing_ops: 4
   slug: tribe-payments-accounts-api
 - description: The App API from Tribe Payments — 4 operation(s) for app.
   name: Tribe Payments App API
+  phrasing_intents:
+  - id: getAppsByAppIdHostsByHostId
+    intent: Get a host device
+    question: What details are stored for one host in my app?
+  - id: getAppsByAppIdTerminalsByTerminalId
+    intent: Get a terminal
+    question: What is the status of one of my card terminals?
+  - id: getAppsByAppIdDevicesByDeviceId
+    intent: Get a device
+    question: Can I fetch the details of a single device?
+  - id: postAppsByAppIdTerminalsByTerminalIdActivate
+    intent: Activate a terminal
+    question: How do I activate a card terminal with an activation code?
+  phrasing_ops: 4
   slug: tribe-payments-app-api
 - baseURL: '%bank_api_url%/bank/v2'
   baseurl_source: spec
   description: The Authorization API from Tribe Payments — 3 operation(s) for authorization.
   name: Tribe Payments Authorization API
+  phrasing_intents:
+  - id: postInitAuthorization
+    intent: Start an open banking authorization
+    question: How does the bank start an open banking authorization with the TPP?
+  - id: postConsent
+    intent: Save the user's consent for open banking
+    question: How does the bank save the user's consent for specific accounts?
+  - id: postTokenRevoke
+    intent: Revoke an open banking access token
+    question: How do I revoke a PSU's access token?
+  phrasing_ops: 3
   slug: tribe-payments-authorization-api
 - baseURL: '%tpp_api_url%/tpp/v2'
   baseurl_source: spec
   description: Endpoints for executing bulk payments.
   name: Tribe Payments Bulk payments API
+  phrasing_intents:
+  - id: postBulkPayments
+    intent: Initiate a bulk payment
+    question: How do I send a batch of payments to a bank account?
+  - id: getBulkPaymentsByPaymentId
+    intent: Get a bulk payment
+    question: What are the details of a bulk payment I initiated?
+  - id: getBulkPaymentsByPaymentIdStatus
+    intent: Check a bulk payment's status
+    question: Has my bulk payment been processed yet?
+  phrasing_ops: 3
   slug: tribe-payments-bulk-payments-api
 - baseURL: '%tpp_api_url%/tpp/v2'
   baseurl_source: spec
   description: Some supported ASPSPs provide a more direct approach to some actions. Instead of retrieving prior user consent, actions can be executed directly, followed by an SCA confirmation in the next step. [Dir
   name: Tribe Payments Direct payments API
+  phrasing_intents:
+  - id: postDirectPaymentsByBankIdentifier
+    intent: Initiate a single direct payment
+    question: How do I send a single SEPA direct debit from my TPP?
+  - id: getDirectPaymentsByBankIdentifierByPaymentId
+    intent: Get a direct payment's details
+    question: What are the full details of a direct payment I initiated?
+  - id: getDirectPaymentsByBankIdentifierByPaymentIdStatus
+    intent: Check a direct payment's status
+    question: Has my direct payment been confirmed yet?
+  phrasing_ops: 3
   slug: tribe-payments-direct-payments-api
 - baseURL: '%tpp_api_url%/tpp/v2'
   baseurl_source: spec
   description: Endpoints for executing direct payments (without acquiring previous consent).
   name: Tribe Payments Direct payments without Bank API
+  phrasing_intents:
+  - id: postDirectPayments
+    intent: Initiate a direct payment with SCA
+    question: How do I send a direct payment through open banking?
+  - id: getDirectPaymentsByPaymentId
+    intent: Get a direct payment
+    question: What are the details of a direct payment I initiated?
+  - id: getDirectPaymentsByPaymentIdStatus
+    intent: Check a direct payment's status
+    question: Has my direct payment been completed?
+  phrasing_ops: 3
   slug: tribe-payments-direct-payments-without-bank-api
 - baseURL: /
   baseurl_source: spec
   description: The Event Data API from Tribe Payments — 6 operation(s) for event data.
   name: Tribe Payments Event Data API
+  phrasing_intents:
+  - id: subresource_postEventDataCollection
+    intent: Record data for an event
+    question: How do I log custom data against an event?
+  - id: data_get_for_clientEventItem
+    intent: Get event data
+    question: Has the processor received my event data?
+  - id: subresource_patchEventDataItem
+    intent: Update event data
+    question: Can I change data recorded for an event?
+  - id: webhook_send_summary
+    intent: Receive the event data summary webhook
+    question: When does the event data summary webhook arrive?
+  - id: webhook_send_system_action
+    intent: Receive the system action webhook
+    question: When is the system action webhook sent?
+  - id: webhook_send_operator_action
+    intent: Receive the operator action webhook
+    question: When is the operator action webhook sent?
+  - id: webhook_send_recurring_action
+    intent: Receive the recurring action webhook
+    question: When is the recurring action webhook sent?
+  phrasing_ops: 7
   slug: tribe-payments-event-data-api
 - description: The Funds API from Tribe Payments — 1 operation(s) for funds.
   name: Tribe Payments Funds API
+  phrasing_intents:
+  - id: postV2FundsConfirmations
+    intent: Confirm funds are available in an account
+    question: Can I check whether an account has enough funds before sending a payment?
+  phrasing_ops: 1
   slug: tribe-payments-funds-api
 - baseURL: '%tpp_api_url%/tpp/v2'
   baseurl_source: spec
   description: Endpoints for confirming funds in the account.
   name: Tribe Payments Funds confirmation API
+  phrasing_intents:
+  - id: postFundsConfirmations
+    intent: Check if funds are available in an account
+    question: Can I confirm funds are available in a customer's account before paying?
+  phrasing_ops: 1
   slug: tribe-payments-funds-confirmation-api
 - baseURL: '%tpp_api_url%/tpp/v2'
   baseurl_source: spec
   description: Endpoints for interacting with the general data.
   name: Tribe Payments General API
+  phrasing_intents:
+  - id: getBanks
+    intent: Find banks by name or country
+    question: Which banks in the UK support open banking?
+  phrasing_ops: 1
   slug: tribe-payments-general-api
 - baseURL: /
   baseurl_source: spec
   description: The Health Check API from Tribe Payments — 1 operation(s) for health check.
   name: Tribe Payments Health Check API
+  phrasing_intents:
+  - id: postHealthCheckCollection
+    intent: Check system health and credentials
+    question: Is the system up and can I reach the network?
+  phrasing_ops: 1
   slug: tribe-payments-health-check-api
 - description: The Host API from Tribe Payments — 5 operation(s) for host.
   name: Tribe Payments Host API
+  phrasing_intents:
+  - id: getHostsByHostIdDevices
+    intent: List devices assigned to a host
+    question: Which devices are assigned to a host?
+  - id: postHostsByHostIdDevices
+    intent: Create a device for a host
+    question: How do I add a new device to a host?
+  - id: getHostsByHostIdDevicesByDeviceId
+    intent: Get a device assigned to a host
+    question: What configuration tag is set on a device assigned to a host?
+  - id: putHostsByHostIdDevicesByDeviceId
+    intent: Update a device assigned to a host
+    question: Can I change the configuration tag of a device assigned to a host?
+  - id: deleteHostsByHostIdDevicesByDeviceId
+    intent: Delete a device assigned to a host
+    question: How do I remove a device from a host?
+  - id: getHostsByHostIdTerminals
+    intent: List terminals on a host
+    question: Which terminals are registered on a host?
+  - id: postHostsByHostIdTerminals
+    intent: Create a terminal on a host
+    question: How do I register a new terminal on a host?
+  - id: getHostsByHostIdTerminalsByTerminalId
+    intent: Get a terminal on a host
+    question: What external reference is set on a terminal registered on a host?
+  phrasing_ops: 11
   slug: tribe-payments-host-api
 - baseURL: '%bank_api_url%/bank/v2'
   baseurl_source: spec
   description: The Performance API from Tribe Payments — 1 operation(s) for performance.
   name: Tribe Payments Performance API
+  phrasing_intents:
+  - id: postDailyPerformance
+    intent: Report daily consent and payment performance
+    question: How long do users take to confirm consent each day?
+  phrasing_ops: 1
   slug: tribe-payments-performance-api
 - baseURL: http://127.0.0.1:10010/v3
   baseurl_source: spec
   description: The Prepare API from Tribe Payments — 1 operation(s) for prepare.
   name: Tribe Payments Prepare API
+  phrasing_intents:
+  - id: postprepare
+    intent: Prepare a payment transaction
+    question: How do I prepare a payment transaction for a customer?
+  phrasing_ops: 1
   slug: tribe-payments-prepare-api
 - baseURL: http://127.0.0.1:10010/v3
   baseurl_source: spec
   description: The Prepare error API from Tribe Payments — 1 operation(s) for prepare error.
   name: Tribe Payments Prepare error API
+  phrasing_intents:
+  - id: postprepare-error
+    intent: Report an error preparing a registered address
+    question: How do I report an error when preparing a registered address for a payment?
+  phrasing_ops: 1
   slug: tribe-payments-prepare-error-api
 - baseURL: http://127.0.0.1:10010/v3
   baseurl_source: spec
   description: The Prepare success API from Tribe Payments — 1 operation(s) for prepare success.
   name: Tribe Payments Prepare success API
+  phrasing_intents:
+  - id: postprepare
+    intent: Prepare a redirect address for a webhook
+    question: How do I prepare a redirect address for a webhook?
+  phrasing_ops: 1
   slug: tribe-payments-prepare-success-api
 - description: The Processor API from Tribe Payments — 5 operation(s) for processor.
   name: Tribe Payments Processor API
+  phrasing_intents:
+  - id: getProcessorsByProcessorIdHosts
+    intent: List hosts assigned to a processor
+    question: Which hosts are assigned to a payment processor?
+  - id: postProcessorsByProcessorIdHosts
+    intent: Create a host for a processor
+    question: How do I add a new host to a processor?
+  - id: getProcessorsByProcessorIdHostsByHostId
+    intent: Get a host assigned to a processor
+    question: What URL and external reference does a processor host have?
+  - id: putProcessorsByProcessorIdHostsByHostId
+    intent: Update a host on a processor
+    question: How do I change the URL of a host on a processor?
+  - id: deleteProcessorsByProcessorIdHostsByHostId
+    intent: Delete a host from a processor
+    question: How do I remove a host from a processor?
+  - id: getProcessorsByProcessorIdDevices
+    intent: List devices assigned to a processor
+    question: Which devices are assigned to a payment processor?
+  - id: getProcessorsByProcessorIdDevicesByDeviceId
+    intent: Get a device assigned to a processor
+    question: What configuration tag does a processor device have?
+  - id: getProcessorsByProcessorIdTerminalsByTerminalId
+    intent: Get a terminal assigned to a processor
+    question: What is the configuration tag of a processor terminal?
+  phrasing_ops: 8
   slug: tribe-payments-processor-api
 - baseURL: http://127.0.0.1:10010/v3
   baseurl_source: spec
   description: The Status API from Tribe Payments — 1 operation(s) for status.
   name: Tribe Payments Status API
+  phrasing_intents:
+  - id: poststatus
+    intent: Register a hosted payment status address
+    question: How do I register the address where hosted payment status updates are sent?
+  phrasing_ops: 1
   slug: tribe-payments-status-api
 - baseURL: /
   baseurl_source: spec
   description: The User Actions Trigger API from Tribe Payments — 1 operation(s) for user actions trigger.
   name: Tribe Payments User Actions Trigger API
+  phrasing_intents:
+  - id: subresource_postTrigerUserActionsForEventDataItem
+    intent: Trigger a user action for an event data item
+    question: How do I fire a user action on a specific event data item?
+  phrasing_ops: 1
   slug: tribe-payments-user-actions-trigger-api
 - baseURL: http://127.0.0.1:10010/v3
   baseurl_source: spec
   description: The Authorize API from Tribe Payments, for authorize.
   name: Tribe Payments Authorize API
+  phrasing_intents:
+  - id: postauthorize
+    intent: Authorize a card transaction
+    question: How do I authorize a card payment for a customer?
+  - id: postauthorize
+    intent: Authorize a registered card
+    question: Can I authorize a transaction using a card already registered on file?
+  phrasing_ops: 2
   slug: tribe-payments-authorize-api
 - baseURL: http://127.0.0.1:10010/v3
   baseurl_source: spec
   description: The Cancel API from Tribe Payments, for cancel.
   name: Tribe Payments Cancel API
+  phrasing_intents:
+  - id: postcancel
+    intent: Cancel a registered card transaction
+    question: Can I cancel a card transaction using the registered cancel address?
+  - id: postcancel
+    intent: Cancel a card transaction
+    question: How do I cancel a card transaction with the standard cancel endpoint?
+  phrasing_ops: 2
   slug: tribe-payments-cancel-api
 - baseURL: http://127.0.0.1:10010/v3
   baseurl_source: spec
   description: The Cancel recurring API from Tribe Payments, for cancel recurring.
   name: Tribe Payments Cancel recurring API
+  phrasing_intents:
+  - id: postcancel-recurring
+    intent: Cancel a registered recurring card
+    question: How do I cancel a recurring card on a registered address?
+  - id: postcancel-recurring
+    intent: Cancel a recurring subscription
+    question: How do I cancel a recurring subscription?
+  phrasing_ops: 2
   slug: tribe-payments-cancel-recurring-api
 - baseURL: http://127.0.0.1:10010/v3
   baseurl_source: spec
   description: The Capture API from Tribe Payments, for capture.
   name: Tribe Payments Capture API
+  phrasing_intents:
+  - id: postcapture
+    intent: Capture a registered capture address
+    question: How do I capture a payment through the registered capture address?
+  - id: postcapture
+    intent: Capture a payment with the legacy capture endpoint
+    question: Can I still capture a payment with the older capture endpoint?
+  phrasing_ops: 2
   slug: tribe-payments-capture-api
 - baseURL: http://127.0.0.1:10010/v3
   baseurl_source: spec
   description: The Credit API from Tribe Payments, for credit.
   name: Tribe Payments Credit API
+  phrasing_intents:
+  - id: postcredit
+    intent: Send a credit webhook to a registered address
+    question: How do I send a credit webhook to a registered credit address?
+  - id: postcredit
+    intent: Send a credit webhook to a credit endpoint
+    question: How do I send a credit webhook to the credit endpoint?
+  phrasing_ops: 2
   slug: tribe-payments-credit-api
 - baseURL: http://127.0.0.1:10010/v3
   baseurl_source: spec
   description: The Disputes API from Tribe Payments, for disputes.
   name: Tribe Payments Disputes API
+  phrasing_intents:
+  - id: postdisputes
+    intent: Submit a dispute to the registered disputes address
+    question: How do I send a dispute to the registered disputes address?
+  - id: postdisputes
+    intent: Submit a dispute to the disputes endpoint
+    question: How do I file a dispute with the disputes endpoint?
+  phrasing_ops: 2
   slug: tribe-payments-disputes-api
 - baseURL: http://127.0.0.1:10010/v3
   baseurl_source: spec
   description: The Incremental authorize API from Tribe Payments, for incremental authorize.
   name: Tribe Payments Incremental authorize API
+  phrasing_intents:
+  - id: postincremental-authorize
+    intent: Complete an incremental authorize on a registered card
+    question: How do I finish an incremental authorize for a card I already registered?
+  - id: postincremental-authorize
+    intent: Confirm an incrementally authorized charge
+    question: Can a merchant confirm an extra amount that was authorized on a card?
+  phrasing_ops: 2
   slug: tribe-payments-incremental-authorize-api
 - baseURL: http://127.0.0.1:10010/v3
   baseurl_source: spec
   description: The Order Status API from Tribe Payments, for order status.
   name: Tribe Payments Order Status API
+  phrasing_intents:
+  - id: postorder-status
+    intent: Report order status to the registered address
+    question: How do I send an order status update to the registered order status address?
+  - id: postorder-status
+    intent: Report an order's status
+    question: How do I tell Stripe whether a customer's order was captured?
+  phrasing_ops: 2
   slug: tribe-payments-order-status-api
 - baseURL: http://127.0.0.1:10010/v3
   baseurl_source: spec
   description: The P2P API from Tribe Payments, for p2p.
   name: Tribe Payments P2P API
+  phrasing_intents:
+  - id: postp2p
+    intent: Send a P2P payment through a registered address
+    question: How do I send a peer-to-peer payment to a registered P2P address?
+  - id: postp2p
+    intent: Send a P2P payment to a P2P address
+    question: How do I send a peer-to-peer payment to a P2P address?
+  phrasing_ops: 2
   slug: tribe-payments-p2p-api
 - baseURL: '%bank_api_url%/bank/v2'
   baseurl_source: spec
   description: The Payment API from Tribe Payments, for payment.
   name: Tribe Payments Payment API
+  phrasing_intents:
+  - id: postPaymentsStatus
+    intent: Report a payment status change
+    question: How does the bank notify the TPP of a payment status change?
+  - id: postPayments
+    intent: Initiate a single bank payment
+    question: How do I send a single SEPA or Faster Payments payment from my TPP?
+  - id: getPaymentsByPaymentId
+    intent: Get a bank payment's details
+    question: What are the full details of a bank payment I initiated?
+  - id: getPaymentsByPaymentIdStatus
+    intent: Get a bank payment's status
+    question: Has my bank payment been completed yet?
+  phrasing_ops: 4
   slug: tribe-payments-payment-api
 - description: The Payments API from Tribe Payments, for payments.
   name: Tribe Payments Payments API
+  phrasing_intents:
+  - id: postV2PaymentSingle
+    intent: Initiate a single payment
+    question: How does a TPP start a single SEPA payment through the bank?
+  - id: postV2PaymentSingleStatus
+    intent: Check a single payment's status
+    question: Has a single payment been completed yet?
+  - id: postV2PaymentBulk
+    intent: Start a bulk payment to a bank
+    question: How does a third-party provider start a bulk payment with a bank?
+  - id: postV2PaymentBulkStatus
+    intent: Check a bulk payment's status
+    question: Has a bulk payment batch finished?
+  - id: postV2PaymentDirectSingle
+    intent: Initiate a direct payment without a token
+    question: How do I start a direct payment when I don't have the user's auth token?
+  - id: postV2PaymentStatus
+    intent: Report a payment status change
+    question: How does the bank tell the TPP a payment status changed?
+  - id: postV2PaymentConfirmationLinkExpire
+    intent: Report a payment link expired
+    question: How do I tell the TPP a payment confirmation link expired?
+  phrasing_ops: 7
   slug: tribe-payments-payments-api
 - baseURL: http://127.0.0.1:10010/v3
   baseurl_source: spec
   description: The Pre authorize API from Tribe Payments, for pre authorize.
   name: Tribe Payments Pre authorize API
+  phrasing_intents:
+  - id: postpre-authorize
+    intent: Send a pre-authorized card registration callback
+    question: How do I send the pre-authorized card details from a callback after a pre-authorize?
+  - id: postpre-authorize
+    intent: Submit a pre-authorized payment callback
+    question: How do I submit a pre-authorized payment callback without a registered address?
+  phrasing_ops: 2
   slug: tribe-payments-pre-authorize-api
 - baseURL: http://127.0.0.1:10010/v3
   baseurl_source: spec
   description: The Process API from Tribe Payments, for process.
   name: Tribe Payments Process API
+  phrasing_intents:
+  - id: postprocess
+    intent: Postprocess a registered payment
+    question: How do I postprocess a payment through the registered process address?
+  - id: postprocess
+    intent: Postprocess a payment
+    question: What does the plain /process endpoint do for postprocessing a payment?
+  phrasing_ops: 2
   slug: tribe-payments-process-api
 - baseURL: http://127.0.0.1:10010/v3
   baseurl_source: spec
   description: The Processing accounts API from Tribe Payments, for processing accounts.
   name: Tribe Payments Processing accounts API
+  phrasing_intents:
+  - id: postprocessing-accounts
+    intent: Register processing accounts for a webhook
+    question: How do I register a merchant's processing accounts for a webhook?
+  - id: postprocessing-accounts
+    intent: Register processing accounts
+    question: How do I register my payment processing accounts with Tribe?
+  phrasing_ops: 2
   slug: tribe-payments-processing-accounts-api
 - baseURL: http://127.0.0.1:10010/v3
   baseurl_source: spec
   description: The Refund API from Tribe Payments, for refund.
   name: Tribe Payments Refund API
+  phrasing_intents:
+  - id: postrefund
+    intent: Refund a card transaction via registered address
+    question: Can I refund a card transaction through the registered refund address?
+  - id: postrefund
+    intent: Refund a card transaction
+    question: How do I refund a card transaction with a request ID?
+  phrasing_ops: 2
   slug: tribe-payments-refund-api
 - baseURL: http://127.0.0.1:10010/v3
   baseurl_source: spec
   description: The Sale API from Tribe Payments, for sale.
   name: Tribe Payments Sale API
+  phrasing_intents:
+  - id: postsale
+    intent: Send a sale webhook to the registered sale address
+    question: How do I send a sale webhook to the registered sale address?
+  - id: postsale
+    intent: Submit a sale transaction
+    question: How do I submit a sale transaction with card details?
+  phrasing_ops: 2
   slug: tribe-payments-sale-api
 - baseURL: http://127.0.0.1:10010/v3
   baseurl_source: spec
   description: The Transactions API from Tribe Payments, for transactions.
   name: Tribe Payments Transactions API
+  phrasing_intents:
+  - id: posttransactions
+    intent: Record a settlement transaction
+    question: How do I record a settlement transaction for a page?
+  - id: posttransactions
+    intent: Record a registered transaction
+    question: How do I record a transaction at the registered transactions address?
+  phrasing_ops: 2
   slug: tribe-payments-transactions-api
 artifact_total: 149
 asyncapis:
@@ -814,7 +1189,7 @@ score:
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.6
+  delta: 0.0
   facets:
     access_clarity: 29.8
     contract_governance: 35.6
@@ -830,7 +1205,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 41.6
+  previous_composite: 49.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -855,9 +1230,9 @@ score:
     regime: Payments
     regime_id: payments
     score: 39.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -875,10 +1250,13 @@ skill_count: 3
 skills:
 - name: authorize-and-capture-a-card-payment
   slug: tribe-payments-card-authorize-and-capture
+  url: https://artifacts.apis.io/tribe-payments/skills/tribe-payments-card-authorize-and-capture.md
 - name: pull-a-transaction-order-status-report
   slug: tribe-payments-pull-transaction-report
+  url: https://artifacts.apis.io/tribe-payments/skills/tribe-payments-pull-transaction-report.md
 - name: submit-and-act-on-a-fraud-risk-event
   slug: tribe-payments-submit-risk-event
+  url: https://artifacts.apis.io/tribe-payments/skills/tribe-payments-submit-risk-event.md
 slug: tribe-payments
 tags:
 - Payments

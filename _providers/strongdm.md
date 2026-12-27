@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: most
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -49,18 +51,46 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://app.strongdm.com
   baseurl_source: declared
   description: The StrongDM control-plane API for automating management of resources, accounts, roles, access grants, gateways, relays, secret stores, and audit logs. The transport is gRPC with request signing; Stro
   name: StrongDM Admin API
+  phrasing_intents:
+  - id: get_admin_resources_clouds_aws_md
+    intent: Get the AWS cloud documentation page
+    question: What does the AWS cloud page in the admin docs cover?
+  - id: get_admin_resources_clusters_clusterid
+    intent: Get an EKS cluster's documentation
+    question: How do I add an EKS cluster to StrongDM?
+  - id: get_admin_resources_datasources_db2i_md
+    intent: Get the Db2i datasource documentation
+    question: How do I add Db2i as a datasource?
+  - id: get_admin_resources_resourceid
+    intent: Ask a question about a cloud resource
+    question: Is there a way to ask a question about a cloud resource and get a tailored answer back?
+  phrasing_ops: 4
   slug: strongdm-admin-api
 - baseURL: https://app.strongdm.com
   baseurl_source: declared
   description: The Admin API from StrongDM — 4 operation(s) for admin.
   name: StrongDM Admin API
+  phrasing_intents:
+  - id: get_admin_resources_clouds_aws_md
+    intent: Get the AWS cloud documentation page
+    question: What does the AWS cloud page in the admin docs cover?
+  - id: get_admin_resources_clusters_clusterid
+    intent: Get an EKS cluster's documentation
+    question: How do I add an EKS cluster to StrongDM?
+  - id: get_admin_resources_datasources_db2i_md
+    intent: Get the Db2i datasource documentation
+    question: How do I add Db2i as a datasource?
+  - id: get_admin_resources_resourceid
+    intent: Ask a question about a cloud resource
+    question: Is there a way to ask a question about a cloud resource and get a tailored answer back?
+  phrasing_ops: 4
   slug: strongdm-admin-api
 artifact_total: 11
 common:
@@ -254,13 +284,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 45.58
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 70.5
     catalog_earned_first_party: 24.0
     catalog_gap: 44.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 38.3
     contract_governance: 31.8
@@ -268,7 +298,7 @@ score:
     developer_ergonomics: 71.4
     discoverability: 73.2
     operational_transparency: 61.9
-  previous_composite: 45.4
+  previous_composite: 45.6
   provenance:
     conformance: first-party
     contracts:
@@ -287,8 +317,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

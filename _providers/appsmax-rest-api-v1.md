@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -485,8 +487,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -509,12 +511,16 @@ skill_count: 4
 skills:
 - name: Capture a customer request into AppsMax
   slug: appsmax-rest-api-v1-capture-customer-request
+  url: https://artifacts.apis.io/appsmax-rest-api-v1/skills/appsmax-rest-api-v1-capture-customer-request.md
 - name: Draft and launch an AppsMax campaign
   slug: appsmax-rest-api-v1-draft-and-launch-campaign
+  url: https://artifacts.apis.io/appsmax-rest-api-v1/skills/appsmax-rest-api-v1-draft-and-launch-campaign.md
 - name: Inventory an AppsMax bot estate
   slug: appsmax-rest-api-v1-inventory-bot-estate
+  url: https://artifacts.apis.io/appsmax-rest-api-v1/skills/appsmax-rest-api-v1-inventory-bot-estate.md
 - name: Sync subscribers into AppsMax
   slug: appsmax-rest-api-v1-sync-subscribers
+  url: https://artifacts.apis.io/appsmax-rest-api-v1/skills/appsmax-rest-api-v1-sync-subscribers.md
 slug: appsmax-rest-api-v1
 tags:
 - Company

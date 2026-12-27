@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 43.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 3
@@ -707,14 +709,14 @@ rules:
   slug: tensordock-rules
 score:
   band: strong
-  composite: 57.4
+  composite: 57.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.16
+      contribution: 1.23
       facet: regulatory
       mean: 15.1
-      score: 22.8
+      score: 23.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -724,7 +726,7 @@ score:
       weight: 0.1
     base: 56.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.4
+    uncapped: 57.48
   coverage:
     artifact_dirs: 42
     catalog_earned: 72.0
@@ -740,7 +742,7 @@ score:
     developer_ergonomics: 65.7
     discoverability: 64.3
     operational_transparency: 9.5
-  previous_composite: 57.3
+  previous_composite: 57.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -756,9 +758,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 23.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -777,10 +779,13 @@ skill_count: 3
 skills:
 - name: tensordock-billing-overview
   slug: tensordock-billing-overview
+  url: https://artifacts.apis.io/tensordock/skills/tensordock-billing-overview.md
 - name: tensordock-create-and-start-instance
   slug: tensordock-create-and-start-instance
+  url: https://artifacts.apis.io/tensordock/skills/tensordock-create-and-start-instance.md
 - name: tensordock-verify-and-list-authorizations
   slug: tensordock-verify-and-list-authorizations
+  url: https://artifacts.apis.io/tensordock/skills/tensordock-verify-and-list-authorizations.md
 slug: tensordock
 tags:
 - GPU

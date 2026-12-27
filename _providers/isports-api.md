@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 15
 apis:
 - baseURL: https://api.isportsapi.com/
@@ -58,60 +60,227 @@ apis:
   conformant_ops: 5
   description: The Basketball Common API API from iSports API — 5 operation(s) for basketball common api.
   name: iSports API Basketball Common API
+  phrasing_intents:
+  - id: getBasketballScheduleModify
+    intent: Get basketball schedule changes from the last 24 hours
+    question: Which basketball matches had their time changed or were deleted in the last day?
+  - id: getBasketballScheduleBasic
+    intent: Get the basketball schedule and results
+    question: What are the basketball matches scheduled for today?
+  - id: getBasketballLeagueBasic
+    intent: Get a basketball league or cup profile
+    question: What are the basic details of a basketball league?
+  - id: getBasketballCountry
+    intent: List countries covered by the basketball API
+    question: Which countries does the basketball API cover?
+  - id: getBasketballBookmaker
+    intent: List bookmakers supported by the basketball API
+    question: Which bookmakers does the basketball API support?
+  phrasing_ops: 5
   slug: isports-api-basketball-common-api-api
 - baseURL: https://api.isportsapi.com/
   baseurl_source: declared
   conformant_ops: 1
   description: The Basketball Live animation API from iSports API — 1 operation(s) for basketball live animation.
   name: iSports API Basketball Live animation API
+  phrasing_intents:
+  - id: getBasketballLiveanimationSchedule
+    intent: Get live basketball animation results
+    question: What were the results of live basketball animation matches in the last few hours?
+  phrasing_ops: 1
   slug: isports-api-basketball-live-animation-api
 - baseURL: https://api.isportsapi.com/
   baseurl_source: declared
   conformant_ops: 7
   description: The Basketball Live Data API from iSports API — 7 operation(s) for basketball live data.
   name: iSports API Basketball Live Data API
+  phrasing_intents:
+  - id: getBasketballLivescoresChanges
+    intent: Get basketball livescore changes
+    question: Which basketball scores changed in the last 15 seconds?
+  - id: getBasketballLivescores
+    intent: Get today's basketball livescores
+    question: What are the current livescores for today's basketball matches?
+  - id: getBasketballSchedule
+    intent: Get basketball schedule and results
+    question: What are the scheduled basketball matches for a given date?
+  - id: getBasketballLineups
+    intent: Get basketball match lineups
+    question: What are the confirmed starting lineups for a basketball match?
+  - id: getBasketballTransfer
+    intent: Get NBA player transfers
+    question: Which NBA players have transferred in the last month?
+  - id: getBasketballLivetextList
+    intent: List matches with live text
+    question: Which basketball matches have live text coverage today?
+  - id: getBasketballLivetext
+    intent: Get live text for a basketball match
+    question: What is happening in a live basketball game as it plays, in text?
+  phrasing_ops: 7
   slug: isports-api-basketball-live-data-api
 - baseURL: https://api.isportsapi.com/
   baseurl_source: declared
   conformant_ops: 6
   description: The Basketball Odds API from iSports API — 7 operation(s) for basketball odds.
   name: iSports API Basketball Odds API
+  phrasing_intents:
+  - id: getBasketballOddsFulltime
+    intent: Get full-time pre-match and in-play odds
+    question: Where can I get full-time spread, money line and total odds for basketball?
+  - id: getBasketballOddsFulltimeChanges
+    intent: Track full-time odds changes
+    question: What has changed in full-time basketball odds over the last 30 seconds?
+  - id: getBasketballOddsHalf
+    intent: Get pre-match halftime odds
+    question: What are the pre-match halftime spread and total odds for basketball?
+  - id: getBasketballOddsQuarter
+    intent: Get pre-match quarter odds
+    question: What are the pre-match odds for each basketball quarter?
+  - id: getBasketballOddsHistory
+    intent: Get historical basketball odds
+    question: What were the basketball odds for a past date?
+  - id: getBasketballOddsEuropeanAll
+    intent: Get Money Line odds from many bookmakers
+    question: Which bookmakers offer Money Line odds for basketball?
+  - id: getBasketballOddsInplay
+    intent: Get in-play basketball odds
+    question: What are the live in-play odds for a basketball game?
+  phrasing_ops: 7
   slug: isports-api-basketball-odds-api
 - baseURL: https://api.isportsapi.com/
   baseurl_source: declared
   conformant_ops: 4
   description: The Basketball Profile API from iSports API — 7 operation(s) for basketball profile.
   name: iSports API Basketball Profile API
+  phrasing_intents:
+  - id: getBasketballTeam
+    intent: Get a basketball team profile
+    question: What is the city, venue and coach of a basketball team?
+  - id: getBasketballPlayer
+    intent: Get basketball player profiles
+    question: Where can I get profile details for every basketball player?
+  - id: getBasketballCupqualify
+    intent: Get basketball cup stage types
+    question: What stage types exist for a basketball cup?
+  - id: getBasketballPlayoffs
+    intent: Get basketball playoffs stage types
+    question: What stage types exist for a basketball league's playoffs?
+  - id: getBasketballLeague
+    intent: Get a basketball league or cup profile
+    question: What are the rules and ranking format of a basketball league?
+  - id: getBasketballTeamSearch
+    intent: Search basketball teams by name
+    question: How do I find a basketball team by its name?
+  - id: getBasketballPlayerSearch
+    intent: Search basketball players by name
+    question: How do I find a basketball player by their name?
+  phrasing_ops: 7
   slug: isports-api-basketball-profile-api
 - baseURL: https://api.isportsapi.com/
   baseurl_source: declared
   conformant_ops: 1
   description: The Basketball Stats API from iSports API — 4 operation(s) for basketball stats.
   name: iSports API Basketball Stats API
+  phrasing_intents:
+  - id: getBasketballStandingLeague
+    intent: Get league standings
+    question: Where can I see the current standings for a basketball league?
+  - id: getBasketballStandingCup
+    intent: Get cup standings
+    question: What are the standings in a cup competition like the Champions Cup?
+  - id: getBasketballStats
+    intent: Get match statistics
+    question: What are the technical statistics for a basketball match?
+  - id: getBasketballAnalysis
+    intent: Get match analysis
+    question: How are the teams in a match performing against each other historically?
+  phrasing_ops: 4
   slug: isports-api-basketball-stats-api
 - baseURL: https://api.isportsapi.com/
   baseurl_source: declared
   conformant_ops: 8
   description: The Football Common API API from iSports API — 8 operation(s) for football common api.
   name: iSports API Football Common API
+  phrasing_intents:
+  - id: getFootballScheduleModify
+    intent: Get match deletion and kick-off time changes
+    question: Which football matches were deleted or had their kick-off time changed in the last 12 hours?
+  - id: getFootballScheduleBasic
+    intent: Get basic football match schedules and results
+    question: What are the basic details of a football match on a given date?
+  - id: getFootballLeagueBasic
+    intent: Get basic football league and cup profiles
+    question: What basic information is available for a football league or cup?
+  - id: getFootballCountry
+    intent: List football countries and IDs
+    question: Which countries are supported for football data?
+  - id: getFootballBookmaker
+    intent: List bookmakers for European odds
+    question: Which bookmakers provide European market odds?
+  - id: getFootballOddsBooks
+    intent: List bookmakers for Asian odds
+    question: Which bookmakers cover Asian handicap and over/under odds?
+  - id: getFootballTeamModify
+    intent: Get football team ID merge and deletion records
+    question: Which football teams were merged or deleted in the last 7 days?
+  - id: getFootballPlayerModify
+    intent: Get football player ID merge and deletion records
+    question: Which football players were merged or deleted in the last 7 days?
+  phrasing_ops: 8
   slug: isports-api-football-common-api-api
 - baseURL: https://api.isportsapi.com/
   baseurl_source: declared
   conformant_ops: 1
   description: The Football European Odds (200+ Agencies) API from iSports API — 1 operation(s) for football european odds (200+ agencies).
   name: iSports API Football European Odds (200+ Agencies) API
+  phrasing_intents:
+  - id: getFootballOddsEuropeanAll
+    intent: Get European 1X2 odds from 200+ bookmakers
+    question: What are the 1X2 odds for every match across 200+ European bookmakers?
+  phrasing_ops: 1
   slug: isports-api-football-european-odds-200-agencies-api
 - baseURL: https://api.isportsapi.com/
   baseurl_source: declared
   conformant_ops: 1
   description: The Football Live animation API from iSports API — 1 operation(s) for football live animation.
   name: iSports API Football Live animation API
+  phrasing_intents:
+  - id: getFootballLiveanimationSchedule
+    intent: Get football match schedule and results for live animation
+    question: How do I get the football match schedule and results for live animation?
+  phrasing_ops: 1
   slug: isports-api-football-live-animation-api
 - baseURL: https://api.isportsapi.com/
   baseurl_source: declared
   conformant_ops: 6
   description: The Football Live Data API from iSports API — 13 operation(s) for football live data.
   name: iSports API Football Live Data API
+  phrasing_intents:
+  - id: getFootballLivescoresChanges
+    intent: Get livescore changes from the last 20 seconds
+    question: Which football matches had livescore updates in the last 20 seconds?
+  - id: getFootballEvents
+    intent: Get football match events
+    question: How do I get goals, cards and substitutions for today's football matches?
+  - id: getFootballStats
+    intent: Get real-time football team stats
+    question: What are the current team stats for a football match?
+  - id: getFootballLineups
+    intent: Get football match lineups
+    question: Who is starting in a football match and who is on the bench?
+  - id: getFootballLivescores
+    intent: Get livescores for today's football matches
+    question: What are the current livescores for all football matches today?
+  - id: getFootballSchedule
+    intent: Get football match schedule and results
+    question: What is the football schedule for a given date?
+  - id: getFootballEventsCorner
+    intent: Get football corner kick events
+    question: How many corners have been taken in a football match so far?
+  - id: getFootballInjury
+    intent: Get player injuries and suspensions
+    question: Which football players are injured or suspended for upcoming matches?
+  phrasing_ops: 13
   slug: isports-api-football-live-data-api
 - baseURL: https://api.isportsapi.com/
   baseurl_source: declared
@@ -122,21 +291,125 @@ apis:
   baseurl_source: declared
   description: The Football Odds (18 Agencies) API from iSports API — 12 operation(s) for football odds (18 agencies).
   name: iSports API Football Odds (18 Agencies) API
+  phrasing_intents:
+  - id: getFootballOddsMain
+    intent: Get pre-match and in-play football odds
+    question: Can I pull pre-match and in-play Asian Handicap, 1X2 and over/under odds for matches over the next 14 days?
+  - id: getFootballOddsMainChanges
+    intent: Get live odds changes for main markets
+    question: How do I sync a real-time local odds database with live changes to main markets?
+  - id: getFootballOddsMainHistory
+    intent: Get pre-match opening and closing odds
+    question: What were the opening and closing odds for the main football markets today?
+  - id: getFootballOddsMainFuture
+    intent: Get future pre-match odds for main markets
+    question: What pre-match odds are available for matches starting more than 10 days away on main markets?
+  - id: getFootballOddsAllHistory
+    intent: Get historical odds for all handicap lines
+    question: Can I see every handicap and goal line a bookmaker offered on a finished match?
+  - id: getFootballOddsEuropeanHalf
+    intent: Get half-time 1X2 odds
+    question: What half-time 1X2 odds are available for a match?
+  - id: getFootballOddsAll
+    intent: Get pre-match and in-play odds across all lines
+    question: Can I pull all handicap, 1X2 and over/under lines for matches over the next 14 days?
+  - id: getFootballOddsAllChanges
+    intent: Get live odds changes across all lines
+    question: How do I get incremental updates for every market line?
+  phrasing_ops: 12
   slug: isports-api-football-odds-18-agencies-api
 - baseURL: https://api.isportsapi.com/
   baseurl_source: declared
   description: The Football Other Odds API from iSports API — 23 operation(s) for football other odds.
   name: iSports API Football Other Odds API
+  phrasing_intents:
+  - id: getFootballOddsTeamtoscorePrematch
+    intent: Get pre-match first/last team to score odds
+    question: Which team is most likely to score first or last in a match before it starts?
+  - id: getFootballOddsOddevenPrematch
+    intent: Get pre-match odd/even goals odds
+    question: Is the total number of goals in a match expected to be odd or even before kickoff?
+  - id: getFootballOddsTotalgoalsPrematch
+    intent: Get pre-match total goals odds
+    question: What are the pre-match over/under odds for the total number of goals in a match?
+  - id: getFootballOddsHalffullPrematch
+    intent: Get pre-match half-time/full-time odds
+    question: What are the pre-match half-time/full-time odds for a match?
+  - id: getFootballOddsScorePrematch
+    intent: Get pre-match correct score odds
+    question: What are the pre-match odds for each possible final scoreline?
+  - id: getFootballOddsScoreHalfPrematch
+    intent: Get pre-match half-time correct score odds
+    question: What are the pre-match odds for the half-time scoreline?
+  - id: getFootballOddsCornershandicapPrematch
+    intent: Get pre-match handicap corners odds
+    question: What are the pre-match Asian handicap odds for corners?
+  - id: getFootballOddsCornerstotalPrematch
+    intent: Get pre-match total corners odds
+    question: What are the pre-match over/under odds for total corners?
+  phrasing_ops: 23
   slug: isports-api-football-other-odds-api
 - baseURL: https://api.isportsapi.com/
   baseurl_source: declared
   description: The Football Profile API from iSports API — 8 operation(s) for football profile.
   name: iSports API Football Profile API
+  phrasing_intents:
+  - id: getFootballTeam
+    intent: Get a football team's profile
+    question: What are the founding date, home venue and coaching staff of a football team?
+  - id: getFootballPlayer
+    intent: Get a football player's profile
+    question: How do I get a player's club and national team records?
+  - id: getFootballLeague
+    intent: Get a league or cup profile
+    question: What is the current season and competition structure of a league?
+  - id: getFootballLeagueSub
+    intent: Get a league's sub-league structure
+    question: How many rounds and seasons does each division of a league cover?
+  - id: getFootballReferee
+    intent: Get a referee's profile and stats
+    question: What are a referee's card-issuing averages and win percentages?
+  - id: getFootballLeagueStage
+    intent: Get a cup's stage structure
+    question: How are the qualifying rounds and knockout phases of a cup configured?
+  - id: getFootballTeamSearch
+    intent: Search football teams by name
+    question: How do I find a football team's ID from its name?
+  - id: getFootballPlayerSearch
+    intent: Search football players by name
+    question: How do I find a player's ID when I only know their name?
+  phrasing_ops: 8
   slug: isports-api-football-profile-api
 - baseURL: https://api.isportsapi.com/
   baseurl_source: declared
   description: The Football Stats API from iSports API — 10 operation(s) for football stats.
   name: iSports API Football Stats API
+  phrasing_intents:
+  - id: getFootballPlayerstatsMatchList
+    intent: List matches with player stats
+    question: Which matches in the last 24 hours have player technical stats?
+  - id: getFootballStandingLeagueGetsub
+    intent: List sub-leagues and stages of a league
+    question: What sub-leagues and stages make up a league?
+  - id: getFootballTopscorer
+    intent: Get the top scorer of a league or cup
+    question: Who is the top scorer in a league this season?
+  - id: getFootballPlayerstatsMatch
+    intent: Get player stats for a match
+    question: How do I get technical player stats for a single match?
+  - id: getFootballStandingLeague
+    intent: Get league standings
+    question: What are the league standings for a division or stage?
+  - id: getFootballStandingCup
+    intent: Get cup group stage standings
+    question: What are the group stage standings of a cup competition?
+  - id: getFootballFifaranking
+    intent: Get FIFA national and club rankings
+    question: What are the current FIFA rankings for national teams?
+  - id: getFootballPlayerstatsLeagueList
+    intent: List leagues with seasonal player stats
+    question: Which leagues have seasonal player stats available?
+  phrasing_ops: 10
   slug: isports-api-football-stats-api
 artifact_total: 152
 collections:
@@ -762,8 +1035,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -783,12 +1056,16 @@ skill_count: 4
 skills:
 - name: Poll basketball livescores and standings
   slug: isports-api-basketball-livescores
+  url: https://artifacts.apis.io/isports-api/skills/isports-api-basketball-livescores.md
 - name: Poll football livescores efficiently
   slug: isports-api-football-livescores
+  url: https://artifacts.apis.io/isports-api/skills/isports-api-football-livescores.md
 - name: Read football odds and track line movement
   slug: isports-api-football-odds
+  url: https://artifacts.apis.io/isports-api/skills/isports-api-football-odds.md
 - name: Load and cache iSports reference data
   slug: isports-api-reference-data
+  url: https://artifacts.apis.io/isports-api/skills/isports-api-reference-data.md
 slug: isports-api
 tags:
 - Sports API

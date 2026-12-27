@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -68,61 +70,160 @@ apis:
   baseurl_source: spec_template
   description: Manage bonus and incentive plans
   name: Workday Advanced Compensation Bonus Plans API
+  phrasing_intents:
+  - id: listBonusPlans
+    intent: List bonus and incentive plans
+    question: What bonus plans are set up in Workday Advanced Compensation?
+  phrasing_ops: 1
   slug: workday-advanced-compensation-bonus-plans-api
 - baseURL_template: https://{tenant}.workday.com/api/compensation/v1
   baseurl_source: spec_template
   description: Manage compensation budgets and allocations
   name: Workday Advanced Compensation Budgets API
+  phrasing_intents:
+  - id: listCompensationBudgets
+    intent: List compensation budgets
+    question: Which budgets have been allocated for a given year?
+  phrasing_ops: 1
   slug: workday-advanced-compensation-compensation-budgets-api
 - baseURL_template: https://{tenant}.workday.com/api/compensation/v1
   baseurl_source: spec_template
   description: Manage compensation grade profiles and pay ranges
   name: Workday Advanced Compensation Grades API
+  phrasing_intents:
+  - id: listCompensationGrades
+    intent: List compensation grades
+    question: What pay ranges and midpoints exist for each compensation grade?
+  - id: getCompensationGrade
+    intent: Get a compensation grade
+    question: What pay range and midpoint does a specific grade have?
+  phrasing_ops: 2
   slug: workday-advanced-compensation-compensation-grades-api
 - baseURL_template: https://{tenant}.workday.com/api/compensation/v1
   baseurl_source: spec_template
   description: Manage compensation plans and eligibility rules
   name: Workday Advanced Compensation Plans API
+  phrasing_intents:
+  - id: listCompensationPlans
+    intent: List compensation plans
+    question: What compensation plans exist for merit and bonus cycles?
+  - id: getCompensationPlan
+    intent: Get a compensation plan
+    question: What eligibility rules and budget pools does a compensation plan have?
+  phrasing_ops: 2
   slug: workday-advanced-compensation-compensation-plans-api
 - baseURL_template: https://{tenant}.workday.com/api/compensation/v1
   baseurl_source: spec_template
   description: Manage compensation review processes and cycles
   name: Workday Advanced Compensation Reviews API
+  phrasing_intents:
+  - id: listCompensationReviews
+    intent: List compensation review processes
+    question: Which compensation review processes are open or in progress?
+  phrasing_ops: 1
   slug: workday-advanced-compensation-compensation-reviews-api
 - baseURL_template: https://{tenant}.workday.com/api/compensation/v1
   baseurl_source: spec_template
   description: Manage individual employee compensation packages
   name: Workday Advanced Compensation Employee Compensation API
+  phrasing_intents:
+  - id: getEmployeeCompensation
+    intent: Get an employee's compensation package
+    question: What does a given employee currently earn in base pay, bonuses and equity?
+  - id: submitCompensationChange
+    intent: Submit a compensation change request
+    question: How do I raise an employee's base pay or bonus through the API?
+  phrasing_ops: 2
   slug: workday-advanced-compensation-employee-compensation-api
 - baseURL_template: https://{tenant}.workday.com/api/compensation/v1
   baseurl_source: spec_template
   description: Manage merit increase plans and cycles
   name: Workday Advanced Compensation Merit Plans API
+  phrasing_intents:
+  - id: listMeritPlans
+    intent: List merit increase plans
+    question: Which merit plans exist with their guidelines and matrices?
+  phrasing_ops: 1
   slug: workday-advanced-compensation-merit-plans-api
 - baseURL_template: https://{tenant}.workday.com/api/compensation/v1
   baseurl_source: spec_template
   description: Manage equity and stock compensation plans
   name: Workday Advanced Compensation Stock Plans API
+  phrasing_intents:
+  - id: listStockPlans
+    intent: List stock and equity plans
+    question: What stock and equity plans exist in Workday?
+  phrasing_ops: 1
   slug: workday-advanced-compensation-stock-plans-api
 - baseURL: https://<tenantHostname>/compensation/v3
   baseurl_source: declared
   description: Retrieves instances that can be used as values for other endpoint parameters in this service.
   name: Workday Advanced Compensation Prompt Values API
+  phrasing_intents:
+  - id: getValuesOneTimePaymentPlanGroupOneTimePaymentPlan
+    intent: List one-time payment plan values
+    question: Which one-time payment plans can I use as a value in other calls?
+  phrasing_ops: 1
   slug: workday-advanced-compensation-prompt-values-api
 - baseURL: https://<tenantHostname>/compensation/v3
   baseurl_source: declared
   description: Provides the ability to set up and retrieve Scores on Scorecard Results.
   name: Workday Advanced Compensation Scorecard Results API
+  phrasing_intents:
+  - id: getScorecardResults
+    intent: List scorecard results
+    question: Which scorecard results have been set up for merit and bonus?
+  - id: postScorecardResults
+    intent: Create a scorecard result
+    question: How do I record a scorecard result for a bonus evaluation?
+  - id: patchScorecardResultsByIDScoresBySubresourceID
+    intent: Update a scorecard result's score
+    question: How do I change the achievement percentage on a scorecard result?
+  - id: getScorecardResultsByID
+    intent: Get a scorecard result
+    question: What scores are on a specific scorecard result?
+  - id: deleteScorecardResultsByID
+    intent: Delete a scorecard result
+    question: How do I delete a scorecard result?
+  phrasing_ops: 5
   slug: workday-advanced-compensation-scorecardresults-api
 - baseURL: https://<tenantHostname>/compensation/v3
   baseurl_source: declared
   description: Provides the ability to set up and retrieve Scores on Scorecard Results.
   name: Workday Advanced Compensation Scorecards API
+  phrasing_intents:
+  - id: getScorecards
+    intent: List compensation scorecards
+    question: Which scorecards are set up for merit and bonus compensation?
+  - id: postScorecards
+    intent: Create a compensation scorecard
+    question: How do I create a scorecard for merit and bonus reviews?
+  - id: getScorecardsByID
+    intent: Get a compensation scorecard
+    question: What goals and profiles does a specific scorecard contain?
+  - id: putScorecardsByID
+    intent: Update a compensation scorecard
+    question: How do I change the goals on an existing scorecard?
+  - id: deleteScorecardsByID
+    intent: Delete a compensation scorecard
+    question: How do I delete a scorecard I no longer use?
+  phrasing_ops: 5
   slug: workday-advanced-compensation-scorecards-api
 - baseURL: https://<tenantHostname>/compensation/v3
   baseurl_source: declared
   description: The workers API from Workday Advanced Compensation — 3 operation(s) for workers.
   name: Workday Advanced Compensation Workers API
+  phrasing_intents:
+  - id: getWorkers
+    intent: List workers
+    question: How do I get a list of all workers in Workday?
+  - id: postWorkersByIDRequestOneTimePayment
+    intent: Request a one-time payment for a worker
+    question: How do I request a one-time bonus payment for an employee?
+  - id: getWorkersByID
+    intent: Get a worker
+    question: How do I look up one worker's record?
+  phrasing_ops: 3
   slug: workday-advanced-compensation-workers-api
 artifact_total: 62
 collections:
@@ -571,8 +672,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 39.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -595,8 +696,10 @@ skill_count: 2
 skills:
 - name: Build and score a Workday compensation scorecard
   slug: workday-advanced-compensation-manage-compensation-scorecards
+  url: https://artifacts.apis.io/workday-advanced-compensation/skills/workday-advanced-compensation-manage-compensation-scorecards.md
 - name: Request a one-time payment for a Workday worker
   slug: workday-advanced-compensation-request-one-time-payment
+  url: https://artifacts.apis.io/workday-advanced-compensation/skills/workday-advanced-compensation-request-one-time-payment.md
 slug: workday-advanced-compensation
 tags:
 - Compensation

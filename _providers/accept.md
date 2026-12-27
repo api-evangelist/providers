@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 17
@@ -499,8 +501,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -523,10 +525,13 @@ skill_count: 3
 skills:
 - name: Apply a MIDAS control-plane bundle
   slug: accept-apply-control-plane
+  url: https://artifacts.apis.io/accept/skills/accept-apply-control-plane.md
 - name: Evaluate an agent decision with MIDAS
   slug: accept-evaluate-decision
+  url: https://artifacts.apis.io/accept/skills/accept-evaluate-decision.md
 - name: Verify MIDAS decision evidence
   slug: accept-verify-evidence
+  url: https://artifacts.apis.io/accept/skills/accept-verify-evidence.md
 slug: accept
 tags:
 - Company

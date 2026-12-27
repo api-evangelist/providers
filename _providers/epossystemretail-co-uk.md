@@ -182,6 +182,7 @@ skill_count: 1
 skills:
 - name: epossystemretail-co-uk-enquiry-process
   slug: epossystemretail-co-uk-enquiry-process
+  url: https://artifacts.apis.io/epossystemretail-co-uk/skills/epossystemretail-co-uk-enquiry-process.md
 slug: epossystemretail-co-uk
 tags:
 - Company

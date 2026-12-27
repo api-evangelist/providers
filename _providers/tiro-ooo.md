@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 49.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 40
   human_in_the_loop: 1
@@ -411,8 +413,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -438,14 +440,19 @@ skill_count: 5
 skills:
 - name: tiro-ooo-create-and-retrieve-folder
   slug: tiro-ooo-create-and-retrieve-folder
+  url: https://artifacts.apis.io/tiro-ooo/skills/tiro-ooo-create-and-retrieve-folder.md
 - name: tiro-ooo-create-and-retrieve-note-document
   slug: tiro-ooo-create-and-retrieve-note-document
+  url: https://artifacts.apis.io/tiro-ooo/skills/tiro-ooo-create-and-retrieve-note-document.md
 - name: tiro-ooo-create-or-update-note
   slug: tiro-ooo-create-or-update-note
+  url: https://artifacts.apis.io/tiro-ooo/skills/tiro-ooo-create-or-update-note.md
 - name: tiro-ooo-process-voice-file
   slug: tiro-ooo-process-voice-file
+  url: https://artifacts.apis.io/tiro-ooo/skills/tiro-ooo-process-voice-file.md
 - name: tiro-ooo-realtime-transcription-workflow
   slug: tiro-ooo-realtime-transcription-workflow
+  url: https://artifacts.apis.io/tiro-ooo/skills/tiro-ooo-realtime-transcription-workflow.md
 slug: tiro-ooo
 tags:
 - AI Meeting Notes

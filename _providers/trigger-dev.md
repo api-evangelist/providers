@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 53.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 2
@@ -690,7 +692,7 @@ score:
     catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.1
+  delta: 0.0
   facets:
     access_clarity: 76.6
     contract_governance: 45.5
@@ -698,7 +700,7 @@ score:
     developer_ergonomics: 58.6
     discoverability: 80.4
     operational_transparency: 59.5
-  previous_composite: 59.7
+  previous_composite: 69.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -721,9 +723,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 27.8
@@ -749,16 +751,22 @@ skill_count: 6
 skills:
 - name: trigger-dev-activate-schedule
   slug: trigger-dev-activate-schedule
+  url: https://artifacts.apis.io/trigger-dev/skills/trigger-dev-activate-schedule.md
 - name: trigger-dev-create-and-retrieve-batch
   slug: trigger-dev-create-and-retrieve-batch
+  url: https://artifacts.apis.io/trigger-dev/skills/trigger-dev-create-and-retrieve-batch.md
 - name: trigger-dev-manage-queues
   slug: trigger-dev-manage-queues
+  url: https://artifacts.apis.io/trigger-dev/skills/trigger-dev-manage-queues.md
 - name: trigger-dev-run-management
   slug: trigger-dev-run-management
+  url: https://artifacts.apis.io/trigger-dev/skills/trigger-dev-run-management.md
 - name: run-workflow
   slug: trigger-dev-run-workflow
+  url: https://artifacts.apis.io/trigger-dev/skills/trigger-dev-run-workflow.md
 - name: trigger-dev-trigger-tasks
   slug: trigger-dev-trigger-tasks
+  url: https://artifacts.apis.io/trigger-dev/skills/trigger-dev-trigger-tasks.md
 slug: trigger-dev
 tags:
 - Workflow Automation

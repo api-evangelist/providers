@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -62,16 +64,34 @@ apis:
   baseurl_source: declared
   description: The Sessions API from AgeChecker.Net — 2 operation(s) for sessions.
   name: AgeChecker.Net Sessions API
+  phrasing_intents:
+  - id: get-verification-session
+    intent: Check a verification session's result
+    question: Has a customer's age verification gone through yet?
+  - id: list-verification-sessions
+    intent: List verification sessions
+    question: Which age verification sessions did I run this month?
+  phrasing_ops: 2
   slug: agechecker-net-sessions-api
 - baseURL: https://api.agechecker.net/v1
   baseurl_source: declared
   description: The Verification API from AgeChecker.Net — 1 operation(s) for verification.
   name: AgeChecker.Net Verification API
+  phrasing_intents:
+  - id: verify-age
+    intent: Verify a customer's age
+    question: How do I check whether a customer is old enough to buy alcohol?
+  phrasing_ops: 1
   slug: agechecker-net-verification-api
 - baseURL: https://api.agechecker.net/v1
   baseurl_source: declared
   description: The Webhooks API from AgeChecker.Net — 1 operation(s) for webhooks.
   name: AgeChecker.Net Webhooks API
+  phrasing_intents:
+  - id: configure-webhook
+    intent: Configure a webhook for verification results
+    question: How do I get AgeChecker.Net to send verification results to my server?
+  phrasing_ops: 1
   slug: agechecker-net-webhooks-api
 artifact_total: 42
 collections:
@@ -477,13 +497,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 56.49
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 80.0
     catalog_earned_first_party: 8.0
     catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 63.8
     contract_governance: 45.5
@@ -491,7 +511,7 @@ score:
     developer_ergonomics: 50.0
     discoverability: 73.2
     operational_transparency: 11.9
-  previous_composite: 56.3
+  previous_composite: 56.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -507,8 +527,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

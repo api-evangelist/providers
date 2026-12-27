@@ -44,16 +44,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.4
-  scored_at: '2026-12-20'
+  score: 42.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 45
   human_in_the_loop: 0
@@ -154,7 +156,7 @@ apis:
     question: What is the message count and byte size for a range of messages in a partition?
   phrasing_ops: 3
   slug: google-cloud-pubsub-topicstats-api
-artifact_total: 43
+artifact_total: 45
 asyncapis:
 - description: Google Cloud Pub/Sub is a fully managed, real-time messaging service for sending and receiving messages between independent applications. This AsyncAPI document describes Pub/Sub's event-driven surfac
   name: Google Cloud Pub/Sub Messaging Surface
@@ -173,15 +175,49 @@ collections:
   name: Google Cloud Pub/Sub API
   slug: open-google-cloud-pubsub
 common:
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://cloud.google.com/compliance
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-pubsub/security/google-cloud-pubsub-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/google-cloud-pubsub-trust-center.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-pubsub/overlays/google-cloud-pubsub-admin-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/google-cloud-pubsub-admin-api-phrasing-overlay.yaml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://cloud.google.com/trust-center
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.google.com/accounts/TOS
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.google.com/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://cloud.google.com/products/management
+- group: company
+  title: ''
+  type: Blog
+  url: https://cloud.google.com/blog
 - group: other
   href: https://artifacts.apis.io/google-cloud-pubsub/capabilities/google-cloud-pubsub-capability-edges.yml
   title: Google Cloud Pub/Sub Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/google-cloud-pubsub-capability-edges.yml
 - group: build
   href: https://artifacts.apis.io/google-cloud-pubsub/integrations/google-cloud-pubsub-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/google-cloud-pubsub-integration-edges.yml
 - group: design
   href: https://artifacts.apis.io/google-cloud-pubsub/rules/google-cloud-pubsub-rules.yml
@@ -260,7 +296,7 @@ common:
 - group: build
   href: https://artifacts.apis.io/google-cloud-pubsub/mcp/google-cloud-pubsub-tool-crosswalk.yml
   title: ''
-  type: ToolCrosswalk
+  type: X-ToolCrosswalk
   url: mcp/google-cloud-pubsub-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/google-cloud-pubsub/mcp/google-cloud-pubsub-mcp.yml
@@ -275,7 +311,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/google-cloud-pubsub/hosts/google-cloud-pubsub-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/google-cloud-pubsub-hosts.yml
 - group: build
   href: https://artifacts.apis.io/google-cloud-pubsub/packages/google-cloud-pubsub-packages.yml
@@ -473,7 +509,7 @@ overview: 'Google Cloud Pub/Sub publishes 4 API contracts indexed on the [APIs.i
   The Google Cloud Pub/Sub catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Google Cloud Pub/Sub''s developer surface includes CLI, changelog, sandbox, documentation, API reference, authentication, getting-started guide, and 38 more developer resources.'
+  Google Cloud Pub/Sub''s developer surface includes support, engineering blog, CLI, changelog, sandbox, documentation, API reference, and 46 more developer resources.'
 plans:
 - name: Google Cloud Pub/Sub Plans Pricing
   plan_count: 3
@@ -508,13 +544,13 @@ rules:
     warn: 3
   slug: google-cloud-pubsub-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 105
+  effective_rule_count: 107
   extends:
   - spectral:oas
   name: Google Cloud Pub/Sub API Rules
-  rule_count: 64
+  rule_count: 66
   severity_counts:
-    error: 57
+    error: 59
     hint: 0
     info: 1
     warn: 6
@@ -526,14 +562,14 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 66.6
+  composite: 73.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.38
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 37.6
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -541,9 +577,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.97
+    base: 69.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.64
+    uncapped: 73.7
   coverage:
     artifact_dirs: 39
     catalog_earned: 81.8
@@ -551,15 +587,15 @@ score:
     catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 7.1
   facets:
-    access_clarity: 53.2
+    access_clarity: 74.5
     contract_governance: 22.0
     contract_quality: 77.9
-    developer_ergonomics: 73.8
-    discoverability: 71.7
+    developer_ergonomics: 80.8
+    discoverability: 73.3
     operational_transparency: 71.4
-  previous_composite: 66.4
+  previous_composite: 66.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -575,10 +611,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 45.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -596,12 +632,21 @@ security:
   name: Google Cloud Pub/Sub Vulnerability Disclosure
   slug: google-cloud-pubsub-vulnerability-disclosure
   summary_line: security.txt · contact published
-skill_count: 2
+- kind: trust-center
+  name: Google Cloud Pub/Sub Trust Center
+  slug: google-cloud-pubsub-trust-center
+  summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 3
 skills:
 - name: publish-messages
   slug: google-cloud-pubsub-publish-messages
+  url: https://artifacts.apis.io/google-cloud-pubsub/skills/google-cloud-pubsub-publish-messages.md
+- name: publish-topic
+  slug: google-cloud-pubsub-publish-skill
+  url: https://artifacts.apis.io/google-cloud-pubsub/skills/google-cloud-pubsub-publish-skill.md
 - name: pull-and-acknowledge
   slug: google-cloud-pubsub-pull-and-acknowledge
+  url: https://artifacts.apis.io/google-cloud-pubsub/skills/google-cloud-pubsub-pull-and-acknowledge.md
 slug: google-cloud-pubsub
 tags:
 - Event-Driven

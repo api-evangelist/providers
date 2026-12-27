@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -477,7 +479,7 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 35.6
@@ -491,7 +493,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.5
+  previous_composite: 50.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -508,8 +510,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -528,16 +530,22 @@ skill_count: 6
 skills:
 - name: ecmwf-accept-dataset-licences
   slug: ecmwf-accept-dataset-licences
+  url: https://artifacts.apis.io/ecmwf/skills/ecmwf-accept-dataset-licences.md
 - name: ecmwf-discover-datasets
   slug: ecmwf-discover-datasets
+  url: https://artifacts.apis.io/ecmwf/skills/ecmwf-discover-datasets.md
 - name: ecmwf-execute-process-and-retrieve-results
   slug: ecmwf-execute-process-and-retrieve-results
+  url: https://artifacts.apis.io/ecmwf/skills/ecmwf-execute-process-and-retrieve-results.md
 - name: ecmwf-manage-account-and-token
   slug: ecmwf-manage-account-and-token
+  url: https://artifacts.apis.io/ecmwf/skills/ecmwf-manage-account-and-token.md
 - name: ecmwf-manage-jobs
   slug: ecmwf-manage-jobs
+  url: https://artifacts.apis.io/ecmwf/skills/ecmwf-manage-jobs.md
 - name: ecmwf-retrieve-dataset
   slug: ecmwf-retrieve-dataset
+  url: https://artifacts.apis.io/ecmwf/skills/ecmwf-retrieve-dataset.md
 slug: ecmwf
 tags:
 - Company

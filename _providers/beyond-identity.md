@@ -39,16 +39,18 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: partial
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.7
-  scored_at: '2026-12-20'
+  score: 36.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 81
   human_in_the_loop: 4
@@ -65,81 +67,368 @@ apis:
   baseurl_source: declared
   description: An application represents a client application that uses Beyond Identity for authentication. This could be a native app, a single-page application, regular web application, or machine-to-machine appli
   name: Beyond Identity Applications API
+  phrasing_intents:
+  - id: CreateApplication
+    intent: Create an application in a realm
+    question: How do I register a new client application in a realm?
+  - id: ListApplications
+    intent: List applications in a realm
+    question: Which applications are registered in my realm?
+  - id: GetApplication
+    intent: Retrieve an application
+    question: What are the details of one application in my realm?
+  - id: UpdateApplication
+    intent: Update an application
+    question: Can I change an application's settings without recreating it?
+  - id: DeleteApplication
+    intent: Delete an application
+    question: How do I remove an application from a realm?
+  phrasing_ops: 5
   slug: beyond-identity-applications-api
 - baseURL: https://api-us.beyondidentity.com
   baseurl_source: declared
   description: 'A authenticator configuration prescribes how an end user may authenticate themselves to Beyond Identity. Beyond Identity provides a Hosted Web Authenticator which will work out-of-the-box, as well as '
   name: Beyond Identity Authenticator Configurations API
+  phrasing_intents:
+  - id: CreateAuthenticatorConfig
+    intent: Create an authenticator configuration
+    question: How do I add a new authenticator configuration to a realm?
+  - id: ListAuthenticatorConfigs
+    intent: List authenticator configurations for a realm
+    question: Which authenticator configurations are set up for a realm?
+  - id: GetAuthenticatorConfig
+    intent: Get an authenticator configuration
+    question: How do I view one authenticator configuration in a realm?
+  - id: UpdateAuthenticatorConfig
+    intent: Update an authenticator configuration
+    question: Can I change an existing authenticator configuration without recreating it?
+  - id: DeleteAuthenticatorConfig
+    intent: Delete an authenticator configuration
+    question: How do I remove an authenticator configuration from a realm?
+  phrasing_ops: 5
   slug: beyond-identity-authenticator-configurations-api
 - baseURL: https://api-us.beyondidentity.com
   baseurl_source: declared
   description: A credential binding job defines the state of binding a new credential to an identity. The state includes creation of the credential binding job to delivery of the credential binding method to complet
   name: Beyond Identity Credential Binding Jobs API
+  phrasing_intents:
+  - id: CreateCredentialBindingJob
+    intent: Start a credential binding job for an identity
+    question: How do I start enrolling a new credential for a user?
+  - id: ListCredentialBindingJobs
+    intent: List credential binding jobs for an identity
+    question: Which credential binding jobs are pending for a user?
+  - id: GetCredentialBindingJob
+    intent: Retrieve a credential binding job
+    question: What state is a specific credential binding job in?
+  - id: SetCredentialBindingJobRevoked
+    intent: Revoke a pending credential binding job
+    question: How do I stop a credential from being enrolled for a user?
+  - id: CreateBatchCredentialBindingJob
+    intent: Enroll many users in one batch
+    question: Can I enroll a large number of users in a single batch?
+  - id: GetBatchCredentialBindingJob
+    intent: Retrieve a batch credential binding job
+    question: Has my batch credential binding job finished?
+  - id: ListBatchCredentialBindingJobResults
+    intent: List results of a batch credential binding job
+    question: Which identities succeeded or failed in my batch credential binding job?
+  phrasing_ops: 7
   slug: beyond-identity-credential-binding-jobs-api
 - baseURL: https://api-us.beyondidentity.com
   baseurl_source: declared
   description: A credential is also known as a passkey. This is the public-private key pair that belongs to an identity.
   name: Beyond Identity Credentials API
+  phrasing_intents:
+  - id: ListCredentials
+    intent: List an identity's credentials
+    question: What credentials are registered for a user?
+  - id: GetCredential
+    intent: Retrieve one credential
+    question: How do I look up a single credential by ID?
+  - id: RevokeCredential
+    intent: Revoke a credential
+    question: How do I disable a credential a user no longer needs?
+  phrasing_ops: 3
   slug: beyond-identity-credentials-api
 - baseURL: https://api-us.beyondidentity.com
   baseurl_source: declared
   description: A group is a logical collection of identities. Groups are commonly used as a predicate in a policy rule.
   name: Beyond Identity Groups API
+  phrasing_intents:
+  - id: CreateGroup
+    intent: Create a group
+    question: How do I create a group to hold identities?
+  - id: ListGroups
+    intent: List groups in a realm
+    question: What groups exist in my realm?
+  - id: GetGroup
+    intent: Retrieve a group
+    question: How do I look up one group by its ID?
+  - id: UpdateGroup
+    intent: Patch a group's attributes
+    question: How do I rename a group or change its description?
+  - id: DeleteGroup
+    intent: Delete a group
+    question: How do I delete a group?
+  - id: AddGroupMembers
+    intent: Add identities to a group
+    question: How do I add several identities to a group at once?
+  - id: DeleteGroupMembers
+    intent: Remove identities from a group
+    question: How do I remove identities from a group?
+  - id: ListGroupMembers
+    intent: List the identities in a group
+    question: Who are the identities in a particular group?
+  phrasing_ops: 9
   slug: beyond-identity-groups-api
 - baseURL: https://api-us.beyondidentity.com
   baseurl_source: declared
   description: An identity is a unique identifier that may be used by an end-user to gain access governed by Beyond Identity.
   name: Beyond Identity Identities API
+  phrasing_intents:
+  - id: CreateIdentity
+    intent: Create an identity
+    question: How do I add a new user identity to a realm?
+  - id: ListIdentities
+    intent: List identities in a realm
+    question: Which users exist in my realm?
+  - id: BatchDeleteIdentities
+    intent: Delete many identities at once
+    question: Can I remove a batch of identities in one request?
+  - id: GetIdentity
+    intent: Get an identity
+    question: What traits does a specific identity have?
+  - id: UpdateIdentity
+    intent: Update an identity's traits
+    question: Can I change an existing identity's traits without recreating it?
+  - id: DeleteIdentity
+    intent: Delete an identity
+    question: How do I permanently remove a single user identity?
+  - id: ListIdentityGroups
+    intent: List groups an identity belongs to
+    question: Which groups is a particular identity a member of?
+  - id: ListIdentityRoles
+    intent: List roles assigned to an identity
+    question: Which roles has a given identity been assigned?
+  phrasing_ops: 8
   slug: beyond-identity-identities-api
 - baseURL: https://api-us.beyondidentity.com
   baseurl_source: declared
   description: Identity providers enable integration with external systems to support IdP-authorized workflows, such as passkey enrollment. They serve as the counterpart to SSO applications, focusing on initiating a
   name: Beyond Identity Provider API
+  phrasing_intents:
+  - id: listIdentityProviders
+    intent: List identity providers in a realm
+    question: Which identity providers are configured in my realm?
+  - id: createIdentityProvider
+    intent: Add an identity provider to a realm
+    question: How do I add an SSO identity provider to a realm?
+  - id: updateIdentityProvider
+    intent: Update an identity provider
+    question: Can I change the protocol config of an existing identity provider?
+  - id: getIdentityProvider
+    intent: Get an identity provider
+    question: What protocol config does a given identity provider use?
+  - id: deleteIdentityProvider
+    intent: Delete an identity provider
+    question: How do I remove an identity provider from a realm?
+  phrasing_ops: 5
   slug: beyond-identity-identity-provider-api
 - baseURL: https://api-us.beyondidentity.com
   baseurl_source: declared
   description: 'Launch mechanisms, or flow type configurations, define which authentication launch mechanisms are enabled and valid for different platforms (Android, iOS, macOS, Windows, Web, Linux, ChromeOS) within '
   name: Beyond Identity Launch Mechanisms API
+  phrasing_intents:
+  - id: GetFlowTypeConfig
+    intent: Get a realm's flow type configuration
+    question: What flow type configuration is set for my realm?
+  - id: UpdateFlowTypeConfig
+    intent: Update a tenant's flow type configuration
+    question: How do I change the default flow type settings for a tenant?
+  phrasing_ops: 2
   slug: beyond-identity-launch-mechanisms-api
 - baseURL: https://api-us.beyondidentity.com
   baseurl_source: declared
   description: A realm is a unique administrative domain within a tenant. Realms may be used to define multiple development environments or for isolated administrative domains.
   name: Beyond Identity Realms API
+  phrasing_intents:
+  - id: CreateRealm
+    intent: Create a realm in a tenant
+    question: How do I create a new realm for a tenant?
+  - id: ListRealms
+    intent: List a tenant's realms
+    question: Which realms exist in my tenant?
+  - id: GetRealm
+    intent: Retrieve a realm
+    question: How do I look up one realm by ID?
+  - id: UpdateRealm
+    intent: Update a realm
+    question: Can I rename an existing realm?
+  - id: DeleteRealm
+    intent: Delete a realm
+    question: How do I delete a realm?
+  phrasing_ops: 5
   slug: beyond-identity-realms-api
 - baseURL: https://api-us.beyondidentity.com
   baseurl_source: declared
   description: A resource server represents an API server that hosts a set of protected resources and is capable of accepting and responding to protected resource requests using access tokens. Clients can enable the
   name: Beyond Identity Resource Servers API
+  phrasing_intents:
+  - id: CreateResourceServer
+    intent: Create a resource server
+    question: How do I register a new API resource server?
+  - id: ListResourceServers
+    intent: List resource servers in a realm
+    question: Which resource servers exist in my realm?
+  - id: GetResourceServer
+    intent: Retrieve a resource server
+    question: What are the details of one resource server?
+  - id: UpdateResourceServer
+    intent: Update a resource server
+    question: Can I rename an existing resource server?
+  - id: DeleteResourceServer
+    intent: Delete a resource server
+    question: How do I remove a resource server?
+  phrasing_ops: 5
   slug: beyond-identity-resource-servers-api
 - baseURL: https://api-us.beyondidentity.com
   baseurl_source: declared
   description: The Roles API from Beyond Identity — 8 operation(s) for roles.
   name: Beyond Identity Roles API
+  phrasing_intents:
+  - id: CreateRole
+    intent: Create a role on a resource server
+    question: How do I create a new role for a resource server?
+  - id: ListRoles
+    intent: List roles on a resource server
+    question: What roles are defined on my resource server?
+  - id: GetRole
+    intent: Retrieve a role on a resource server
+    question: What scopes and members does a particular role have?
+  - id: UpdateRole
+    intent: Patch an existing role
+    question: Can I rename an existing role or change its description?
+  - id: DeleteRole
+    intent: Delete a role from a resource server
+    question: Can I delete a role that still has members or scopes?
+  - id: AddRoleMembers
+    intent: Assign members to a role
+    question: How do I add users or groups to a role?
+  - id: DeleteRoleMembers
+    intent: Unassign members from a role
+    question: Can I remove users or groups from a role?
+  - id: ListRoleMembers
+    intent: List members of a role
+    question: Who are the users and groups assigned to a role?
+  phrasing_ops: 11
   slug: beyond-identity-roles-api
 - baseURL: https://api-us.beyondidentity.com
   baseurl_source: declared
   description: The SCIM API from Beyond Identity — 7 operation(s) for scim.
   name: Beyond Identity SCIM API
+  phrasing_intents:
+  - id: SCIMCreateUser
+    intent: Create a user in a realm
+    question: How do I provision a new user into a realm?
+  - id: SCIMListUsers
+    intent: List users in a realm
+    question: How do I list all users in a realm?
+  - id: SCIMGetUser
+    intent: Get a user in a realm
+    question: How do I look up one user's details in a realm?
+  - id: SCIMUpdateUser
+    intent: Patch a user's attributes
+    question: How do I change just some attributes of an existing user?
+  - id: SCIMReplaceUser
+    intent: Replace a user's attributes
+    question: How do I overwrite all attributes of an existing user?
+  - id: SCIMDeleteUser
+    intent: Delete a user from a realm
+    question: How do I remove a user from a realm?
+  - id: SCIMCreateGroup
+    intent: Create a group in a realm
+    question: How do I create a group to collect users in a realm?
+  - id: SCIMListGroups
+    intent: List groups in a realm
+    question: How do I list all groups in a realm?
+  phrasing_ops: 14
   slug: beyond-identity-scim-api
 - baseURL: https://api-us.beyondidentity.com
   baseurl_source: declared
   description: An SSO configuration defines how end users interact with supported SSO protocols and related services. Each configuration type represents a protocol or integration (e.g., SAML, WS-Federation, OIDC, SC
   name: Beyond Identity SSO Configs API
+  phrasing_intents:
+  - id: CreateSsoConfig
+    intent: Create an SSO config
+    question: How do I set up a new SSO config for a realm?
+  - id: listSsoConfigs
+    intent: List SSO configs for a realm
+    question: Which SSO configs are set up for a realm?
+  - id: GetSsoConfig
+    intent: Get an SSO config
+    question: How do I look up one SSO config by ID?
+  - id: UpdateSsoConfig
+    intent: Update an SSO config
+    question: How do I change the settings of an existing SSO config?
+  - id: DeleteSsoConfig
+    intent: Delete an SSO config
+    question: How do I remove an SSO config from a realm?
+  - id: AddIdentitiesToSsoConfig
+    intent: Add identities to an SSO config
+    question: How do I assign existing identities to an SSO config?
+  - id: DeleteIdentitiesFromSsoConfig
+    intent: Remove identities from an SSO config
+    question: How do I unassign identities from an SSO config?
+  - id: ListIdentitiesForSsoConfig
+    intent: List identities assigned to an SSO config
+    question: Which identities are assigned to an SSO config?
+  phrasing_ops: 17
   slug: beyond-identity-sso-configs-api
 - baseURL: https://api-us.beyondidentity.com
   baseurl_source: declared
   description: A tenant represents an organization in the Beyond Identity Cloud. Tenants contain all data necessary for that organization to operate.
   name: Beyond Identity Tenants API
+  phrasing_intents:
+  - id: GetTenant
+    intent: Get a tenant
+    question: How do I look up a tenant's details by ID?
+  - id: UpdateTenant
+    intent: Update a tenant
+    question: Can I change a tenant's settings?
+  phrasing_ops: 2
   slug: beyond-identity-tenants-api
 - baseURL: https://api-us.beyondidentity.com
   baseurl_source: declared
   description: A theme is a collection of configurable assets that unifies the end user login experience with your brand and products. It is primarily used to change the styling of the credential binding email.
   name: Beyond Identity Themes API
+  phrasing_intents:
+  - id: CreateTheme
+    intent: Create a login theme
+    question: How do I brand the login screen with my own colors and logo?
+  - id: GetActiveTheme
+    intent: Get the active login theme
+    question: Which theme is currently active on my realm?
+  - id: GetTheme
+    intent: Retrieve a login theme
+    question: Can I fetch one theme by its ID?
+  - id: UpdateTheme
+    intent: Patch a login theme
+    question: Can I change just the logo on an existing theme?
+  phrasing_ops: 4
   slug: beyond-identity-themes-api
 - baseURL: https://api-us.beyondidentity.com
   baseurl_source: declared
   description: The Tokens API from Beyond Identity — 2 operation(s) for tokens.
   name: Beyond Identity Tokens API
+  phrasing_intents:
+  - id: ListTokens
+    intent: List tokens issued by an application
+    question: Which tokens has my application issued?
+  - id: RevokeToken
+    intent: Revoke a token
+    question: How do I revoke a leaked access token?
+  phrasing_ops: 2
   slug: beyond-identity-tokens-api
 artifact_total: 86
 collections:
@@ -494,13 +783,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 51.55
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 79.8
     catalog_earned_first_party: 12.0
     catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 0.0
   facets:
     access_clarity: 31.9
     contract_governance: 23.5
@@ -508,7 +797,7 @@ score:
     developer_ergonomics: 35.3
     discoverability: 73.2
     operational_transparency: 45.2
-  previous_composite: 54.1
+  previous_composite: 51.5
   provenance:
     agentic_access: derived
     contracts:
@@ -522,8 +811,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

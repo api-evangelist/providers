@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 1
@@ -67,116 +69,363 @@ apis:
   baseurl_source: declared
   description: Configure VXML application runtime settings
   name: Cisco Voice Portal Application Configuration API
+  phrasing_intents:
+  - id: getApplicationConfig
+    intent: Get a VXML application's runtime config
+    question: What runtime parameters are set on my VXML application?
+  - id: updateApplicationConfig
+    intent: Update a VXML application's runtime config
+    question: How do I change the default language of a VXML app?
+  - id: listApplicationElements
+    intent: List the call flow elements of a VXML app
+    question: Which voice, action and decision elements make up my VXML application?
+  phrasing_ops: 3
   slug: cisco-voice-portal-application-configuration-api
 - baseURL: https://cvp-callserver.example.com:8000/cvp/rest
   baseurl_source: declared
   description: Access and query call detail records
   name: Cisco Voice Portal Call Detail Records API
+  phrasing_intents:
+  - id: getCallDetailRecords
+    intent: Query call detail records
+    question: How do I pull call detail records for a time range?
+  - id: getCallDetailRecord
+    intent: Get one call detail record
+    question: How do I see the full call detail record for a call?
+  - id: getCallLegs
+    intent: List the legs of a call
+    question: How do I see the separate legs of a transferred or conference call?
+  phrasing_ops: 3
   slug: cisco-voice-portal-call-detail-records-api
 - baseURL: https://cvp-callserver.example.com:8000/cvp/rest
   baseurl_source: declared
   description: Manage and control active calls
   name: Cisco Voice Portal Call Management API
+  phrasing_intents:
+  - id: listActiveCalls
+    intent: List active calls on the call server
+    question: Which calls are currently active on my CVP call server?
+  - id: getCallDetails
+    intent: Get details of an active call
+    question: What state is a specific call in and what SIP session is it on?
+  - id: transferCall
+    intent: Transfer an active call
+    question: How do I transfer a caller to an agent or another number?
+  - id: terminateCall
+    intent: Terminate an active call
+    question: How do I hang up a caller on the call server?
+  - id: getCallVariables
+    intent: Get a call's ECC and peripheral variables
+    question: What expanded call context variables are set on a call?
+  - id: setCallVariables
+    intent: Set or update a call's variables
+    question: How do I set a variable on a call so the VXML app can use it?
+  phrasing_ops: 6
   slug: cisco-voice-portal-call-management-api
 - baseURL: https://cvp-callserver.example.com:8000/cvp/rest
   baseurl_source: declared
   description: Call routing lookup and testing
   name: Cisco Voice Portal Call Routing API
+  phrasing_intents:
+  - id: routingLookup
+    intent: Look up call routing for a number
+    question: Which treatment will a dialed number get in my CVP deployment?
+  phrasing_ops: 1
   slug: cisco-voice-portal-call-routing-api
 - baseURL: https://cvp-callserver.example.com:8000/cvp/rest
   baseurl_source: declared
   description: Configure and manage CVP Call Servers
   name: Cisco Voice Portal Call Server Management API
+  phrasing_intents:
+  - id: listCallServers
+    intent: List call servers
+    question: Which call servers are managed by my OAMP server?
+  - id: getCallServerConfig
+    intent: Get a call server's configuration
+    question: What SIP and ICM settings does a call server have?
+  - id: updateCallServerConfig
+    intent: Update a call server's configuration
+    question: Can I change the SIP settings on a call server?
+  phrasing_ops: 3
   slug: cisco-voice-portal-call-server-management-api
 - baseURL: https://cvp-callserver.example.com:8000/cvp/rest
   baseurl_source: declared
   description: Deploy configuration to managed devices
   name: Cisco Voice Portal Deployment API
+  phrasing_intents:
+  - id: deployConfiguration
+    intent: Deploy the OAMP configuration to devices
+    question: How do I push the current configuration to all Voice Portal devices?
+  - id: getDeploymentStatus
+    intent: Check a configuration deployment operation
+    question: Has my configuration deployment finished?
+  phrasing_ops: 2
   slug: cisco-voice-portal-deployment-api
 - baseURL: https://cvp-callserver.example.com:8000/cvp/rest
   baseurl_source: declared
   description: Manage CVP devices (Call Servers, VXML Servers, Reporting Servers)
   name: Cisco Voice Portal Device Management API
+  phrasing_intents:
+  - id: listDevices
+    intent: List all managed devices
+    question: Which devices are registered with the CVP OAMP server?
+  - id: addDevice
+    intent: Register a new device with OAMP
+    question: How do I register a new call server with the OAMP server?
+  - id: getDevice
+    intent: Get a managed device's details
+    question: What configuration and status does a specific device have?
+  - id: updateDevice
+    intent: Update a managed device's configuration
+    question: Can I change the IP address of a device that is already managed?
+  - id: deleteDevice
+    intent: Remove a device from OAMP management
+    question: How do I stop managing a device without uninstalling it?
+  - id: getDeviceStatus
+    intent: Check a device's operational status
+    question: Is a managed device up and connected?
+  - id: restartDevice
+    intent: Restart a device's service
+    question: Can I restart the CVP service on a device remotely?
+  phrasing_ops: 7
   slug: cisco-voice-portal-device-management-api
 - baseURL: https://cvp-callserver.example.com:8000/cvp/rest
   baseurl_source: declared
   description: Manage call routing dialed number patterns
   name: Cisco Voice Portal Dialed Number Patterns API
+  phrasing_intents:
+  - id: listDialedNumberPatterns
+    intent: List dialed number patterns
+    question: Which dialed number patterns are configured to route incoming calls?
+  - id: createDialedNumberPattern
+    intent: Create a dialed number pattern
+    question: How do I route incoming calls to an application by pattern?
+  - id: getDialedNumberPattern
+    intent: Get a dialed number pattern
+    question: What pattern and call type does a specific dialed number pattern have?
+  - id: updateDialedNumberPattern
+    intent: Update a dialed number pattern
+    question: How do I change the application an existing dialed number pattern routes to?
+  - id: deleteDialedNumberPattern
+    intent: Delete a dialed number pattern
+    question: How do I remove a dialed number pattern?
+  phrasing_ops: 5
   slug: cisco-voice-portal-dialed-number-patterns-api
 - baseURL: https://cvp-callserver.example.com:8000/cvp/rest
   baseurl_source: declared
   description: Manage speech recognition grammar files
   name: Cisco Voice Portal Grammar Management API
+  phrasing_intents:
+  - id: listGrammarFiles
+    intent: List speech recognition grammar files
+    question: Which GRXML and GSL grammar files are available on the VXML Server?
+  phrasing_ops: 1
   slug: cisco-voice-portal-grammar-management-api
 - baseURL: https://cvp-callserver.example.com:8000/cvp/rest
   baseurl_source: declared
   description: Call Server health and connectivity status
   name: Cisco Voice Portal Health API
+  phrasing_intents:
+  - id: getCallServerHealth
+    intent: Check the Call Server health
+    question: Is the Call Server up and how many calls are active?
+  - id: getConnectivityStatus
+    intent: Check upstream component connectivity
+    question: Are the ICM, CUCM and VXML Servers reachable?
+  phrasing_ops: 2
   slug: cisco-voice-portal-health-api
 - baseURL: https://cvp-callserver.example.com:8000/cvp/rest
   baseurl_source: declared
   description: Aggregated historical reporting data
   name: Cisco Voice Portal Historical Reports API
+  phrasing_intents:
+  - id: getCallSummaryStatistics
+    intent: Get call summary statistics for a period
+    question: How many calls were handled and what was the average handle time for a time period?
+  - id: getApplicationStatistics
+    intent: Get VXML application usage statistics
+    question: How many times has a VXML application been invoked and what was its completion rate?
+  - id: getServerStatistics
+    intent: Get per-server call processing stats
+    question: How much call processing is each CVP server doing?
+  phrasing_ops: 3
   slug: cisco-voice-portal-historical-reports-api
 - baseURL: https://cvp-callserver.example.com:8000/cvp/rest
   baseurl_source: declared
   description: Manage audio media files and prompts
   name: Cisco Voice Portal Media Management API
+  phrasing_intents:
+  - id: listMediaFiles
+    intent: List media files on the VXML Server
+    question: Which audio prompts are available on the VXML Server?
+  - id: uploadMediaFile
+    intent: Upload an audio prompt to the VXML Server
+    question: How do I upload a WAV prompt for my IVR?
+  phrasing_ops: 2
   slug: cisco-voice-portal-media-management-api
 - baseURL: https://cvp-callserver.example.com:8000/cvp/rest
   baseurl_source: declared
   description: Manage built-in CVP micro-applications
   name: Cisco Voice Portal Micro-Applications API
+  phrasing_intents:
+  - id: listMicroApplications
+    intent: List built-in VXML micro-applications
+    question: Which built-in micro-applications are available for ICM scripting?
+  - id: getMicroAppConfig
+    intent: Get a micro-application's configuration
+    question: What does the configuration of the GetDigits micro-application look like?
+  phrasing_ops: 2
   slug: cisco-voice-portal-micro-applications-api
 - baseURL: https://cvp-callserver.example.com:8000/cvp/rest
   baseurl_source: declared
   description: Current call processing statistics
   name: Cisco Voice Portal Real-Time Statistics API
+  phrasing_intents:
+  - id: getRealtimeStatistics
+    intent: Get real-time call statistics
+    question: How many active calls are there across my CVP deployment right now?
+  phrasing_ops: 1
   slug: cisco-voice-portal-real-time-statistics-api
 - baseURL: https://cvp-callserver.example.com:8000/cvp/rest
   baseurl_source: declared
   description: Execute pre-defined report templates
   name: Cisco Voice Portal Report Templates API
+  phrasing_intents:
+  - id: listReportTemplates
+    intent: List CVP report templates
+    question: Which standard CVP reports can I run?
+  - id: executeReport
+    intent: Run a CVP report template
+    question: How do I run a standard CVP report?
+  - id: getReportResult
+    intent: Get a report's execution result
+    question: Where do I download the results of a report I ran?
+  phrasing_ops: 3
   slug: cisco-voice-portal-report-templates-api
 - baseURL: https://cvp-callserver.example.com:8000/cvp/rest
   baseurl_source: declared
   description: VXML Server status and monitoring
   name: Cisco Voice Portal Server Status API
+  phrasing_intents:
+  - id: getVxmlServerStatus
+    intent: Get the VXML server's operational status
+    question: Is the VXML server up and how many active sessions does it have?
+  - id: getServerLogs
+    intent: Get recent VXML server log entries
+    question: Can I see the VXML server's recent log entries?
+  phrasing_ops: 2
   slug: cisco-voice-portal-server-status-api
 - baseURL: https://cvp-callserver.example.com:8000/cvp/rest
   baseurl_source: declared
   description: Monitor active VXML call sessions
   name: Cisco Voice Portal Session Monitoring API
+  phrasing_intents:
+  - id: listApplicationSessions
+    intent: List active sessions of a VXML app
+    question: Which calls is my VoiceXML application currently handling?
+  - id: getSessionDetails
+    intent: Get details of a VXML session
+    question: What element is a VXML session currently executing?
+  phrasing_ops: 2
   slug: cisco-voice-portal-session-monitoring-api
 - baseURL: https://cvp-callserver.example.com:8000/cvp/rest
   baseurl_source: declared
   description: Configure SIP server groups and settings
   name: Cisco Voice Portal SIP Configuration API
+  phrasing_intents:
+  - id: listSipServers
+    intent: List SIP server groups for call routing
+    question: Which SIP server groups are configured for call routing?
+  - id: createSipServerGroup
+    intent: Create a SIP server group for call routing
+    question: How do I group SIP endpoints for load balancing and failover?
+  phrasing_ops: 2
   slug: cisco-voice-portal-sip-configuration-api
 - baseURL: https://cvp-callserver.example.com:8000/cvp/rest
   baseurl_source: declared
   description: Monitor SIP session details
   name: Cisco Voice Portal SIP Sessions API
+  phrasing_intents:
+  - id: listSipSessions
+    intent: List active SIP sessions
+    question: Which SIP sessions are active on the Call Server right now?
+  - id: getSipSession
+    intent: Get a SIP session's details
+    question: What SIP headers and dialog state does a specific SIP session have?
+  phrasing_ops: 2
   slug: cisco-voice-portal-sip-sessions-api
 - baseURL: https://cvp-callserver.example.com:8000/cvp/rest
   baseurl_source: declared
   description: Global system settings and licensing
   name: Cisco Voice Portal System Configuration API
+  phrasing_intents:
+  - id: getSystemConfig
+    intent: Get Voice Portal system-wide settings
+    question: What logging and security settings are configured on my Voice Portal?
+  - id: updateSystemConfig
+    intent: Update Voice Portal system-wide settings
+    question: How do I change the logging level on Voice Portal?
+  - id: getLicenseInfo
+    intent: Get Voice Portal licensing information
+    question: Which features are licensed on my Voice Portal?
+  phrasing_ops: 3
   slug: cisco-voice-portal-system-configuration-api
 - baseURL: https://cvp-callserver.example.com:8000/cvp/rest
   baseurl_source: declared
   description: Manage OAMP user accounts
   name: Cisco Voice Portal User Management API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users with OAMP access
+    question: Which users have access to the CVP OAMP management interface?
+  - id: createUser
+    intent: Create an OAMP user
+    question: How do I add a new user with a role to the CVP OAMP interface?
+  phrasing_ops: 2
   slug: cisco-voice-portal-user-management-api
 - baseURL: https://cvp-callserver.example.com:8000/cvp/rest
   baseurl_source: declared
   description: Configure and manage CVP VXML Servers
   name: Cisco Voice Portal VXML Server Management API
+  phrasing_intents:
+  - id: listVxmlServers
+    intent: List VoiceXML servers
+    question: Which VoiceXML servers host my IVR applications?
+  - id: getVxmlServerConfig
+    intent: Get a VoiceXML server's configuration
+    question: What application and thread pool settings does a VXML server have?
+  - id: updateVxmlServerConfig
+    intent: Update a VoiceXML server's configuration
+    question: How do I change the HTTP or logging settings on a VXML server?
+  phrasing_ops: 3
   slug: cisco-voice-portal-vxml-server-management-api
 - baseURL: tcp://cvp-callserver.example.com:61616
   baseurl_source: declared
   description: Deploy and manage VXML and Call Studio applications
   name: Cisco Voice Portal Application Management API
+  phrasing_intents:
+  - id: listApplications
+    intent: List deployed Voice Portal applications
+    question: Which VXML and Call Studio applications are deployed across my Voice Portal?
+  - id: deployApplication
+    intent: Deploy a new Voice Portal application
+    question: How do I deploy a VXML or Call Studio application to my Voice Portal servers?
+  - id: getApplication
+    intent: Get details of a deployed application
+    question: What is the deployment status of a particular Voice Portal application?
+  - id: undeployApplication
+    intent: Undeploy a Voice Portal application
+    question: How do I remove an application from all my Voice Portal servers?
+  - id: getApplicationDetails
+    intent: Get VXML application details
+    question: What configuration and call flow elements does a deployed VXML application have?
+  - id: activateApplication
+    intent: Activate a VXML application
+    question: How do I make a deployed VXML application handle incoming calls?
+  - id: deactivateApplication
+    intent: Deactivate a VXML application
+    question: How do I stop new calls from being routed to a VXML application?
+  phrasing_ops: 7
   slug: cisco-voice-portal-application-management-api
 artifact_total: 318
 asyncapis:
@@ -1375,13 +1624,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 53.84
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 68.0
     catalog_earned_first_party: 0.0
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 44.7
     contract_governance: 31.8
@@ -1389,7 +1638,7 @@ score:
     developer_ergonomics: 38.4
     discoverability: 80.4
     operational_transparency: 33.3
-  previous_composite: 53.6
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1405,8 +1654,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

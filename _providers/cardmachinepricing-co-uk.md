@@ -180,8 +180,10 @@ skill_count: 2
 skills:
 - name: dataset-skill
   slug: cardmachinepricing-co-uk-dataset-skill
+  url: https://artifacts.apis.io/cardmachinepricing-co-uk/skills/cardmachinepricing-co-uk-dataset-skill.md
 - name: enquiry-skill
   slug: cardmachinepricing-co-uk-enquiry-skill
+  url: https://artifacts.apis.io/cardmachinepricing-co-uk/skills/cardmachinepricing-co-uk-enquiry-skill.md
 slug: cardmachinepricing-co-uk
 tags:
 - Company

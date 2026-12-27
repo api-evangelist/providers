@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'SCIM 2.0 surface for provisioning Venminder platform users — list, get, search, create and patch Users using urn:ietf:params:scim:schemas:core:2.0:User plus the urn:ietf:params:scim:schemas:extension:'
@@ -59,76 +61,265 @@ apis:
   baseurl_source: declared
   description: The Contact API from Venminder (Digital Comply) — 1 operation(s) for contact.
   name: Venminder (Digital Comply) Contact API
+  phrasing_intents:
+  - id: getApiV1ContactGetContactList
+    intent: List internal and external contacts
+    question: Which employees and vendors are in our contact list?
+  phrasing_ops: 1
   slug: venminder-digital-comply-contact-api
 - baseURL: https://rsd.venminder.com
   baseurl_source: declared
   description: The Contracts API from Venminder (Digital Comply) — 9 operation(s) for contracts.
   name: Venminder (Digital Comply) Contracts API
+  phrasing_intents:
+  - id: getApiV1ContractsGetDetails
+    intent: Get a contract's details
+    question: What are the details of a specific contract, including its modifications?
+  - id: getApiV1ContractsGetHierarchy
+    intent: Get a vendor's contract hierarchy
+    question: Which contracts are parent and child contracts for a vendor?
+  - id: getApiV1ContractsGetContracts
+    intent: List a vendor's contracts
+    question: Which contracts does a vendor have that are ongoing or offboarding?
+  - id: getApiV1ContractsGetDrafts
+    intent: List a vendor's contract drafts
+    question: What contract drafts exist for a vendor?
+  - id: getApiV1ContractsGetDraftDetails
+    intent: Get a contract draft's details
+    question: Who are the approvers on a contract draft?
+  - id: postApiV1ContractsAddNoteToContractDraft
+    intent: Add a note to a contract draft
+    question: How do I add a note to an existing contract draft?
+  - id: postApiV1ContractsEditContract
+    intent: Edit a contract's basic details
+    question: Can I change the term or expiration date of an existing contract?
+  - id: postApiV1ContractsCreateContract
+    intent: Create a self-processed contract
+    question: How do I create a new contract for a vendor's product?
+  phrasing_ops: 9
   slug: venminder-digital-comply-contracts-api
 - baseURL: https://rsd.venminder.com
   baseurl_source: declared
   description: The Data API from Venminder (Digital Comply) — 1 operation(s) for data.
   name: Venminder (Digital Comply) Data API
+  phrasing_intents:
+  - id: getApiV1DataCountries
+    intent: List countries with dialing codes
+    question: Which countries and country codes does the API accept?
+  phrasing_ops: 1
   slug: venminder-digital-comply-data-api
 - baseURL: https://rsd.venminder.com
   baseurl_source: declared
   description: The Documents API from Venminder (Digital Comply) — 2 operation(s) for documents.
   name: Venminder (Digital Comply) Documents API
+  phrasing_intents:
+  - id: getApiV1DocumentsByDocumentKey
+    intent: Download a stored document
+    question: How do I download a document I uploaded to Venminder?
+  - id: getApiV1DocumentsGetDocumentsList
+    intent: List stored documents
+    question: Which documents are stored in Venminder?
+  phrasing_ops: 2
   slug: venminder-digital-comply-documents-api
 - baseURL: https://rsd.venminder.com
   baseurl_source: declared
   description: The Issues API from Venminder (Digital Comply) — 2 operation(s) for issues.
   name: Venminder (Digital Comply) Issues API
+  phrasing_intents:
+  - id: getApiV1IssuesGetAllIssues
+    intent: List all issues in the system
+    question: What issues are open across the whole Venminder system?
+  - id: getApiV1IssuesGetIssueDetails
+    intent: Get details of one issue
+    question: How do I see the full details of a single issue?
+  phrasing_ops: 2
   slug: venminder-digital-comply-issues-api
 - baseURL: https://rsd.venminder.com
   baseurl_source: declared
   description: The OversightRequirement API from Venminder (Digital Comply) — 2 operation(s) for oversightrequirement.
   name: Venminder (Digital Comply) OversightRequirement API
+  phrasing_intents:
+  - id: getApiV1OversightRequirementGetOversightRequirement
+    intent: Get one oversight requirement
+    question: How do I look up a single oversight requirement by its key?
+  - id: postApiV1OversightRequirementGetOversightRequirementList
+    intent: List oversight requirements
+    question: Which oversight requirements are one-time or SOC?
+  phrasing_ops: 2
   slug: venminder-digital-comply-oversightrequirement-api
 - baseURL: https://rsd.venminder.com
   baseurl_source: declared
   description: The OversightTask API from Venminder (Digital Comply) — 4 operation(s) for oversighttask.
   name: Venminder (Digital Comply) OversightTask API
+  phrasing_intents:
+  - id: getApiV1OversightTaskGetOversightTask
+    intent: Get an oversight task by key
+    question: How do I look up one oversight task by its key?
+  - id: postApiV1OversightTaskGetOversightTaskList
+    intent: List oversight tasks
+    question: Which oversight tasks are open or overdue?
+  - id: postApiV1OversightTaskCreateOversightTask
+    intent: Create an oversight task
+    question: How do I create an oversight task for a vendor or product?
+  - id: patchApiV1OversightTaskUpdateOversightTaskByKey
+    intent: Update an oversight task
+    question: How do I mark an oversight task as resolved?
+  phrasing_ops: 4
   slug: venminder-digital-comply-oversighttask-api
 - baseURL: https://rsd.venminder.com
   baseurl_source: declared
   description: The Questionnaire API from Venminder (Digital Comply) — 4 operation(s) for questionnaire.
   name: Venminder (Digital Comply) Questionnaire API
+  phrasing_intents:
+  - id: postApiV1QuestionnaireGetResponses
+    intent: List questionnaire responses
+    question: Which vendors have not yet responded to a questionnaire?
+  - id: getApiV1QuestionnaireQuestionnaireLibrary
+    intent: List questionnaires in the library
+    question: What questionnaires are available to send?
+  - id: getApiV1QuestionnaireDownload
+    intent: Download a questionnaire and its documents
+    question: How do I download a questionnaire with its attached documents as a zip?
+  - id: getApiV1QuestionnaireGetResponse
+    intent: Get a questionnaire response
+    question: What did a vendor answer on a specific questionnaire response?
+  phrasing_ops: 4
   slug: venminder-digital-comply-questionnaire-api
 - baseURL: https://rsd.venminder.com
   baseurl_source: declared
   description: The Services API from Venminder (Digital Comply) — 2 operation(s) for services.
   name: Venminder (Digital Comply) Services API
+  phrasing_intents:
+  - id: postApiV1ServicesListServices
+    intent: List purchased services
+    question: Which digital compliance services have I purchased?
+  - id: getApiV1ServicesGetDetails
+    intent: Get details of a service
+    question: What are the details of one purchased service?
+  phrasing_ops: 2
   slug: venminder-digital-comply-services-api
 - baseURL: https://rsd.venminder.com
   baseurl_source: declared
   description: The VendorOnboarding API from Venminder (Digital Comply) — 8 operation(s) for vendoronboarding.
   name: Venminder (Digital Comply) VendorOnboarding API
+  phrasing_intents:
+  - id: getApiV1VendorOnboardingRequests
+    intent: List vendor onboarding requests
+    question: Which vendors are waiting on onboarding approval?
+  - id: getApiV1VendorOnboardingRequestDetails
+    intent: Get details of a vendor onboarding request
+    question: Who is the requestor and VMO manager for a vendor onboarding request?
+  - id: getApiV1VendorOnboardingInformation
+    intent: Get vendor onboarding configuration
+    question: What forms and request reasons are configured for vendor onboarding?
+  - id: getApiV1VendorOnboardingFormDetails
+    intent: Get the questions of an onboarding form
+    question: What risk questions does a vendor onboarding form ask?
+  - id: postApiV1VendorOnboardingRequest
+    intent: Submit or update a vendor onboarding request
+    question: How do I submit a new vendor onboarding request?
+  - id: getApiV1VendorOnboardingFormAnswers
+    intent: Get expected answers for an onboarding form
+    question: What answers are expected for a vendor onboarding form?
+  - id: getApiV1VendorOnboardingRequestAnswers
+    intent: Get a vendor's onboarding answers
+    question: What did a vendor answer on their onboarding request?
+  - id: postApiV1VendorOnboardingEditRequestAnswers
+    intent: Edit answers on a draft onboarding request
+    question: How do I correct answers on an onboarding request that is still a draft?
+  phrasing_ops: 8
   slug: venminder-digital-comply-vendoronboarding-api
 - baseURL: https://rsd.venminder.com
   baseurl_source: declared
   description: The Vendors API from Venminder (Digital Comply) — 10 operation(s) for vendors.
   name: Venminder (Digital Comply) Vendors API
+  phrasing_intents:
+  - id: getApiV1VendorsGetVendorProfile
+    intent: Get a vendor's profile and oversight
+    question: What oversight requirements and products does a vendor have?
+  - id: postApiV1VendorsVendorProduct
+    intent: Create a vendor or add a product to one
+    question: How do I add a new product to an existing vendor?
+  - id: postApiV1VendorsVendorProfile
+    intent: Update a vendor's profile
+    question: How do I update a vendor's profile answers?
+  - id: postApiV1VendorsRelationships
+    intent: Add third or fourth party relationships
+    question: How do I mark a vendor as a third party?
+  - id: deleteApiV1VendorsRelationships
+    intent: Remove third or fourth party relationships
+    question: How do I remove a third party from a vendor?
+  - id: postApiV1VendorsRisk
+    intent: Set a product's risk level
+    question: How do I set the inherent and residual risk for a product?
+  - id: postApiV1VendorsSetVendorRisk
+    intent: Set a vendor's risk level
+    question: How do I set the inherent and residual risk for a vendor?
+  - id: postApiV1VendorsProductProfile
+    intent: Update a product's profile
+    question: How do I update a product's profile answers?
+  phrasing_ops: 11
   slug: venminder-digital-comply-vendors-api
 - baseURL: https://rsd.venminder.com
   baseurl_source: declared
   description: The VendorSpend API from Venminder (Digital Comply) — 8 operation(s) for vendorspend.
   name: Venminder (Digital Comply) VendorSpend API
+  phrasing_intents:
+  - id: postApiV1SpendAnalysisCreateBudget
+    intent: Create a vendor spend budget
+    question: How do I set a yearly spend budget for a vendor?
+  - id: postApiV1SpendAnalysisCreateSpendItem
+    intent: Record a vendor spend item
+    question: How do I log an invoice a vendor sent?
+  - id: deleteApiV1SpendAnalysisDeleteBudget
+    intent: Delete a vendor spend budget and its items
+    question: How do I delete a vendor budget and unlink all its spend items?
+  - id: deleteApiV1SpendAnalysisDeleteSpend
+    intent: Delete a vendor spend item
+    question: How do I remove a single vendor invoice from spend analysis?
+  - id: getApiV1SpendAnalysisGetBudgets
+    intent: List a vendor's active budgets
+    question: What budgets exist for a vendor?
+  - id: getApiV1SpendAnalysisGetSpends
+    intent: List a vendor's active spend items
+    question: Which invoices have been recorded for a vendor?
+  - id: postApiV1SpendAnalysisUpdateSpendItem
+    intent: Update a vendor spend item
+    question: How do I correct the amount on a recorded vendor invoice?
+  - id: postApiV1SpendAnalysisUpdateBudget
+    intent: Update a vendor spend budget
+    question: How do I raise an existing vendor budget?
+  phrasing_ops: 8
   slug: venminder-digital-comply-vendorspend-api
 - baseURL: https://rsd.venminder.com
   baseurl_source: declared
   description: The Venmonitor API from Venminder (Digital Comply) — 1 operation(s) for venmonitor.
   name: Venminder (Digital Comply) Venmonitor API
+  phrasing_intents:
+  - id: getApiV1VenmonitorGetVendorScore
+    intent: Get a vendor's compliance score
+    question: What is a vendor's compliance score?
+  phrasing_ops: 1
   slug: venminder-digital-comply-venmonitor-api
 - baseURL: https://rsd.venminder.com/scim/v2
   baseurl_source: declared
   description: The Business Unit API from Venminder (Digital Comply) — 1 operation(s) for business unit.
   name: Venminder (Digital Comply) Business Unit API
+  phrasing_intents:
+  - id: getApiV1BusinessUnitInformationGetBusinessUnits
+    intent: List business units and assigned users and products
+    question: Which business units do we have, and which users and products belong to each one?
+  phrasing_ops: 1
   slug: venminder-digital-comply-business-unit-api
 - baseURL: https://rsd.venminder.com/scim/v2
   baseurl_source: declared
   description: The Client information API from Venminder (Digital Comply) — 1 operation(s) for client information.
   name: Venminder (Digital Comply) Client information API
+  phrasing_intents:
+  - id: getApiV1ClientInformationGetClientInformation
+    intent: Get vendor and product information
+    question: What vendors and products are configured for digital compliance?
+  phrasing_ops: 1
   slug: venminder-digital-comply-client-information-api
 artifact_total: 40
 collections:
@@ -436,8 +627,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -456,10 +647,13 @@ skill_count: 3
 skills:
 - name: Onboard a new vendor
   slug: venminder-digital-comply-onboard-a-vendor
+  url: https://artifacts.apis.io/venminder-digital-comply/skills/venminder-digital-comply-onboard-a-vendor.md
 - name: Provision platform users via SCIM 2.0
   slug: venminder-digital-comply-provision-users-scim
+  url: https://artifacts.apis.io/venminder-digital-comply/skills/venminder-digital-comply-provision-users-scim.md
 - name: Review and set vendor risk
   slug: venminder-digital-comply-vendor-risk-review
+  url: https://artifacts.apis.io/venminder-digital-comply/skills/venminder-digital-comply-vendor-risk-review.md
 slug: venminder-digital-comply
 tags:
 - Company

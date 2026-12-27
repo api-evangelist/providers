@@ -17,7 +17,7 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -29,7 +29,7 @@ agent_readiness:
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: documented
     markdown_negotiation: na
     mcp_registry_listing: listed
     mcp_server: documented
@@ -41,16 +41,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.8
-  scored_at: '2026-12-20'
+  score: 42.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 1
@@ -414,7 +416,7 @@ arazzos:
 - description: Confirm a build exists, rename it, then read the runs under its new name.
   name: Artifactory Rename Build and Verify
   slug: artifactory-rename-build-verify-workflow
-artifact_total: 87
+artifact_total: 94
 collections:
 - collection_type: postman
   name: JFrog Artifactory Query Language (AQL) API
@@ -487,6 +489,85 @@ collections:
   slug: open-artifactory-tags-api
 common:
 - group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://jfrog.com/terms-of-use/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.jfrog.com/setup/llms.txt
+- group: design
+  href: https://artifacts.apis.io/artifactory/rules/artifactory-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/artifactory-rules.yml
+- group: design
+  href: https://artifacts.apis.io/artifactory/rules/artifactory-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/artifactory-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/artifactory/json-ld/artifactory-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/artifactory-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/artifactory/vocabulary/artifactory-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/artifactory-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/artifactory/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/artifactory/conventions/artifactory-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/artifactory-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://jfrog.com/trust/
+- group: auth
+  href: https://artifacts.apis.io/artifactory/security/artifactory-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/artifactory-vulnerability-disclosure.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.jfrog.com/releases/docs/artifactory-release-notes
+- group: other
+  href: https://artifacts.apis.io/artifactory/hosts/artifactory-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/artifactory-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/artifactory/integrations/artifactory-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/artifactory-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/artifactory/vendors/artifactory-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/artifactory-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/artifactory/packages/artifactory-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/artifactory-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://jfrog.com/about/press/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://jfrog.com/about/management/
+- group: commercial
   href: https://artifacts.apis.io/artifactory/finops/artifactory-finops.yml
   title: ''
   type: FinOps
@@ -508,7 +589,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/artifactory/capabilities/artifactory-capability-edges.yml
   title: JFrog Artifactory Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/artifactory-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/artifactory/agentic-access/artifactory-agentic-access.yml
@@ -710,10 +791,6 @@ common:
   type: Arazzo
   url: arazzo/artifactory-rename-build-verify-workflow.yml
 - group: commercial
-  title: Terms of Service
-  type: TermsOfService
-  url: https://jfrog.com/terms-of-service/
-- group: commercial
   title: Privacy Policy
   type: PrivacyPolicy
   url: https://jfrog.com/privacy-policy/
@@ -741,18 +818,10 @@ common:
   title: Support
   type: Support
   url: https://jfrog.com/support/
-- group: start
-  title: Developer Portal
-  type: Portal
-  url: https://jfrog.com/developers/
 - group: docs
   title: Documentation
   type: Documentation
   url: https://jfrog.com/help/
-- group: start
-  title: Getting Started
-  type: GettingStarted
-  url: https://jfrog.com/help/r/jfrog-artifactory-documentation/getting-started-with-artifactory
 - group: start
   title: Sign Up Free
   type: Signup
@@ -765,10 +834,6 @@ common:
   title: JFrog Community
   type: Resources
   url: https://community.jfrog.com/
-- group: learn
-  title: YouTube
-  type: YouTube
-  url: https://www.youtube.com/@jfrog
 - group: build
   title: JFrog CLI
   type: CLI
@@ -837,6 +902,11 @@ json_schemas:
 - name: Artifactory Repository Configuration
   property_count: 31
   slug: artifactory-repository-configuration
+jsonld:
+- class_count: 38
+  name: Artifactory Context
+  property_count: 135
+  slug: artifactory-context
 layout: provider
 mcp_servers:
 - description: JFrog operates an official, remotely-hosted MCP server for the JFrog Platform (which Artifactory anchors). It is reached at https://<JFROG_PLATFORM_URL>/mcp and authenticated with OAuth, so no API-key
@@ -849,10 +919,10 @@ network: true
 overview: 'JFrog Artifactory publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including AQL Search API, Extensions API, Artifacts & Storage API, and 14 more. Tagged areas include Artifacts, DevOps, CI/CD, Docker Registry, and Maven.
 
 
-  The JFrog Artifactory catalog on APIs.io includes 1 Spectral governance ruleset.
+  The JFrog Artifactory catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  JFrog Artifactory''s developer surface includes authentication, changelog, CLI, pricing, engineering blog, support, developer portal, and 58 more developer resources.'
+  JFrog Artifactory''s developer surface includes getting-started guide, authentication, changelog, CLI, pricing, engineering blog, support, and 71 more developer resources.'
 plans:
 - name: JFrog Artifactory Plans Pricing
   plan_count: 3
@@ -877,9 +947,21 @@ rules:
     info: 2
     warn: 4
   slug: artifactory-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 113
+  extends:
+  - spectral:oas
+  name: JFrog Artifactory API Rules
+  rule_count: 72
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 12
+  slug: artifactory-rules
 score:
-  band: strong
-  composite: 62.4
+  band: exemplar
+  composite: 67.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -894,30 +976,30 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 58.19
+    base: 63.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.39
+    uncapped: 67.74
   coverage:
-    artifact_dirs: 36
-    catalog_earned: 79.3
+    artifact_dirs: 43
+    catalog_earned: 92.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 35.8
+    catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 5.3
   facets:
-    access_clarity: 74.5
-    contract_governance: 14.4
-    contract_quality: 70.1
-    developer_ergonomics: 47.7
-    discoverability: 80.0
-    operational_transparency: 50.0
+    access_clarity: 80.9
+    contract_governance: 22.0
+    contract_quality: 78.2
+    developer_ergonomics: 47.1
+    discoverability: 83.3
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 62.1
+  previous_composite: 62.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -927,6 +1009,7 @@ score:
       marker_coverage: 0.0
       total: 17
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     jurisdictions:
@@ -937,9 +1020,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 22.2
@@ -960,7 +1043,24 @@ security:
 - kind: trust-center
   name: JFrog Artifactory Trust Center
   slug: artifactory-trust-center
-  summary_line: SOC 2 Type II, ISO/IEC 27001:2013, ISO/IEC 27017:2014, ISO/IEC 27701:2019, FedRAMP, CSA STAR
+  summary_line: HIPAA, FedRAMP
+skill_count: 5
+skills:
+- name: artifactory-build-retention-management
+  slug: artifactory-build-retention-management
+  url: https://artifacts.apis.io/artifactory/skills/artifactory-build-retention-management.md
+- name: artifactory-create-user
+  slug: artifactory-create-user
+  url: https://artifacts.apis.io/artifactory/skills/artifactory-create-user.md
+- name: artifactory-deploy-and-retrieve-artifact
+  slug: artifactory-deploy-and-retrieve-artifact
+  url: https://artifacts.apis.io/artifactory/skills/artifactory-deploy-and-retrieve-artifact.md
+- name: artifactory-repo-management
+  slug: artifactory-repo-management
+  url: https://artifacts.apis.io/artifactory/skills/artifactory-repo-management.md
+- name: artifactory-upload-blob
+  slug: artifactory-upload-blob
+  url: https://artifacts.apis.io/artifactory/skills/artifactory-upload-blob.md
 slug: artifactory
 tags:
 - Artifacts

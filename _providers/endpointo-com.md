@@ -223,6 +223,7 @@ skill_count: 1
 skills:
 - name: dataset-search
   slug: endpointo-com-dataset-search-skill
+  url: https://artifacts.apis.io/endpointo-com/skills/endpointo-com-dataset-search-skill.md
 slug: endpointo-com
 tags:
 - HTML

@@ -140,6 +140,7 @@ skill_count: 1
 skills:
 - name: dataset-tools
   slug: backgroundcheckquotes-com-dataset-tools
+  url: https://artifacts.apis.io/backgroundcheckquotes-com/skills/backgroundcheckquotes-com-dataset-tools.md
 slug: backgroundcheckquotes-com
 tags:
 - Background Checks

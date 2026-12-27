@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -282,8 +284,8 @@ rules:
     warn: 3
   slug: signathing-com-rules
 score:
-  band: developing
-  composite: 54.0
+  band: strong
+  composite: 54.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -298,9 +300,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.67
+    base: 52.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.04
+    uncapped: 54.71
   coverage:
     artifact_dirs: 27
     catalog_earned: 79.8
@@ -314,7 +316,7 @@ score:
     contract_governance: 22.0
     contract_quality: 69.0
     developer_ergonomics: 29.7
-    discoverability: 85.0
+    discoverability: 91.7
     operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -322,7 +324,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.0
+  previous_composite: 54.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -339,8 +341,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -366,6 +368,7 @@ skill_count: 1
 skills:
 - name: signathing-com-send-document
   slug: signathing-com-send-document
+  url: https://artifacts.apis.io/signathing-com/skills/signathing-com-send-document.md
 slug: signathing-com
 tags:
 - Company

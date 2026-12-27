@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'The HAProxy Runtime API (formerly known as the stats socket) is a socket-based interface for dynamically managing HAProxy at runtime. It allows operators to enable or disable servers, adjust weights, '
@@ -654,8 +656,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -674,12 +676,16 @@ skill_count: 4
 skills:
 - name: haproxy-add-server-to-backend
   slug: haproxy-add-server-to-backend
+  url: https://artifacts.apis.io/haproxy/skills/haproxy-add-server-to-backend.md
 - name: haproxy-drain-server-for-maintenance
   slug: haproxy-drain-server-for-maintenance
+  url: https://artifacts.apis.io/haproxy/skills/haproxy-drain-server-for-maintenance.md
 - name: haproxy-inspect-load-balancer-state
   slug: haproxy-inspect-load-balancer-state
+  url: https://artifacts.apis.io/haproxy/skills/haproxy-inspect-load-balancer-state.md
 - name: haproxy-transactional-config-change
   slug: haproxy-transactional-config-change
+  url: https://artifacts.apis.io/haproxy/skills/haproxy-transactional-config-change.md
 slug: haproxy
 tags:
 - High Availability

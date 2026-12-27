@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 51.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -168,7 +170,7 @@ apis:
     question: Which webhooks have I created?
   phrasing_ops: 5
   slug: fellow-webhooks-api
-artifact_total: 27
+artifact_total: 29
 asyncapis:
 - description: Real-time webhook events delivered by Fellow when meeting AI notes and action items change. Fellow POSTs JSON to a registered HTTPS endpoint. Deliveries are svix-signed (HMAC-SHA256 over `{svix-id}.{s
   name: Fellow Webhooks
@@ -517,7 +519,7 @@ score:
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 93.6
     contract_governance: 35.6
@@ -525,7 +527,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 78.3
     operational_transparency: 73.8
-  previous_composite: 75.3
+  previous_composite: 75.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -550,8 +552,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -566,14 +568,25 @@ security:
   name: Fellow Domain Security
   slug: fellow-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Fellow Vulnerability Disclosure
+  slug: fellow-vulnerability-disclosure
+  summary_line: security.txt · contact published
+- kind: trust-center
+  name: Fellow Trust Center
+  slug: fellow-trust-center
+  summary_line: trust center published
 skill_count: 3
 skills:
 - name: Pull recent meeting recordings and transcripts
   slug: fellow-pull-meeting-transcripts
+  url: https://artifacts.apis.io/fellow/skills/fellow-pull-meeting-transcripts.md
 - name: Subscribe to real-time meeting webhooks
   slug: fellow-subscribe-webhooks
+  url: https://artifacts.apis.io/fellow/skills/fellow-subscribe-webhooks.md
 - name: Triage and complete action items
   slug: fellow-triage-action-items
+  url: https://artifacts.apis.io/fellow/skills/fellow-triage-action-items.md
 slug: fellow
 tags:
 - Company

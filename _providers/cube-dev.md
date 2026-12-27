@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,53 +50,140 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 9
 apis:
 - baseURL: https://YOUR_CUBE_CLOUD_HOST
   baseurl_source: declared
   description: The Audit Logs API from Cube Dev — 1 operation(s) for audit logs.
   name: Cube Dev Audit Logs API
+  phrasing_intents:
+  - id: get_api_v1_audit_logs_export
+    intent: Export audit log entries
+    question: Can I export audit log entries for a time range?
+  phrasing_ops: 1
   slug: cube-dev-audit-logs-api
 - baseURL: https://YOUR_CUBE_CLOUD_HOST
   baseurl_source: declared
   description: The Build API from Cube Dev — 1 operation(s) for build.
   name: Cube Dev Build API
+  phrasing_intents:
+  - id: put_build_api_v1_deployments_deploymentid_branches_staging_environment
+    intent: Enable staging on a deployment
+    question: How do I turn on staging for a deployment?
+  phrasing_ops: 1
   slug: cube-dev-build-api
 - baseURL: https://YOUR_CUBE_CLOUD_HOST
   baseurl_source: declared
   description: The Cube Dev API API from Cube Dev — 1 operation(s) for cube dev api.
   name: Cube Dev Cube Dev API
+  phrasing_intents:
+  - id: get_v1_v1id
+    intent: Load data via the REST API
+    question: How do I fetch a dataset by its v1 ID over the REST API?
+  phrasing_ops: 1
   slug: cube-dev-cube-dev-api-api
 - baseURL: https://YOUR_CUBE_CLOUD_HOST
   baseurl_source: declared
   description: The Cube Js API from Cube Dev — 1 operation(s) for cube js.
   name: Cube Dev Cube Js API
+  phrasing_intents:
+  - id: get_cube_js_cube_master_install_cli_sh
+    intent: Download the Cube CLI install script
+    question: Where do I get the install script for the Cube CLI?
+  phrasing_ops: 1
   slug: cube-dev-cube-js-api
 - baseURL: https://YOUR_CUBE_CLOUD_HOST
   baseurl_source: declared
   description: The Cubejs Api API from Cube Dev — 2 operation(s) for cubejs api.
   name: Cube Dev Cubejs API
+  phrasing_intents:
+  - id: post_cubejs_api_v1_cubesql
+    intent: Run a raw SQL query against Cube
+    question: How do I run a SQL query against my Cube data model?
+  - id: get_cubejs_api_v1_v1id
+    intent: Load a saved Cube API v1 query
+    question: How do I load a saved v1 query by its id?
+  phrasing_ops: 2
   slug: cube-dev-cubejs-api-api
 - baseURL: https://YOUR_CUBE_CLOUD_HOST
   baseurl_source: declared
   description: The Dashboard API from Cube Dev — 4 operation(s) for dashboard.
   name: Cube Dev Dashboard API
+  phrasing_intents:
+  - id: get_dashboard_publicid_comments
+    intent: List comments on a public dashboard
+    question: What comments have been left on a public dashboard?
+  - id: post_dashboard_publicid_comments
+    intent: Comment on a public dashboard
+    question: How do I leave a comment on a public dashboard?
+  - id: get_dashboard_publicid_comments_mentionable_users
+    intent: List users who can be mentioned in a public dashboard
+    question: Who can I mention in a comment on a public dashboard?
+  - id: delete_dashboard_publicid_comments_commentid
+    intent: Delete a comment on a public dashboard
+    question: How do I delete a comment from a public dashboard?
+  - id: patch_dashboard_publicid_comments_commentid
+    intent: Edit a comment on a public dashboard
+    question: How do I edit a comment on a public dashboard?
+  - id: post_dashboard_publicid_comments_commentid_resolve
+    intent: Resolve a comment thread on a public dashboard
+    question: How do I mark a comment thread as resolved on a public dashboard?
+  phrasing_ops: 6
   slug: cube-dev-dashboard-api
 - baseURL: https://YOUR_CUBE_CLOUD_HOST
   baseurl_source: declared
   description: The Deployments API from Cube Dev — 6 operation(s) for deployments.
   name: Cube Dev Deployments API
+  phrasing_intents:
+  - id: get_api_v1_deployments
+    intent: List deployments
+    question: Which deployments exist in my account?
+  - id: post_api_v1_deployments_deploymentid_dashboard_exports
+    intent: Export a dashboard to a file
+    question: How do I export a dashboard from a deployment to a CSV or Excel file?
+  - id: get_api_v1_deployments_deploymentid_dashboard_exports_jobid
+    intent: Check a dashboard export job
+    question: Has my dashboard export finished?
+  - id: get_api_v1_deployments_deploymentid_dashboard_exports_jobid_download
+    intent: Download a dashboard export file
+    question: How do I download the file from a finished dashboard export?
+  - id: post_api_v1_deployments_deploymentid_environments_environmentid_tokens_for_meta_
+    intent: Get a token for meta sync
+    question: Can I get a short-lived token to sync metadata into a deployment?
+  - id: get_api_v1_deployments_deploymentid_id
+    intent: Get a deployment environment
+    question: What are the details of one environment in my deployment?
+  phrasing_ops: 6
   slug: cube-dev-deployments-api
 - baseURL: https://YOUR_CUBE_CLOUD_HOST
   baseurl_source: declared
   description: The Embed API from Cube Dev — 3 operation(s) for embed.
   name: Cube Dev Embed API
+  phrasing_intents:
+  - id: get_api_v1_embed_dashboard_publicid_comments
+    intent: List comments on an embedded dashboard
+    question: Can I read the comments left on an embedded dashboard?
+  - id: post_api_v1_embed_generate_session
+    intent: Generate an embed session for a user
+    question: How do I create an embed session so a user can view an embedded dashboard?
+  - id: post_api_v1_embed_session_sessionid
+    intent: Revoke an embed session
+    question: How do I revoke an embedded session?
+  phrasing_ops: 3
   slug: cube-dev-embed-api
 - baseURL: https://YOUR_CUBE_CLOUD_HOST
   baseurl_source: declared
   description: The Embed Tenants API from Cube Dev — 2 operation(s) for embed tenants.
   name: Cube Dev Embed Tenants API
+  phrasing_intents:
+  - id: get_api_v1_embed_tenants_embedtenantname_id
+    intent: List groups in an embed tenant
+    question: Which groups belong to an embed tenant?
+  - id: delete_api_v1_embed_tenants_embedtenantname_id_id
+    intent: Delete a group from an embed tenant
+    question: How do I delete a group from an embed tenant?
+  phrasing_ops: 2
   slug: cube-dev-embed-tenants-api
 artifact_total: 32
 common:
@@ -386,13 +475,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 51.89
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 88.8
     catalog_earned_first_party: 20.0
     catalog_gap: 26.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.4
+  delta: 0.0
   facets:
     access_clarity: 89.4
     contract_governance: 22.0
@@ -400,7 +489,7 @@ score:
     developer_ergonomics: 45.8
     discoverability: 80.0
     operational_transparency: 42.9
-  previous_composite: 54.3
+  previous_composite: 51.9
   provenance:
     conformance: derived
     contracts:
@@ -415,8 +504,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

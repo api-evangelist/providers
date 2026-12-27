@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 66.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: wss://ws.rhombussystems.com:8443/websocket
@@ -1974,7 +1976,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
@@ -1982,7 +1984,7 @@ score:
     developer_ergonomics: 37.2
     discoverability: 75.0
     operational_transparency: 50.0
-  previous_composite: 63.6
+  previous_composite: 63.9
   provenance:
     conformance: first-party
     contracts:
@@ -1998,8 +2000,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2026,24 +2028,34 @@ skill_count: 10
 skills:
 - name: rhombus-cli
   slug: rhombus-systems-cli-skill
+  url: https://artifacts.apis.io/rhombus-systems/skills/rhombus-systems-cli-skill.md
 - name: rhombus-cross-client-reporting
   slug: rhombus-systems-cross-client-reporting
+  url: https://artifacts.apis.io/rhombus-systems/skills/rhombus-systems-cross-client-reporting.md
 - name: rhombus-deployment-context
   slug: rhombus-systems-deployment-context
+  url: https://artifacts.apis.io/rhombus-systems/skills/rhombus-systems-deployment-context.md
 - name: rhombus-edge-streaming
   slug: rhombus-systems-edge-streaming
+  url: https://artifacts.apis.io/rhombus-systems/skills/rhombus-systems-edge-streaming.md
 - name: rhombus-mind
   slug: rhombus-systems-mind
+  url: https://artifacts.apis.io/rhombus-systems/skills/rhombus-systems-mind.md
 - name: rhombus-partner-cli
   slug: rhombus-systems-partner-cli
+  url: https://artifacts.apis.io/rhombus-systems/skills/rhombus-systems-partner-cli.md
 - name: rhombus-partner-onboarding
   slug: rhombus-systems-partner-onboarding
+  url: https://artifacts.apis.io/rhombus-systems/skills/rhombus-systems-partner-onboarding.md
 - name: rhombus-api
   slug: rhombus-systems-rhombus-api
+  url: https://artifacts.apis.io/rhombus-systems/skills/rhombus-systems-rhombus-api.md
 - name: rhombus-sdk-codegen
   slug: rhombus-systems-sdk-codegen
+  url: https://artifacts.apis.io/rhombus-systems/skills/rhombus-systems-sdk-codegen.md
 - name: rhombus-webhook-receiver
   slug: rhombus-systems-webhook-receiver
+  url: https://artifacts.apis.io/rhombus-systems/skills/rhombus-systems-webhook-receiver.md
 slug: rhombus-systems
 tags:
 - Physical Security

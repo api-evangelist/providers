@@ -12,10 +12,10 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -25,7 +25,7 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
@@ -39,16 +39,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-12-20'
+  score: 26.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 160
   human_in_the_loop: 4
@@ -902,6 +904,21 @@ apis:
   description: Manage developer accounts in the 3scale developer portal
   name: Red Hat 3scale Accounts API
   phrasing_intents:
+  - id: listAccounts
+    intent: List developer accounts (JSON)
+    question: How do I list developer accounts with the JSON API?
+  - id: createAccount
+    intent: Create a developer account (JSON)
+    question: How do I create a developer account through the JSON API?
+  - id: getAccount
+    intent: Get a developer account (JSON)
+    question: How do I fetch a developer account with the JSON API?
+  - id: updateAccount
+    intent: Update a developer account's details
+    question: How do I update the organization name on a developer account using the JSON endpoint?
+  - id: deleteAccount
+    intent: Delete a developer account and its apps
+    question: How do I permanently delete a developer account and its applications via the JSON endpoint?
   - id: postAdminApiSignupXml
     intent: Create a developer account with admin user
     question: How do I create a developer account and admin user in one call?
@@ -911,23 +928,39 @@ apis:
   - id: getAdminApiAccounts{id}Xml
     intent: Get a developer account
     question: What are the details of one developer account?
-  - id: putAdminApiAccounts{id}Xml
-    intent: Update a developer account
-    question: How do I change the organization name of a developer account?
-  - id: deleteAdminApiAccounts{id}Xml
-    intent: Delete a developer account
-    question: How do I delete a developer account and everything under it?
-  - id: getAdminApiAccountsFindXml
-    intent: Find a developer account by user
-    question: How do I find a developer account by the username of one of its users?
-  - id: postAdminApiAccountsByAccountIdMessagesXml
-    intent: Send a message to a developer account
-    question: How do I send a message to a developer account?
-  - id: getAdminApiAccountsByAccountIdPlanXml
-    intent: Get a developer account's plan
-    question: What plan is a developer account on?
   phrasing_ops: 21
   slug: red-hat-3scale-accounts-api
+- baseURL: https://su1.3scale.net
+  baseurl_source: declared
+  description: Manage billing invoices for developer accounts
+  name: Red Hat 3scale Invoices API
+  phrasing_intents:
+  - id: listAccountInvoices
+    intent: List an account's invoices
+    question: Which invoices belong to a particular developer account?
+  - id: getAccountInvoice
+    intent: Get an invoice for an account
+    question: How do I view the line items and total of one invoice for a developer account?
+  - id: listAllInvoices
+    intent: List all invoices across accounts
+    question: How do I see every invoice across all accounts?
+  - id: getApiInvoicesXml
+    intent: List invoices as XML
+    question: How do I list all invoices as XML for a month?
+  - id: postApiInvoicesXml
+    intent: Create an invoice as XML
+    question: How do I create a new invoice through the XML API?
+  - id: getApiInvoices{id}Xml
+    intent: Get an invoice as XML
+    question: How do I fetch one invoice as XML by its ID?
+  - id: putApiInvoices{id}Xml
+    intent: Update an invoice as XML
+    question: How do I change the billing period of an invoice via XML?
+  - id: putApiInvoicesByIdStateXml
+    intent: Change an invoice's state as XML
+    question: How do I mark an XML invoice as paid or cancelled?
+  phrasing_ops: 10
+  slug: red-hat-3scale-invoices-api
 - baseURL: https://su1.3scale.net
   baseurl_source: declared
   description: Manage applications and their API keys and credentials
@@ -952,40 +985,15 @@ apis:
   slug: red-hat-3scale-applications-api
 - baseURL: https://su1.3scale.net
   baseurl_source: declared
-  description: Manage billing invoices for developer accounts
-  name: Red Hat 3scale Invoices API
-  phrasing_intents:
-  - id: getApiInvoicesXml
-    intent: List invoices as XML
-    question: How do I list all invoices as XML for a month?
-  - id: postApiInvoicesXml
-    intent: Create an invoice as XML
-    question: How do I create a new invoice through the XML API?
-  - id: getApiInvoices{id}Xml
-    intent: Get an invoice as XML
-    question: How do I fetch one invoice as XML by its ID?
-  - id: putApiInvoices{id}Xml
-    intent: Update an invoice as XML
-    question: How do I change the billing period of an invoice via XML?
-  - id: putApiInvoicesByIdStateXml
-    intent: Change an invoice's state as XML
-    question: How do I mark an XML invoice as paid or cancelled?
-  - id: postApiInvoicesByIdChargeXml
-    intent: Charge an invoice as XML
-    question: How do I charge an invoice through the XML API?
-  - id: getApiInvoicesByInvoiceIdPaymentTransactionsXml
-    intent: List payment transactions for an invoice as XML
-    question: How do I see the payment transactions for an XML invoice?
-  - id: listAccountInvoices
-    intent: List an account's invoices
-    question: Which invoices belong to a particular developer account?
-  phrasing_ops: 10
-  slug: red-hat-3scale-invoices-api
-- baseURL: https://su1.3scale.net
-  baseurl_source: declared
   description: Manage API services and their settings
   name: Red Hat 3scale Services API
   phrasing_intents:
+  - id: listServices
+    intent: List API services
+    question: What API services are configured in my 3scale admin portal?
+  - id: getService
+    intent: Get an API service (JSON)
+    question: How do I get the details of a specific API service?
   - id: getAdminApiServicesXml
     intent: List API services in XML
     question: Which API services are configured in the 3scale admin portal?
@@ -1004,41 +1012,9 @@ apis:
   - id: getAdminApiServicesByServiceIdMetricsXml
     intent: List a service's metrics
     question: Which metrics are defined on a given API service?
-  - id: postAdminApiServicesByServiceIdMetricsXml
-    intent: Create a metric on a service
-    question: How do I add a new metric to an API service?
-  - id: getAdminApiServicesByServiceIdMetrics{id}Xml
-    intent: Get a service metric
-    question: How do I read one metric of an API service as XML?
   phrasing_ops: 19
   slug: red-hat-3scale-services-api
-- baseURL: https://su1.3scale.net
-  baseurl_source: declared
-  description: Authorize API calls and check access permissions
-  name: Red Hat 3scale Authorization API
-  phrasing_intents:
-  - id: authorizeTransaction
-    intent: Check whether an app's key is within limits
-    question: Is the application's API key still within its usage limits?
-  - id: authorizeAndReport
-    intent: Authorize and report hits in one call
-    question: Can I authorize an API call and report usage hits in a single request?
-  phrasing_ops: 2
-  slug: red-hat-3scale-authorization-api
-- baseURL: https://su1.3scale.net
-  baseurl_source: declared
-  description: Report API usage back to 3scale for analytics and rate limiting
-  name: Red Hat 3scale Reporting API
-  phrasing_intents:
-  - id: authorizeAndReport
-    intent: Authorize and report a call in one call
-    question: How do I authorize an API call and report usage hits in a single request?
-  - id: reportTransactions
-    intent: Report usage transactions in bulk
-    question: How do I report usage for several application keys after the calls have been processed?
-  phrasing_ops: 2
-  slug: red-hat-3scale-reporting-api
-artifact_total: 161
+artifact_total: 166
 asyncapis:
 - description: ''
   name: Red Hat 3Scale Webhooks
@@ -1138,6 +1114,16 @@ collections:
   name: Red Hat 3scale Account Management Accounts Services API
   slug: open-red-hat-3scale-services-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/red-hat-3scale/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/red-hat-3scale/overlays/red-hat-3scale-access-tokens-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/red-hat-3scale-access-tokens-api-phrasing-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/red-hat-3scale/rules/red-hat-3scale-rules.yml
   title: ''
@@ -1211,17 +1197,17 @@ common:
 - group: other
   href: https://artifacts.apis.io/red-hat-3scale/hosts/red-hat-3scale-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/red-hat-3scale-hosts.yml
 - group: build
   href: https://artifacts.apis.io/red-hat-3scale/integrations/red-hat-3scale-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/red-hat-3scale-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/red-hat-3scale/vendors/red-hat-3scale-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/red-hat-3scale-vendors.yml
 - group: build
   href: https://artifacts.apis.io/red-hat-3scale/packages/red-hat-3scale-packages.yml
@@ -1275,7 +1261,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/red-hat-3scale/capabilities/red-hat-3scale-capability-edges.yml
   title: Red Hat 3scale Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/red-hat-3scale-capability-edges.yml
 - group: operate
   title: ''
@@ -1659,6 +1645,12 @@ json_schemas:
 - name: UsageStats
   property_count: 6
   slug: red-hat-3scale-usagestats
+- name: UserCreateRequest
+  property_count: 4
+  slug: red-hat-3scale-user-create-request
+- name: UserUpdateRequest
+  property_count: 4
+  slug: red-hat-3scale-user-update-request
 json_structures:
 - name: Red Hat 3scale Account Structure
   property_count: 0
@@ -1676,13 +1668,13 @@ modified: '2026-11-25'
 name: Red Hat 3scale
 nav: Providers
 network: true
-overview: 'Red Hat 3scale publishes 19 API contracts, indexed on the [APIs.io](https://apis.io/) network as 52 APIs, including Configuration API, DNS API, Health API, and 49 more. Tagged areas include API Gateway, API Management, Developer Portal, Developer Tools, and Enterprise.
+overview: 'Red Hat 3scale publishes 19 API contracts, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including Configuration API, DNS API, Health API, and 47 more. Tagged areas include API Gateway, API Management, Developer Portal, Developer Tools, and Enterprise.
 
 
   The Red Hat 3scale catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Red Hat 3scale''s developer surface includes CLI, pricing, engineering blog, authentication, documentation, getting-started guide, developer portal, and 61 more developer resources.'
+  Red Hat 3scale''s developer surface includes CLI, pricing, engineering blog, authentication, documentation, getting-started guide, developer portal, and 63 more developer resources.'
 plans:
 - name: Red Hat 3scale Plans Pricing
   plan_count: 2
@@ -1718,7 +1710,7 @@ rules:
   slug: red-hat-3scale-rules
 score:
   band: strong
-  composite: 61.9
+  composite: 62.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1728,7 +1720,7 @@ score:
       score: 36.7
       weight: 0.15
     - against: base
-      contribution: -1.05
+      contribution: -1.07
       facet: open_source
       score: 50.0
       weight: 0.1
@@ -1738,45 +1730,46 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.45
+    base: 60.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.94
+    uncapped: 62.18
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 61.8
     catalog_earned_first_party: 0.0
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.3
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 64.3
-    developer_ergonomics: 73.3
+    contract_quality: 64.0
+    developer_ergonomics: 75.0
     discoverability: 83.9
     operational_transparency: 61.9
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 61.7
+  previous_composite: 61.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 93.5
+      callable: 95.5
       derived: 0
       marker_coverage: 0.0
-      total: 50
+      total: 48
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1795,6 +1788,23 @@ security:
   name: Red Hat 3scale Vulnerability Disclosure
   slug: red-hat-3scale-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 5
+skills:
+- name: red-hat-3scale-create-and-approve-account
+  slug: red-hat-3scale-create-and-approve-account
+  url: https://artifacts.apis.io/red-hat-3scale/skills/red-hat-3scale-create-and-approve-account.md
+- name: red-hat-3scale-invoice-line-item-workflow
+  slug: red-hat-3scale-invoice-line-item-workflow
+  url: https://artifacts.apis.io/red-hat-3scale/skills/red-hat-3scale-invoice-line-item-workflow.md
+- name: red-hat-3scale-invoice-list-and-view
+  slug: red-hat-3scale-invoice-list-and-view
+  url: https://artifacts.apis.io/red-hat-3scale/skills/red-hat-3scale-invoice-list-and-view.md
+- name: red-hat-3scale-service-subscription-create-approve
+  slug: red-hat-3scale-service-subscription-create-approve
+  url: https://artifacts.apis.io/red-hat-3scale/skills/red-hat-3scale-service-subscription-create-approve.md
+- name: red-hat-3scale-tenant-billing-trigger
+  slug: red-hat-3scale-tenant-billing-trigger
+  url: https://artifacts.apis.io/red-hat-3scale/skills/red-hat-3scale-tenant-billing-trigger.md
 slug: red-hat-3scale
 tags:
 - API Gateway

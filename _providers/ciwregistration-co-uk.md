@@ -212,6 +212,7 @@ skill_count: 1
 skills:
 - name: ciwregistration-co-uk-enquiry-process
   slug: ciwregistration-co-uk-enquiry-process
+  url: https://artifacts.apis.io/ciwregistration-co-uk/skills/ciwregistration-co-uk-enquiry-process.md
 slug: ciwregistration-co-uk
 tags:
 - Healthcare

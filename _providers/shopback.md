@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,33 +50,103 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://prod-merchant-service.hoolah.co/merchant
   baseurl_source: declared
   description: The Account Linking API from ShopBack — 4 operation(s) for account linking.
   name: ShopBack Account Linking API
+  phrasing_intents:
+  - id: get-link-session
+    intent: Check a payment link session
+    question: Has the user finished linking their payment method through the link session?
+  - id: initiate-link-session
+    intent: Start a payment link session
+    question: How do I start a tokenized payment link session for a user?
+  - id: swap-payment-token
+    intent: Exchange a consent code for a payment token
+    question: How do I turn the auth code from the user's consent into a payment token?
+  - id: unlink-payment-token
+    intent: Revoke a linked payment token
+    question: How do I unlink a user's payment token from my channel?
+  phrasing_ops: 4
   slug: shopback-account-linking-api
 - baseURL: https://prod-merchant-service.hoolah.co/merchant
   baseurl_source: declared
   description: The Authentication API from ShopBack — 1 operation(s) for authentication.
   name: ShopBack Authentication API
+  phrasing_intents:
+  - id: login
+    intent: Log in to the authentication service
+    question: How do I authenticate against the ShopBack payment API?
+  phrasing_ops: 1
   slug: shopback-authentication-api
 - baseURL: https://prod-merchant-service.hoolah.co/merchant
   baseurl_source: declared
   description: The Notification API from ShopBack — 1 operation(s) for notification.
   name: ShopBack Notification API
+  phrasing_intents:
+  - id: Notification
+    intent: Acknowledge an in-store order status update
+    question: How does the POS get notified when a ShopBack order is captured or failed?
+  phrasing_ops: 1
   slug: shopback-notification-api
 - baseURL: https://prod-merchant-service.hoolah.co/merchant
   baseurl_source: declared
   description: The Orders API from ShopBack — 8 operation(s) for orders.
   name: ShopBack Orders API
+  phrasing_intents:
+  - id: CancelOrder
+    intent: Cancel an in-store order before payment
+    question: Can I cancel an in-store order after the customer swiped to pay?
+  - id: CreateDynamicQROrder
+    intent: Create a dynamic QR order for in-store payments
+    question: How do I accept in-store payments with a dynamic QR code?
+  - id: GetOrderStatus
+    intent: Check an in-store order's status
+    question: Has the in-store customer paid for their order yet?
+  - id: OrderRefund
+    intent: Refund an in-store order
+    question: How do I refund an in-store order that was captured?
+  - id: ScanConsumerQR
+    intent: Accept a consumer-presented QR payment
+    question: How do I accept a payment when the customer shows their QR code?
+  - id: getOrderInfo
+    intent: Get an order's status by UUID
+    question: Can I look up an order by its UUID?
+  - id: initiateOrder
+    intent: Create an order with items and addresses
+    question: How do I create an order with a list of items and shipping and billing addresses?
+  - id: initiateOrderRefund
+    intent: Refund an order
+    question: How do I refund an order after the customer returns an item?
+  phrasing_ops: 8
   slug: shopback-orders-api
 - baseURL: https://prod-merchant-service.hoolah.co/merchant
   baseurl_source: declared
   description: The Pre-Auth API from ShopBack — 6 operation(s) for pre-auth.
   name: ShopBack Pre Auth API
+  phrasing_intents:
+  - id: capture-pre-auth
+    intent: Capture a pre-authorized payment
+    question: How do I settle a pre-authorization and create an order?
+  - id: create-pre-auth
+    intent: Pre-authorize a payment
+    question: How do I place a hold on a user's funds before capture?
+  - id: get-cashback-balance
+    intent: Check a user's cashback balance
+    question: How much cashback does a user have available?
+  - id: get-pre-auth
+    intent: Get a pre-authorization
+    question: What is the current status of a pre-authorization?
+  - id: immediate-charge
+    intent: Charge a user's card in one step
+    question: How do I charge a user's card without a pre-authorization hold?
+  - id: void-pre-auth
+    intent: Void a pre-authorization
+    question: How do I release held funds from a pre-authorization?
+  phrasing_ops: 6
   slug: shopback-pre-auth-api
 artifact_total: 20
 asyncapis:
@@ -342,7 +414,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 27.7
     contract_governance: 18.2
@@ -357,7 +429,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 49.7
+  previous_composite: 49.8
   provenance:
     conformance: derived
     contracts:
@@ -373,8 +445,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 26.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -393,12 +465,16 @@ skill_count: 4
 skills:
 - name: Accept a ShopBack Pay in-store QR payment
   slug: shopback-instore-qr-payment
+  url: https://artifacts.apis.io/shopback/skills/shopback-instore-qr-payment.md
 - name: Take a ShopBack Pay online payment
   slug: shopback-online-checkout
+  url: https://artifacts.apis.io/shopback/skills/shopback-online-checkout.md
 - name: Refund a ShopBack Pay online order
   slug: shopback-online-refund
+  url: https://artifacts.apis.io/shopback/skills/shopback-online-refund.md
 - name: Link a ShopBack account and charge a returning user
   slug: shopback-tokenized-payments
+  url: https://artifacts.apis.io/shopback/skills/shopback-tokenized-payments.md
 slug: shopback
 tags:
 - Company

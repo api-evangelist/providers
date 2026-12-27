@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 34.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 8
 apis:
 - baseURL: https://{tenant}.strivacity.com/admin/api/v1
@@ -2144,7 +2146,7 @@ score:
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 87.2
     contract_governance: 31.8
@@ -2152,7 +2154,7 @@ score:
     developer_ergonomics: 62.2
     discoverability: 89.3
     operational_transparency: 90.5
-  previous_composite: 74.0
+  previous_composite: 74.3
   provenance:
     conformance: first-party
     contracts:
@@ -2168,8 +2170,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 47.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2196,16 +2198,22 @@ skill_count: 6
 skills:
 - name: strivacity-account-events-and-streaming
   slug: strivacity-account-events-and-streaming
+  url: https://artifacts.apis.io/strivacity/skills/strivacity-account-events-and-streaming.md
 - name: strivacity-admin-api-access-token
   slug: strivacity-admin-api-access-token
+  url: https://artifacts.apis.io/strivacity/skills/strivacity-admin-api-access-token.md
 - name: strivacity-consent-and-personal-data
   slug: strivacity-consent-and-personal-data
+  url: https://artifacts.apis.io/strivacity/skills/strivacity-consent-and-personal-data.md
 - name: strivacity-customer-self-service
   slug: strivacity-customer-self-service
+  url: https://artifacts.apis.io/strivacity/skills/strivacity-customer-self-service.md
 - name: strivacity-lifecycle-event-hook
   slug: strivacity-lifecycle-event-hook
+  url: https://artifacts.apis.io/strivacity/skills/strivacity-lifecycle-event-hook.md
 - name: strivacity-provision-customer-account
   slug: strivacity-provision-customer-account
+  url: https://artifacts.apis.io/strivacity/skills/strivacity-provision-customer-account.md
 slug: strivacity
 tags:
 - Identity

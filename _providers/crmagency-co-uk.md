@@ -185,6 +185,7 @@ skill_count: 1
 skills:
 - name: crmagency-co-uk-enquiry-submit
   slug: crmagency-co-uk-enquiry-submit
+  url: https://artifacts.apis.io/crmagency-co-uk/skills/crmagency-co-uk-enquiry-submit.md
 slug: crmagency-co-uk
 tags:
 - CRM

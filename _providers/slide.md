@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -47,78 +49,310 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.slide.tech
   baseurl_source: declared
   description: Everything about [accounts](#model/account)
   name: Slide Accounts API
+  phrasing_intents:
+  - id: Accounts
+    intent: List accounts
+    question: Which accounts exist in my Slide organization?
+  - id: AccountByID
+    intent: Get an account
+    question: What are the details of one account?
+  - id: AccountUpdate
+    intent: Update an account's alert emails
+    question: How do I change the alert emails for an account?
+  phrasing_ops: 3
   slug: slide-accounts-api
 - baseURL: https://api.slide.tech
   baseurl_source: declared
   description: Everything about [agents](#model/agent)
   name: Slide Agents API
+  phrasing_intents:
+  - id: Agents
+    intent: List backup agents
+    question: Which backup agents are paired to a device?
+  - id: AgentPrePair
+    intent: Create an agent for auto-pairing
+    question: How do I create an agent for an auto-pair installation?
+  - id: AgentPair
+    intent: Pair an agent with a device
+    question: How do I pair an agent to a device using its pairing code?
+  - id: AgentByID
+    intent: Get a backup agent
+    question: What are the settings of one backup agent?
+  - id: AgentUpdate
+    intent: Update a backup agent
+    question: How do I change an agent's backup schedule?
+  - id: FileSearch
+    intent: Search files on an agent
+    question: How do I find files on a backup agent?
+  - id: PathVersion
+    intent: List file versions on an agent
+    question: How do I see the different versions of a file on an agent?
+  - id: AgentPassphraseAdd
+    intent: Add a passphrase to an agent
+    question: How do I add a passphrase to an agent?
+  phrasing_ops: 13
   slug: slide-agents-api
 - baseURL: https://api.slide.tech
   baseurl_source: declared
   description: Everything about [alerts](#model/alert)
   name: Slide Alerts API
+  phrasing_intents:
+  - id: Alerts
+    intent: List device and agent alerts
+    question: Which devices or agents have active alerts?
+  - id: AlertByID
+    intent: Get an alert
+    question: What is the status of a specific alert?
+  - id: AlertUpdate
+    intent: Resolve an alert
+    question: How do I mark an alert as resolved?
+  phrasing_ops: 3
   slug: slide-alerts-api
 - baseURL: https://api.slide.tech
   baseurl_source: declared
   description: The Audits API from Slide — 4 operation(s) for audits.
   name: Slide Audits API
+  phrasing_intents:
+  - id: Audits
+    intent: List audit logs
+    question: Who changed what in my account last week?
+  - id: AuditActions
+    intent: List audit actions
+    question: What kinds of actions are being audited?
+  - id: AuditResources
+    intent: List audit resource types
+    question: Which resource types can I audit?
+  - id: AuditByID
+    intent: Get an audit log
+    question: How do I read one audit log entry?
+  phrasing_ops: 4
   slug: slide-audits-api
 - baseURL: https://api.slide.tech
   baseurl_source: declared
   description: Everything about [backups](#model/backup)
   name: Slide Backups API
+  phrasing_intents:
+  - id: Backups
+    intent: List backups
+    question: Which backups have been run on a particular device?
+  - id: BackupStart
+    intent: Start a backup for an agent
+    question: Can I start a backup for a specific agent?
+  - id: BackupByID
+    intent: Get a backup
+    question: What is the status of one backup?
+  phrasing_ops: 3
   slug: slide-backups-api
 - baseURL: https://api.slide.tech
   baseurl_source: declared
   description: Everything about [clients](#model/client)
   name: Slide Clients API
+  phrasing_intents:
+  - id: Clients
+    intent: List clients
+    question: Which clients have I created?
+  - id: ClientCreate
+    intent: Create a client
+    question: How do I add a new client to Slide?
+  - id: ClientDelete
+    intent: Delete a client
+    question: How do I remove a client?
+  - id: ClientByID
+    intent: Get a client
+    question: What are the details of one client?
+  - id: ClientUpdate
+    intent: Update a client
+    question: Can I rename an existing client?
+  phrasing_ops: 5
   slug: slide-clients-api
 - baseURL: https://api.slide.tech
   baseurl_source: declared
   description: Everything about [devices](#model/device)
   name: Slide Devices API
+  phrasing_intents:
+  - id: Devices
+    intent: List devices
+    question: Which devices are registered in my Slide account?
+  - id: DeviceByID
+    intent: Get a device
+    question: What is the current state of one device?
+  - id: DeviceUpdate
+    intent: Rename or reassign a device
+    question: How do I rename a device's display name?
+  - id: DeviceNetworkGet
+    intent: Get a device's network configuration
+    question: What IP and DNS settings does a device currently use?
+  - id: DeviceNetworkUpdate
+    intent: Change a device's network settings
+    question: How do I set a static IP on a device?
+  - id: DevicePowerOff
+    intent: Power off a device
+    question: How do I turn a device off remotely?
+  - id: DeviceReboot
+    intent: Reboot a device
+    question: How do I reboot a device remotely?
+  - id: DeviceVLANList
+    intent: List a device's VLANs
+    question: Which VLANs are configured on a device?
+  phrasing_ops: 12
   slug: slide-devices-api
 - baseURL: https://api.slide.tech
   baseurl_source: declared
   description: Everything about [networks](#model/network)
   name: Slide Networks API
+  phrasing_intents:
+  - id: Networks
+    intent: List disaster networks
+    question: Which disaster networks exist in my Slide account?
+  - id: NetworkCreate
+    intent: Create a disaster network
+    question: How do I create a disaster network with DHCP and a VLAN tag?
+  - id: NetworkDelete
+    intent: Delete a disaster network
+    question: How do I delete a disaster network?
+  - id: NetworkByID
+    intent: Get a disaster network
+    question: What are the settings of one disaster network?
+  - id: NetworkUpdate
+    intent: Update a disaster network
+    question: How do I rename a disaster network?
+  - id: NetworkIPSecConnCreate
+    intent: Create an IPsec connection on a network
+    question: How do I connect a disaster network to a partner's networks over IPsec?
+  - id: NetworkIPSecConnDelete
+    intent: Delete an IPsec connection from a network
+    question: How do I remove an IPsec connection from a disaster network?
+  - id: NetworkIPSecConnUpdate
+    intent: Update an IPsec connection on a network
+    question: How do I rename an IPsec connection on a disaster network?
+  phrasing_ops: 14
   slug: slide-networks-api
 - baseURL: https://api.slide.tech
   baseurl_source: declared
   description: Everything about [file restores](#model/filerestore)
   name: Slide Restores (File) API
+  phrasing_intents:
+  - id: FileRestores
+    intent: List file restores
+    question: Which file restores have been requested?
+  - id: FileRestoreCreate
+    intent: Request a file restore
+    question: How do I restore a file from a snapshot?
+  - id: FileRestoreDelete
+    intent: Delete a file restore
+    question: Can I cancel a file restore request?
+  - id: FileRestoreByID
+    intent: Get a file restore
+    question: What is the status of a file restore?
+  - id: FileRestoreBrowse
+    intent: Browse files in a restore
+    question: Can I browse the files inside a restore?
+  phrasing_ops: 5
   slug: slide-restores-file-api
 - baseURL: https://api.slide.tech
   baseurl_source: declared
   description: Everything about [image exports](#model/imageexport)
   name: Slide Restores (Image) API
+  phrasing_intents:
+  - id: Images
+    intent: List image exports
+    question: Which image exports are available for restoring a device?
+  - id: ImageCreate
+    intent: Create an image export
+    question: How do I create an image export from a snapshot for a device?
+  - id: ImageDelete
+    intent: Delete an image export
+    question: How do I delete an image export I no longer need?
+  - id: ImageByID
+    intent: Get an image export
+    question: What type and status does a given image export have?
+  - id: ImageUpdate
+    intent: Update an image export
+    question: Can I change which clients an image export is shared with?
+  - id: ImageBrowse
+    intent: Browse the files in an image export
+    question: Can I list the files inside an image export?
+  phrasing_ops: 6
   slug: slide-restores-image-api
 - baseURL: https://api.slide.tech
   baseurl_source: declared
   description: Everything about [push file restores](#model/filerestorepush)
   name: Slide Restores (Push) API
+  phrasing_intents:
+  - id: FileRestorePushes
+    intent: List pushes for a file restore
+    question: Which pushes have been attempted to restore a file?
+  - id: FileRestorePushCreate
+    intent: Push a file to the protected system
+    question: How do I push a file back to the protected system?
+  - id: FileRestorePushStatus
+    intent: Get a file restore push's status
+    question: Has a particular file restore push finished?
+  - id: FileRestorePushUpdate
+    intent: Cancel a file restore push
+    question: Can I cancel a file restore push that is still in progress?
+  phrasing_ops: 4
   slug: slide-restores-push-api
 - baseURL: https://api.slide.tech
   baseurl_source: declared
   description: Everything about [virtual machines](#model/virtualmachine)
   name: Slide Restores (Virtual Machine) API
+  phrasing_intents:
+  - id: Virts
+    intent: List virtual machines restored from snapshots
+    question: Which VMs have been restored from snapshots?
+  - id: VirtCreate
+    intent: Restore a snapshot to a virtual machine
+    question: How do I restore a snapshot to a new VM?
+  - id: VirtDelete
+    intent: Delete a restored virtual machine
+    question: How do I delete a VM I restored?
+  - id: VirtByID
+    intent: Get a restored virtual machine
+    question: What are the details of one restored VM?
+  - id: VirtUpdate
+    intent: Update a restored virtual machine
+    question: Can I change the memory or CPU count of a restored VM?
+  phrasing_ops: 5
   slug: slide-restores-virtual-machine-api
 - baseURL: https://api.slide.tech
   baseurl_source: declared
   description: Everything about [snapshots](#model/snapshot)
   name: Slide Snapshots API
+  phrasing_intents:
+  - id: Snapshots
+    intent: List backup snapshots
+    question: Which snapshots exist for an agent?
+  - id: SnapshotByID
+    intent: Get a backup snapshot
+    question: What are the details of one snapshot?
+  - id: SnapshotServiceVerification
+    intent: Check a snapshot's service verification
+    question: Did the service verify this snapshot?
+  phrasing_ops: 3
   slug: slide-snapshots-api
 - baseURL: https://api.slide.tech
   baseurl_source: declared
   description: Everything about [users](#model/user)
   name: Slide Users API
+  phrasing_intents:
+  - id: Users
+    intent: List users
+    question: Who are the users in my Slide account?
+  - id: UserByID
+    intent: Get a user
+    question: How do I look up one user by ID?
+  - id: UserAvatarByID
+    intent: Get a user's avatar
+    question: How do I download a user's profile picture?
+  phrasing_ops: 3
   slug: slide-users-api
 artifact_total: 35
 collections:
@@ -377,7 +611,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 57.4
     contract_governance: 18.2
@@ -385,7 +619,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 40.5
-  previous_composite: 56.5
+  previous_composite: 56.6
   provenance:
     conformance: derived
     contracts:
@@ -401,8 +635,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -425,10 +659,13 @@ skill_count: 3
 skills:
 - name: Restore files from a Slide snapshot
   slug: slide-file-restore
+  url: https://artifacts.apis.io/slide/skills/slide-file-restore.md
 - name: Pair a Slide protection agent and start a backup
   slug: slide-pair-agent-and-backup
+  url: https://artifacts.apis.io/slide/skills/slide-pair-agent-and-backup.md
 - name: Virtualize a Slide snapshot for disaster recovery
   slug: slide-virtualize-snapshot
+  url: https://artifacts.apis.io/slide/skills/slide-virtualize-snapshot.md
 slug: slide
 tags:
 - Company

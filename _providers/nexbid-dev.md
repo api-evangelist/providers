@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 54.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -63,17 +65,50 @@ apis:
   baseurl_source: declared
   description: LLM-facing HTTP surface.
   name: nexbid-dev Agent API
+  phrasing_intents:
+  - id: getAgentSnippet
+    intent: Get a snippet for an agent to read
+    question: How do I get the snippet a brand content item should be read as?
+  - id: matchAgent
+    intent: Match a query to brand content snippets
+    question: Which brand content snippets match my search query?
+  - id: trackBeacon
+    intent: Report an impression for a cached snippet
+    question: How do I record an impression for a CDN-cached snippet?
+  phrasing_ops: 3
   slug: nexbid-dev-agent-api
 - baseURL: https://api.nexbid.dev
   baseurl_source: declared
   description: Click tracking and conversion attribution
   name: nexbid-dev Attribution API
+  phrasing_intents:
+  - id: generateClickUrl
+    intent: Generate an attributed click URL
+    question: How do I get a product link that tracks which agent query led to a click?
+  phrasing_ops: 1
   slug: nexbid-dev-attribution-api
 - baseURL: https://nexbid.dev
   baseurl_source: declared
   conformant_ops: 0
   description: Well-known capability manifests.
   name: nexbid-dev Discovery API
+  phrasing_intents:
+  - id: getMcpDiscovery
+    intent: Get the MCP server discovery manifest
+    question: Where is the MCP server discovery manifest for my agent?
+  - id: getAgentCard
+    intent: Get the agent card
+    question: What does my agent card contain?
+  - id: getAgentsManifest
+    intent: Get the agents.json manifest
+    question: Which agents are available in the agents.json manifest?
+  - id: discoverProducts
+    intent: Search the product index
+    question: How do I search the Nexbid product index with a natural language query?
+  - id: createFeed
+    intent: Register a product feed
+    question: How do I register a product feed for ingestion?
+  phrasing_ops: 5
   slug: nexbid-dev-discovery-api
 artifact_total: 24
 common:
@@ -345,13 +380,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 51.71
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
@@ -373,7 +408,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.6
+  previous_composite: 51.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -390,8 +425,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -410,12 +445,16 @@ skill_count: 4
 skills:
 - name: create-feed
   slug: nexbid-dev-create-feed
+  url: https://artifacts.apis.io/nexbid-dev/skills/nexbid-dev-create-feed.md
 - name: discover-products
   slug: nexbid-dev-discover-products
+  url: https://artifacts.apis.io/nexbid-dev/skills/nexbid-dev-discover-products.md
 - name: discovery
   slug: nexbid-dev-discovery
+  url: https://artifacts.apis.io/nexbid-dev/skills/nexbid-dev-discovery.md
 - name: generate-click-url
   slug: nexbid-dev-generate-click-url
+  url: https://artifacts.apis.io/nexbid-dev/skills/nexbid-dev-generate-click-url.md
 slug: nexbid-dev
 tags:
 - Company

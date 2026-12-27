@@ -20,7 +20,7 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
@@ -44,16 +44,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.2
-  scored_at: '2026-12-20'
+  score: 48.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 1
@@ -61,7 +63,7 @@ agentic_access:
   operation_count: 32
   slug: google-cloud-datastream-agentic-access
   summary_line: 32 operations · 16 acting · 1 human-in-the-loop
-api_count: 1
+api_count: 4
 apis:
 - baseURL: https://datastream.googleapis.com
   baseurl_source: declared
@@ -94,7 +96,22 @@ apis:
     question: How do I add a route to a private connection?
   phrasing_ops: 32
   slug: google-cloud-datastream-projects-api
-artifact_total: 28
+- baseURL: https://datastream.googleapis.com/v1
+  baseurl_source: declared
+  description: Long-running operation management
+  name: Google Cloud Datastream Operations API
+  slug: google-cloud-datastream-operations-api
+- baseURL: https://datastream.googleapis.com/v1
+  baseurl_source: declared
+  description: Operations for managing replication streams
+  name: Google Cloud Datastream Streams API
+  slug: google-cloud-datastream-streams-api
+- baseURL: https://datastream.googleapis.com/v1
+  baseurl_source: declared
+  description: Operations for managing connection profiles
+  name: Google Cloud Datastream Connection Profiles API
+  slug: google-cloud-datastream-connection-profiles-api
+artifact_total: 33
 asyncapis:
 - description: Google Cloud Datastream is a serverless change data capture (CDC) and replication service that streams change events from supported source databases and applications into Google Cloud destinations. Th
   name: Google Cloud Datastream CDC Events
@@ -122,6 +139,16 @@ collections:
   name: Google Cloud Datastream API
   slug: open-google-cloud-datastream
 common:
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-datastream/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-datastream/overlays/google-cloud-datastream-projects-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/google-cloud-datastream-projects-api-phrasing-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/google-cloud-datastream/rules/google-cloud-datastream-rules.yml
   title: ''
@@ -195,7 +222,7 @@ common:
 - group: build
   href: https://artifacts.apis.io/google-cloud-datastream/mcp/google-cloud-datastream-tool-crosswalk.yml
   title: ''
-  type: ToolCrosswalk
+  type: X-ToolCrosswalk
   url: mcp/google-cloud-datastream-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/google-cloud-datastream/mcp/google-cloud-datastream-mcp.yml
@@ -215,7 +242,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/google-cloud-datastream/hosts/google-cloud-datastream-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/google-cloud-datastream-hosts.yml
 - group: build
   href: https://artifacts.apis.io/google-cloud-datastream/packages/google-cloud-datastream-packages.yml
@@ -257,7 +284,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.google.com/
+  url: https://cloud.google.com/datastream
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -395,13 +422,13 @@ modified: '2026-05-30'
 name: Google Cloud Datastream
 nav: Providers
 network: true
-overview: 'Google Cloud Datastream is listed with 1 API on the [APIs.io](https://apis.io/) network: Cloud Datastream Projects API. Tagged areas include Change Data Capture, Data Replication, Google Cloud, Streaming, and MCP.
+overview: 'Google Cloud Datastream is listed with 4 APIs on the [APIs.io](https://apis.io/) network, including Cloud Datastream Projects API, Operations API, Streams API, and 1 more. Tagged areas include Change Data Capture, Data Replication, Google Cloud, Streaming, and MCP.
 
 
   The Google Cloud Datastream catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Google Cloud Datastream''s developer surface includes changelog, sandbox, authentication, developer portal, getting-started guide, documentation, pricing, and 42 more developer resources.'
+  Google Cloud Datastream''s developer surface includes changelog, sandbox, authentication, developer portal, getting-started guide, documentation, pricing, and 44 more developer resources.'
 plans:
 - name: Google Cloud Datastream Plans Pricing
   plan_count: 7
@@ -442,10 +469,10 @@ rules:
   name: Google Cloud Datastream API Rules
   rule_count: 65
   severity_counts:
-    error: 61
+    error: 56
     hint: 0
     info: 1
-    warn: 3
+    warn: 8
   slug: google-cloud-datastream-rules
 scopes:
 - name: Google Cloud Datastream Scopes
@@ -454,7 +481,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 71.6
+  composite: 70.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -469,42 +496,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 68.36
+    base: 67.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.59
+    uncapped: 70.3
   coverage:
-    artifact_dirs: 43
-    catalog_earned: 86.8
+    artifact_dirs: 45
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.3
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: -1.3
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 81.2
-    developer_ergonomics: 61.6
-    discoverability: 85.0
+    contract_quality: 76.6
+    developer_ergonomics: 63.4
+    discoverability: 80.0
     operational_transparency: 71.4
-  previous_composite: 71.4
+  previous_composite: 71.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 1
+      marker_coverage: 25.0
+      total: 4
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -523,6 +551,14 @@ security:
   name: Google Cloud Datastream Vulnerability Disclosure
   slug: google-cloud-datastream-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: google-cloud-datastream-connection-profile-create
+  slug: google-cloud-datastream-connection-profile-create
+  url: https://artifacts.apis.io/google-cloud-datastream/skills/google-cloud-datastream-connection-profile-create.md
+- name: google-cloud-datastream-list-and-create-private-connections
+  slug: google-cloud-datastream-list-and-create-private-connections
+  url: https://artifacts.apis.io/google-cloud-datastream/skills/google-cloud-datastream-list-and-create-private-connections.md
 slug: google-cloud-datastream
 tags:
 - Change Data Capture
@@ -531,5 +567,5 @@ tags:
 - Streaming
 - MCP
 - Database
-website: https://www.google.com/
+website: https://cloud.google.com/datastream
 ---

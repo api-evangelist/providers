@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: partial
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 69.5
-  scored_at: '2026-12-20'
+  score: 69.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -405,7 +407,7 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
@@ -413,7 +415,7 @@ score:
     developer_ergonomics: 52.9
     discoverability: 81.7
     operational_transparency: 57.1
-  previous_composite: 68.5
+  previous_composite: 68.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -430,8 +432,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -450,12 +452,16 @@ skill_count: 4
 skills:
 - name: scanverity-assess-market
   slug: scanverity-resolution-api-assess-market
+  url: https://artifacts.apis.io/scanverity-resolution-api/skills/scanverity-resolution-api-assess-market.md
 - name: scanverity-sandbox-fixtures
   slug: scanverity-resolution-api-sandbox
+  url: https://artifacts.apis.io/scanverity-resolution-api/skills/scanverity-resolution-api-sandbox.md
 - name: scanverity-reconcile-usage
   slug: scanverity-resolution-api-usage-reconciliation
+  url: https://artifacts.apis.io/scanverity-resolution-api/skills/scanverity-resolution-api-usage-reconciliation.md
 - name: scanverity-manage-webhooks
   slug: scanverity-resolution-api-webhooks
+  url: https://artifacts.apis.io/scanverity-resolution-api/skills/scanverity-resolution-api-webhooks.md
 slug: scanverity-resolution-api
 tags:
 - Prediction Markets

@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 0
@@ -62,71 +64,294 @@ apis:
   baseurl_source: declared
   description: Operations for managing EKS clusters
   name: Amazon EKS Clusters API
+  phrasing_intents:
+  - id: CreateCluster
+    intent: Create an EKS cluster
+    question: How do I create a new Amazon EKS cluster?
+  - id: ListClusters
+    intent: List EKS clusters
+    question: Which Amazon EKS clusters exist in my account?
+  - id: DeleteCluster
+    intent: Delete an EKS cluster
+    question: How do I delete an EKS cluster?
+  - id: DescribeCluster
+    intent: Describe an EKS cluster
+    question: What is the API server endpoint and certificate authority for my EKS cluster?
+  phrasing_ops: 4
   slug: amazon-eks-clusters-api
 - baseURL: https://eks.{region}.amazonaws.com
   baseurl_source: declared
   description: Operations for managing EKS Fargate profiles
   name: Amazon EKS Fargate Profiles API
+  phrasing_intents:
+  - id: CreateFargateProfile
+    intent: Create a Fargate profile
+    question: How do I let Fargate run my EKS pods?
+  - id: ListFargateProfiles
+    intent: List Fargate profiles in a cluster
+    question: Which Fargate profiles are set up on my EKS cluster?
+  - id: DeleteFargateProfile
+    intent: Delete a Fargate profile
+    question: What happens to Fargate pods when I delete their profile?
+  - id: DescribeFargateProfile
+    intent: Describe a Fargate profile
+    question: What selectors and subnets does a Fargate profile use?
+  phrasing_ops: 4
   slug: amazon-eks-fargate-profiles-api
 - baseURL: https://eks.{region}.amazonaws.com
   baseurl_source: declared
   description: Operations for managing EKS managed node groups
   name: Amazon EKS Node Groups API
+  phrasing_intents:
+  - id: CreateNodegroup
+    intent: Create a managed node group
+    question: How do I add managed nodes to an EKS cluster?
+  - id: ListNodegroups
+    intent: List managed node groups in a cluster
+    question: Which managed node groups are attached to my EKS cluster?
+  - id: DeleteNodegroup
+    intent: Delete a managed node group
+    question: How do I remove a managed node group from a cluster?
+  - id: DescribeNodegroup
+    intent: Describe a managed node group
+    question: What instance type and scaling settings does a node group use?
+  phrasing_ops: 4
   slug: amazon-eks-node-groups-api
 - baseURL: https://eks.{region}.amazonaws.com
   baseurl_source: declared
   description: Operations for managing EKS add-ons
   name: Amazon EKS Add Ons API
+  phrasing_intents:
+  - id: CreateAddon
+    intent: Install an add-on on a cluster
+    question: How do I install an add-on like CoreDNS on my EKS cluster?
+  - id: ListAddons
+    intent: List add-ons installed on a cluster
+    question: Which add-ons are installed on my EKS cluster?
+  - id: DeleteAddon
+    intent: Remove an add-on from a cluster
+    question: How do I uninstall an add-on from my EKS cluster?
+  - id: DescribeAddon
+    intent: Get details of an add-on on a cluster
+    question: What version and status is a particular add-on on my cluster?
+  - id: DescribeAddonConfiguration
+    intent: Get an add-on's configuration schema
+    question: What configuration values does an add-on accept?
+  - id: DescribeAddonVersions
+    intent: List supported add-on versions
+    question: Which versions of an add-on are supported for my Kubernetes version?
+  phrasing_ops: 6
   slug: amazon-eks-add-ons-api
 - baseURL: https://eks.{region}.amazonaws.com
   baseurl_source: declared
   description: The Eks Access Entries API from Amazon EKS — 2 operation(s) for eks access entries.
   name: Amazon EKS Eks Access Entries API
+  phrasing_intents:
+  - id: CreateAccessEntry
+    intent: Add an IAM principal to a cluster
+    question: How do I let an IAM user or role access my EKS cluster?
+  - id: ListAccessEntries
+    intent: List access entries for a cluster
+    question: Which IAM principals have access to my EKS cluster?
+  - id: DeleteAccessEntry
+    intent: Remove an access entry
+    question: What happens if I delete an access entry for a Fargate or hybrid cluster?
+  - id: DescribeAccessEntry
+    intent: Describe an access entry
+    question: What groups and username does a specific access entry use?
+  - id: UpdateAccessEntry
+    intent: Update an access entry
+    question: Can I change the Kubernetes groups on an existing access entry?
+  phrasing_ops: 5
   slug: amazon-eks-access-entries-api
 - baseURL: https://eks.{region}.amazonaws.com
   baseurl_source: declared
   description: The Eks Access Policies API from Amazon EKS — 3 operation(s) for eks access policies.
   name: Amazon EKS Eks Access Policies API
+  phrasing_intents:
+  - id: AssociateAccessPolicy
+    intent: Attach an access policy to a principal
+    question: How do I give a principal access to my EKS cluster through an access policy?
+  - id: ListAssociatedAccessPolicies
+    intent: List access policies on an access entry
+    question: Which access policies are attached to a given principal on my cluster?
+  - id: DisassociateAccessPolicy
+    intent: Remove an access policy from a principal
+    question: How do I revoke a principal's access to my cluster by removing an access policy?
+  - id: ListAccessPolicies
+    intent: List available access policies
+    question: What access policies are available to attach to principals?
+  phrasing_ops: 4
   slug: amazon-eks-access-policies-api
 - baseURL: https://eks.{region}.amazonaws.com
   baseurl_source: declared
   description: The Eks Capabilities API from Amazon EKS — 2 operation(s) for eks capabilities.
   name: Amazon EKS Eks Capabilities API
+  phrasing_intents:
+  - id: CreateCapability
+    intent: Create a managed capability in an EKS cluster
+    question: How do I add Argo CD or ACK to my EKS cluster?
+  - id: ListCapabilities
+    intent: List managed capabilities in an EKS cluster
+    question: Which managed capabilities are running on my EKS cluster?
+  - id: DeleteCapability
+    intent: Delete a managed capability from an EKS cluster
+    question: How do I remove a capability from my cluster?
+  - id: DescribeCapability
+    intent: Get details of a managed capability
+    question: Is my capability healthy, and what configuration does it have?
+  - id: UpdateCapability
+    intent: Update a managed capability's configuration
+    question: Can I change the IAM role a capability uses?
+  phrasing_ops: 5
   slug: amazon-eks-capabilities-api
 - baseURL: https://eks.{region}.amazonaws.com
   baseurl_source: declared
   description: The Eks Certificate Authorities API from Amazon EKS — 2 operation(s) for eks certificate authorities.
   name: Amazon EKS Eks Certificate Authorities API
+  phrasing_intents:
+  - id: CreateCertificateAuthority
+    intent: Start a certificate authority rotation
+    question: How do I rotate the certificate authority on my EKS cluster?
+  - id: ListCertificateAuthorities
+    intent: List a cluster's certificate authorities
+    question: Which certificate authorities does my EKS cluster currently use?
+  - id: DeleteCertificateAuthority
+    intent: Delete a certificate authority from a cluster
+    question: How do I remove a certificate authority from my cluster?
+  - id: DescribeCertificateAuthority
+    intent: Get a certificate authority's details
+    question: What is the validity period and signing status of a cluster CA?
+  phrasing_ops: 4
   slug: amazon-eks-certificate-authorities-api
 - baseURL: https://eks.{region}.amazonaws.com
   baseurl_source: declared
   description: The Eks Eks Anywhere Subscriptions API from Amazon EKS — 2 operation(s) for eks eks anywhere subscriptions.
   name: Amazon EKS Eks Eks Anywhere Subscriptions API
+  phrasing_intents:
+  - id: CreateEksAnywhereSubscription
+    intent: Subscribe to EKS Anywhere
+    question: How do I buy a subscription for EKS Anywhere?
+  - id: ListEksAnywhereSubscriptions
+    intent: List EKS Anywhere subscriptions
+    question: Which EKS Anywhere subscriptions exist in my account?
+  - id: DeleteEksAnywhereSubscription
+    intent: Delete an EKS Anywhere subscription
+    question: Can I delete an expired EKS Anywhere subscription?
+  - id: DescribeEksAnywhereSubscription
+    intent: Describe an EKS Anywhere subscription
+    question: What does a particular EKS Anywhere subscription cover?
+  - id: UpdateEksAnywhereSubscription
+    intent: Renew or retag an EKS Anywhere subscription
+    question: Can I turn auto-renewal on for an EKS Anywhere subscription?
+  phrasing_ops: 5
   slug: amazon-eks-eks-anywhere-subscriptions-api
 - baseURL: https://eks.{region}.amazonaws.com
   baseurl_source: declared
   description: The Eks Identity Provider Configs API from Amazon EKS — 4 operation(s) for eks identity provider configs.
   name: Amazon EKS Eks Identity Provider Configs API
+  phrasing_intents:
+  - id: AssociateIdentityProviderConfig
+    intent: Associate an OIDC identity provider config
+    question: How do I let OIDC users authenticate against my EKS cluster?
+  - id: DescribeIdentityProviderConfig
+    intent: Describe an identity provider config
+    question: What OIDC issuer and client ID does a cluster's identity provider config use?
+  - id: DisassociateIdentityProviderConfig
+    intent: Disassociate an identity provider config
+    question: How do I stop OIDC users from accessing my cluster?
+  - id: ListIdentityProviderConfigs
+    intent: List identity provider configs on a cluster
+    question: Which identity provider configs are attached to my EKS cluster?
+  phrasing_ops: 4
   slug: amazon-eks-identity-provider-configs-api
 - baseURL: https://eks.{region}.amazonaws.com
   baseurl_source: declared
   description: The Eks Operations API from Amazon EKS — 13 operation(s) for eks operations.
   name: Amazon EKS Eks Operations API
+  phrasing_intents:
+  - id: ActivateCertificateAuthority
+    intent: Activate a successor CA for a cluster
+    question: How do I promote a successor certificate authority to signing status?
+  - id: AssociateEncryptionConfig
+    intent: Enable encryption on an existing cluster
+    question: Can I turn on encryption for a cluster that already exists?
+  - id: CancelUpdate
+    intent: Cancel an in-progress cluster update
+    question: Can I stop a cluster version rollback that's already in progress?
+  - id: DeregisterCluster
+    intent: Deregister a connected cluster
+    question: How do I remove a connected cluster from the EKS control plane?
+  - id: RegisterCluster
+    intent: Connect a Kubernetes cluster to EKS
+    question: How do I connect my own Kubernetes cluster to the EKS control plane?
+  - id: DescribeClusterVersions
+    intent: List available EKS Kubernetes versions
+    question: Which Kubernetes versions can I install on EKS?
+  - id: DescribeInsight
+    intent: Get details of one cluster insight
+    question: What does a specific cluster insight report say?
+  - id: ListInsights
+    intent: List cluster insights
+    question: Which upgrade and misconfiguration insights does EKS find for my cluster?
+  phrasing_ops: 15
   slug: amazon-eks-operations-api
 - baseURL: https://eks.{region}.amazonaws.com
   baseurl_source: declared
   description: The Eks Pod Identity Associations API from Amazon EKS — 2 operation(s) for eks pod identity associations.
   name: Amazon EKS Eks Pod Identity Associations API
+  phrasing_intents:
+  - id: CreatePodIdentityAssociation
+    intent: Associate a service account with an IAM role
+    question: How do I give a Kubernetes pod temporary IAM credentials through pod identity?
+  - id: ListPodIdentityAssociations
+    intent: List EKS Pod Identity associations
+    question: Which IAM roles are associated with service accounts in my EKS cluster?
+  - id: DeletePodIdentityAssociation
+    intent: Delete a pod identity association
+    question: How do I remove a pod identity association?
+  - id: DescribePodIdentityAssociation
+    intent: Describe a pod identity association
+    question: What IAM role does a given pod identity association use?
+  - id: UpdatePodIdentityAssociation
+    intent: Update a pod identity association
+    question: Can I change the IAM role a pod identity association points to?
+  phrasing_ops: 5
   slug: amazon-eks-pod-identity-associations-api
 - baseURL: https://eks.{region}.amazonaws.com
   baseurl_source: declared
   description: The Eks Tags API from Amazon EKS — 1 operation(s) for eks tags.
   name: Amazon EKS Eks Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on an EKS resource
+    question: What tags are attached to my EKS cluster?
+  - id: TagResource
+    intent: Tag an EKS resource
+    question: How do I tag an EKS cluster for cost allocation?
+  - id: UntagResource
+    intent: Remove tags from an EKS resource
+    question: How do I remove a tag from an EKS cluster?
+  phrasing_ops: 3
   slug: amazon-eks-tags-api
 - baseURL: https://eks.{region}.amazonaws.com
   baseurl_source: declared
   description: The Eks Updates API from Amazon EKS — 2 operation(s) for eks updates.
   name: Amazon EKS Eks Updates API
+  phrasing_intents:
+  - id: DescribeUpdate
+    intent: Describe an EKS cluster or add-on update
+    question: Has my EKS cluster update succeeded or failed?
+  - id: ListUpdates
+    intent: List updates on an EKS cluster
+    question: What updates are waiting on my EKS cluster?
+  - id: UpdateClusterVersion
+    intent: Update an EKS cluster to a Kubernetes version
+    question: How do I upgrade my EKS cluster to a newer Kubernetes version?
+  - id: UpdateAddon
+    intent: Update an EKS add-on
+    question: How do I upgrade an add-on to a specific version?
+  phrasing_ops: 4
   slug: amazon-eks-updates-api
 artifact_total: 224
 collections:
@@ -1089,13 +1314,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 74.15
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 47
     catalog_earned: 83.0
     catalog_earned_first_party: 12.0
     catalog_gap: 32.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
@@ -1103,7 +1328,7 @@ score:
     developer_ergonomics: 73.8
     discoverability: 85.0
     operational_transparency: 54.8
-  previous_composite: 73.9
+  previous_composite: 74.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1120,8 +1345,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1148,8 +1373,10 @@ skill_count: 2
 skills:
 - name: amazon-eks-create-cluster
   slug: amazon-eks-create-cluster
+  url: https://artifacts.apis.io/amazon-eks/skills/amazon-eks-create-cluster.md
 - name: amazon-eks-upgrade-cluster
   slug: amazon-eks-upgrade-cluster
+  url: https://artifacts.apis.io/amazon-eks/skills/amazon-eks-upgrade-cluster.md
 slug: amazon-eks
 tags:
 - Amazon Web Services

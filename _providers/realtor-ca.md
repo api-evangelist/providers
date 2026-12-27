@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -395,8 +397,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -419,10 +421,13 @@ skill_count: 3
 skills:
 - name: Authenticate and query REALTOR.ca DDF listings
   slug: realtor-ca-authenticate-and-query-listings
+  url: https://artifacts.apis.io/realtor-ca/skills/realtor-ca-authenticate-and-query-listings.md
 - name: Replicate REALTOR.ca DDF listing data into your own database
   slug: realtor-ca-replicate-listing-data
+  url: https://artifacts.apis.io/realtor-ca/skills/realtor-ca-replicate-listing-data.md
 - name: Submit an Email REALTOR lead through the DDF Lead API
   slug: realtor-ca-submit-realtor-lead
+  url: https://artifacts.apis.io/realtor-ca/skills/realtor-ca-submit-realtor-lead.md
 slug: realtor-ca
 tags:
 - Real Estate

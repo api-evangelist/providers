@@ -13,8 +13,8 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     cli: na
@@ -37,16 +37,25 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-12-20'
+  score: 33.1
+  scored_at: '2026-12-26'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: Delft University of Technology Agentic Access
+  operation_count: 12
+  slug: tu-delft-agentic-access
+  summary_line: 12 operations
 api_count: 1
 apis:
 - description: TU Delft's SimpleSAMLphp identity provider — the machine-readable half of NetID. It publishes a signed SAML 2.0 EntityDescriptor with an IDPSSODescriptor and is registered in SURFconext, the Dutch nat
@@ -59,31 +68,130 @@ apis:
   baseurl_source: declared
   description: Token-authenticated endpoints scoped to a depositor account.
   name: Delft University of Technology Account API
+  phrasing_intents:
+  - id: listAccountArticles
+    intent: List my datasets
+    question: Which datasets have I deposited?
+  phrasing_ops: 1
   slug: tu-delft-account-api
 - baseURL: https://data.4tu.nl
   baseurl_source: declared
   conformant_ops: 0
   description: Curated groupings of published datasets.
   name: Delft University of Technology Collections API
+  phrasing_intents:
+  - id: listCollections
+    intent: List published collections
+    question: Which published collections exist in the repository?
+  - id: getCollection
+    intent: Get a published collection
+    question: How do I look up one published collection by its UUID?
+  phrasing_ops: 2
   slug: tu-delft-collections-api
 - baseURL: https://data.4tu.nl
   baseurl_source: declared
   conformant_ops: 4
   description: Published datasets (called "articles" on the Figshare-compatible v2 surface).
   name: Delft University of Technology Datasets API
+  phrasing_intents:
+  - id: listArticles
+    intent: List published datasets (v2)
+    question: What datasets are published on 4TU.ResearchData?
+  - id: searchArticles
+    intent: Search published datasets (v2)
+    question: How do I search published datasets by keyword?
+  - id: getArticle
+    intent: Get one published dataset (v2)
+    question: How do I look up a published dataset by its UUID?
+  - id: listArticleFiles
+    intent: List files in a dataset (v2)
+    question: Which files are attached to a published dataset?
+  - id: listArticleVersions
+    intent: List published versions of a dataset (v2)
+    question: What published versions exist for a dataset?
+  - id: listDatasets
+    intent: List published datasets (djehuty v3)
+    question: How do I list published datasets with djehuty v3?
+  phrasing_ops: 6
   slug: tu-delft-datasets-api
 - baseURL: https://data.4tu.nl
   baseurl_source: declared
   conformant_ops: 1
   description: Controlled vocabularies — licenses, categories and depositing groups.
   name: Delft University of Technology Reference API
+  phrasing_intents:
+  - id: listLicenses
+    intent: List licenses a depositor may apply
+    question: Which licenses can a depositor choose when depositing a dataset?
+  - id: listCategories
+    intent: List subject categories for deposits
+    question: What subject categories can I choose when depositing a dataset?
+  - id: listGroups
+    intent: List depositing institutions
+    question: Which institutions can a dataset be associated with?
+  phrasing_ops: 3
   slug: tu-delft-reference-api
-artifact_total: 16
+artifact_total: 19
 common:
+- group: agent
+  href: https://artifacts.apis.io/tu-delft/agentic-access/tu-delft-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/tu-delft-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/tu-delft/rules/tu-delft-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tu-delft-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tu-delft/rules/tu-delft-4tu-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tu-delft-4tu-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/tu-delft/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/tu-delft/data-model/tu-delft-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/tu-delft-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/tu-delft/errors/tu-delft-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/tu-delft-problem-types.yml
+- group: auth
+  href: https://artifacts.apis.io/tu-delft/well-known/tu-delft-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/tu-delft-security.txt
+- group: agent
+  href: https://artifacts.apis.io/tu-delft/well-known/tu-delft-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/tu-delft-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/tu-delft/hosts/tu-delft-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/tu-delft-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/tu-delft/integrations/tu-delft-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/tu-delft-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/tu-delft/vendors/tu-delft-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/tu-delft-vendors.yml
 - group: other
   href: https://artifacts.apis.io/tu-delft/capabilities/tu-delft-capability-edges.yml
   title: Delft University of Technology Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/tu-delft-capability-edges.yml
 - group: operate
   title: ''
@@ -203,16 +311,6 @@ common:
   title: ''
   type: DomainSecurity
   url: security/tu-delft-domain-security.yml
-- group: auth
-  href: https://artifacts.apis.io/tu-delft/authentication/tu-delft-authentication.yml
-  title: ''
-  type: Authentication
-  url: authentication/tu-delft-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/tu-delft/scopes/tu-delft-scopes.yml
-  title: ''
-  type: Scopes
-  url: scopes/tu-delft-scopes.yml
 - group: design
   href: https://artifacts.apis.io/tu-delft/conformance/tu-delft-conformance.yml
   title: ''
@@ -300,10 +398,10 @@ network: true
 overview: 'Delft University of Technology publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, Collections API, Datasets API, and 3 more. Tagged areas include University, Higher Education, Education, Technical University, and Research Data.
 
 
-  The Delft University of Technology catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Delft University of Technology catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Delft University of Technology''s developer surface includes documentation, API reference, engineering blog, support, authentication, and 38 more developer resources.'
+  Delft University of Technology''s developer surface includes documentation, API reference, engineering blog, support, and 48 more developer resources.'
 plans:
 - name: Delft University of Technology Plans Pricing
   plan_count: 2
@@ -326,33 +424,45 @@ rules:
     info: 0
     warn: 2
   slug: tu-delft-4tu-rules
+- authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Delft University of Technology API Rules
+  rule_count: 61
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 1
+  slug: tu-delft-rules
 score:
   band: developing
-  composite: 48.5
+  composite: 45.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 2.49
       facet: regulatory
       mean: 18.4
-      score: 40.6
+      score: 35.0
       weight: 0.15
-    base: 45.15
+    base: 43.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.48
+    uncapped: 45.94
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 59.4
+    artifact_dirs: 37
+    catalog_earned: 60.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.6
+    catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: -2.6
   facets:
     access_clarity: 27.7
-    contract_governance: 33.3
+    contract_governance: 35.6
     contract_quality: 66.5
-    developer_ergonomics: 34.9
+    developer_ergonomics: 25.0
     discoverability: 76.8
     operational_transparency: 33.3
   jurisdiction:
@@ -363,22 +473,25 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 48.1
+  previous_composite: 48.5
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 40.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 35.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -398,6 +511,11 @@ security:
   name: Delft University of Technology Vulnerability Disclosure
   slug: tu-delft-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: tu-delft-dataset-retrieval
+  slug: tu-delft-dataset-retrieval
+  url: https://artifacts.apis.io/tu-delft/skills/tu-delft-dataset-retrieval.md
 slug: tu-delft
 tags:
 - University

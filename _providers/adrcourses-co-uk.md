@@ -207,6 +207,7 @@ skill_count: 1
 skills:
 - name: enquiry
   slug: adrcourses-co-uk-enquiry
+  url: https://artifacts.apis.io/adrcourses-co-uk/skills/adrcourses-co-uk-enquiry.md
 slug: adrcourses-co-uk
 tags:
 - ADR

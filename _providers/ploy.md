@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The only public HTTP endpoint Ploy documents. An authenticated inbound ingest endpoint that accepts any well-formed JSON object (up to 1 MB) from an external system — Clay, Stripe, Zapier, or a custom
@@ -315,7 +317,7 @@ score:
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 93.6
     contract_governance: 18.2
@@ -323,7 +325,7 @@ score:
     developer_ergonomics: 66.9
     discoverability: 73.2
     operational_transparency: 69.0
-  previous_composite: 62.3
+  previous_composite: 62.2
   provenance:
     conformance: first-party
     skills: derived
@@ -333,8 +335,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -362,10 +364,13 @@ skill_count: 3
 skills:
 - name: Edit a Ploy site locally with a coding agent and sync it back
   slug: ploy-code-sync-local-development
+  url: https://artifacts.apis.io/ploy/skills/ploy-code-sync-local-development.md
 - name: Publish a Ploy site from the CLI
   slug: ploy-publish-a-site
+  url: https://artifacts.apis.io/ploy/skills/ploy-publish-a-site.md
 - name: Send an event to Ploy and trigger a Ploybook
   slug: ploy-webhook-to-ploybook
+  url: https://artifacts.apis.io/ploy/skills/ploy-webhook-to-ploybook.md
 slug: ploy
 tags:
 - Company

@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -346,14 +348,14 @@ rules:
   slug: handy-rules
 score:
   band: developing
-  composite: 48.8
+  composite: 48.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.37
+      contribution: 2.46
       facet: regulatory
       mean: 15.1
-      score: 30.9
+      score: 31.5
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -363,7 +365,7 @@ score:
       weight: 0.1
     base: 46.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.82
+    uncapped: 48.91
   coverage:
     artifact_dirs: 37
     catalog_earned: 62.8
@@ -379,7 +381,7 @@ score:
     developer_ergonomics: 50.6
     discoverability: 73.2
     operational_transparency: 16.7
-  previous_composite: 48.7
+  previous_composite: 48.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -395,9 +397,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 31.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -420,6 +422,7 @@ skill_count: 1
 skills:
 - name: create-and-track-a-handy-installation-order
   slug: handy-create-installation-order
+  url: https://artifacts.apis.io/handy/skills/handy-create-installation-order.md
 slug: handy
 tags:
 - Company

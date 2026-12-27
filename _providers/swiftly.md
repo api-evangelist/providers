@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The GraphQL API that backs Swiftly-built retailer mobile apps and websites. Exposes 45 queries and 11 mutations across offers and coupons, product catalog and barcode lookup, store and chain directori
@@ -273,8 +275,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -298,10 +300,13 @@ skill_count: 3
 skills:
 - name: swiftly-find-and-clip-offers
   slug: swiftly-find-and-clip-offers
+  url: https://artifacts.apis.io/swiftly/skills/swiftly-find-and-clip-offers.md
 - name: swiftly-loyalty-points-and-rewards
   slug: swiftly-loyalty-points-and-rewards
+  url: https://artifacts.apis.io/swiftly/skills/swiftly-loyalty-points-and-rewards.md
 - name: swiftly-store-and-catalog-lookup
   slug: swiftly-store-and-catalog-lookup
+  url: https://artifacts.apis.io/swiftly/skills/swiftly-store-and-catalog-lookup.md
 slug: swiftly
 tags:
 - Retail

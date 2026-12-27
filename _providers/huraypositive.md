@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,20 +48,29 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: build
+  href: https://artifacts.apis.io/huraypositive/packages/huraypositive-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/huraypositive-packages.yml
+- group: build
+  href: https://artifacts.apis.io/huraypositive/packages/huraypositive-packages.yml
+  title: ''
+  type: Packages
+  url: packages/huraypositive-packages.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/huray
 - group: other
   href: https://artifacts.apis.io/huraypositive/hosts/huraypositive-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/huraypositive-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/huraypositive/vendors/huraypositive-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/huraypositive-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/huraypositive/security/huraypositive-domain-security.yml
   title: ''
@@ -68,45 +79,45 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/huraypositive
+  url: https://huray.net
 created: '2026-12-04'
 description: Huraypositive (휴레이포지티브) is a healthcare and wellness innovation-focused company based in Seoul, Korea. Founded in 2010, it provides mHealth, personal health record (PHR), personal wellness record (PWR), and genome‑analysis related services, along with gamification, social‑network consulting, and UI/UX development for IT convergence. The company targets the AI‑driven health and wellness market, offering digital platforms that integrate health data, analytics, and user engagement.
 layout: provider
 modified: '2026-12-04'
-name: Huraypositive
+name: Huray Positive
 nav: Providers
 network: true
-overview: Huraypositive is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: Huray Positive is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
 random_paper: 36
 score:
   band: minimal
-  composite: 1.6
+  composite: 3.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.93
+      contribution: -2.1
       facet: regulatory
       mean: 15.1
-      score: 2.2
+      score: 1.1
       weight: 0.15
-    base: 3.57
+    base: 5.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 1.64
+    uncapped: 3.49
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 8
     catalog_earned: 20.0
     catalog_earned_first_party: 0.0
     catalog_gap: 95.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 1.9
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
+    developer_ergonomics: 7.0
     discoverability: 35.7
-    operational_transparency: 0.0
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -120,18 +131,16 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 1.3
+  previous_composite: 1.6
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 2.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 1.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -140,11 +149,11 @@ score:
 screenshot: https://apis.io/screenshots/huraypositive/huraypositive-2026-12-08T215508.png
 security:
 - kind: domain-security
-  name: Huraypositive Domain Security
+  name: Huray Positive Domain Security
   slug: huraypositive-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: huraypositive
 tags:
 - Company
-website: https://equityzen.com/company/huraypositive
+website: https://huray.net
 ---

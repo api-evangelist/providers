@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 40.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 110
   human_in_the_loop: 1
@@ -751,7 +753,7 @@ score:
     catalog_gap: 71.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 6.4
     contract_governance: 22.0
@@ -759,7 +761,7 @@ score:
     developer_ergonomics: 43.6
     discoverability: 66.7
     operational_transparency: 47.6
-  previous_composite: 40.9
+  previous_composite: 41.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -776,8 +778,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -796,14 +798,19 @@ skill_count: 5
 skills:
 - name: leaf-agriculture-alerts-manage-webhook
   slug: leaf-agriculture-alerts-manage-webhook
+  url: https://artifacts.apis.io/leaf-agriculture/skills/leaf-agriculture-alerts-manage-webhook.md
 - name: leaf-agriculture-authenticate-climatefieldview
   slug: leaf-agriculture-authenticate-climatefieldview
+  url: https://artifacts.apis.io/leaf-agriculture/skills/leaf-agriculture-authenticate-climatefieldview.md
 - name: leaf-agriculture-create-sharing-and-permissions
   slug: leaf-agriculture-create-sharing-and-permissions
+  url: https://artifacts.apis.io/leaf-agriculture/skills/leaf-agriculture-create-sharing-and-permissions.md
 - name: leaf-agriculture-get-operation-with-images
   slug: leaf-agriculture-get-operation-with-images
+  url: https://artifacts.apis.io/leaf-agriculture/skills/leaf-agriculture-get-operation-with-images.md
 - name: leaf-agriculture-manage-leaf-users
   slug: leaf-agriculture-manage-leaf-users
+  url: https://artifacts.apis.io/leaf-agriculture/skills/leaf-agriculture-manage-leaf-users.md
 slug: leaf-agriculture
 tags:
 - Agriculture

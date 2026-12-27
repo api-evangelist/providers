@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 56.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 106
   human_in_the_loop: 2
@@ -417,8 +419,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -437,14 +439,19 @@ skill_count: 5
 skills:
 - name: masko-ai-create-and-publish-collection
   slug: masko-ai-create-and-publish-collection
+  url: https://artifacts.apis.io/masko-ai/skills/masko-ai-create-and-publish-collection.md
 - name: masko-ai-create-project-with-export-settings
   slug: masko-ai-create-project-with-export-settings
+  url: https://artifacts.apis.io/masko-ai/skills/masko-ai-create-project-with-export-settings.md
 - name: masko-ai-export-asset
   slug: masko-ai-export-asset
+  url: https://artifacts.apis.io/masko-ai/skills/masko-ai-export-asset.md
 - name: masko-ai-generate-collection
   slug: masko-ai-generate-collection
+  url: https://artifacts.apis.io/masko-ai/skills/masko-ai-generate-collection.md
 - name: masko-ai-webhook-management
   slug: masko-ai-webhook-management
+  url: https://artifacts.apis.io/masko-ai/skills/masko-ai-webhook-management.md
 slug: masko-ai
 tags:
 - Animated Characters

@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: partial
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 68.0
-  scored_at: '2026-12-20'
+  score: 67.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 39
   human_in_the_loop: 0
@@ -668,7 +670,7 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 95.7
     contract_governance: 22.0
@@ -676,7 +678,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 91.7
     operational_transparency: 76.2
-  previous_composite: 79.8
+  previous_composite: 79.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -693,8 +695,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 41.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -721,14 +723,19 @@ skill_count: 5
 skills:
 - name: formfeed-create-and-publish-template
   slug: formfeed-create-and-publish-template
+  url: https://artifacts.apis.io/formfeed/skills/formfeed-create-and-publish-template.md
 - name: formfeed-create-render-and-fetch-result
   slug: formfeed-create-render-and-fetch-result
+  url: https://artifacts.apis.io/formfeed/skills/formfeed-create-render-and-fetch-result.md
 - name: formfeed-manage-storage-connection
   slug: formfeed-manage-storage-connection
+  url: https://artifacts.apis.io/formfeed/skills/formfeed-manage-storage-connection.md
 - name: formfeed-manage-webhooks
   slug: formfeed-manage-webhooks
+  url: https://artifacts.apis.io/formfeed/skills/formfeed-manage-webhooks.md
 - name: formfeed-upload-and-manage-file
   slug: formfeed-upload-and-manage-file
+  url: https://artifacts.apis.io/formfeed/skills/formfeed-upload-and-manage-file.md
 slug: formfeed
 tags:
 - PDF

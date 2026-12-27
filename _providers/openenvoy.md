@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,13 +51,30 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://backend.openenvoy.io/public/api/v1
   baseurl_source: declared
   description: Jobs in the system
   name: OpenEnvoy Job API
+  phrasing_intents:
+  - id: getJobsByJobNumber
+    intent: Get a job by job number
+    question: How do I look up a job when I only have its job number?
+  - id: postJobsCreate
+    intent: Create a new job
+    question: How do I create a new job for a provider and invoice?
+  - id: postJobsByJobNumberUpload
+    intent: Upload a document to an existing job
+    question: How do I upload a baseline document to a job I already have?
+  - id: postJobsByJobNumberComplete
+    intent: Complete a job
+    question: How do I mark a job as complete?
+  - id: putJobsByJobNumberJobDocumentsByDocumentId
+    intent: Replace a job document
+    question: How do I replace an existing document on a job?
+  phrasing_ops: 5
   slug: openenvoy-job-api
 artifact_total: 10
 common:
@@ -267,8 +286,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -287,10 +306,13 @@ skill_count: 3
 skills:
 - name: openenvoy-manage-users-and-roles
   slug: openenvoy-manage-users-and-roles
+  url: https://artifacts.apis.io/openenvoy/skills/openenvoy-manage-users-and-roles.md
 - name: openenvoy-review-and-approve-job
   slug: openenvoy-review-and-approve-job
+  url: https://artifacts.apis.io/openenvoy/skills/openenvoy-review-and-approve-job.md
 - name: openenvoy-submit-invoice-for-audit
   slug: openenvoy-submit-invoice-for-audit
+  url: https://artifacts.apis.io/openenvoy/skills/openenvoy-submit-invoice-for-audit.md
 slug: openenvoy
 tags:
 - Accounts Payable

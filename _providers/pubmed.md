@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -142,7 +144,7 @@ apis:
     question: Can I fetch short summaries for a list of PubMed records by their IDs?
   phrasing_ops: 1
   slug: pubmed-summary-api
-artifact_total: 31
+artifact_total: 38
 collections:
 - collection_type: open
   name: NCBI Entrez E-utilities History API
@@ -233,6 +235,24 @@ json_schemas:
 - name: PubMed Article
   property_count: 23
   slug: pubmed-article
+- name: EFetchResult
+  property_count: 0
+  slug: pubmed-efetch-result
+- name: EInfoResult
+  property_count: 1
+  slug: pubmed-einfo-result
+- name: EPostResult
+  property_count: 1
+  slug: pubmed-epost-result
+- name: ESearchResult
+  property_count: 1
+  slug: pubmed-esearch-result
+- name: ESpellResult
+  property_count: 1
+  slug: pubmed-espell-result
+- name: ESummaryResult
+  property_count: 1
+  slug: pubmed-esummary-result
 jsonld:
 - class_count: 0
   name: Pubmed Article Example Context
@@ -250,7 +270,7 @@ network: true
 overview: 'PubMed publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including History API, Info API, Links API, and 7 more. Tagged areas include Biomedical, Life Sciences, Research, Literature, and Citations.
 
 
-  The PubMed catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
+  The PubMed catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
   PubMed''s developer surface includes authentication, engineering blog, and 6 more developer resources.'
@@ -260,7 +280,7 @@ plans:
   slug: entrez-eutils
 random_paper: 37
 rate_limits:
-- limit_count: 0
+- limit_count: 4
   name: Entrez Eutils
   slug: entrez-eutils
 rules:
@@ -275,9 +295,21 @@ rules:
     info: 2
     warn: 4
   slug: pubmed-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 111
+  extends:
+  - spectral:oas
+  name: PubMed API Rules
+  rule_count: 70
+  severity_counts:
+    error: 66
+    hint: 0
+    info: 2
+    warn: 2
+  slug: pubmed-rules
 score:
   band: thin
-  composite: 27.6
+  composite: 29.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -292,40 +324,42 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 28.26
+    base: 30.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.64
+    uncapped: 29.57
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 50.3
+    artifact_dirs: 27
+    catalog_earned: 54.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 64.8
+    catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 2.0
   facets:
     access_clarity: 4.3
-    contract_governance: 9.8
+    contract_governance: 18.2
     contract_quality: 59.8
     developer_ergonomics: 23.3
     discoverability: 66.1
-    operational_transparency: 0.0
-  previous_composite: 27.0
+    operational_transparency: 7.1
+  previous_composite: 27.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 12.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -62,16 +64,58 @@ apis:
   baseurl_source: declared
   description: Operations for managing workflow requests.
   name: Cflow Requests API
+  phrasing_intents:
+  - id: listRequests
+    intent: List requests in a workflow
+    question: What requests are waiting in a workflow?
+  - id: createRequest
+    intent: Submit a new request to a workflow
+    question: How do I submit a new request to a workflow?
+  - id: getRequest
+    intent: Get a request's details and history
+    question: What stage is a specific request in and what are its field values?
+  - id: updateRequest
+    intent: Update an existing request's fields
+    question: Can I change the field values of a request that's already in progress?
+  - id: deleteRequest
+    intent: Delete a request from a workflow
+    question: Can I delete a request from a workflow?
+  - id: approveRequest
+    intent: Approve a workflow request
+    question: How do I approve a request at its current stage?
+  - id: rejectRequest
+    intent: Reject a workflow request
+    question: How do I reject a request at its current stage?
+  - id: createDraftRequest
+    intent: Save a request as a draft
+    question: Can I save a new request as a draft without submitting it?
+  phrasing_ops: 8
   slug: cflow-requests-api
 - baseURL: https://us.cflowapps.com
   baseurl_source: declared
   description: Operations for managing users and roles.
   name: Cflow Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users and their roles
+    question: Which users exist in my Cflow account and what roles do they hold?
+  - id: listRoles
+    intent: List roles and their permissions
+    question: What roles are defined in Cflow and what permissions do they grant?
+  phrasing_ops: 2
   slug: cflow-users-api
 - baseURL: https://us.cflowapps.com
   baseurl_source: declared
   description: Operations for managing workflows.
   name: Cflow Workflows API
+  phrasing_intents:
+  - id: getWorkflows
+    intent: List workflows in the account
+    question: Which workflows are available in my Cflow account?
+  - id: getWorkflow
+    intent: Get a workflow's stages and fields
+    question: What stages and fields does a specific workflow have?
+  phrasing_ops: 2
   slug: cflow-workflows-api
 artifact_total: 68
 collections:
@@ -318,13 +362,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 49.07
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 75.3
     catalog_earned_first_party: 12.0
     catalog_gap: 39.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 80.9
     contract_governance: 9.8
@@ -332,7 +376,7 @@ score:
     developer_ergonomics: 29.1
     discoverability: 73.2
     operational_transparency: 7.1
-  previous_composite: 48.9
+  previous_composite: 49.1
   provenance:
     agentic_access: derived
     contracts:
@@ -346,8 +390,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

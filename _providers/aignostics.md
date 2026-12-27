@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -51,13 +53,39 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://platform.aignostics.com/api/v1
   baseurl_source: declared
   description: The Public API from Aignostics — 21 operation(s) for public.
   name: Aignostics Public API
+  phrasing_intents:
+  - id: list_applications_v1_applications_get
+    intent: List the applications available to my organization
+    question: Which computational pathology applications can my organization use?
+  - id: read_application_by_id_v1_applications__application_id__get
+    intent: Get details of one application
+    question: What does a specific application do and how is it described?
+  - id: application_version_details_v1_applications__application_id__versions__version__get
+    intent: Get details of an application version
+    question: What version of an application is available to my organization?
+  - id: get_me_v1_me_get
+    intent: Get my user identity
+    question: How do I check which user profile and organization my requests are running under?
+  - id: list_runs_v1_runs_get
+    intent: List my processing runs
+    question: What runs have I submitted?
+  - id: create_run_v1_runs_post
+    intent: Start a processing run
+    question: How do I submit slides for processing with a computational pathology application?
+  - id: get_run_v1_runs__run_id__get
+    intent: Get a run's status
+    question: Has my run finished processing yet?
+  - id: delete_run_items_v1_runs__run_id__artifacts_delete
+    intent: Delete a run's artifacts
+    question: Can I delete the output artifacts of a finished run?
+  phrasing_ops: 14
   slug: aignostics-public-api
 artifact_total: 14
 asyncapis:
@@ -314,7 +342,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 18.1
     contract_governance: 18.2
@@ -336,7 +364,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.2
+  previous_composite: 56.5
   provenance:
     conformance: derived
     contracts:
@@ -352,8 +380,8 @@ score:
     regime: Health
     regime_id: health
     score: 33.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -376,10 +404,13 @@ skill_count: 3
 skills:
 - name: aignostics-collect-run-results
   slug: aignostics-collect-run-results
+  url: https://artifacts.apis.io/aignostics/skills/aignostics-collect-run-results.md
 - name: aignostics-share-run-results
   slug: aignostics-share-run-results
+  url: https://artifacts.apis.io/aignostics/skills/aignostics-share-run-results.md
 - name: aignostics-submit-slide-analysis-run
   slug: aignostics-submit-slide-analysis-run
+  url: https://artifacts.apis.io/aignostics/skills/aignostics-submit-slide-analysis-run.md
 slug: aignostics
 tags:
 - Company

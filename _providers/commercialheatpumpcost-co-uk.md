@@ -233,6 +233,7 @@ skill_count: 1
 skills:
 - name: submit-heat-pump-enquiry
   slug: commercialheatpumpcost-co-uk-submit-heat-pump-enquiry
+  url: https://artifacts.apis.io/commercialheatpumpcost-co-uk/skills/commercialheatpumpcost-co-uk-submit-heat-pump-enquiry.md
 slug: commercialheatpumpcost-co-uk
 tags:
 - Company

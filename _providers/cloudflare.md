@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,7 +11,10 @@ access_model:
   source:
   - plans
   - authentication
+  - scopes
+  - rate-limits
   - security
+  - sandbox
   trial: false
   try_now: true
 agent_readiness:
@@ -33,7 +36,7 @@ agent_readiness:
     idempotency: verified
     markdown_negotiation: true
     mcp_registry_listing: hosted
-    mcp_server: verified
+    mcp_server: documented
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
@@ -42,16 +45,18 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: full
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 73.8
-  scored_at: '2026-12-20'
+  score: 69.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2606
   human_in_the_loop: 93
@@ -61,11 +66,6 @@ agentic_access:
   summary_line: 5254 operations · 2606 acting · 93 human-in-the-loop
 api_count: 25
 apis:
-- baseURL: https://api.cloudflare.com/client/v4
-  baseurl_source: declared
-  description: 'Workers AI REST endpoints for Cloudflare''s Clef and Clef Flash decision models (@cf/cloudflare/clef, @cf/cloudflare/clef-flash), which answer typed noul, choice and score questions about a state with '
-  name: Cloudflare Workers AI Clef Decision Models API
-  slug: cloudflare-workers-ai-clef-decision-api
 - description: The Cloudflare Load Balancing API enables developers to distribute traffic across endpoints to reduce strain and latency. It provides endpoints for managing load balancers, pools, monitors, and health
   name: Cloudflare Load Balancing API
   slug: cloudflare-load-balancing-api
@@ -167,7 +167,9 @@ apis:
 - description: The Cloudflare AI Search API provides fully managed retrieval-augmented generation (RAG) pipelines. Developers upload documents to R2 and AI Search handles embeddings, indexing, retrieval, and respons
   name: Cloudflare AI Search API
   slug: cloudflare-ai-search-api
-- description: The Cloudflare Agents SDK enables developers to build and deploy AI-powered agents that autonomously perform tasks, communicate with clients in real time, call AI models, persist state, schedule tasks
+- baseURL: https://api.cloudflare.com
+  baseurl_source: declared
+  description: The Cloudflare Agents SDK enables developers to build and deploy AI-powered agents that autonomously perform tasks, communicate with clients in real time, call AI models, persist state, schedule tasks
   name: Cloudflare Agents API
   slug: cloudflare-agents-api
 - description: The Cloudflare Pipelines API enables developers to ingest events via HTTP endpoints or Worker bindings, transform data with SQL, and deliver it to R2 as Apache Iceberg tables or Parquet and JSON files
@@ -433,22 +435,6 @@ apis:
   slug: cloudflare-buckets-api
 - baseURL: https://api.cloudflare.com
   baseurl_source: declared
-  description: Write, read, and delete multiple key-value pairs in a single request.
-  name: Cloudflare Bulk Operations API
-  phrasing_intents:
-  - id: bulkWriteKvPairs
-    intent: Write many KV pairs in one request
-    question: How do I load thousands of keys into a KV namespace at once?
-  - id: bulkDeleteKvPairs
-    intent: Delete many KV pairs in one request
-    question: Can I delete a whole list of KV keys in a single request?
-  - id: bulkGetKvPairs
-    intent: Read many KV pairs in one request
-    question: Is there a way to fetch the values of several KV keys in one call?
-  phrasing_ops: 3
-  slug: cloudflare-bulk-operations-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
   conformant_ops: 1
   description: The Certificates API from Cloudflare — 2 operation(s) for certificates.
   name: Cloudflare Certificates API
@@ -478,19 +464,7 @@ apis:
   - id: updateR2BucketConfiguration
     intent: Change an R2 bucket's configuration settings
     question: How do I change the CORS or lifecycle settings on an R2 bucket?
-  - id: getCronTriggers
-    intent: See a Worker's cron trigger schedules
-    question: Which cron schedules are set to run my Worker?
-  - id: updateCronTriggers
-    intent: Set the cron schedules for a Worker
-    question: How do I schedule my Cloudflare Worker to run on a cron?
-  - id: getScriptSettings
-    intent: View a Worker script's bindings and settings
-    question: What bindings and compatibility settings does my Worker script have?
-  - id: updateScriptSettings
-    intent: Change a Worker script's settings
-    question: Can I change a Worker's bindings without re-uploading its code?
-  phrasing_ops: 6
+  phrasing_ops: 2
   slug: cloudflare-configuration-api
 - baseURL: https://api.cloudflare.com
   baseurl_source: declared
@@ -517,167 +491,33 @@ apis:
   slug: cloudflare-configurations-api
 - baseURL: https://api.cloudflare.com
   baseurl_source: declared
-  description: Manage consumers that process messages from queues.
-  name: Cloudflare Consumers API
-  phrasing_intents:
-  - id: listQueueConsumers
-    intent: List a queue's consumers
-    question: Which consumers are reading messages from my Cloudflare queue?
-  - id: createQueueConsumer
-    intent: Add a consumer to a queue
-    question: How do I attach a Worker to a queue so it processes the messages?
-  - id: getQueueConsumer
-    intent: Get a queue consumer's details
-    question: What settings does one particular queue consumer use?
-  - id: replaceQueueConsumer
-    intent: Replace a queue consumer's configuration
-    question: How do I change the settings of an existing queue consumer?
-  - id: deleteQueueConsumer
-    intent: Remove a consumer from a queue
-    question: How do I detach a Worker consumer from a queue?
-  phrasing_ops: 5
-  slug: cloudflare-consumers-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
-  conformant_ops: 1
-  description: Create, list, update, and delete D1 serverless SQL databases.
-  name: Cloudflare Databases API
-  phrasing_intents:
-  - id: listD1Databases
-    intent: List D1 databases in an account
-    question: What D1 databases do I have in my account?
-  - id: createD1Database
-    intent: Create a new D1 SQL database
-    question: How do I spin up a new serverless SQL database on Cloudflare?
-  - id: getD1Database
-    intent: Get details of a D1 database
-    question: How do I look up the details of one specific D1 database?
-  - id: updateD1Database
-    intent: Rename or reconfigure a D1 database
-    question: Can I rename a D1 database after creating it?
-  - id: deleteD1Database
-    intent: Delete a D1 database and its data
-    question: How do I permanently delete a D1 database?
-  phrasing_ops: 5
-  slug: cloudflare-databases-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
-  description: Create, list, and manage deployments for Pages projects.
-  name: Cloudflare Deployments API
-  phrasing_intents:
-  - id: listDeployments
-    intent: List a Worker script's deployments
-    question: What deployments has my Worker script had?
-  - id: createDeployment
-    intent: Deploy a Worker version to take traffic
-    question: How do I send traffic to a specific version of my Worker?
-  phrasing_ops: 2
-  slug: cloudflare-deployments-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
-  description: Create one-time upload URLs for client-side image uploads.
-  name: Cloudflare Direct Uploads API
-  phrasing_intents:
-  - id: createImageDirectUpload
-    intent: Create a one-time image upload URL
-    question: How can my users upload images straight from the browser without my API key?
-  phrasing_ops: 1
-  slug: cloudflare-direct-uploads-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
   conformant_ops: 0
   description: Access DNS query analytics for a zone with aggregated and time-grouped metrics.
   name: Cloudflare DNS Analytics API
   phrasing_intents:
-  - id: getDnsAnalyticsReport
+  - id: dns-analytics-table
     intent: Get aggregated DNS query analytics for a zone
     question: How many DNS queries did my zone get in total?
-  - id: getDnsAnalyticsByTime
+  - id: dns-analytics-by-time
     intent: Get DNS analytics broken down over time
     question: How has my zone's DNS query volume changed hour by hour?
   phrasing_ops: 2
   slug: cloudflare-dns-analytics-api
 - baseURL: https://api.cloudflare.com
   baseurl_source: declared
-  description: Execute multiple DNS record operations in a single API call.
-  name: Cloudflare DNS Batch Operations API
-  phrasing_intents:
-  - id: batchDnsRecords
-    intent: Apply many DNS record changes in one batch
-    question: How do I create, update and delete many DNS records in a single request?
-  phrasing_ops: 1
-  slug: cloudflare-dns-batch-operations-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
-  description: Import and export DNS records using BIND zone file format.
-  name: Cloudflare DNS Record Import/Export API
-  phrasing_intents:
-  - id: exportDnsRecords
-    intent: Export a zone's DNS records as a BIND file
-    question: How do I back up all my DNS records as a zone file?
-  - id: importDnsRecords
-    intent: Import DNS records from a BIND zone file
-    question: How do I migrate my DNS records by uploading a zone file?
-  phrasing_ops: 2
-  slug: cloudflare-dns-record-import-export-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
-  conformant_ops: 0
-  description: Scan for common DNS records on a domain and review discovered records.
-  name: Cloudflare DNS Record Scanning API
-  phrasing_intents:
-  - id: triggerDnsRecordScan
-    intent: Start a scan for a domain's DNS records
-    question: How do I get Cloudflare to scan my domain for its existing DNS records?
-  - id: listScannedDnsRecords
-    intent: Review DNS records found by a scan
-    question: What DNS records did the latest scan find on my domain?
-  - id: reviewScannedDnsRecords
-    intent: Accept scanned DNS records into a zone
-    question: How do I add the records a DNS scan discovered to my zone?
-  phrasing_ops: 3
-  slug: cloudflare-dns-record-scanning-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
-  conformant_ops: 0
-  description: Manage DNS records for a zone including A, AAAA, CNAME, MX, TXT, SRV, and other record types.
-  name: Cloudflare DNS Records API
-  phrasing_intents:
-  - id: listDnsRecords
-    intent: List and filter a zone's DNS records
-    question: How do I see every DNS record configured on my domain?
-  - id: createDnsRecord
-    intent: Add a new DNS record to a zone
-    question: How do I add a new A record for a subdomain on Cloudflare?
-  - id: getDnsRecord
-    intent: Get the details of one DNS record
-    question: How can I view the full settings of a single DNS record by its ID?
-  - id: updateDnsRecord
-    intent: Change selected fields on a DNS record
-    question: How do I turn the orange-cloud proxy on or off for just one existing record?
-  - id: overwriteDnsRecord
-    intent: Replace a DNS record entirely
-    question: How do I completely replace an existing DNS record with new values?
-  - id: deleteDnsRecord
-    intent: Delete a DNS record from a zone
-    question: How do I remove a DNS record I no longer need?
-  phrasing_ops: 6
-  slug: cloudflare-dns-records-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
   conformant_ops: 0
   description: Manage DNSSEC settings for a zone to protect against DNS spoofing.
   name: Cloudflare DNSSEC API
   phrasing_intents:
-  - id: getDnssecSettings
-    intent: View a zone's DNSSEC status and DS record
-    question: Is DNSSEC turned on for my domain?
-  - id: updateDnssecSettings
-    intent: Enable or disable DNSSEC on a zone
-    question: Can I switch DNSSEC on for my zone?
-  - id: deleteDnssecSettings
+  - id: dnssec-delete-dnssec-records
     intent: Remove DNSSEC from a zone
     question: How do I delete the DNSSEC configuration from a zone?
+  - id: dnssec-dnssec-details
+    intent: View a zone's DNSSEC status and DS record
+    question: Is DNSSEC turned on for my domain?
+  - id: dnssec-edit-dnssec-status
+    intent: Enable or disable DNSSEC on a zone
+    question: Can I switch DNSSEC on for my zone?
   phrasing_ops: 3
   slug: cloudflare-dnssec-api
 - baseURL: https://api.cloudflare.com
@@ -686,10 +526,10 @@ apis:
   description: Attach and detach custom domains to Worker scripts.
   name: Cloudflare Domains API
   phrasing_intents:
-  - id: listDomains
+  - id: workers.domains.list
     intent: List custom domains on Workers
     question: Which custom domains are attached to my Worker scripts?
-  - id: attachDomain
+  - id: workers.domains.update
     intent: Attach a custom domain to a Worker
     question: How do I serve a Worker on my own custom domain?
   phrasing_ops: 2
@@ -719,40 +559,10 @@ apis:
   slug: cloudflare-gateways-api
 - baseURL: https://api.cloudflare.com
   baseurl_source: declared
-  conformant_ops: 2
+  conformant_ops: 1
   description: Upload, list, update, and delete image assets.
   name: Cloudflare Images API
-  phrasing_intents:
-  - id: listImages
-    intent: List the images stored in an account
-    question: Which images have I stored in Cloudflare Images?
-  - id: uploadImage
-    intent: Upload an image from a file or URL
-    question: How do I upload an image by pointing at a URL instead of a file?
-  - id: getImage
-    intent: Get the details of one image
-    question: What details are stored for a specific uploaded image?
-  - id: updateImage
-    intent: Update an image's metadata or signing
-    question: Can I change the metadata on an image I already uploaded?
-  - id: deleteImage
-    intent: Delete an image and all its variants
-    question: Does deleting an image also remove its variants?
-  phrasing_ops: 5
   slug: cloudflare-images-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
-  description: Import SQL into and export SQL from D1 databases.
-  name: Cloudflare Import/Export API
-  phrasing_intents:
-  - id: exportD1Database
-    intent: Export a D1 database as a SQL dump
-    question: How do I back up a D1 database as SQL?
-  - id: importD1Database
-    intent: Import SQL into a D1 database
-    question: Can I load a SQL file into an existing D1 database?
-  phrasing_ops: 2
-  slug: cloudflare-import-export-api
 - baseURL: https://api.cloudflare.com
   baseurl_source: declared
   conformant_ops: 1
@@ -778,29 +588,8 @@ apis:
   slug: cloudflare-indexes-api
 - baseURL: https://api.cloudflare.com
   baseurl_source: declared
-  description: Read, write, and delete individual key-value pairs.
-  name: Cloudflare Key-Value Pairs API
-  phrasing_intents:
-  - id: readKvValue
-    intent: Read the value of a single KV key
-    question: How do I read the value stored under one key in Workers KV?
-  - id: writeKvValue
-    intent: Write a value to a single KV key
-    question: How do I store a value under one key in Workers KV?
-  - id: deleteKvValue
-    intent: Delete a single KV key
-    question: How do I remove one key and its value from a KV namespace?
-  phrasing_ops: 3
-  slug: cloudflare-key-value-pairs-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
   description: List and manage keys within a namespace.
   name: Cloudflare Keys API
-  phrasing_intents:
-  - id: listKvKeys
-    intent: List keys in a KV namespace
-    question: What keys are stored in my Workers KV namespace?
-  phrasing_ops: 1
   slug: cloudflare-keys-api
 - baseURL: https://api.cloudflare.com
   baseurl_source: declared
@@ -848,72 +637,15 @@ apis:
   slug: cloudflare-memberships-api
 - baseURL: https://api.cloudflare.com
   baseurl_source: declared
-  description: Send, pull, and acknowledge messages.
-  name: Cloudflare Messages API
-  phrasing_intents:
-  - id: sendMessage
-    intent: Send a single message to a queue
-    question: How do I publish one message onto a Cloudflare Queue over HTTP?
-  - id: sendMessageBatch
-    intent: Send a batch of messages to a queue
-    question: Can I push many messages onto a queue in one request?
-  - id: pullMessages
-    intent: Pull messages from a queue for processing
-    question: How do I consume messages from a queue with an HTTP pull consumer?
-  - id: ackMessages
-    intent: Acknowledge or retry pulled queue messages
-    question: How do I mark pulled queue messages as done so they're removed?
-  phrasing_ops: 4
-  slug: cloudflare-messages-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
-  description: Read metadata associated with keys.
-  name: Cloudflare Metadata API
-  phrasing_intents:
-  - id: readKvMetadata
-    intent: Read the metadata stored on a KV key
-    question: What metadata is attached to a key in my KV namespace?
-  phrasing_ops: 1
-  slug: cloudflare-metadata-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
-  conformant_ops: 1
+  conformant_ops: 0
   description: Manage Durable Object namespaces that group related object instances.
   name: Cloudflare Namespaces API
   phrasing_intents:
   - id: listDurableObjectNamespaces
     intent: List Durable Object namespaces
     question: Which Durable Object namespaces exist in my Cloudflare account?
-  - id: listKvNamespaces
-    intent: List KV namespaces
-    question: What KV namespaces do I have in Cloudflare?
-  - id: createKvNamespace
-    intent: Create a KV namespace
-    question: How do I create a new Workers KV namespace?
-  - id: getKvNamespace
-    intent: Get details of a KV namespace
-    question: What are the details of one specific KV namespace?
-  - id: renameKvNamespace
-    intent: Rename a KV namespace
-    question: How do I change the title of an existing KV namespace?
-  - id: deleteKvNamespace
-    intent: Delete a KV namespace and its keys
-    question: How do I delete a KV namespace I no longer use?
-  phrasing_ops: 6
+  phrasing_ops: 1
   slug: cloudflare-namespaces-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
-  description: List and manage individual Durable Object instances within a namespace.
-  name: Cloudflare Objects API
-  phrasing_intents:
-  - id: listDurableObjects
-    intent: List Durable Objects in a namespace
-    question: Which Durable Objects exist inside one of my namespaces?
-  - id: listR2Objects
-    intent: List objects in an R2 bucket
-    question: What files are stored in my R2 bucket?
-  phrasing_ops: 2
-  slug: cloudflare-objects-api
 - baseURL: https://api.cloudflare.com
   baseurl_source: declared
   description: OpenAI-compatible endpoints for chat completions, text completions, embeddings, and responses.
@@ -944,57 +676,6 @@ apis:
     question: How do I see who changed what across my organization?
   phrasing_ops: 1
   slug: cloudflare-organizations-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
-  description: Purge all messages from a queue.
-  name: Cloudflare Purge API
-  phrasing_intents:
-  - id: getPurgeStatus
-    intent: Check whether a queue purge has finished
-    question: Has my queue purge finished yet?
-  - id: purgeQueue
-    intent: Delete every message in a queue
-    question: How do I clear out all the messages in a queue without deleting it?
-  phrasing_ops: 2
-  slug: cloudflare-purge-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
-  description: Execute SQL queries against D1 databases.
-  name: Cloudflare Queries API
-  phrasing_intents:
-  - id: queryD1Database
-    intent: Run a SQL query against a D1 database
-    question: How do I run a SQL statement against my D1 database over the API?
-  - id: rawQueryD1Database
-    intent: Run a raw SQL query returning array rows
-    question: Is there a faster D1 query mode that returns rows as arrays instead of objects?
-  phrasing_ops: 2
-  slug: cloudflare-queries-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
-  description: Create, list, update, and delete message queues.
-  name: Cloudflare Queues API
-  phrasing_intents:
-  - id: listQueues
-    intent: List all queues in an account
-    question: Which message queues does my Cloudflare account have?
-  - id: createQueue
-    intent: Create a new message queue
-    question: How do I create a new message queue?
-  - id: getQueue
-    intent: Get the details of one queue
-    question: What are the details of a specific queue?
-  - id: replaceQueue
-    intent: Overwrite a queue's full configuration
-    question: How do I overwrite a queue's whole configuration at once?
-  - id: updateQueue
-    intent: Partially update a queue's settings
-    question: Can I rename a queue without resetting its other settings?
-  - id: deleteQueue
-    intent: Delete a queue and its messages
-    question: What happens to pending messages when I delete a queue?
-  phrasing_ops: 6
-  slug: cloudflare-queues-api
 - baseURL: https://api.cloudflare.com
   baseurl_source: declared
   conformant_ops: 10
@@ -1029,60 +710,6 @@ apis:
   slug: cloudflare-radar-api
 - baseURL: https://api.cloudflare.com
   baseurl_source: declared
-  description: Map URL patterns to Worker scripts within a zone.
-  name: Cloudflare Routes API
-  phrasing_intents:
-  - id: listRoutes
-    intent: List a zone's Worker routes
-    question: Which URL patterns on my domain are routed to Workers?
-  - id: createRoute
-    intent: Map a URL pattern to a Worker
-    question: How do I make a Worker run on a URL pattern like example.com/*?
-  - id: getRoute
-    intent: Get a Worker route's details
-    question: What pattern and script does a specific Worker route use?
-  - id: updateRoute
-    intent: Change a Worker route's pattern or script
-    question: How do I point an existing Worker route at a different script?
-  - id: deleteRoute
-    intent: Remove a Worker route
-    question: How do I stop a Worker from running on a URL pattern?
-  phrasing_ops: 5
-  slug: cloudflare-routes-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
-  description: Upload, download, and manage Worker scripts by name.
-  name: Cloudflare Scripts API
-  phrasing_intents:
-  - id: listScripts
-    intent: List all Worker scripts in an account
-    question: Which Worker scripts are uploaded to my account?
-  - id: downloadScript
-    intent: Download a Worker script's code
-    question: How do I download the code of a deployed Worker script?
-  - id: uploadScript
-    intent: Upload or update a Worker script
-    question: What's the way to push new code to a Worker script by name?
-  - id: deleteScript
-    intent: Delete a Worker script
-    question: Can I delete a Worker script by its name?
-  phrasing_ops: 4
-  slug: cloudflare-scripts-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
-  description: Manage encrypted environment variables for Worker scripts.
-  name: Cloudflare Secrets API
-  phrasing_intents:
-  - id: listSecrets
-    intent: List a Worker's secrets
-    question: Which secrets are set on my Worker script?
-  - id: addSecret
-    intent: Add or update a Worker secret
-    question: How do I store an API key as an encrypted secret for my Worker?
-  phrasing_ops: 2
-  slug: cloudflare-secrets-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
   description: Manage signing keys for signed video URLs.
   name: Cloudflare Signing Keys API
   phrasing_intents:
@@ -1094,19 +721,6 @@ apis:
     question: How do I generate a new key so I can sign video URLs myself?
   phrasing_ops: 2
   slug: cloudflare-signing-keys-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
-  description: Browse and restore D1 databases to previous points in time.
-  name: Cloudflare Time Travel API
-  phrasing_intents:
-  - id: getD1Bookmark
-    intent: Get a point-in-time bookmark for a D1 database
-    question: How do I get a bookmark for my D1 database's current state?
-  - id: restoreD1Database
-    intent: Restore a D1 database to an earlier point in time
-    question: Can I roll my D1 database back to before a bad migration?
-  phrasing_ops: 2
-  slug: cloudflare-time-travel-api
 - baseURL: https://api.cloudflare.com
   baseurl_source: declared
   conformant_ops: 9
@@ -1139,19 +753,6 @@ apis:
     question: How do I remove an IP block that applies to all my zones?
   phrasing_ops: 46
   slug: cloudflare-user-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
-  description: Manage image variants that define transformation presets.
-  name: Cloudflare Variants API
-  phrasing_intents:
-  - id: listImageVariants
-    intent: List image variant definitions
-    question: Which image variants like thumbnail or hero have I defined for Images?
-  - id: createImageVariant
-    intent: Create an image variant with resize options
-    question: How do I define a new thumbnail size for images I've uploaded?
-  phrasing_ops: 2
-  slug: cloudflare-variants-api
 - baseURL: https://api.cloudflare.com
   baseurl_source: declared
   description: Insert, upsert, query, get, and delete vectors within an index.
@@ -1189,10 +790,10 @@ apis:
   description: Manage immutable snapshots of Worker code and configuration.
   name: Cloudflare Versions API
   phrasing_intents:
-  - id: listVersions
+  - id: listWorkerVersions
     intent: List a Worker's versions
     question: What versions of my Worker's code have been uploaded?
-  - id: createVersion
+  - id: createWorkerVersion
     intent: Create a new Worker version
     question: How do I snapshot my Worker's current code and configuration as a new version?
   phrasing_ops: 2
@@ -1274,18 +875,18 @@ apis:
   - id: createWorker
     intent: Create a new Worker
     question: How do I create a new Worker with a name and entry module?
-  - id: getWorker
-    intent: Get the details of one Worker
-    question: What are the details of a particular Worker?
-  - id: replaceWorker
-    intent: Replace all of a Worker's properties
-    question: How do I fully replace a Worker's properties in one request?
-  - id: editWorker
-    intent: Edit some of a Worker's fields
-    question: Can I rename a Worker without touching its other fields?
   - id: deleteWorker
     intent: Delete a Worker and its resources
     question: Can I delete a Worker along with everything attached to it?
+  - id: getWorker
+    intent: Get the details of one Worker
+    question: What are the details of a particular Worker?
+  - id: editWorker
+    intent: Edit some of a Worker's fields
+    question: Can I rename a Worker without touching its other fields?
+  - id: updateWorker
+    intent: Replace all of a Worker's properties
+    question: How do I fully replace a Worker's properties in one request?
   phrasing_ops: 6
   slug: cloudflare-workers-api
 - baseURL: https://api.cloudflare.com
@@ -1799,12 +1400,12 @@ apis:
   - id: account-billing-toggle-pdf-invoices
     intent: Turn PDF invoice generation on or off
     question: Can I stop receiving PDF invoices for my account?
-  - id: account-billing-pay-bad-debt
-    intent: Pay an account's bad debt
-    question: How do I clear all outstanding bad debt on my account?
   - id: account-billing-pay-invoice
     intent: Pay an outstanding invoice
     question: How do I pay a specific unpaid invoice?
+  - id: account-billing-get-receipt-pdf
+    intent: Download a receipt as a PDF
+    question: Can I download a receipt as a PDF?
   phrasing_ops: 10
   slug: cloudflare-account-billing-api
 - baseURL: https://api.cloudflare.com
@@ -2618,28 +2219,28 @@ apis:
   description: The AI Search Instances Items API from Cloudflare — 5 operation(s) for ai search instances items.
   name: Cloudflare AI Search Instances Items API
   phrasing_intents:
-  - id: ai-search-namespace-instance-list-items
+  - id: getAccountsByAccountIdAiSearchNamespacesByNameInstancesByIdItems
     intent: List items in an AI Search instance
     question: Which documents are indexed in my AI Search instance?
-  - id: ai-search-namespace-instance-upload-item
+  - id: postAccountsByAccountIdAiSearchNamespacesByNameInstancesByIdItems
     intent: Upload a file to an AI Search instance
     question: How do I upload a file to a managed AI Search instance?
-  - id: ai-search-namespace-instance-create-or-update-item
+  - id: putAccountsByAccountIdAiSearchNamespacesByNameInstancesByIdItems
     intent: Create or update an indexed item
     question: How do I add a new document to an AI Search instance by its key?
-  - id: ai-search-namespace-instance-delete-item
+  - id: deleteAccountsByAccountIdAiSearchNamespacesByNameInstancesByIdItemsByItemId
     intent: Delete an item from an AI Search instance
     question: How do I remove a file from an AI Search instance?
-  - id: ai-search-namespace-instance-get-item
+  - id: getAccountsByAccountIdAiSearchNamespacesByNameInstancesByIdItemsByItemId
     intent: Get an indexed item
     question: What are the details of one item in my AI Search instance?
-  - id: ai-search-namespace-instance-sync-item
+  - id: patchAccountsByAccountIdAiSearchNamespacesByNameInstancesByIdItemsByItemId
     intent: Sync an item to the index
     question: How do I force an item to be re-synced into the AI Search index?
-  - id: ai-search-namespace-instance-list-item-chunks
+  - id: getAccountsByAccountIdAiSearchNamespacesByNameInstancesByIdItemsByItemIdChunks
     intent: List chunks of an indexed item
     question: What text chunks make up an indexed item?
-  - id: ai-search-namespace-instance-get-item-content
+  - id: getAccountsByAccountIdAiSearchNamespacesByNameInstancesByIdItemsByItemIdDownload
     intent: Download an indexed item's raw content
     question: How do I download the original file behind an indexed item?
   phrasing_ops: 9
@@ -2664,13 +2265,13 @@ apis:
   - id: ai-search-instance-list-job-logs
     intent: List an AI Search job's logs
     question: How do I see the logs of a prior AI Search index build job?
-  - id: ai-search-namespace-instance-list-jobs
+  - id: getAccountsByAccountIdAiSearchNamespacesByNameInstancesByIdJobs
     intent: List indexing jobs on an AI Search instance
     question: How do I list indexing jobs for an AI Search instance in a namespace?
-  - id: ai-search-namespace-instance-create-job
+  - id: postAccountsByAccountIdAiSearchNamespacesByNameInstancesByIdJobs
     intent: Start an indexing job on an AI Search instance
     question: How do I start a new indexing job on an AI Search instance in a namespace?
-  - id: ai-search-namespace-instance-get-job
+  - id: getAccountsByAccountIdAiSearchNamespacesByNameInstancesByIdJobsByJobId
     intent: Get an indexing job on an AI Search instance
     question: How do I check the status of one indexing job on an AI Search instance in a namespace?
   phrasing_ops: 10
@@ -2696,7 +2297,7 @@ apis:
   - id: ai-search-update-namespace
     intent: Update an AI Search namespace
     question: Can I change the description of an existing namespace?
-  - id: ai-search-move-instance
+  - id: patchAccountsByAccountIdAiSearchNamespacesByNameInstancesById
     intent: Move an AI Search instance to another namespace
     question: Can I move an AI Search instance into a different namespace?
   phrasing_ops: 6
@@ -2773,15 +2374,6 @@ apis:
   description: The Analytics SQL API from Cloudflare — 4 operation(s) for analytics sql.
   name: Cloudflare Analytics SQL API
   phrasing_intents:
-  - id: sql-api-query-get-account-scoped
-    intent: Run an account-scoped SQL query
-    question: How do I run a SQL query against my account's analytics datasets?
-  - id: sql-api-query-post-account-scoped
-    intent: Run an account-scoped SQL query with a POST body
-    question: Can I send an account-scoped SQL query in a POST body?
-  - id: sql-api-introspection-account-scoped
-    intent: List analytics datasets for an account
-    question: What analytics datasets are available in my account?
   - id: sql-api-query-get
     intent: Query analytics datasets with SQL
     question: How do I run a SQL query against my analytics datasets?
@@ -2791,6 +2383,15 @@ apis:
   - id: sql-api-introspection
     intent: List available analytics datasets
     question: What analytics datasets are available to me?
+  - id: getAccountsByAccountTagAnalyticsSql
+    intent: Run an account-scoped SQL query
+    question: How do I run a SQL query against my account's analytics datasets?
+  - id: postAccountsByAccountTagAnalyticsSql
+    intent: Run an account-scoped SQL query with a POST body
+    question: Can I send an account-scoped SQL query in a POST body?
+  - id: getAccountsByAccountTagAnalyticsSqlIntrospection
+    intent: List analytics datasets for an account
+    question: What analytics datasets are available in my account?
   phrasing_ops: 6
   slug: cloudflare-analytics-sql-api
 - baseURL: https://api.cloudflare.com
@@ -3352,28 +2953,28 @@ apis:
   description: The brapi API from Cloudflare — 26 operation(s) for brapi.
   name: Cloudflare Brapi API
   phrasing_intents:
-  - id: brapi-post_AccessibilityTree
+  - id: brapi-post_AccessibilityTree-browser-rendering-deprecated
     intent: Get the accessibility tree of a rendered page
     question: How do I get the accessibility tree of a page rendered through browser rendering?
-  - id: brapi-post_Content
+  - id: brapi-post_Content-browser-rendering-deprecated
     intent: Get the rendered HTML content of a page
     question: How do I fetch the rendered HTML of a URL through browser rendering?
-  - id: brapi-post_Crawl
+  - id: brapi-post_Crawl-browser-rendering-deprecated
     intent: Start a website crawl job
     question: How do I start a crawl of a website and all its child pages?
-  - id: brapi-delete_CancelCrawl
+  - id: brapi-delete_CancelCrawl-browser-rendering-deprecated
     intent: Cancel a crawl job
     question: How do I stop a crawl job that is still running?
-  - id: brapi-get_CrawlResult
+  - id: brapi-get_CrawlResult-browser-rendering-deprecated
     intent: Get the result of a crawl job
     question: What did a crawl job find for each URL?
-  - id: brapi-post_DevtoolsAcquire
+  - id: brapi-post_DevtoolsAcquire-browser-rendering-deprecated
     intent: Get a browser session ID for debugging
     question: How do I get a browser session ID to debug a page?
-  - id: brapi-delete_DevtoolsBrowserDelete
+  - id: brapi-delete_DevtoolsBrowserDelete-browser-rendering-deprecated
     intent: Close a browser debugging session
     question: How do I close a browser session I opened for debugging?
-  - id: brapi-get_DevtoolsJson
+  - id: brapi-get_DevtoolsJson-browser-rendering-deprecated
     intent: List targets in a browser session
     question: Which tabs and pages are open in my browser session?
   phrasing_ops: 27
@@ -5386,37 +4987,6 @@ apis:
   slug: cloudflare-domain-search-api
 - baseURL: https://api.cloudflare.com
   baseurl_source: declared
-  description: The dos-flowtrackd-api_other API from Cloudflare — 16 operation(s) for dos-flowtrackd-api_other.
-  name: Cloudflare Dos Flowtrackd API Other API
-  phrasing_intents:
-  - id: deleteDnsProtectionRulesForAccount
-    intent: Delete all DNS Protection rules
-    question: Can I clear every DNS Protection rule from an account at once?
-  - id: listDnsProtectionRulesForAccount
-    intent: List DNS Protection rules
-    question: Which DNS Protection rules are configured for my account?
-  - id: createDnsProtectionRule
-    intent: Create a DNS Protection rule
-    question: How do I block DNS ANY queries with DNS Protection?
-  - id: deleteDnsProtectionRule
-    intent: Delete a DNS Protection rule
-    question: How do I remove one DNS Protection rule?
-  - id: getDnsProtectionRule
-    intent: Get a DNS Protection rule
-    question: What mode and sensitivity does one DNS Protection rule have?
-  - id: updateDnsProtectionRule
-    intent: Update a DNS Protection rule
-    question: Can I change the mode of an existing DNS Protection rule?
-  - id: deleteAllowlistPrefixesForAccount
-    intent: Delete all allowlist prefixes
-    question: Can I clear every allowlist prefix from an account at once?
-  - id: listAllowlistPrefixesForAccount
-    intent: List allowlist prefixes
-    question: Which IP prefixes are on my allowlist?
-  phrasing_ops: 45
-  slug: cloudflare-dos-flowtrackd-api-other-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
   conformant_ops: 0
   description: The Durable Objects Namespace API from Cloudflare — 3 operation(s) for durable objects namespace.
   name: Cloudflare Durable Objects Namespace API
@@ -5700,18 +5270,6 @@ apis:
   description: The Email Sending suppressions API from Cloudflare — 7 operation(s) for email sending suppressions.
   name: Cloudflare Email Sending suppressions API
   phrasing_intents:
-  - id: get_publicListSuppressionSending
-    intent: List email suppressions
-    question: Which email addresses are suppressed from sending in my account?
-  - id: post_publicNewSuppressionSending
-    intent: Suppress an email address for an account
-    question: How do I stop emails going to a specific address for my whole account?
-  - id: delete_publicDeleteSuppressionSending
-    intent: Delete an account email suppression
-    question: How do I lift an account email suppression so mail can go through again?
-  - id: get_publicGetSuppressionSending
-    intent: Get an account email suppression
-    question: What are the details of one account email suppression?
   - id: get_publicListSendingSuppressions
     intent: List all account email suppressions
     question: Which addresses are suppressed across every sending domain of my account?
@@ -5724,6 +5282,18 @@ apis:
   - id: delete_publicDeleteSendingSuppression
     intent: Delete an email suppression
     question: Can I lift a suppression so emails start being sent again?
+  - id: get_publicGetSendingSuppression
+    intent: Get an email suppression
+    question: What are the details of a single email suppression?
+  - id: patch_publicUpdateSendingSuppression
+    intent: Extend or note an account email suppression
+    question: Can I extend the expiry of an existing account email suppression?
+  - id: get_publicListSuppressionSending
+    intent: List email suppressions
+    question: Which email addresses are suppressed from sending in my account?
+  - id: post_publicNewSuppressionSending
+    intent: Suppress an email address for an account
+    question: How do I stop emails going to a specific address for my whole account?
   phrasing_ops: 14
   slug: cloudflare-email-sending-suppressions-api
 - baseURL: https://api.cloudflare.com
@@ -5801,12 +5371,12 @@ apis:
   - id: post_EventCreateBulk
     intent: Create many threat events at once
     question: Can I import a batch of threat events in one call?
-  - id: post_DOSEventCreateBulkWithRelationships
-    intent: Deprecated bulk create with relationships
-    question: Is the old bulk event create with relationships still supported?
   - id: post_EventCopyToNewDS
     intent: Copy events to another dataset
     question: How do I copy threat events into a different dataset?
+  - id: get_EventRead
+    intent: Read a threat event
+    question: How do I read one threat event by its UUID?
   phrasing_ops: 35
   slug: cloudflare-event-api
 - baseURL: https://api.cloudflare.com
@@ -6059,7 +5629,7 @@ apis:
   - id: access-gateway-ca-add-an-SSH-ca
     intent: Add an SSH certificate authority
     question: How do I add a new SSH CA for my account?
-  - id: access-gateway-ca-delete-an-SSH-ca
+  - id: deleteAccountsByAccountIdAccessGatewayCaByCertificateId
     intent: Delete an SSH certificate authority
     question: How do I remove an SSH CA from my account?
   phrasing_ops: 3
@@ -8554,9 +8124,6 @@ apis:
   - id: CreatePolicy
     intent: Create a data security posture policy
     question: How do I auto-remediate findings of a particular type across all integrations?
-  - id: ListPolicyLogs
-    intent: List data security posture policy invocation logs
-    question: Which security policies ran against findings in the last day?
   - id: DeletePolicy
     intent: Delete a data security posture policy
     question: How do I remove a data security policy I no longer use?
@@ -8566,6 +8133,9 @@ apis:
   - id: UpdatePolicy
     intent: Update a data security posture policy
     question: How do I change the actions a data security policy runs?
+  - id: ListPolicyLogs
+    intent: List data security posture policy invocation logs
+    question: Which security policies ran against findings in the last day?
   phrasing_ops: 6
   slug: cloudflare-policies-api
 - baseURL: https://api.cloudflare.com
@@ -9941,22 +9511,6 @@ apis:
   slug: cloudflare-regions-api
 - baseURL: https://api.cloudflare.com
   baseurl_source: declared
-  description: The Registrar Domains API from Cloudflare — 2 operation(s) for registrar domains.
-  name: Cloudflare Registrar Domains API
-  phrasing_intents:
-  - id: registrar-domains-list-domains
-    intent: List domains in my account
-    question: Which domains have I registered with Cloudflare Registrar?
-  - id: registrar-domains-get-domain
-    intent: Get a domain's details
-    question: What privacy and auto-renew settings does one of my domains have?
-  - id: registrar-domains-update-domain
-    intent: Change a domain's privacy or auto-renew
-    question: How do I turn off WHOIS privacy for one of my domains?
-  phrasing_ops: 3
-  slug: cloudflare-registrar-domains-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
   description: The Registrar Registration API from Cloudflare — 8 operation(s) for registrar registration.
   name: Cloudflare Registrar Registration API
   phrasing_intents:
@@ -11267,13 +10821,13 @@ apis:
   description: The Tenant-Level Custom Nameservers API from Cloudflare — 2 operation(s) for tenant-level custom nameservers.
   name: Cloudflare Tenant-Level Custom Nameservers API
   phrasing_intents:
-  - id: tenant-level-custom-nameservers-list-tenant-custom-nameservers
+  - id: getTenantsByTenantTagCustomNs
     intent: List a tenant's custom nameservers
     question: Which custom nameservers are configured for my tenant?
-  - id: tenant-level-custom-nameservers-add-tenant-custom-nameserver
+  - id: postTenantsByTenantTagCustomNs
     intent: Add a custom nameserver to a tenant
     question: How do I add a custom nameserver for a tenant?
-  - id: tenant-level-custom-nameservers-delete-tenant-custom-nameserver
+  - id: deleteTenantsByTenantTagCustomNsByCustomNsId
     intent: Delete a tenant's custom nameserver
     question: How do I remove a custom nameserver from a tenant?
   phrasing_ops: 3
@@ -11283,15 +10837,15 @@ apis:
   description: The Tenants API from Cloudflare — 5 operation(s) for tenants.
   name: Cloudflare Tenants API
   phrasing_intents:
+  - id: Tenants_listAccounts
+    intent: List accounts linked to a tenant
+    question: Which Cloudflare accounts belong to this tenant?
   - id: Tenants_retrieveTenant
     intent: Get a tenant's details
     question: What identity, status and contacts does a tenant have?
   - id: Tenants_validAccountTypes
     intent: List account types a tenant can provision
     question: Which account types can this tenant provision?
-  - id: Tenants_listAccounts
-    intent: List accounts linked to a tenant
-    question: Which Cloudflare accounts belong to this tenant?
   - id: Tenants_listEntitlements
     intent: List a tenant's entitlement allocations
     question: What innate and custom entitlements does a tenant have?
@@ -11438,37 +10992,6 @@ apis:
     question: How do I clear cached dependencies and build artifacts for a trigger?
   phrasing_ops: 5
   slug: cloudflare-triggers-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
-  description: The tseng-abuse-complaint-processor_other API from Cloudflare — 9 operation(s) for tseng-abuse-complaint-processor_other.
-  name: Cloudflare Tseng Abuse Complaint Processor Other API
-  phrasing_intents:
-  - id: ListAbuseReports
-    intent: List abuse reports made against the account
-    question: Which domains or content has my account been reported for?
-  - id: ListSubmittedAbuseReports
-    intent: List abuse reports my account submitted
-    question: What abuse reports has my account submitted?
-  - id: GetSubmittedAbuseReport
-    intent: Get a report my account submitted
-    question: What details are in a report my account submitted?
-  - id: ListSubmittedAbuseReportEmails
-    intent: List emails sent to the submitter of a submitted report
-    question: Did the submitter of a report I submitted get a follow-up email?
-  - id: CheckAppealEligibility
-    intent: Check whether an incoming report can be appealed
-    question: Can I appeal an abuse report made against my account?
-  - id: ListEmails
-    intent: List emails sent to the customer of an incoming report
-    question: What emails has Cloudflare sent to the customer of an abuse report?
-  - id: ListMitigations
-    intent: List mitigations applied to an abuse report
-    question: What mitigations were applied to an abuse report?
-  - id: RequestReview
-    intent: Appeal mitigations or submit a report-level appeal
-    question: Can I ask Cloudflare to review mitigations applied to an abuse report?
-  phrasing_ops: 10
-  slug: cloudflare-tseng-abuse-complaint-processor-other-api
 - baseURL: https://api.cloudflare.com
   baseurl_source: declared
   description: The Tunnel Routing API from Cloudflare — 4 operation(s) for tunnel routing.
@@ -12023,16 +11546,6 @@ apis:
   slug: cloudflare-warp-change-events-api
 - baseURL: https://api.cloudflare.com
   baseurl_source: declared
-  description: The warp-teams-device-api_other API from Cloudflare — 1 operation(s) for warp-teams-device-api_other.
-  name: Cloudflare Warp Teams Device API Other API
-  phrasing_intents:
-  - id: get-registration-override-codes
-    intent: Get one-time admin override codes for a device
-    question: How do I get admin override codes to register a device?
-  phrasing_ops: 1
-  slug: cloudflare-warp-teams-device-api-other-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
   description: The Web3 Hostname API from Cloudflare — 5 operation(s) for web3 hostname.
   name: Cloudflare Web3 Hostname API
   phrasing_intents:
@@ -12292,31 +11805,6 @@ apis:
   slug: cloudflare-workers-ai-finetune-api
 - baseURL: https://api.cloudflare.com
   baseurl_source: declared
-  description: The workers_k2_other API from Cloudflare — 3 operation(s) for workers_k2_other.
-  name: Cloudflare Workers K2 Other API
-  phrasing_intents:
-  - id: getV4AccountsByAccount_idK2Streams
-    intent: List K2 streams
-    question: Which K2 streams exist in my account?
-  - id: postV4AccountsByAccount_idK2Streams
-    intent: Create a K2 stream
-    question: How do I create a new K2 stream for my worker?
-  - id: deleteV4AccountsByAccount_idK2StreamsByStream_id
-    intent: Delete a K2 stream
-    question: How do I delete a K2 stream?
-  - id: getV4AccountsByAccount_idK2StreamsByStream_id
-    intent: Get a K2 stream
-    question: What are the details of one K2 stream?
-  - id: patchV4AccountsByAccount_idK2StreamsByStream_id
-    intent: Update a K2 stream
-    question: How do I change the retention period of a K2 stream?
-  - id: getV4AccountsByAccount_idK2StreamsByStream_idSubscriptions
-    intent: List subscriptions on a K2 stream
-    question: Which consumers subscribe to a K2 stream?
-  phrasing_ops: 6
-  slug: cloudflare-workers-k2-other-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
   description: The Workers KV Namespace API from Cloudflare — 8 operation(s) for workers kv namespace.
   name: Cloudflare Workers KV Namespace API
   phrasing_intents:
@@ -12346,37 +11834,6 @@ apis:
     question: How do I delete many keys from a Workers KV namespace at once?
   phrasing_ops: 14
   slug: cloudflare-workers-kv-namespace-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
-  description: The workers_pipelines_other API from Cloudflare — 9 operation(s) for workers_pipelines_other.
-  name: Cloudflare Workers Pipelines Other API
-  phrasing_intents:
-  - id: getV4AccountsByAccount_idPipelines_deprecated
-    intent: List deprecated pipelines
-    question: Can I still list pipelines with the older pipelines endpoint?
-  - id: postV4AccountsByAccount_idPipelines_deprecated
-    intent: Create a deprecated pipeline
-    question: Can I still create a pipeline with the older pipelines endpoint?
-  - id: getV4AccountsByAccount_idPipelinesV1Pipelines
-    intent: List Pipelines (v1)
-    question: Which Pipelines are in my account?
-  - id: postV4AccountsByAccount_idPipelinesV1Pipelines
-    intent: Create a Pipeline (v1)
-    question: How do I create a new Pipeline that runs SQL?
-  - id: deleteV4AccountsByAccount_idPipelinesV1PipelinesByPipeline_id
-    intent: Delete a Pipeline (v1)
-    question: How do I delete a Pipeline?
-  - id: getV4AccountsByAccount_idPipelinesV1PipelinesByPipeline_id
-    intent: Get a Pipeline (v1)
-    question: What SQL does a specific Pipeline run?
-  - id: getV4AccountsByAccount_idPipelinesV1Sinks
-    intent: List Sinks
-    question: Which Sinks are available in my account?
-  - id: postV4AccountsByAccount_idPipelinesV1Sinks
-    intent: Create a Sink
-    question: How do I create a Sink that writes to R2?
-  phrasing_ops: 19
-  slug: cloudflare-workers-pipelines-other-api
 - baseURL: https://api.cloudflare.com
   baseurl_source: declared
   description: The Workers Smart Placement API from Cloudflare — 1 operation(s) for workers smart placement.
@@ -12826,14 +12283,6 @@ apis:
   baseurl_source: declared
   description: The Zone Analytics (Deprecated) API from Cloudflare — 2 operation(s) for zone analytics (deprecated).
   name: Cloudflare Zone Analytics (Deprecated) API
-  phrasing_intents:
-  - id: zone-analytics-(-deprecated)-get-analytics-by-co-locations
-    intent: Break down analytics by datacenter (deprecated)
-    question: Can I see how much traffic my zone gets in each datacenter?
-  - id: zone-analytics-(-deprecated)-get-dashboard
-    intent: Get the analytics dashboard (deprecated)
-    question: Where can I see totals and timeseries for my zone across the network?
-  phrasing_ops: 2
   slug: cloudflare-zone-analytics-deprecated-api
 - baseURL: https://api.cloudflare.com
   baseurl_source: declared
@@ -13344,28 +12793,6 @@ apis:
     question: Is there a plural endpoint for updating several zone subscriptions at once?
   phrasing_ops: 7
   slug: cloudflare-zone-subscription-api
-- baseURL: https://api.cloudflare.com
-  baseurl_source: declared
-  description: The Organization Members API from Cloudflare — 3 operation(s) for organization members.
-  name: Cloudflare Organization Members API
-  phrasing_intents:
-  - id: Members_list
-    intent: List members of an organization
-    question: Who are the members of my Cloudflare organization?
-  - id: Members_create
-    intent: Add a member to an organization
-    question: How do I invite a new person to my organization?
-  - id: Members_delete
-    intent: Remove a member from an organization
-    question: How do I remove someone from my organization?
-  - id: Members_retrieve
-    intent: Get an organization membership
-    question: What role and status does a specific member have in my organization?
-  - id: Members_batchCreate
-    intent: Invite many members to an organization at once
-    question: Can I invite a whole team to my organization in one request?
-  phrasing_ops: 5
-  slug: cloudflare-organization-members-api
 - description: The AI Gateway proxy endpoint accepts requests in each provider's native API format and forwards them through Cloudflare's edge with analytics, caching, retries, rate limiting, fallback, and guardrail
   name: Cloudflare AI Gateway Proxy
   slug: cloudflare-ai-gateway-proxy
@@ -13426,10 +12853,341 @@ apis:
     question: What did the AI Gateway reply for a log entry?
   phrasing_ops: 6
   slug: cloudflare-ai-gateway-logs-api
-- description: Agent utility routes (Base mainnet analysis, weather, web fetch and more) paid per call in USDC on Base mainnet via x402. Built by Beggar Bot and hosted on Cloudflare Workers.
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The abuse-reports_other API from Cloudflare, for abuse-reports_other.
+  name: Cloudflare Abuse Reports Other API
+  slug: cloudflare-abuse-reports-other-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The Access identity provider diagnostics API from Cloudflare, for access identity provider diagnostics.
+  name: Cloudflare Access identity provider diagnostics API
+  slug: cloudflare-access-identity-provider-diagnostics-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The Access user population users API from Cloudflare, for access user population users.
+  name: Cloudflare Access user population users API
+  slug: cloudflare-access-user-population-users-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The actions API from Cloudflare, for actions.
+  name: Cloudflare Actions API
+  slug: cloudflare-actions-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The advanced-ddos-protection_other API from Cloudflare, for advanced-ddos-protection_other.
+  name: Cloudflare Advanced Ddos Protection Other API
+  slug: cloudflare-advanced-ddos-protection-other-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The AI Gateway Model Aliases API from Cloudflare, for ai gateway model aliases.
+  name: Cloudflare AI Gateway Model Aliases API
+  slug: cloudflare-ai-gateway-model-aliases-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The AI Gateway Policies API from Cloudflare, for ai gateway policies.
+  name: Cloudflare AI Gateway Policies API
+  slug: cloudflare-ai-gateway-policies-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The AI Gateway Policy Drafts API from Cloudflare, for ai gateway policy drafts.
+  name: Cloudflare AI Gateway Policy Drafts API
+  slug: cloudflare-ai-gateway-policy-drafts-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The AI Model Catalog API from Cloudflare, for ai model catalog.
+  name: Cloudflare AI Model Catalog API
+  slug: cloudflare-ai-model-catalog-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The API Versioning API from Cloudflare, for api versioning.
+  name: Cloudflare API Versioning API
+  slug: cloudflare-api-versioning-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The asset_schemas API from Cloudflare, for asset_schemas.
+  name: Cloudflare Asset Schemas API
+  slug: cloudflare-asset-schemas-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The Cloudflare Images Config API from Cloudflare, for cloudflare images config.
+  name: Cloudflare Cloudflare Images Config API
+  slug: cloudflare-cloudflare-images-config-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The cloudflare-k2_other API from Cloudflare, for cloudflare-k2_other.
+  name: Cloudflare Cloudflare K2 Other API
+  slug: cloudflare-cloudflare-k2-other-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The cloudflare-pipelines_other API from Cloudflare, for cloudflare-pipelines_other.
+  name: Cloudflare Cloudflare Pipelines Other API
+  slug: cloudflare-cloudflare-pipelines-other-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The Cloudflare Tunnel Hostname API from Cloudflare, for cloudflare tunnel hostname.
+  name: Cloudflare Cloudflare Tunnel Hostname API
+  slug: cloudflare-cloudflare-tunnel-hostname-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The CWS Basic Auth Credentials API from Cloudflare, for cws basic auth credentials.
+  name: Cloudflare CWS Basic Auth Credentials API
+  slug: cloudflare-cws-basic-auth-credentials-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The CWS Categories API from Cloudflare, for cws categories.
+  name: Cloudflare CWS Categories API
+  slug: cloudflare-cws-categories-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The CWS Deployments API from Cloudflare, for cws deployments.
+  name: Cloudflare CWS Deployments API
+  slug: cloudflare-cws-deployments-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The CWS Domain ACLs API from Cloudflare, for cws domain acls.
+  name: Cloudflare CWS Domain ACLs API
+  slug: cloudflare-cws-domain-acls-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The CWS Filter Schema API from Cloudflare, for cws filter schema.
+  name: Cloudflare CWS Filter Schema API
+  slug: cloudflare-cws-filter-schema-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The CWS Policies API from Cloudflare, for cws policies.
+  name: Cloudflare CWS Policies API
+  slug: cloudflare-cws-policies-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The CWS Policy Sets API from Cloudflare, for cws policy sets.
+  name: Cloudflare CWS Policy Sets API
+  slug: cloudflare-cws-policy-sets-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The CWS Rego Metadata API from Cloudflare, for cws rego metadata.
+  name: Cloudflare CWS Rego Metadata API
+  slug: cloudflare-cws-rego-metadata-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The CWS Rego Modules API from Cloudflare, for cws rego modules.
+  name: Cloudflare CWS Rego Modules API
+  slug: cloudflare-cws-rego-modules-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The CWS Tenant Structures API from Cloudflare, for cws tenant structures.
+  name: Cloudflare CWS Tenant Structures API
+  slug: cloudflare-cws-tenant-structures-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The CWS Workloads API from Cloudflare, for cws workloads.
+  name: Cloudflare CWS Workloads API
+  slug: cloudflare-cws-workloads-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The Decision Models API from Cloudflare, for decision models.
+  name: Cloudflare Decision Models API
+  slug: cloudflare-decision-models-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The DEX Notifications API from Cloudflare, for dex notifications.
+  name: Cloudflare DEX Notifications API
+  slug: cloudflare-dex-notifications-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The DLP Validators API from Cloudflare, for dlp validators.
+  name: Cloudflare DLP Validators API
+  slug: cloudflare-dlp-validators-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The Dns API from Cloudflare, for dns.
+  name: Cloudflare Dns API
+  slug: cloudflare-dns-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The OHTTP Gateway API from Cloudflare, for ohttp gateway.
+  name: Cloudflare OHTTP Gateway API
+  slug: cloudflare-ohttp-gateway-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The Organization Policies API from Cloudflare, for organization policies.
+  name: Cloudflare Organization Policies API
+  slug: cloudflare-organization-policies-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The Pages Deploy Hooks API from Cloudflare, for pages deploy hooks.
+  name: Cloudflare Pages Deploy Hooks API
+  slug: cloudflare-pages-deploy-hooks-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The Payload logging keys for a zone API from Cloudflare, for payload logging keys for a zone.
+  name: Cloudflare Payload logging keys for a zone API
+  slug: cloudflare-payload-logging-keys-for-a-zone-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The Payload logging keys for an account API from Cloudflare, for payload logging keys for an account.
+  name: Cloudflare Payload logging keys for an account API
+  slug: cloudflare-payload-logging-keys-for-an-account-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The Posture API from Cloudflare, for posture.
+  name: Cloudflare Posture API
+  slug: cloudflare-posture-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The ppu_billing API from Cloudflare, for ppu_billing.
+  name: Cloudflare Ppu Billing API
+  slug: cloudflare-ppu-billing-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The ppu_deals API from Cloudflare, for ppu_deals.
+  name: Cloudflare Ppu Deals API
+  slug: cloudflare-ppu-deals-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The ppu_enabled_publishers API from Cloudflare, for ppu_enabled_publishers.
+  name: Cloudflare Ppu Enabled Publishers API
+  slug: cloudflare-ppu-enabled-publishers-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The Radar CVEs API from Cloudflare, for radar cves.
+  name: Cloudflare Radar CVEs API
+  slug: cloudflare-radar-cves-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The Radar Zero Wire API from Cloudflare, for radar zero wire.
+  name: Cloudflare Radar Zero Wire API
+  slug: cloudflare-radar-zero-wire-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The Snapshots API from Cloudflare, for snapshots.
+  name: Cloudflare Snapshots API
+  slug: cloudflare-snapshots-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The Spend Policies API from Cloudflare, for spend policies.
+  name: Cloudflare Spend Policies API
+  slug: cloudflare-spend-policies-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The stream_other API from Cloudflare, for stream_other.
+  name: Cloudflare Stream Other API
+  slug: cloudflare-stream-other-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The teams-devices_other API from Cloudflare, for teams-devices_other.
+  name: Cloudflare Teams Devices Other API
+  slug: cloudflare-teams-devices-other-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The Threat Intelligence API from Cloudflare, for threat intelligence.
+  name: Cloudflare Threat Intelligence API
+  slug: cloudflare-threat-intelligence-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The Tokens API from Cloudflare, for tokens.
+  name: Cloudflare Tokens API
+  slug: cloudflare-tokens-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The Wallets API from Cloudflare, for wallets.
+  name: Cloudflare Wallets API
+  slug: cloudflare-wallets-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The Watermarks API from Cloudflare, for watermarks.
+  name: Cloudflare Watermarks API
+  slug: cloudflare-watermarks-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The Worker Profiling API from Cloudflare, for worker profiling.
+  name: Cloudflare Worker Profiling API
+  slug: cloudflare-worker-profiling-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The Workers AI Anthropic Compatible API from Cloudflare, for workers ai anthropic compatible.
+  name: Cloudflare Workers AI Anthropic Compatible API
+  slug: cloudflare-workers-ai-anthropic-compatible-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The Workers AI OpenAI Compatible API from Cloudflare, for workers ai openai compatible.
+  name: Cloudflare Workers AI OpenAI Compatible API
+  slug: cloudflare-workers-ai-openai-compatible-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The Zero Trust Account Region API from Cloudflare, for zero trust account region.
+  name: Cloudflare Zero Trust Account Region API
+  slug: cloudflare-zero-trust-account-region-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The Zero Trust Gateway profiles API from Cloudflare, for zero trust gateway profiles.
+  name: Cloudflare Zero Trust Gateway profiles API
+  slug: cloudflare-zero-trust-gateway-profiles-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: List and manage individual Durable Object instances within a namespace.
+  name: Cloudflare Objects API
+  phrasing_intents:
+  - id: listDurableObjects
+    intent: List Durable Objects in a namespace
+    question: Which Durable Objects exist inside one of my namespaces?
+  - id: listR2Objects
+    intent: List objects in an R2 bucket
+    question: What files are stored in my R2 bucket?
+  phrasing_ops: 2
+  slug: cloudflare-objects-api
+- baseURL: https://api.cloudflare.com/client/v4
+  baseurl_source: declared
+  description: The Organization Members API from Cloudflare, for organization members.
+  name: Cloudflare Organization Members API
+  phrasing_intents:
+  - id: Members_list
+    intent: List members of an organization
+    question: Who are the members of my Cloudflare organization?
+  - id: Members_create
+    intent: Add a member to an organization
+    question: How do I invite a new person to my organization?
+  - id: Members_delete
+    intent: Remove a member from an organization
+    question: How do I remove someone from my organization?
+  - id: Members_retrieve
+    intent: Get an organization membership
+    question: What role and status does a specific member have in my organization?
+  - id: Members_batchCreate
+    intent: Invite many members to an organization at once
+    question: Can I invite a whole team to my organization in one request?
+  phrasing_ops: 5
+  slug: cloudflare-organization-members-api
+- description: 'Free bioinformatics API and remote MCP server: tools for cloning, primers, CRISPR, qPCR, sequencing, alignment, variants, proteomics and cheminformatics. No key, no account. OpenAPI: https://cadett.ve'
+  listing_surface: platform-site
+  name: Cadet by Project Melad
+  provenance: marketplace-listing
+  publisher: Project Melad
+  slug: project-melad-cadet
+- description: '12 unofficial REST APIs on US deadline and compliance rules, each with an OpenAPI 3.1 file and a remote MCP server: Texas statutory deadlines, court calendar, sales tax nexus, state privacy law, paid '
+  listing_surface: platform-site
+  name: SimpleLedger APIs
+  provenance: marketplace-listing
+  publisher: SimpleLedger
+  slug: simpleledger
+- description: 'API that converts perpetual futures funding rates from Gate, dYdX, OKX and Hyperliquid, which settle at different intervals, into comparable hourly rates. Free preview endpoint, with API keys paid in '
+  listing_surface: platform-site
+  name: CarryNorm
+  provenance: marketplace-listing
+  publisher: CarryNorm
+  slug: carrynorm
+- description: 'Pay-per-call APIs for AI agents, settled with x402: Agent Live Oracle for live domain, IP, DeFi and sanctions data, Agent Attest Notary for timestamping and verification, x402 Agent Gate for security '
+  listing_surface: platform-site
+  name: Shipvet Labs
+  provenance: marketplace-listing
+  publisher: Shipvet Labs
+  slug: shipvet-labs-shipvet-hub
+- description: Pay-per-call crypto and web data API for AI agents, paid per request over x402 in USDC on Base with no signup or API key. Covers token prices, wallet balances, gas fees, NFT metadata, crypto news, wea
+  listing_surface: platform-site
   name: Beggar Bot Agent Utilities
   provenance: marketplace-listing
-  slug: beggar-bot-agent-utilities
+  publisher: Beggar Bot
+  slug: beggar-bot-beggar-bot-demand
 arazzos:
 - description: Create a zone IP access rule, list the rules, then remove it.
   name: Cloudflare Block IP Access Rule
@@ -13500,7 +13258,7 @@ arazzos:
 - description: Find a DNS record by name and update it if present, otherwise create it.
   name: Cloudflare Upsert DNS Record
   slug: cloudflare-upsert-dns-record-workflow
-artifact_total: 1177
+artifact_total: 1327
 asyncapis:
 - description: Cloudflare Notifications sends webhook events to configured endpoints when various alerts fire across your account. Webhooks deliver JSON payloads for events including DDoS attacks, SSL certificate ex
   name: Cloudflare Notifications Webhooks
@@ -13801,6 +13559,45 @@ collections:
   name: Cloudflare / Accounts Zones API
   slug: open-cloudflare-zones-api
 common:
+- group: build
+  href: https://artifacts.apis.io/cloudflare/cli/cloudflare-cli.yml
+  title: ''
+  type: CLI
+  url: cli/cloudflare-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/cloudflare/changelog/cloudflare-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/cloudflare-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/cloudflare/scopes/cloudflare-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/cloudflare-scopes.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://developers.cloudflare.com/fundamentals/api/reference/deprecations/
+- group: design
+  href: https://artifacts.apis.io/cloudflare/lifecycle/cloudflare-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/cloudflare-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/cloudflare/overlays/cloudflare-access-application-scoped-policies-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/cloudflare-access-application-scoped-policies-api-phrasing-overlay.yaml
+- group: build
+  href: https://artifacts.apis.io/cloudflare/mcp/cloudflare-tool-crosswalk.yml
+  title: ''
+  type: X-ToolCrosswalk
+  url: mcp/cloudflare-tool-crosswalk.yml
+- group: build
+  href: https://artifacts.apis.io/cloudflare/integrations/cloudflare-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/cloudflare-integration-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/cloudflare/finops/cloudflare-finops.yml
   title: ''
@@ -13969,12 +13766,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/cloudflare/hosts/cloudflare-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/cloudflare-hosts.yml
 - group: other
   href: https://artifacts.apis.io/cloudflare/vendors/cloudflare-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/cloudflare-vendors.yml
 - group: build
   href: https://artifacts.apis.io/cloudflare/packages/cloudflare-packages.yml
@@ -13996,7 +13793,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/cloudflare/vendor-facets/cloudflare-vendor-facets.yml
   title: ''
-  type: VendorFacets
+  type: X-VendorFacets
   url: vendor-facets/cloudflare-vendor-facets.yml
 - group: commercial
   href: https://artifacts.apis.io/cloudflare/plans/cloudflare-plans-pricing.yml
@@ -14018,7 +13815,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/cloudflare/capabilities/cloudflare-capability-edges.yml
   title: Cloudflare Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/cloudflare-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/cloudflare/a2a/cloudflare-a2a.yml
@@ -14230,7 +14027,7 @@ common:
   url: https://dash.cloudflare.com/sign-up
 - group: start
   title: ''
-  type: Signup
+  type: Login
   url: https://dash.cloudflare.com/login
 - group: commercial
   title: ''
@@ -14284,6 +14081,10 @@ common:
   title: ''
   type: GitHubRepository
   url: https://github.com/cloudflare/api-schemas
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://www.cloudflare.com/trust-hub/
 - group: commercial
   title: ''
   type: PrivacyPolicy
@@ -14541,8 +14342,8 @@ common:
   title: Agent Skills Index
   type: AgentSkills
   url: https://www.cloudflare.com/.well-known/agent-skills/index.json
-created: 2024/04/14
-description: Cloudflare is a global network designed to make everything you connect to the Internet secure, private, fast, and reliable.
+created: '2024-04-14'
+description: Cloudflare is a connectivity cloud company whose global network makes everything connected to the Internet secure, private, fast, and reliable. It offers CDN, DNS, DDoS protection, WAF, and Zero Trust (Cloudflare One) security services alongside a developer platform for building on its edge, including Workers serverless compute, KV, R2 object storage, D1, Durable Objects, Workers AI, and AI Gateway, all managed through the Cloudflare REST API at api.cloudflare.com, a GraphQL Analytics API, SDKs, Terraform, the Wrangler CLI, and remote MCP servers for AI agents.
 examples:
 - key_count: 11
   name: Cloudflare Ai Gateway Gateway Example
@@ -14819,6 +14620,210 @@ json_schemas:
 - name: aaa_filters
   property_count: 40
   slug: cloudflare-aaa-filters
+- name: access_app_policy_write_request
+  property_count: 0
+  slug: cloudflare-access-app-policy-write-request
+- name: access_app_request
+  property_count: 0
+  slug: cloudflare-access-app-request
+- name: access_app_response
+  property_count: 0
+  slug: cloudflare-access-app-response
+- name: access_associated_hostnames
+  property_count: 0
+  slug: cloudflare-access-associated-hostnames
+- name: access_certificate_set_list_response
+  property_count: 5
+  slug: cloudflare-access-certificate-set-list-response
+- name: access_certificate_set_response
+  property_count: 4
+  slug: cloudflare-access-certificate-set-response
+- name: access_client_secret_version
+  property_count: 0
+  slug: cloudflare-access-client-secret-version
+- name: access_create_response
+  property_count: 4
+  slug: cloudflare-access-create-response
+- name: access_custom_page
+  property_count: 8
+  slug: cloudflare-access-custom-page
+- name: access_custom_page_validate
+  property_count: 3
+  slug: cloudflare-access-custom-page-validate
+- name: access_duration
+  property_count: 0
+  slug: cloudflare-access-duration
+- name: access_enabled
+  property_count: 0
+  slug: cloudflare-access-enabled
+- name: access_exclude
+  property_count: 0
+  slug: cloudflare-access-exclude
+- name: access_id_response-2
+  property_count: 4
+  slug: cloudflare-access-id-response-2
+- name: access_id_response-3
+  property_count: 4
+  slug: cloudflare-access-id-response-3
+- name: access_id_response-4
+  property_count: 4
+  slug: cloudflare-access-id-response-4
+- name: access_id_response
+  property_count: 4
+  slug: cloudflare-access-id-response
+- name: access_identity-providers
+  property_count: 0
+  slug: cloudflare-access-identity-providers
+- name: access_idp_federation_grant_create_request
+  property_count: 1
+  slug: cloudflare-access-idp-federation-grant-create-request
+- name: access_idp_federation_grant_id_response
+  property_count: 4
+  slug: cloudflare-access-idp-federation-grant-id-response
+- name: access_idp_federation_grant_list_response
+  property_count: 5
+  slug: cloudflare-access-idp-federation-grant-list-response
+- name: access_idp_federation_grant_response
+  property_count: 4
+  slug: cloudflare-access-idp-federation-grant-response
+- name: access_include
+  property_count: 0
+  slug: cloudflare-access-include
+- name: access_key_rotation_interval_days
+  property_count: 0
+  slug: cloudflare-access-key-rotation-interval-days
+- name: access_name-13
+  property_count: 0
+  slug: cloudflare-access-name-13
+- name: access_name_response
+  property_count: 4
+  slug: cloudflare-access-name-response
+- name: access_policy_check_response
+  property_count: 4
+  slug: cloudflare-access-policy-check-response
+- name: access_policy_init_req
+  property_count: 1
+  slug: cloudflare-access-policy-init-req
+- name: access_policy_init_resp
+  property_count: 4
+  slug: cloudflare-access-policy-init-resp
+- name: access_policy_req
+  property_count: 13
+  slug: cloudflare-access-policy-req
+- name: access_policy_update_resp
+  property_count: 4
+  slug: cloudflare-access-policy-update-resp
+- name: access_policy_users_resp
+  property_count: 4
+  slug: cloudflare-access-policy-users-resp
+- name: access_previous_client_secret_expires_at
+  property_count: 0
+  slug: cloudflare-access-previous-client-secret-expires-at
+- name: access_require
+  property_count: 0
+  slug: cloudflare-access-require
+- name: access_response_collection-10
+  property_count: 5
+  slug: cloudflare-access-response-collection-10
+- name: access_response_collection-11
+  property_count: 5
+  slug: cloudflare-access-response-collection-11
+- name: access_response_collection-12
+  property_count: 4
+  slug: cloudflare-access-response-collection-12
+- name: access_response_collection-13
+  property_count: 5
+  slug: cloudflare-access-response-collection-13
+- name: access_response_collection-15
+  property_count: 5
+  slug: cloudflare-access-response-collection-15
+- name: access_response_collection-16
+  property_count: 5
+  slug: cloudflare-access-response-collection-16
+- name: access_response_collection-17
+  property_count: 5
+  slug: cloudflare-access-response-collection-17
+- name: access_response_collection-2
+  property_count: 5
+  slug: cloudflare-access-response-collection-2
+- name: access_response_collection-3
+  property_count: 5
+  slug: cloudflare-access-response-collection-3
+- name: access_response_collection-4
+  property_count: 5
+  slug: cloudflare-access-response-collection-4
+- name: access_response_collection-5
+  property_count: 5
+  slug: cloudflare-access-response-collection-5
+- name: access_response_collection-6
+  property_count: 5
+  slug: cloudflare-access-response-collection-6
+- name: access_response_collection-8
+  property_count: 5
+  slug: cloudflare-access-response-collection-8
+- name: access_response_collection-9
+  property_count: 5
+  slug: cloudflare-access-response-collection-9
+- name: access_response_collection_hostnames
+  property_count: 5
+  slug: cloudflare-access-response-collection-hostnames
+- name: access_response_collection
+  property_count: 5
+  slug: cloudflare-access-response-collection
+- name: access_response_single
+  property_count: 4
+  slug: cloudflare-access-response-single
+- name: access_scim_groups_response
+  property_count: 5
+  slug: cloudflare-access-scim-groups-response
+- name: access_scim_update_logs_response
+  property_count: 5
+  slug: cloudflare-access-scim-update-logs-response
+- name: access_scim_users_response
+  property_count: 5
+  slug: cloudflare-access-scim-users-response
+- name: Hostname Settings
+  property_count: 3
+  slug: cloudflare-access-settings
+- name: access_single_response-10
+  property_count: 4
+  slug: cloudflare-access-single-response-10
+- name: access_single_response-11
+  property_count: 4
+  slug: cloudflare-access-single-response-11
+- name: access_single_response-13
+  property_count: 4
+  slug: cloudflare-access-single-response-13
+- name: access_single_response-14
+  property_count: 4
+  slug: cloudflare-access-single-response-14
+- name: access_single_response-15
+  property_count: 4
+  slug: cloudflare-access-single-response-15
+- name: access_single_response-3
+  property_count: 4
+  slug: cloudflare-access-single-response-3
+- name: access_single_response-4
+  property_count: 4
+  slug: cloudflare-access-single-response-4
+- name: access_single_response-5
+  property_count: 4
+  slug: cloudflare-access-single-response-5
+- name: access_single_response-6
+  property_count: 4
+  slug: cloudflare-access-single-response-6
+- name: access_single_response-7
+  property_count: 4
+  slug: cloudflare-access-single-response-7
+- name: access_single_response_update
+  property_count: 4
+  slug: cloudflare-access-single-response-update
+- name: access_tag_without_app_count
+  property_count: 3
+  slug: cloudflare-access-tag-without-app-count
+- name: access_user_population_request
+  property_count: 1
+  slug: cloudflare-access-user-population-request
 - name: Cloudflare Account
   property_count: 5
   slug: cloudflare-account
@@ -14849,15 +14854,45 @@ json_schemas:
 - name: AiRunResponse
   property_count: 4
   slug: cloudflare-ai-run-response
+- name: argo-config_api_response_single
+  property_count: 4
+  slug: cloudflare-argo-config-api-response-single
+- name: argo-config_count_zones_response
+  property_count: 4
+  slug: cloudflare-argo-config-count-zones-response
+- name: argo-config_patch
+  property_count: 1
+  slug: cloudflare-argo-config-patch
+- name: bill-subs-api_account_credits_response
+  property_count: 4
+  slug: cloudflare-bill-subs-api-account-credits-response
+- name: bill-subs-api_address_validation_request
+  property_count: 6
+  slug: cloudflare-bill-subs-api-address-validation-request
+- name: bill-subs-api_address_validation_response_single
+  property_count: 4
+  slug: cloudflare-bill-subs-api-address-validation-response-single
+- name: bill-subs-api_payment_intent_response_single
+  property_count: 4
+  slug: cloudflare-bill-subs-api-payment-intent-response-single
 - name: bill-subs-api_subscription-v2
   property_count: 11
   slug: cloudflare-bill-subs-api-subscription-v2
+- name: bill-subs-api_unpaid_invoices_response_single
+  property_count: 4
+  slug: cloudflare-bill-subs-api-unpaid-invoices-response-single
 - name: BucketListResponse
   property_count: 2
   slug: cloudflare-bucket-list-response
 - name: BucketResponse
   property_count: 4
   slug: cloudflare-bucket-response
+- name: builds_APIResponse
+  property_count: 5
+  slug: cloudflare-builds-apiresponse
+- name: builds_GetAccountLimitResponse
+  property_count: 2
+  slug: cloudflare-builds-get-account-limit-response
 - name: BulkOperationResponse
   property_count: 2
   slug: cloudflare-bulk-operation-response
@@ -14933,6 +14968,9 @@ json_schemas:
 - name: RecordType
   property_count: 0
   slug: cloudflare-dns-record-type
+- name: dnssec_dnssec_zsk_response_collection
+  property_count: 4
+  slug: cloudflare-dnssec-dnssec-zsk-response-collection
 - name: DurableObjectNamespace
   property_count: 4
   slug: cloudflare-durable-objects-durable-object-namespace
@@ -15092,6 +15130,21 @@ json_schemas:
 - name: Project
   property_count: 7
   slug: cloudflare-pages-project
+- name: posture-api_CreateWebhookJobsRequest
+  property_count: 2
+  slug: cloudflare-posture-api-create-webhook-jobs-request
+- name: posture-api_CreateWebhookRequest
+  property_count: 6
+  slug: cloudflare-posture-api-create-webhook-request
+- name: posture-api_EvaluateNewWebhookRequest
+  property_count: 4
+  slug: cloudflare-posture-api-evaluate-new-webhook-request
+- name: posture-api_UpdateWebhookRequest
+  property_count: 6
+  slug: cloudflare-posture-api-update-webhook-request
+- name: posture-api_Webhook
+  property_count: 9
+  slug: cloudflare-posture-api-webhook
 - name: QueryResponse
   property_count: 2
   slug: cloudflare-query-response
@@ -15125,15 +15178,54 @@ json_schemas:
 - name: Bucket
   property_count: 4
   slug: cloudflare-r2-bucket
+- name: realtimekit_WebhookRequest
+  property_count: 4
+  slug: cloudflare-realtimekit-webhook-request
 - name: RouteInput
   property_count: 2
   slug: cloudflare-route-input
 - name: RouteListResponse
   property_count: 2
   slug: cloudflare-route-list-response
+- name: rum_create-rule-request
+  property_count: 4
+  slug: cloudflare-rum-create-rule-request
+- name: rum_modify-rules-request
+  property_count: 2
+  slug: cloudflare-rum-modify-rules-request
+- name: rum_rules-response-collection
+  property_count: 4
+  slug: cloudflare-rum-rules-response-collection
+- name: rum_site-tag-list-response
+  property_count: 4
+  slug: cloudflare-rum-site-tag-list-response
+- name: rum_update-site-request
+  property_count: 5
+  slug: cloudflare-rum-update-site-request
+- name: rum_zone-tag-list-response
+  property_count: 4
+  slug: cloudflare-rum-zone-tag-list-response
 - name: ScriptListResponse
   property_count: 2
   slug: cloudflare-script-list-response
+- name: secrets-store_createSecretObject
+  property_count: 4
+  slug: cloudflare-secrets-store-create-secret-object
+- name: secrets-store_delete_response
+  property_count: 4
+  slug: cloudflare-secrets-store-delete-response
+- name: secrets-store_deleteSecretsRequest
+  property_count: 1
+  slug: cloudflare-secrets-store-delete-secrets-request
+- name: secrets-store_duplicateSecretObject
+  property_count: 3
+  slug: cloudflare-secrets-store-duplicate-secret-object
+- name: secrets-store_secrets_response_collection
+  property_count: 5
+  slug: cloudflare-secrets-store-secrets-response-collection
+- name: secrets-store_stores_response_collection
+  property_count: 5
+  slug: cloudflare-secrets-store-stores-response-collection
 - name: stream_signed_token_request
   property_count: 6
   slug: cloudflare-stream-signed-token-request
@@ -15209,6 +15301,24 @@ json_schemas:
 - name: VideoResponse
   property_count: 4
   slug: cloudflare-video-response
+- name: waitingroom_create_rule
+  property_count: 4
+  slug: cloudflare-waitingroom-create-rule
+- name: waitingroom_patch_rule
+  property_count: 5
+  slug: cloudflare-waitingroom-patch-rule
+- name: waitingroom_query_event
+  property_count: 15
+  slug: cloudflare-waitingroom-query-event
+- name: waitingroom_query_waitingroom
+  property_count: 21
+  slug: cloudflare-waitingroom-query-waitingroom
+- name: waitingroom_status_response
+  property_count: 4
+  slug: cloudflare-waitingroom-status-response
+- name: waitingroom_zone_settings_response
+  property_count: 4
+  slug: cloudflare-waitingroom-zone-settings-response
 - name: WidgetInput
   property_count: 4
   slug: cloudflare-widget-input
@@ -15257,6 +15367,18 @@ json_schemas:
 - name: EmbeddingResponse
   property_count: 4
   slug: cloudflare-workers-ai-embedding-response
+- name: workers_api-response-common
+  property_count: 3
+  slug: cloudflare-workers-api-response-common
+- name: workers_create-assets-upload-session-response
+  property_count: 4
+  slug: cloudflare-workers-create-assets-upload-session-response
+- name: workers_Domain
+  property_count: 7
+  slug: cloudflare-workers-domain
+- name: workers_namespace-script-and-version-settings-item
+  property_count: 14
+  slug: cloudflare-workers-namespace-script-and-version-settings-item
 - name: RouteInput
   property_count: 2
   slug: cloudflare-workers-route-input
@@ -15266,6 +15388,21 @@ json_schemas:
 - name: ScriptListResponse
   property_count: 2
   slug: cloudflare-workers-script-list-response
+- name: workers_script-response-single
+  property_count: 4
+  slug: cloudflare-workers-script-response-single
+- name: workers_secret-patch-request
+  property_count: 2
+  slug: cloudflare-workers-secret-patch-request
+- name: workers_secret
+  property_count: 0
+  slug: cloudflare-workers-secret
+- name: workers_trusted_workers
+  property_count: 0
+  slug: cloudflare-workers-trusted-workers
+- name: workers_Version
+  property_count: 25
+  slug: cloudflare-workers-version
 - name: WorkerInput
   property_count: 2
   slug: cloudflare-workers-worker-input
@@ -15275,6 +15412,24 @@ json_schemas:
 - name: WorkerResponse
   property_count: 4
   slug: cloudflare-workers-worker-response
+- name: zaraz_api-response-common
+  property_count: 3
+  slug: cloudflare-zaraz-api-response-common
+- name: zaraz_zaraz-config-body
+  property_count: 10
+  slug: cloudflare-zaraz-zaraz-config-body
+- name: zaraz_zaraz-config-history-response
+  property_count: 4
+  slug: cloudflare-zaraz-zaraz-config-history-response
+- name: zaraz_zaraz-config-response
+  property_count: 4
+  slug: cloudflare-zaraz-zaraz-config-response
+- name: zaraz_zaraz-config-return
+  property_count: 10
+  slug: cloudflare-zaraz-zaraz-config-return
+- name: zaraz_zaraz-history-response
+  property_count: 4
+  slug: cloudflare-zaraz-zaraz-history-response
 - name: zero-trust-gateway_rule-settings
   property_count: 20
   slug: cloudflare-zero-trust-gateway-rule-settings
@@ -15614,17 +15769,20 @@ mcp_servers:
 - description: ''
   name: DEM MCP
   slug: dem-mcp
-modified: '2026-05-22'
+- description: Remote MCP server at mcp.cloudflare.com over streamable HTTP requiring OAuth; 4 tools listed.
+  name: Cloudflare MCP servers
+  slug: cloudflare-api-mcp-server
+modified: '2026-12-24'
 name: Cloudflare
 nav: Providers
 network: true
-overview: 'Cloudflare publishes 25 API contracts, indexed on the [APIs.io](https://apis.io/) network as 649 APIs, including Workers AI Clef Decision Models API, Waiting Room API, Workflows API, and 646 more. Tagged areas include AI Gateway, API Gateway, Artificial Intelligence, CDN, and Cloud.
+overview: 'Cloudflare publishes 25 API contracts, indexed on the [APIs.io](https://apis.io/) network as 679 APIs, including Waiting Room API, Workflows API, Agents API, and 676 more. Tagged areas include AI Gateway, API Gateway, Artificial Intelligence, CDN, and Cloud.
 
 
   The Cloudflare catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 17 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Cloudflare''s developer surface includes signup flow, API reference, authentication, developer portal, getting-started guide, engineering blog, pricing, and 158 more developer resources.'
+  Cloudflare''s developer surface includes CLI, changelog, signup flow, API reference, authentication, developer portal, getting-started guide, and 167 more developer resources.'
 plans:
 - name: Cloudflare Plans Pricing
   plan_count: 6
@@ -15659,16 +15817,16 @@ rules:
     warn: 4
   slug: cloudflare-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 55
+  effective_rule_count: 109
   extends:
   - spectral:oas
   name: Cloudflare API Rules
-  rule_count: 14
+  rule_count: 68
   severity_counts:
-    error: 8
+    error: 38
     hint: 0
-    info: 1
-    warn: 5
+    info: 4
+    warn: 26
   slug: cloudflare-rules
 - authorship: generated
   effective_rule_count: 56
@@ -15682,16 +15840,21 @@ rules:
     info: 0
     warn: 7
   slug: cloudflare-spectral-rules
+scopes:
+- name: Cloudflare Scopes
+  scope_count: 517
+  slug: cloudflare-scopes
+  summary_line: 517 scopes
 score:
   band: exemplar
-  composite: 83.5
+  composite: 89.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.52
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 31.9
+      score: 44.8
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -15699,38 +15862,38 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 75.62
+    base: 80.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 83.55
+    uncapped: 89.87
   coverage:
-    artifact_dirs: 57
-    catalog_earned: 79.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 36.0
+    artifact_dirs: 62
+    catalog_earned: 93.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 6.4
   facets:
-    access_clarity: 83.0
+    access_clarity: 89.4
     contract_governance: 45.5
-    contract_quality: 82.2
+    contract_quality: 76.4
     developer_ergonomics: 91.3
-    discoverability: 73.3
-    operational_transparency: 57.1
+    discoverability: 81.7
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 83.0
+  previous_composite: 83.5
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
-      derived: 1
-      marker_coverage: 97.6
-      total: 620
+      derived: 2
+      marker_coverage: 1.4
+      total: 648
     mcp: first-party
     skills: derived
   regulatory:
@@ -15738,10 +15901,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 44.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 61.1

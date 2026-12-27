@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -293,14 +295,14 @@ rules:
   slug: ecoflow-rules
 score:
   band: thin
-  composite: 35.6
+  composite: 35.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.6
       facet: regulatory
       mean: 13.2
-      score: 16.7
+      score: 17.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -310,7 +312,7 @@ score:
       weight: 0.1
     base: 35.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.64
+    uncapped: 35.72
   coverage:
     artifact_dirs: 32
     catalog_earned: 56.8
@@ -326,7 +328,7 @@ score:
     developer_ergonomics: 20.2
     discoverability: 73.2
     operational_transparency: 7.1
-  previous_composite: 35.5
+  previous_composite: 35.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -342,9 +344,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 16.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 17.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -363,14 +365,19 @@ skill_count: 5
 skills:
 - name: turn-an-ecoflow-device-ac-output-on-or-off
   slug: ecoflow-control-ac-output
+  url: https://artifacts.apis.io/ecoflow/skills/ecoflow-control-ac-output.md
 - name: list-devices
   slug: ecoflow-list-devices
+  url: https://artifacts.apis.io/ecoflow/skills/ecoflow-list-devices.md
 - name: list-devices
   slug: ecoflow-list_devices
+  url: https://artifacts.apis.io/ecoflow/skills/ecoflow-list_devices.md
 - name: read-ecoflow-device-status
   slug: ecoflow-read-device-status
+  url: https://artifacts.apis.io/ecoflow/skills/ecoflow-read-device-status.md
 - name: stream-ecoflow-device-telemetry-over-mqtt
   slug: ecoflow-stream-telemetry-mqtt
+  url: https://artifacts.apis.io/ecoflow/skills/ecoflow-stream-telemetry-mqtt.md
 slug: ecoflow
 tags:
 - Company

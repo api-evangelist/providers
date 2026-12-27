@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -438,7 +440,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
@@ -446,7 +448,7 @@ score:
     developer_ergonomics: 76.2
     discoverability: 71.7
     operational_transparency: 73.8
-  previous_composite: 64.1
+  previous_composite: 63.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -463,8 +465,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -484,12 +486,16 @@ skill_count: 4
 skills:
 - name: World News API — extract articles and links from any news website
   slug: worldnewsapi-article-extraction
+  url: https://artifacts.apis.io/worldnewsapi/skills/worldnewsapi-article-extraction.md
 - name: World News API — build a daily country news briefing
   slug: worldnewsapi-country-briefing
+  url: https://artifacts.apis.io/worldnewsapi/skills/worldnewsapi-country-briefing.md
 - name: World News API — monitor an organization or person across the news
   slug: worldnewsapi-entity-media-monitoring
+  url: https://artifacts.apis.io/worldnewsapi/skills/worldnewsapi-entity-media-monitoring.md
 - name: World News API — local news search around a place
   slug: worldnewsapi-local-news-search
+  url: https://artifacts.apis.io/worldnewsapi/skills/worldnewsapi-local-news-search.md
 slug: worldnewsapi
 tags:
 - News

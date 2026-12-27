@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,10 +48,34 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
-artifact_total: 17
+artifact_total: 18
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://fanatics.responsibledisclosure.com/
+- group: auth
+  href: https://artifacts.apis.io/mitchell-and-ness/well-known/mitchell-and-ness-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/mitchell-and-ness-security.txt
+- group: agent
+  href: https://artifacts.apis.io/mitchell-and-ness/well-known/mitchell-and-ness-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/mitchell-and-ness-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/mitchell-and-ness/hosts/mitchell-and-ness-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/mitchell-and-ness-hosts.yml
+- group: auth
+  href: https://artifacts.apis.io/mitchell-and-ness/security/mitchell-and-ness-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/mitchell-and-ness-vulnerability-disclosure.yml
 - group: auth
   href: https://artifacts.apis.io/mitchell-and-ness/security/mitchell-and-ness-domain-security.yml
   title: ''
@@ -67,10 +93,6 @@ common:
   title: ''
   type: Wikipedia
   url: https://en.wikipedia.org/wiki/Mitchell_%26_Ness
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/mitchell-ness-nostalgia-co-
 - group: company
   title: ''
   type: Instagram
@@ -124,47 +146,48 @@ network: true
 overview: 'Mitchell & Ness is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Sports Apparel, Throwback Jerseys, Headwear, Licensed Merchandise, and Retail.
 
 
-  Mitchell & Ness'' developer surface includes authentication and 5 more developer resources.'
+  Mitchell & Ness'' developer surface includes authentication and 9 more developer resources.'
 random_paper: 8
 score:
-  band: minimal
-  composite: 7.9
+  band: emerging
+  composite: 11.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.57
+      contribution: 1.09
       facet: regulatory
       mean: 15.1
-      score: 11.3
+      score: 22.4
       weight: 0.15
-    base: 8.42
+    base: 10.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.85
+    uncapped: 11.82
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 3.9
   facets:
     access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.6
-    discoverability: 48.2
-    operational_transparency: 0.0
-  previous_composite: 7.8
-  provenance: null
+    discoverability: 58.9
+    operational_transparency: 9.5
+  previous_composite: 7.9
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 22.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -176,6 +199,10 @@ security:
   name: Mitchell & Ness Domain Security
   slug: mitchell-and-ness-domain-security
   summary_line: TLSv1.3 · DMARC
+- kind: vulnerability-disclosure
+  name: Mitchell & Ness Vulnerability Disclosure
+  slug: mitchell-and-ness-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: mitchell-and-ness
 tags:
 - Sports Apparel

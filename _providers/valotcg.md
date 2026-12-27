@@ -46,16 +46,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.9
-  scored_at: '2026-12-20'
+  score: 52.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -467,8 +469,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -486,8 +488,10 @@ skill_count: 2
 skills:
 - name: valotcg-analyze-card-price
   slug: valotcg-analyze-card-price
+  url: https://artifacts.apis.io/valotcg/skills/valotcg-analyze-card-price.md
 - name: valotcg-get-card-price-history
   slug: valotcg-get-card-price-history
+  url: https://artifacts.apis.io/valotcg/skills/valotcg-get-card-price-history.md
 slug: valotcg
 tags:
 - Trading Card Games

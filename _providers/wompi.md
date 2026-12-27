@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -69,31 +71,76 @@ apis:
   baseurl_source: declared
   description: Merchant info and presigned acceptance tokens.
   name: Wompi Merchants API
+  phrasing_intents:
+  - id: getMerchant
+    intent: Get a merchant's configuration and acceptance tokens
+    question: Which payment methods does my merchant accept?
+  phrasing_ops: 1
   slug: wompi-merchants-api
 - baseURL: https://production.wompi.co/v1
   baseurl_source: declared
   description: Hosted, shareable payment links.
   name: Wompi Payment Links API
+  phrasing_intents:
+  - id: createPaymentLink
+    intent: Create a shareable payment link
+    question: How do I create a checkout link that customers can pay by card, Nequi or PSE?
+  - id: getPaymentLink
+    intent: Get a payment link
+    question: What is the status of a payment link I created?
+  phrasing_ops: 2
   slug: wompi-payment-links-api
 - baseURL: https://production.wompi.co/v1
   baseurl_source: declared
   description: Reusable payment sources for recurring charges.
   name: Wompi Payment Sources API
+  phrasing_intents:
+  - id: createPaymentSource
+    intent: Save a card or Nequi token as a payment source
+    question: How do I save a customer's card so I can charge it later?
+  phrasing_ops: 1
   slug: wompi-payment-sources-api
 - baseURL: https://production.wompi.co/v1
   baseurl_source: declared
   description: PSE financial institution catalog.
   name: Wompi PSE API
+  phrasing_intents:
+  - id: listPseFinancialInstitutions
+    intent: List banks for PSE online bank debit
+    question: Which Colombian banks can a customer pay through PSE online bank debit?
+  phrasing_ops: 1
   slug: wompi-pse-api
 - baseURL: https://production.wompi.co/v1
   baseurl_source: declared
   description: Tokenize cards and Nequi accounts.
   name: Wompi Tokenization API
+  phrasing_intents:
+  - id: tokenizeCard
+    intent: Tokenize a credit or debit card
+    question: How do I turn a card number into a single-use token?
+  - id: tokenizeNequi
+    intent: Start Nequi enrollment for a phone number
+    question: How do I enroll a Colombian user in Nequi so I can charge them later?
+  - id: getNequiToken
+    intent: Check a Nequi token's approval status
+    question: Has the user approved the Nequi subscription behind a Nequi token?
+  phrasing_ops: 3
   slug: wompi-tokenization-api
 - baseURL: https://production.wompi.co/v1
   baseurl_source: declared
   description: Create and track payment transactions.
   name: Wompi Transactions API
+  phrasing_intents:
+  - id: createTransaction
+    intent: Create a payment transaction
+    question: How do I take a card payment through Wompi?
+  - id: getTransaction
+    intent: Get a transaction's status
+    question: Has a customer's payment been approved yet?
+  - id: voidTransaction
+    intent: Void an approved card transaction
+    question: Can I cancel a card payment that was already approved?
+  phrasing_ops: 3
   slug: wompi-transactions-api
 artifact_total: 32
 asyncapis:
@@ -376,7 +423,7 @@ score:
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 29.8
     contract_governance: 18.2
@@ -391,7 +438,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 45.1
+  previous_composite: 45.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -408,8 +455,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 35.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -436,10 +483,13 @@ skill_count: 3
 skills:
 - name: Charge a card end-to-end
   slug: wompi-card-charge
+  url: https://artifacts.apis.io/wompi/skills/wompi-card-charge.md
 - name: Create and track a payment link
   slug: wompi-payment-link
+  url: https://artifacts.apis.io/wompi/skills/wompi-payment-link.md
 - name: Store a payment source and charge it
   slug: wompi-recurring-charge
+  url: https://artifacts.apis.io/wompi/skills/wompi-recurring-charge.md
 slug: wompi
 tags:
 - Payments

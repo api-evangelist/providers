@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 47.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 99
   human_in_the_loop: 2
@@ -1462,7 +1464,7 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
@@ -1470,7 +1472,7 @@ score:
     developer_ergonomics: 71.5
     discoverability: 80.0
     operational_transparency: 47.6
-  previous_composite: 67.4
+  previous_composite: 67.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1491,8 +1493,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 47.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1515,16 +1517,22 @@ skill_count: 6
 skills:
 - name: Configure an AAE mandate and enforce an action against it
   slug: moltrust-ch-configure-a-mandate-and-enforce-an-action
+  url: https://artifacts.apis.io/moltrust-ch/skills/moltrust-ch-configure-a-mandate-and-enforce-an-action.md
 - name: 'EU AI Act: classify a system, issue an Annex V declaration, record an incident'
   slug: moltrust-ch-eu-ai-act-classify-declare-and-report
+  url: https://artifacts.apis.io/moltrust-ch/skills/moltrust-ch-eu-ai-act-classify-declare-and-report.md
 - name: Issue and verify a W3C Verifiable Credential
   slug: moltrust-ch-issue-and-verify-a-verifiable-credential
+  url: https://artifacts.apis.io/moltrust-ch/skills/moltrust-ch-issue-and-verify-a-verifiable-credential.md
 - name: Pay-per-call wallet trust check with x402
   slug: moltrust-ch-pay-per-call-wallet-trust-check-with-x402
+  url: https://artifacts.apis.io/moltrust-ch/skills/moltrust-ch-pay-per-call-wallet-trust-check-with-x402.md
 - name: Poll CAEP trust-change events and verify signed scores
   slug: moltrust-ch-poll-caep-events-and-verify-signed-scores
+  url: https://artifacts.apis.io/moltrust-ch/skills/moltrust-ch-poll-caep-events-and-verify-signed-scores.md
 - name: Register an agent and read its trust score
   slug: moltrust-ch-register-an-agent-and-read-its-trust-score
+  url: https://artifacts.apis.io/moltrust-ch/skills/moltrust-ch-register-an-agent-and-read-its-trust-score.md
 slug: moltrust-ch
 tags:
 - AI Agents

@@ -183,8 +183,10 @@ skill_count: 2
 skills:
 - name: floridaroofreplacementcost-com-enquiry-process
   slug: floridaroofreplacementcost-com-enquiry-process
+  url: https://artifacts.apis.io/floridaroofreplacementcost-com/skills/floridaroofreplacementcost-com-enquiry-process.md
 - name: floridaroofreplacementcost-com-mcp-interaction
   slug: floridaroofreplacementcost-com-mcp-interaction
+  url: https://artifacts.apis.io/floridaroofreplacementcost-com/skills/floridaroofreplacementcost-com-mcp-interaction.md
 slug: floridaroofreplacementcost-com
 tags:
 - Roofing

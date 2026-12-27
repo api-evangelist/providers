@@ -216,6 +216,7 @@ skill_count: 1
 skills:
 - name: dataset-search
   slug: biobricks-org-dataset-search-skill
+  url: https://artifacts.apis.io/biobricks-org/skills/biobricks-org-dataset-search-skill.md
 slug: biobricks-org
 tags:
 - Bioinformatics

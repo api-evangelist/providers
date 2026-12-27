@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 66.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 100
   human_in_the_loop: 15
@@ -482,8 +484,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 38.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -509,14 +511,19 @@ skill_count: 5
 skills:
 - name: paywithlocus-com-agent-native-onboarding
   slug: paywithlocus-com-agent-native-onboarding
+  url: https://artifacts.apis.io/paywithlocus-com/skills/paywithlocus-com-agent-native-onboarding.md
 - name: paywithlocus-com-catalog-pricing
   slug: paywithlocus-com-catalog-pricing
+  url: https://artifacts.apis.io/paywithlocus-com/skills/paywithlocus-com-catalog-pricing.md
 - name: paywithlocus-com-manage-customers
   slug: paywithlocus-com-manage-customers
+  url: https://artifacts.apis.io/paywithlocus-com/skills/paywithlocus-com-manage-customers.md
 - name: paywithlocus-com-manage-webhook-secret
   slug: paywithlocus-com-manage-webhook-secret
+  url: https://artifacts.apis.io/paywithlocus-com/skills/paywithlocus-com-manage-webhook-secret.md
 - name: paywithlocus-com-top-ups-create
   slug: paywithlocus-com-top-ups-create
+  url: https://artifacts.apis.io/paywithlocus-com/skills/paywithlocus-com-top-ups-create.md
 slug: paywithlocus-com
 tags:
 - Artificial Intelligence

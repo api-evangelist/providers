@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,20 +48,23 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://micro-pep.com/privacy-policy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://micro-pep.com/media/
 - group: other
   href: https://artifacts.apis.io/micropeptechnologies/hosts/micropeptechnologies-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/micropeptechnologies-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/micropeptechnologies/vendors/micropeptechnologies-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/micropeptechnologies-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/micropeptechnologies/security/micropeptechnologies-domain-security.yml
   title: ''
@@ -85,41 +90,42 @@ coverage:
   reason: no-machine-readable-spec
   state: unreadable
 created: '2026-12-16'
-description: 'Micropeptechnologies is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Micropep develops natural micropeptide-based solutions that aim to protect crops and improve agricultural productivity. The company combines artificial intelligence, bioproduction, and delivery technologies to create affordable, sustainable products for farmers facing climate‑related challenges. Its focus is on delivering biological crop protection and stimulation tools derived from short proteins to support sustainable agriculture.
 layout: provider
 modified: '2026-12-16'
 name: Micropeptechnologies
 nav: Providers
 network: true
-overview: Micropeptechnologies is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: Micropeptechnologies is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Agriculture, Crop Protection, and AI‑Driven Discovery.
 random_paper: 27
 score:
   band: minimal
-  composite: 0.8
+  composite: 4.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.85
+      contribution: -1.21
       facet: regulatory
       mean: 15.1
-      score: 2.8
+      score: 7.0
       weight: 0.15
-    base: 2.68
+    base: 5.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.84
+    uncapped: 4.24
   coverage:
-    artifact_dirs: 4
-    catalog_earned: 15.0
+    artifact_dirs: 7
+    catalog_earned: 20.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 95.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 3.3
   facets:
-    access_clarity: 0.0
+    access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
+    discoverability: 37.5
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -127,15 +133,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  provenance: null
+  previous_composite: 0.9
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 2.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 7.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -144,9 +153,11 @@ security:
 - kind: domain-security
   name: Micropeptechnologies Domain Security
   slug: micropeptechnologies-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.2 · DNSSEC · DMARC
 slug: micropeptechnologies
 tags:
-- Company
+- Agriculture
+- Crop Protection
+- AI‑Driven Discovery
 website: https://www.micro-pep.com
 ---

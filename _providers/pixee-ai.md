@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,33 +50,79 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 5
 apis:
 - baseURL: https://app.pixee.ai/api/v1
   baseurl_source: declared
   description: The Findings API from Pixee — 2 operation(s) for findings.
   name: Pixee Findings API
+  phrasing_intents:
+  - id: listRepositoryFindings
+    intent: List triaged findings for a repository
+    question: Which findings have been triaged for a repository?
+  - id: getFinding
+    intent: Get a finding's details and triage
+    question: What is the triage classification of a specific finding?
+  phrasing_ops: 2
   slug: pixee-ai-findings-api
 - baseURL: https://app.pixee.ai/api/v1
   baseurl_source: declared
   description: The Fixes API from Pixee — 2 operation(s) for fixes.
   name: Pixee Fixes API
+  phrasing_intents:
+  - id: listRepositoryFixes
+    intent: List fix results for a repository
+    question: Which fixes have been applied to a repository?
+  - id: getFix
+    intent: Get a fix's diff and rationale
+    question: What does a particular fix change and why?
+  phrasing_ops: 2
   slug: pixee-ai-fixes-api
 - baseURL: https://app.pixee.ai/api/v1
   baseurl_source: declared
   description: The Repositories API from Pixee — 2 operation(s) for repositories.
   name: Pixee Repositories API
+  phrasing_intents:
+  - id: listRepositories
+    intent: List connected repositories
+    question: Which repositories are connected to my organization?
+  - id: getRepository
+    intent: Get a repository's configuration
+    question: What settings and status does one repository have?
+  - id: updateRepository
+    intent: Update a repository's settings
+    question: How do I change the settings of a connected repository?
+  phrasing_ops: 3
   slug: pixee-ai-repositories-api
 - baseURL: https://app.pixee.ai/api/v1
   baseurl_source: declared
   description: The Scans API from Pixee — 1 operation(s) for scans.
   name: Pixee Scans API
+  phrasing_intents:
+  - id: listRepositoryScans
+    intent: List a repository's scan history
+    question: What has been scanned on a repository over time?
+  - id: triggerScan
+    intent: Trigger a new scan on a repository
+    question: How do I kick off a fresh scan of a repository?
+  phrasing_ops: 2
   slug: pixee-ai-scans-api
 - baseURL: https://app.pixee.ai/api/v1
   baseurl_source: declared
   description: The Webhooks API from Pixee — 2 operation(s) for webhooks.
   name: Pixee Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List registered webhooks
+    question: Which webhook endpoints have I registered?
+  - id: registerWebhook
+    intent: Register a webhook endpoint
+    question: How do I get vulnerability alerts sent to my own endpoint?
+  - id: deleteWebhook
+    intent: Remove a webhook
+    question: How do I stop sending vulnerability alerts to an endpoint?
+  phrasing_ops: 3
   slug: pixee-ai-webhooks-api
 artifact_total: 27
 asyncapis:
@@ -307,7 +355,7 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 64.9
     contract_governance: 18.2
@@ -315,7 +363,7 @@ score:
     developer_ergonomics: 74.4
     discoverability: 78.6
     operational_transparency: 26.2
-  previous_composite: 47.0
+  previous_composite: 47.3
   provenance:
     conformance: derived
     contracts:
@@ -331,8 +379,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

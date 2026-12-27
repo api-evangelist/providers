@@ -229,6 +229,7 @@ skill_count: 1
 skills:
 - name: dataset-columns
   slug: carbikly-com-dataset_columns
+  url: https://artifacts.apis.io/carbikly-com/skills/carbikly-com-dataset_columns.md
 slug: carbikly-com
 tags:
 - Car Tax

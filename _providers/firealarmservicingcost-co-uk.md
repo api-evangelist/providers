@@ -156,6 +156,7 @@ skill_count: 1
 skills:
 - name: firealarmservicingcost-co-uk-enquiry-process
   slug: firealarmservicingcost-co-uk-enquiry-process
+  url: https://artifacts.apis.io/firealarmservicingcost-co-uk/skills/firealarmservicingcost-co-uk-enquiry-process.md
 slug: firealarmservicingcost-co-uk
 tags:
 - Fire Alarm

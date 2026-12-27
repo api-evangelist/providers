@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://control.green.us-east-1.aws.prod.archil.com
@@ -375,7 +377,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 68.21
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -413,8 +415,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -441,10 +443,13 @@ skill_count: 3
 skills:
 - name: Create an S3-backed disk and authorize a client
   slug: archil-create-and-mount-disk
+  url: https://artifacts.apis.io/archil/skills/archil-create-and-mount-disk.md
 - name: Manage Control Plane API tokens
   slug: archil-manage-api-tokens
+  url: https://artifacts.apis.io/archil/skills/archil-manage-api-tokens.md
 - name: Run a command and search files on a disk (serverless)
   slug: archil-serverless-exec
+  url: https://artifacts.apis.io/archil/skills/archil-serverless-exec.md
 slug: archil
 tags:
 - Company

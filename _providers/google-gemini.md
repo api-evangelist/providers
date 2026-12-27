@@ -34,22 +34,24 @@ agent_readiness:
     mcp_server: documented
     mcp_tool_quality: na
     model_metadata: partial
-    onboarding_descriptor: false
-    openapi_examples: false
+    onboarding_descriptor: true
+    openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.0
-  scored_at: '2026-12-20'
+  score: 43.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 54
   human_in_the_loop: 0
@@ -57,7 +59,7 @@ agentic_access:
   operation_count: 86
   slug: google-gemini-agentic-access
   summary_line: 86 operations · 54 acting
-api_count: 4
+api_count: 32
 apis:
 - description: Advanced reasoning and complex task handling.
   name: Gemini Pro API
@@ -125,27 +127,28 @@ apis:
   slug: google-gemini-auth-tokens-api
 - baseURL: https://generativelanguage.googleapis.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Gemini Batches API from Google Gemini — 5 operation(s) for gemini batches.
   name: Google Gemini Gemini Batches API
   phrasing_intents:
-  - id: generativelanguage.batches.get
-    intent: Get a batch processing job
-    question: Has my long-running batch processing job finished yet?
   - id: generativelanguage.batches.delete
     intent: Delete a batch processing job
     question: Can I delete a batch processing job I no longer need?
-  - id: generativelanguage.batches.updateEmbedContentBatch
-    intent: Update an embedding batch
-    question: How do I change the priority of an embedding batch?
+  - id: generativelanguage.batches.get
+    intent: Get a batch processing job
+    question: Has my long-running batch processing job finished yet?
   - id: generativelanguage.batches.cancel
     intent: Cancel a batch processing job
     question: Can I cancel a batch that's still running?
-  - id: generativelanguage.batches.list
-    intent: List batch processing jobs
-    question: Which embedding and generate-content batches have I submitted?
   - id: generativelanguage.batches.updateGenerateContentBatch
     intent: Update a generate-content batch
     question: How do I change the model a generate-content batch uses?
+  - id: generativelanguage.batches.list
+    intent: List batch processing jobs
+    question: Which embedding and generate-content batches have I submitted?
+  - id: generativelanguage.batches.updateEmbedContentBatch
+    intent: Update an embedding batch
+    question: How do I change the priority of an embedding batch?
   phrasing_ops: 6
   slug: google-gemini-batches-api
 - baseURL: https://generativelanguage.googleapis.com
@@ -153,27 +156,27 @@ apis:
   description: The Gemini Corpora API from Google Gemini — 5 operation(s) for gemini corpora.
   name: Google Gemini Gemini Corpora API
   phrasing_intents:
-  - id: generativelanguage.corpora.list
-    intent: List my corpora
-    question: Which corpora have I created in Gemini?
   - id: generativelanguage.corpora.create
     intent: Create an empty corpus
     question: How do I create a new empty corpus for my data?
+  - id: generativelanguage.corpora.list
+    intent: List my corpora
+    question: Which corpora have I created in Gemini?
   - id: generativelanguage.corpora.delete
     intent: Delete a corpus
     question: How do I delete a corpus I no longer need?
   - id: generativelanguage.corpora.get
     intent: Get a corpus
     question: What are the details of one corpus?
-  - id: generativelanguage.corpora.permissions.create
-    intent: Grant someone access to a corpus
-    question: How do I share a corpus with a colleague?
+  - id: generativelanguage.corpora.operations.get
+    intent: Check a long-running corpus operation
+    question: Has my long-running corpus operation finished?
   - id: generativelanguage.corpora.permissions.list
     intent: List permissions on a corpus
     question: Who has access to a particular corpus?
-  - id: generativelanguage.corpora.permissions.patch
-    intent: Change a corpus permission's role
-    question: Can I change the role a permission grants on a corpus?
+  - id: generativelanguage.corpora.permissions.create
+    intent: Grant someone access to a corpus
+    question: How do I share a corpus with a colleague?
   - id: generativelanguage.corpora.permissions.delete
     intent: Revoke a corpus permission
     question: How do I stop someone from accessing a corpus?
@@ -184,31 +187,32 @@ apis:
   description: The Gemini Dynamic API from Google Gemini — 2 operation(s) for gemini dynamic.
   name: Google Gemini Gemini Dynamic API
   phrasing_intents:
-  - id: generativelanguage.dynamic.streamGenerateContent
-    intent: Stream a model response to a dynamic conversation
-    question: Can I stream a model's response to a dynamic conversation instead of waiting for the full answer?
   - id: generativelanguage.dynamic.generateContent
     intent: Generate a model response to a dynamic conversation
     question: How do I get a single model response to a dynamic conversation?
+  - id: generativelanguage.dynamic.streamGenerateContent
+    intent: Stream a model response to a dynamic conversation
+    question: Can I stream a model's response to a dynamic conversation instead of waiting for the full answer?
   phrasing_ops: 2
   slug: google-gemini-dynamic-api
 - baseURL: https://generativelanguage.googleapis.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Gemini Environments API from Google Gemini — 6 operation(s) for gemini environments.
   name: Google Gemini Gemini Environments API
   phrasing_intents:
-  - id: generativelanguage.environments.list
-    intent: List Gemini environments
-    question: Which Gemini environments exist in my project?
   - id: generativelanguage.environments.delete
     intent: Delete a Gemini environment
     question: How do I delete a Gemini environment?
-  - id: generativelanguage.environments.create
-    intent: Create a Gemini environment
-    question: How do I create a new Gemini environment?
   - id: generativelanguage.environments.get
     intent: Get a Gemini environment
     question: What are the details of a Gemini environment?
+  - id: generativelanguage.environments.list
+    intent: List Gemini environments
+    question: Which Gemini environments exist in my project?
+  - id: generativelanguage.environments.create
+    intent: Create a Gemini environment
+    question: How do I create a new Gemini environment?
   - id: generativelanguage.environments.files.media.upload
     intent: Upload a file to a Gemini environment
     question: How do I upload a file into a Gemini environment's workspace?
@@ -219,6 +223,7 @@ apis:
   slug: google-gemini-environments-api
 - baseURL: https://generativelanguage.googleapis.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Gemini Files API from Google Gemini — 3 operation(s) for gemini files.
   name: Google Gemini Gemini Files API
   phrasing_intents:
@@ -251,133 +256,71 @@ apis:
   slug: google-gemini-media-api
 - baseURL: https://generativelanguage.googleapis.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Gemini Models API from Google Gemini — 20 operation(s) for gemini models.
   name: Google Gemini Gemini Models API
   phrasing_intents:
-  - id: generativelanguage.models.generateText
-    intent: Generate text from a prompt
-    question: How do I get a model to write a story or answer a question from a prompt?
-  - id: generativelanguage.models.list
-    intent: List available text generation models
-    question: Which Gemini models can I use for text generation?
-  - id: generativelanguage.models.countTextTokens
-    intent: Count tokens in text
-    question: How many tokens does a given piece of text take up in a model?
-  - id: generativelanguage.models.streamGenerateContent
-    intent: Stream a model response
-    question: Can I stream a model's answer piece by piece as it writes?
-  - id: generativelanguage.models.batchEmbedText
-    intent: Batch embed a list of texts
-    question: Can I turn a batch of short texts into embedding vectors at once?
-  - id: generativelanguage.models.get
-    intent: Get a model's details
-    question: What parameters and token limits does a specific model have?
   - id: generativelanguage.models.embedText
     intent: Embed a single text string
     question: How do I turn one sentence into an embedding vector?
+  - id: generativelanguage.models.predictLongRunning
+    intent: Run a long-running prediction (deprecated)
+    question: Is there a long-running prediction call that returns an operation ID?
+  - id: generativelanguage.models.countTextTokens
+    intent: Count tokens in text
+    question: How many tokens does a given piece of text take up in a model?
+  - id: generativelanguage.models.batchGenerateContent
+    intent: Enqueue a batch of generation requests
+    question: Can I queue many generation requests to be processed in the background?
+  - id: generativelanguage.models.asyncBatchEmbedContent
+    intent: Enqueue a batch of embedding requests
+    question: Can I queue many embedding requests to be processed in the background?
+  - id: generativelanguage.models.generateContent
+    intent: Generate a model response to content
+    question: How do I get a model to respond to a chat history or document?
+  - id: generativelanguage.models.predict
+    intent: Run a prediction on a model (deprecated)
+    question: Is there an older prediction call that takes instances and parameters?
   - id: generativelanguage.models.embedContent
     intent: Embed structured content
     question: Can I embed a chat message or document title as structured content?
-  phrasing_ops: 20
+  phrasing_ops: 18
   slug: google-gemini-models-api
 - baseURL: https://generativelanguage.googleapis.com
   baseurl_source: declared
-  description: The CachedContents API from Google Gemini — 2 operation(s) for cachedcontents.
-  name: Google Gemini Cached Contents API
-  phrasing_intents:
-  - id: generativelanguage.cachedContents.list
-    intent: List cached content entries
-    question: Which cached content entries have I stored for faster generation?
-  - id: generativelanguage.cachedContents.create
-    intent: Cache a model response for faster reuse
-    question: How do I cache a model response so I can reuse it later?
-  - id: generativelanguage.cachedContents.delete
-    intent: Delete a cached content entry
-    question: How do I remove a cached content entry I no longer need?
-  - id: generativelanguage.cachedContents.patch
-    intent: Extend the expiry of cached content
-    question: Can I renew the expiry of cached content without recreating it?
-  - id: generativelanguage.cachedContents.get
-    intent: Get a cached content entry
-    question: What content is stored in a particular cached content entry?
-  phrasing_ops: 5
-  slug: google-gemini-cachedcontents-api
+  conformant_ops: 0
+  description: The Gemini Cached Contents API from Google Gemini, for gemini cached contents.
+  name: Google Gemini Gemini Cached Contents API
+  slug: google-gemini-cached-contents-api
 - baseURL: https://generativelanguage.googleapis.com
   baseurl_source: declared
-  description: The FileSearchStores API from Google Gemini — 7 operation(s) for filesearchstores.
-  name: Google Gemini File Search Stores API
-  phrasing_intents:
-  - id: generativelanguage.fileSearchStores.importFile
-    intent: Import a file into a file search store
-    question: How do I add a file from File Service into a file search store?
-  - id: generativelanguage.fileSearchStores.get
-    intent: Get a file search store
-    question: What embedding model and size does a file search store use?
-  - id: generativelanguage.fileSearchStores.delete
-    intent: Delete a file search store
-    question: Can I delete a file search store along with all its documents?
-  - id: generativelanguage.fileSearchStores.list
-    intent: List file search stores
-    question: Which file search stores do I own?
-  - id: generativelanguage.fileSearchStores.create
-    intent: Create an empty file search store
-    question: How do I create a new empty file search store?
-  - id: generativelanguage.fileSearchStores.upload.operations.get
-    intent: Check an upload import operation
-    question: Has the long-running operation importing my file finished?
-  - id: generativelanguage.fileSearchStores.documents.get
-    intent: Get a document in a file search store
-    question: What metadata is stored for one document in a file search store?
-  - id: generativelanguage.fileSearchStores.documents.delete
-    intent: Delete a document from a file search store
-    question: Can I delete a document and all its chunks at once?
-  phrasing_ops: 10
-  slug: google-gemini-filesearchstores-api
+  conformant_ops: 0
+  description: The Gemini File Search Stores API from Google Gemini, for gemini file search stores.
+  name: Google Gemini Gemini File Search Stores API
+  slug: google-gemini-file-search-stores-api
 - baseURL: https://generativelanguage.googleapis.com
   baseurl_source: declared
-  description: The GeneratedFiles API from Google Gemini — 2 operation(s) for generatedfiles.
-  name: Google Gemini Generated Files API
-  phrasing_intents:
-  - id: generativelanguage.generatedFiles.list
-    intent: List generated files
-    question: Which generated files has my project created?
-  - id: generativelanguage.generatedFiles.operations.get
-    intent: Check a generated file operation
-    question: Has a long-running operation on a generated file finished?
-  phrasing_ops: 2
-  slug: google-gemini-generatedfiles-api
+  conformant_ops: 0
+  description: The Gemini Generated Files API from Google Gemini, for gemini generated files.
+  name: Google Gemini Gemini Generated Files API
+  slug: google-gemini-generated-files-api
 - baseURL: https://generativelanguage.googleapis.com
   baseurl_source: declared
-  description: The TunedModels API from Google Gemini — 12 operation(s) for tunedmodels.
-  name: Google Gemini Tuned Models API
-  phrasing_intents:
-  - id: generativelanguage.tunedModels.transferOwnership
-    intent: Transfer ownership of a tuned model
-    question: How do I hand over a tuned model to someone else?
-  - id: generativelanguage.tunedModels.batchGenerateContent
-    intent: Batch generate content with a tuned model
-    question: Can I send many prompts to a tuned model in one request?
-  - id: generativelanguage.tunedModels.generateContent
-    intent: Generate content with a tuned model
-    question: How do I send a prompt to a tuned Gemini model and get a response?
-  - id: generativelanguage.tunedModels.delete
-    intent: Delete a tuned model
-    question: How do I delete a tuned model I no longer need?
-  - id: generativelanguage.tunedModels.get
-    intent: Get a tuned model
-    question: What are the details of a tuned model?
-  - id: generativelanguage.tunedModels.patch
-    intent: Update a tuned model
-    question: Can I change the description or display name of a tuned model?
-  - id: generativelanguage.tunedModels.asyncBatchEmbedContent
-    intent: Batch embed content with a tuned model
-    question: Can I embed many texts into vectors with a tuned model in one request?
-  - id: generativelanguage.tunedModels.streamGenerateContent
-    intent: Stream a tuned model's response
-    question: Can I stream a tuned model's response token by token?
-  phrasing_ops: 18
-  slug: google-gemini-tunedmodels-api
-artifact_total: 115
+  description: The Gemini Interactions API from Google Gemini, for gemini interactions.
+  name: Google Gemini Gemini Interactions API
+  slug: google-gemini-interactions-api
+- baseURL: https://generativelanguage.googleapis.com
+  baseurl_source: declared
+  description: The Gemini Tuned Models API from Google Gemini, for gemini tuned models.
+  name: Google Gemini Gemini Tuned Models API
+  slug: google-gemini-tuned-models-api
+- baseURL: https://generativelanguage.googleapis.com
+  baseurl_source: declared
+  conformant_ops: 2
+  description: The Gemini Interactions Core API from Google Gemini, for gemini interactions core.
+  name: Google Gemini Gemini Interactions Core API
+  slug: google-gemini-interactions-core-api
+artifact_total: 119
 asyncapis:
 - description: 'AsyncAPI specification describing Google Gemini''s real-time and streaming surface area: * The Live API bidirectional WebSocket service (BidiGenerateContent) used for low-latency multimodal voice, vide'
   name: Google Gemini Streaming and Live API
@@ -393,6 +336,30 @@ collections:
   name: Google Gemini Content Generation Embeddings API
   slug: open-google-gemini-embeddings-api
 common:
+- group: start
+  href: https://artifacts.apis.io/google-gemini/well-known/google-gemini-api-onboarding.json
+  title: API Onboarding Descriptor (derived from a recorded agent onboarding, 2026-12-23)
+  type: APIOnboarding
+  url: well-known/google-gemini-api-onboarding.json
+- group: auth
+  title: Operation Certification (live-call conformance, 2 operations, 2026-12-23)
+  type: Certification
+  url: https://artifacts.apis.io/google-gemini/certification/status.yml
+- group: design
+  href: https://artifacts.apis.io/google-gemini/json-ld/google-gemini-agent-onboarding-howto.jsonld
+  title: 'HowTo: generate a short video with the Gemini API as an AI agent'
+  type: JSONLD
+  url: json-ld/google-gemini-agent-onboarding-howto.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-gemini/json-ld/google-gemini-agent-onboarding-faq.jsonld
+  title: 'FAQ: agent onboarding with the Gemini API'
+  type: JSONLD
+  url: json-ld/google-gemini-agent-onboarding-faq.jsonld
+- group: agent
+  href: https://artifacts.apis.io/google-gemini/skills/google-gemini-generate-a-video.md
+  title: 'Skill: generate a short video with Gemini Omni Flash'
+  type: AgentSkill
+  url: skills/google-gemini-generate-a-video.md
 - group: other
   title: ''
   type: AITransparency
@@ -910,6 +877,14 @@ json_structures:
   slug: google-gemini-structure
 jsonld:
 - class_count: 0
+  name: Google Gemini Agent Onboarding Faq Context
+  property_count: 0
+  slug: google-gemini-agent-onboarding-faq
+- class_count: 0
+  name: Google Gemini Agent Onboarding Howto Context
+  property_count: 0
+  slug: google-gemini-agent-onboarding-howto
+- class_count: 0
   name: Google Gemini Context
   property_count: 23
   slug: google-gemini-context
@@ -922,13 +897,13 @@ modified: '2026-09-16'
 name: Google Gemini
 nav: Providers
 network: true
-overview: 'Google Gemini publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Gemini Auth Tokens API, Gemini Batches API, Gemini Corpora API, and 27 more. Tagged areas include AI Agents, Artificial Intelligence, Code Generation, Embeddings, and Generative AI.
+overview: 'Google Gemini is listed with 32 APIs on the [APIs.io](https://apis.io/) network, including Gemini Auth Tokens API, Gemini Batches API, Gemini Corpora API, and 29 more. Tagged areas include AI Agents, Artificial Intelligence, Code Generation, Embeddings, and Generative AI.
 
 
-  The Google Gemini catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Google Gemini catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Google Gemini''s developer surface includes CLI, documentation, changelog, getting-started guide, pricing, authentication, engineering blog, and 62 more developer resources.'
+  Google Gemini''s developer surface includes CLI, documentation, changelog, getting-started guide, pricing, authentication, engineering blog, and 67 more developer resources.'
 plans:
 - name: Google Gemini Plans Pricing
   plan_count: 11
@@ -984,7 +959,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 75.3
+  composite: 74.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -999,9 +974,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 68.08
+    base: 67.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.31
+    uncapped: 74.31
   coverage:
     artifact_dirs: 51
     catalog_earned: 70.8
@@ -1009,23 +984,23 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.1
+  delta: -1.0
   facets:
     access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 80.4
+    contract_quality: 76.4
     developer_ergonomics: 78.4
     discoverability: 65.0
     operational_transparency: 57.1
-  previous_composite: 65.2
+  previous_composite: 75.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 0
+      derived: 1
       marker_coverage: 100.0
-      total: 12
+      total: 14
     mcp: first-party
   regulatory:
     applies: true
@@ -1033,9 +1008,9 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 63.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 11.1

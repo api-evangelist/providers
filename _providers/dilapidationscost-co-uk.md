@@ -230,6 +230,7 @@ skill_count: 1
 skills:
 - name: submit-dilapidations-enquiry
   slug: dilapidationscost-co-uk-submit-enquiry
+  url: https://artifacts.apis.io/dilapidationscost-co-uk/skills/dilapidationscost-co-uk-submit-enquiry.md
 slug: dilapidationscost-co-uk
 tags:
 - Company

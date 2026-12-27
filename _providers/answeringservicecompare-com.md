@@ -190,6 +190,7 @@ skill_count: 1
 skills:
 - name: compare-criteria
   slug: answeringservicecompare-com-compare-criteria
+  url: https://artifacts.apis.io/answeringservicecompare-com/skills/answeringservicecompare-com-compare-criteria.md
 slug: answeringservicecompare-com
 tags:
 - Answering Service

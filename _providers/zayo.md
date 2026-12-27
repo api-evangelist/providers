@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -63,41 +65,135 @@ apis:
   baseurl_source: declared
   description: Monitor upcoming outages with Maintenance Cases API. The Zayo Maintenance Cases API is composed of a series of API calls that are intended to be leveraged sequentially with each request/response cycle
   name: Zayo Maintenance Cases API
+  phrasing_intents:
+  - id: getMaintenanceCases
+    intent: List maintenance cases
+    question: What maintenance cases are scheduled for my circuits?
+  - id: getMaintenanceImpacts
+    intent: List circuits affected by maintenance
+    question: Which circuits will be impacted by a maintenance event?
+  - id: getMaintenanceNotifications
+    intent: List notifications for a maintenance case
+    question: What notifications have been sent for a maintenance case?
+  - id: getMaintenanceNotificationDetails
+    intent: Get a maintenance notification's HTML body
+    question: What does the email body of a maintenance notification say?
+  - id: generateAuthToken
+    intent: Generate an auth token for notifications
+    question: How do I get an auth token to receive push notifications?
+  - id: registerCallbackUrl
+    intent: Register a callback URL for notifications
+    question: How do I set up a callback URL to receive maintenance notifications?
+  - id: sendTestNotification
+    intent: Send a test notification to a callback URL
+    question: How do I test that my callback URL receives maintenance notifications?
+  phrasing_ops: 7
   slug: zayo-maintenance-cases-api
 - baseURL: https://api.zayo.com
   baseurl_source: declared
   description: Grow your footprint by analyzing network availability by utilizing our Building, Locations, and Cloud Providers APIs.
   name: Zayo Network Discovery API
+  phrasing_intents:
+  - id: validateBuildings
+    intent: Check if a building is on Zayo's network
+    question: Is this address on Zayo's network?
+  - id: getLocations
+    intent: Get serviceable locations within a building
+    question: Which floors and rooms in a building can be serviced?
+  - id: getCloudSites
+    intent: Find cloud on-ramp locations for buildings
+    question: Where can I connect a building to AWS, Azure or Google Cloud?
+  phrasing_ops: 3
   slug: zayo-network-discovery-api
 - baseURL: https://api.zayo.com
   baseurl_source: declared
   description: Grow your footprint by reviewing Zayo products in our Product Catalog API, generating quotes with our Quoting API, and automating the ordering process through the Order API.
   name: Zayo Order API
+  phrasing_intents:
+  - id: getOrderContacts
+    intent: Get the contacts for an order quote
+    question: Which billing account and contacts belong to an order quote?
+  - id: submitOrder
+    intent: Order a quote
+    question: How do I turn a quote into an order?
+  - id: getJobDetails
+    intent: Check an order submission job
+    question: Has my order submission finished processing?
+  phrasing_ops: 3
   slug: zayo-order-api
 - baseURL: https://api.zayo.com
   baseurl_source: declared
   description: View available Zayo products and product detials to use in the Quoting API.
   name: Zayo Product Catalog API
+  phrasing_intents:
+  - id: getProductCatalog
+    intent: List products available for quoting
+    question: Which products can I request a quote for?
+  - id: getProductCodeDetails
+    intent: Get the quote schema for a product
+    question: What attributes and preferences does a quote request need for a product?
+  phrasing_ops: 2
   slug: zayo-product-catalog-api
 - baseURL: https://api.zayo.com
   baseurl_source: declared
   description: Grow your footprint by reviewing Zayo products in our Product Catalog API, generating quotes with our Quoting API, and automating the ordering process through the Order API.
   name: Zayo Quote API
+  phrasing_intents:
+  - id: requestQuote
+    intent: Request a quote for a network service
+    question: How do I request a quote for a dark fiber or colocation service?
+  - id: getQuoteDetails
+    intent: Get a quote's details
+    question: What product configuration and pricing does a quote include?
+  - id: getNNIs
+    intent: List network node identifiers
+    question: Which network node identifiers (NNIs) are available for my quote?
+  phrasing_ops: 3
   slug: zayo-quote-api
 - baseURL: https://api.zayo.com
   baseurl_source: declared
   description: Monitor your critical services with our Service Inventory API.
   name: Zayo Service Inventory API
+  phrasing_intents:
+  - id: getservices
+    intent: List existing services
+    question: Which of my existing services are still connected?
+  phrasing_ops: 1
   slug: zayo-service-inventory-api
 - baseURL: https://api.zayo.com
   baseurl_source: declared
   description: View available tickets and ticket details to use in the Ticketing API.
   name: Zayo Ticket Catalog API
+  phrasing_intents:
+  - id: getTicketCatalog
+    intent: List trouble ticket types
+    question: What trouble ticket types can I create?
+  - id: getTicketTypeDetails
+    intent: Get the schema for a ticket type
+    question: What attributes does a given ticket type require?
+  phrasing_ops: 2
   slug: zayo-ticket-catalog-api
 - baseURL: https://api.zayo.com
   baseurl_source: declared
   description: Create various types of tickets, view all tickets, and create ticket comments.
   name: Zayo Ticketing API
+  phrasing_intents:
+  - id: createTicket
+    intent: Open a service management ticket
+    question: How do I open a ticket against a circuit that is down?
+  - id: addTicketComment
+    intent: Comment on a service management ticket
+    question: How do I tell the NOC team I'm waiting on a resolution?
+  - id: getTicketDetails
+    intent: Get a service management ticket and comments
+    question: What does the NOC team know about a ticket I opened?
+  - id: getAllTickets
+    intent: List service management tickets
+    question: Which service management tickets do I have open?
+  - id: customerTicketAction
+    intent: Approve a resolution or cancel a ticket
+    question: How do I approve a resolution the NOC team sent?
+  phrasing_ops: 5
   slug: zayo-ticketing-api
 artifact_total: 30
 asyncapis:
@@ -360,7 +456,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 18.2
@@ -368,7 +464,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 16.7
-  previous_composite: 51.8
+  previous_composite: 50.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -385,8 +481,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 38.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -413,10 +509,13 @@ skill_count: 3
 skills:
 - name: Submit a Zayo order from an existing quote
   slug: zayo-order-from-quote
+  url: https://artifacts.apis.io/zayo/skills/zayo-order-from-quote.md
 - name: Open a Zayo ticket and subscribe to maintenance notifications
   slug: zayo-ticketing-and-maintenance
+  url: https://artifacts.apis.io/zayo/skills/zayo-ticketing-and-maintenance.md
 - name: Validate a building and request a Zayo quote
   slug: zayo-validate-and-quote
+  url: https://artifacts.apis.io/zayo/skills/zayo-validate-and-quote.md
 slug: zayo
 tags:
 - Company

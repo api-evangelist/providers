@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 58
   human_in_the_loop: 0
@@ -404,8 +406,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -423,12 +425,16 @@ skill_count: 4
 skills:
 - name: zevari-ai-create-and-manage-targets
   slug: zevari-ai-create-and-manage-targets
+  url: https://artifacts.apis.io/zevari-ai/skills/zevari-ai-create-and-manage-targets.md
 - name: zevari-ai-generate-outreach
   slug: zevari-ai-generate-outreach
+  url: https://artifacts.apis.io/zevari-ai/skills/zevari-ai-generate-outreach.md
 - name: zevari-ai-manage-content-drafts
   slug: zevari-ai-manage-content-drafts
+  url: https://artifacts.apis.io/zevari-ai/skills/zevari-ai-manage-content-drafts.md
 - name: zevari-ai-process-inbox
   slug: zevari-ai-process-inbox
+  url: https://artifacts.apis.io/zevari-ai/skills/zevari-ai-process-inbox.md
 slug: zevari-ai
 tags:
 - Company

@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 3
@@ -65,42 +67,106 @@ apis:
   baseurl_source: declared
   description: The Billing API from shotkiln-com — 1 operation(s) for billing.
   name: shotkiln-com Billing API
+  phrasing_intents:
+  - id: billingPortal
+    intent: Open a customer billing portal
+    question: How does a customer change their plan or card?
+  phrasing_ops: 1
   slug: shotkiln-com-billing-api
 - baseURL: https://shotkiln.com
   baseurl_source: declared
   description: The Checkout API from shotkiln-com — 1 operation(s) for checkout.
   name: shotkiln-com Checkout API
+  phrasing_intents:
+  - id: checkout
+    intent: Start a hosted checkout for a paid plan
+    question: How do I send a user to a hosted checkout to buy a paid plan?
+  phrasing_ops: 1
   slug: shotkiln-com-checkout-api
 - baseURL: https://shotkiln.com
   baseurl_source: declared
   description: The Keys API from shotkiln-com — 5 operation(s) for keys.
   name: shotkiln-com Keys API
+  phrasing_intents:
+  - id: getSigningSecret
+    intent: Get the signing secret for signed OG URLs
+    question: Where do I get the signing secret for signed Open Graph URLs?
+  - id: rotateSigningSecret
+    intent: Rotate the signing secret
+    question: How do I rotate my signing secret so old signed URLs stop working?
+  - id: createFreeKey
+    intent: Create a free API key
+    question: Can I create a free plan API key without an email?
+  - id: rotateKey
+    intent: Revoke and replace my API key
+    question: How do I revoke my current API key and get a replacement on the same plan?
+  - id: recoverKey
+    intent: Recover a revoked key
+    question: How do I recover a revoked key on a paid plan?
+  phrasing_ops: 5
   slug: shotkiln-com-keys-api
 - baseURL: https://shotkiln.com
   baseurl_source: declared
   description: The Mcp API from shotkiln-com — 1 operation(s) for mcp.
   name: shotkiln-com MCP API
+  phrasing_intents:
+  - id: mcp
+    intent: Send a JSON-RPC 2.0 request to the remote MCP server
+    question: How do I call the remote MCP server over JSON-RPC 2.0?
+  phrasing_ops: 1
   slug: shotkiln-com-mcp-api
 - baseURL: https://shotkiln.com
   baseurl_source: declared
   description: The Og API from shotkiln-com — 2 operation(s) for og.
   name: shotkiln-com Og API
+  phrasing_intents:
+  - id: ogImageGet
+    intent: Generate an Open Graph image from query parameters
+    question: Can I generate an Open Graph image by passing title and site as query parameters?
+  - id: ogImage
+    intent: Generate an Open Graph image from a POST body
+    question: How do I POST title and subtitle to generate an Open Graph image?
+  - id: signOgUrl
+    intent: Sign an Open Graph image URL
+    question: Can I get a signed URL for an Open Graph image with an expiry?
+  phrasing_ops: 3
   slug: shotkiln-com-og-api
 - baseURL: https://shotkiln.com
   baseurl_source: declared
   description: The Pdf API from shotkiln-com — 1 operation(s) for pdf.
   name: shotkiln-com PDF API
+  phrasing_intents:
+  - id: pdfGet
+    intent: Render a URL or HTML to PDF (GET)
+    question: How do I turn a web page into a PDF with a GET request?
+  - id: pdf
+    intent: Render a URL or HTML to PDF (POST)
+    question: Can I POST raw HTML to the PDF endpoint instead of a URL?
+  phrasing_ops: 2
   slug: shotkiln-com-pdf-api
 - baseURL: https://shotkiln.com
   baseurl_source: declared
   description: The Screenshot API from shotkiln-com — 1 operation(s) for screenshot.
   name: shotkiln-com Screenshot API
+  phrasing_intents:
+  - id: screenshotGet
+    intent: Screenshot a page from a URL
+    question: How do I get a screenshot of a web page by its URL?
+  - id: screenshot
+    intent: Capture a screenshot of a web page by POST
+    question: How do I render a PNG or JPEG image of a public web page with a POST request?
+  phrasing_ops: 2
   slug: shotkiln-com-screenshot-api
 - baseURL: https://shotkiln.com
   baseurl_source: declared
   conformant_ops: 1
   description: The Usage API from shotkiln-com — 1 operation(s) for usage.
   name: shotkiln-com Usage API
+  phrasing_intents:
+  - id: usage
+    intent: Check my plan and usage
+    question: How many screenshots have I used this month?
+  phrasing_ops: 1
   slug: shotkiln-com-usage-api
 artifact_total: 15
 common:
@@ -290,13 +356,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 47.06
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 63.8
     contract_governance: 35.6
@@ -310,7 +376,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.7
+  previous_composite: 47.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -331,8 +397,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -351,6 +417,7 @@ skill_count: 1
 skills:
 - name: shotkiln-com-create-signed-og-image
   slug: shotkiln-com-create-signed-og-image
+  url: https://artifacts.apis.io/shotkiln-com/skills/shotkiln-com-create-signed-og-image.md
 slug: shotkiln-com
 tags:
 - Company

@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -374,14 +376,14 @@ rules:
   slug: respond-rules
 score:
   band: strong
-  composite: 64.9
+  composite: 65.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.09
+      contribution: 2.19
       facet: regulatory
       mean: 15.1
-      score: 29.0
+      score: 29.7
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -391,7 +393,7 @@ score:
       weight: 0.1
     base: 61.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.88
+    uncapped: 64.98
   coverage:
     artifact_dirs: 37
     catalog_earned: 80.8
@@ -399,7 +401,7 @@ score:
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.4
+  delta: 0.1
   facets:
     access_clarity: 80.9
     contract_governance: 35.6
@@ -407,7 +409,7 @@ score:
     developer_ergonomics: 56.4
     discoverability: 75.0
     operational_transparency: 23.8
-  previous_composite: 62.5
+  previous_composite: 64.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -427,9 +429,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 29.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -443,7 +445,7 @@ security:
 - kind: domain-security
   name: Respond.io Domain Security
   slug: respond-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Respond.io Trust Center
   slug: respond-trust-center
@@ -452,8 +454,10 @@ skill_count: 2
 skills:
 - name: respond-contact-list-get
   slug: respond-contact-list-get
+  url: https://artifacts.apis.io/respond/skills/respond-contact-list-get.md
 - name: respond-send-and-get-message
   slug: respond-send-and-get-message
+  url: https://artifacts.apis.io/respond/skills/respond-send-and-get-message.md
 slug: respond
 tags:
 - Messaging

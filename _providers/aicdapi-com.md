@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 1
@@ -488,8 +490,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -508,10 +510,13 @@ skill_count: 3
 skills:
 - name: aicdapi-com-data-reports-submit-and-check
   slug: aicdapi-com-data-reports-submit-and-check
+  url: https://artifacts.apis.io/aicdapi-com/skills/aicdapi-com-data-reports-submit-and-check.md
 - name: aicdapi-com-list-public-source-statuses
   slug: aicdapi-com-list-public-source-statuses
+  url: https://artifacts.apis.io/aicdapi-com/skills/aicdapi-com-list-public-source-statuses.md
 - name: aicdapi-com-subscribe-and-poll-feed
   slug: aicdapi-com-subscribe-and-poll-feed
+  url: https://artifacts.apis.io/aicdapi-com/skills/aicdapi-com-subscribe-and-poll-feed.md
 slug: aicdapi-com
 tags:
 - Company

@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -61,66 +63,158 @@ apis:
   baseurl_source: declared
   description: The C API from getlulu-dev — 1 operation(s) for c.
   name: getlulu-dev C API
+  phrasing_intents:
+  - id: click_c__token__get
+    intent: Track a click on a click-through link
+    question: How do I track a user clicking on a click-through link?
+  phrasing_ops: 1
   slug: getlulu-dev-c-api
 - baseURL: https://ads.getlulu.dev
   baseurl_source: declared
   description: The Campaigns API from getlulu-dev — 1 operation(s) for campaigns.
   name: getlulu-dev Campaigns API
+  phrasing_intents:
+  - id: create_campaign_campaigns_post
+    intent: Create a campaign
+    question: How do I create a new advertising campaign?
+  phrasing_ops: 1
   slug: getlulu-dev-campaigns-api
 - baseURL: https://ads.getlulu.dev
   baseurl_source: declared
   description: The Cron API from getlulu-dev — 5 operation(s) for cron.
   name: getlulu-dev Cron API
+  phrasing_intents:
+  - id: travelpayouts_poll_cron_travelpayouts_poll_post
+    intent: Poll Travelpayouts for publishers
+    question: How do I trigger the Travelpayouts publisher poll?
+  - id: adsterra_poll_cron_adsterra_poll_post
+    intent: Poll Adsterra for publishers
+    question: How do I trigger the Adsterra publisher poll?
+  - id: prospect_pitch_check_cron_prospect_pitch_check_post
+    intent: Check prospects' pitch response
+    question: How do I check whether prospects responded to their pitch?
+  - id: poc_followup_cron_poc_followup_post
+    intent: Follow up with publishers whose POC ended
+    question: How do I follow up with publishers whose POC terms expired?
+  - id: outreach_followup_cron_outreach_followup_post
+    intent: Follow up on publisher outreach
+    question: How do I detect replies in publisher outreach?
+  phrasing_ops: 5
   slug: getlulu-dev-cron-api
 - baseURL: https://ads.getlulu.dev
   baseurl_source: declared
   description: The Health API from getlulu-dev — 1 operation(s) for health.
   name: getlulu-dev Health API
+  phrasing_intents:
+  - id: health_health_get
+    intent: Check the service health
+    question: Is the Lulu Ads service up and responding?
+  phrasing_ops: 1
   slug: getlulu-dev-health-api
 - baseURL: https://ads.getlulu.dev
   baseurl_source: declared
   description: The I API from getlulu-dev — 1 operation(s) for i.
   name: getlulu-dev I API
+  phrasing_intents:
+  - id: impression_i__token__get
+    intent: Record a rendered ad impression
+    question: How do I record that a sponsored card was actually displayed to a user?
+  phrasing_ops: 1
   slug: getlulu-dev-i-api
 - baseURL: https://ads.getlulu.dev
   baseurl_source: declared
   description: The Install.md API from getlulu-dev — 1 operation(s) for install.md.
   name: getlulu-dev Install.md API
+  phrasing_intents:
+  - id: install_md_install_md_get
+    intent: Get the install instructions Markdown
+    question: Where do I find the install instructions as Markdown?
+  phrasing_ops: 1
   slug: getlulu-dev-install-md-api
 - baseURL: https://ads.getlulu.dev
   baseurl_source: declared
   description: The Postback API from getlulu-dev — 2 operation(s) for postback.
   name: getlulu-dev Postback API
+  phrasing_intents:
+  - id: awin_webhook_postback_awin_post
+    intent: Send an Awin postback
+    question: How do I send an Awin postback to Lulu?
+  - id: postback_postback_post
+    intent: Send a postback for a conversion
+    question: How do I send a postback for a sale conversion?
+  phrasing_ops: 2
   slug: getlulu-dev-postback-api
 - baseURL: https://ads.getlulu.dev
   baseurl_source: declared
   description: The Publishers API from getlulu-dev — 2 operation(s) for publishers.
   name: getlulu-dev Publishers API
+  phrasing_intents:
+  - id: create_publisher_publishers_post
+    intent: Create a publisher
+    question: How do I register a new publisher with Lulu Ads?
+  - id: verify_publisher_publishers_verify_post
+    intent: Verify a pending publisher
+    question: How do I confirm a publisher's pending verification?
+  phrasing_ops: 2
   slug: getlulu-dev-publishers-api
 - baseURL: https://ads.getlulu.dev
   baseurl_source: declared
   description: The Readme Sponsor API from getlulu-dev — 1 operation(s) for readme sponsor.
   name: getlulu-dev Readme Sponsor API
+  phrasing_intents:
+  - id: readme_sponsor_readme_sponsor__slug__get
+    intent: Get a readme sponsor
+    question: How do I look up a readme sponsor by its slug?
+  phrasing_ops: 1
   slug: getlulu-dev-readme-sponsor-api
 - baseURL: https://ads.getlulu.dev
   baseurl_source: declared
   description: The Reports API from getlulu-dev — 3 operation(s) for reports.
   name: getlulu-dev Reports API
+  phrasing_intents:
+  - id: prospects_report_reports_prospects_get
+    intent: Get the prospects report
+    question: How many prospects have I sent ads to?
+  - id: prospects_by_publisher_report_reports_prospects_by_publisher_get
+    intent: Get prospects per publisher
+    question: Which publishers have the most prospects?
+  - id: payouts_report_reports_payouts_get
+    intent: Get the payouts report
+    question: What payouts have I recorded?
+  - id: record_payout_reports_payouts_post
+    intent: Record a payout to a publisher
+    question: How do I record a payout to a publisher?
+  phrasing_ops: 4
   slug: getlulu-dev-reports-api
 - baseURL: https://ads.getlulu.dev
   baseurl_source: declared
   description: The Rewards API from getlulu-dev — 1 operation(s) for rewards.
   name: getlulu-dev Rewards API
+  phrasing_intents:
+  - id: redeem_reward_rewards_redeem_post
+    intent: Redeem a reward for a publisher
+    question: How do I redeem a reward for a publisher?
+  phrasing_ops: 1
   slug: getlulu-dev-rewards-api
 - baseURL: https://ads.getlulu.dev
   baseurl_source: declared
   description: The Slot API from getlulu-dev — 1 operation(s) for slot.
   name: getlulu-dev Slot API
+  phrasing_intents:
+  - id: slot_slot_post
+    intent: Slot an ad
+    question: How do I slot an ad into a campaign?
+  phrasing_ops: 1
   slug: getlulu-dev-slot-api
 - baseURL: https://ads.getlulu.dev
   baseurl_source: declared
   description: The Telemetry API from getlulu-dev — 1 operation(s) for telemetry.
   name: getlulu-dev Telemetry API
+  phrasing_intents:
+  - id: telemetry_init_telemetry_init_post
+    intent: Send telemetry initialization data
+    question: How do I send telemetry data from my app to Lulu Ads?
+  phrasing_ops: 1
   slug: getlulu-dev-telemetry-api
 artifact_total: 27
 common:
@@ -349,13 +443,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 41.9
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 59.2
     catalog_earned_first_party: 0.0
     catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 36.2
     contract_governance: 35.6
@@ -369,7 +463,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 41.7
+  previous_composite: 41.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -386,8 +480,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -406,6 +500,7 @@ skill_count: 1
 skills:
 - name: create-campaign
   slug: getlulu-dev-create-campaign
+  url: https://artifacts.apis.io/getlulu-dev/skills/getlulu-dev-create-campaign.md
 slug: getlulu-dev
 tags:
 - Advertising

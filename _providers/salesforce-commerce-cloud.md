@@ -41,16 +41,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.5
-  scored_at: '2026-12-20'
+  score: 52.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 234
   human_in_the_loop: 6
@@ -58,7 +60,7 @@ agentic_access:
   operation_count: 383
   slug: salesforce-commerce-cloud-agentic-access
   summary_line: 383 operations · 234 acting · 6 human-in-the-loop
-api_count: 25
+api_count: 26
 apis:
 - description: Modern REST API family for B2C Commerce Cloud built on a unified RAML specification, organized into Shopper, Data, and Admin APIs for headless commerce. Authentication uses OAuth 2.0 via Salesforce Ac
   name: Salesforce Commerce API (SCAPI)
@@ -109,10 +111,10 @@ apis:
   slug: salesforce-commerce-cloud-turnstile-api
 - baseURL: https://{shortCode}.api.commercecloud.salesforce.com
   baseurl_source: declared
-  description: The Organizations API from Salesforce Commerce Cloud — 222 operation(s) for organizations.
+  description: The Organizations API from Salesforce Commerce Cloud, for organizations.
   name: Salesforce Commerce Cloud Organizations API
   slug: salesforce-commerce-cloud-organizations-api
-artifact_total: 136
+artifact_total: 140
 collections:
 - collection_type: open
   name: Salesforce Commerce API (SCAPI) - Subset Shopper API
@@ -124,7 +126,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/salesforce-commerce-cloud/capabilities/salesforce-commerce-cloud-capability-edges.yml
   title: Salesforce Commerce Cloud Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/salesforce-commerce-cloud-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/salesforce-commerce-cloud/rate-limits/salesforce-commerce-cloud-rate-limits.yml
@@ -203,7 +205,7 @@ common:
 - group: build
   href: https://artifacts.apis.io/salesforce-commerce-cloud/mcp/salesforce-commerce-cloud-tool-crosswalk.yml
   title: ''
-  type: ToolCrosswalk
+  type: X-ToolCrosswalk
   url: mcp/salesforce-commerce-cloud-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/salesforce-commerce-cloud/mcp/salesforce-commerce-cloud-mcp.yml
@@ -218,17 +220,17 @@ common:
 - group: other
   href: https://artifacts.apis.io/salesforce-commerce-cloud/hosts/salesforce-commerce-cloud-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/salesforce-commerce-cloud-hosts.yml
 - group: build
   href: https://artifacts.apis.io/salesforce-commerce-cloud/integrations/salesforce-commerce-cloud-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/salesforce-commerce-cloud-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/salesforce-commerce-cloud/vendors/salesforce-commerce-cloud-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/salesforce-commerce-cloud-vendors.yml
 - group: build
   href: https://artifacts.apis.io/salesforce-commerce-cloud/packages/salesforce-commerce-cloud-packages.yml
@@ -624,6 +626,18 @@ json_schemas:
 - name: TrustedAgentTokenRequest
   property_count: 10
   slug: salesforce-commerce-cloud-trusted-agent-token-request
+- name: TurnstileWidgetCreateRequest
+  property_count: 3
+  slug: salesforce-commerce-cloud-turnstile-widget-create-request
+- name: TurnstileWidgetEnvelope
+  property_count: 1
+  slug: salesforce-commerce-cloud-turnstile-widget-envelope
+- name: TurnstileWidgetUpdateRequest
+  property_count: 2
+  slug: salesforce-commerce-cloud-turnstile-widget-update-request
+- name: TurnstileWidgetsEnvelope
+  property_count: 1
+  slug: salesforce-commerce-cloud-turnstile-widgets-envelope
 - name: UnassignedProductSearchRequest
   property_count: 6
   slug: salesforce-commerce-cloud-unassigned-product-search-request
@@ -653,7 +667,7 @@ modified: '2026-11-25'
 name: Salesforce Commerce Cloud
 nav: Providers
 network: true
-overview: 'Salesforce Commerce Cloud publishes 25 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Shopper API, Tenants API, Turnstile API, and 3 more. Tagged areas include Commerce, E-Commerce, Headless Commerce, Salesforce, and B2C Commerce.
+overview: 'Salesforce Commerce Cloud publishes 26 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Shopper API, Tenants API, Turnstile API, and 3 more. Tagged areas include Commerce, E-Commerce, Headless Commerce, Salesforce, and B2C Commerce.
 
 
   The Salesforce Commerce Cloud catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -671,16 +685,16 @@ rate_limits:
   slug: salesforce-commerce-cloud-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 110
+  effective_rule_count: 112
   extends:
   - spectral:oas
   name: Salesforce Commerce Cloud API Rules
-  rule_count: 69
+  rule_count: 71
   severity_counts:
-    error: 40
+    error: 45
     hint: 0
-    info: 6
-    warn: 23
+    info: 9
+    warn: 17
   slug: salesforce-commerce-cloud-rules
 scopes:
 - name: Salesforce Commerce Cloud Scopes
@@ -689,7 +703,7 @@ scopes:
   summary_line: 52 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 64.2
+  composite: 65.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -704,25 +718,25 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 56.95
+    base: 57.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.19
+    uncapped: 65.09
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 81.8
     catalog_earned_first_party: 16.0
     catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 0.9
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 71.1
-    developer_ergonomics: 66.9
+    developer_ergonomics: 71.4
     discoverability: 76.7
     operational_transparency: 40.5
-  previous_composite: 66.9
+  previous_composite: 64.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -732,15 +746,15 @@ score:
       marker_coverage: 0.0
       total: 4
     mcp: first-party
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

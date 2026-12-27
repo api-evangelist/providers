@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -115,6 +117,57 @@ collections:
   name: TravelCenters of America API
   slug: open-travelcenters-of-america
 common:
+- group: design
+  href: https://artifacts.apis.io/travelcenters-of-america/rules/travelcenters-of-america-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/travelcenters-of-america-rules.yml
+- group: design
+  href: https://artifacts.apis.io/travelcenters-of-america/rules/travelcenters-of-america-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/travelcenters-of-america-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/travelcenters-of-america/data-model/travelcenters-of-america-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/travelcenters-of-america-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/travelcenters-of-america/errors/travelcenters-of-america-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/travelcenters-of-america-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/travelcenters-of-america/conformance/travelcenters-of-america-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/travelcenters-of-america-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/travelcenters-of-america/hosts/travelcenters-of-america-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/travelcenters-of-america-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/travelcenters-of-america/vendors/travelcenters-of-america-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/travelcenters-of-america-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.ta-petro.com/terms-conditions-web/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.ta-petro.com/privacy-policy-web/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.ta-petro.com/newsroom/
+- group: start
+  title: ''
+  type: Login
+  url: https://www.ta-petro.com/my-account/log-in/
 - group: commercial
   href: https://artifacts.apis.io/travelcenters-of-america/plans/travelcenters-of-america-plans-pricing.yml
   title: ''
@@ -169,6 +222,14 @@ common:
   title: ''
   type: Signup
   url: https://services.accessta.com/APIRequest/DevApiRequest
+coverage:
+  checked: '2026-12-21'
+  detail: Access to OpenAPI spec at https://api.accessta.com/v1/openapi.json is blocked by authentication.
+  evidence:
+  - status: 403
+    url: https://api.accessta.com/v1/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-03-24'
 description: TravelCenters of America is the largest publicly traded full-service travel center network in the United States, operating under the TA, Petro Stopping Centers, and TA Express brands. The company provides REST APIs for truck service work order management, retail location data, fuel codes, pricing, parking availability, and shower availability.
 examples:
@@ -211,7 +272,7 @@ overview: 'TravelCenters of America publishes 1 API contract, indexed on the [AP
   The TravelCenters of America catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  TravelCenters of America''s developer surface includes engineering blog, authentication, documentation, signup flow, and 8 more developer resources.'
+  TravelCenters of America''s developer surface includes engineering blog, authentication, documentation, signup flow, and 19 more developer resources.'
 plans:
 - name: TravelCenters of America Plans Pricing
   plan_count: 3
@@ -263,50 +324,52 @@ rules:
   slug: travelcenters-of-america-rules
 score:
   band: thin
-  composite: 32.9
+  composite: 38.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.4
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 12.4
+      score: 19.8
       weight: 0.15
-    base: 33.33
+    base: 37.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.93
+    uncapped: 38.16
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 31
     catalog_earned: 65.4
     catalog_earned_first_party: 0.0
     catalog_gap: 49.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 5.3
   facets:
-    access_clarity: 17.0
-    contract_governance: 27.3
+    access_clarity: 34.0
+    contract_governance: 31.8
     contract_quality: 65.3
     developer_ergonomics: 14.0
-    discoverability: 66.1
+    discoverability: 67.9
     operational_transparency: 7.1
-  previous_composite: 32.7
+  previous_composite: 32.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

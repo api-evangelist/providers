@@ -208,18 +208,25 @@ skill_count: 7
 skills:
 - name: dataset-columns
   slug: breakerdesk-com-dataset-columns
+  url: https://artifacts.apis.io/breakerdesk-com/skills/breakerdesk-com-dataset-columns.md
 - name: dataset-compare
   slug: breakerdesk-com-dataset-compare
+  url: https://artifacts.apis.io/breakerdesk-com/skills/breakerdesk-com-dataset-compare.md
 - name: dataset-provenance
   slug: breakerdesk-com-dataset-provenance
+  url: https://artifacts.apis.io/breakerdesk-com/skills/breakerdesk-com-dataset-provenance.md
 - name: dataset-row
   slug: breakerdesk-com-dataset-row
+  url: https://artifacts.apis.io/breakerdesk-com/skills/breakerdesk-com-dataset-row.md
 - name: dataset-search
   slug: breakerdesk-com-dataset-search
+  url: https://artifacts.apis.io/breakerdesk-com/skills/breakerdesk-com-dataset-search.md
 - name: dataset-stats
   slug: breakerdesk-com-dataset-stats
+  url: https://artifacts.apis.io/breakerdesk-com/skills/breakerdesk-com-dataset-stats.md
 - name: dataset-top
   slug: breakerdesk-com-dataset-top
+  url: https://artifacts.apis.io/breakerdesk-com/skills/breakerdesk-com-dataset-top.md
 slug: breakerdesk-com
 tags:
 - Company

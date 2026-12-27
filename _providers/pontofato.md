@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 63.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 3
@@ -68,188 +70,488 @@ apis:
   conformant_ops: 0
   description: The Apis.json API from PontoFato — 1 operation(s) for apis.json.
   name: PontoFato Apis.json API
+  phrasing_intents:
+  - id: get_apis_json
+    intent: Get the APIs.json index
+    question: Where is the APIs.json index that APIs.io harvests?
+  phrasing_ops: 1
   slug: pontofato-apis-json-api
 - baseURL: https://pontofato.com
   baseurl_source: spec
   conformant_ops: 0
   description: The Buscar API from PontoFato — 1 operation(s) for buscar.
   name: PontoFato Buscar API
+  phrasing_intents:
+  - id: buscar
+    intent: Search addresses by text
+    question: How do I find an address by name in a city and state?
+  phrasing_ops: 1
   slug: pontofato-buscar-api
 - baseURL: https://pontofato.com
   baseurl_source: spec
   description: The Cep API from PontoFato — 2 operation(s) for cep.
   name: PontoFato Cep API
+  phrasing_intents:
+  - id: cep
+    intent: Look up a CEP's CNEFE points
+    question: Which CNEFE points exist for a Brazilian postal code?
+  - id: unidades
+    intent: List the units of a CEP
+    question: Which apartments or stores are registered at a CEP?
+  phrasing_ops: 2
   slug: pontofato-cep-api
 - baseURL: https://pontofato.com
   baseurl_source: spec
   description: The Contact API from PontoFato — 1 operation(s) for contact.
   name: PontoFato Contact API
+  phrasing_intents:
+  - id: contact
+    intent: Contact support with a message
+    question: Can I send a support message to Pontofato through the API?
+  phrasing_ops: 1
   slug: pontofato-contact-api
 - baseURL: https://pontofato.com
   baseurl_source: spec
   description: The Credito API from PontoFato — 1 operation(s) for credito.
   name: PontoFato Credito API
+  phrasing_intents:
+  - id: post_api_credito
+    intent: Buy prepaid credit with US dollars
+    question: How do I buy prepaid credit for a set amount of US dollars?
+  - id: get_api_credito
+    intent: Check credit balance and recent movements
+    question: How much credit do I have left and what has moved recently?
+  - id: get_api_credito_x402_saude
+    intent: Check the x402 verifier health
+    question: Is the x402 verifier working and how many tasks does it have?
+  - id: get_api_credito_barrados_saude
+    intent: List people blocked on this site in the last 24 hours
+    question: Who paid and got blocked on this site in the last 24 hours?
+  - id: get_api_credito_conta
+    intent: Get the session account's credit balance
+    question: What is the balance of the account I am signed in to?
+  - id: post_api_credito_conta
+    intent: Link prepaid credit to my session account
+    question: How do I link credit I bought without an account to my signed-in account?
+  - id: get_api_credito_indicacao
+    intent: Get my referral link and progress
+    question: What is my referral link and how many friends have I invited?
+  - id: post_api_credito_indicacao
+    intent: Record a referral sign-up
+    question: How do I record that someone joined through my referral link?
+  phrasing_ops: 15
   slug: pontofato-credito-api
 - baseURL: https://pontofato.com
   baseurl_source: spec
   conformant_ops: 1
   description: The Empresas API from PontoFato — 1 operation(s) for empresas.
   name: PontoFato Empresas API
+  phrasing_intents:
+  - id: empresas
+    intent: Find CNPJs in a postal code
+    question: Which CNPJs are registered in a postal code?
+  phrasing_ops: 1
   slug: pontofato-empresas-api
 - baseURL: https://pontofato.com
   baseurl_source: spec
   conformant_ops: 1
   description: The Health API from PontoFato — 1 operation(s) for health.
   name: PontoFato Health API
+  phrasing_intents:
+  - id: health
+    intent: Check database and coverage health
+    question: Is the database up and which states does it cover?
+  phrasing_ops: 1
   slug: pontofato-health-api
 - baseURL: https://pontofato.com
   baseurl_source: spec
   conformant_ops: 1
   description: The Local API from PontoFato — 1 operation(s) for local.
   name: PontoFato Local API
+  phrasing_intents:
+  - id: get_api_local
+    intent: Get my city and state from Cloudflare
+    question: Which city and state is my request coming from, per Cloudflare?
+  phrasing_ops: 1
   slug: pontofato-local-api
 - baseURL: https://pontofato.com
   baseurl_source: spec
   description: The Mcp API from PontoFato — 1 operation(s) for mcp.
   name: PontoFato MCP API
+  phrasing_intents:
+  - id: post_mcp
+    intent: Connect to the MCP server
+    question: How do I connect to the MCP server and list its tools?
+  phrasing_ops: 1
   slug: pontofato-mcp-api
 - baseURL: https://pontofato.com
   baseurl_source: spec
   conformant_ops: 1
   description: The Metrics API from PontoFato — 1 operation(s) for metrics.
   name: PontoFato Metrics API
+  phrasing_intents:
+  - id: get_api_metrics
+    intent: Get the operator dashboard metrics
+    question: How much has the API been used over the last seven days?
+  phrasing_ops: 1
   slug: pontofato-metrics-api
 - baseURL: https://pontofato.com
   baseurl_source: spec
   description: The Okf API from PontoFato — 1 operation(s) for okf.
   name: PontoFato Okf API
+  phrasing_intents:
+  - id: get_okf_by_arquivo
+    intent: Get an Open Knowledge Format bundle
+    question: How do I get the Open Knowledge Format bundle for a record?
+  - id: get_okf_by_tipo_by_id_md
+    intent: Get an Open Knowledge Format record as markdown
+    question: Can I get a CEP record as OKF markdown?
+  phrasing_ops: 2
   slug: pontofato-okf-api
 - baseURL: https://pontofato.com
   baseurl_source: spec
   conformant_ops: 1
   description: The PontoFato API from PontoFato — 1 operation(s) for pontofato.
   name: PontoFato Ponto Fato API
+  phrasing_intents:
+  - id: api_index
+    intent: List the API index and MCP tools
+    question: What does the Ponto Fato API index describe?
+  phrasing_ops: 1
   slug: pontofato-pontofato-api
 - baseURL: https://pontofato.com
   baseurl_source: spec
   conformant_ops: 1
   description: The Proximo API from PontoFato — 1 operation(s) for proximo.
   name: PontoFato Proximo API
+  phrasing_intents:
+  - id: proximo
+    intent: Find the nearest CNEFE point
+    question: Which CNEFE point is closest to a given latitude and longitude?
+  phrasing_ops: 1
   slug: pontofato-proximo-api
 - baseURL: https://pontofato.com
   baseurl_source: spec
   description: The Raio API from PontoFato — 1 operation(s) for raio.
   name: PontoFato Raio API
+  phrasing_intents:
+  - id: raio
+    intent: Find CEPs within a radius of a point
+    question: Which CEPs are within 2000 meters of a given address?
+  phrasing_ops: 1
   slug: pontofato-raio-api
 - baseURL: https://pontofato.com
   baseurl_source: spec
   description: The Vizinhanca API from PontoFato — 1 operation(s) for vizinhanca.
   name: PontoFato Vizinhanca API
+  phrasing_intents:
+  - id: vizinhanca
+    intent: Find businesses near a location
+    question: Which active businesses are near a given CEP?
+  phrasing_ops: 1
   slug: pontofato-vizinhanca-api
 - baseURL: https://pontofato.com
   baseurl_source: spec
   description: The .well Known API from PontoFato — 1 operation(s) for .well known.
   name: PontoFato .well Known API
+  phrasing_intents:
+  - id: get_well_known_by_arquivo
+    intent: Read the well-known discovery file
+    question: How do I read the well-known discovery document for a file?
+  phrasing_ops: 1
   slug: pontofato-well-known-api
 - baseURL: https://pontofato.com
   baseurl_source: declared
   description: The Account API from PontoFato — 10 operation(s) for account.
   name: PontoFato Account API
+  phrasing_intents:
+  - id: get_api_account_profile
+    intent: Read my account profile
+    question: What name, locale and time zone does my account use?
+  - id: get_api_account_avatar
+    intent: Get my account profile photo
+    question: Can I download my profile picture?
+  - id: get_api_account_keys
+    intent: List my API keys
+    question: Which API keys do I have?
+  - id: post_api_account_keys_create
+    intent: Create an API key
+    question: How do I generate an API key for a script?
+  - id: post_api_account_keys_revoke
+    intent: Revoke an API key
+    question: How do I stop an API key from working?
+  - id: get_api_account_apps
+    intent: List connected apps
+    question: Which apps have access to my account?
+  - id: post_api_account_apps_revoke
+    intent: Disconnect an app
+    question: How do I disconnect an app from my account?
+  - id: get_api_account_callouts
+    intent: List closed notices
+    question: Which notices have I closed?
+  phrasing_ops: 10
   slug: pontofato-account-api
 - baseURL: https://pontofato.com
   baseurl_source: declared
   description: The Acesso API from PontoFato — 1 operation(s) for acesso.
   name: PontoFato Acesso API
+  phrasing_intents:
+  - id: api_access
+    intent: Discover the monthly data package
+    question: What does the monthly data package include and how much does it cost?
+  - id: api_access_buy
+    intent: Buy 1000 basic data reads for $0.10
+    question: How do I buy 1000 basic data reads for $0.10?
+  phrasing_ops: 2
   slug: pontofato-acesso-api
 - baseURL: https://pontofato.com
   baseurl_source: declared
   description: The Agent.json API from PontoFato — 1 operation(s) for agent.json.
   name: PontoFato Agent.json API
+  phrasing_intents:
+  - id: get_agent_json
+    intent: Get the agent card
+    question: What does the agent card contain?
+  phrasing_ops: 1
   slug: pontofato-agent-json-api
 - baseURL: https://pontofato.com
   baseurl_source: declared
   description: The Auth API from PontoFato — 8 operation(s) for auth.
   name: PontoFato Auth API
+  phrasing_intents:
+  - id: get_api_auth_bootstrap
+    intent: Start the browser sign-in flow
+    question: How does the browser get a CSRF token to sign in?
+  - id: post_api_auth_logout
+    intent: End the current session
+    question: How do I revoke the session I'm signed in with?
+  - id: post_api_auth_pwa_install
+    intent: Install a personal app
+    question: How do I install a personal app for my account?
+  - id: post_api_auth_pwa_restore
+    intent: Restore an installed app
+    question: How do I restore an app I already installed?
+  - id: get_api_auth_pwa_manifest
+    intent: Read the app installation manifest
+    question: Where is the private manifest for my installed app?
+  - id: post_api_auth_wallet_agent_start
+    intent: Start a wallet credential for an agent
+    question: How does an agent without an account prove ownership of a wallet?
+  - id: post_api_auth_wallet_agent_token
+    intent: Get the wallet credential
+    question: How do I turn the wallet signature into a credential?
+  - id: post_api_auth_claim_wallets
+    intent: Move wallet rights to the account
+    question: What happens to what wallets did before I signed in?
+  phrasing_ops: 8
   slug: pontofato-auth-api
 - baseURL: https://pontofato.com
   baseurl_source: declared
   description: The Billing API from PontoFato — 1 operation(s) for billing.
   name: PontoFato Billing API
+  phrasing_intents:
+  - id: pricing
+    intent: Discover billing and prepaid credit options
+    question: What prepaid credit options are available for my account?
+  phrasing_ops: 1
   slug: pontofato-billing-api
 - baseURL: https://pontofato.com
   baseurl_source: declared
   description: The Consulta API from PontoFato — 7 operation(s) for consulta.
   name: PontoFato Consulta API
+  phrasing_intents:
+  - id: get_api_consulta_cadastro_by_cnpj
+    intent: Get a company's basic registration record
+    question: How do I get a company's name, status and address from its CNPJ?
+  - id: get_api_consulta_endereco_by_cep
+    intent: List addresses and companies for a CEP
+    question: Which addresses and companies are located at a given CEP?
+  - id: get_api_consulta_cep_by_cep
+    intent: Look up an address by CEP
+    question: What address matches a postal code?
+  - id: get_api_consulta_sugerir
+    intent: Suggest companies by name, CNPJ or contact
+    question: Can I suggest companies by name, phone or email?
+  - id: get_api_consulta
+    intent: Check the free allowance and offers
+    question: How many free company lookups do I have left today?
+  - id: get_api_consulta_cnpj_by_cnpj
+    intent: Look up a company with its CNIA and sanctions
+    question: Can I require a CNIA check when looking up a company?
+  - id: post_api_consulta_planos_by_oferta
+    intent: Buy a plan or package
+    question: How do I buy a plan with my credit or x402 wallet?
+  phrasing_ops: 7
   slug: pontofato-consulta-api
 - baseURL: https://pontofato.com
   baseurl_source: declared
   description: The Enderecos API from PontoFato — 1 operation(s) for enderecos.
   name: PontoFato Enderecos API
+  phrasing_intents:
+  - id: get_enderecos_uf_by_uf_cep_by_cep
+    intent: Look up a CEP address record
+    question: What is the address for a Brazilian postal code?
+  phrasing_ops: 1
   slug: pontofato-enderecos-api
 - baseURL: https://pontofato.com
   baseurl_source: declared
   description: The Erro Cliente API from PontoFato — 1 operation(s) for erro cliente.
   name: PontoFato Erro Cliente API
+  phrasing_intents:
+  - id: post_api_erro_cliente
+    intent: Report a browser or app error
+    question: How do I report a JavaScript error from the browser to the owner?
+  phrasing_ops: 1
   slug: pontofato-erro-cliente-api
 - baseURL: https://pontofato.com
   baseurl_source: declared
   description: The Funil API from PontoFato — 3 operation(s) for funil.
   name: PontoFato Funil API
+  phrasing_intents:
+  - id: post_api_funil
+    intent: Report funnel steps from the browser
+    question: How does the page report funnel events back to the funnel log?
+  - id: get_api_funil_arquivos
+    intent: List funnel log days
+    question: Which days have funnel logs stored?
+  - id: get_api_funil_arquivo
+    intent: Read a funnel log part
+    question: How do I read a part of the funnel log for one day?
+  phrasing_ops: 3
   slug: pontofato-funil-api
 - baseURL: https://pontofato.com
   baseurl_source: declared
   description: The Me API from PontoFato — 1 operation(s) for me.
   name: PontoFato Me API
+  phrasing_intents:
+  - id: get_api_me
+    intent: Get the current global account
+    question: Which global account is this product signed in as?
+  phrasing_ops: 1
   slug: pontofato-me-api
 - baseURL: https://pontofato.com
   baseurl_source: declared
   description: The Pagamento API from PontoFato — 1 operation(s) for pagamento.
   name: PontoFato Pagamento API
+  phrasing_intents:
+  - id: post_api_pagamento_aberto
+    intent: Report a payment was shown
+    question: How do I tell the payment system a charge was shown to the customer?
+  phrasing_ops: 1
   slug: pontofato-pagamento-api
 - baseURL: https://pontofato.com
   baseurl_source: declared
   description: The Partners API from PontoFato — 1 operation(s) for partners.
   name: PontoFato Partners API
+  phrasing_intents:
+  - id: get_api_partners
+    intent: List ad packages and pending campaigns
+    question: What ad packages are available for fixed-price placements?
+  - id: post_api_partners
+    intent: Submit and pay for an ad package
+    question: How do I buy a fixed-price ad package?
+  phrasing_ops: 2
   slug: pontofato-partners-api
 - baseURL: https://pontofato.com
   baseurl_source: declared
   description: The Pontos API from PontoFato — 1 operation(s) for pontos.
   name: PontoFato Pontos API
+  phrasing_intents:
+  - id: get_api_pontos
+    intent: Get addresses in a map area
+    question: How do I get the addresses of every building in a city block?
+  phrasing_ops: 1
   slug: pontofato-pontos-api
 - baseURL: https://pontofato.com
   baseurl_source: declared
   description: The Pricing API from PontoFato — 1 operation(s) for pricing.
   name: PontoFato Pricing API
+  phrasing_intents:
+  - id: get_api_pricing
+    intent: Get current prices and free allowances
+    question: What is the current price of the API and how much is free?
+  phrasing_ops: 1
   slug: pontofato-pricing-api
 - baseURL: https://pontofato.com
   baseurl_source: declared
   description: The Realtime API from PontoFato — 1 operation(s) for realtime.
   name: PontoFato Realtime API
+  phrasing_intents:
+  - id: post_api_realtime_ticket
+    intent: Get a short-lived ticket for a live screen
+    question: How does a screen get access to a live channel?
+  phrasing_ops: 1
   slug: pontofato-realtime-api
 - baseURL: https://pontofato.com
   baseurl_source: declared
   description: The Relatorio API from PontoFato — 3 operation(s) for relatorio.
   name: PontoFato Relatorio API
+  phrasing_intents:
+  - id: get_api_relatorio_preco
+    intent: Get the price of a location report
+    question: How much does one-off commercial location report cost?
+  - id: get_api_relatorio
+    intent: Check if I already own a location report
+    question: Do I already own a commercial location report for a postal code?
+  - id: post_api_relatorio
+    intent: Buy and generate a location report
+    question: How do I buy a commercial location report for a postal code?
+  - id: get_api_relatorio_by_cep
+    intent: Check ownership of a location report by postal code
+    question: Do I already own the location report for a given postal code?
+  - id: post_api_relatorio_by_cep
+    intent: Order a commercial location report by postal code
+    question: Can I order a one-off report for a postal code?
+  phrasing_ops: 5
   slug: pontofato-relatorio-api
 - baseURL: https://pontofato.com
   baseurl_source: declared
   description: The Sugerir API from PontoFato — 1 operation(s) for sugerir.
   name: PontoFato Sugerir API
+  phrasing_intents:
+  - id: sugerir
+    intent: Suggest places for a partial CEP or street
+    question: Can I get CEP suggestions for a partial postal code?
+  phrasing_ops: 1
   slug: pontofato-sugerir-api
 - baseURL: https://pontofato.com
   baseurl_source: declared
   description: The Visit API from PontoFato — 1 operation(s) for visit.
   name: PontoFato Visit API
+  phrasing_intents:
+  - id: post_api_visit
+    intent: Record a visit to a page
+    question: How do I record a visit to a page from the browser?
+  phrasing_ops: 1
   slug: pontofato-visit-api
 - baseURL: https://pontofato.com
   baseurl_source: declared
   description: The Vitrine API from PontoFato — 4 operation(s) for vitrine.
   name: PontoFato Vitrine API
+  phrasing_intents:
+  - id: get_api_vitrine
+    intent: Get the public product vitrine
+    question: How many visitors and agents does the product have, according to the public vitrine?
+  - id: get_api_vitrine_operador
+    intent: Get the operator dashboard vitrine
+    question: What does the operator dashboard see for the product?
+  - id: get_api_vitrine_painel
+    intent: Get the house dashboard vitrine
+    question: What does the house dashboard show for the product?
+  - id: get_api_vitrine_cursores
+    intent: Get product cursor timestamps
+    question: When did each product cursor last update?
+  phrasing_ops: 4
   slug: pontofato-vitrine-api
 - baseURL: https://pontofato.com
   baseurl_source: declared
   description: The X402 API from PontoFato — 1 operation(s) for x402.
   name: PontoFato X402 API
+  phrasing_intents:
+  - id: get_api_x402_cnpj_by_cnpj
+    intent: Look up a CNPJ without an account
+    question: Can I look up a company's Federal Revenue record without an account?
+  phrasing_ops: 1
   slug: pontofato-x402-api
 artifact_total: 73
 common:
@@ -612,7 +914,7 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 61.7
     contract_governance: 35.6
@@ -620,7 +922,7 @@ score:
     developer_ergonomics: 37.8
     discoverability: 73.3
     operational_transparency: 52.4
-  previous_composite: 57.5
+  previous_composite: 57.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -637,8 +939,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -661,12 +963,16 @@ skill_count: 4
 skills:
 - name: resolve-a-brazilian-cep-to-official-ibge-coordinates
   slug: pontofato-cep-to-coordinates
+  url: https://artifacts.apis.io/pontofato/skills/pontofato-cep-to-coordinates.md
 - name: find-companies-at-and-around-a-brazilian-location
   slug: pontofato-companies-at-location
+  url: https://artifacts.apis.io/pontofato/skills/pontofato-companies-at-location.md
 - name: getting-started
   slug: pontofato-getting_started-skill
+  url: https://artifacts.apis.io/pontofato/skills/pontofato-getting_started-skill.md
 - name: pay-for-pontofato-calls-with-x402-or-prepaid-credit
   slug: pontofato-pay-with-x402
+  url: https://artifacts.apis.io/pontofato/skills/pontofato-pay-with-x402.md
 slug: pontofato
 tags:
 - Brazilian CEP

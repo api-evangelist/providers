@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: REST + GraphQL API for TokenBot copy-trading — manage exchange accounts, strategies, copiers, trades, notifications, rewards, withdrawals, API keys, and webhooks. API-key or secp256k1 signed-request a
@@ -263,8 +265,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 17.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -284,10 +286,13 @@ skill_count: 3
 skills:
 - name: Connect an exchange and start copy-trading a strategy
   slug: mammoth-media-connect-and-copy
+  url: https://artifacts.apis.io/mammoth-media/skills/mammoth-media-connect-and-copy.md
 - name: Monitor trades and react to fills
   slug: mammoth-media-monitor-trades
+  url: https://artifacts.apis.io/mammoth-media/skills/mammoth-media-monitor-trades.md
 - name: Subscribe to and verify TokenBot webhooks
   slug: mammoth-media-webhooks
+  url: https://artifacts.apis.io/mammoth-media/skills/mammoth-media-webhooks.md
 slug: mammoth-media
 tags:
 - Company

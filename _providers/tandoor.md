@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://app.tandoor.dev/api/
@@ -2148,8 +2150,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 29.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2172,10 +2174,13 @@ skill_count: 3
 skills:
 - name: tandoor-import-recipe-from-url
   slug: tandoor-import-recipe-from-url
+  url: https://artifacts.apis.io/tandoor/skills/tandoor-import-recipe-from-url.md
 - name: tandoor-plan-meals-and-build-shopping-list
   slug: tandoor-plan-meals-and-build-shopping-list
+  url: https://artifacts.apis.io/tandoor/skills/tandoor-plan-meals-and-build-shopping-list.md
 - name: tandoor-safe-cleanup-foods-and-keywords
   slug: tandoor-safe-cleanup-foods-and-keywords
+  url: https://artifacts.apis.io/tandoor/skills/tandoor-safe-cleanup-foods-and-keywords.md
 slug: tandoor
 tags:
 - Recipes

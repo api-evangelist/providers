@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.0
-  scored_at: '2026-12-20'
+  score: 31.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -413,8 +415,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -433,26 +435,37 @@ skill_count: 11
 skills:
 - name: fighterapi-com-get-event
   slug: fighterapi-com-get-event
+  url: https://artifacts.apis.io/fighterapi-com/skills/fighterapi-com-get-event.md
 - name: fighterapi-com-get-fight
   slug: fighterapi-com-get-fight
+  url: https://artifacts.apis.io/fighterapi-com/skills/fighterapi-com-get-fight.md
 - name: fighterapi-com-get-fighter-fights
   slug: fighterapi-com-get-fighter-fights
+  url: https://artifacts.apis.io/fighterapi-com/skills/fighterapi-com-get-fighter-fights.md
 - name: fighterapi-com-get-fighter
   slug: fighterapi-com-get-fighter
+  url: https://artifacts.apis.io/fighterapi-com/skills/fighterapi-com-get-fighter.md
 - name: fighterapi-com-get-leaders
   slug: fighterapi-com-get-leaders
+  url: https://artifacts.apis.io/fighterapi-com/skills/fighterapi-com-get-leaders.md
 - name: fighterapi-com-get-line-movement
   slug: fighterapi-com-get-line-movement
+  url: https://artifacts.apis.io/fighterapi-com/skills/fighterapi-com-get-line-movement.md
 - name: fighterapi-com-get-odds
   slug: fighterapi-com-get-odds
+  url: https://artifacts.apis.io/fighterapi-com/skills/fighterapi-com-get-odds.md
 - name: fighterapi-com-get-ratings
   slug: fighterapi-com-get-ratings
+  url: https://artifacts.apis.io/fighterapi-com/skills/fighterapi-com-get-ratings.md
 - name: fighterapi-com-get-schedule
   slug: fighterapi-com-get-schedule
+  url: https://artifacts.apis.io/fighterapi-com/skills/fighterapi-com-get-schedule.md
 - name: fighterapi-com-list-events
   slug: fighterapi-com-list-events
+  url: https://artifacts.apis.io/fighterapi-com/skills/fighterapi-com-list-events.md
 - name: fighterapi-com-search-fighters
   slug: fighterapi-com-search-fighters
+  url: https://artifacts.apis.io/fighterapi-com/skills/fighterapi-com-search-fighters.md
 slug: fighterapi-com
 tags:
 - Sports

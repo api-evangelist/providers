@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 45.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://www.pathwren.workers.dev
@@ -269,7 +271,7 @@ score:
     catalog_gap: 65.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 25.5
     contract_governance: 31.8
@@ -277,7 +279,7 @@ score:
     developer_ergonomics: 55.2
     discoverability: 76.7
     operational_transparency: 38.1
-  previous_composite: 46.9
+  previous_composite: 47.2
   provenance:
     conformance: first-party
     contracts:
@@ -293,8 +295,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 24.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -318,12 +320,16 @@ skill_count: 4
 skills:
 - name: build-robots-policy
   slug: pathwren-build-robots-policy
+  url: https://artifacts.apis.io/pathwren/skills/pathwren-build-robots-policy.md
 - name: identify-crawler
   slug: pathwren-identify-crawler
+  url: https://artifacts.apis.io/pathwren/skills/pathwren-identify-crawler.md
 - name: monitor-index-freshness
   slug: pathwren-monitor-index-freshness
+  url: https://artifacts.apis.io/pathwren/skills/pathwren-monitor-index-freshness.md
 - name: verify-crawler-ip
   slug: pathwren-verify-crawler-ip
+  url: https://artifacts.apis.io/pathwren/skills/pathwren-verify-crawler-ip.md
 slug: pathwren
 tags:
 - AI Crawlers

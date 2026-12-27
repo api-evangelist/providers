@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -77,86 +79,231 @@ apis:
   baseurl_source: declared
   description: Personal and small business account operations
   name: Truist Financial Accounts API
+  phrasing_intents:
+  - id: listPersonalAccounts
+    intent: List personal and small business accounts
+    question: Which personal and small business deposit accounts belong to me?
+  - id: getPersonalAccount
+    intent: Get a personal or small business account
+    question: What type and ownership details does one of my personal accounts have?
+  - id: getPersonalAccountBalances
+    intent: Get balances for a personal account
+    question: What is the current and available balance of one of my personal accounts?
+  phrasing_ops: 3
   slug: truist-financial-accounts-api
 - baseURL: https://api.truist.com/v1
   baseurl_source: declared
   description: Commercial banking account operations
   name: Truist Financial Commercial Accounts API
+  phrasing_intents:
+  - id: listCommercialAccounts
+    intent: List commercial deposit accounts
+    question: Which commercial deposit accounts does my organization hold?
+  - id: getCommercialAccount
+    intent: Get a commercial account
+    question: What are the details of one commercial deposit account?
+  - id: getCommercialAccountBalances
+    intent: Get balances for a commercial account
+    question: What is the current and available balance on a commercial account?
+  - id: getCommercialAccountSummary
+    intent: Summarize balances across commercial accounts
+    question: What is my organization's total commercial balance across all accounts?
+  phrasing_ops: 4
   slug: truist-financial-commercial-accounts-api
 - baseURL: https://api.truist.com/v1
   baseurl_source: declared
   description: Commercial account transaction operations
   name: Truist Financial Commercial Transactions API
+  phrasing_intents:
+  - id: listCommercialTransactions
+    intent: List a commercial account's transactions
+    question: What ACH, wire and check transactions cleared in my commercial account last month?
+  - id: getCommercialTransaction
+    intent: Get a commercial transaction
+    question: What are the details of one commercial transaction?
+  phrasing_ops: 2
   slug: truist-financial-commercial-transactions-api
 - baseURL: https://api.truist.com/v1
   baseurl_source: declared
   description: Personal and small business transaction operations
   name: Truist Financial Transactions API
+  phrasing_intents:
+  - id: listPersonalTransactions
+    intent: List personal account transactions
+    question: How do I see my personal account's posted and pending transactions?
+  - id: getPersonalTransaction
+    intent: Get a personal transaction
+    question: How do I look up one transaction on my personal account?
+  phrasing_ops: 2
   slug: truist-financial-transactions-api
 - baseURL: https://api.truist.com/commercial
   baseurl_source: declared
   description: Returns account balances for a specific account
   name: Truist Commercial Account Balance API
+  phrasing_intents:
+  - id: getAccountInfo
+    intent: Get a commercial account's balance
+    question: What is the balance on my commercial account as of a specific date?
+  phrasing_ops: 1
   slug: truist-commercial-account-balance-api
 - baseURL: https://api.truist.com/commercial
   baseurl_source: declared
   description: Eligible accounts for Real Time Payment Credit Transfer
   name: Truist Credit Transfers Account List API
+  phrasing_intents:
+  - id: getEligibleCreditTransfer
+    intent: List accounts eligible for credit transfers
+    question: Which of my accounts can send credit transfers?
+  phrasing_ops: 1
   slug: truist-credit-transfers-account-list-api
 - baseURL: https://api.truist.com/commercial
   baseurl_source: declared
   description: Credit Transfer Acknowledge for an inbound credit transfer
   name: Truist Credit Transfers Acknowledge API
+  phrasing_intents:
+  - id: createRtpPaymentAcknowledgment
+    intent: Acknowledge an inbound credit transfer
+    question: How do I confirm receipt of an incoming RTP credit transfer?
+  phrasing_ops: 1
   slug: truist-credit-transfers-acknowledge-api
 - baseURL: https://api.truist.com/commercial
   baseurl_source: declared
   description: Credit Transfers for a Real Time Payment
   name: Truist Credit Transfers API
+  phrasing_intents:
+  - id: createRtpCreditTransfer
+    intent: Send a real-time credit transfer
+    question: How do I send money to another bank in real time?
+  - id: getRealTimePaymentTransactions
+    intent: List real-time credit transfers
+    question: Which real-time payments have I sent or received on an account?
+  - id: updatePaymentStatus
+    intent: Cancel a credit transfer
+    question: How do I cancel a real-time payment I sent?
+  phrasing_ops: 3
   slug: truist-credit-transfers-api
 - baseURL: https://api.truist.com/commercial
   baseurl_source: declared
   description: Approvals for Real Time Payment Credit Transfer
   name: Truist Credit Transfers Approval/Reject API
+  phrasing_intents:
+  - id: createRtpCreditTransferApprove
+    intent: Approve or reject credit transfers
+    question: How do I approve a batch of real-time credit transfers?
+  - id: getRealTimePaymentApprovals
+    intent: List pending credit transfer approvals
+    question: Which real-time credit transfers are waiting for my approval?
+  phrasing_ops: 2
   slug: truist-credit-transfers-approval-reject-api
 - baseURL: https://api.truist.com/commercial
   baseurl_source: declared
   description: Manage Event Notification Subscriptions
   name: Truist Event Notification Subscriptions API
+  phrasing_intents:
+  - id: createNotificationSubscription
+    intent: Subscribe a callback URL to notifications
+    question: How do I get my app notified when certain events happen by registering a callback URL?
+  - id: getNotificationSubscription
+    intent: Get a notification subscription
+    question: What callback URL and category does a notification subscription have?
+  - id: deleteNotificationSubscription
+    intent: Unsubscribe a callback URL from notifications
+    question: How do I stop my app from receiving notifications by deleting its subscription?
+  phrasing_ops: 3
   slug: truist-event-notification-subscriptions-api
 - baseURL: https://api.truist.com/commercial
   baseurl_source: declared
   description: Manage Event Notifications
   name: Truist Event Notifications API
+  phrasing_intents:
+  - id: publishNotification
+    intent: Publish a notification to the event bus
+    question: How do I publish a notification to the event bus?
+  phrasing_ops: 1
   slug: truist-event-notifications-api
 - baseURL: https://api.truist.com/commercial
   baseurl_source: declared
   description: Get ATM and branch location info - latitude, longitude, address, phone and fax
   name: Truist Location Information API
+  phrasing_intents:
+  - id: searchForAll
+    intent: Find nearby branches and ATMs
+    question: Where are the nearest BB&T branches and ATMs to an address?
+  - id: searchForBranches
+    intent: Find nearby branches
+    question: Which branches are closest to my address?
+  - id: searchForATMs
+    intent: Find nearby ATMs
+    question: Where are the ATMs closest to a ZIP code?
+  phrasing_ops: 3
   slug: truist-location-information-api
 - baseURL: https://api.truist.com/commercial
   baseurl_source: declared
   description: View account money movement details
   name: Truist Money Movement API
+  phrasing_intents:
+  - id: getAccountPaymentNetworks
+    intent: List payment networks available to an account
+    question: Which payment networks can I send money through from this account?
+  phrasing_ops: 1
   slug: truist-money-movement-api
 - baseURL: https://api.truist.com/commercial
   baseurl_source: declared
   description: OAuth 2.0 authorize and token services
   name: Truist OAuth 2.0 API
+  phrasing_intents:
+  - id: authorize
+    intent: Start the OAuth consent flow
+    question: How do I get a customer's consent to share their data?
+  - id: token
+    intent: Exchange a code or refresh token for an access token
+    question: How do I turn an authorization code into an access token?
+  phrasing_ops: 2
   slug: truist-oauth-2-0-api
 - baseURL: https://api.truist.com/commercial
   baseurl_source: declared
   description: Search and view customer or customers
   name: Truist Personal Information API
+  phrasing_intents:
+  - id: getAccountContact
+    intent: Get an account's contact details
+    question: How do I get the contact information for a specific account?
+  - id: getCustomerInfo
+    intent: Get the current customer's personal information
+    question: What personal information is stored for the user I'm signed in as?
+  phrasing_ops: 2
   slug: truist-personal-information-api
 - baseURL: https://api.truist.com/commercial
   baseurl_source: declared
   description: Manage recipients
   name: Truist Recipients API
+  phrasing_intents:
+  - id: createRecipient
+    intent: Register a data recipient
+    question: How do I register my application as a data recipient?
+  - id: getRecipient
+    intent: Get a registered recipient
+    question: What redirect URIs and scopes does a registered recipient have?
+  - id: updateRecipient
+    intent: Update a registered recipient
+    question: How do I change the redirect URIs or scope of an existing recipient?
+  - id: deleteRecipient
+    intent: Delete a registered recipient
+    question: How do I unregister a data recipient?
+  phrasing_ops: 4
   slug: truist-recipients-api
 - baseURL: https://api.truist.com/commercial
   baseurl_source: declared
   description: Request a customer consent grant
   name: Truist User Consent API
+  phrasing_intents:
+  - id: getConsentGrant
+    intent: Get a consent grant
+    question: How do I look up a consent grant by its ID?
+  - id: revokeConsentGrant
+    intent: Revoke a consent grant
+    question: How do I revoke a customer's consent grant?
+  phrasing_ops: 2
   slug: truist-user-consent-api
 artifact_total: 82
 collections:
@@ -598,13 +745,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 49.56
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 73.0
     catalog_earned_first_party: 0.0
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.9
+  delta: 0.0
   facets:
     access_clarity: 31.9
     contract_governance: 45.5
@@ -619,7 +766,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 42.7
+  previous_composite: 49.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -639,9 +786,9 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 36.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 27.8

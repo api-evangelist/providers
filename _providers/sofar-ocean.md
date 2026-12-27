@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -62,21 +64,53 @@ apis:
   baseurl_source: declared
   description: Spotter device discovery
   name: Sofar Ocean Devices API
+  phrasing_intents:
+  - id: getDevices
+    intent: List my Spotter buoys
+    question: Which Spotter buoys are registered to my account?
+  phrasing_ops: 1
   slug: sofar-ocean-devices-api
 - baseURL: https://api.sofarocean.com
   baseurl_source: declared
   description: Data collected by Smart Mooring subsurface sensors
   name: Sofar Ocean Smart Mooring API
+  phrasing_intents:
+  - id: getSensorData
+    intent: Get Smart Mooring sensor data
+    question: How do I get wave and wind data from a Spotter's Smart Mooring sensors?
+  - id: getSensorConfigurationHistory
+    intent: Get Smart Mooring sensor configuration history
+    question: What sensor configurations has a Spotter had over a time window?
+  phrasing_ops: 2
   slug: sofar-ocean-smart-mooring-api
 - baseURL: https://api.sofarocean.com
   baseurl_source: declared
   description: Data collected by onboard Spotter sensors
   name: Sofar Ocean Spotter Data API
+  phrasing_intents:
+  - id: getLatestData
+    intent: Get a Spotter's latest data
+    question: What did my Spotter buoy report most recently?
+  - id: getWaveData
+    intent: Get historical wave and sensor data
+    question: How do I pull wave and wind data from a Spotter over a date range?
+  - id: searchData
+    intent: Search Spotter data in an area
+    question: Can I find all Spotter data within a circle or bounding box over a date range?
+  phrasing_ops: 3
   slug: sofar-ocean-spotter-data-api
 - baseURL: https://api.sofarocean.com
   baseurl_source: declared
   description: Sofar Operational WaveWatch III wave spectra forecast
   name: Sofar Ocean Wave Spectra API
+  phrasing_intents:
+  - id: listWaveSpectraLocations
+    intent: List wave spectra forecast locations
+    question: Which grid points can I request the operational wave spectra forecast for?
+  - id: getWaveSpectra
+    intent: Get wave spectra forecast for a grid point
+    question: How do I download the wave spectra forecast for a single grid point?
+  phrasing_ops: 2
   slug: sofar-ocean-wave-spectra-api
 artifact_total: 16
 asyncapis:
@@ -320,8 +354,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -341,10 +375,13 @@ skill_count: 3
 skills:
 - name: Fetch latest Spotter data
   slug: sofar-ocean-fetch-spotter-data
+  url: https://artifacts.apis.io/sofar-ocean/skills/sofar-ocean-fetch-spotter-data.md
 - name: Query historical and area-based Spotter data
   slug: sofar-ocean-historical-and-area-search
+  url: https://artifacts.apis.io/sofar-ocean/skills/sofar-ocean-historical-and-area-search.md
 - name: Read Smart Mooring subsurface sensor data
   slug: sofar-ocean-smart-mooring-sensors
+  url: https://artifacts.apis.io/sofar-ocean/skills/sofar-ocean-smart-mooring-sensors.md
 slug: sofar-ocean
 tags:
 - Company

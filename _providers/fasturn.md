@@ -36,8 +36,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -45,9 +47,17 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 0
+coverage:
+  checked: '2026-12-23'
+  detail: 'Marked dead 2026-12-23: a portfolio-listing stub already recorded as defunct; fasturn.com does not respond and no other company site was found.'
+  evidence:
+  - status: no response
+    url: https://fasturn.com
+  reason: defunct
+  state: none
 created: '2026-07-17'
 description: Fasturn is a company surfaced as a portfolio company of battery-ventures and added to the API Evangelist network as a stub for enrichment. This profile is a lead awaiting the enrichment pipeline.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/fasturn.png
@@ -73,7 +83,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 0.78
   coverage:
-    artifact_dirs: 0
+    artifact_dirs: 6
     catalog_earned: 17.0
     catalog_earned_first_party: 0.0
     catalog_gap: 98.0
@@ -93,18 +103,17 @@ score:
     reasons:
     - owner: catalog
       reason: no_resolvable_host
-    - owner: catalog
-      reason: never_enriched
   previous_composite: 0.8
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

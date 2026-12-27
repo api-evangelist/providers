@@ -261,8 +261,10 @@ skill_count: 2
 skills:
 - name: compare-dental-software
   slug: dentalsoftwarecompare-com-compare-dental-software
+  url: https://artifacts.apis.io/dentalsoftwarecompare-com/skills/dentalsoftwarecompare-com-compare-dental-software.md
 - name: submit-dental-software-enquiry
   slug: dentalsoftwarecompare-com-submit-dental-software-enquiry
+  url: https://artifacts.apis.io/dentalsoftwarecompare-com/skills/dentalsoftwarecompare-com-submit-dental-software-enquiry.md
 slug: dentalsoftwarecompare-com
 tags:
 - Company

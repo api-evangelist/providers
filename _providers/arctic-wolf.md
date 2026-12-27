@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -61,16 +63,37 @@ apis:
   baseurl_source: declared
   description: The Attachment API from Arctic Wolf — 1 operation(s) for attachment.
   name: Arctic Wolf Attachment API
+  phrasing_intents:
+  - id: getAttachment
+    intent: Get a presigned URL to download a ticket attachment
+    question: How do I download an attachment attached to a ticket?
+  phrasing_ops: 1
   slug: arctic-wolf-attachment-api
 - baseURL: https://ticket-api.managedgw.us001-prod.arcticwolf.net
   baseurl_source: declared
   description: The Comment API from Arctic Wolf — 1 operation(s) for comment.
   name: Arctic Wolf Comment API
+  phrasing_intents:
+  - id: addCommentToTicket
+    intent: Comment on a ticket
+    question: How do I leave a comment on a support ticket?
+  phrasing_ops: 1
   slug: arctic-wolf-comment-api
 - baseURL: https://ticket-api.managedgw.us001-prod.arcticwolf.net
   baseurl_source: declared
   description: The Ticket API from Arctic Wolf — 3 operation(s) for ticket.
   name: Arctic Wolf Ticket API
+  phrasing_intents:
+  - id: listTickets
+    intent: List an organization's tickets
+    question: What tickets are open in my organization?
+  - id: getTicketById
+    intent: Get a ticket's details
+    question: How do I see the full details of one ticket?
+  - id: closeTicket
+    intent: Close a ticket
+    question: How do I close a ticket once it's resolved?
+  phrasing_ops: 3
   slug: arctic-wolf-ticket-api
 artifact_total: 14
 collections:
@@ -307,14 +330,14 @@ rules:
   slug: arctic-wolf-rules
 score:
   band: developing
-  composite: 44.5
+  composite: 44.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.68
+      contribution: 2.8
       facet: regulatory
       mean: 15.1
-      score: 33.0
+      score: 33.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -324,7 +347,7 @@ score:
       weight: 0.1
     base: 42.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.49
+    uncapped: 44.61
   coverage:
     artifact_dirs: 35
     catalog_earned: 53.8
@@ -332,7 +355,7 @@ score:
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.1
   facets:
     access_clarity: 25.5
     contract_governance: 22.0
@@ -340,7 +363,7 @@ score:
     developer_ergonomics: 34.3
     discoverability: 73.2
     operational_transparency: 28.6
-  previous_composite: 44.3
+  previous_composite: 44.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -356,9 +379,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 33.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -385,6 +408,7 @@ skill_count: 1
 skills:
 - name: triage-arctic-wolf-security-tickets
   slug: arctic-wolf-triage-tickets
+  url: https://artifacts.apis.io/arctic-wolf/skills/arctic-wolf-triage-tickets.md
 slug: arctic-wolf
 tags:
 - Company

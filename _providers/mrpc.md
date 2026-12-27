@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -282,7 +284,7 @@ rules:
   slug: mrpc-rules
 score:
   band: developing
-  composite: 43.7
+  composite: 44.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -297,9 +299,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 44.06
+    base: 44.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.71
+    uncapped: 44.42
   coverage:
     artifact_dirs: 21
     catalog_earned: 69.8
@@ -313,7 +315,7 @@ score:
     contract_governance: 35.6
     contract_quality: 47.4
     developer_ergonomics: 51.2
-    discoverability: 64.3
+    discoverability: 71.4
     operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -321,7 +323,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.7
+  previous_composite: 44.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -341,8 +343,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

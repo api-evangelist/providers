@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -497,8 +499,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -521,14 +523,19 @@ skill_count: 5
 skills:
 - name: Submit an email for intelligence and process the webhook
   slug: verisoul-email-intelligence
+  url: https://artifacts.apis.io/verisoul/skills/verisoul-email-intelligence.md
 - name: Run a Face Match liveness verification
   slug: verisoul-face-match
+  url: https://artifacts.apis.io/verisoul/skills/verisoul-face-match.md
 - name: Run an ID Check document verification
   slug: verisoul-id-check
+  url: https://artifacts.apis.io/verisoul/skills/verisoul-id-check.md
 - name: Manage account lists for the rules engine
   slug: verisoul-manage-lists
+  url: https://artifacts.apis.io/verisoul/skills/verisoul-manage-lists.md
 - name: Verify a session and get an account risk decision
   slug: verisoul-verify-session-risk
+  url: https://artifacts.apis.io/verisoul/skills/verisoul-verify-session-risk.md
 slug: verisoul
 tags:
 - Company

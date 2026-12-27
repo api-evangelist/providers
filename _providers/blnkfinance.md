@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 51.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Managed Cloud REST surface covering OAuth auth, a Proxy API to a Core instance, Data API, Filters API, Alerts API, and the MCP endpoint. Auth via API keys or OAuth.
@@ -522,8 +524,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 41.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -550,32 +552,46 @@ skill_count: 14
 skills:
 - name: blnk-core
   slug: blnkfinance-core
+  url: https://artifacts.apis.io/blnkfinance/skills/blnkfinance-core.md
 - name: blnk-documentation
   slug: blnkfinance-documentation
+  url: https://artifacts.apis.io/blnkfinance/skills/blnkfinance-documentation.md
 - name: blnk-fx
   slug: blnkfinance-fx
+  url: https://artifacts.apis.io/blnkfinance/skills/blnkfinance-fx.md
 - name: blnk-implementation
   slug: blnkfinance-implementation
+  url: https://artifacts.apis.io/blnkfinance/skills/blnkfinance-implementation.md
 - name: blnk-inflight
   slug: blnkfinance-inflight
+  url: https://artifacts.apis.io/blnkfinance/skills/blnkfinance-inflight.md
 - name: blnk-ledger-architecture
   slug: blnkfinance-ledger-architecture
+  url: https://artifacts.apis.io/blnkfinance/skills/blnkfinance-ledger-architecture.md
 - name: blnk-naming-patterns
   slug: blnkfinance-naming-patterns
+  url: https://artifacts.apis.io/blnkfinance/skills/blnkfinance-naming-patterns.md
 - name: blnk-precision
   slug: blnkfinance-precision
+  url: https://artifacts.apis.io/blnkfinance/skills/blnkfinance-precision.md
 - name: blnk-queueing
   slug: blnkfinance-queueing
+  url: https://artifacts.apis.io/blnkfinance/skills/blnkfinance-queueing.md
 - name: blnk-sdks
   slug: blnkfinance-sdks
+  url: https://artifacts.apis.io/blnkfinance/skills/blnkfinance-sdks.md
 - name: blnk-support
   slug: blnkfinance-support
+  url: https://artifacts.apis.io/blnkfinance/skills/blnkfinance-support.md
 - name: blnk-transactions
   slug: blnkfinance-transactions
+  url: https://artifacts.apis.io/blnkfinance/skills/blnkfinance-transactions.md
 - name: blnk-watch
   slug: blnkfinance-watch
+  url: https://artifacts.apis.io/blnkfinance/skills/blnkfinance-watch.md
 - name: blnk-webhooks
   slug: blnkfinance-webhooks
+  url: https://artifacts.apis.io/blnkfinance/skills/blnkfinance-webhooks.md
 slug: blnkfinance
 tags:
 - Fintech

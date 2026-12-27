@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -63,23 +65,49 @@ apis:
   conformant_ops: 1
   description: Public read API for the Ballerina Central package registry — list or search packages by keyword and organization, run a full-text search with suggestions and field highlighting, and list the published
   name: Ballerina Packages API
+  phrasing_intents:
+  - id: searchPackages
+    intent: Search or list packages
+    question: How do I find a Ballerina package by name or keyword?
+  - id: fullTextSearchPackages
+    intent: Full-text search published packages
+    question: How do I search published Ballerina packages with full-text matching?
+  - id: listPackageVersions
+    intent: List published versions of a package
+    question: What versions of a package have been published?
+  phrasing_ops: 3
   slug: ballerina-packages-api
 - baseURL: https://api.central.ballerina.io
   baseurl_source: declared
   conformant_ops: 1
   description: Search the connector clients declared inside packages published to Ballerina Central — the outbound integration half of the registry, covering the 727 WSO2-maintained ballerinax connector packages. Ea
   name: Ballerina Connectors API
+  phrasing_intents:
+  - id: searchConnectors
+    intent: Search connector clients in the registry
+    question: Which connector clients are available in Ballerina Central?
+  phrasing_ops: 1
   slug: ballerina-connectors-api
 - baseURL: https://api.central.ballerina.io
   baseurl_source: declared
   conformant_ops: 1
   description: Search the event triggers and listeners declared inside packages published to Ballerina Central — the inbound, event-driven half of the registry, paired with the connector index. Each hit embeds the f
   name: Ballerina Triggers API
+  phrasing_intents:
+  - id: searchTriggers
+    intent: Search event triggers declared by packages
+    question: Which packages declare event triggers I can listen for?
+  phrasing_ops: 1
   slug: ballerina-triggers-api
 - baseURL: https://api.central.ballerina.io
   baseurl_source: declared
   description: Retrieve the complete generated API documentation model for one published package version — every module, client, function, record, type, constant, error, listener, annotation and enum, in both a nest
   name: Ballerina Docs API
+  phrasing_intents:
+  - id: getPackageApiDocs
+    intent: Get the API docs for a package version
+    question: What does the generated API documentation look like for one version of a package?
+  phrasing_ops: 1
   slug: ballerina-docs-api
 artifact_total: 89
 collections:
@@ -535,7 +563,7 @@ score:
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
@@ -543,7 +571,7 @@ score:
     developer_ergonomics: 72.1
     discoverability: 65.0
     operational_transparency: 28.6
-  previous_composite: 56.3
+  previous_composite: 56.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -560,8 +588,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -585,12 +613,16 @@ skill_count: 4
 skills:
 - name: ballerina
   slug: ballerina-ballerina-language
+  url: https://artifacts.apis.io/ballerina/skills/ballerina-ballerina-language.md
 - name: generate-connector-docs
   slug: ballerina-generate-connector-docs
+  url: https://artifacts.apis.io/ballerina/skills/ballerina-generate-connector-docs.md
 - name: generating-connectors
   slug: ballerina-generating-connectors
+  url: https://artifacts.apis.io/ballerina/skills/ballerina-generating-connectors.md
 - name: making-graalvm-compatible
   slug: ballerina-making-graalvm-compatible
+  url: https://artifacts.apis.io/ballerina/skills/ballerina-making-graalvm-compatible.md
 slug: ballerina
 tags:
 - Integration

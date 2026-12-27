@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 1
@@ -62,101 +64,294 @@ apis:
   baseurl_source: declared
   description: Alert management
   name: Broadcom Alerts API
+  phrasing_intents:
+  - id: listAlerts
+    intent: List all alerts
+    question: Which alerts are firing right now?
+  - id: createAlert
+    intent: Create an alert
+    question: How do I create a new alert that fires when a metric crosses a threshold?
+  - id: getAlert
+    intent: Get an alert
+    question: What condition and severity does a specific alert have?
+  - id: updateAlert
+    intent: Update an alert
+    question: Can I change the condition of an existing alert?
+  - id: deleteAlert
+    intent: Delete an alert
+    question: How do I delete an alert I no longer need?
+  phrasing_ops: 5
   slug: broadcom-alerts-api
 - baseURL: https://{instance}.wavefront.com/api/v2
   baseurl_source: declared
   description: API token management
   name: Broadcom API Tokens API
+  phrasing_intents:
+  - id: listApiTokens
+    intent: List my API tokens
+    question: Which API tokens have I created?
+  - id: createApiToken
+    intent: Create an API token
+    question: How do I generate a new API token?
+  phrasing_ops: 2
   slug: broadcom-api-tokens-api
 - baseURL: https://{sddc-manager}/v1
   baseurl_source: declared
   description: Token-based authentication
   name: Broadcom Authentication API
+  phrasing_intents:
+  - id: getToken
+    intent: Get an access token
+    question: How do I get an access token to call the VMware Cloud Foundation API?
+  phrasing_ops: 1
   slug: broadcom-authentication-api
 - baseURL: https://{vcenter}/api
   baseurl_source: declared
   description: Content library management
   name: Broadcom Content Library API
+  phrasing_intents:
+  - id: listContentLibraries
+    intent: List content libraries
+    question: Which content libraries exist in my content library service?
+  phrasing_ops: 1
   slug: broadcom-content-library-api
 - baseURL: https://{instance}.wavefront.com/api/v2
   baseurl_source: declared
   description: Dashboard management
   name: Broadcom Dashboards API
+  phrasing_intents:
+  - id: listDashboards
+    intent: List dashboards
+    question: Which dashboards do I have access to?
+  - id: createDashboard
+    intent: Create a dashboard
+    question: How do I create a new dashboard?
+  - id: getDashboard
+    intent: Get a dashboard
+    question: What sections and tags does a particular dashboard have?
+  - id: updateDashboard
+    intent: Update a dashboard
+    question: How do I rename an existing dashboard?
+  - id: deleteDashboard
+    intent: Delete a dashboard
+    question: How do I delete a dashboard I no longer need?
+  phrasing_ops: 5
   slug: broadcom-dashboards-api
 - baseURL: https://{vcenter}/api
   baseurl_source: declared
   description: Operations for managing datastores
   name: Broadcom Datastores API
+  phrasing_intents:
+  - id: listDatastores
+    intent: List datastores in vCenter
+    question: Which datastores are available in my vCenter Server?
+  phrasing_ops: 1
   slug: broadcom-datastores-api
 - baseURL: https://{instance}.wavefront.com/api/v2
   baseurl_source: declared
   description: Event management
   name: Broadcom Events API
+  phrasing_intents:
+  - id: listEvents
+    intent: List events
+    question: What events have been recorded in my application?
+  - id: createEvent
+    intent: Create an event
+    question: How do I record a custom event in my application?
+  phrasing_ops: 2
   slug: broadcom-events-api
 - baseURL: https://{sddc-manager}/v1
   baseurl_source: declared
   description: Network pool management
   name: Broadcom Network Pools API
+  phrasing_intents:
+  - id: listNetworkPools
+    intent: List network pools
+    question: Which network pools are configured in my SDDC?
+  - id: createNetworkPool
+    intent: Create a network pool
+    question: How do I add a new IP address pool for my networks?
+  phrasing_ops: 2
   slug: broadcom-network-pools-api
 - baseURL: https://{vcenter}/api
   baseurl_source: declared
   description: Operations for managing networks
   name: Broadcom Networks API
+  phrasing_intents:
+  - id: listNetworks
+    intent: List networks in vCenter
+    question: Which networks exist in my vCenter Server?
+  phrasing_ops: 1
   slug: broadcom-networks-api
 - baseURL: https://{instance}.wavefront.com/api/v2
   baseurl_source: declared
   description: Proxy management
   name: Broadcom Proxies API
+  phrasing_intents:
+  - id: listProxies
+    intent: List registered proxies
+    question: Which proxies are registered with the service?
+  - id: getProxy
+    intent: Get a proxy's details
+    question: What are the details of one proxy?
+  - id: deleteProxy
+    intent: Delete a proxy
+    question: How do I remove a proxy?
+  phrasing_ops: 3
   slug: broadcom-proxies-api
 - baseURL: https://{instance}.wavefront.com/api/v2
   baseurl_source: declared
   description: Query metrics data
   name: Broadcom Query API
+  phrasing_intents:
+  - id: queryMetrics
+    intent: Query metrics over a time range
+    question: How do I get metric values for a time range?
+  phrasing_ops: 1
   slug: broadcom-query-api
 - baseURL: https://{vcenter}/api
   baseurl_source: declared
   description: Session management operations
   name: Broadcom Session API
+  phrasing_intents:
+  - id: createSession
+    intent: Log in to vSphere Automation
+    question: How do I authenticate with vSphere Automation?
+  - id: deleteSession
+    intent: Log out of vSphere Automation
+    question: How do I end my vSphere Automation session?
+  phrasing_ops: 2
   slug: broadcom-session-api
 - baseURL: https://{instance}.wavefront.com/api/v2
   baseurl_source: declared
   description: Source management
   name: Broadcom Sources API
+  phrasing_intents:
+  - id: listSources
+    intent: List sources
+    question: Which sources are sending data into my account?
+  - id: getSource
+    intent: Get a source
+    question: How do I look up one source by ID?
+  phrasing_ops: 2
   slug: broadcom-sources-api
 - baseURL: https://{vcenter}/api
   baseurl_source: declared
   description: Tag management and association operations
   name: Broadcom Tagging API
+  phrasing_intents:
+  - id: attachTag
+    intent: Attach a tag to an object
+    question: How do I tag a VM or folder so it shows up in reports?
+  phrasing_ops: 1
   slug: broadcom-tagging-api
 - baseURL: https://{sddc-manager}/v1
   baseurl_source: declared
   description: Asynchronous task monitoring
   name: Broadcom Tasks API
+  phrasing_intents:
+  - id: listTasks
+    intent: List SDDC tasks
+    question: Which SDDC tasks are still running?
+  - id: getTask
+    intent: Get an SDDC task
+    question: What is the status of a specific SDDC task?
+  phrasing_ops: 2
   slug: broadcom-tasks-api
 - baseURL: https://{sddc-manager}/v1
   baseurl_source: declared
   description: System upgrade management
   name: Broadcom Upgrades API
+  phrasing_intents:
+  - id: listUpgrades
+    intent: List available VCF system upgrades
+    question: Which VMware Cloud Foundation upgrades are available for my system?
+  phrasing_ops: 1
   slug: broadcom-upgrades-api
 - baseURL: https://{vcenter}/api
   baseurl_source: declared
   description: Operations for managing virtual machines
   name: Broadcom Virtual Machines API
+  phrasing_intents:
+  - id: listVMs
+    intent: List virtual machines
+    question: Which VMs are running in my vCenter inventory?
+  - id: createVM
+    intent: Create a virtual machine
+    question: How do I create a new VM with a specific guest OS and placement?
+  - id: getVM
+    intent: Get a virtual machine's details
+    question: What are the configuration details of a specific VM?
+  - id: deleteVM
+    intent: Delete a virtual machine
+    question: How do I delete a VM I no longer need?
+  - id: getVMPowerState
+    intent: Get a VM's power state
+    question: Is a particular VM powered on or off?
+  - id: powerOnVM
+    intent: Power on a virtual machine
+    question: How do I power on a VM that is currently off?
+  - id: powerOffVM
+    intent: Power off a virtual machine
+    question: How do I shut down a VM that is running?
+  phrasing_ops: 7
   slug: broadcom-virtual-machines-api
 - baseURL: https://{sddc-manager}/v1
   baseurl_source: declared
   description: Workload domain lifecycle management
   name: Broadcom Workload Domains API
+  phrasing_intents:
+  - id: listDomains
+    intent: List workload domains
+    question: Which workload domains exist in my SDDC?
+  - id: createDomain
+    intent: Create a workload domain
+    question: How do I create a new workload domain with vCenter and compute specs?
+  - id: getDomain
+    intent: Get a workload domain
+    question: What are the details of one workload domain?
+  - id: deleteDomain
+    intent: Delete a workload domain
+    question: How do I delete a workload domain?
+  phrasing_ops: 4
   slug: broadcom-workload-domains-api
 - baseURL: https://{instance}.wavefront.com/api/v2
   baseurl_source: declared
   description: Cluster management
   name: Broadcom Clusters API
+  phrasing_intents:
+  - id: listClusters
+    intent: List all clusters
+    question: Which clusters exist in my SDDC?
+  - id: getCluster
+    intent: Get a cluster's details
+    question: What are the details of one cluster?
+  - id: updateCluster
+    intent: Expand or shrink a cluster
+    question: How do I expand a cluster by adding hosts?
+  - id: listClusters
+    intent: List vCenter clusters
+    question: Which clusters does my vCenter have?
+  phrasing_ops: 4
   slug: broadcom-clusters-api
 - baseURL: https://{instance}.wavefront.com/api/v2
   baseurl_source: declared
   description: ESXi host management
   name: Broadcom Hosts API
+  phrasing_intents:
+  - id: listHosts
+    intent: List all commissioned hosts
+    question: What hosts has SDDC Manager already commissioned for my environment?
+  - id: commissionHosts
+    intent: Commission hosts for VCF
+    question: How do I commission new hosts into VMware Cloud Foundation?
+  - id: getHost
+    intent: Get a host's details
+    question: What are the details of a specific host?
+  - id: listHosts
+    intent: List commissioned hosts
+    question: Which hosts are commissioned in my SDDC?
+  phrasing_ops: 4
   slug: broadcom-hosts-api
 artifact_total: 64
 collections:
@@ -578,13 +773,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 57.6
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 70.8
     catalog_earned_first_party: 0.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
@@ -592,7 +787,7 @@ score:
     developer_ergonomics: 62.2
     discoverability: 80.4
     operational_transparency: 42.9
-  previous_composite: 57.3
+  previous_composite: 57.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -609,8 +804,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -629,14 +824,19 @@ skill_count: 5
 skills:
 - name: broadcom-alerts-manage
   slug: broadcom-alerts-manage
+  url: https://artifacts.apis.io/broadcom/skills/broadcom-alerts-manage.md
 - name: broadcom-api-tokens-create-and-list
   slug: broadcom-api-tokens-create-and-list
+  url: https://artifacts.apis.io/broadcom/skills/broadcom-api-tokens-create-and-list.md
 - name: broadcom-events-list-and-create
   slug: broadcom-events-list-and-create
+  url: https://artifacts.apis.io/broadcom/skills/broadcom-events-list-and-create.md
 - name: broadcom-network-pools-create
   slug: broadcom-network-pools-create
+  url: https://artifacts.apis.io/broadcom/skills/broadcom-network-pools-create.md
 - name: broadcom-session-create-and-delete
   slug: broadcom-session-create-and-delete
+  url: https://artifacts.apis.io/broadcom/skills/broadcom-session-create-and-delete.md
 slug: broadcom
 tags:
 - Cloud Infrastructure

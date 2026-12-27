@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -62,41 +64,129 @@ apis:
   baseurl_source: declared
   description: The Accounts API from BCB Group — 4 operation(s) for accounts.
   name: BCB Group Accounts API
+  phrasing_intents:
+  - id: Accounts_BalanceV4
+    intent: Get an account's balance
+    question: What is the current balance of a BCB Group account?
+  - id: Accounts_ListAccountsV3
+    intent: List accounts
+    question: Which accounts exist in my BCB Group account?
+  - id: Accounts_TransactionDetailV3
+    intent: Get a transaction's details
+    question: What are the details of a specific transaction in an account?
+  - id: Accounts_TransactionsV3
+    intent: List an account's transactions
+    question: What transactions have happened on an account?
+  phrasing_ops: 4
   slug: bcb-group-accounts-api
 - baseURL: https://api.bcb.group
   baseurl_source: declared
   description: The Authentication API from BCB Group — 1 operation(s) for authentication.
   name: BCB Group Authentication API
+  phrasing_intents:
+  - id: Auth_GetTokenV1
+    intent: Get a bearer token for the API
+    question: How do I get a bearer token to call the BCB Group Payments API?
+  phrasing_ops: 1
   slug: bcb-group-authentication-api
 - baseURL: https://api.bcb.group
   baseurl_source: declared
   description: The Beneficiaries API from BCB Group — 2 operation(s) for beneficiaries.
   name: BCB Group Beneficiaries API
+  phrasing_intents:
+  - id: Beneficiaries_CreateBeneficiaryV4
+    intent: Add a beneficiary bank account
+    question: How do I add a beneficiary bank account to my account?
+  - id: Beneficiaries_ListBeneficiariesV3
+    intent: List my beneficiaries
+    question: Which beneficiaries are set up on my account?
+  phrasing_ops: 2
   slug: bcb-group-beneficiaries-api
 - baseURL: https://api.bcb.group
   baseurl_source: declared
   description: The BLINC API from BCB Group — 2 operation(s) for blinc.
   name: BCB Group BLINC API
+  phrasing_intents:
+  - id: Accounts_BlincBeneficiariesV3
+    intent: List BLINC members I'm connected to
+    question: Which BLINC members am I connected to?
+  - id: Accounts_BlincAccountV3
+    intent: Get a BLINC member's account details
+    question: What are the details of a BLINC member's account?
+  phrasing_ops: 2
   slug: bcb-group-blinc-api
 - baseURL: https://api.bcb.group
   baseurl_source: declared
   description: The Notifications API from BCB Group — 1 operation(s) for notifications.
   name: BCB Group Notifications API
+  phrasing_intents:
+  - id: Notifications_PaymentsStatusWebhook
+    intent: Register a webhook for payment status
+    question: How do I get notified when a payment's status changes?
+  phrasing_ops: 1
   slug: bcb-group-notifications-api
 - baseURL: https://api.bcb.group
   baseurl_source: declared
   description: The Payments API from BCB Group — 7 operation(s) for payments.
   name: BCB Group Payments API
+  phrasing_intents:
+  - id: Payments_VerificationOfPayeeApproveV1
+    intent: Approve a payment with a name mismatch
+    question: How do I approve a payment where the beneficiary name doesn't match the account name?
+  - id: Payments_VerificationOfPayeeCancelV1
+    intent: Cancel a payment with a name mismatch
+    question: How do I cancel a payment that failed beneficiary name verification?
+  - id: Payments_AuthorisePaymentV5
+    intent: Make a payment
+    question: How do I send a payment from my account to a beneficiary?
+  - id: Payments_PaymentByIdV1
+    intent: Get a payment by transaction ID
+    question: What are the details of a payment with a given transaction ID?
+  - id: Payments_getPaymentByNonceV1
+    intent: Look up a payment by its nonce
+    question: How can I check the status of a payment from its nonce?
+  - id: Payments_ListPaymentsForAccountV1
+    intent: List payments for an account
+    question: Which payments have been made from my account?
+  - id: Payments_ReverseDepositV1
+    intent: Reverse a deposit
+    question: How do I reverse a deposit that was made by mistake?
+  phrasing_ops: 7
   slug: bcb-group-payments-api
 - baseURL: https://api.bcb.group
   baseurl_source: declared
   description: The Tools API from BCB Group — 1 operation(s) for tools.
   name: BCB Group Tools API
+  phrasing_intents:
+  - id: Tools_BankLookup
+    intent: Get a bank's BIC from an IBAN
+    question: How do I find the BIC of the bank that holds a given IBAN?
+  phrasing_ops: 1
   slug: bcb-group-tools-api
 - baseURL: https://api.bcb.group
   baseurl_source: declared
   description: The Virtual Accounts API from BCB Group — 6 operation(s) for virtual accounts.
   name: BCB Group Virtual Accounts API
+  phrasing_intents:
+  - id: VirtualAccounts_ListAccountsV1
+    intent: List virtual accounts on a segregated account
+    question: Which virtual accounts are set up under my segregated account?
+  - id: VirtualAccounts_AuthorisePaymentV1
+    intent: Pay out from a virtual account
+    question: How do I send a payment from a virtual account?
+  - id: VirtualAccounts_CloseVirtualAccountV1
+    intent: Close a virtual account
+    question: How do I close a virtual account?
+  - id: VirtualAccounts_CreateVirtualAccountV2
+    intent: Create virtual accounts for owners
+    question: How do I create virtual accounts for a batch of owners?
+  - id: VirtualAccounts_UpdateOwnerAddressV1
+    intent: Update a virtual account owner's address
+    question: How do I update the owner's address on a virtual account?
+  - id: VirtualAccounts_UpdateOwnerBankDetailsV1
+    intent: Update a virtual account owner's bank details
+    question: How do I add the owner's bank account details to a virtual account?
+  phrasing_ops: 6
   slug: bcb-group-virtual-accounts-api
 artifact_total: 25
 asyncapis:
@@ -367,7 +457,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 18.2
@@ -375,7 +465,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 26.2
-  previous_composite: 49.9
+  previous_composite: 50.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -392,8 +482,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 30.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -416,10 +506,13 @@ skill_count: 3
 skills:
 - name: Authenticate and check BCB account balances
   slug: bcb-group-authenticate-and-check-balances
+  url: https://artifacts.apis.io/bcb-group/skills/bcb-group-authenticate-and-check-balances.md
 - name: Authorise a BCB payment with idempotency
   slug: bcb-group-authorise-a-payment
+  url: https://artifacts.apis.io/bcb-group/skills/bcb-group-authorise-a-payment.md
 - name: Manage BCB virtual accounts
   slug: bcb-group-manage-virtual-accounts
+  url: https://artifacts.apis.io/bcb-group/skills/bcb-group-manage-virtual-accounts.md
 slug: bcb-group
 tags:
 - Company

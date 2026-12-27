@@ -1,4 +1,19 @@
 ---
+access_model:
+  confidence: high
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - authentication
+  - scopes
+  - rate-limits
+  - security
+  - sandbox
+  trial: false
+  try_now: false
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
@@ -9,7 +24,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
@@ -28,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 67.6
-  scored_at: '2026-12-20'
+  score: 69.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 95
   human_in_the_loop: 0
@@ -397,8 +414,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -425,16 +442,22 @@ skill_count: 6
 skills:
 - name: 1lookup-api
   slug: 1lookup-api
+  url: https://artifacts.apis.io/1lookup/skills/1lookup-api.md
 - name: clean-a-whole-contact-list-with-a-bulk-job
   slug: 1lookup-bulk-list-hygiene
+  url: https://artifacts.apis.io/1lookup/skills/1lookup-bulk-list-hygiene.md
 - name: enrich-a-company-domain-into-firmographics-and-reachable-contact
   slug: 1lookup-enrich-company-and-contact
+  url: https://artifacts.apis.io/1lookup/skills/1lookup-enrich-company-and-contact.md
 - name: 1lookup-mcp
   slug: 1lookup-mcp
+  url: https://artifacts.apis.io/1lookup/skills/1lookup-mcp.md
 - name: run-a-bulk-validation-job-safely-with-idempotent-retries-and-a-s
   slug: 1lookup-run-a-safe-bulk-job
+  url: https://artifacts.apis.io/1lookup/skills/1lookup-run-a-safe-bulk-job.md
 - name: validate-a-contact-before-you-dial-text-or-email-it
   slug: 1lookup-validate-contact-before-outreach
+  url: https://artifacts.apis.io/1lookup/skills/1lookup-validate-contact-before-outreach.md
 slug: 1lookup
 tags:
 - Phone Validation

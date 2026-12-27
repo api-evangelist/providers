@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 64.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 82
   human_in_the_loop: 0
@@ -4141,7 +4143,7 @@ score:
     catalog_gap: 25.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
@@ -4154,7 +4156,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 85.1
+  previous_composite: 85.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -4171,8 +4173,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -4199,52 +4201,76 @@ skill_count: 35
 skills:
 - name: account-health
   slug: zoominfo-account-health
+  url: https://artifacts.apis.io/zoominfo/skills/zoominfo-account-health.md
 - name: account-relationship-recap
   slug: zoominfo-account-relationship-recap
+  url: https://artifacts.apis.io/zoominfo/skills/zoominfo-account-relationship-recap.md
 - name: account-research
   slug: zoominfo-account-research
+  url: https://artifacts.apis.io/zoominfo/skills/zoominfo-account-research.md
 - name: ae-cs-handoff
   slug: zoominfo-ae-cs-handoff
+  url: https://artifacts.apis.io/zoominfo/skills/zoominfo-ae-cs-handoff.md
 - name: build-list
   slug: zoominfo-build-list
+  url: https://artifacts.apis.io/zoominfo/skills/zoominfo-build-list.md
 - name: buying-committee
   slug: zoominfo-buying-committee
+  url: https://artifacts.apis.io/zoominfo/skills/zoominfo-buying-committee.md
 - name: call-coaching
   slug: zoominfo-call-coaching
+  url: https://artifacts.apis.io/zoominfo/skills/zoominfo-call-coaching.md
 - name: call-recap
   slug: zoominfo-call-recap
+  url: https://artifacts.apis.io/zoominfo/skills/zoominfo-call-recap.md
 - name: commitment-ledger
   slug: zoominfo-commitment-ledger
+  url: https://artifacts.apis.io/zoominfo/skills/zoominfo-commitment-ledger.md
 - name: company-intent-monitor
   slug: zoominfo-company-intent-monitor
+  url: https://artifacts.apis.io/zoominfo/skills/zoominfo-company-intent-monitor.md
 - name: company-news-monitor
   slug: zoominfo-company-news-monitor
+  url: https://artifacts.apis.io/zoominfo/skills/zoominfo-company-news-monitor.md
 - name: competitor-analysis
   slug: zoominfo-competitor-analysis
+  url: https://artifacts.apis.io/zoominfo/skills/zoominfo-competitor-analysis.md
 - name: contact-relationship-recap
   slug: zoominfo-contact-relationship-recap
+  url: https://artifacts.apis.io/zoominfo/skills/zoominfo-contact-relationship-recap.md
 - name: daily-brief
   slug: zoominfo-daily-brief
+  url: https://artifacts.apis.io/zoominfo/skills/zoominfo-daily-brief.md
 - name: decision-process-mapper
   slug: zoominfo-decision-process-mapper
+  url: https://artifacts.apis.io/zoominfo/skills/zoominfo-decision-process-mapper.md
 - name: draft-follow-up
   slug: zoominfo-draft-follow-up
+  url: https://artifacts.apis.io/zoominfo/skills/zoominfo-draft-follow-up.md
 - name: email-thread-summarizer
   slug: zoominfo-email-thread-summarizer
+  url: https://artifacts.apis.io/zoominfo/skills/zoominfo-email-thread-summarizer.md
 - name: engagement-timeline
   slug: zoominfo-engagement-timeline
+  url: https://artifacts.apis.io/zoominfo/skills/zoominfo-engagement-timeline.md
 - name: enrich-company
   slug: zoominfo-enrich-company
+  url: https://artifacts.apis.io/zoominfo/skills/zoominfo-enrich-company.md
 - name: enrich-contact
   slug: zoominfo-enrich-contact
+  url: https://artifacts.apis.io/zoominfo/skills/zoominfo-enrich-contact.md
 - name: exec-brief
   slug: zoominfo-exec-brief
+  url: https://artifacts.apis.io/zoominfo/skills/zoominfo-exec-brief.md
 - name: find-similar
   slug: zoominfo-find-similar
+  url: https://artifacts.apis.io/zoominfo/skills/zoominfo-find-similar.md
 - name: meeting-prep
   slug: zoominfo-meeting-prep
+  url: https://artifacts.apis.io/zoominfo/skills/zoominfo-meeting-prep.md
 - name: mutual-action-plan
   slug: zoominfo-mutual-action-plan
+  url: https://artifacts.apis.io/zoominfo/skills/zoominfo-mutual-action-plan.md
 slug: zoominfo
 tags:
 - B2B

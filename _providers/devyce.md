@@ -1,0 +1,234 @@
+---
+access_model:
+  confidence: medium
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    cli: na
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    per_operation_cost_declared: na
+    protected_resource_metadata: false
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 16.4
+  scored_at: '2026-12-26'
+api_count: 0
+artifact_total: 5
+common:
+- group: commercial
+  href: https://artifacts.apis.io/devyce/plans/devyce-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/devyce-plans-pricing.yml
+- group: auth
+  href: https://artifacts.apis.io/devyce/authentication/devyce-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/devyce-authentication.yml
+- group: agent
+  href: https://artifacts.apis.io/devyce/llms/devyce-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/devyce-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/devyce/well-known/devyce-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/devyce-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/devyce/hosts/devyce-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/devyce-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/devyce/integrations/devyce-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/devyce-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/devyce/vendors/devyce-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/devyce-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/devyce/security/devyce-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/devyce-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://devyce.com
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://devyce.com/features-plans
+- group: company
+  title: ''
+  type: Blog
+  url: https://devyce.com/blog
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.devyce.com/
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.devyce.com/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://devyce.com/terms-conditions
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://devyce.com/privacy-policy
+- group: company
+  title: ''
+  type: Twitter
+  url: https://x.com/Devyceuk
+- group: company
+  title: ''
+  type: LinkedIn
+  url: https://www.linkedin.com/company/devyce/
+created: '2026-12-15'
+description: Devyce is a UK-based, AI-driven cloud VoIP phone system built for recruitment teams and estate agents. It provides second business mobile numbers (new or ported) for teams and individuals, call recording with live call analysis and AI summaries, and automatic updates of candidate and contact records across industry-specific CRMs, sold as no-contract monthly subscriptions with global inbound calling and texting. Its products include Sensei, Sidekick and Data Link. Backed by Y Combinator.
+image: https://cdn.prod.website-files.com/66260a0b39d9ccc493165403/67c6bb61e47a4cfa5176365e_Metaimage-devyce.png
+layout: provider
+mcp_servers:
+- description: Devyce's own hosted remote MCP server. Its support article describes it as a Claude custom connector that lets "Claude ... work with your calls, contacts and conversations", with example prompts "Summ
+  name: Devyce MCP Server
+  slug: devyce-mcp-server
+modified: '2026-12-15'
+name: Devyce
+nav: Providers
+network: true
+overview: 'Devyce is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Telephony, VoIP, Business Phone Numbers, and Call Recording.
+
+
+  Devyce''s developer surface includes authentication, pricing, engineering blog, support, and 13 more developer resources.'
+plans:
+- name: Devyce Plans Pricing
+  plan_count: 3
+  slug: devyce-plans-pricing
+random_paper: 0
+rate_limits:
+- limit_count: 0
+  name: Devyce Rate Limits
+  slug: devyce-rate-limits
+score:
+  band: emerging
+  composite: 21.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.59
+      facet: regulatory
+      mean: 15.1
+      score: 19.0
+      weight: 0.15
+    base: 21.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.62
+  coverage:
+    artifact_dirs: 13
+    catalog_earned: 39.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 76.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 4.9
+  facets:
+    access_clarity: 57.4
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 18.6
+    discoverability: 58.3
+    operational_transparency: 0.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - united-kingdom
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 16.7
+  provenance:
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 19.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: authentication
+  name: Devyce Authentication
+  slug: devyce-authentication
+  summary_line: 1 scheme
+- kind: domain-security
+  name: Devyce Domain Security
+  slug: devyce-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+slug: devyce
+tags:
+- Company
+- Telephony
+- VoIP
+- Business Phone Numbers
+- Call Recording
+- Artificial Intelligence
+- CRM Integration
+- Recruiting
+website: https://devyce.com
+---

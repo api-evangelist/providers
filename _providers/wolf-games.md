@@ -1,0 +1,213 @@
+---
+access_model:
+  confidence: low
+  label: Enterprise · Open access
+  onboarding: open
+  pricing: enterprise
+  public: true
+  source:
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: verified
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    per_operation_cost_declared: na
+    protected_resource_metadata: false
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 19.4
+  scored_at: '2026-12-26'
+api_count: 0
+artifact_total: 5
+asyncapis:
+- description: ''
+  name: Wolf Games Webhooks
+  slug: wolf-games-webhooks
+common:
+- group: design
+  href: https://artifacts.apis.io/wolf-games/asyncapi/wolf-games-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/wolf-games-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/wolf-games/components/wolf-games-components.yml
+  title: ''
+  type: Components
+  url: components/wolf-games-components.yml
+- group: other
+  href: https://artifacts.apis.io/wolf-games/hosts/wolf-games-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/wolf-games-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/wolf-games/integrations/wolf-games-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/wolf-games-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/wolf-games/vendors/wolf-games-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/wolf-games-vendors.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.breezy.hr/
+- group: auth
+  href: https://artifacts.apis.io/wolf-games/security/wolf-games-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/wolf-games-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.wolfgames.net/
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.wolfgames.net/contact
+- group: company
+  title: ''
+  type: Careers
+  url: https://wolf-games.breezy.hr/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/wolfgames
+- group: company
+  title: ''
+  type: LinkedIn
+  url: https://www.linkedin.com/company/wolfgames
+- group: other
+  title: ''
+  type: X
+  url: https://x.com/Wolfgames
+- group: operate
+  title: ''
+  type: Discord
+  url: https://discord.gg/YfG3sTYTxs
+created: '2026-12-25'
+description: Wolf Games builds custom, hosted daily game experiences for media and brand partners. Its Game Vault turns a publisher's own content, characters and audience interests into daily puzzle and casual game formats with streaks and fresh editions, embedded on the partner's site or app with one line of code, while Wolf Games handles game design, daily content, quality checks and hosting. Partners shown on its site include publishers such as Us Weekly and NJ.com. The company was surfaced via a secondary-market (Nasdaq Private Market) listing; no public developer API is advertised on its site.
+image: https://www.wolfgames.net/og-image.png
+layout: provider
+modified: '2026-12-25'
+name: Wolf Games
+nav: Providers
+network: true
+overview: 'Wolf Games is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Games, Casual Games, Media, and Publishing.
+
+
+  The Wolf Games catalog on APIs.io includes 1 event-driven AsyncAPI specification.
+
+
+  Wolf Games'' developer surface includes documentation, support, and 12 more developer resources.'
+plans:
+- name: Wolf Games Plans Pricing
+  plan_count: 0
+  slug: wolf-games-plans-pricing
+random_paper: 10
+rate_limits:
+- limit_count: 0
+  name: Wolf Games Rate Limits
+  slug: wolf-games-rate-limits
+score:
+  band: emerging
+  composite: 16.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.1
+      facet: regulatory
+      mean: 15.1
+      score: 1.1
+      weight: 0.15
+    base: 18.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.82
+  coverage:
+    artifact_dirs: 13
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 0.0
+    contract_governance: 0.0
+    contract_quality: 39.0
+    developer_ergonomics: 14.0
+    discoverability: 48.2
+    operational_transparency: 11.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 1.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: authentication
+  name: Wolf Games Authentication
+  slug: wolf-games-authentication
+  summary_line: 0 schemes
+- kind: domain-security
+  name: Wolf Games Domain Security
+  slug: wolf-games-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: wolf-games
+tags:
+- Company
+- Games
+- Casual Games
+- Media
+- Publishing
+- Audience Engagement
+- Embedded Games
+website: https://www.wolfgames.net/
+---

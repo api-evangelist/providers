@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,68 +51,218 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 51.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 13
 apis:
 - baseURL: https://api.chargeafter.com
   baseurl_source: declared
   description: The Accounts API from ChargeAfter — 10 operation(s) for accounts.
   name: ChargeAfter Accounts API
+  phrasing_intents:
+  - id: postV2AccountsCharge
+    intent: Charge a customer's approved account
+    question: How do I charge a customer's approved account using its account token?
+  - id: postV2Accounts
+    intent: Create a new account
+    question: How do I create a new account for a consumer?
+  - id: putV2AccountsLookupAccountId
+    intent: Look up an account by card or account details
+    question: How do I find an account using the customer's credit card details?
+  - id: postV2AccountsConfirmation
+    intent: Confirm an application and cart for an account
+    question: How do I confirm an application and cart for an account token?
+  - id: getV2AccountsByAccountTokenCreditcard
+    intent: Get a customer's credit card details
+    question: What card details are on file for a customer's account?
+  - id: getV2AccountsByAccountTokenCredit
+    intent: Get a customer's credit limit and balance
+    question: What is the credit limit and balance on a customer's account?
+  - id: getV2AccountsByAccountToken
+    intent: Get a customer's account details
+    question: What are the details of a customer's account?
+  - id: getV2AccountsLookupLenderAccountId
+    intent: Look up a lender account by personal account number
+    question: How do I find a lender's account from a customer's personal account number?
+  phrasing_ops: 10
   slug: chargeafter-accounts-api
 - baseURL: https://api.chargeafter.com
   baseurl_source: declared
   description: The ApplicationsV3 API from ChargeAfter — 2 operation(s) for applicationsv3.
   name: ChargeAfter Applications V3 API
+  phrasing_intents:
+  - id: getV2CheckoutApplicationsByApplicationIdStatus
+    intent: Check a checkout application's status
+    question: Has the customer finished the checkout flow for my application?
+  - id: getV2CheckoutApplicationsByApplicationIdToken
+    intent: Get a token to resume a checkout application
+    question: How do I resume the checkout flow for a customer's application?
+  phrasing_ops: 2
   slug: chargeafter-applicationsv3-api
 - baseURL: https://api.chargeafter.com
   baseurl_source: declared
   description: The Charges API from ChargeAfter — 8 operation(s) for charges.
   name: ChargeAfter Charges API
+  phrasing_intents:
+  - id: postV2PostSaleCharges
+    intent: Authorize a payment
+    question: How do I capture a customer's card before shipping their order?
+  - id: getV2PostSaleChargesByChargeid
+    intent: Get a charge's details
+    question: What are the current details of a charge I authorized?
+  - id: patchV2PostSaleChargesByChargeid
+    intent: Update a charge
+    question: Can I change the merchant order ID on a charge?
+  - id: postV2PostSaleChargesByChargeidSettles
+    intent: Settle a charge
+    question: How do I transfer the funds from an authorized charge to my account?
+  - id: postV2PostSaleChargesByChargeidRefunds
+    intent: Refund a settled charge
+    question: How do I refund a customer for returned goods?
+  - id: postV2PostSaleChargesByChargeidVoids
+    intent: Void an authorized charge
+    question: How do I cancel a charge before it settles?
+  - id: postV2PostSaleChargesVoidsAsync
+    intent: Void an authorized charge by token
+    question: Can I void a charge without knowing its charge ID, using only the confirmation token?
+  - id: postV2PostSaleChargesByChargeidTransactionsSynthetic
+    intent: Create a synthetic transaction
+    question: Can I record a transaction without contacting the lender?
+  phrasing_ops: 9
   slug: chargeafter-charges-api
 - baseURL: https://api.chargeafter.com
   baseurl_source: declared
   description: The Checkout API from ChargeAfter — 2 operation(s) for checkout.
   name: ChargeAfter Checkout API
+  phrasing_intents:
+  - id: postV2CheckoutAccounts
+    intent: Look up or create a checkout account
+    question: How do I get offers for a consumer at checkout?
+  - id: postV2CheckoutApplicationsByApplicationIdAccounts
+    intent: Look up offers for an application's account
+    question: How do I get offers for a consumer using a specific application?
+  phrasing_ops: 2
   slug: chargeafter-checkout-api
 - baseURL: https://api.chargeafter.com
   baseurl_source: declared
   description: The Consumer Management API from ChargeAfter — 3 operation(s) for consumer management.
   name: ChargeAfter Consumer Management API
+  phrasing_intents:
+  - id: getV2PostSaleConsumersByConsumerid
+    intent: Get a post-sale consumer's info
+    question: What details are available for a consumer I added after the sale?
+  - id: getV2PostSaleConsumersByConsumeridLegalInfo
+    intent: Get a post-sale consumer's legal info
+    question: What legal information does a lender hold for a post-sale consumer?
+  - id: postV2PostSaleConsumersByConsumeridCharges
+    intent: Charge a post-sale consumer
+    question: How do I charge a consumer after the sale?
+  phrasing_ops: 3
   slug: chargeafter-consumer-management-api
 - baseURL: https://api.chargeafter.com
   baseurl_source: declared
   description: The ConsumersV2 API from ChargeAfter — 4 operation(s) for consumersv2.
   name: ChargeAfter Consumers V2 API
+  phrasing_intents:
+  - id: getV2ConsumersByConsumerId
+    intent: Get a consumer's details
+    question: What are the details of a consumer I have in my system?
+  - id: getV2ConsumersByConsumerIdAccounts
+    intent: List a consumer's accounts
+    question: Which accounts belong to a consumer?
+  - id: postV2ConsumersCreditLookup
+    intent: Check a consumer's available credit
+    question: How much credit is available to a customer based on partial information?
+  - id: postV2ConsumersConsumerDetails
+    intent: Look up a consumer's accounts and get an account token
+    question: How do I find a consumer's accounts and create an account token in one call?
+  phrasing_ops: 4
   slug: chargeafter-consumersv2-api
 - baseURL: https://api.chargeafter.com
   baseurl_source: declared
   description: The Fundings API from ChargeAfter — 1 operation(s) for fundings.
   name: ChargeAfter Fundings API
+  phrasing_intents:
+  - id: getV2PostSaleFundingsReport
+    intent: Get the post-sale funding report
+    question: How do I pull the post-sale funding report for a date range?
+  phrasing_ops: 1
   slug: chargeafter-fundings-api
 - baseURL: https://api.chargeafter.com
   baseurl_source: declared
   description: The Lenders API from ChargeAfter — 7 operation(s) for lenders.
   name: ChargeAfter Lenders API
+  phrasing_intents:
+  - id: putApiDisputesLenders
+    intent: Open a dispute with supporting documents
+    question: How do I open a dispute with the evidence documents attached in one request?
+  - id: postApiDisputesLendersByIdResolve
+    intent: Resolve a dispute
+    question: How do I resolve a dispute in my favour?
+  - id: postApiDisputesLendersByIdReopen
+    intent: Reopen a resolved dispute
+    question: How do I reopen a dispute that was already resolved?
+  - id: putApiDisputesLendersByIdReverse
+    intent: Reverse a chargeback
+    question: How do I cancel a chargeback I already reversed?
+  - id: postApiDisputesLendersByIdUpdate
+    intent: Add notes or documents to a dispute
+    question: How do I attach more evidence to a dispute?
+  - id: putApiDisputesLendersByIdAssign
+    intent: Assign a dispute to a party
+    question: How do I hand a dispute over to the merchant?
+  - id: getApiDisputesLendersById
+    intent: Get a dispute's details
+    question: What are the details of a dispute?
+  phrasing_ops: 7
   slug: chargeafter-lenders-api
 - baseURL: https://api.chargeafter.com
   baseurl_source: declared
   description: The Links API from ChargeAfter — 3 operation(s) for links.
   name: ChargeAfter Links API
+  phrasing_intents:
+  - id: postV2OmniLinkConsumerApplication
+    intent: Generate an application link for a consumer
+    question: How do I get a consumer to apply for a buy-now-pay-later loan through ChargeAfter?
+  - id: postV2OmniLinkConsumerCheckout
+    intent: Generate a checkout link for a consumer
+    question: How do I send a consumer to pay with installments instead of one payment?
+  - id: getV2OmniLinkConsumerByLinkId
+    intent: Get a consumer link's data
+    question: What consumer context does a given application link point to?
+  phrasing_ops: 3
   slug: chargeafter-links-api
 - baseURL: https://api.chargeafter.com
   baseurl_source: declared
   description: The Orders API from ChargeAfter — 1 operation(s) for orders.
   name: ChargeAfter Orders API
+  phrasing_intents:
+  - id: getV2PostSaleOrdersByOrderId
+    intent: Get the charge ID for a post-sale order
+    question: How do I find the charge ID for a post-sale order?
+  phrasing_ops: 1
   slug: chargeafter-orders-api
 - baseURL: https://api.chargeafter.com
   baseurl_source: declared
   description: The SessionsV3 API from ChargeAfter — 1 operation(s) for sessionsv3.
   name: ChargeAfter Sessions V3 API
+  phrasing_intents:
+  - id: postV3Session
+    intent: Create a checkout session
+    question: How do I start a checkout session with a cart and checkout details?
+  phrasing_ops: 1
   slug: chargeafter-sessionsv3-api
 - baseURL: https://api.chargeafter.com
   baseurl_source: declared
   description: The Transactions API from ChargeAfter — 2 operation(s) for transactions.
   name: ChargeAfter Transactions API
+  phrasing_intents:
+  - id: getV2PostSaleTransactionsLookup
+    intent: Look up a post-sale transaction by merchant ID
+    question: How do I find a post-sale transaction using my own transaction ID?
+  - id: getV2PostSaleTransactionsById
+    intent: Get a post-sale transaction by ID
+    question: What does a post-sale transaction record contain when I know its transaction ID?
+  phrasing_ops: 2
   slug: chargeafter-transactions-api
 artifact_total: 34
 asyncapis:
@@ -386,7 +538,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 23.4
     contract_governance: 18.2
@@ -394,7 +546,7 @@ score:
     developer_ergonomics: 66.9
     discoverability: 90.0
     operational_transparency: 52.4
-  previous_composite: 50.2
+  previous_composite: 50.3
   provenance:
     conformance: derived
     contracts:
@@ -410,8 +562,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 13.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -430,14 +582,19 @@ skill_count: 5
 skills:
 - name: ChargeAfter ecommerce checkout financing
   slug: chargeafter-ecommerce-checkout-financing
+  url: https://artifacts.apis.io/chargeafter/skills/chargeafter-ecommerce-checkout-financing.md
 - name: ChargeAfter funding reconciliation
   slug: chargeafter-funding-reconciliation
+  url: https://artifacts.apis.io/chargeafter/skills/chargeafter-funding-reconciliation.md
 - name: ChargeAfter lender dispute management
   slug: chargeafter-lender-dispute-management
+  url: https://artifacts.apis.io/chargeafter/skills/chargeafter-lender-dispute-management.md
 - name: ChargeAfter OmniLink in-store and call-center financing
   slug: chargeafter-omnilink-instore-financing
+  url: https://artifacts.apis.io/chargeafter/skills/chargeafter-omnilink-instore-financing.md
 - name: ChargeAfter post-sale charge operations
   slug: chargeafter-post-sale-charge-operations
+  url: https://artifacts.apis.io/chargeafter/skills/chargeafter-post-sale-charge-operations.md
 slug: chargeafter
 tags:
 - Financial Services

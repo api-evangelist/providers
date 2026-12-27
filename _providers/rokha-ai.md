@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 47.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 142
   human_in_the_loop: 4
@@ -414,8 +416,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -433,10 +435,13 @@ skill_count: 3
 skills:
 - name: rokha-ai-data-attachment-workflow
   slug: rokha-ai-data-attachment-workflow
+  url: https://artifacts.apis.io/rokha-ai/skills/rokha-ai-data-attachment-workflow.md
 - name: rokha-ai-gateway-register-and-manage
   slug: rokha-ai-gateway-register-and-manage
+  url: https://artifacts.apis.io/rokha-ai/skills/rokha-ai-gateway-register-and-manage.md
 - name: rokha-ai-publish-registry-listing
   slug: rokha-ai-publish-registry-listing
+  url: https://artifacts.apis.io/rokha-ai/skills/rokha-ai-publish-registry-listing.md
 slug: rokha-ai
 tags:
 - Company

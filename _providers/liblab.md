@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 13
 apis:
 - description: Cloud-based generator that produces customizable, type-safe SDKs in seven target stacks (TypeScript, Python, Java, .NET, Go, PHP, Terraform) from OpenAPI 2.0/3.0/3.1 or Postman Collections. CLI and CI
@@ -70,47 +72,107 @@ apis:
   baseurl_source: declared
   description: The Api Docs API from Liblab — 1 operation(s) for api docs.
   name: Liblab Api Docs API
+  phrasing_intents:
+  - id: get_v3_api_docs
+    intent: Get the OpenAPI v3 API description
+    question: Where do I get the OpenAPI v3 document for the Liblab API?
+  phrasing_ops: 1
   slug: liblab-api-docs-api
 - baseURL: https://raw.githubusercontent.com
   baseurl_source: declared
   description: The Api Json API from Liblab — 1 operation(s) for api json.
   name: Liblab Api Json API
+  phrasing_intents:
+  - id: get_api_json
+    intent: Get the API's JSON description
+    question: Where is the API's JSON description?
+  phrasing_ops: 1
   slug: liblab-api-json-api
 - baseURL: https://raw.githubusercontent.com
   baseurl_source: declared
   description: The Collections API from Liblab — 2 operation(s) for collections.
   name: Liblab Collections API
+  phrasing_intents:
+  - id: get_collections
+    intent: List collections
+    question: What collections exist in my LibLab account?
+  - id: getCollections${{
+    intent: List collections with a template
+    question: Can I list collections using a template path?
+  phrasing_ops: 2
   slug: liblab-collections-api
 - baseURL: https://raw.githubusercontent.com
   baseurl_source: declared
   description: The Docs API from Liblab — 1 operation(s) for docs.
   name: Liblab Docs API
+  phrasing_intents:
+  - id: get_docs_docid
+    intent: Get a documentation document
+    question: How do I fetch a single documentation document by its ID?
+  phrasing_ops: 1
   slug: liblab-docs-api
 - baseURL: https://raw.githubusercontent.com
   baseurl_source: declared
   description: The Github Linguist API from Liblab — 1 operation(s) for github linguist.
   name: Liblab Github Linguist API
+  phrasing_intents:
+  - id: get_github_linguist_linguist_blob_master_lib_linguist_popular_yml
+    intent: Read the Linguist popular language list
+    question: Which programming languages does Linguist consider popular?
+  phrasing_ops: 1
   slug: liblab-github-linguist-api
 - baseURL: https://raw.githubusercontent.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Liblab API API from Liblab — 2 operation(s) for liblab api.
   name: Liblab Liblab API
+  phrasing_intents:
+  - id: get
+    intent: Get the root document
+    question: What does the root of the Liblab API return?
+  - id: get_api_apiid
+    intent: Get an API's OpenAPI document
+    question: How do I fetch the OpenAPI document for an API?
+  phrasing_ops: 2
   slug: liblab-liblab-api-api
 - baseURL: https://raw.githubusercontent.com
   baseurl_source: declared
   description: The Liblaber API from Liblab — 3 operation(s) for liblaber.
   name: Liblab Liblaber API
+  phrasing_intents:
+  - id: get_liblaber_control_repo_template_main_Jenkinsfile
+    intent: Get the main Jenkinsfile template
+    question: Where is the Jenkinsfile template for the control repo?
+  - id: get_liblaber_control_repo_template_refs_heads_main_github_workflows_liblab_gener
+    intent: Get the GitHub Actions workflows
+    question: Which GitHub Actions workflows are in the control repo template?
+  - id: get_liblaber_control_repo_template_refs_heads_main_gitlab_ci_yml
+    intent: Get the GitLab CI template
+    question: Where is the GitLab CI template for the control repo?
+  phrasing_ops: 3
   slug: liblab-liblaber-api
 - baseURL: https://raw.githubusercontent.com
   baseurl_source: declared
   description: The Schema API from Liblab — 1 operation(s) for schema.
   name: Liblab Schema API
+  phrasing_intents:
+  - id: get_api_schema
+    intent: Get the API schema
+    question: What does the Liblab API schema look like?
+  phrasing_ops: 1
   slug: liblab-schema-api
 - baseURL: https://raw.githubusercontent.com
   baseurl_source: declared
   description: The Open API API from Liblab — 2 operation(s) for open api.
   name: Liblab Open API
+  phrasing_intents:
+  - id: get_openapi_json
+    intent: Get the root OpenAPI document
+    question: Where is the main OpenAPI document for the Liblab API?
+  - id: get_openapi_v1_json
+    intent: Get the OpenAPI v1 document
+    question: Where is the OpenAPI v1 document?
+  phrasing_ops: 2
   slug: liblab-open-api-api
 artifact_total: 22
 common:
@@ -425,13 +487,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 51.32
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 65.2
     catalog_earned_first_party: 8.0
     catalog_gap: 49.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 74.5
     contract_governance: 35.6
@@ -439,7 +501,7 @@ score:
     developer_ergonomics: 67.4
     discoverability: 69.6
     operational_transparency: 35.7
-  previous_composite: 51.2
+  previous_composite: 51.3
   provenance:
     conformance: first-party
     contracts:
@@ -454,8 +516,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

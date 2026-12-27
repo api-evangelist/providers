@@ -44,16 +44,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-12-20'
+  score: 35.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -545,8 +547,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 26.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -574,12 +576,16 @@ skill_count: 4
 skills:
 - name: Monitor a URL and prove it changed (availability, diff, notarize, batch)
   slug: mercury-hq-com-monitor-and-prove-change
+  url: https://artifacts.apis.io/mercury-hq-com/skills/mercury-hq-com-monitor-and-prove-change.md
 - name: Turn a page into a typed JSON record and validate an API response
   slug: mercury-hq-com-structured-extract
+  url: https://artifacts.apis.io/mercury-hq-com/skills/mercury-hq-com-structured-extract.md
 - name: Call MERCURY through its MCP server (hosted with an API key, or stdio with a wallet)
   slug: mercury-hq-com-use-the-mcp-server
+  url: https://artifacts.apis.io/mercury-hq-com/skills/mercury-hq-com-use-the-mcp-server.md
 - name: Fetch a page with a verifiable provenance receipt over x402
   slug: mercury-hq-com-verifiable-web-fetch
+  url: https://artifacts.apis.io/mercury-hq-com/skills/mercury-hq-com-verifiable-web-fetch.md
 slug: mercury-hq-com
 tags:
 - Company

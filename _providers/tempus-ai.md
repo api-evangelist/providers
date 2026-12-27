@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Lens is Tempus' real-world multimodal data and agentic AI platform for life sciences and oncology drug development, providing exploration of one of the world's largest de-identified clinical and molec
@@ -68,6 +70,31 @@ collections:
   name: Tempus AI
   slug: open-tempus-ai
 common:
+- group: operate
+  href: https://artifacts.apis.io/tempus-ai/changelog/tempus-ai-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/tempus-ai-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/tempus-ai/conformance/tempus-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tempus-ai-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/tempus-ai/hosts/tempus-ai-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/tempus-ai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/tempus-ai/integrations/tempus-ai-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/tempus-ai-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/tempus-ai/vendors/tempus-ai-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/tempus-ai-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/tempus-ai/security/tempus-ai-domain-security.yml
   title: ''
@@ -84,10 +111,6 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.tempus.com/
-- group: docs
-  title: ''
-  type: Documentation
   url: https://www.tempus.com/
 - group: commercial
   href: https://artifacts.apis.io/tempus-ai/plans/tempus-ai-plans-pricing.yml
@@ -120,11 +143,6 @@ common:
   title: ''
   type: Blog
   url: https://www.tempus.com/news/
-- group: agent
-  href: https://artifacts.apis.io/tempus-ai/llms/tempus-ai-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/tempus-ai-llms.txt
 coverage:
   checked: '2026-12-19'
   detail: Tempus AI does not publish a public developer API; integrations are enterprise-only.
@@ -152,7 +170,7 @@ network: true
 overview: 'Tempus AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs. Tagged areas include Precision Medicine, Genomics, Healthcare, Molecular Diagnostics, and Oncology.
 
 
-  Tempus AI''s developer surface includes documentation, getting-started guide, engineering blog, and 10 more developer resources.'
+  Tempus AI''s developer surface includes changelog, getting-started guide, engineering blog, and 13 more developer resources.'
 plans:
 - name: Tempus AI Plans Pricing
   plan_count: 1
@@ -163,44 +181,46 @@ rate_limits:
   name: Tempus AI Rate Limits
   slug: tempus-ai-rate-limits
 score:
-  band: minimal
-  composite: 9.1
+  band: emerging
+  composite: 12.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.69
+      contribution: -1.15
       facet: regulatory
       mean: 12.1
-      score: 0.8
+      score: 4.4
       weight: 0.15
-    base: 10.85
+    base: 13.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.15
+    uncapped: 12.09
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 21
     catalog_earned: 36.0
     catalog_earned_first_party: 0.0
     catalog_gap: 79.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 1.0
   facets:
     access_clarity: 4.3
-    contract_governance: 0.0
+    contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 11.6
     discoverability: 64.3
-    operational_transparency: 9.5
-  previous_composite: 9.0
-  provenance: null
+    operational_transparency: 23.8
+  previous_composite: 11.1
+  provenance:
+    conformance: derived
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 0.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 4.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

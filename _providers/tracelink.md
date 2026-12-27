@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 6
 apis:
 - description: 'SOAP web service for serialized operations: commissioning, aggregation, decommissioning, shipment and receipt orders, serial number verification, lot status, market release, sampling, and destruction.'
@@ -482,8 +484,8 @@ score:
     regime: Health
     regime_id: health
     score: 27.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -511,10 +513,13 @@ skill_count: 3
 skills:
 - name: tracelink-open-supplier-incident
   slug: tracelink-open-supplier-incident
+  url: https://artifacts.apis.io/tracelink/skills/tracelink-open-supplier-incident.md
 - name: tracelink-record-serialized-shipment
   slug: tracelink-record-serialized-shipment
+  url: https://artifacts.apis.io/tracelink/skills/tracelink-record-serialized-shipment.md
 - name: tracelink-verify-serial-number
   slug: tracelink-verify-serial-number
+  url: https://artifacts.apis.io/tracelink/skills/tracelink-verify-serial-number.md
 slug: tracelink
 tags:
 - Company

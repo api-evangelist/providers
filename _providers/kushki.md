@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -537,14 +539,14 @@ rules:
   slug: kushki-rules
 score:
   band: developing
-  composite: 44.5
+  composite: 44.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.08
+      contribution: 0.0
       facet: regulatory
       mean: 19.5
-      score: 19.0
+      score: 19.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -554,7 +556,7 @@ score:
       weight: 0.1
     base: 45.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.52
+    uncapped: 44.6
   coverage:
     artifact_dirs: 35
     catalog_earned: 67.0
@@ -582,7 +584,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 44.4
+  previous_composite: 44.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -598,9 +600,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 19.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 19.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -623,12 +625,16 @@ skill_count: 4
 skills:
 - name: kushki-create-and-charge-subscription
   slug: kushki-create-and-charge-subscription
+  url: https://artifacts.apis.io/kushki/skills/kushki-create-and-charge-subscription.md
 - name: kushki-create-and-void-card-present-charge
   slug: kushki-create-and-void-card-present-charge
+  url: https://artifacts.apis.io/kushki/skills/kushki-create-and-void-card-present-charge.md
 - name: kushki-payout-process
   slug: kushki-payout-process
+  url: https://artifacts.apis.io/kushki/skills/kushki-payout-process.md
 - name: kushki-pre-authorization-flow
   slug: kushki-pre-authorization-flow
+  url: https://artifacts.apis.io/kushki/skills/kushki-pre-authorization-flow.md
 slug: kushki
 tags:
 - Payments

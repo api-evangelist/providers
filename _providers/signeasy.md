@@ -15,21 +15,21 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_registry_listing: na
@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-12-20'
+  score: 32.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -132,7 +134,11 @@ apis:
     question: How many envelope credits do I have left?
   phrasing_ops: 1
   slug: signeasy-users-api
-artifact_total: 19
+artifact_total: 25
+asyncapis:
+- description: ''
+  name: Signeasy Webhooks
+  slug: signeasy-webhooks
 collections:
 - collection_type: open
   name: Signeasy Embedded API
@@ -153,10 +159,139 @@ collections:
   name: Signeasy API v3
   slug: open-signeasy
 common:
+- group: design
+  href: https://artifacts.apis.io/signeasy/rules/signeasy-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/signeasy-rules.yml
+- group: design
+  href: https://artifacts.apis.io/signeasy/json-ld/signeasy-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/signeasy-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/signeasy/vocabulary/signeasy-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/signeasy-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/signeasy/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/signeasy/asyncapi/signeasy-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/signeasy-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/signeasy/data-model/signeasy-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/signeasy-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/signeasy/conventions/signeasy-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/signeasy-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://signeasy.com/security
+- group: design
+  href: https://artifacts.apis.io/signeasy/errors/signeasy-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/signeasy-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/signeasy/conformance/signeasy-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/signeasy-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/signeasy/overlays/signeasy-embedded-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/signeasy-embedded-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/signeasy/llms/signeasy-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/signeasy-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/signeasy/well-known/signeasy-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/signeasy-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/signeasy/hosts/signeasy-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/signeasy-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/signeasy/integrations/signeasy-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/signeasy-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/signeasy/vendors/signeasy-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/signeasy-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/signeasy/packages/signeasy-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/signeasy-packages.yml
+- group: build
+  href: https://artifacts.apis.io/signeasy/packages/signeasy-packages.yml
+  title: ''
+  type: Packages
+  url: packages/signeasy-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://signeasy.com/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.signeasy.com/hc/en-us
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.signeasy.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://signeasy.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://signeasy.com/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://signeasy.com/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://signeasy.com/media
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.signeasy.com/changelog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.signeasy.com/reference
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.signeasy.com/docs/getting-started
 - group: other
   href: https://artifacts.apis.io/signeasy/capabilities/signeasy-capability-edges.yml
   title: Signeasy Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/signeasy-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/signeasy/agentic-access/signeasy-agentic-access.yml
@@ -229,6 +364,18 @@ finops:
   slug: signeasy-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/signeasy.png
+json_schemas:
+- name: Envelope
+  property_count: 4
+  slug: signeasy-envelope
+- name: User
+  property_count: 4
+  slug: signeasy-user
+jsonld:
+- class_count: 2
+  name: Signeasy Context
+  property_count: 7
+  slug: signeasy-context
 layout: provider
 modified: '2026-07-03'
 name: Signeasy
@@ -237,10 +384,10 @@ network: true
 overview: 'Signeasy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Embedded API, Envelopes API, Originals API, and 2 more. Tagged areas include E-Signature, Documents, Contract Management, Embedded Signing, and Templates.
 
 
-  The Signeasy catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Signeasy catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Signeasy''s developer surface includes authentication, documentation, engineering blog, and 11 more developer resources.'
+  Signeasy''s developer surface includes support, pricing, changelog, API reference, getting-started guide, authentication, documentation, and 35 more developer resources.'
 plans:
 - name: Signeasy Plans Pricing
   plan_count: 4
@@ -264,15 +411,15 @@ rules:
     warn: 1
   slug: signeasy-rules
 score:
-  band: thin
-  composite: 27.2
+  band: developing
+  composite: 45.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.4
+      contribution: 2.24
       facet: regulatory
       mean: 15.1
-      score: 12.4
+      score: 30.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -280,41 +427,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 28.28
+    base: 43.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.17
+    uncapped: 44.97
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 47.5
+    artifact_dirs: 35
+    catalog_earned: 59.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 15.5
   facets:
-    access_clarity: 17.0
-    contract_governance: 13.6
-    contract_quality: 32.4
-    developer_ergonomics: 31.4
-    discoverability: 73.2
-    operational_transparency: 11.9
-  previous_composite: 26.9
+    access_clarity: 48.9
+    contract_governance: 22.0
+    contract_quality: 15.0
+    developer_ergonomics: 56.4
+    discoverability: 85.7
+    operational_transparency: 57.1
+  previous_composite: 29.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 30.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -332,6 +482,14 @@ security:
   name: Signeasy Trust Center
   slug: signeasy-trust-center
   summary_line: SOC 2, HIPAA, GDPR
+skill_count: 2
+skills:
+- name: signeasy-create-and-download-envelope
+  slug: signeasy-create-and-download-envelope
+  url: https://artifacts.apis.io/signeasy/skills/signeasy-create-and-download-envelope.md
+- name: signeasy-embedded-signing-workflow
+  slug: signeasy-embedded-signing-workflow
+  url: https://artifacts.apis.io/signeasy/skills/signeasy-embedded-signing-workflow.md
 slug: signeasy
 tags:
 - E-Signature

@@ -1,4 +1,20 @@
 ---
+access_model:
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Paid · Self-serve signup
+  onboarding: self-serve
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - authentication
+  - scopes
+  - security
+  trial: false
+  try_now: false
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
@@ -14,7 +30,7 @@ agent_readiness:
     dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -23,21 +39,23 @@ agent_readiness:
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: verified
+    openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: documented
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.5
-  scored_at: '2026-12-20'
+  score: 41.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
@@ -52,10 +70,91 @@ apis:
   slug: podcast-transcripts-api
 - baseURL: https://spoken.md
   baseurl_source: declared
-  description: Podcast transcripts as clean markdown. Built for AI agents. Use the demo key `pt_demo` to try it free (demo episode only).
-  name: Podcast Transcripts API .well-known API
-  slug: podcast-transcripts-api-well-known-api
-artifact_total: 16
+  description: The Balance API from spoken-md, for balance.
+  name: spoken-md Balance API
+  phrasing_intents:
+  - id: getBalance
+    intent: Check credit balance and usage
+    question: How many credits do I have left for podcast transcripts?
+  phrasing_ops: 1
+  slug: spoken-md-balance-api
+- baseURL: https://spoken.md
+  baseurl_source: declared
+  description: The Buy API from spoken-md, for buy.
+  name: spoken-md Buy API
+  phrasing_intents:
+  - id: buyCredits
+    intent: Buy API credits
+    question: How do I buy credits for the podcast transcript API?
+  phrasing_ops: 1
+  slug: spoken-md-buy-api
+- baseURL: https://spoken.md
+  baseurl_source: declared
+  description: The Following API from spoken-md, for following.
+  name: spoken-md Following API
+  phrasing_intents:
+  - id: listFollowing
+    intent: List shows I follow
+    question: Which podcasts am I following right now?
+  - id: followPodcast
+    intent: Follow a podcast
+    question: How do I start getting transcripts for a new podcast?
+  - id: unfollowPodcast
+    intent: Stop following a podcast
+    question: How do I stop following a podcast without muting it?
+  phrasing_ops: 3
+  slug: spoken-md-following-api
+- baseURL: https://spoken.md
+  baseurl_source: declared
+  description: The New API from spoken-md, for new.
+  name: spoken-md New API
+  phrasing_intents:
+  - id: listNew
+    intent: See new episodes on followed shows
+    question: What's new on the shows I follow?
+  phrasing_ops: 1
+  slug: spoken-md-new-api
+- baseURL: https://spoken.md
+  baseurl_source: declared
+  description: The Podcasts API from spoken-md, for podcasts.
+  name: spoken-md Podcasts API
+  phrasing_intents:
+  - id: listPodcastEpisodes
+    intent: List a podcast's episodes
+    question: What episodes does a podcast have in its back-catalog?
+  phrasing_ops: 1
+  slug: spoken-md-podcasts-api
+- baseURL: https://spoken.md
+  baseurl_source: declared
+  description: The Search API from spoken-md, for search.
+  name: spoken-md Search API
+  phrasing_intents:
+  - id: searchEpisodes
+    intent: Find podcast episodes by text or URL
+    question: How do I find a podcast episode by its transcript text?
+  phrasing_ops: 1
+  slug: spoken-md-search-api
+- baseURL: https://spoken.md
+  baseurl_source: declared
+  description: The Top Up API from spoken-md, for top up.
+  name: spoken-md Top Up API
+  phrasing_intents:
+  - id: topUpCredits
+    intent: Buy more credits for an API key
+    question: How do I buy more credits for my API key?
+  phrasing_ops: 1
+  slug: spoken-md-top-up-api
+- baseURL: https://spoken.md
+  baseurl_source: declared
+  description: The Transcripts API from spoken-md, for transcripts.
+  name: spoken-md Transcripts API
+  phrasing_intents:
+  - id: getTranscript
+    intent: Get a podcast episode transcript
+    question: Can I get a clean markdown transcript of a podcast episode with speaker names and timestamps?
+  phrasing_ops: 1
+  slug: spoken-md-transcripts-api
+artifact_total: 23
 common:
 - group: other
   href: https://artifacts.apis.io/spoken-md/capabilities/spoken-md-capability-edges.yml
@@ -232,7 +331,7 @@ modified: '2026-10-31'
 name: spoken-md
 nav: Providers
 network: true
-overview: 'spoken-md publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Podcast Transcripts API and Podcast Transcripts API .well-known API. Tagged areas include Podcasts, Transcripts, Markdown, and Artificial Intelligence.
+overview: 'spoken-md publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Balance API, Buy API, Following API, and 6 more. Tagged areas include Podcasts, Transcripts, Markdown, and Artificial Intelligence.
 
 
   The spoken-md catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -268,7 +367,7 @@ scopes:
   summary_line: 3 scopes
 score:
   band: developing
-  composite: 52.6
+  composite: 49.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -283,21 +382,21 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.22
+    base: 47.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.61
+    uncapped: 49.16
   coverage:
     artifact_dirs: 42
-    catalog_earned: 69.8
+    catalog_earned: 66.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 48.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: -3.4
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 75.5
+    contract_quality: 61.7
     developer_ergonomics: 49.3
     discoverability: 75.0
     operational_transparency: 0.0
@@ -307,7 +406,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.8
+  previous_composite: 52.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -324,8 +423,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -344,6 +443,7 @@ skill_count: 1
 skills:
 - name: spoken-md
   slug: spoken-md-agents
+  url: https://artifacts.apis.io/spoken-md/skills/spoken-md-agents.md
 slug: spoken-md
 tags:
 - Podcasts

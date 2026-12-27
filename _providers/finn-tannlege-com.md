@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 37.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -335,8 +337,8 @@ score:
     regime: Health
     regime_id: health
     score: 15.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -355,10 +357,13 @@ skill_count: 3
 skills:
 - name: Find a dental clinic and read its profile
   slug: finn-tannlege-com-find-a-clinic
+  url: https://artifacts.apis.io/finn-tannlege-com/skills/finn-tannlege-com-find-a-clinic.md
 - name: Find an emergency-duty (akuttvakt) clinic in a county
   slug: finn-tannlege-com-find-emergency-duty-clinic
+  url: https://artifacts.apis.io/finn-tannlege-com/skills/finn-tannlege-com-find-emergency-duty-clinic.md
 - name: Query the directory through A2A or MCP instead of REST
   slug: finn-tannlege-com-query-through-the-agent-surfaces
+  url: https://artifacts.apis.io/finn-tannlege-com/skills/finn-tannlege-com-query-through-the-agent-surfaces.md
 slug: finn-tannlege-com
 tags:
 - Dental

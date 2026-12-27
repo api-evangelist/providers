@@ -20,7 +20,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
@@ -39,16 +39,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.2
-  scored_at: '2026-12-20'
+  score: 24.3
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'A remote, anonymous Model Context Protocol server served from the NeuroTherapia corporate domain at /_api/mcp. It is provisioned by the Wix website platform rather than authored by NeuroTherapia, and '
@@ -213,8 +215,8 @@ score:
     regime: Health
     regime_id: health
     score: 15.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -234,6 +236,7 @@ skill_count: 1
 skills:
 - name: Query NeuroTherapia public site content over MCP
   slug: neurotherapia-query-site-content
+  url: https://artifacts.apis.io/neurotherapia/skills/neurotherapia-query-site-content.md
 slug: neurotherapia
 tags:
 - Biotechnology

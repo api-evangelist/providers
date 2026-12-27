@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 33.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Era''s remote Model Context Protocol server. Connect bank accounts to any MCP-compatible AI agent and manage money through natural conversation: spending analysis, cash-flow forecasting, transaction au'
@@ -262,7 +264,7 @@ score:
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.7
+  delta: 0.0
   facets:
     access_clarity: 72.3
     contract_governance: 18.2
@@ -270,7 +272,7 @@ score:
     developer_ergonomics: 52.9
     discoverability: 75.0
     operational_transparency: 42.9
-  previous_composite: 42.6
+  previous_composite: 41.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -281,8 +283,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 30.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -306,12 +308,16 @@ skill_count: 4
 skills:
 - name: Automate transaction categorization with rules
   slug: era-automate-categorization
+  url: https://artifacts.apis.io/era/skills/era-automate-categorization.md
 - name: Connect a bank account and analyze spending
   slug: era-connect-and-analyze-spending
+  url: https://artifacts.apis.io/era/skills/era-connect-and-analyze-spending.md
 - name: Set up portable cross-agent financial memory
   slug: era-cross-agent-memory
+  url: https://artifacts.apis.io/era/skills/era-cross-agent-memory.md
 - name: Find forgotten recurring subscriptions
   slug: era-find-forgotten-subscriptions
+  url: https://artifacts.apis.io/era/skills/era-find-forgotten-subscriptions.md
 slug: era
 tags:
 - Company

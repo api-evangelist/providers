@@ -263,8 +263,10 @@ skill_count: 2
 skills:
 - name: look-up-search-demand
   slug: deflectvo-com-look-up-search-demand
+  url: https://artifacts.apis.io/deflectvo-com/skills/deflectvo-com-look-up-search-demand.md
 - name: rank-and-cite-search-demand
   slug: deflectvo-com-rank-and-cite-search-demand
+  url: https://artifacts.apis.io/deflectvo-com/skills/deflectvo-com-rank-and-cite-search-demand.md
 slug: deflectvo-com
 tags:
 - Company

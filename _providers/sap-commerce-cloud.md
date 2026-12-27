@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
@@ -65,96 +67,284 @@ apis:
   baseurl_source: declared
   description: User address management
   name: SAP Commerce Cloud Addresses API
+  phrasing_intents:
+  - id: getUserAddresses
+    intent: List a user's addresses
+    question: What addresses are saved to my account?
+  - id: createUserAddress
+    intent: Add an address to a user's book
+    question: How do I add a new shipping address to my account?
+  - id: getUserAddress
+    intent: Get one address from a user's book
+    question: How do I look up a single saved address?
+  - id: updateUserAddress
+    intent: Update an address in a user's book
+    question: How do I change the phone number on an existing address?
+  - id: deleteUserAddress
+    intent: Remove an address from a user's book
+    question: How do I delete an address from my saved addresses?
+  phrasing_ops: 5
   slug: sap-commerce-cloud-addresses-api
 - baseURL: https://{tenant}.{region}.commercecloud.sap/occ/v2
   baseurl_source: declared
   description: Customer service agent operations
   name: SAP Commerce Cloud Agents API
+  phrasing_intents:
+  - id: getAgent
+    intent: Get a customer service agent's details
+    question: What are the details of a particular customer service agent?
+  phrasing_ops: 1
   slug: sap-commerce-cloud-agents-api
 - baseURL: https://{tenant}.{region}.commercecloud.sap/occ/v2
   baseurl_source: declared
   description: Cache management operations
   name: SAP Commerce Cloud Cache API
+  phrasing_intents:
+  - id: getCacheRegions
+    intent: List cache regions and hit rates
+    question: Which cache regions are configured in SAP Commerce Cloud and what are their hit rates?
+  - id: clearCacheRegion
+    intent: Clear a cache region
+    question: How do I flush all entries out of one cache region?
+  phrasing_ops: 2
   slug: sap-commerce-cloud-cache-api
 - baseURL: https://{tenant}.{region}.commercecloud.sap/occ/v2
   baseurl_source: declared
   description: Shopping cart management
   name: SAP Commerce Cloud Cart API
+  phrasing_intents:
+  - id: getUserCarts
+    intent: List a user's shopping carts
+    question: Which shopping carts belong to a logged-in user?
+  - id: createCart
+    intent: Create a new shopping cart
+    question: How do I create a new empty cart for a user?
+  - id: getCart
+    intent: Get a shopping cart's details
+    question: What's in a specific shopping cart?
+  - id: deleteCart
+    intent: Delete a shopping cart
+    question: How do I delete a shopping cart?
+  - id: getCartEntries
+    intent: List the items in a cart
+    question: Which products are in a shopping cart?
+  - id: addCartEntry
+    intent: Add a product to a cart
+    question: How do I add a product to a user's shopping cart?
+  - id: updateCartEntry
+    intent: Change the quantity of an item in a cart
+    question: How do I change how many of a product are in a cart?
+  - id: removeCartEntry
+    intent: Remove an item from a cart
+    question: How do I remove a product from a shopping cart?
+  phrasing_ops: 8
   slug: sap-commerce-cloud-cart-api
 - baseURL: https://{tenant}.{region}.commercecloud.sap/occ/v2
   baseurl_source: declared
   description: Cart emulation and management on behalf of customers
   name: SAP Commerce Cloud Carts API
+  phrasing_intents:
+  - id: getCustomerCarts
+    intent: List a customer's carts
+    question: What carts does a customer have open?
+  phrasing_ops: 1
   slug: sap-commerce-cloud-carts-api
 - baseURL: https://{tenant}.{region}.commercecloud.sap/occ/v2
   baseurl_source: declared
   description: Category content management
   name: SAP Commerce Cloud Categories API
+  phrasing_intents:
+  - id: getCategoryContent
+    intent: Get a category's content
+    question: What images and descriptions are in a category?
+  phrasing_ops: 1
   slug: sap-commerce-cloud-categories-api
 - baseURL: https://{tenant}.{region}.commercecloud.sap/occ/v2
   baseurl_source: declared
   description: Checkout and payment operations
   name: SAP Commerce Cloud Checkout API
+  phrasing_intents:
+  - id: setCartDeliveryAddress
+    intent: Set the delivery address on a cart
+    question: How do I set a delivery address on a shopper's cart?
+  - id: removeCartDeliveryAddress
+    intent: Remove the delivery address from a cart
+    question: How do I clear the delivery address on a cart?
+  - id: getCartDeliveryMode
+    intent: Get the delivery mode on a cart
+    question: What delivery mode is set on a shopper's cart?
+  - id: setCartDeliveryMode
+    intent: Set the delivery mode on a cart
+    question: How do I change the delivery mode on a cart?
+  - id: removeCartDeliveryMode
+    intent: Remove the delivery mode from a cart
+    question: How do I clear the delivery mode on a cart?
+  - id: getCartDeliveryModes
+    intent: List delivery modes available for a cart
+    question: Which delivery modes can a shopper choose for their cart?
+  - id: createCartPaymentDetails
+    intent: Add payment details to a cart
+    question: How do I add a card to a shopper's cart for checkout?
+  phrasing_ops: 7
   slug: sap-commerce-cloud-checkout-api
 - baseURL: https://{tenant}.{region}.commercecloud.sap/occ/v2
   baseurl_source: declared
   description: Product classification and attributes
   name: SAP Commerce Cloud Classifications API
+  phrasing_intents:
+  - id: getProductClassifications
+    intent: Get a product's classification attributes
+    question: Which classification categories and feature values apply to a product?
+  phrasing_ops: 1
   slug: sap-commerce-cloud-classifications-api
 - baseURL: https://{tenant}.{region}.commercecloud.sap/occ/v2
   baseurl_source: declared
   description: System configuration management
   name: SAP Commerce Cloud Configuration API
+  phrasing_intents:
+  - id: listConfigurationProperties
+    intent: List system configuration properties
+    question: What system configuration properties are set in SAP Commerce Cloud?
+  phrasing_ops: 1
   slug: sap-commerce-cloud-configuration-api
 - baseURL: https://{tenant}.{region}.commercecloud.sap/occ/v2
   baseurl_source: declared
   description: User consent management
   name: SAP Commerce Cloud Consents API
+  phrasing_intents:
+  - id: getConsentTemplates
+    intent: List consent templates available to a user
+    question: Which consent templates can a customer choose from?
+  - id: giveConsent
+    intent: Give consent to a consent template
+    question: How do I record a customer's consent to a template?
+  phrasing_ops: 2
   slug: sap-commerce-cloud-consents-api
 - baseURL: https://{tenant}.{region}.commercecloud.sap/occ/v2
   baseurl_source: declared
   description: System health and readiness checks
   name: SAP Commerce Cloud Health API
+  phrasing_intents:
+  - id: getHealthStatus
+    intent: Check the overall health of the instance
+    question: Is my SAP Commerce Cloud instance up and ready?
+  - id: getLivenessStatus
+    intent: Check whether the application is running
+    question: Is the application process still running?
+  - id: getReadinessStatus
+    intent: Check whether the application is ready to accept traffic
+    question: Is the application ready to accept traffic?
+  phrasing_ops: 3
   slug: sap-commerce-cloud-health-api
 - baseURL: https://{tenant}.{region}.commercecloud.sap/occ/v2
   baseurl_source: declared
   description: Media and image management
   name: SAP Commerce Cloud Media API
+  phrasing_intents:
+  - id: getProductImages
+    intent: Get a product's images
+    question: What images are attached to a product?
+  phrasing_ops: 1
   slug: sap-commerce-cloud-media-api
 - baseURL: https://{tenant}.{region}.commercecloud.sap/occ/v2
   baseurl_source: declared
   description: OData service metadata
   name: SAP Commerce Cloud Metadata API
+  phrasing_intents:
+  - id: getMetadata
+    intent: Get the OData service metadata
+    question: What entity types and associations does the Commerce Cloud OData service expose?
+  phrasing_ops: 1
   slug: sap-commerce-cloud-metadata-api
 - baseURL: https://{tenant}.{region}.commercecloud.sap/occ/v2
   baseurl_source: declared
   description: System monitoring and metrics
   name: SAP Commerce Cloud Monitoring API
+  phrasing_intents:
+  - id: getSystemMetrics
+    intent: Get system performance metrics
+    question: How many requests has the commerce server handled and how many are in the connection pool?
+  phrasing_ops: 1
   slug: sap-commerce-cloud-monitoring-api
 - baseURL: https://{tenant}.{region}.commercecloud.sap/occ/v2
   baseurl_source: declared
   description: Promotions and vouchers
   name: SAP Commerce Cloud Promotions API
+  phrasing_intents:
+  - id: getCartVouchers
+    intent: List vouchers applied to a cart
+    question: Which vouchers are already applied to my shopping cart?
+  - id: applyCartVoucher
+    intent: Apply a voucher code to a cart
+    question: How do I enter a discount code on a shopping cart?
+  - id: removeCartVoucher
+    intent: Remove a voucher from a cart
+    question: How do I take a discount code off a cart?
+  phrasing_ops: 3
   slug: sap-commerce-cloud-promotions-api
 - baseURL: https://{tenant}.{region}.commercecloud.sap/occ/v2
   baseurl_source: declared
   description: Assisted service session management
   name: SAP Commerce Cloud Sessions API
+  phrasing_intents:
+  - id: createAssistedSession
+    intent: Start an assisted service session
+    question: How does an agent start helping a customer with their cart?
+  - id: getAssistedSession
+    intent: Get an assisted service session
+    question: What cart and customer is an active session bound to?
+  - id: endAssistedSession
+    intent: End an assisted service session
+    question: How do I end an agent's session with a customer?
+  phrasing_ops: 3
   slug: sap-commerce-cloud-sessions-api
 - baseURL: https://{tenant}.{region}.commercecloud.sap/occ/v2
   baseurl_source: declared
   description: Stock and inventory integration
   name: SAP Commerce Cloud Stock API
+  phrasing_intents:
+  - id: listStockLevels
+    intent: List inbound stock levels
+    question: How much stock is available at each warehouse for inbound stock levels?
+  - id: createStockLevel
+    intent: Create or update an inbound stock level
+    question: How do I push a stock level into SAP Commerce Cloud through the inbound integration?
+  phrasing_ops: 2
   slug: sap-commerce-cloud-stock-api
 - baseURL: https://{tenant}.{region}.commercecloud.sap/occ/v2
   baseurl_source: declared
   description: Physical store locator
   name: SAP Commerce Cloud Stores API
+  phrasing_intents:
+  - id: searchStores
+    intent: Find physical stores near a location
+    question: Which physical stores are closest to a given latitude and longitude?
+  - id: getStore
+    intent: Get details of one physical store
+    question: What are the details of a specific store?
+  phrasing_ops: 2
   slug: sap-commerce-cloud-stores-api
 - baseURL: https://{tenant}.{region}.commercecloud.sap/occ/v2
   baseurl_source: declared
   description: User account management
   name: SAP Commerce Cloud Users API
+  phrasing_intents:
+  - id: getUser
+    intent: Get a user's profile
+    question: How do I look up a customer's profile by ID?
+  - id: updateUser
+    intent: Update a user's profile
+    question: How do I change a customer's name or language settings?
+  - id: deleteUser
+    intent: Delete a user account
+    question: How do I deactivate a customer's account?
+  - id: registerUser
+    intent: Register a new customer account
+    question: How do I sign up a new customer?
+  - id: getUserPaymentDetails
+    intent: List a user's saved payment details
+    question: Which payment methods are saved on a customer's account?
+  phrasing_ops: 5
   slug: sap-commerce-cloud-users-api
 - description: The SAP Commerce Cloud Portal API provides programmatic access to manage cloud environments, deployments, builds, and configurations within the SAP Commerce Cloud control plane.
   name: SAP Commerce Cloud Portal API
@@ -163,26 +353,111 @@ apis:
   baseurl_source: declared
   description: Catalog and category browsing
   name: SAP Commerce Cloud Catalogs API
+  phrasing_intents:
+  - id: getCatalogs
+    intent: List product catalogs
+    question: Which product catalogs are available on my site?
+  - id: getCatalog
+    intent: Get a product catalog
+    question: What are the details of one product catalog?
+  - id: getCatalogCategory
+    intent: Get a category in a catalog version
+    question: What are the details of a category inside a catalog version?
+  - id: listClassificationSystems
+    intent: List classification systems
+    question: Which classification systems exist for categorizing products?
+  - id: getCatalogVersion
+    intent: Get a catalog version
+    question: What does a catalog version contain, like its categories and content?
+  phrasing_ops: 5
   slug: sap-commerce-cloud-catalogs-api
 - baseURL: https://{tenant}.{region}.commercecloud.sap/occ/v2
   baseurl_source: declared
   description: CronJob management and execution
   name: SAP Commerce Cloud Cron Jobs API
+  phrasing_intents:
+  - id: listCronJobs
+    intent: List configured cron jobs
+    question: Which cron jobs are configured in my SAP Commerce Cloud instance?
+  - id: getCronJob
+    intent: Get a cron job's details and history
+    question: What schedule and status does a particular cron job have?
+  - id: executeCronJob
+    intent: Run a cron job now
+    question: How do I trigger a cron job immediately instead of waiting for its schedule?
+  phrasing_ops: 3
   slug: sap-commerce-cloud-cron-jobs-api
 - baseURL: https://{tenant}.{region}.commercecloud.sap/occ/v2
   baseurl_source: declared
   description: Customer lookup and 360 view
   name: SAP Commerce Cloud Customers API
+  phrasing_intents:
+  - id: searchCustomers
+    intent: Find a customer by name, email or ID
+    question: How do I find a customer service agent's account by email?
+  - id: getCustomer360
+    intent: Get a customer's 360-degree view
+    question: What recent orders and active carts does a customer have?
+  - id: listCustomers
+    intent: List customers from the inbound integration layer
+    question: How do I pull customer records through the inbound customer integration?
+  - id: createCustomer
+    intent: Create or update a customer through the inbound layer
+    question: How do I create a customer record through the inbound customer integration?
+  phrasing_ops: 4
   slug: sap-commerce-cloud-customers-api
 - baseURL: https://{tenant}.{region}.commercecloud.sap/occ/v2
   baseurl_source: declared
   description: Order management and history
   name: SAP Commerce Cloud Orders API
+  phrasing_intents:
+  - id: getUserOrders
+    intent: List a user's order history
+    question: What orders has a customer placed in my store?
+  - id: placeOrder
+    intent: Place an order from a cart
+    question: How do I convert a shopper's cart into an order?
+  - id: getOrder
+    intent: Get a single order's details
+    question: What are the details of one order?
+  - id: listOrders
+    intent: List orders through the inbound order integration
+    question: How do I pull orders into the store from an external system?
+  - id: createOrder
+    intent: Create or update an order via the inbound integration
+    question: How do I create or update an order through the inbound order integration?
+  phrasing_ops: 5
   slug: sap-commerce-cloud-orders-api
 - baseURL: https://{tenant}.{region}.commercecloud.sap/occ/v2
   baseurl_source: declared
   description: Product catalog browsing and search
   name: SAP Commerce Cloud Products API
+  phrasing_intents:
+  - id: searchProducts
+    intent: Search products by keyword or category
+    question: How do I find products matching a keyword across my catalog?
+  - id: getProduct
+    intent: Get a product's details by product code
+    question: What are the description, images and prices of a product?
+  - id: getProductReviews
+    intent: List customer reviews for a product
+    question: What do customers say about a product?
+  - id: createProductReview
+    intent: Submit a customer review for a product
+    question: How do I let a customer leave a review on a product?
+  - id: getProductStock
+    intent: Check stock levels for a product
+    question: Is a product in stock at a particular store?
+  - id: listProducts
+    intent: List products through the inbound integration layer
+    question: How do I list products using the inbound product integration object?
+  - id: createProduct
+    intent: Create or update a product through the inbound layer
+    question: How do I add a new product through the inbound integration object?
+  - id: getProduct
+    intent: Get a product by its integration key
+    question: How do I fetch a product using its integration key?
+  phrasing_ops: 13
   slug: sap-commerce-cloud-products-api
 artifact_total: 198
 collections:
@@ -1059,7 +1334,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 52.28
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 64.8
     catalog_earned_first_party: 0.0
     catalog_gap: 50.3
@@ -1089,8 +1364,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

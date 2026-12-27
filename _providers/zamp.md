@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -63,36 +65,77 @@ apis:
   baseurl_source: declared
   description: The Addresses API from Zamp — 1 operation(s) for addresses.
   name: Zamp Addresses API
+  phrasing_intents:
+  - id: post_addresses
+    intent: Add a new address
+    question: How do I add a new address to a customer's profile?
+  phrasing_ops: 1
   slug: zamp-addresses-api
 - baseURL: https://api.zamp.com
   baseurl_source: declared
   description: The Calculations API from Zamp — 1 operation(s) for calculations.
   name: Zamp Calculations API
+  phrasing_intents:
+  - id: post_calculations
+    intent: Calculate tax and totals for an order
+    question: How do I calculate tax and totals for an order from a shopping cart?
+  phrasing_ops: 1
   slug: zamp-calculations-api
 - baseURL: https://api.zamp.com
   baseurl_source: declared
   description: The Companies API from Zamp — 1 operation(s) for companies.
   name: Zamp Companies API
+  phrasing_intents:
+  - id: get_companies
+    intent: List companies
+    question: Which companies are in my Zamp account?
+  phrasing_ops: 1
   slug: zamp-companies-api
 - baseURL: https://api.zamp.com
   baseurl_source: declared
   description: The Filings API from Zamp — 1 operation(s) for filings.
   name: Zamp Filings API
+  phrasing_intents:
+  - id: get_filings
+    intent: List my filings
+    question: What filings have I submitted?
+  phrasing_ops: 1
   slug: zamp-filings-api
 - baseURL: https://api.zamp.com
   baseurl_source: declared
   description: The Registrations API from Zamp — 1 operation(s) for registrations.
   name: Zamp Registrations API
+  phrasing_intents:
+  - id: get_registrations
+    intent: List registration records
+    question: What registration records exist in Zamp?
+  phrasing_ops: 1
   slug: zamp-registrations-api
 - baseURL: https://api.zamp.com
   baseurl_source: declared
   description: The Tax Codes API from Zamp — 1 operation(s) for tax codes.
   name: Zamp Tax Codes API
+  phrasing_intents:
+  - id: get_tax_codes
+    intent: List tax codes
+    question: What tax codes are available for my account?
+  phrasing_ops: 1
   slug: zamp-tax-codes-api
 - baseURL: https://api.zamp.com
   baseurl_source: declared
   description: The Transactions API from Zamp — 1 operation(s) for transactions.
   name: Zamp Transactions API
+  phrasing_intents:
+  - id: delete_transactions
+    intent: Delete a transaction
+    question: How do I delete a transaction I recorded by mistake?
+  - id: get_transactions
+    intent: List transactions
+    question: What transactions have I recorded?
+  - id: post_transactions
+    intent: Record a transaction
+    question: How do I record a sale as a transaction?
+  phrasing_ops: 3
   slug: zamp-transactions-api
 artifact_total: 26
 common:
@@ -388,13 +431,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 51.42
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 78.7
     contract_governance: 22.0
@@ -402,7 +445,7 @@ score:
     developer_ergonomics: 58.1
     discoverability: 83.3
     operational_transparency: 38.1
-  previous_composite: 51.5
+  previous_composite: 51.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -418,8 +461,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

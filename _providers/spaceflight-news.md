@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -406,18 +408,18 @@ rules:
   slug: spaceflight-news-rules
 score:
   band: thin
-  composite: 33.6
+  composite: 33.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.57
+      contribution: -0.53
       facet: regulatory
       mean: 15.1
-      score: 11.3
+      score: 11.6
       weight: 0.15
     base: 34.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.64
+    uncapped: 33.69
   coverage:
     artifact_dirs: 25
     catalog_earned: 66.0
@@ -425,7 +427,7 @@ score:
     catalog_gap: 34.0
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.9
+  delta: 0.1
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
@@ -433,7 +435,7 @@ score:
     developer_ergonomics: 32.6
     discoverability: 66.1
     operational_transparency: 28.6
-  previous_composite: 26.7
+  previous_composite: 33.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -448,10 +450,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+    score: 11.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

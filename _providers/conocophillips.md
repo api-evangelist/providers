@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -47,10 +49,36 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-20'
-api_count: 0
-artifact_total: 4
+  scored_at: '2026-12-26'
+api_count: 1
+apis:
+- description: No public developer API is published; the company provides data via investor and vendor portals.
+  name: ConocoPhillips API
+  slug: conocophillips-api
+artifact_total: 5
 common:
+- group: other
+  href: https://artifacts.apis.io/conocophillips/hosts/conocophillips-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/conocophillips-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/conocophillips/integrations/conocophillips-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/conocophillips-integration-edges.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.conocophillips.com/terms-and-conditions/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.conocophillips.com/about-us/safety-health-security/security/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.conocophillips.com/about-us/leadership/
 - group: commercial
   href: https://artifacts.apis.io/conocophillips/plans/conocophillips-plans-pricing.yml
   title: ''
@@ -115,6 +143,14 @@ common:
   title: ''
   type: ProductPage
   url: https://www.conocophillips.com/operations/lng-technology-licensing/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.conocophillips.com/sustainability/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.conocophillips.com/privacy-policy
 created: '2026-03-21'
 description: ConocoPhillips is a leading global exploration and production company, headquartered in Houston, Texas, that is uniquely equipped to deliver reliable, responsibly produced oil and natural gas. The company operates in more than a dozen countries with conventional and unconventional crude oil, natural gas, LNG, and natural gas liquids assets. ConocoPhillips does not publish public developer APIs; its external digital surface is organized around an investor relations portal, a vendor relations portal (powered by third-party platforms such as GEP and Taulia), an LNG technology and licensing program, and a custom sustainability report builder.
 finops:
@@ -131,10 +167,10 @@ modified: '2026-07-25'
 name: ConocoPhillips
 nav: Providers
 network: true
-overview: 'ConocoPhillips is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Crude Oil, Energy, Exploration and Production, LNG, and Natural Gas.
+overview: 'ConocoPhillips is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Crude Oil, Energy, Exploration and Production, LNG, and Natural Gas.
 
 
-  ConocoPhillips'' developer surface includes product news, engineering blog, and 13 more developer resources.'
+  ConocoPhillips'' developer surface includes product news, engineering blog, documentation, and 19 more developer resources.'
 plans:
 - name: ConocoPhillips Plans Pricing
   plan_count: 1
@@ -161,34 +197,34 @@ rate_limits:
   name: ConocoPhillips Rate Limits
   slug: conocophillips-rate-limits
 score:
-  band: minimal
-  composite: 5.4
+  band: emerging
+  composite: 14.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.56
+      contribution: 0.09
       facet: regulatory
       mean: 13.2
-      score: 2.8
+      score: 13.8
       weight: 0.15
-    base: 6.94
+    base: 14.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 5.38
+    uncapped: 14.6
   coverage:
-    artifact_dirs: 11
-    catalog_earned: 31.0
+    artifact_dirs: 17
+    catalog_earned: 36.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 84.0
+    catalog_gap: 79.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 9.2
   facets:
-    access_clarity: 4.3
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.3
-    discoverability: 50.0
-    operational_transparency: 4.8
+    developer_ergonomics: 11.6
+    discoverability: 60.7
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -196,17 +232,18 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 5.0
-  provenance: null
+  previous_composite: 5.4
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 2.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 13.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 60
   human_in_the_loop: 0
@@ -67,21 +69,74 @@ apis:
   baseurl_source: declared
   description: The auth API from Maesn — 4 operation(s) for auth.
   name: Maesn Auth API
+  phrasing_intents:
+  - id: systemLoginUrl
+    intent: Get a login URL for a target system
+    question: How do I get a login URL for a target system?
+  - id: postAuthByTARGETSYSTEM
+    intent: Start a login flow for a target system
+    question: How do I start a login flow for a target system?
+  - id: createEndUserAccount
+    intent: Create an end user account for a target system
+    question: How do I create an end user account for a target system?
+  - id: getEnvironments
+    intent: List authentication environments
+    question: Which authentication environments are available?
+  - id: getCompanies
+    intent: List companies in an environment
+    question: Which companies exist in an environment?
+  phrasing_ops: 5
   slug: maesn-auth-api
 - baseURL: https://api.maesn.dev
   baseurl_source: declared
   description: The tenants API from Maesn — 6 operation(s) for tenants.
   name: Maesn Tenants API
+  phrasing_intents:
+  - id: updateSubmissionPageStyle
+    intent: Set the submission page style
+    question: How do I change the colors of the end user submission page?
+  - id: systemRegistration
+    intent: Register a target system
+    question: How do I register a new target system with its client ID and secret?
+  - id: addCallbackUrl
+    intent: Add callback URLs for a tenant
+    question: How do I set the callback URL for a tenant?
+  - id: getEndUserList
+    intent: List end users
+    question: Who are the end users registered on my tenant?
+  - id: deleteEndUser
+    intent: Delete an end user
+    question: How do I delete an end user from my tenant?
+  - id: createSigningSecret
+    intent: Create a signing secret
+    question: How do I generate a new signing secret for my tenant?
+  phrasing_ops: 6
   slug: maesn-tenants-api
 - baseURL: https://api.maesn.dev
   baseurl_source: declared
   description: The user API from Maesn — 1 operation(s) for user.
   name: Maesn User API
+  phrasing_intents:
+  - id: getUserInfo
+    intent: Get the connected user's info
+    question: Who is the user behind this Maesn account connection?
+  phrasing_ops: 1
   slug: maesn-user-api
 - baseURL: https://api.maesn.dev
   baseurl_source: declared
   description: The webhook API from Maesn — 2 operation(s) for webhook.
   name: Maesn Webhook API
+  phrasing_intents:
+  - id: getWebhooks
+    intent: List webhooks
+    question: Which webhooks are registered for my company?
+  - id: createWebhook
+    intent: Register a webhook
+    question: How do I get notified when a new order comes in?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I stop a webhook from firing?
+  phrasing_ops: 3
   slug: maesn-webhook-api
 artifact_total: 32
 common:
@@ -396,7 +451,7 @@ score:
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 55.3
     contract_governance: 22.0
@@ -404,7 +459,7 @@ score:
     developer_ergonomics: 50.6
     discoverability: 64.3
     operational_transparency: 57.1
-  previous_composite: 53.9
+  previous_composite: 54.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -421,8 +476,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -445,8 +500,10 @@ skill_count: 2
 skills:
 - name: maesn-setup-tenant
   slug: maesn-setup-tenant
+  url: https://artifacts.apis.io/maesn/skills/maesn-setup-tenant.md
 - name: maesn-webhook-management
   slug: maesn-webhook-management
+  url: https://artifacts.apis.io/maesn/skills/maesn-webhook-management.md
 slug: maesn
 tags:
 - ERP

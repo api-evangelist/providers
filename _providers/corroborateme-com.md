@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 49.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 4
@@ -440,8 +442,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -463,12 +465,16 @@ skill_count: 4
 skills:
 - name: corroborate-me
   slug: corroborateme-com-corroborate-me
+  url: https://artifacts.apis.io/corroborateme-com/skills/corroborateme-com-corroborate-me.md
 - name: prove-an-end-user
   slug: corroborateme-com-prove-an-end-user
+  url: https://artifacts.apis.io/corroborateme-com/skills/corroborateme-com-prove-an-end-user.md
 - name: register-an-oidc-client
   slug: corroborateme-com-register-an-oidc-client
+  url: https://artifacts.apis.io/corroborateme-com/skills/corroborateme-com-register-an-oidc-client.md
 - name: zero-human-bootstrap
   slug: corroborateme-com-zero-human-bootstrap
+  url: https://artifacts.apis.io/corroborateme-com/skills/corroborateme-com-zero-human-bootstrap.md
 slug: corroborateme-com
 tags:
 - Company

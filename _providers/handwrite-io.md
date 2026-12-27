@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -64,21 +66,41 @@ apis:
   baseurl_source: declared
   description: Available handwriting styles
   name: Handwrite IO Handwriting API
+  phrasing_intents:
+  - id: getHandwritings
+    intent: List handwriting styles
+    question: What handwriting styles can I use for notes?
+  phrasing_ops: 1
   slug: handwrite-io-handwriting-api
 - baseURL: https://api.handwrite.io/v1
   baseurl_source: declared
   description: Order tracking and status
   name: Handwrite IO Orders API
+  phrasing_intents:
+  - id: getOrder
+    intent: Get a handwritten order
+    question: What is the status of a handwritten order?
+  phrasing_ops: 1
   slug: handwrite-io-orders-api
 - baseURL: https://api.handwrite.io/v1
   baseurl_source: declared
   description: Send handwritten notes
   name: Handwrite IO Send API
+  phrasing_intents:
+  - id: sendLetter
+    intent: Send handwritten letters
+    question: How do I send a batch of personalized handwritten letters?
+  phrasing_ops: 1
   slug: handwrite-io-send-api
 - baseURL: https://api.handwrite.io/v1
   baseurl_source: declared
   description: Available stationery and cards
   name: Handwrite IO Stationery API
+  phrasing_intents:
+  - id: getStationery
+    intent: List available stationery and cards
+    question: What kinds of stationery and cards can I send handwritten notes on?
+  phrasing_ops: 1
   slug: handwrite-io-stationery-api
 artifact_total: 19
 collections:
@@ -302,7 +324,7 @@ score:
     catalog_gap: 53.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
@@ -310,7 +332,7 @@ score:
     developer_ergonomics: 50.6
     discoverability: 66.1
     operational_transparency: 23.8
-  previous_composite: 44.2
+  previous_composite: 44.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -327,8 +349,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 11.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -347,10 +369,13 @@ skill_count: 3
 skills:
 - name: handwrite-io-browse-options
   slug: handwrite-io-browse-options
+  url: https://artifacts.apis.io/handwrite-io/skills/handwrite-io-browse-options.md
 - name: handwrite-io-send-handwritten-card
   slug: handwrite-io-send-handwritten-card
+  url: https://artifacts.apis.io/handwrite-io/skills/handwrite-io-send-handwritten-card.md
 - name: handwrite-io-track-order
   slug: handwrite-io-track-order
+  url: https://artifacts.apis.io/handwrite-io/skills/handwrite-io-track-order.md
 slug: handwrite-io
 tags:
 - Direct Mail

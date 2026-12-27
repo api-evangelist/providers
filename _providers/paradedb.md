@@ -1,15 +1,19 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
@@ -20,11 +24,11 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
@@ -39,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.5
-  scored_at: '2026-12-20'
+  score: 61.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 1
@@ -56,7 +62,7 @@ agentic_access:
   operation_count: 24
   slug: paradedb-agentic-access
   summary_line: 24 operations · 9 acting · 1 human-in-the-loop
-api_count: 2
+api_count: 1
 apis:
 - baseURL: https://api.paradedb.com
   baseurl_source: declared
@@ -70,7 +76,7 @@ apis:
   slug: paradedb-openapi-yaml-api
 - baseURL: https://api.paradedb.com
   baseurl_source: declared
-  description: Manages ParadeDB Cloud organizations and the managed clusters inside them - creating, inspecting, changing and backing up clusters on the fully managed platform (private preview).
+  description: Manages ParadeDB Cloud organizations and the managed clusters inside them - creating, inspecting, changing and backing up clusters on the fully managed platform.
   name: ParadeDB Cloud Organizations API
   slug: paradedb-organizations-api
 - baseURL: https://api.paradedb.com
@@ -78,12 +84,42 @@ apis:
   description: Returns the identity behind the ParadeDB Cloud API credential in use.
   name: ParadeDB Cloud Whoami API
   slug: paradedb-whoami-api
-artifact_total: 21
+artifact_total: 25
 collections:
 - collection_type: open
-  name: ParadeDB SQL Interface (No REST API)
+  name: ParadeDB SQL Interface
   slug: open-paradedb
 common:
+- group: design
+  href: https://artifacts.apis.io/paradedb/conventions/paradedb-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/paradedb-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/paradedb/security/paradedb-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/paradedb-trust-center.yml
+- group: operate
+  href: https://artifacts.apis.io/paradedb/lifecycle/paradedb-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/paradedb-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/paradedb/lifecycle/paradedb-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/paradedb-lifecycle.yml
+- group: build
+  href: https://artifacts.apis.io/paradedb/packages/paradedb-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/paradedb-packages.yml
+- group: build
+  href: https://artifacts.apis.io/paradedb/packages/paradedb-packages.yml
+  title: ''
+  type: Packages
+  url: packages/paradedb-packages.yml
 - group: agent
   href: https://artifacts.apis.io/paradedb/agentic-access/paradedb-agentic-access.yml
   title: ''
@@ -151,7 +187,7 @@ common:
 - group: build
   href: https://artifacts.apis.io/paradedb/mcp/paradedb-tool-crosswalk.yml
   title: ''
-  type: ToolCrosswalk
+  type: X-ToolCrosswalk
   url: mcp/paradedb-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/paradedb/mcp/paradedb-mcp.yml
@@ -176,17 +212,17 @@ common:
 - group: other
   href: https://artifacts.apis.io/paradedb/hosts/paradedb-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/paradedb-hosts.yml
 - group: build
   href: https://artifacts.apis.io/paradedb/integrations/paradedb-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/paradedb-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/paradedb/vendors/paradedb-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/paradedb-vendors.yml
 - group: commercial
   title: ''
@@ -255,11 +291,6 @@ common:
   title: ''
   type: Plans
   url: plans/paradedb-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/paradedb/rate-limits/paradedb-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/paradedb-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/paradedb/finops/paradedb-finops.yml
   title: ''
@@ -272,7 +303,11 @@ common:
 - group: operate
   title: ''
   type: Support
-  url: https://www.paradedb.com/contact
+  url: https://www.paradedb.com/support
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://www.paradedb.com/docs/project/roadmap
 - group: agent
   title: Agent Skills
   type: AgentSkills
@@ -285,11 +320,31 @@ common:
   title: Agent Skills Index
   type: AgentSkills
   url: https://docs.paradedb.com/.well-known/skills/index.json
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://www.paradedb.com/legal/privacy
+- group: other
+  title: ''
+  type: DataResidency
+  url: https://www.paradedb.com/legal/terms
+- group: operate
+  title: ''
+  type: IncidentNotification
+  url: https://www.paradedb.com/legal/dpa
+- group: other
+  title: ''
+  type: ExitAssistance
+  url: https://www.paradedb.com/legal/dpa
+- group: commercial
+  title: ''
+  type: GlobalPrivacyControl
+  url: https://www.paradedb.com/legal/privacy
 created: '2026-06-20'
-description: ParadeDB makes text and vector search, filters, facets, joins and aggregations fast inside Postgres through a single extension, pg_search, which handles both search and analytics with a custom index - writes update the index automatically, with nothing to sync to an external search engine. It is used over SQL on the PostgreSQL wire protocol, is open source under AGPL-3.0 (Community), sold as self-managed Enterprise and BYOC, and offered as ParadeDB Cloud, a fully managed platform in private preview whose Cloud API (api.paradedb.com) manages organizations, clusters and backups. ParadeDB also runs a public MCP server for its docs and website content.
+description: ParadeDB makes text and vector search, filters, facets, joins and aggregations fast inside Postgres through a single extension, pg_search, which handles both search and analytics with a custom index - writes update the index automatically, with nothing to sync to an external search engine. It is used over SQL on the PostgreSQL wire protocol and is open source under AGPL-3.0 (Community), with a commercial Enterprise edition to self-host and managed deployments in your own cloud (BYOC). ParadeDB Cloud is a fully managed service whose Cloud API (api.paradedb.com) manages organizations, clusters and backups. ParadeDB also runs a public MCP server for its docs and website content.
 finops:
 - has_sources: true
-  method: generated
+  method: searched
   name: ParadeDB Finops
   primary_unit: ''
   service_category: Databases
@@ -310,61 +365,69 @@ json_schemas:
   property_count: 6
   slug: paradedb-cluster-change
 - name: Cluster
-  property_count: 14
+  property_count: 15
   slug: paradedb-cluster
+- name: ConnectionUris
+  property_count: 0
+  slug: paradedb-connection-uris
 jsonld:
 - class_count: 6
   name: Paradedb Context
-  property_count: 27
+  property_count: 28
   slug: paradedb-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at www.paradedb.com.
+- description: Read-only server for ParadeDB documentation and website content. It does not execute database queries or manage Cloud clusters.
   name: ParadeDB MCP Server
   slug: paradedb-mcp-yml
-modified: '2026-12-06'
+modified: '2026-12-24'
 name: ParadeDB
 nav: Providers
 network: true
-overview: 'ParadeDB publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Cloud API - Specification, Cloud API - Specification (YAML), Cloud Organizations API, and 1 more. Tagged areas include Search, Full-Text Search, Vector Search, Analytics, and PostgreSQL.
+overview: 'ParadeDB publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Cloud API - Specification, Cloud API - Specification (YAML), Cloud Organizations API, and 1 more. Tagged areas include Search, Full-Text Search, Vector Search, Analytics, and PostgreSQL.
 
 
   The ParadeDB catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ParadeDB''s developer surface includes changelog, authentication, signup flow, pricing, API reference, getting-started guide, engineering blog, and 37 more developer resources.'
+  ParadeDB''s developer surface includes changelog, authentication, signup flow, pricing, API reference, getting-started guide, engineering blog, and 48 more developer resources.'
 plans:
 - name: ParadeDB Plans Pricing
-  plan_count: 3
+  plan_count: 8
   slug: paradedb-plans-pricing
 random_paper: 19
 rate_limits:
-- limit_count: 3
+- limit_count: 0
   name: ParadeDB Rate Limits
   slug: paradedb-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 94
+  effective_rule_count: 97
   extends:
   - spectral:oas
   name: ParadeDB API Rules
-  rule_count: 53
+  rule_count: 56
   severity_counts:
-    error: 43
+    error: 46
     hint: 0
-    info: 3
-    warn: 7
+    info: 2
+    warn: 8
   slug: paradedb-rules
+scopes:
+- name: ParadeDB Scopes
+  scope_count: 0
+  slug: paradedb-scopes
+  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 58.7
+  band: exemplar
+  composite: 67.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.53
+      contribution: 7.4
       facet: regulatory
       mean: 15.1
-      score: 32.0
+      score: 64.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -372,44 +435,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.92
+    base: 60.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.74
+    uncapped: 67.1
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 77.8
+    artifact_dirs: 37
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 37.3
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 8.4
   facets:
-    access_clarity: 61.7
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 69.1
-    developer_ergonomics: 48.3
+    contract_quality: 65.7
+    developer_ergonomics: 60.5
     discoverability: 85.0
-    operational_transparency: 50.0
-  previous_composite: 59.8
+    operational_transparency: 54.8
+  previous_composite: 58.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 0
+      derived: 1
       marker_coverage: 100.0
-      total: 4
+      total: 5
     mcp: first-party
-    skills: derived
+    skills: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 64.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -418,7 +481,7 @@ security:
 - kind: authentication
   name: ParadeDB Authentication
   slug: paradedb-authentication
-  summary_line: http · 1 scheme
+  summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
   name: ParadeDB Domain Security
   slug: paradedb-domain-security
@@ -427,10 +490,18 @@ security:
   name: ParadeDB Vulnerability Disclosure
   slug: paradedb-vulnerability-disclosure
   summary_line: security.txt · contact published
-skill_count: 1
+- kind: trust-center
+  name: ParadeDB Trust Center
+  slug: paradedb-trust-center
+  summary_line: trust center published
+skill_count: 2
 skills:
 - name: paradedb-create-cluster
   slug: paradedb-create-cluster
+  url: https://artifacts.apis.io/paradedb/skills/paradedb-create-cluster.md
+- name: paradedb
+  slug: paradedb
+  url: https://artifacts.apis.io/paradedb/skills/paradedb.md
 slug: paradedb
 tags:
 - Search

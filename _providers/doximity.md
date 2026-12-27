@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 1
@@ -64,12 +66,46 @@ apis:
   conformant_ops: 0
   description: Identity and discovery endpoints
   name: Doximity OpenID Connect API
+  phrasing_intents:
+  - id: userinfo
+    intent: Get the signed-in member's identity claims
+    question: How do I get the authenticated member's name and email from the access token?
+  - id: logout
+    intent: End the Doximity session
+    question: How do I log a member out of the app?
+  - id: sessionState
+    intent: Check the OP session state
+    question: How do I tell whether the member's session is still active?
+  - id: openidConfiguration
+    intent: Get the OpenID Connect discovery document
+    question: Where are the OAuth and OpenID Connect endpoints?
+  - id: jwks
+    intent: Get the JWKS for id_token signatures
+    question: Where do I get the keys to verify id_token signatures?
+  phrasing_ops: 5
   slug: doximity-openid-connect-api
 - baseURL: https://auth.doximity.com
   baseurl_source: declared
   conformant_ops: 0
   description: OAuth 2.0 authorization and token endpoints
   name: Doximity O Auth API
+  phrasing_intents:
+  - id: authorize
+    intent: Start the authorization code flow with PKCE
+    question: How do I begin the authorization code grant with PKCE for a medical professional?
+  - id: token
+    intent: Exchange an authorization code for tokens
+    question: How do I trade an authorization code for access and refresh tokens?
+  - id: revoke
+    intent: Revoke an access or refresh token
+    question: How do I invalidate a medical professional's access token?
+  - id: getRateLimit
+    intent: Check the current rate-limit status
+    question: What are my current rate-limit limits and remaining calls?
+  - id: oauthAuthorizationServer
+    intent: Get the OAuth 2.0 authorization server metadata
+    question: Where can I find the OAuth 2.0 authorization server metadata for PKCE and device code?
+  phrasing_ops: 5
   slug: doximity-oauth-api
 artifact_total: 14
 collections:
@@ -333,7 +369,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.0
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
@@ -341,7 +377,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 33.3
-  previous_composite: 55.3
+  previous_composite: 54.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -358,8 +394,8 @@ score:
     regime: Health
     regime_id: health
     score: 37.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -386,8 +422,10 @@ skill_count: 2
 skills:
 - name: Refresh and revoke a Doximity session
   slug: doximity-refresh-and-revoke
+  url: https://artifacts.apis.io/doximity/skills/doximity-refresh-and-revoke.md
 - name: Verify and identify a Doximity member
   slug: doximity-verify-member
+  url: https://artifacts.apis.io/doximity/skills/doximity-verify-member.md
 slug: doximity
 tags:
 - Company

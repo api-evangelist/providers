@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 1
@@ -740,14 +742,14 @@ rules:
   slug: riskified-rules
 score:
   band: strong
-  composite: 62.7
+  composite: 62.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.39
+      contribution: 0.45
       facet: regulatory
       mean: 20.4
-      score: 23.0
+      score: 23.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -757,7 +759,7 @@ score:
       weight: 0.1
     base: 63.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.74
+    uncapped: 62.8
   coverage:
     artifact_dirs: 39
     catalog_earned: 60.8
@@ -778,7 +780,7 @@ score:
     countries:
     - israel
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 62.6
+  previous_composite: 62.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -793,9 +795,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 23.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 23.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -805,7 +807,7 @@ security:
 - kind: domain-security
   name: Riskified Domain Security
   slug: riskified-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: trust-center
   name: Riskified Trust Center
   slug: riskified-trust-center

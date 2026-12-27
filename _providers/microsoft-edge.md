@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -71,16 +73,40 @@ apis:
   baseurl_source: declared
   description: Browser-level information and management
   name: Microsoft Edge Browser API
+  phrasing_intents:
+  - id: getBrowserVersion
+    intent: Get the browser version and protocol details
+    question: Which browser name, protocol version and user agent does the browser target report?
+  - id: getProtocolSchema
+    intent: Get the DevTools Protocol schema
+    question: Where can I get the full DevTools Protocol schema as JSON?
+  phrasing_ops: 2
   slug: microsoft-edge-browser-api
 - baseURL: https://api.addons.microsoftedge.microsoft.com
   baseurl_source: declared
   description: Upload and manage extension packages
   name: Microsoft Edge Packages API
+  phrasing_intents:
+  - id: uploadPackage
+    intent: Upload an extension package as a draft
+    question: How do I upload a ZIP or CRX file for an extension I'm submitting?
+  - id: getPackageUploadStatus
+    intent: Check an extension package upload
+    question: Has my extension package upload finished?
+  phrasing_ops: 2
   slug: microsoft-edge-packages-api
 - baseURL: https://api.addons.microsoftedge.microsoft.com
   baseurl_source: declared
   description: Page target management
   name: Microsoft Edge Pages API
+  phrasing_intents:
+  - id: closeTarget
+    intent: Close a target page via the POST endpoint
+    question: Is there a POST call to close a target tab or page?
+  - id: getJsonCloseByTargetId
+    intent: Close a target page via the JSON endpoint
+    question: Can I close a DevTools target page through the JSON protocol?
+  phrasing_ops: 2
   slug: microsoft-edge-pages-api
 - description: Manage extension products in the Edge Add-ons store
   name: Microsoft Edge Products API
@@ -89,11 +115,24 @@ apis:
   baseurl_source: declared
   description: Publish and unpublish extensions
   name: Microsoft Edge Publishing API
+  phrasing_intents:
+  - id: createSubmission
+    intent: Submit an extension for review and publication
+    question: How do I submit an Edge add-on for review and publication?
+  - id: getSubmission
+    intent: Check an extension submission's status
+    question: Has my submitted extension been approved yet?
+  phrasing_ops: 2
   slug: microsoft-edge-publishing-api
 - baseURL: https://api.addons.microsoftedge.microsoft.com
   baseurl_source: declared
   description: Discover and manage debuggable browser targets
   name: Microsoft Edge Targets API
+  phrasing_intents:
+  - id: listTargets
+    intent: List debuggable targets
+    question: Which pages, service workers and extensions can I debug?
+  phrasing_ops: 1
   slug: microsoft-edge-targets-api
 arazzos:
 - description: List debuggable targets, branch on whether any exist, and close the first target.
@@ -633,13 +672,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 55.71
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 74.0
     catalog_earned_first_party: 0.0
     catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
@@ -647,7 +686,7 @@ score:
     developer_ergonomics: 64.0
     discoverability: 91.1
     operational_transparency: 47.6
-  previous_composite: 55.6
+  previous_composite: 55.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -663,8 +702,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

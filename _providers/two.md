@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 1
@@ -320,7 +322,7 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
@@ -328,7 +330,7 @@ score:
     developer_ergonomics: 29.7
     discoverability: 75.0
     operational_transparency: 16.7
-  previous_composite: 41.3
+  previous_composite: 41.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -345,8 +347,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 14.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -365,20 +367,28 @@ skill_count: 8
 skills:
 - name: two-create-and-confirm-order
   slug: two-create-and-confirm-order
+  url: https://artifacts.apis.io/two/skills/two-create-and-confirm-order.md
 - name: two-create-and-get-order-intent
   slug: two-create-and-get-order-intent
+  url: https://artifacts.apis.io/two/skills/two-create-and-get-order-intent.md
 - name: two-create-and-retrieve-invoice
   slug: two-create-and-retrieve-invoice
+  url: https://artifacts.apis.io/two/skills/two-create-and-retrieve-invoice.md
 - name: two-create-order-intent
   slug: two-create-order-intent
+  url: https://artifacts.apis.io/two/skills/two-create-order-intent.md
 - name: two-create-order
   slug: two-create-order
+  url: https://artifacts.apis.io/two/skills/two-create-order.md
 - name: two-download-invoice-pdf
   slug: two-download-invoice-pdf
+  url: https://artifacts.apis.io/two/skills/two-download-invoice-pdf.md
 - name: two-manage-api-keys
   slug: two-manage-api-keys
+  url: https://artifacts.apis.io/two/skills/two-manage-api-keys.md
 - name: two-revoke-merchant-api-key
   slug: two-revoke-merchant-api-key
+  url: https://artifacts.apis.io/two/skills/two-revoke-merchant-api-key.md
 slug: two
 tags:
 - Company

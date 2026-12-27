@@ -187,6 +187,7 @@ skill_count: 1
 skills:
 - name: dataroompicker-com-enquiry-workflow
   slug: dataroompicker-com-enquiry-workflow
+  url: https://artifacts.apis.io/dataroompicker-com/skills/dataroompicker-com-enquiry-workflow.md
 slug: dataroompicker-com
 tags:
 - Data

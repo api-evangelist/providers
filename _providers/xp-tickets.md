@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: partial
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 51.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -306,8 +308,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -325,12 +327,16 @@ skill_count: 4
 skills:
 - name: xp-tickets-create-and-list-listings
   slug: xp-tickets-create-and-list-listings
+  url: https://artifacts.apis.io/xp-tickets/skills/xp-tickets-create-and-list-listings.md
 - name: xp-tickets-create-and-raise-bid
   slug: xp-tickets-create-and-raise-bid
+  url: https://artifacts.apis.io/xp-tickets/skills/xp-tickets-create-and-raise-bid.md
 - name: xp-tickets-events-retrieve
   slug: xp-tickets-events-retrieve
+  url: https://artifacts.apis.io/xp-tickets/skills/xp-tickets-events-retrieve.md
 - name: xp-tickets-request-for-bids-process
   slug: xp-tickets-request-for-bids-process
+  url: https://artifacts.apis.io/xp-tickets/skills/xp-tickets-request-for-bids-process.md
 slug: xp-tickets
 tags:
 - Ticketing

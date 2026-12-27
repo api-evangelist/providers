@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 108
   human_in_the_loop: 2
@@ -1282,7 +1284,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
@@ -1290,7 +1292,7 @@ score:
     developer_ergonomics: 87.2
     discoverability: 75.0
     operational_transparency: 52.4
-  previous_composite: 61.4
+  previous_composite: 61.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1307,8 +1309,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 29.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1331,36 +1333,52 @@ skill_count: 16
 skills:
 - name: payabli-accept-payments
   slug: payabli-accept-payments
+  url: https://artifacts.apis.io/payabli/skills/payabli-accept-payments.md
 - name: payabli-bills
   slug: payabli-bills
+  url: https://artifacts.apis.io/payabli/skills/payabli-bills.md
 - name: payabli-certification-prep
   slug: payabli-certification-prep
+  url: https://artifacts.apis.io/payabli/skills/payabli-certification-prep.md
 - name: payabli-customers
   slug: payabli-customers
+  url: https://artifacts.apis.io/payabli/skills/payabli-customers.md
 - name: payabli-disputes
   slug: payabli-disputes
+  url: https://artifacts.apis.io/payabli/skills/payabli-disputes.md
 - name: payabli-fundamentals
   slug: payabli-fundamentals
+  url: https://artifacts.apis.io/payabli/skills/payabli-fundamentals.md
 - name: payabli-getting-started
   slug: payabli-getting-started
+  url: https://artifacts.apis.io/payabli/skills/payabli-getting-started.md
 - name: payabli-invoices
   slug: payabli-invoices
+  url: https://artifacts.apis.io/payabli/skills/payabli-invoices.md
 - name: payabli-mcp-setup
   slug: payabli-mcp-setup
+  url: https://artifacts.apis.io/payabli/skills/payabli-mcp-setup.md
 - name: payabli-reporting
   slug: payabli-reporting
+  url: https://artifacts.apis.io/payabli/skills/payabli-reporting.md
 - name: payabli-send-payments
   slug: payabli-send-payments
+  url: https://artifacts.apis.io/payabli/skills/payabli-send-payments.md
 - name: payabli-subscriptions
   slug: payabli-subscriptions
+  url: https://artifacts.apis.io/payabli/skills/payabli-subscriptions.md
 - name: payabli-testing
   slug: payabli-testing
+  url: https://artifacts.apis.io/payabli/skills/payabli-testing.md
 - name: payabli-tokenization
   slug: payabli-tokenization
+  url: https://artifacts.apis.io/payabli/skills/payabli-tokenization.md
 - name: payabli-vendors
   slug: payabli-vendors
+  url: https://artifacts.apis.io/payabli/skills/payabli-vendors.md
 - name: payabli-webhooks
   slug: payabli-webhooks
+  url: https://artifacts.apis.io/payabli/skills/payabli-webhooks.md
 slug: payabli
 tags:
 - Company

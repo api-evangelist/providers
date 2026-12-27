@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -66,41 +68,162 @@ apis:
   baseurl_source: declared
   description: The Folders API from Google Cloud IAM — 8 operation(s) for folders.
   name: Google Cloud IAM Folders API
+  phrasing_intents:
+  - id: policyanalyzer.folders.locations.activityTypes.activities.query
+    intent: Query policy activities on a folder
+    question: What policy changes happened on a folder in a given time window?
+  - id: policysimulator.folders.locations.replays.create
+    intent: Start a replay of folder policy activities
+    question: How do I replay a folder's policy activities to test a change?
+  - id: policysimulator.folders.locations.replays.get
+    intent: Get a replay of folder policy activities
+    question: Has my folder replay finished yet?
+  - id: policysimulator.folders.locations.replays.operations.get
+    intent: Get a long-running replay operation
+    question: Is my folder replay still running?
+  - id: policysimulator.folders.locations.replays.operations.list
+    intent: List operations of a folder replay
+    question: Which operations were run during a folder replay?
+  - id: policysimulator.folders.locations.replays.results.list
+    intent: List results of a folder replay
+    question: What violations did my folder replay find?
+  - id: policysimulator.folders.locations.orgPolicyViolationsPreviews.operations.get
+    intent: Get a long-running org policy preview operation
+    question: Is my folder org policy violations preview still running?
+  - id: policysimulator.folders.locations.accessPolicySimulations.operations.get
+    intent: Get a long-running access policy simulation operation
+    question: Is my folder access policy simulation still running?
+  phrasing_ops: 8
   slug: google-cloud-iam-folders-api
 - baseURL: https://policytroubleshooter.googleapis.com
   baseurl_source: declared
   description: The Iam API from Google Cloud IAM — 1 operation(s) for iam.
   name: Google Cloud IAM Iam API
+  phrasing_intents:
+  - id: policytroubleshooter.iam.troubleshoot
+    intent: Check a principal's permission on a resource
+    question: Does this user have permission to read a specific Cloud Storage bucket?
+  phrasing_ops: 1
   slug: google-cloud-iam-iam-api
 - baseURL: https://iamcredentials.googleapis.com
   baseurl_source: declared
   description: The Locations API from Google Cloud IAM — 1 operation(s) for locations.
   name: Google Cloud IAM Locations API
+  phrasing_intents:
+  - id: iamcredentials.locations.workforcePools.getAllowedLocations
+    intent: Get the trust boundary for a workforce pool
+    question: Which locations can a workforce pool trust for work force identity federation?
+  phrasing_ops: 1
   slug: google-cloud-iam-locations-api
 - baseURL: https://policysimulator.googleapis.com
   baseurl_source: declared
   description: The Operations API from Google Cloud IAM — 2 operation(s) for operations.
   name: Google Cloud IAM Operations API
+  phrasing_intents:
+  - id: policysimulator.operations.list
+    intent: List long-running Policy Simulator operations
+    question: Which long-running Policy Simulator operations have I started?
+  - id: policysimulator.operations.get
+    intent: Get a Policy Simulator operation
+    question: Has my Policy Simulator operation finished?
+  phrasing_ops: 2
   slug: google-cloud-iam-operations-api
 - baseURL: https://policyanalyzer.googleapis.com
   baseurl_source: declared
   description: The Organizations API from Google Cloud IAM — 13 operation(s) for organizations.
   name: Google Cloud IAM Organizations API
+  phrasing_intents:
+  - id: policyanalyzer.organizations.locations.activityTypes.activities.query
+    intent: Query policy activities in a location
+    question: Which policy activities happened in a location over a time period?
+  - id: policysimulator.organizations.locations.replays.get
+    intent: Get a policy replay
+    question: How do I check whether a policy replay has finished?
+  - id: policysimulator.organizations.locations.replays.create
+    intent: Start a policy replay
+    question: How do I replay a set of policy changes against my organization?
+  - id: policysimulator.organizations.locations.replays.operations.list
+    intent: List replay operations
+    question: Which long-running operations belong to a policy replay?
+  - id: policysimulator.organizations.locations.replays.operations.get
+    intent: Get a replay operation
+    question: Has a particular long-running operation on my replay completed?
+  - id: policysimulator.organizations.locations.replays.results.list
+    intent: List replay results
+    question: What violations did my policy replay find?
+  - id: policysimulator.organizations.locations.orgPolicyViolationsPreviews.get
+    intent: Get an org policy violations preview
+    question: How do I check whether an org policy violations preview is ready?
+  - id: policysimulator.organizations.locations.orgPolicyViolationsPreviews.list
+    intent: List org policy violations previews
+    question: Which Organization Policy violations previews exist in my organization?
+  phrasing_ops: 14
   slug: google-cloud-iam-organizations-api
 - baseURL: https://iam.googleapis.com
   baseurl_source: declared
   description: The Policies API from Google Cloud IAM — 3 operation(s) for policies.
   name: Google Cloud IAM Policies API
+  phrasing_intents:
+  - id: iam.policies.listPolicies
+    intent: List deny policies on a resource
+    question: Which deny policies are attached to a folder or project?
+  - id: iam.policies.createPolicy
+    intent: Create a deny policy
+    question: How do I block certain actions on a folder with a deny policy?
+  - id: iam.policies.delete
+    intent: Delete a deny policy
+    question: Can I permanently remove a deny policy?
+  - id: iam.policies.update
+    intent: Update a deny policy's rules
+    question: How do I change the rules of an existing deny policy?
+  - id: iam.policies.get
+    intent: Get a deny policy
+    question: What rules does one deny policy contain?
+  - id: iam.policies.operations.get
+    intent: Check a long-running policy operation
+    question: Has the long-running operation to create or delete a deny policy finished?
+  phrasing_ops: 6
   slug: google-cloud-iam-policies-api
 - baseURL: https://iamcredentials.googleapis.com
   baseurl_source: declared
   description: The Projects API from Google Cloud IAM — 16 operation(s) for projects.
   name: Google Cloud IAM Projects API
+  phrasing_intents:
+  - id: iamcredentials.projects.serviceAccounts.signJwt
+    intent: Sign a JWT with a service account key
+    question: How do I sign a JWT payload with a service account's private key?
+  - id: iamcredentials.projects.serviceAccounts.generateIdToken
+    intent: Generate an ID token for a service account
+    question: How do I get an OpenID Connect ID token for a service account?
+  - id: iamcredentials.projects.serviceAccounts.generateAccessToken
+    intent: Generate an OAuth access token for a service account
+    question: How do I get an OAuth 2.0 access token for a service account?
+  - id: iamcredentials.projects.serviceAccounts.getAllowedLocations
+    intent: Get a service account's trust boundary
+    question: Which locations can a service account be used from?
+  - id: iamcredentials.projects.serviceAccounts.signBlob
+    intent: Sign a blob with a service account key
+    question: How do I sign a binary blob with a service account's private key?
+  - id: iamcredentials.projects.locations.workloadIdentityPools.getAllowedLocations
+    intent: Get a workload identity pool's trust boundary
+    question: Which locations can a workload identity pool be used from?
+  - id: policyanalyzer.projects.locations.activityTypes.activities.query
+    intent: Query policy activities
+    question: How do I see who changed a policy in my project?
+  - id: policysimulator.projects.locations.replays.get
+    intent: Get a policy replay
+    question: How do I check the state of a policy replay I started?
+  phrasing_ops: 16
   slug: google-cloud-iam-projects-api
 - baseURL: https://sts.googleapis.com
   baseurl_source: declared
   description: The Token API from Google Cloud IAM — 1 operation(s) for token.
   name: Google Cloud IAM Token API
+  phrasing_intents:
+  - id: sts.token
+    intent: Exchange a credential for an access token
+    question: How do I get an OAuth 2.0 access token from an external credential?
+  phrasing_ops: 1
   slug: google-cloud-iam-token-api
 artifact_total: 56
 collections:
@@ -539,7 +662,7 @@ score:
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -547,7 +670,7 @@ score:
     developer_ergonomics: 69.3
     discoverability: 80.0
     operational_transparency: 78.6
-  previous_composite: 69.7
+  previous_composite: 69.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -563,8 +686,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 52.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 52
   human_in_the_loop: 1
@@ -2150,8 +2152,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2174,26 +2176,37 @@ skill_count: 11
 skills:
 - name: aa-conversion-funnel-analysis
   slug: adobe-experience-cloud-aa-conversion-funnel-analysis
+  url: https://artifacts.apis.io/adobe-experience-cloud/skills/adobe-experience-cloud-aa-conversion-funnel-analysis.md
 - name: aa-executive-briefing
   slug: adobe-experience-cloud-aa-executive-briefing
+  url: https://artifacts.apis.io/adobe-experience-cloud/skills/adobe-experience-cloud-aa-executive-briefing.md
 - name: aa-kpi-pulse
   slug: adobe-experience-cloud-aa-kpi-pulse
+  url: https://artifacts.apis.io/adobe-experience-cloud/skills/adobe-experience-cloud-aa-kpi-pulse.md
 - name: aa-segment-performance-comparator
   slug: adobe-experience-cloud-aa-segment-performance-comparator
+  url: https://artifacts.apis.io/adobe-experience-cloud/skills/adobe-experience-cloud-aa-segment-performance-comparator.md
 - name: aa-top-movers-watchlist
   slug: adobe-experience-cloud-aa-top-movers-watchlist
+  url: https://artifacts.apis.io/adobe-experience-cloud/skills/adobe-experience-cloud-aa-top-movers-watchlist.md
 - name: cja-dimension-analysis
   slug: adobe-experience-cloud-cja-dimension-analysis
+  url: https://artifacts.apis.io/adobe-experience-cloud/skills/adobe-experience-cloud-cja-dimension-analysis.md
 - name: cja-executive-briefing
   slug: adobe-experience-cloud-cja-executive-briefing
+  url: https://artifacts.apis.io/adobe-experience-cloud/skills/adobe-experience-cloud-cja-executive-briefing.md
 - name: cja-funnel-health-check
   slug: adobe-experience-cloud-cja-funnel-health-check
+  url: https://artifacts.apis.io/adobe-experience-cloud/skills/adobe-experience-cloud-cja-funnel-health-check.md
 - name: cja-kpi-pulse
   slug: adobe-experience-cloud-cja-kpi-pulse
+  url: https://artifacts.apis.io/adobe-experience-cloud/skills/adobe-experience-cloud-cja-kpi-pulse.md
 - name: cja-segment-performance-comparator
   slug: adobe-experience-cloud-cja-segment-performance-comparator
+  url: https://artifacts.apis.io/adobe-experience-cloud/skills/adobe-experience-cloud-cja-segment-performance-comparator.md
 - name: cja-top-movers-watchlist
   slug: adobe-experience-cloud-cja-top-movers-watchlist
+  url: https://artifacts.apis.io/adobe-experience-cloud/skills/adobe-experience-cloud-cja-top-movers-watchlist.md
 slug: adobe-experience-cloud
 tags:
 - Analytics

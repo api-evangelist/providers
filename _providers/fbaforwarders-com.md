@@ -187,6 +187,7 @@ skill_count: 1
 skills:
 - name: fbaforwarders-com-mcp
   slug: fbaforwarders-com-mcp
+  url: https://artifacts.apis.io/fbaforwarders-com/skills/fbaforwarders-com-mcp.md
 slug: fbaforwarders-com
 tags:
 - Company

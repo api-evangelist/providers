@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 47.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 2
@@ -64,12 +66,48 @@ api_count: 1
 apis:
 - description: The Local Runtime API from MCPBundles — 4 operation(s) for local runtime.
   name: MCPBundles Local Runtime API
+  phrasing_intents:
+  - id: local_runtime_heartbeat_api_local_runtime_heartbeat_post
+    intent: Send a heartbeat from a local runtime
+    question: How do I tell the MCPBundles server my local runtime is still running?
+  - id: local_runtime_install_options_api_local_runtime_install_options__server_name__get
+    intent: Get install options for a local MCP server
+    question: What install options does a published MCP directory listing offer?
+  - id: local_runtime_install_recipes_api_local_runtime_install_recipes__server_name__get
+    intent: Get install recipes for a local MCP server
+    question: Can I still fetch install recipes for a local MCP server with the legacy endpoint?
+  - id: local_runtime_execute_api_local_runtime_connections__connection_key__tools__tool_name__execute_post
+    intent: Execute a tool on a connected local runtime
+    question: How do I run a tool on a local MCP runtime I'm connected to?
+  phrasing_ops: 4
   slug: mcpbundles-local-runtime-api
 - description: The Tunnel API from MCPBundles — 3 operation(s) for tunnel.
   name: MCPBundles Tunnel API
+  phrasing_intents:
+  - id: tunnel_expose_register_api_tunnel_expose_post
+    intent: Expose a local port to the web
+    question: How do I make my localhost server reachable from the internet?
+  - id: tunnel_expose_revoke_api_tunnel_expose_delete
+    intent: Revoke an exposed port
+    question: How do I stop a port I exposed from being accessible?
+  - id: tunnel_sessions_list_api_tunnel_sessions_get
+    intent: List my connected devices
+    question: Which devices are connected to my account right now?
+  - id: tunnel_sessions_revoke_api_tunnel_sessions__connection_id__delete
+    intent: Revoke one connected device
+    question: How do I kick a forgotten device off my account?
+  phrasing_ops: 4
   slug: mcpbundles-tunnel-api
 - description: The Graph QL API from MCPBundles — 1 operation(s) for graph ql.
   name: MCPBundles Graph QL API
+  phrasing_intents:
+  - id: handle_http_get_graphql_get
+    intent: Read the GraphQL introspection schema
+    question: What does the GraphQL schema introspection return for my workspace?
+  - id: handle_http_post_graphql_post
+    intent: Run a GraphQL query or mutation
+    question: How do I run a GraphQL query against my workspace?
+  phrasing_ops: 2
   slug: mcpbundles-graph-ql-api
 artifact_total: 12
 common:
@@ -347,7 +385,7 @@ score:
     catalog_gap: 66.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
@@ -355,7 +393,7 @@ score:
     developer_ergonomics: 78.4
     discoverability: 58.3
     operational_transparency: 9.5
-  previous_composite: 53.6
+  previous_composite: 53.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -372,8 +410,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

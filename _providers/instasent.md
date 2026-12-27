@@ -1,16 +1,22 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium (free trial) · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
+  - plans
   - authentication
+  - scopes
   - rate-limits
   - security
-  trial: false
-  try_now: false
+  - sandbox
+  trial: true
+  try_now: true
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
@@ -24,44 +30,46 @@ agent_readiness:
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
-    dry_run_mode: false
+    dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: false
-    idempotency: false
+    event_surface_described: verified
+    idempotency: documented
     markdown_negotiation: na
     mcp_registry_listing: na
-    mcp_server: false
+    mcp_server: verified
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: distinct
+    operation_distinctiveness: false
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
-    rate_limit_signal: documented
-    reversibility_documented: documented
+    rate_limit_signal: verified
+    ratelimit_headers_declared: partial
+    reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 50.4
-  scored_at: '2026-12-20'
+  score: 74.1
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 32
-  human_in_the_loop: 0
+- acting_count: 65
+  human_in_the_loop: 2
   name: Instasent Agentic Access
-  operation_count: 113
+  operation_count: 185
   slug: instasent-agentic-access
-  summary_line: 113 operations · 32 acting
+  summary_line: 185 operations · 65 acting · 2 human-in-the-loop
 api_count: 4
 apis:
 - baseURL: https://api.instasent.com
   baseurl_source: declared
-  description: Account related operations
+  description: Read the balance of an Instasent account.
   name: Instasent Account API
   phrasing_intents:
   - id: account-balance
@@ -146,7 +154,7 @@ apis:
   slug: instasent-audience-api
 - baseURL: https://api.instasent.com/v1
   baseurl_source: declared
-  description: Automation management endpoints for viewing automation details
+  description: List and read sequence automations.
   name: Instasent Automation API
   phrasing_intents:
   - id: getProjectByProjectAutomation
@@ -159,7 +167,7 @@ apis:
   slug: instasent-automation-api
 - baseURL: https://api.instasent.com/v1
   baseurl_source: declared
-  description: Campaign management endpoints for viewing campaign details
+  description: List and read campaigns, create, edit and delete drafts, and estimate their reach and cost. Sending is confirmed in the dashboard.
   name: Instasent Campaign API
   phrasing_intents:
   - id: getProjectByProjectCampaign
@@ -184,7 +192,7 @@ apis:
   slug: instasent-campaign-api
 - baseURL: https://api.instasent.com/v1
   baseurl_source: declared
-  description: The contacts API from Instasent — 2 operation(s) for contacts.
+  description: Add, update and delete contacts in one Instasent data source, in batches.
   name: Instasent Contacts API
   phrasing_intents:
   - id: postStreamContacts
@@ -213,7 +221,7 @@ apis:
   slug: instasent-datasource-api
 - baseURL: https://api.instasent.com/v1
   baseurl_source: declared
-  description: The events API from Instasent — 1 operation(s) for events.
+  description: Push customer events into one Instasent data source, in batches that are safe to retry.
   name: Instasent Events API
   phrasing_intents:
   - id: postStreamEvents
@@ -223,7 +231,7 @@ apis:
   slug: instasent-events-api
 - baseURL: https://api.instasent.com/v1
   baseurl_source: declared
-  description: 'Flow discovery endpoints (read-only): list flows and their versions to find the ids the flow analytics endpoints take. Flows are built and managed in the dashboard; this surface exists so analytics co'
+  description: 'Manage automation flows: list flows and versions, create a flow with a draft, validate or replace the draft, and read templates and limits.'
   name: Instasent Flow API
   phrasing_intents:
   - id: getProjectByProjectFlow
@@ -264,7 +272,7 @@ apis:
   slug: instasent-general-api
 - baseURL: https://api.instasent.com
   baseurl_source: declared
-  description: Lookup related operations
+  description: Request HLR number lookups and read their results and prices.
   name: Instasent Lookup API
   phrasing_intents:
   - id: lookup-list
@@ -306,19 +314,6 @@ apis:
     question: Is there an OpenID Connect discovery document at the well-known path?
   phrasing_ops: 6
   slug: instasent-oauth-api
-- baseURL: https://api.instasent.com
-  baseurl_source: declared
-  description: Price related operations
-  name: Instasent Price API
-  phrasing_intents:
-  - id: sms-price-country
-    intent: Get SMS prices by country
-    question: How much does sending an SMS cost in each country?
-  - id: lookup-price-country
-    intent: Get lookup prices by country
-    question: How much does a phone number lookup cost in each country?
-  phrasing_ops: 2
-  slug: instasent-price-api
 - baseURL: https://api.instasent.com/v1
   baseurl_source: declared
   description: Project management and configuration endpoints
@@ -341,7 +336,7 @@ apis:
 - baseURL: https://api.instasent.com/v1
   baseurl_source: declared
   description: RCS sender (agent) management endpoints
-  name: Instasent Rcs Sender API
+  name: Instasent RCS Sender API
   phrasing_intents:
   - id: getProjectByProjectChannelRcsSender
     intent: List RCS senders in a project
@@ -399,41 +394,10 @@ apis:
     question: What conditions does a specific segment use?
   phrasing_ops: 5
   slug: instasent-segment-api
-- baseURL: https://api.instasent.com
-  baseurl_source: declared
-  description: Sms related operations
-  name: Instasent Sms API
-  phrasing_intents:
-  - id: sms-list
-    intent: List SMS messages sent recently
-    question: Which SMS messages have I sent in the last 21 days?
-  - id: sms-create
-    intent: Send an SMS message
-    question: How do I send a text message to a phone number?
-  - id: sms-view
-    intent: Get one SMS message
-    question: What did a specific SMS say and how did it deliver?
-  - id: sms-create-bulk
-    intent: Send many SMS messages at once
-    question: Can I send a batch of text messages in one call?
-  - id: sms-metrics
-    intent: Get SMS usage and cost metrics
-    question: How many SMS messages have I sent and how much did it cost?
-  - id: sms-price-country
-    intent: Get SMS prices by country
-    question: What does it cost to send an SMS to each country?
-  - id: getProjectByProjectChannelSmsSmsById
-    intent: Get a project SMS message by ID
-    question: Can I fetch a single SMS message from a project by its ID?
-  - id: getProjectByProjectChannelSmsSmsAudienceByAudienceId
-    intent: List SMS messages sent to an audience contact
-    question: Which SMS messages have I sent to a particular contact?
-  phrasing_ops: 15
-  slug: instasent-sms-api
 - baseURL: https://api.instasent.com/v1
   baseurl_source: declared
   description: SMS sender management endpoints
-  name: Instasent Sms Sender API
+  name: Instasent SMS Sender API
   phrasing_intents:
   - id: getProjectByProjectChannelSmsSender
     intent: List SMS senders in a project
@@ -445,7 +409,7 @@ apis:
   slug: instasent-sms-sender-api
 - baseURL: https://api.instasent.com/v1
   baseurl_source: declared
-  description: The specifications API from Instasent — 4 operation(s) for specifications.
+  description: Read a data source and the attribute and event specifications it accepts.
   name: Instasent Specifications API
   phrasing_intents:
   - id: getStream
@@ -492,7 +456,7 @@ apis:
   slug: instasent-stream-api
 - baseURL: https://api.instasent.com/v1
   baseurl_source: declared
-  description: Other endpoints intendend for external services integration
+  description: Endpoints intended for external service integration.
   name: Instasent Third Party API
   phrasing_intents:
   - id: getProjectByProjectHybridAuth
@@ -500,12 +464,138 @@ apis:
     question: How do I verify hybrid authentication for a project?
   phrasing_ops: 1
   slug: instasent-third-party-api
-artifact_total: 62
+- baseURL: https://api.instasent.com/v1
+  baseurl_source: declared
+  description: 'The project''s media library: the images, videos, audio and documents a project uses in its messages (an RCS media or card takes a file''s public `url`). Read it with `PROJECT_CAMPAIGN_READ`; upload and'
+  name: Instasent Media API
+  slug: instasent-media-api
+- baseURL: https://api.instasent.com/v1
+  baseurl_source: declared
+  description: Price related operations
+  name: Instasent Price API
+  phrasing_intents:
+  - id: sms-price-country
+    intent: Get SMS prices by country
+    question: How much does sending an SMS cost in each country?
+  - id: lookup-price-country
+    intent: Get lookup prices by country
+    question: How much does a phone number lookup cost in each country?
+  phrasing_ops: 2
+  slug: instasent-price-api
+- baseURL: https://api.instasent.com/v1
+  baseurl_source: declared
+  description: Rcs related operations
+  name: Instasent Rcs API
+  slug: instasent-rcs-api
+- baseURL: https://api.instasent.com/v1
+  baseurl_source: declared
+  description: Sms related operations
+  name: Instasent SMS API
+  phrasing_intents:
+  - id: getProjectByProjectChannelSmsSmsById
+    intent: Get a project SMS message by ID
+    question: Can I fetch a single SMS message from a project by its ID?
+  - id: getProjectByProjectChannelSmsSmsAudienceByAudienceId
+    intent: List SMS messages sent to an audience contact
+    question: Which SMS messages have I sent to a particular contact?
+  - id: getProjectByProjectChannelSmsSmsSendBySend
+    intent: List SMS messages sent by a send
+    question: Which SMS messages belong to a particular send?
+  - id: getProjectByProjectChannelSmsSmsCampaignByCampaign
+    intent: List SMS messages in a campaign
+    question: Which SMS messages were sent as part of a campaign?
+  - id: getProjectByProjectChannelSmsSmsCampaignByCampaignByOptionIdx
+    intent: List SMS messages for a campaign option
+    question: Can I see the texts sent for one option of an A/B test campaign?
+  - id: getProjectByProjectChannelSmsSmsAutomationByAutomation
+    intent: List SMS messages sent by an automation
+    question: Which SMS messages did an automation send?
+  - id: getProjectByProjectChannelSmsSmsAutomationByAutomationByMessageIdx
+    intent: List one message of an automation
+    question: Can I see just the first text of an automation?
+  - id: getProjectByProjectChannelSmsSmsDirect
+    intent: List direct SMS messages
+    question: Which SMS messages were sent as direct messages?
+  phrasing_ops: 15
+  slug: instasent-sms-api
+- baseURL: https://api.instasent.com/v1
+  baseurl_source: declared
+  description: 'Outgoing event webhooks: receive events (webhooks) from Instasent in your own software. Manage webhook destinations, browse the event catalog, read the delivery log, retry deliveries and send test eve'
+  name: Instasent Webhook API
+  slug: instasent-webhook-api
+artifact_total: 85
+asyncapis:
+- description: ''
+  name: Instasent Webhooks
+  slug: instasent-webhooks
 common:
+- group: commercial
+  href: https://artifacts.apis.io/instasent/plans/instasent-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/instasent-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/instasent/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/instasent/asyncapi/instasent-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/instasent-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/instasent/conventions/instasent-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/instasent-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/instasent/conventions/instasent-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/instasent-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/instasent/sandbox/instasent-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/instasent-sandbox.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.instasent.com/platform-api/product-api/webhooks/delivery-and-versioning/
+- group: design
+  href: https://artifacts.apis.io/instasent/lifecycle/instasent-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/instasent-lifecycle.yml
+- group: build
+  href: https://artifacts.apis.io/instasent/mcp/instasent-tool-crosswalk.yml
+  title: ''
+  type: X-ToolCrosswalk
+  url: mcp/instasent-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/instasent/mcp/instasent-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/instasent-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/instasent/overlays/instasent-account-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/instasent-account-api-phrasing-overlay.yaml
+- group: build
+  href: https://artifacts.apis.io/instasent/integrations/instasent-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/instasent-integration-edges.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://www.instasent.com/en/webhooks/
 - group: other
   href: https://artifacts.apis.io/instasent/capabilities/instasent-capability-edges.yml
   title: Instasent Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/instasent-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/instasent/agentic-access/instasent-agentic-access.yml
@@ -565,12 +655,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/instasent/hosts/instasent-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/instasent-hosts.yml
 - group: other
   href: https://artifacts.apis.io/instasent/vendors/instasent-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/instasent-vendors.yml
 - group: build
   href: https://artifacts.apis.io/instasent/packages/instasent-packages.yml
@@ -597,7 +687,7 @@ common:
 - group: start
   title: ''
   type: DeveloperPortal
-  url: https://docs.instasent.com\\\
+  url: https://docs.instasent.com/
 - group: auth
   href: https://artifacts.apis.io/instasent/authentication/instasent-authentication.yml
   title: ''
@@ -637,10 +727,6 @@ common:
   title: ''
   type: Blog
   url: https://www.instasent.com/en/blog/
-- group: start
-  title: ''
-  type: SignUp
-  url: https://dashboard.instasent.com/signup
 - group: build
   title: ''
   type: GitHubOrganization
@@ -673,8 +759,32 @@ common:
   title: Agent Skills Index
   type: AgentSkills
   url: https://docs.instasent.com/.well-known/skills/index.json
+- group: start
+  title: ''
+  type: SignUp
+  url: https://dashboard.instasent.com/signup
+- group: build
+  title: Platform MCP public listing
+  type: SourceCode
+  url: https://github.com/instasent/instasent-cdp-mcp
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.instasent.com/en/integrations/
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://www.instasent.com/en/legal/privacy/
+- group: operate
+  title: ''
+  type: IncidentNotification
+  url: https://www.instasent.com/en/legal/terms/
+- group: other
+  title: ''
+  type: ExitAssistance
+  url: https://www.instasent.com/en/legal/terms/
 created: '2026-10-28'
-description: Instasent offers a cloud‑based messaging platform that enables businesses to send SMS, RCS and WhatsApp messages. It combines a customer data platform with AI agents that help create segments, draft campaigns and automate flows, while providing a robust API and extensive integrations for developers.
+description: 'Instasent is messaging infrastructure for marketing: RCS and SMS campaigns and automated flows, built on your own customer data. The Platform APIs cover contacts, audiences, segments, campaigns, flows, data sources and analytics, and the A2P Messaging API sends single and bulk SMS and RCS from code, with signed webhooks, number lookup and official SDKs. A remote MCP server lets AI assistants read a project and prepare drafts.'
 image: https://www.instasent.com/og/en/home.png
 json_schemas:
 - name: AnalyticsCompareResponse
@@ -707,6 +817,24 @@ json_schemas:
 - name: ListMetadata
   property_count: 4
   slug: instasent-list-metadata
+- name: MediaFileDetail
+  property_count: 9
+  slug: instasent-media-file-detail
+- name: MediaFile
+  property_count: 7
+  slug: instasent-media-file
+- name: MediaFolder
+  property_count: 2
+  slug: instasent-media-folder
+- name: MediaUploadCreate
+  property_count: 4
+  slug: instasent-media-upload-create
+- name: MediaUpload
+  property_count: 5
+  slug: instasent-media-upload
+- name: MediaUsage
+  property_count: 5
+  slug: instasent-media-usage
 - name: Authorization server metadata
   property_count: 9
   slug: instasent-oauth-authorization-server-metadata
@@ -770,56 +898,82 @@ json_schemas:
 - name: SegmentUsage
   property_count: 2
   slug: instasent-segment-usage
+- name: WebhookDelivery
+  property_count: 11
+  slug: instasent-webhook-delivery
+- name: WebhookDestination
+  property_count: 18
+  slug: instasent-webhook-destination
+- name: WebhookEventType
+  property_count: 24
+  slug: instasent-webhook-event-type
+- name: WebhookOverview
+  property_count: 12
+  slug: instasent-webhook-overview
+- name: WebhookRedelivery
+  property_count: 13
+  slug: instasent-webhook-redelivery
+- name: WebhookUsage
+  property_count: 7
+  slug: instasent-webhook-usage
 jsonld:
 - class_count: 102
   name: Instasent Context
   property_count: 386
   slug: instasent-context
 layout: provider
-modified: '2026-10-28'
+mcp_servers:
+- description: Remote MCP server at mcp.instasent.com over streamable HTTP requiring OAuth; 51 tools listed.
+  name: Instasent Platform MCP
+  slug: instasent-platform-mcp
+modified: '2026-12-24'
 name: Instasent
 nav: Providers
 network: true
-overview: 'Instasent publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Account API, Analytics API, Attention API, and 21 more. Tagged areas include Company, Messaging, SMS, RCS, and WhatsApp.
+overview: 'Instasent publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Account API, Analytics API, Attention API, and 24 more. Tagged areas include Company, Messaging, SMS, RCS, and Artificial Intelligence.
 
 
-  The Instasent catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Instasent catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Instasent''s developer surface includes support, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 30 more developer resources.'
+  Instasent''s developer surface includes sandbox, support, authentication, documentation, API reference, getting-started guide, pricing, and 48 more developer resources.'
+plans:
+- name: Instasent Plans Pricing
+  plan_count: 4
+  slug: instasent-plans-pricing
 random_paper: 25
 rate_limits:
-- limit_count: 3
+- limit_count: 18
   name: Instasent Rate Limits
   slug: instasent-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 59
+  effective_rule_count: 122
   extends:
   - spectral:oas
   name: Instasent API Rules
-  rule_count: 18
+  rule_count: 81
   severity_counts:
-    error: 9
+    error: 55
     hint: 0
-    info: 1
-    warn: 8
+    info: 8
+    warn: 18
   slug: instasent-rules
 scopes:
 - name: Instasent Scopes
-  scope_count: 16
+  scope_count: 20
   slug: instasent-scopes
-  summary_line: 16 scopes · authorizationCode
+  summary_line: 20 scopes · authorizationCode
 score:
-  band: strong
-  composite: 59.5
+  band: exemplar
+  composite: 70.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.13
+      contribution: 2.48
       facet: regulatory
       mean: 20.4
-      score: 27.9
+      score: 36.9
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -827,31 +981,31 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 55.76
+    base: 64.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.51
+    uncapped: 70.07
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 77.8
-    catalog_earned_first_party: 12.0
-    catalog_gap: 37.3
+    artifact_dirs: 42
+    catalog_earned: 89.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 10.6
   facets:
-    access_clarity: 38.3
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 72.3
-    developer_ergonomics: 64.4
-    discoverability: 89.3
-    operational_transparency: 42.9
+    contract_quality: 74.9
+    developer_ergonomics: 72.1
+    discoverability: 90.0
+    operational_transparency: 57.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 60.1
+  previous_composite: 59.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -859,17 +1013,18 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 24
-    mcp: derived
+      total: 27
+    mcp: first-party
+    skills: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 27.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 36.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 33.3
@@ -883,14 +1038,33 @@ security:
   name: Instasent Domain Security
   slug: instasent-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 5
+skills:
+- name: instasent-draft-a-campaign
+  slug: instasent-draft-a-campaign
+  url: https://artifacts.apis.io/instasent/skills/instasent-draft-a-campaign.md
+- name: instasent-ingest-contacts-and-events
+  slug: instasent-ingest-contacts-and-events
+  url: https://artifacts.apis.io/instasent/skills/instasent-ingest-contacts-and-events.md
+- name: instasent-platform
+  slug: instasent-platform
+  url: https://artifacts.apis.io/instasent/skills/instasent-platform.md
+- name: instasent-send-rcs-with-sms-fallback
+  slug: instasent-send-rcs-with-sms-fallback
+  url: https://artifacts.apis.io/instasent/skills/instasent-send-rcs-with-sms-fallback.md
+- name: instasent-send-transactional-sms
+  slug: instasent-send-transactional-sms
+  url: https://artifacts.apis.io/instasent/skills/instasent-send-transactional-sms.md
 slug: instasent
 tags:
 - Company
 - Messaging
 - SMS
 - RCS
-- WhatsApp
 - Artificial Intelligence
 - Marketing
+- MCP
+- AI Agents
+- Customer Data Platform
 website: https://instasent.com/
 ---

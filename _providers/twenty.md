@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 58.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -508,7 +510,7 @@ score:
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 13.0
+  delta: 0.0
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
@@ -516,7 +518,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 58.3
     operational_transparency: 28.6
-  previous_composite: 40.8
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -533,9 +535,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 11.1
@@ -557,14 +559,19 @@ skill_count: 5
 skills:
 - name: twenty-create-and-retrieve-company
   slug: twenty-create-and-retrieve-company
+  url: https://artifacts.apis.io/twenty/skills/twenty-create-and-retrieve-company.md
 - name: twenty-create-person
   slug: twenty-create-person
+  url: https://artifacts.apis.io/twenty/skills/twenty-create-person.md
 - name: twenty-manage-relations
   slug: twenty-manage-relations
+  url: https://artifacts.apis.io/twenty/skills/twenty-manage-relations.md
 - name: twenty-object-crud
   slug: twenty-object-crud
+  url: https://artifacts.apis.io/twenty/skills/twenty-object-crud.md
 - name: twenty-opportunity-crud
   slug: twenty-opportunity-crud
+  url: https://artifacts.apis.io/twenty/skills/twenty-opportunity-crud.md
 slug: twenty
 tags:
 - CRM

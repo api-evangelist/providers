@@ -182,6 +182,7 @@ skill_count: 1
 skills:
 - name: epcupgradecost-co-uk-enquiry-process
   slug: epcupgradecost-co-uk-enquiry-process
+  url: https://artifacts.apis.io/epcupgradecost-co-uk/skills/epcupgradecost-co-uk-enquiry-process.md
 slug: epcupgradecost-co-uk
 tags:
 - Company

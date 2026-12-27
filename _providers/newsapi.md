@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -103,6 +105,11 @@ collections:
   name: News Everything Top Headlines API
   slug: open-newsapi-top-headlines-api
 common:
+- group: other
+  href: https://artifacts.apis.io/newsapi/capabilities/newsapi-capability-edges.yml
+  title: NewsAPI Business Capability Map
+  type: CapabilityMap
+  url: capabilities/newsapi-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/newsapi/rules/newsapi-rules.yml
   title: ''
@@ -288,7 +295,7 @@ overview: 'NewsAPI publishes 1 API contract, indexed on the [APIs.io](https://ap
   The NewsAPI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  NewsAPI''s developer surface includes getting-started guide, authentication, documentation, engineering blog, pricing, and 23 more developer resources.'
+  NewsAPI''s developer surface includes getting-started guide, authentication, documentation, engineering blog, pricing, and 24 more developer resources.'
 plans:
 - name: NewsAPI Plans Pricing
   plan_count: 4
@@ -337,7 +344,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 45.47
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 66.0
     catalog_earned_first_party: 0.0
     catalog_gap: 49.0
@@ -367,8 +374,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

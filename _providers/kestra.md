@@ -23,7 +23,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: bearer
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.3
-  scored_at: '2026-12-20'
+  score: 35.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -68,31 +70,100 @@ apis:
   baseurl_source: spec
   description: Trigger and inspect workflow executions.
   name: Kestra Executions API
+  phrasing_intents:
+  - id: searchExecutions
+    intent: List flow executions
+    question: Which flows ran in a namespace last week?
+  - id: triggerExecution
+    intent: Run a flow now
+    question: How do I kick off a flow immediately instead of waiting for a trigger?
+  - id: getExecution
+    intent: Get a flow execution
+    question: What happened in one specific flow run?
+  - id: getExecutionLogs
+    intent: Get logs for a flow execution
+    question: Where do I see the logs for a failed flow run?
+  phrasing_ops: 4
   slug: kestra-executions-api
 - baseURL: http://localhost:8080
   baseurl_source: spec
   description: Manage namespace files.
   name: Kestra Files API
+  phrasing_intents:
+  - id: listNamespaceFiles
+    intent: List files in a namespace
+    question: What files are stored in a Kestra namespace?
+  - id: downloadNamespaceFile
+    intent: Download a file from a namespace
+    question: How do I download a file stored in a namespace?
+  - id: uploadNamespaceFile
+    intent: Upload a file to a namespace
+    question: How do I upload a file into a namespace?
+  phrasing_ops: 3
   slug: kestra-files-api
 - baseURL: http://localhost:8080
   baseurl_source: spec
   description: Manage flow definitions.
   name: Kestra Flows API
+  phrasing_intents:
+  - id: searchFlows
+    intent: Search flow definitions
+    question: Which workflow definitions exist in a namespace?
+  - id: createFlow
+    intent: Create a flow definition
+    question: How do I define a new workflow?
+  - id: getFlow
+    intent: Get a flow definition
+    question: What steps does a particular workflow contain?
+  - id: updateFlow
+    intent: Update a flow definition
+    question: Can I change the steps of an existing workflow?
+  - id: deleteFlow
+    intent: Delete a flow definition
+    question: How do I remove a workflow definition?
+  phrasing_ops: 5
   slug: kestra-flows-api
 - baseURL: http://localhost:8080
   baseurl_source: spec
   description: Manage namespaces.
   name: Kestra Namespaces API
+  phrasing_intents:
+  - id: listNamespaces
+    intent: List namespaces
+    question: Which namespaces exist in Kestra?
+  - id: getNamespace
+    intent: Get a namespace
+    question: What is configured in a particular namespace?
+  phrasing_ops: 2
   slug: kestra-namespaces-api
 - baseURL: http://localhost:8080
   baseurl_source: spec
   description: Manage and test triggers.
   name: Kestra Triggers API
+  phrasing_intents:
+  - id: searchTriggers
+    intent: List triggers
+    question: Which triggers are available to start workflows?
+  phrasing_ops: 1
   slug: kestra-triggers-api
 - baseURL: http://localhost:8080
   baseurl_source: spec
   description: Manage namespace-scoped key-value pairs.
   name: Kestra KV Store API
+  phrasing_intents:
+  - id: listKv
+    intent: List key-value entries in a namespace
+    question: Which key-value pairs are stored in a Kestra namespace?
+  - id: getKv
+    intent: Get a key-value entry
+    question: How do I read a stored value by its key?
+  - id: setKv
+    intent: Set a key-value entry
+    question: How do I store a value under a key in a namespace?
+  - id: deleteKv
+    intent: Delete a key-value entry
+    question: How do I remove a stored key-value pair?
+  phrasing_ops: 4
   slug: kestra-kv-store-api
 artifact_total: 23
 collections:
@@ -376,13 +447,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 57.47
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 46.5
     catalog_earned_first_party: 12.0
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 70.2
     contract_governance: 13.6
@@ -393,7 +464,7 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 57.0
+  previous_composite: 57.5
   provenance:
     agentic_access: derived
     contracts:
@@ -408,8 +479,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

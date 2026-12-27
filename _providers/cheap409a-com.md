@@ -217,8 +217,10 @@ skill_count: 2
 skills:
 - name: cheap409a-com-compare
   slug: cheap409a-com-compare
+  url: https://artifacts.apis.io/cheap409a-com/skills/cheap409a-com-compare.md
 - name: cheap409a-com-enquiry-process
   slug: cheap409a-com-enquiry-process
+  url: https://artifacts.apis.io/cheap409a-com/skills/cheap409a-com-enquiry-process.md
 slug: cheap409a-com
 tags:
 - Company

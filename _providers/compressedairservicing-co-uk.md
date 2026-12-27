@@ -230,6 +230,7 @@ skill_count: 1
 skills:
 - name: submit-a-servicing-enquiry
   slug: compressedairservicing-co-uk-submit-a-servicing-enquiry
+  url: https://artifacts.apis.io/compressedairservicing-co-uk/skills/compressedairservicing-co-uk-submit-a-servicing-enquiry.md
 slug: compressedairservicing-co-uk
 tags:
 - Company

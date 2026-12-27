@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -71,41 +73,108 @@ apis:
   baseurl_source: declared
   description: Manage customer accounts and lifecycle
   name: Amberflo Customers API
+  phrasing_intents:
+  - id: listCustomers
+    intent: List all customers
+    question: Which customers are in my Amberflo account?
+  - id: createCustomer
+    intent: Create a customer
+    question: How do I add a new customer to Amberflo?
+  - id: updateCustomer
+    intent: Update an existing customer
+    question: How do I change an existing customer's email or address?
+  - id: getCustomerById
+    intent: Get a customer by ID
+    question: What details are stored for one customer?
+  - id: deleteCustomer
+    intent: Delete a customer
+    question: How do I delete a customer account?
+  phrasing_ops: 5
   slug: amberflo-customers-api
 - baseURL: https://app.amberflo.io
   baseurl_source: declared
   description: Ingest meter events for usage tracking
   name: Amberflo Event Ingestion API
+  phrasing_intents:
+  - id: ingestMeterEvents
+    intent: Ingest usage events for metering
+    question: How do I send usage events so they show up in my metered billing?
+  phrasing_ops: 1
   slug: amberflo-event-ingestion-api
 - baseURL: https://app.amberflo.io
   baseurl_source: declared
   description: Manage meter event filtering rules
   name: Amberflo Filtering Rules API
+  phrasing_intents:
+  - id: createFilteringRule
+    intent: Create or update a filtering rule
+    question: How do I filter events for a meter by dimension values?
+  - id: listFilteringRules
+    intent: List filtering rules for a meter
+    question: Which filtering rules are applied to a meter's events?
+  phrasing_ops: 2
   slug: amberflo-filtering-rules-api
 - baseURL: https://app.amberflo.io
   baseurl_source: declared
   description: Retrieve customer invoices
   name: Amberflo Invoices API
+  phrasing_intents:
+  - id: listInvoices
+    intent: List a customer's invoices
+    question: What invoices have been issued to a customer?
+  phrasing_ops: 1
   slug: amberflo-invoices-api
 - baseURL: https://app.amberflo.io
   baseurl_source: declared
   description: Create, read, update, and delete meter definitions
   name: Amberflo Meter Definitions API
+  phrasing_intents:
+  - id: listMeterDefinitions
+    intent: List usage meters
+    question: Which usage meters are defined in my account?
+  - id: createMeterDefinition
+    intent: Create a usage meter
+    question: How do I define a new meter to track usage events?
+  - id: updateMeterDefinition
+    intent: Update a usage meter
+    question: How do I change the type of an existing meter?
+  - id: getMeterDefinitionById
+    intent: Get a usage meter
+    question: What type and dimensions does a specific meter have?
+  - id: deleteMeterDefinition
+    intent: Delete a usage meter
+    question: How do I remove a meter I no longer track?
+  phrasing_ops: 5
   slug: amberflo-meter-definitions-api
 - baseURL: https://app.amberflo.io
   baseurl_source: declared
   description: Manage customer prepaid credit orders
   name: Amberflo Prepaid Orders API
+  phrasing_intents:
+  - id: createPrepaidOrder
+    intent: Buy prepaid credit for a customer
+    question: How do I top up a customer's prepaid credit balance?
+  phrasing_ops: 1
   slug: amberflo-prepaid-orders-api
 - baseURL: https://app.amberflo.io
   baseurl_source: declared
   description: Manage pricing plans and customer plan assignments
   name: Amberflo Pricing Plans API
+  phrasing_intents:
+  - id: assignPricingPlan
+    intent: Assign a pricing plan to a customer
+    question: How do I put a customer on a pricing plan?
+  phrasing_ops: 1
   slug: amberflo-pricing-plans-api
 - baseURL: https://app.amberflo.io
   baseurl_source: declared
   description: Query aggregated usage data and raw events
   name: Amberflo Usage Queries API
+  phrasing_intents:
+  - id: queryUsage
+    intent: Query aggregated usage data for a meter
+    question: How much usage has a given meter recorded over a time range?
+  phrasing_ops: 1
   slug: amberflo-usage-queries-api
 arazzos:
 - description: Create a customer account then assign a pricing plan to them.
@@ -652,13 +721,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 44.21
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 61.5
     catalog_earned_first_party: 0.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 59.6
     contract_governance: 13.6
@@ -666,7 +735,7 @@ score:
     developer_ergonomics: 57.0
     discoverability: 78.6
     operational_transparency: 11.9
-  previous_composite: 44.4
+  previous_composite: 44.2
   provenance:
     agentic_access: derived
     contracts:
@@ -680,8 +749,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -63,26 +65,63 @@ apis:
   baseurl_source: declared
   description: Legacy text completions
   name: FlexAI Completions API
+  phrasing_intents:
+  - id: createCompletion
+    intent: Get a legacy text completion
+    question: Can I still use the older /v1/completions endpoint for text completions?
+  phrasing_ops: 1
   slug: flexai-completions-api
 - baseURL: https://tokens.flex.ai/v1
   baseurl_source: declared
   description: Vector embeddings
   name: FlexAI Embeddings API
+  phrasing_intents:
+  - id: createEmbedding
+    intent: Create embeddings for text
+    question: How do I turn a search phrase into a vector for semantic similarity?
+  phrasing_ops: 1
   slug: flexai-embeddings-api
 - baseURL: https://tokens.flex.ai/v1
   baseurl_source: declared
   description: Model catalog
   name: FlexAI Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List every model available to my account
+    question: Which chat, code, reasoning, vision and embedding models can I call right now?
+  - id: retrieveModel
+    intent: Look up one model's details
+    question: How do I find out the context length of a single model?
+  - id: listPricing
+    intent: List per-model pricing
+    question: What is the current price per token for each model?
+  phrasing_ops: 3
   slug: flexai-models-api
 - baseURL: https://api.flex.ai
   baseurl_source: declared
   description: Programmatic spend and quota for the calling key.
   name: FlexAI Usage API
+  phrasing_intents:
+  - id: getUsage
+    intent: See my per-key spend and token usage
+    question: How much have I spent on FlexAI inference this month?
+  - id: getUsageRequest
+    intent: Get the cost of one inference request
+    question: How much did a single inference call cost me?
+  - id: getKey
+    intent: Check my key's limits and remaining budget
+    question: Am I rate-limited or out of credits?
+  phrasing_ops: 3
   slug: flexai-usage-api
 - baseURL: https://api.flex.ai
   baseurl_source: declared
   description: Chat completions (streaming, tool use, vision).
   name: FlexAI Chat Completions API
+  phrasing_intents:
+  - id: createChatCompletion
+    intent: Generate a chat completion
+    question: How do I get a model to reply to a chat conversation?
+  phrasing_ops: 1
   slug: flexai-chat-completions-api
 artifact_total: 28
 collections:
@@ -357,7 +396,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
@@ -371,7 +410,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 60.9
+  previous_composite: 61.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -388,8 +427,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -408,8 +447,10 @@ skill_count: 2
 skills:
 - name: Call an open model with the FlexAI chat completions API
   slug: flexai-chat-completion
+  url: https://artifacts.apis.io/flexai/skills/flexai-chat-completion.md
 - name: Generate embeddings with FlexAI
   slug: flexai-embeddings
+  url: https://artifacts.apis.io/flexai/skills/flexai-embeddings.md
 slug: flexai
 tags:
 - Company

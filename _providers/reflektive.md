@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Enterprise · Self-serve signup
+  label: Paid · Self-serve signup
   onboarding: self-serve
-  pricing: enterprise
+  pricing: paid
   public: false
   source:
   - plans
@@ -22,7 +22,7 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
     delegated_identity: false
@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-12-20'
+  score: 34.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -82,7 +84,7 @@ apis:
   description: Asynchronous task objects used to track the status of report generation jobs.
   name: Reflektive Tasks API
   slug: reflektive-tasks-api
-artifact_total: 26
+artifact_total: 27
 collections:
 - collection_type: open
   name: Reflektive Real-time Feedback (v1) Real-time Feedback (v1) Real-time Feedback (v1) API
@@ -97,6 +99,80 @@ collections:
   name: Reflektive Real-time Feedback (v1) Real-time Feedback (v1) Tasks API
   slug: open-reflektive-tasks-api
 common:
+- group: design
+  href: https://artifacts.apis.io/reflektive/rules/reflektive-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/reflektive-rules.yml
+- group: design
+  href: https://artifacts.apis.io/reflektive/rules/reflektive-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/reflektive-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/reflektive/json-ld/reflektive-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/reflektive-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/reflektive/data-model/reflektive-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/reflektive-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://ltgplc.com/trust-center/
+- group: design
+  href: https://artifacts.apis.io/reflektive/errors/reflektive-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/reflektive-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/reflektive/conformance/reflektive-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/reflektive-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/reflektive/well-known/reflektive-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/reflektive-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/reflektive/hosts/reflektive-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/reflektive-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/reflektive/integrations/reflektive-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/reflektive-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/reflektive/vendors/reflektive-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/reflektive-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.peoplefluent.com:443/terms-and-conditions/
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.reflektive.com
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.reflektive.com/security/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.reflektive.com/privacy-policy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.reflektive.com/company/press/
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -104,7 +180,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/reflektive/capabilities/reflektive-capability-edges.yml
   title: Reflektive Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/reflektive-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/reflektive/agentic-access/reflektive-agentic-access.yml
@@ -178,6 +254,14 @@ common:
   title: ''
   type: Attestations
   url: compliance/reflektive-compliance.yml
+coverage:
+  checked: '2026-12-24'
+  detail: Documentation exists on support.reflektive.com but no OpenAPI or other machine-readable contract was found.
+  evidence:
+  - status: 404
+    url: https://api.reflektive.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-06-13'
 description: Reflektive is a cloud-based performance management platform that enables organizations to scale constructive, ongoing conversations across their workforce. The platform provides a REST API for managing performance reviews, real-time feedback, goal tracking, and engagement survey data, allowing engineering teams to integrate Reflektive data into their own systems and workflows. The API supports GET, POST, PATCH, and DELETE operations against company data using token-based authentication, with versioned endpoints covering real-time feedback, tasks, reports, goals, and review cycles. Hosted API reference documentation is available via SwaggerHub and a dedicated developer portal, enabling developers to explore and test endpoints interactively. Reflektive is now part of PeopleFluent, a learning and talent management suite operating under the Learning Technologies Group.
 examples:
@@ -231,10 +315,10 @@ network: true
 overview: 'Reflektive publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Real-time Feedback (v1) API, Real-time Feedback (v2) API, Reports API, and 1 more. Tagged areas include Performance Management, Human Resources, Employee Feedback, Goal Tracking, and Engagement Surveys.
 
 
-  The Reflektive catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Reflektive catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Reflektive''s developer surface includes authentication, documentation, engineering blog, pricing, and 14 more developer resources.'
+  Reflektive''s developer surface includes support, authentication, documentation, engineering blog, pricing, and 29 more developer resources.'
 plans:
 - name: Reflektive Plans Pricing
   plan_count: 1
@@ -256,16 +340,28 @@ rules:
     info: 1
     warn: 4
   slug: reflektive-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 99
+  extends:
+  - spectral:oas
+  name: Reflektive API Rules
+  rule_count: 58
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 1
+    warn: 1
+  slug: reflektive-rules
 score:
   band: developing
-  composite: 39.5
+  composite: 49.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.44
+      contribution: 1.51
       facet: regulatory
       mean: 18.8
-      score: 15.9
+      score: 28.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -273,41 +369,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.67
+    base: 48.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.53
+    uncapped: 49.51
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 69.8
+    artifact_dirs: 33
+    catalog_earned: 71.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 45.3
+    catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.0
   facets:
-    access_clarity: 23.4
-    contract_governance: 23.5
+    access_clarity: 46.8
+    contract_governance: 31.8
     contract_quality: 73.1
-    developer_ergonomics: 24.4
-    discoverability: 66.1
-    operational_transparency: 26.2
+    developer_ergonomics: 29.1
+    discoverability: 67.9
+    operational_transparency: 35.7
   previous_composite: 39.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: derived
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 15.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 28.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -324,7 +422,7 @@ security:
 - kind: trust-center
   name: Reflektive Trust Center
   slug: reflektive-trust-center
-  summary_line: SOC 2, ISO 27001, GDPR
+  summary_line: SOC 2, ISO 27001
 slug: reflektive
 tags:
 - Performance Management

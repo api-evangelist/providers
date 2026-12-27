@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 48.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -1030,14 +1032,14 @@ scopes:
   summary_line: 14 scopes · clientCredentials
 score:
   band: strong
-  composite: 61.2
+  composite: 61.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.84
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 40.7
       weight: 0.15
     - against: base
       contribution: -4.8
@@ -1052,7 +1054,7 @@ score:
       weight: 0.1
     base: 62.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.25
+    uncapped: 61.32
   coverage:
     artifact_dirs: 44
     catalog_earned: 83.0
@@ -1060,7 +1062,7 @@ score:
     catalog_gap: 32.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.1
+  delta: 0.1
   facets:
     access_clarity: 36.2
     contract_governance: 45.5
@@ -1085,7 +1087,7 @@ score:
   open_source:
     applies: true
     score: 15.0
-  previous_composite: 54.1
+  previous_composite: 61.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1101,10 +1103,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+    score: 40.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -1126,10 +1128,13 @@ skill_count: 3
 skills:
 - name: uber-direct-onboard-organization
   slug: uber-direct-onboard-organization
+  url: https://artifacts.apis.io/uber/skills/uber-direct-onboard-organization.md
 - name: uber-eats-fulfil-order
   slug: uber-eats-fulfil-order
+  url: https://artifacts.apis.io/uber/skills/uber-eats-fulfil-order.md
 - name: uber-request-a-ride
   slug: uber-request-a-ride
+  url: https://artifacts.apis.io/uber/skills/uber-request-a-ride.md
 slug: uber
 tags:
 - Ride Hailing

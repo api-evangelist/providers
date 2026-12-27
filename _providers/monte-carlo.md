@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 58.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -391,8 +393,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 39.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -419,42 +421,61 @@ skill_count: 19
 skills:
 - name: monte-carlo-analyze-root-cause
   slug: monte-carlo-analyze-root-cause
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-analyze-root-cause.md
 - name: monte-carlo-asset-health
   slug: monte-carlo-asset-health
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-asset-health.md
 - name: automated-triage
   slug: monte-carlo-automated-triage
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-automated-triage.md
 - name: connection-auth-rules
   slug: monte-carlo-connection-auth-rules
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-connection-auth-rules.md
 - name: monte-carlo-context-detection
   slug: monte-carlo-context-detection
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-context-detection.md
 - name: generate-validation-notebook
   slug: monte-carlo-generate-validation-notebook
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-generate-validation-notebook.md
 - name: monte-carlo-incident-response
   slug: monte-carlo-incident-response
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-incident-response.md
 - name: monte-carlo-instrument-agent
   slug: monte-carlo-instrument-agent
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-instrument-agent.md
 - name: monte-carlo-manage-mac
   slug: monte-carlo-manage-mac
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-manage-mac.md
 - name: monte-carlo-monitoring-advisor
   slug: monte-carlo-monitoring-advisor
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-monitoring-advisor.md
 - name: monte-carlo-performance-diagnosis
   slug: monte-carlo-performance-diagnosis
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-performance-diagnosis.md
 - name: monte-carlo-prevent
   slug: monte-carlo-prevent
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-prevent.md
 - name: monte-carlo-proactive-monitoring
   slug: monte-carlo-proactive-monitoring
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-proactive-monitoring.md
 - name: push-ingestion
   slug: monte-carlo-push-ingestion
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-push-ingestion.md
 - name: monte-carlo-reinforce-agent
   slug: monte-carlo-reinforce-agent
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-reinforce-agent.md
 - name: monte-carlo-remediation
   slug: monte-carlo-remediation
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-remediation.md
 - name: monte-carlo-storage-cost-analysis
   slug: monte-carlo-storage-cost-analysis
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-storage-cost-analysis.md
 - name: monte-carlo-troubleshoot-agent-traces
   slug: monte-carlo-troubleshoot-agent-traces
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-troubleshoot-agent-traces.md
 - name: tune-monitor
   slug: monte-carlo-tune-monitor
+  url: https://artifacts.apis.io/monte-carlo/skills/monte-carlo-tune-monitor.md
 slug: monte-carlo
 tags:
 - Data Observability

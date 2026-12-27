@@ -44,16 +44,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-12-20'
+  score: 33.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 131
   human_in_the_loop: 0
@@ -61,14 +63,11 @@ agentic_access:
   operation_count: 267
   slug: azure-cosmos-db-agentic-access
   summary_line: 267 operations · 131 acting
-api_count: 1
+api_count: 2
 apis:
 - description: REST API for creating, querying, and managing databases, containers, items, stored procedures, triggers, user-defined functions, users, and permissions. Authentication uses master keys, resource token
   name: Azure Cosmos DB Data Plane REST API
   slug: data-plane-api
-- description: Azure Resource Manager REST API for managing Cosmos DB accounts, databases, containers, throughput, backups, and role-based access at the control-plane level. Authentication uses Microsoft Entra ID OA
-  name: Azure Cosmos DB Resource Provider API
-  slug: resource-provider-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The DataTransfer API from Azure Cosmos DB — 1 operation(s) for datatransfer.
@@ -209,9 +208,69 @@ apis:
   description: The Subscriptions API from Azure Cosmos DB — 142 operation(s) for subscriptions.
   name: Azure Cosmos DB Subscriptions API
   slug: azure-cosmos-db-subscriptions-api
+- baseURL: https://{databaseaccount}.documents.azure.com
+  baseurl_source: declared
+  description: The Azure Tables API from Azure Cosmos DB, for azure tables.
+  name: Azure Cosmos DB Azure Tables API
+  slug: azure-cosmos-db-azure-tables-api
+- baseURL: https://{databaseaccount}.documents.azure.com
+  baseurl_source: declared
+  description: Document collections (containers)
+  name: Azure Cosmos DB Collections API
+  slug: azure-cosmos-db-collections-api
+- baseURL: https://{databaseaccount}.documents.azure.com
+  baseurl_source: declared
+  description: Database resources
+  name: Azure Cosmos DB Databases API
+  slug: azure-cosmos-db-databases-api
+- baseURL: https://{databaseaccount}.documents.azure.com
+  baseurl_source: declared
+  description: Document items
+  name: Azure Cosmos DB Documents API
+  slug: azure-cosmos-db-documents-api
+- baseURL: https://{databaseaccount}.documents.azure.com
+  baseurl_source: declared
+  description: Throughput offers
+  name: Azure Cosmos DB Offers API
+  slug: azure-cosmos-db-offers-api
+- baseURL: https://{databaseaccount}.documents.azure.com
+  baseurl_source: declared
+  description: Permissions
+  name: Azure Cosmos DB Permissions API
+  slug: azure-cosmos-db-permissions-api
+- baseURL: https://{databaseaccount}.documents.azure.com
+  baseurl_source: declared
+  description: Stored procedures
+  name: Azure Cosmos DB Stored Procedures API
+  slug: azure-cosmos-db-stored-procedures-api
+- baseURL: https://{databaseaccount}.documents.azure.com
+  baseurl_source: declared
+  description: The Tables API from Azure Cosmos DB, for tables.
+  name: Azure Cosmos DB Tables API
+  slug: azure-cosmos-db-tables-api
+- baseURL: https://{databaseaccount}.documents.azure.com
+  baseurl_source: declared
+  description: The Tables('{table}') API from Azure Cosmos DB, for tables('{table}').
+  name: Azure Cosmos DB Tables('{table}') API
+  slug: azure-cosmos-db-tables-table-api
+- baseURL: https://{databaseaccount}.documents.azure.com
+  baseurl_source: declared
+  description: Triggers
+  name: Azure Cosmos DB Triggers API
+  slug: azure-cosmos-db-triggers-api
+- baseURL: https://{databaseaccount}.documents.azure.com
+  baseurl_source: declared
+  description: UDFs
+  name: Azure Cosmos DB User Defined Functions API
+  slug: azure-cosmos-db-user-defined-functions-api
+- baseURL: https://{databaseaccount}.documents.azure.com
+  baseurl_source: declared
+  description: Users
+  name: Azure Cosmos DB Users API
+  slug: azure-cosmos-db-users-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The Private Endpoint Connections API from Azure Cosmos DB — 2 operation(s) for private endpoint connections.
+  description: The Private Endpoint Connections API from Azure Cosmos DB, for private endpoint connections.
   name: Azure Cosmos DB Private Endpoint Connections API
   phrasing_intents:
   - id: PrivateEndpointConnections_ListByDatabaseAccount
@@ -228,7 +287,7 @@ apis:
     question: Can I remove a private endpoint connection from my account?
   phrasing_ops: 4
   slug: azure-cosmos-db-private-endpoint-connections-api
-artifact_total: 55
+artifact_total: 67
 collections:
 - collection_type: open
   name: Azure Cosmos DB Data Plane REST Collections API
@@ -261,10 +320,20 @@ collections:
   name: Azure Cosmos DB Data Plane REST API
   slug: open-azure-cosmos-db
 common:
+- group: commercial
+  href: https://artifacts.apis.io/azure-cosmos-db/finops/azure-cosmos-db-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/azure-cosmos-db-finops.yml
+- group: other
+  href: https://artifacts.apis.io/azure-cosmos-db/overlays/azure-cosmos-db-datatransfer-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/azure-cosmos-db-datatransfer-api-phrasing-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/azure-cosmos-db/capabilities/azure-cosmos-db-capability-edges.yml
   title: Azure Cosmos DB Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/azure-cosmos-db-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/azure-cosmos-db/rate-limits/azure-cosmos-db-rate-limits.yml
@@ -353,7 +422,7 @@ common:
 - group: build
   href: https://artifacts.apis.io/azure-cosmos-db/mcp/azure-cosmos-db-tool-crosswalk.yml
   title: ''
-  type: ToolCrosswalk
+  type: X-ToolCrosswalk
   url: mcp/azure-cosmos-db-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/azure-cosmos-db/mcp/azure-cosmos-db-mcp.yml
@@ -373,17 +442,17 @@ common:
 - group: other
   href: https://artifacts.apis.io/azure-cosmos-db/hosts/azure-cosmos-db-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/azure-cosmos-db-hosts.yml
 - group: build
   href: https://artifacts.apis.io/azure-cosmos-db/integrations/azure-cosmos-db-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/azure-cosmos-db-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/azure-cosmos-db/vendors/azure-cosmos-db-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/azure-cosmos-db-vendors.yml
 - group: build
   href: https://artifacts.apis.io/azure-cosmos-db/packages/azure-cosmos-db-packages.yml
@@ -406,7 +475,11 @@ common:
 - group: start
   title: ''
   type: GettingStarted
-  url: https://learn.microsoft.com/en-us/adaptive-cards/sdk/rendering-cards/android/getting-started
+  url: https://learn.microsoft.com/en-us/azure/cosmos-db/nosql/quickstart-portal
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://learn.microsoft.com/en-us/rest/api/cosmos-db/
 - group: start
   title: ''
   type: Portal
@@ -422,7 +495,7 @@ common:
 - group: operate
   title: ''
   type: Support
-  url: https://support.microsoft.com/
+  url: https://azure.microsoft.com/en-us/support/
 - group: agent
   href: https://artifacts.apis.io/azure-cosmos-db/agentic-access/azure-cosmos-db-agentic-access.yml
   title: ''
@@ -472,6 +545,10 @@ common:
   title: ''
   type: Signup
   url: https://azure.microsoft.com/en-us/free/cosmos-db/
+- group: company
+  title: ''
+  type: Blog
+  url: https://devblogs.microsoft.com/cosmosdb/
 - group: company
   title: ''
   type: Blog
@@ -596,17 +673,17 @@ mcp_servers:
 - description: MCP server requiring OAuth; 7 tools listed.
   name: Azure MCP Server - Azure Cosmos DB tools
   slug: azure-mcp-server---azure-cosmos-db-tools
-modified: '2026-05-11'
+modified: '2026-12-24'
 name: Azure Cosmos DB
 nav: Providers
 network: true
-overview: 'Azure Cosmos DB publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Data Transfer API, Fleets API, Graph API Compute API, and 10 more. Tagged areas include Database, NoSQL, Document Database, Vector Search, and Globally Distributed.
+overview: 'Azure Cosmos DB publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Data Transfer API, Fleets API, Graph API Compute API, and 21 more. Tagged areas include Database, NoSQL, Document Database, Vector Search, and Globally Distributed.
 
 
   The Azure Cosmos DB catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Azure Cosmos DB''s developer surface includes CLI, changelog, sandbox, getting-started guide, developer portal, support, authentication, and 48 more developer resources.'
+  Azure Cosmos DB''s developer surface includes CLI, changelog, sandbox, getting-started guide, API reference, developer portal, support, and 52 more developer resources.'
 plans:
 - name: Azure Cosmos DB Plans Pricing
   plan_count: 1
@@ -618,16 +695,16 @@ rate_limits:
   slug: azure-cosmos-db-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 101
+  effective_rule_count: 106
   extends:
   - spectral:oas
   name: Azure Cosmos DB API Rules
-  rule_count: 60
+  rule_count: 65
   severity_counts:
-    error: 45
+    error: 36
     hint: 0
-    info: 2
-    warn: 13
+    info: 7
+    warn: 22
   slug: azure-cosmos-db-rules
 scopes:
 - name: Azure Cosmos DB Scopes
@@ -636,7 +713,7 @@ scopes:
   summary_line: 2 scopes · clientCredentials/implicit
 score:
   band: exemplar
-  composite: 70.2
+  composite: 70.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -651,33 +728,33 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 64.76
+    base: 65.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.2
+    uncapped: 70.63
   coverage:
-    artifact_dirs: 48
+    artifact_dirs: 49
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.4
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 61.4
-    developer_ergonomics: 73.8
-    discoverability: 81.7
+    contract_quality: 60.2
+    developer_ergonomics: 80.8
+    discoverability: 75.0
     operational_transparency: 78.6
-  previous_composite: 71.4
+  previous_composite: 70.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 100.0
+      callable: 87.0
       derived: 0
       marker_coverage: 0.0
-      total: 11
+      total: 23
     mcp: first-party
     skills: derived
   regulatory:
@@ -686,8 +763,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -706,12 +783,17 @@ security:
   name: Azure Cosmos DB Vulnerability Disclosure
   slug: azure-cosmos-db-vulnerability-disclosure
   summary_line: security.txt · contact published
-skill_count: 2
+skill_count: 3
 skills:
 - name: azure-cosmos-db-item-crud
   slug: azure-cosmos-db-item-crud
+  url: https://artifacts.apis.io/azure-cosmos-db/skills/azure-cosmos-db-item-crud.md
 - name: azure-cosmos-db-provision-account
   slug: azure-cosmos-db-provision-account
+  url: https://artifacts.apis.io/azure-cosmos-db/skills/azure-cosmos-db-provision-account.md
+- name: azure-cosmos-db-table-entities
+  slug: azure-cosmos-db-table-entities
+  url: https://artifacts.apis.io/azure-cosmos-db/skills/azure-cosmos-db-table-entities.md
 slug: azure-cosmos-db
 tags:
 - Database

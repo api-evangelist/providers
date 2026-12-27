@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.3
-  scored_at: '2026-12-20'
+  score: 56.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -69,83 +71,178 @@ apis:
   baseurl_source: declared
   description: The Audio API from LLM Gateway — 2 operation(s) for audio.
   name: LLM Gateway Audio API
+  phrasing_intents:
+  - id: v1_audio_speech
+    intent: Generate speech from text
+    question: How do I turn a text prompt into spoken audio?
+  - id: v1_audio_transcriptions
+    intent: Transcribe speech to text with timestamps
+    question: How do I get a word-by-word transcription of an audio file?
+  phrasing_ops: 2
   slug: llmgateway-io-audio-api
 - baseURL: https://api.llmgateway.io
   baseurl_source: declared
   description: The Decisions API from LLM Gateway — 1 operation(s) for decisions.
   name: LLM Gateway Decisions API
+  phrasing_intents:
+  - id: v1_decisions
+    intent: Answer typed questions over text or images
+    question: Can I ask a model a series of questions about an image and get calibrated answers back?
+  phrasing_ops: 1
   slug: llmgateway-io-decisions-api
 - baseURL: https://api.llmgateway.io
   baseurl_source: declared
   description: The Embeddings API from LLM Gateway — 1 operation(s) for embeddings.
   name: LLM Gateway Embeddings API
+  phrasing_intents:
+  - id: v1_embeddings
+    intent: Generate vector embeddings for text
+    question: How do I turn a search phrase into a vector embedding?
+  phrasing_ops: 1
   slug: llmgateway-io-embeddings-api
 - baseURL: https://api.llmgateway.io
   baseurl_source: declared
   description: The Images API from LLM Gateway — 2 operation(s) for images.
   name: LLM Gateway Images API
+  phrasing_intents:
+  - id: v1_images_generations
+    intent: Generate images from a prompt
+    question: How do I generate an image from a text prompt?
+  - id: v1_images_edits
+    intent: Edit an existing image with a prompt
+    question: How do I edit an existing image using a text prompt?
+  phrasing_ops: 2
   slug: llmgateway-io-images-api
 - baseURL: https://api.llmgateway.io
   baseurl_source: declared
   description: The Key API from LLM Gateway — 1 operation(s) for key.
   name: LLM Gateway Key API
+  phrasing_intents:
+  - id: v1_key_retrieve
+    intent: Check my API key's usage and allowance
+    question: How much of my dev plan allowance is left on this API key?
+  phrasing_ops: 1
   slug: llmgateway-io-key-api
 - baseURL: https://api.llmgateway.io
   baseurl_source: declared
   conformant_ops: 1
   description: The LLM Gateway API API from LLM Gateway — 1 operation(s) for llm gateway api.
   name: LLM Gateway LLM Gateway API
+  phrasing_intents:
+  - id: health
+    intent: Check the LLM gateway health
+    question: Is the LLM gateway up?
+  phrasing_ops: 1
   slug: llmgateway-io-llm-gateway-api-api
 - baseURL: https://api.llmgateway.io
   baseurl_source: declared
   description: The Messages API from LLM Gateway — 1 operation(s) for messages.
   name: LLM Gateway Messages API
+  phrasing_intents:
+  - id: v1_messages
+    intent: Send a message to Claude via Anthropic
+    question: How do I send a prompt to Claude through the gateway?
+  phrasing_ops: 1
   slug: llmgateway-io-messages-api
 - baseURL: https://api.llmgateway.io
   baseurl_source: declared
   conformant_ops: 1
   description: The Models API from LLM Gateway — 1 operation(s) for models.
   name: LLM Gateway Models API
+  phrasing_intents:
+  - id: v1_models
+    intent: List available LLM and multimodal models
+    question: Which LLM and multimodal models can I call through the gateway?
+  phrasing_ops: 1
   slug: llmgateway-io-models-api
 - baseURL: https://api.llmgateway.io
   baseurl_source: declared
   description: The Moderations API from LLM Gateway — 1 operation(s) for moderations.
   name: LLM Gateway Moderations API
+  phrasing_intents:
+  - id: v1_moderations
+    intent: Moderate text or multimodal input
+    question: Is my prompt or input flagged as harmful by moderation?
+  phrasing_ops: 1
   slug: llmgateway-io-moderations-api
 - baseURL: https://api.llmgateway.io
   baseurl_source: declared
   description: The Ocr API from LLM Gateway — 1 operation(s) for ocr.
   name: LLM Gateway Ocr API
+  phrasing_intents:
+  - id: v1_ocr
+    intent: Extract text and structure from a document image
+    question: How do I turn a scanned document image into searchable text?
+  phrasing_ops: 1
   slug: llmgateway-io-ocr-api
 - baseURL: https://api.llmgateway.io
   baseurl_source: declared
   description: The Realtime API from LLM Gateway — 1 operation(s) for realtime.
   name: LLM Gateway Realtime API
+  phrasing_intents:
+  - id: v1_realtime_client_secrets
+    intent: Create a realtime client secret
+    question: How do I issue a client secret for a realtime session?
+  phrasing_ops: 1
   slug: llmgateway-io-realtime-api
 - baseURL: https://api.llmgateway.io
   baseurl_source: declared
   description: The Rerank API from LLM Gateway — 1 operation(s) for rerank.
   name: LLM Gateway Rerank API
+  phrasing_intents:
+  - id: v1_rerank
+    intent: Rerank documents against a query
+    question: How do I rank a batch of documents against a search query?
+  phrasing_ops: 1
   slug: llmgateway-io-rerank-api
 - baseURL: https://api.llmgateway.io
   baseurl_source: declared
   description: The Search API from LLM Gateway — 1 operation(s) for search.
   name: LLM Gateway Search API
+  phrasing_intents:
+  - id: v1_search
+    intent: Search the web and extract results
+    question: How do I search the web and get ranked results with page content?
+  phrasing_ops: 1
   slug: llmgateway-io-search-api
 - baseURL: https://api.llmgateway.io
   baseurl_source: declared
   description: The Systemone API from LLM Gateway — 1 operation(s) for systemone.
   name: LLM Gateway Systemone API
+  phrasing_intents:
+  - id: v1_systemone
+    intent: Answer typed questions against a state
+    question: Can I get calibrated yes/no answers to typed questions over a state?
+  phrasing_ops: 1
   slug: llmgateway-io-systemone-api
 - baseURL: https://api.llmgateway.io
   baseurl_source: declared
   description: The Videos API from LLM Gateway — 4 operation(s) for videos.
   name: LLM Gateway Videos API
+  phrasing_intents:
+  - id: v1_videos_create
+    intent: Generate a video from a prompt
+    question: How do I generate a video from a text prompt?
+  - id: v1_videos_retrieve
+    intent: Check a video generation job
+    question: Has my video generation finished?
+  - id: v1_videos_log_content
+    intent: Stream video generation logs
+    question: Can I stream the video generation logs?
+  - id: v1_videos_content
+    intent: Download a completed video
+    question: Where do I download the finished video?
+  phrasing_ops: 4
   slug: llmgateway-io-videos-api
 - baseURL: https://api.llmgateway.io/mcp
   baseurl_source: declared
   description: The Chat Completions API from LLM Gateway — 1 operation(s) for chat completions.
   name: LLM Gateway Chat Completions API
+  phrasing_intents:
+  - id: v1_chat_completions
+    intent: Send a chat completion request
+    question: How do I send a chat message and get a completion back?
+  phrasing_ops: 1
   slug: llmgateway-io-chat-completions-api
 artifact_total: 26
 common:
@@ -396,7 +493,7 @@ score:
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 85.1
     contract_governance: 22.0
@@ -404,7 +501,7 @@ score:
     developer_ergonomics: 44.2
     discoverability: 75.0
     operational_transparency: 19.0
-  previous_composite: 52.6
+  previous_composite: 52.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -420,8 +517,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

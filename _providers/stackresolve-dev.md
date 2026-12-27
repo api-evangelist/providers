@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -483,8 +485,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -503,18 +505,25 @@ skill_count: 7
 skills:
 - name: audit
   slug: stackresolve-dev-audit
+  url: https://artifacts.apis.io/stackresolve-dev/skills/stackresolve-dev-audit.md
 - name: compare
   slug: stackresolve-dev-compare
+  url: https://artifacts.apis.io/stackresolve-dev/skills/stackresolve-dev-compare.md
 - name: find-tools
   slug: stackresolve-dev-find-tools
+  url: https://artifacts.apis.io/stackresolve-dev/skills/stackresolve-dev-find-tools.md
 - name: get-company
   slug: stackresolve-dev-get-company
+  url: https://artifacts.apis.io/stackresolve-dev/skills/stackresolve-dev-get-company.md
 - name: get-profile
   slug: stackresolve-dev-get-profile
+  url: https://artifacts.apis.io/stackresolve-dev/skills/stackresolve-dev-get-profile.md
 - name: list-registry
   slug: stackresolve-dev-list-registry
+  url: https://artifacts.apis.io/stackresolve-dev/skills/stackresolve-dev-list-registry.md
 - name: search
   slug: stackresolve-dev-search
+  url: https://artifacts.apis.io/stackresolve-dev/skills/stackresolve-dev-search.md
 slug: stackresolve-dev
 tags:
 - AI Agents

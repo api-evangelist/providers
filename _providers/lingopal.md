@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -65,36 +67,119 @@ apis:
   baseurl_source: declared
   description: Work with reusable registered jobs, their workflows, status, and outputs.
   name: Lingopal Jobs API
+  phrasing_intents:
+  - id: listJobs
+    intent: List reusable translation jobs
+    question: Which reusable jobs have I registered for text translation?
+  - id: getJob
+    intent: Get a reusable job's metadata
+    question: What metadata is stored on a reusable registered job?
+  - id: updateJob
+    intent: Rename a reusable job
+    question: Can I rename a reusable registered job?
+  - id: deleteJob
+    intent: Delete a reusable job
+    question: How do I delete a reusable job I no longer need?
+  - id: getJobStatus
+    intent: Check a reusable job's processing status
+    question: Is my reusable job still processing?
+  phrasing_ops: 5
   slug: lingopal-jobs-api
 - baseURL: https://api.lingopal.ai
   baseurl_source: declared
   description: List supported language capabilities for dubbing, text, and other workflows.
   name: Lingopal Languages API
+  phrasing_intents:
+  - id: listLanguages
+    intent: List supported languages
+    question: Which languages can I dub into?
+  phrasing_ops: 1
   slug: lingopal-languages-api
 - baseURL: https://api.lingopal.ai
   baseurl_source: declared
   description: Download transcripts, subtitles, and exported job outputs.
   name: Lingopal Job Outputs API
+  phrasing_intents:
+  - id: listJobOutputs
+    intent: List the outputs available for a job
+    question: What output types and locales are available for my translation job?
+  - id: downloadJobTranscript
+    intent: Download a job's transcript
+    question: How do I download the transcript of a registered job as JSON or CSV?
+  - id: exportJobTranscript
+    intent: Export a job transcript with selected columns
+    question: Can I export a job transcript including only certain columns?
+  - id: downloadJobSubtitle
+    intent: Download generated subtitles for a job
+    question: How do I download the generated subtitles for a registered job?
+  phrasing_ops: 4
   slug: lingopal-job-outputs-api
 - baseURL: https://api.lingopal.ai
   baseurl_source: declared
   description: Upload or register source files as reusable jobs.
   name: Lingopal Job Registration API
+  phrasing_intents:
+  - id: uploadAndRegisterJob
+    intent: Upload and register a small file
+    question: How do I upload a small source file and register it as a Lingopal job?
+  - id: registerJobs
+    intent: Register uploaded or hosted files as jobs
+    question: How do I register files I already uploaded or hosted elsewhere as Lingopal jobs?
+  phrasing_ops: 2
   slug: lingopal-job-registration-api
 - baseURL: https://api.lingopal.ai
   baseurl_source: declared
   description: Start translation and subtitle workflows for registered jobs.
   name: Lingopal Job Workflows API
+  phrasing_intents:
+  - id: retryLanguageTranslation
+    intent: Retry a failed language translation
+    question: How do I retry a single language translation that failed?
+  - id: retryMediaTranslation
+    intent: Retry a media translation that failed early
+    question: How do I re-run the whole media translation workflow for a file that failed before any language was ready?
+  - id: translateJob
+    intent: Translate a registered job into target languages
+    question: How do I translate a reusable registered job into several target languages?
+  - id: generateJobSubtitles
+    intent: Generate translated subtitles for a registered job
+    question: How do I generate translated subtitles for a registered media file?
+  - id: transcribeJob
+    intent: Transcribe a registered job without translating
+    question: How do I create source transcripts for a registered audio or video file without translating it?
+  - id: republishJob
+    intent: Regenerate translated media for a registered job
+    question: How do I regenerate already translated target media for a registered job?
+  phrasing_ops: 6
   slug: lingopal-job-workflows-api
 - baseURL: https://api.lingopal.ai
   baseurl_source: declared
   description: Create and complete presigned storage uploads for source files.
   name: Lingopal Storage API
+  phrasing_intents:
+  - id: createStorageUpload
+    intent: Get presigned URLs to upload a source file
+    question: How do I upload a large source file for translation before registering a job?
+  - id: refreshStorageUploadUrls
+    intent: Refresh expired URLs for a multipart upload
+    question: My multipart upload parts' URLs expired; can I get new ones for the parts I already uploaded?
+  - id: listStorageUploadParts
+    intent: List confirmed parts of an in-progress multipart upload
+    question: Which parts of my multipart upload have S3 already confirmed?
+  - id: completeStorageUpload
+    intent: Complete a multipart storage upload
+    question: How do I tell S3 the multipart upload is done after all parts are uploaded?
+  phrasing_ops: 4
   slug: lingopal-storage-api
 - baseURL: https://api.lingopal.ai
   baseurl_source: declared
   description: Translate text directly without creating a job.
   name: Lingopal Text Translation API
+  phrasing_intents:
+  - id: translateText
+    intent: Translate text into a target language
+    question: How do I translate a block of text into another language?
+  phrasing_ops: 1
   slug: lingopal-text-translation-api
 artifact_total: 22
 collections:
@@ -315,7 +400,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 78.7
     contract_governance: 18.2
@@ -323,7 +408,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 4.8
-  previous_composite: 53.0
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -340,8 +425,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 17.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -360,12 +445,16 @@ skill_count: 4
 skills:
 - name: Generate subtitles with Lingopal
   slug: lingopal-generate-subtitles
+  url: https://artifacts.apis.io/lingopal/skills/lingopal-generate-subtitles.md
 - name: Translate and dub media with Lingopal
   slug: lingopal-translate-media
+  url: https://artifacts.apis.io/lingopal/skills/lingopal-translate-media.md
 - name: Translate text with Lingopal
   slug: lingopal-translate-text
+  url: https://artifacts.apis.io/lingopal/skills/lingopal-translate-text.md
 - name: Upload large media to Lingopal
   slug: lingopal-upload-large-media
+  url: https://artifacts.apis.io/lingopal/skills/lingopal-upload-large-media.md
 slug: lingopal
 tags:
 - Company

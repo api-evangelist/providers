@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 15.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Pro GraphQL API for on-chain DeFi and NFT market data — DEX trades, candles, lending markets, liquidity pools and positions, NFT collections and trades, token holders, transfers, transactions, contrac
@@ -168,7 +170,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 4.5
@@ -176,7 +178,7 @@ score:
     developer_ergonomics: 20.3
     discoverability: 73.2
     operational_transparency: 4.8
-  previous_composite: 19.5
+  previous_composite: 19.4
   provenance:
     conformance: derived
     mcp: derived
@@ -187,8 +189,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 9.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -208,10 +210,13 @@ skill_count: 3
 skills:
 - name: Analyze a token's holders and flows
   slug: parsec-finance-analyze-token
+  url: https://artifacts.apis.io/parsec-finance/skills/parsec-finance-analyze-token.md
 - name: Monitor DEX trades and trade metrics
   slug: parsec-finance-monitor-dex-trades
+  url: https://artifacts.apis.io/parsec-finance/skills/parsec-finance-monitor-dex-trades.md
 - name: Track a wallet's on-chain activity
   slug: parsec-finance-track-wallet-activity
+  url: https://artifacts.apis.io/parsec-finance/skills/parsec-finance-track-wallet-activity.md
 slug: parsec-finance
 tags:
 - Company

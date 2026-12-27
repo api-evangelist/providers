@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -68,21 +70,50 @@ apis:
   baseurl_source: declared
   description: Operations for managing edge networks
   name: Google Distributed Cloud Networks API
+  phrasing_intents:
+  - id: listNetworks
+    intent: List networks in a zone
+    question: Which networks exist in a Distributed Cloud Edge zone?
+  - id: createNetwork
+    intent: Create a network in a zone
+    question: How do I create a new network for a Distributed Cloud Edge zone?
+  phrasing_ops: 2
   slug: google-distributed-cloud-networks-api
 - baseURL: https://edgenetwork.googleapis.com
   baseurl_source: declared
   description: Operations for managing edge routers
   name: Google Distributed Cloud Routers API
+  phrasing_intents:
+  - id: listRouters
+    intent: List routers in a zone
+    question: Which routers exist in a Distributed Cloud zone?
+  - id: createRouter
+    intent: Create a router in a zone
+    question: How do I create a new router for a network in a zone?
+  phrasing_ops: 2
   slug: google-distributed-cloud-routers-api
 - baseURL: https://edgenetwork.googleapis.com
   baseurl_source: declared
   description: Operations for managing subnets within edge networks
   name: Google Distributed Cloud Subnets API
+  phrasing_intents:
+  - id: listSubnets
+    intent: List subnets in a zone
+    question: Which subnets exist in a Distributed Cloud Edge zone?
+  - id: createSubnet
+    intent: Create a subnet in a zone
+    question: How do I add a subnet to a Distributed Cloud Edge zone?
+  phrasing_ops: 2
   slug: google-distributed-cloud-subnets-api
 - baseURL: https://edgenetwork.googleapis.com
   baseurl_source: declared
   description: Operations for listing available edge zones
   name: Google Distributed Cloud Zones API
+  phrasing_intents:
+  - id: listZones
+    intent: List edge zones for a location
+    question: Which edge zones are available in a location for my Distributed Cloud project?
+  phrasing_ops: 1
   slug: google-distributed-cloud-zones-api
 artifact_total: 27
 collections:
@@ -402,13 +433,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 57.69
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 64.2
     catalog_earned_first_party: 8.0
     catalog_gap: 50.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
@@ -416,7 +447,7 @@ score:
     developer_ergonomics: 66.3
     discoverability: 83.9
     operational_transparency: 35.7
-  previous_composite: 57.5
+  previous_composite: 57.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -432,8 +463,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

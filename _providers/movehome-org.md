@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 53.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -77,21 +79,68 @@ apis:
   baseurl_source: declared
   description: Per-branch reconciliation, performance reporting and enquiry retrieval.
   name: Move Home Organisation CIC Branches API
+  phrasing_intents:
+  - id: listBranchListings
+    intent: List a branch's current listings
+    question: What does the feed currently show as live listings for a branch?
+  - id: getBranchPerformance
+    intent: Get a branch's performance metrics
+    question: How many impressions and enquiries has a branch had?
+  - id: listBranchEnquiries
+    intent: Poll a branch's new enquiries
+    question: What new leads has a branch received?
+  phrasing_ops: 3
   slug: movehome-org-branches-api
 - baseURL: https://movehome.org/api/raia/portal/v1
   baseurl_source: declared
   description: Upload, update, retrieve and remove residential or commercial listings.
   name: Move Home Organisation CIC Listings API
+  phrasing_intents:
+  - id: upsertListing
+    intent: Create or update a listing
+    question: How do I upload a new property listing to the feed?
+  - id: getListing
+    intent: Get a listing by reference
+    question: How do I look up a single property listing by its reference?
+  - id: deleteListing
+    intent: Remove a listing from the feed
+    question: How do I permanently remove a listing from the feed?
+  phrasing_ops: 3
   slug: movehome-org-listings-api
 - baseURL: https://movehome.org/api/raia/portal/v1
   baseurl_source: declared
   description: Health and metadata.
   name: Move Home Organisation CIC Operational API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check the service health probe
+    question: Is the RAIA Portal Feed service up?
+  phrasing_ops: 1
   slug: movehome-org-operational-api
 - baseURL: https://movehome.org/api/raia/portal/v1
   baseurl_source: declared
   description: Portal product activations such as Premium Listings and Featured Properties.
   name: Move Home Organisation CIC Products API
+  phrasing_intents:
+  - id: listPremiumListingActivations
+    intent: List premium listing activations
+    question: Which premium listings have I activated?
+  - id: requestPremiumListingActivation
+    intent: Activate a premium listing
+    question: How do I get a listing promoted as a premium listing?
+  - id: getPremiumListingActivation
+    intent: Get a premium listing activation
+    question: Has my premium listing activation been accepted?
+  - id: listFeaturedPropertyActivations
+    intent: List featured property activations
+    question: Which properties have I featured?
+  - id: requestFeaturedPropertyActivation
+    intent: Activate a featured property
+    question: How do I feature a property for a week?
+  - id: getFeaturedPropertyActivation
+    intent: Get a featured property activation
+    question: Has my featured property activation been accepted?
+  phrasing_ops: 6
   slug: movehome-org-products-api
 artifact_total: 24
 asyncapis:
@@ -390,7 +439,7 @@ score:
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 23.4
     contract_governance: 35.6
@@ -406,7 +455,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 53.3
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -423,8 +472,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -443,8 +492,10 @@ skill_count: 2
 skills:
 - name: movehome-org-search-and-enquire
   slug: movehome-org-search-and-enquire
+  url: https://artifacts.apis.io/movehome-org/skills/movehome-org-search-and-enquire.md
 - name: movehome-org-syndicate-listings
   slug: movehome-org-syndicate-listings
+  url: https://artifacts.apis.io/movehome-org/skills/movehome-org-syndicate-listings.md
 slug: movehome-org
 tags:
 - Real Estate

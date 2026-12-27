@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -62,31 +64,94 @@ apis:
   baseurl_source: declared
   description: Your user profile and API quota.
   name: Matter Account API
+  phrasing_intents:
+  - id: getMe
+    intent: Get my Matter account and quota
+    question: Which Matter account am I signed in as?
+  phrasing_ops: 1
   slug: matter-account-api
 - baseURL: https://api.getmatter.com/public/v1
   baseurl_source: declared
   description: Highlights and notes on items.
   name: Matter Annotations API
+  phrasing_intents:
+  - id: listAnnotations
+    intent: List annotations on a library item
+    question: What annotations exist on a Matter library item?
+  - id: getAnnotation
+    intent: Get one annotation
+    question: How do I read a single annotation?
+  - id: updateAnnotation
+    intent: Set or clear an annotation's note
+    question: How do I add a note to an annotation?
+  - id: deleteAnnotation
+    intent: Delete an annotation
+    question: How do I permanently remove an annotation?
+  phrasing_ops: 4
   slug: matter-annotations-api
 - baseURL: https://api.getmatter.com/public/v1
   baseurl_source: declared
   description: Articles, podcasts, videos, PDFs, and tweets in your library.
   name: Matter Items API
+  phrasing_intents:
+  - id: listItems
+    intent: List library items
+    question: Which items are in my Matter library?
+  - id: createItem
+    intent: Save a URL to the library
+    question: How do I save a webpage to my library?
+  - id: getItem
+    intent: Get an item's full details
+    question: What metadata is stored for one saved item?
+  - id: updateItem
+    intent: Update an item's status, favorite or progress
+    question: Can I mark an item as read or favorite?
+  - id: deleteItem
+    intent: Delete an item from the library
+    question: How do I permanently remove an item?
+  phrasing_ops: 5
   slug: matter-items-api
 - baseURL: https://api.getmatter.com/public/v1
   baseurl_source: declared
   description: Reading time history.
   name: Matter Reading Sessions API
+  phrasing_intents:
+  - id: listReadingSessions
+    intent: List my reading sessions
+    question: How long have I been reading each day this week?
+  phrasing_ops: 1
   slug: matter-reading-sessions-api
 - baseURL: https://api.getmatter.com/public/v1
   baseurl_source: declared
   description: Full-text search across Matter.
   name: Matter Search API
+  phrasing_intents:
+  - id: search
+    intent: Search my Matter library by keyword
+    question: How do I search my Matter library for a specific phrase?
+  phrasing_ops: 1
   slug: matter-search-api
 - baseURL: https://api.getmatter.com/public/v1
   baseurl_source: declared
   description: Labels for organizing items.
   name: Matter Tags API
+  phrasing_intents:
+  - id: listTags
+    intent: List tags in the library
+    question: What tags exist in my Matter library?
+  - id: updateTag
+    intent: Rename a tag
+    question: Can I rename a tag so every item with it gets the new name?
+  - id: deleteTag
+    intent: Delete a tag and its items
+    question: How do I permanently remove a tag and all items that carry it?
+  - id: addTagToItem
+    intent: Add a tag to an item
+    question: How do I tag an item with a new tag name?
+  - id: removeTagFromItem
+    intent: Remove a tag from an item
+    question: How do I take a tag off an item without deleting the tag?
+  phrasing_ops: 5
   slug: matter-tags-api
 artifact_total: 21
 collections:
@@ -358,8 +423,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -382,10 +447,13 @@ skill_count: 3
 skills:
 - name: Save and organize an article in Matter
   slug: matter-save-and-organize
+  url: https://artifacts.apis.io/matter/skills/matter-save-and-organize.md
 - name: Search Matter and read an item with its highlights
   slug: matter-search-and-read
+  url: https://artifacts.apis.io/matter/skills/matter-search-and-read.md
 - name: Incrementally sync a Matter library
   slug: matter-sync-library
+  url: https://artifacts.apis.io/matter/skills/matter-sync-library.md
 slug: matter
 tags:
 - Company

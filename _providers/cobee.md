@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -63,11 +65,42 @@ apis:
   baseurl_source: declared
   description: The Companies API from Cobee by Pluxee — 16 operation(s) for companies.
   name: Cobee by Pluxee Companies API
+  phrasing_intents:
+  - id: putCompaniesByCompanyIdEmployeesByEmployeeIdLimits
+    intent: Set an employee's benefit limits
+    question: How do I cap how much an employee spends on meal vouchers?
+  - id: getCompanies
+    intent: List companies
+    question: Which companies are linked to my account?
+  - id: postCompaniesByCompanyIdEmployees
+    intent: Register an employee
+    question: How do I add a new employee to my company?
+  - id: getCompaniesByCompanyIdEmployees
+    intent: List a company's employees
+    question: Who are the employees registered in my company?
+  - id: getCompaniesByCompanyIdEmployeesByEmployeeId
+    intent: Get an employee
+    question: What details are stored for one employee?
+  - id: deleteCompaniesByCompanyIdEmployeesByEmployeeId
+    intent: Remove an employee
+    question: How do I remove an employee from my company?
+  - id: patchCompaniesByCompanyIdEmployeesByEmployeeId
+    intent: Update an employee
+    question: How do I correct an employee's birth date or tax regime?
+  - id: patchCompaniesByCompanyIdEmployeesByEmployeeIdBlock
+    intent: Block an employee
+    question: How do I block an employee so they can't log in?
+  phrasing_ops: 20
   slug: cobee-companies-api
 - baseURL: https://public-api.cobee.io/api/v3
   baseurl_source: declared
   description: The Oauth API from Cobee by Pluxee — 1 operation(s) for oauth.
   name: Cobee by Pluxee OAUTH API
+  phrasing_intents:
+  - id: postOauthToken
+    intent: Exchange client credentials for an OAuth token
+    question: How do I get an access token using my client ID and secret?
+  phrasing_ops: 1
   slug: cobee-oauth-api
 artifact_total: 14
 collections:
@@ -299,7 +332,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 76.6
     contract_governance: 31.8
@@ -315,7 +348,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 52.3
+  previous_composite: 52.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -332,8 +365,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 24.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -356,10 +389,13 @@ skill_count: 3
 skills:
 - name: Authenticate with the Cobee Public API
   slug: cobee-authenticate
+  url: https://artifacts.apis.io/cobee/skills/cobee-authenticate.md
 - name: Onboard and invite an employee
   slug: cobee-onboard-employee
+  url: https://artifacts.apis.io/cobee/skills/cobee-onboard-employee.md
 - name: Reconcile consumptions and close a payroll cycle
   slug: cobee-payroll-and-consumptions
+  url: https://artifacts.apis.io/cobee/skills/cobee-payroll-and-consumptions.md
 slug: cobee
 tags:
 - Company

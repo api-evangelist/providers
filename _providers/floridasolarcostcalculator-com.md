@@ -200,8 +200,10 @@ skill_count: 2
 skills:
 - name: floridasolarcostcalculator-com-calculator
   slug: floridasolarcostcalculator-com-calculator
+  url: https://artifacts.apis.io/floridasolarcostcalculator-com/skills/floridasolarcostcalculator-com-calculator.md
 - name: floridasolarcostcalculator-com-enquiry-process
   slug: floridasolarcostcalculator-com-enquiry-process
+  url: https://artifacts.apis.io/floridasolarcostcalculator-com/skills/floridasolarcostcalculator-com-enquiry-process.md
 slug: floridasolarcostcalculator-com
 tags:
 - Solar

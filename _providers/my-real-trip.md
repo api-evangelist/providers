@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Marketing-partner REST API for MyRealTrip. Search flights (domestic and international, lowest-fare calendars), accommodations, and tours/tickets; generate trackable MyLink short URLs; and retrieve rev
@@ -249,8 +251,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -270,8 +272,10 @@ skill_count: 2
 skills:
 - name: Generate a MyRealTrip marketing link
   slug: my-real-trip-generate-marketing-link
+  url: https://artifacts.apis.io/my-real-trip/skills/my-real-trip-generate-marketing-link.md
 - name: Pull MyRealTrip partner revenue and reservations
   slug: my-real-trip-partner-reporting
+  url: https://artifacts.apis.io/my-real-trip/skills/my-real-trip-partner-reporting.md
 slug: my-real-trip
 tags:
 - Company

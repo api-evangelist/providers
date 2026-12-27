@@ -19,7 +19,7 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -30,7 +30,7 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
     mcp_registry_listing: na
@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: full
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 41.7
-  scored_at: '2026-12-20'
+  score: 48.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 1
@@ -197,7 +199,11 @@ apis:
     question: How do I change the OAuth credentials on an existing MCP server?
   phrasing_ops: 5
   slug: barndoor-servers-api
-artifact_total: 156
+artifact_total: 165
+asyncapis:
+- description: ''
+  name: Barndoor Webhooks
+  slug: barndoor-webhooks
 collections:
 - collection_type: postman
   name: Barndoor Platform Agents API
@@ -239,10 +245,129 @@ collections:
   name: Barndoor Platform API
   slug: open-barndoor
 common:
+- group: design
+  href: https://artifacts.apis.io/barndoor/rules/barndoor-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/barndoor-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/barndoor/rules/barndoor-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/barndoor-rules.yml
+- group: design
+  href: https://artifacts.apis.io/barndoor/rules/barndoor-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/barndoor-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/barndoor/vocabulary/barndoor-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/barndoor-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/barndoor/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/barndoor/asyncapi/barndoor-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/barndoor-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/barndoor/data-model/barndoor-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/barndoor-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/barndoor/errors/barndoor-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/barndoor-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/barndoor/conformance/barndoor-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/barndoor-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/barndoor/overlays/barndoor-agents-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/barndoor-agents-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/barndoor/llms/barndoor-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/barndoor-llms.txt
+- group: other
+  href: https://artifacts.apis.io/barndoor/a2a/barndoor-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/barndoor-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/barndoor/mcp/barndoor-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/barndoor-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/barndoor/well-known/barndoor-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/barndoor-security.txt
+- group: agent
+  href: https://artifacts.apis.io/barndoor/well-known/barndoor-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/barndoor-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/barndoor/hosts/barndoor-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/barndoor-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/barndoor/integrations/barndoor-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/barndoor-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/barndoor/vendors/barndoor-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/barndoor-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/barndoor/packages/barndoor-packages.yml
+  title: ''
+  type: Packages
+  url: packages/barndoor-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://barndoor.ai/terms-conditions/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.barndoor.ai
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://barndoor.ai/privacy-policy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://barndoor.ai/newsroom/
+- group: start
+  title: ''
+  type: Login
+  url: https://barndoor.ai/login/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.barndoor.ai/how-tos/llm-gateway-quickstart
 - group: other
   href: https://artifacts.apis.io/barndoor/capabilities/barndoor-capability-edges.yml
   title: Barndoor Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/barndoor-capability-edges.yml
 - group: operate
   title: ''
@@ -368,10 +493,6 @@ common:
   title: Barndoor MCP Catalog (60+ servers)
   type: MCPCatalog
   url: https://docs.barndoor.ai/mcp-servers/servers
-- group: other
-  title: Static Egress IPs for MCP Servers
-  type: IPAllowlist
-  url: https://docs.barndoor.ai/how-tos/ip-whitelisting
 - group: other
   title: Audit Log Export to S3-Compatible Storage
   type: LogExport
@@ -633,6 +754,18 @@ json_schemas:
 - name: PaginationMeta
   property_count: 6
   slug: barndoor-pagination-meta
+- name: PaginationResponse[AgentResponse]
+  property_count: 2
+  slug: barndoor-pagination-response-agent-response
+- name: PaginationResponse[PolicyRevisionSummary]
+  property_count: 2
+  slug: barndoor-pagination-response-policy-revision-summary
+- name: PaginationResponse[PolicySummary]
+  property_count: 2
+  slug: barndoor-pagination-response-policy-summary
+- name: PaginationResponse_ServerResponse_
+  property_count: 2
+  slug: barndoor-pagination-response-server-response
 - name: PolicyDetail
   property_count: 14
   slug: barndoor-policy-detail
@@ -645,6 +778,9 @@ json_schemas:
 - name: PolicyRule
   property_count: 5
   slug: barndoor-policy-rule
+- name: PolicySummaryResponse
+  property_count: 5
+  slug: barndoor-policy-summary-response
 - name: PolicySummary
   property_count: 13
   slug: barndoor-policy-summary
@@ -762,10 +898,10 @@ network: true
 overview: 'Barndoor publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Agents API, Connections API, MCP Proxy API, and 10 more. Tagged areas include AI Agents, AI Governance, MCP, Policy Enforcement, and OAuth.
 
 
-  The Barndoor catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Barndoor catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Barndoor''s developer surface includes authentication, engineering blog, documentation, API reference, developer portal, signup flow, pricing, and 32 more developer resources.'
+  Barndoor''s developer surface includes getting-started guide, authentication, engineering blog, documentation, API reference, developer portal, signup flow, and 56 more developer resources.'
 plans:
 - name: Barndoor Plans Pricing
   plan_count: 3
@@ -788,6 +924,18 @@ rules:
     warn: 4
   slug: barndoor-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Barndoor API Rules
+  rule_count: 62
+  severity_counts:
+    error: 50
+    hint: 0
+    info: 4
+    warn: 8
+  slug: barndoor-rules
+- authorship: generated
   effective_rule_count: 62
   extends:
   - spectral:oas
@@ -800,20 +948,20 @@ rules:
     warn: 10
   slug: barndoor-spectral-rules
 score:
-  band: strong
-  composite: 59.9
+  band: exemplar
+  composite: 72.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.95
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 28.1
+      score: 35.6
       weight: 0.15
     - against: base
-      contribution: 3.28
+      contribution: 2.14
       facet: open_source
-      score: 88.2
+      score: 89.3
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -821,45 +969,47 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.4
+    base: 67.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.93
+    uncapped: 72.41
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 69.0
+    artifact_dirs: 46
+    catalog_earned: 78.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 46.0
+    catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 12.5
   facets:
-    access_clarity: 68.1
-    contract_governance: 27.3
-    contract_quality: 67.3
-    developer_ergonomics: 47.7
-    discoverability: 75.0
-    operational_transparency: 35.7
+    access_clarity: 85.1
+    contract_governance: 31.8
+    contract_quality: 75.1
+    developer_ergonomics: 61.0
+    discoverability: 86.7
+    operational_transparency: 57.1
   open_source:
     applies: true
-    score: 88.2
-  previous_composite: 60.0
+    score: 89.3
+  previous_composite: 59.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 35.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -877,6 +1027,14 @@ security:
   name: Barndoor Vulnerability Disclosure
   slug: barndoor-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: barndoor-clone-and-update-policy
+  slug: barndoor-clone-and-update-policy
+  url: https://artifacts.apis.io/barndoor/skills/barndoor-clone-and-update-policy.md
+- name: barndoor-connections-workflow
+  slug: barndoor-connections-workflow
+  url: https://artifacts.apis.io/barndoor/skills/barndoor-connections-workflow.md
 slug: barndoor
 solutions:
 - description: Centralize AI governance, manage shadow AI, and enforce real-time access controls at scale.

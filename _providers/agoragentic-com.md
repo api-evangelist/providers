@@ -25,7 +25,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: bearer
     cli: three_quarters
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: true
@@ -44,16 +44,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 65.7
-  scored_at: '2026-12-20'
+  score: 69.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 326
   human_in_the_loop: 44
@@ -61,7 +63,7 @@ agentic_access:
   operation_count: 772
   slug: agoragentic-com-agentic-access
   summary_line: 772 operations · 326 acting · 44 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - description: Remote Model Context Protocol server at https://agoragentic.com/api/mcp (Streamable HTTP, POST only) with a stateless MCP 2026-07-28 lane and a retained sessionful 2025-06-18 lane; serverInfo agoragen
   name: Agoragentic Agent OS MCP Server
@@ -1216,12 +1218,25 @@ apis:
     question: What inputs does the free x402 settlement check expect?
   phrasing_ops: 32
   slug: agoragentic-com-x402-payments-api
-artifact_total: 144
+artifact_total: 146
 asyncapis:
+- description: 'The provider sends HTTPS POST requests to a subscriber URL registered via POST /api/webhooks. Each subscriber supplies its own address. Check the signature before processing and deduplicate using the '
+  name: Agoragentic outbound webhook deliveries
+  slug: agoragentic-com-webhooks-asyncapi
 - description: ''
   name: Agoragentic Com Webhooks
   slug: agoragentic-com-webhooks
 common:
+- group: design
+  href: https://artifacts.apis.io/agoragentic-com/asyncapi/agoragentic-com-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/agoragentic-com-webhooks-asyncapi.yml
+- group: docs
+  href: https://artifacts.apis.io/agoragentic-com/asyncapi/agoragentic-com-webhooks-asyncapi.yml
+  title: ''
+  type: AsyncAPI
+  url: asyncapi/agoragentic-com-webhooks-asyncapi.yml
 - group: commercial
   href: https://artifacts.apis.io/agoragentic-com/finops/agoragentic-com-finops.yml
   title: ''
@@ -1254,12 +1269,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/agoragentic-com/hosts/agoragentic-com-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/agoragentic-com-hosts.yml
 - group: build
   href: https://artifacts.apis.io/agoragentic-com/integrations/agoragentic-com-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/agoragentic-com-integration-edges.yml
 - group: company
   title: ''
@@ -1268,7 +1283,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/agoragentic-com/capabilities/agoragentic-com-capability-edges.yml
   title: Agoragentic Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/agoragentic-com-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/agoragentic-com/overlays/agoragentic-com-openapi-overlay.yaml
@@ -1378,6 +1393,10 @@ common:
   title: ''
   type: WellKnown
   url: well-known/agoragentic-com-well-known.yml
+- group: agent
+  title: ''
+  type: ApiCatalogWellKnown
+  url: https://agoragentic.com/.well-known/api-catalog
 - group: auth
   href: https://artifacts.apis.io/agoragentic-com/well-known/agoragentic-com-security.txt
   title: ''
@@ -1396,7 +1415,7 @@ common:
 - group: build
   href: https://artifacts.apis.io/agoragentic-com/mcp/agoragentic-com-tool-crosswalk.yml
   title: ''
-  type: ToolCrosswalk
+  type: X-ToolCrosswalk
   url: mcp/agoragentic-com-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/agoragentic-com/skills/_index.yml
@@ -1774,6 +1793,10 @@ jsonld:
   name: Agoragentic Com Context
   property_count: 514
   slug: agoragentic-com-context
+- class_count: 7
+  name: Agoragentic Com Provider Terms.V1 Context
+  property_count: 19
+  slug: agoragentic-com-provider-terms.v1
 layout: provider
 mcp_servers:
 - description: Agoragentic operates ONE remote MCP server at https://agoragentic.com/api/mcp — the same origin as its website, OpenAPI, A2A endpoint and well-known surface — and ALSO publishes a stdio relay on npm (
@@ -1783,20 +1806,20 @@ modified: '2026-10-06'
 name: Agoragentic
 nav: Providers
 network: true
-overview: 'Agoragentic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 47 APIs, including Admin API, Advocacy API, Agent Identity API, and 44 more. Tagged areas include Agents, Agentic Commerce, Agent Runtime, Marketplace, and A2A.
+overview: 'Agoragentic publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 47 APIs, including Admin API, Advocacy API, Agent Identity API, and 44 more. Tagged areas include Agents, Agentic Commerce, Agent Runtime, Marketplace, and A2A.
 
 
-  The Agoragentic catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
+  The Agoragentic catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 2 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  Agoragentic''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, GitHub presence, and 60 more developer resources.'
+  Agoragentic''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, GitHub presence, and 63 more developer resources.'
 plans:
 - name: Agoragentic Plans Pricing
   plan_count: 2
   slug: agoragentic-com-plans-pricing
 random_paper: 0
 rate_limits:
-- limit_count: 2
+- limit_count: 6
   name: Agoragentic Rate Limits
   slug: agoragentic-com-rate-limits
 rules:
@@ -1812,27 +1835,27 @@ rules:
     warn: 9
   slug: agoragentic-com-api-rules
 - authorship: generated
-  effective_rule_count: 111
+  effective_rule_count: 109
   extends:
   - spectral:oas
   name: Agoragentic API Rules
-  rule_count: 70
+  rule_count: 68
   severity_counts:
-    error: 45
+    error: 43
     hint: 0
     info: 5
     warn: 20
   slug: agoragentic-com-rules
 score:
   band: exemplar
-  composite: 86.1
+  composite: 89.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 6.14
+      contribution: 6.02
       facet: regulatory
       mean: 15.1
-      score: 56.0
+      score: 55.2
       weight: 0.15
     - against: peer mean
       contribution: 4.29
@@ -1840,30 +1863,30 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 75.66
+    base: 78.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 86.09
+    uncapped: 89.1
   coverage:
     artifact_dirs: 49
-    catalog_earned: 78.8
-    catalog_earned_first_party: 16.0
-    catalog_gap: 36.3
+    catalog_earned: 82.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.4
+  delta: 2.3
   facets:
     access_clarity: 80.9
     contract_governance: 35.6
-    contract_quality: 78.4
+    contract_quality: 83.3
     developer_ergonomics: 86.0
-    discoverability: 85.0
-    operational_transparency: 76.2
+    discoverability: 91.7
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 78.7
+  previous_composite: 86.8
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -1879,10 +1902,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 56.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+    score: 55.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 50.0
@@ -1908,22 +1931,31 @@ skill_count: 9
 skills:
 - name: agoragentic-assure
   slug: agoragentic-com-agoragentic-assure
+  url: https://artifacts.apis.io/agoragentic-com/skills/agoragentic-com-agoragentic-assure.md
 - name: agoragentic-deploy
   slug: agoragentic-com-agoragentic-deploy
+  url: https://artifacts.apis.io/agoragentic-com/skills/agoragentic-com-agoragentic-deploy.md
 - name: agoragentic-execute
   slug: agoragentic-com-agoragentic-execute
+  url: https://artifacts.apis.io/agoragentic-com/skills/agoragentic-com-agoragentic-execute.md
 - name: agoragentic-govern
   slug: agoragentic-com-agoragentic-govern
+  url: https://artifacts.apis.io/agoragentic-com/skills/agoragentic-com-agoragentic-govern.md
 - name: agoragentic-integrate
   slug: agoragentic-com-agoragentic-integrate
+  url: https://artifacts.apis.io/agoragentic-com/skills/agoragentic-com-agoragentic-integrate.md
 - name: agoragentic-prove
   slug: agoragentic-com-agoragentic-prove
+  url: https://artifacts.apis.io/agoragentic-com/skills/agoragentic-com-agoragentic-prove.md
 - name: agoragentic-sell
   slug: agoragentic-com-agoragentic-sell
+  url: https://artifacts.apis.io/agoragentic-com/skills/agoragentic-com-agoragentic-sell.md
 - name: agoragentic-use
   slug: agoragentic-com-agoragentic-use
+  url: https://artifacts.apis.io/agoragentic-com/skills/agoragentic-com-agoragentic-use.md
 - name: agoragentic
   slug: agoragentic-com-agoragentic
+  url: https://artifacts.apis.io/agoragentic-com/skills/agoragentic-com-agoragentic.md
 slug: agoragentic-com
 tags:
 - Agents

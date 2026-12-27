@@ -232,12 +232,16 @@ skill_count: 4
 skills:
 - name: finalpaycalculator-co-nz-calculate-final-pay
   slug: finalpaycalculator-co-nz-calculate-final-pay
+  url: https://artifacts.apis.io/finalpaycalculator-co-nz/skills/finalpaycalculator-co-nz-calculate-final-pay.md
 - name: finalpaycalculator-co-nz-calculator-task
   slug: finalpaycalculator-co-nz-calculator-task
+  url: https://artifacts.apis.io/finalpaycalculator-co-nz/skills/finalpaycalculator-co-nz-calculator-task.md
 - name: finalpaycalculator-co-nz-enquiry-process
   slug: finalpaycalculator-co-nz-enquiry-process
+  url: https://artifacts.apis.io/finalpaycalculator-co-nz/skills/finalpaycalculator-co-nz-enquiry-process.md
 - name: finalpaycalculator-co-nz-submit-enquiry
   slug: finalpaycalculator-co-nz-submit-enquiry
+  url: https://artifacts.apis.io/finalpaycalculator-co-nz/skills/finalpaycalculator-co-nz-submit-enquiry.md
 slug: finalpaycalculator-co-nz
 tags:
 - Final Pay

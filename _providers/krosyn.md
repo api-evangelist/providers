@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -66,6 +68,11 @@ apis:
   baseurl_source: declared
   description: The Connectors API from Chmura Software — 1 operation(s) for connectors.
   name: Chmura Software Connectors API
+  phrasing_intents:
+  - id: triggerConnector
+    intent: Trigger a connector execution
+    question: How do I kick off a connector's pipeline manually?
+  phrasing_ops: 1
   slug: krosyn-connectors-api
 artifact_total: 11
 common:
@@ -283,13 +290,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 51.14
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 35.6
@@ -297,7 +304,7 @@ score:
     developer_ergonomics: 23.3
     discoverability: 64.3
     operational_transparency: 14.3
-  previous_composite: 50.8
+  previous_composite: 51.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -317,8 +324,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

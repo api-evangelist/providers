@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 191
   human_in_the_loop: 3
@@ -1587,8 +1589,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1611,16 +1613,22 @@ skill_count: 6
 skills:
 - name: punchh-consume-webhooks
   slug: punchh-consume-webhooks
+  url: https://artifacts.apis.io/punchh/skills/punchh-consume-webhooks.md
 - name: punchh-mobile-enrollment-and-balance
   slug: punchh-mobile-enrollment-and-balance
+  url: https://artifacts.apis.io/punchh/skills/punchh-mobile-enrollment-and-balance.md
 - name: punchh-mobile-passwordless-auth
   slug: punchh-mobile-passwordless-auth
+  url: https://artifacts.apis.io/punchh/skills/punchh-mobile-passwordless-auth.md
 - name: punchh-offers-ingestion
   slug: punchh-offers-ingestion
+  url: https://artifacts.apis.io/punchh/skills/punchh-offers-ingestion.md
 - name: punchh-online-ordering-loyalty-checkout
   slug: punchh-online-ordering-loyalty-checkout
+  url: https://artifacts.apis.io/punchh/skills/punchh-online-ordering-loyalty-checkout.md
 - name: punchh-pos-checkin-and-redeem
   slug: punchh-pos-checkin-and-redeem
+  url: https://artifacts.apis.io/punchh/skills/punchh-pos-checkin-and-redeem.md
 slug: punchh
 tags:
 - Gift Cards

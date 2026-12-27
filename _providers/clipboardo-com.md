@@ -221,6 +221,7 @@ skill_count: 1
 skills:
 - name: clipboardo-com-dataset
   slug: clipboardo-com-dataset
+  url: https://artifacts.apis.io/clipboardo-com/skills/clipboardo-com-dataset.md
 slug: clipboardo-com
 tags:
 - Healthcare

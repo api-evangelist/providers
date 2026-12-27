@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the CaaMTech website at caam.tech: the route index of the site''s content management system, catalogued as one site surface rather than as separate APIs.'
@@ -217,8 +219,8 @@ score:
     regime: Health
     regime_id: health
     score: 9.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -237,8 +239,10 @@ skill_count: 2
 skills:
 - name: Discover the CaaMTech machine-readable surface
   slug: caamtech-discover-site-surface
+  url: https://artifacts.apis.io/caamtech/skills/caamtech-discover-site-surface.md
 - name: Read CaaMTech research updates
   slug: caamtech-read-research-updates
+  url: https://artifacts.apis.io/caamtech/skills/caamtech-read-research-updates.md
 slug: caamtech
 tags:
 - Company

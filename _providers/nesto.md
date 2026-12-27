@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 3
 common:
@@ -296,14 +298,14 @@ overview: 'Nesto is profiled on the [APIs.io](https://apis.io/) network. Tagged 
 random_paper: 33
 score:
   band: thin
-  composite: 30.8
+  composite: 30.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.71
+      contribution: 1.63
       facet: regulatory
       mean: 16.6
-      score: 28.0
+      score: 27.5
       weight: 0.15
     - against: base
       contribution: -0.46
@@ -312,7 +314,7 @@ score:
       weight: 0.1
     base: 29.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.82
+    uncapped: 30.75
   coverage:
     artifact_dirs: 22
     catalog_earned: 27.0
@@ -320,7 +322,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: -0.1
   facets:
     access_clarity: 59.6
     contract_governance: 18.2
@@ -338,7 +340,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 30.6
+  previous_composite: 30.8
   provenance:
     conformance: first-party
     mcp: unknown
@@ -347,9 +349,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 28.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 27.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

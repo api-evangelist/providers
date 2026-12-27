@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,33 +53,100 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 5
 apis:
 - baseURL: https://<keycloak
   baseurl_source: declared
   description: The Ataccama API API from Ataccama — 1 operation(s) for ataccama api.
   name: Ataccama Ataccama API
+  phrasing_intents:
+  - id: post
+    intent: Send a request to the Ataccama API root
+    question: What does the Ataccama API root accept?
+  phrasing_ops: 1
   slug: ataccama-ataccama-api-api
 - baseURL: https://<keycloak
   baseurl_source: declared
   description: The Catalog API from Ataccama — 13 operation(s) for catalog.
   name: Ataccama Catalog API
+  phrasing_intents:
+  - id: post_api_catalog_v1_attributes_term_assignments_batch_batchid
+    intent: Assign terms to attributes in a batch
+    question: How do I assign business terms to a batch of attributes in the catalog?
+  - id: post_api_catalog_v1_attributes_term_assignments_denylist_batch_batchid
+    intent: Add terms to the denylist for attributes
+    question: How do I block certain terms from being assigned to attributes?
+  - id: post_api_catalog_v1_catalog_items_filter
+    intent: Filter catalog items
+    question: Which catalog items match a given filter?
+  - id: get_api_catalog_v1_documentation_flow_configurations
+    intent: List documentation flow configurations
+    question: What configurations exist for the documentation flow?
+  - id: post_api_catalog_v1_documentation_flow_start
+    intent: Start a documentation flow
+    question: How do I kick off a documentation flow for a connection?
+  - id: post_api_catalog_v1_entities_batch_batchid
+    intent: Create entities in a batch
+    question: How do I create multiple entities in one batch?
+  - id: get_api_catalog_v1_metadata_model_entities
+    intent: List metadata model entities
+    question: What entities exist in the metadata model?
+  - id: get_api_catalog_v1_metadata_model_entities_businessTerm
+    intent: List business terms
+    question: What business terms are defined in the metadata model?
+  phrasing_ops: 16
   slug: ataccama-catalog-api
 - baseURL: https://<keycloak
   baseurl_source: declared
   description: The Data Quality API from Ataccama — 10 operation(s) for data quality.
   name: Ataccama Data Quality API
+  phrasing_intents:
+  - id: post_api_data_quality_v1_catalog_items_catalogitemurn_dq_monitors
+    intent: Attach a data quality monitor to a catalog item
+    question: How do I attach a data quality monitor to a column in my data catalog?
+  - id: patch_api_data_quality_v1_catalog_items_catalogitemurn_dq_monitors_dqmonitorurn
+    intent: Update a data quality monitor on a catalog item
+    question: How do I change the thresholds of a data quality monitor already attached to a catalog item?
+  - id: post_api_data_quality_v1_catalog_items_catalogitemurn_dq_monitors_dqmonitorurn_i
+    intent: Add a manual rule instance to a data quality monitor
+    question: How do I add a manual rule instance to an existing data quality monitor?
+  - id: post_api_data_quality_v1_dq_dashboards_dqdashboardurn_publish
+    intent: Publish a data quality dashboard
+    question: How do I publish a data quality dashboard so it can be viewed?
+  - id: post_api_data_quality_v1_results_dq_evaluation_bulk
+    intent: Run data quality evaluations in bulk
+    question: How do I run data quality evaluations for many rules or monitors at once?
+  - id: get_api_data_quality_v1_rules_ruleurn_publish
+    intent: Publish a data quality rule (legacy GET)
+    question: Is there a legacy GET call that publishes a data quality rule?
+  - id: post_api_data_quality_v1_rules_ruleurn_publish
+    intent: Publish a data quality rule
+    question: How do I publish a data quality rule so it runs?
+  - id: delete_api_data_quality_v1_rules_ruleurn
+    intent: Delete a data quality rule
+    question: How do I delete a data quality rule?
+  phrasing_ops: 13
   slug: ataccama-data-quality-api
 - baseURL: https://<keycloak
   baseurl_source: declared
   description: The Reference Data API from Ataccama — 1 operation(s) for reference data.
   name: Ataccama Reference Data API
+  phrasing_intents:
+  - id: get_api_reference_data_v1_tables
+    intent: List reference data tables
+    question: Which reference data tables are available for standard values?
+  phrasing_ops: 1
   slug: ataccama-reference-data-api
 - baseURL: https://<keycloak
   baseurl_source: declared
   description: The Rest API from Ataccama — 1 operation(s) for rest.
   name: Ataccama Rest API
+  phrasing_intents:
+  - id: post_api_rest_master_viewname_typename
+    intent: Create a record and trigger approval
+    question: How do I create a record through the REST API and kick off an approval workflow?
+  phrasing_ops: 1
   slug: ataccama-rest-api
 artifact_total: 19
 common:
@@ -338,13 +407,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 48.69
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 68.1
     contract_governance: 35.6
@@ -352,7 +421,7 @@ score:
     developer_ergonomics: 46.5
     discoverability: 91.1
     operational_transparency: 23.8
-  previous_composite: 48.5
+  previous_composite: 48.7
   provenance:
     conformance: first-party
     contracts:
@@ -371,8 +440,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -1,0 +1,257 @@
+---
+access_model:
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - authentication
+  - scopes
+  - security
+  trial: false
+  try_now: true
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    cli: na
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 27.0
+  scored_at: '2026-12-26'
+api_count: 1
+apis:
+- description: Remote Model Context Protocol server that lets AI assistants such as Claude, ChatGPT, Cursor, VS Code, Codex and Windsurf list VideoToAnime video and image models with their credit prices, start text-
+  name: VideoToAnime MCP Server
+  slug: videotoanime-mcp-server
+artifact_total: 7
+common:
+- group: commercial
+  href: https://artifacts.apis.io/videotoanime-ai/plans/videotoanime-ai-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/videotoanime-ai-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/videotoanime-ai/conventions/videotoanime-ai-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/videotoanime-ai-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/videotoanime-ai/authentication/videotoanime-ai-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/videotoanime-ai-authentication.yml
+- group: auth
+  href: https://artifacts.apis.io/videotoanime-ai/scopes/videotoanime-ai-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/videotoanime-ai-scopes.yml
+- group: design
+  href: https://artifacts.apis.io/videotoanime-ai/conformance/videotoanime-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/videotoanime-ai-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/videotoanime-ai/llms/videotoanime-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/videotoanime-ai-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/videotoanime-ai/well-known/videotoanime-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/videotoanime-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/videotoanime-ai/hosts/videotoanime-ai-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/videotoanime-ai-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/videotoanime-ai/vendors/videotoanime-ai-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/videotoanime-ai-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/videotoanime-ai/security/videotoanime-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/videotoanime-ai-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://videotoanime.ai
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://videotoanime.ai/mcp-server
+- group: company
+  title: ''
+  type: Blog
+  url: https://videotoanime.ai/blog
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://videotoanime.ai/pricing
+- group: operate
+  title: ''
+  type: Support
+  url: https://videotoanime.ai/help
+- group: start
+  title: ''
+  type: SignUp
+  url: https://videotoanime.ai/video?mode=v2v
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://videotoanime.ai/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://videotoanime.ai/privacy
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://videotoanime.ai/privacy
+- group: other
+  title: ''
+  type: NoticeAndAction
+  url: https://videotoanime.ai/acceptable-use
+coverage:
+  detail: the company serves an API surface but requires credentials before any description of it can be read
+  evidence:
+  - status: 401
+    url: https://videotoanime.ai/mcp
+  - status: 200
+    url: https://videotoanime.ai
+  reason: partner-login
+  state: gated
+created: '2026-12-24'
+description: 'VideoToAnime (videotoanime.ai) is a browser-based video to anime converter from a small independent studio: upload a short MP4 or MOV clip, pick an anime look (cel-shaded, watercolor, chibi, 90s, manga, shonen, webtoon and more) and every frame is redrawn while the original motion is kept, alongside text-to-video, image-to-video and anime stills from third-party models, billed by credits per second. For developers and AI agents it runs a remote MCP server at https://videotoanime.ai/mcp (Streamable HTTP, OAuth 2.1 with dynamic client registration, or an API key on Ultimate and Business plans) whose tools list models, start video and image renders, check tasks and read the credit balance.'
+image: https://videotoanime.ai/logo.png
+layout: provider
+mcp_servers:
+- description: Remote MCP server at videotoanime.ai over streamable HTTP requiring OAuth; 6 tools listed.
+  name: VideoToAnime MCP server
+  slug: ai-videotoanime-mcp
+modified: '2026-12-24'
+name: VideoToAnime
+nav: Providers
+network: true
+overview: 'VideoToAnime is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Video Generation, Anime, Generative AI, and Image Generation.
+
+
+  VideoToAnime''s developer surface includes authentication, documentation, engineering blog, pricing, support, signup flow, and 14 more developer resources.'
+plans:
+- name: VideoToAnime Plans Pricing
+  plan_count: 9
+  slug: videotoanime-ai-plans-pricing
+random_paper: 11
+rate_limits:
+- limit_count: 0
+  name: VideoToAnime Rate Limits
+  slug: videotoanime-ai-rate-limits
+scopes:
+- name: VideoToAnime Scopes
+  scope_count: 4
+  slug: videotoanime-ai-scopes
+  summary_line: 4 scopes
+score:
+  band: thin
+  composite: 30.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.42
+      facet: regulatory
+      mean: 17.9
+      score: 34.0
+      weight: 0.15
+    base: 27.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.02
+  coverage:
+    artifact_dirs: 14
+    catalog_earned: 49.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 66.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 61.7
+    contract_governance: 18.2
+    contract_quality: 0.0
+    developer_ergonomics: 27.9
+    discoverability: 75.0
+    operational_transparency: 0.0
+  provenance:
+    conformance: first-party
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: residual_tags
+    regime: AI & Biometrics
+    regime_id: ai_biometrics
+    score: 34.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: authentication
+  name: VideoToAnime Authentication
+  slug: videotoanime-ai-authentication
+  summary_line: 2 schemes
+- kind: domain-security
+  name: VideoToAnime Domain Security
+  slug: videotoanime-ai-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: videotoanime-ai
+tags:
+- Company
+- Video Generation
+- Anime
+- Generative AI
+- Image Generation
+- AI Video
+- MCP
+- Creative Tools
+website: https://videotoanime.ai
+---

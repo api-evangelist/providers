@@ -1,11 +1,12 @@
 ---
 access_model:
   confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
+  label: Paid · Requires approval
+  onboarding: approval
+  pricing: paid
   public: false
   source:
+  - plans
   - security
   trial: false
   try_now: false
@@ -37,19 +38,30 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-12-20'
+  score: 2.5
+  scored_at: '2026-12-26'
 api_count: 0
-artifact_total: 1
+artifact_total: 3
 common:
+- group: commercial
+  href: https://artifacts.apis.io/point-up/plans/point-up-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/point-up-plans-pricing.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://assets.atlascard.com/media/atlas_media_kit.zip
 - group: other
   href: https://artifacts.apis.io/point-up/hosts/point-up-hosts.yml
   title: ''
@@ -68,43 +80,77 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.nasdaqprivatemarket.com/
+  url: https://point.app
+- group: start
+  title: ''
+  type: Login
+  url: https://app.atlascard.com
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://atlascard.com/legal/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://atlascard.com/legal/privacy
+coverage:
+  checked: '2026-12-24'
+  detail: Atlas (formerly Point; point.app redirects to atlascard.com) runs an invite-only consumer card and booking app whose site links only Sign In, a media kit, terms and privacy, with no developer docs, API reference or machine-readable contract on any of its hosts.
+  evidence:
+  - status: 200
+    url: https://atlascard.com/
+  - status: 404
+    url: https://atlascard.com/sitemap.xml
+  - status: 403
+    url: https://point.app/mcp
+  reason: no-developer-program
+  state: none
 created: '2026-12-19'
-description: 'Point Up is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: 'Point (Point Card) is a US consumer fintech that began as a premium debit card and rewards app and now operates as Atlas: point.app permanently redirects (301) to atlascard.com, whose Terms of Use name both https://atlascard.com/ and https://www.point.app/ as Atlas websites. Atlas offers an invite-only, membership-based card issued by Lead Bank, with an app for booking hard-to-get restaurant tables, luxury hotel stays and events, paying with points or preferred rates. Atlas is a software program manager, not a bank. No public developer API, documentation or developer portal was found on its sites.'
+image: https://atlascard.com/favicon.svg
 layout: provider
-modified: '2026-12-19'
+modified: '2026-12-24'
 name: Point Up
 nav: Providers
 network: true
-overview: Point Up is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: Point Up is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Payment Cards, Rewards, and Travel.
+plans:
+- name: Point Up Plans Pricing
+  plan_count: 1
+  slug: point-up-plans-pricing
 random_paper: 28
+rate_limits:
+- limit_count: 0
+  name: Point Up Rate Limits
+  slug: point-up-rate-limits
 score:
-  band: minimal
-  composite: 1.1
+  band: emerging
+  composite: 12.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.6
+      contribution: -1.89
       facet: regulatory
-      mean: 15.1
-      score: 4.4
+      mean: 20.4
+      score: 7.8
       weight: 0.15
-    base: 2.68
+    base: 13.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 1.08
+    uncapped: 12.05
   coverage:
-    artifact_dirs: 5
-    catalog_earned: 15.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    artifact_dirs: 10
+    catalog_earned: 35.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 11.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
+    discoverability: 50.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -112,17 +158,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  provenance: null
+  previous_composite: 1.1
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 4.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    matched_via: tags
+    regime: Banking & Open Finance
+    regime_id: banking_open_finance
+    score: 7.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -131,9 +178,14 @@ security:
 - kind: domain-security
   name: Point Up Domain Security
   slug: point-up-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS
 slug: point-up
 tags:
 - Company
-website: https://www.nasdaqprivatemarket.com/
+- Fintech
+- Payment Cards
+- Rewards
+- Travel
+- Consumer Banking
+website: https://point.app
 ---

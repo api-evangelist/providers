@@ -27,42 +27,44 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: documented
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
     mcp_registry_listing: na
-    mcp_server: verified
+    mcp_server: documented
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: mostly
+    operation_distinctiveness: distinct
     oss_agent_tooling: na
     oss_license_coverage: na
-    pagination_ratio: partial
+    pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: true
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 52.1
-  scored_at: '2026-12-20'
+  score: 52.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
   name: Blotato Agentic Access
-  operation_count: 50
+  operation_count: 55
   slug: blotato-agentic-access
-  summary_line: 50 operations · 18 acting
-api_count: 2
+  summary_line: 55 operations · 18 acting
+api_count: 1
 apis:
-- baseURL: https://backend.blotato.com/v2
+- baseURL: https://backend.blotato.com
   baseurl_source: declared
-  description: User and connected social account lookup.
+  description: Look up the authenticated user, plan usage and connected social accounts, and list the pages, boards, channels and locations each account can post to.
   name: Blotato Accounts API
   slug: blotato-accounts-api
 - baseURL: https://backend.blotato.com
@@ -92,7 +94,7 @@ apis:
   slug: blotato-messaging-api
 - baseURL: https://backend.blotato.com
   baseurl_source: declared
-  description: Endpoints related to publishing content, such as posts and drafts.
+  description: Upload media, publish and schedule posts, manage scheduled posts and recurring weekly schedule slots, find the next open slot, and extract source content.
   name: Blotato Publishing API
   slug: blotato-publishing-api
 - baseURL: https://backend.blotato.com
@@ -100,22 +102,7 @@ apis:
   description: Endpoints related to video creation and management.
   name: Blotato Video API
   slug: blotato-video-api
-- baseURL: https://backend.blotato.com/v2
-  baseurl_source: declared
-  description: Upload media for use in posts.
-  name: Blotato Media API
-  slug: blotato-media-api
-- baseURL: https://backend.blotato.com/v2
-  baseurl_source: declared
-  description: Publish, schedule, and track posts.
-  name: Blotato Posts API
-  slug: blotato-posts-api
-- baseURL: https://backend.blotato.com/v2
-  baseurl_source: declared
-  description: AI video and visual generation from templates.
-  name: Blotato Visuals API
-  slug: blotato-visuals-api
-artifact_total: 25
+artifact_total: 27
 collections:
 - collection_type: open
   name: Blotato Accounts API
@@ -133,6 +120,100 @@ collections:
   name: Blotato API
   slug: open-blotato
 common:
+- group: design
+  href: https://artifacts.apis.io/blotato/rules/blotato-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/blotato-rules.yml
+- group: design
+  href: https://artifacts.apis.io/blotato/vocabulary/blotato-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/blotato-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/blotato/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/blotato/conventions/blotato-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/blotato-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/blotato/lifecycle/blotato-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/blotato-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/blotato/errors/blotato-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/blotato-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/blotato/errors/blotato-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/blotato-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/blotato/conformance/blotato-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/blotato-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/blotato/overlays/blotato-accounts-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/blotato-accounts-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/blotato/llms/blotato-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/blotato-llms.txt
+- group: build
+  href: https://artifacts.apis.io/blotato/mcp/blotato-tool-crosswalk.yml
+  title: ''
+  type: X-ToolCrosswalk
+  url: mcp/blotato-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/blotato/mcp/blotato-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/blotato-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/blotato/well-known/blotato-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/blotato-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/blotato/hosts/blotato-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/blotato-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/blotato/integrations/blotato-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/blotato-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/blotato/vendors/blotato-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/blotato-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/blotato/packages/blotato-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/blotato-packages.yml
+- group: build
+  href: https://artifacts.apis.io/blotato/packages/blotato-packages.yml
+  title: ''
+  type: Packages
+  url: packages/blotato-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.blotato.com/press
 - group: commercial
   title: ''
   type: Pricing
@@ -140,7 +221,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/blotato/capabilities/blotato-capability-edges.yml
   title: Blotato Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/blotato-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/blotato/agentic-access/blotato-agentic-access.yml
@@ -172,7 +253,7 @@ common:
 - group: docs
   title: ''
   type: Documentation
-  url: https://help.blotato.com/api/start
+  url: https://help.blotato.com/
 - group: commercial
   href: https://artifacts.apis.io/blotato/plans/blotato-plans-pricing.yml
   title: ''
@@ -204,8 +285,44 @@ common:
   title: Agent Skills Index
   type: AgentSkills
   url: https://blotato.com/.well-known/agent-skills/index.json
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://help.blotato.com/rest-api-reference/api-reference
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.blotato.com/start-with-an-ai-agent/start
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.blotato.com/support/get-support
+- group: start
+  title: ''
+  type: SignUp
+  url: https://my.blotato.com/signup
+- group: start
+  title: ''
+  type: Login
+  url: https://my.blotato.com/login
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.blotato.com/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.blotato.com/privacy-policy
+- group: build
+  title: ''
+  type: Postman
+  url: https://www.postman.com/integrationsblotato-7605102/blotato
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://www.blotato.com/privacy-policy
 created: '2026-06-25'
-description: Blotato is an AI content-creation and social-media publishing platform. Its REST API lets automation and AI-agent builders upload media, publish posts to many platforms (TikTok, Instagram, YouTube, X/Twitter, LinkedIn, Facebook, Threads, Bluesky, Pinterest), generate AI videos and visuals from templates, and track publishing status, with an authenticated MCP server for AI agents.
+description: Blotato is an AI content-creation and social-media publishing platform. Its REST API lets automation and AI-agent builders upload media, publish and schedule posts, manage weekly posting slots, generate videos and visuals from templates, and read analytics across X, LinkedIn, Facebook, Instagram, Pinterest, TikTok, Threads, Bluesky, YouTube, Slack, Discord, Google Business Profile and Telegram. It also handles comments, direct messages and DM automations on Instagram and Facebook. A hosted, authenticated MCP server serves AI agents. API and MCP access comes with the paid Solo, Team and Agency plans, not the free trial.
 finops:
 - has_sources: true
   method: generated
@@ -217,20 +334,20 @@ finops:
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/blotato.png
 layout: provider
 mcp_servers:
-- description: Remote MCP server at mcp.blotato.com over HTTP.
+- description: Remote MCP server at mcp.blotato.com over HTTP requiring OAuth; 35 tools listed.
   name: Blotato MCP Server
   slug: blotato
-modified: '2026-06-25'
+modified: '2026-12-24'
 name: Blotato
 nav: Providers
 network: true
-overview: 'Blotato publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Accounts API, Analytics API, Automations API, and 8 more. Tagged areas include Social Media, Publishing, AI Content, Automation, and Content Creation.
+overview: 'Blotato publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Accounts API, Analytics API, Automations API, and 5 more. Tagged areas include Social Media, Publishing, AI Content, Automation, and Content Creation.
 
 
   The Blotato catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Blotato''s developer surface includes pricing, authentication, documentation, engineering blog, and 12 more developer resources.'
+  Blotato''s developer surface includes pricing, authentication, documentation, engineering blog, API reference, getting-started guide, support, and 37 more developer resources.'
 plans:
 - name: Blotato Plans Pricing
   plan_count: 3
@@ -240,32 +357,32 @@ plans:
   slug: blotato-price-estimates
 random_paper: 37
 rate_limits:
-- limit_count: 6
+- limit_count: 26
   name: Blotato Rate Limits
   slug: blotato-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 107
+  effective_rule_count: 98
   extends:
   - spectral:oas
   name: Blotato API Rules
-  rule_count: 66
+  rule_count: 57
   severity_counts:
-    error: 57
+    error: 51
     hint: 0
-    info: 4
+    info: 1
     warn: 5
   slug: blotato-rules
 score:
-  band: developing
-  composite: 39.4
+  band: strong
+  composite: 56.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.1
+      contribution: 1.26
       facet: regulatory
       mean: 15.1
-      score: 7.8
+      score: 23.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -273,23 +390,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.21
+    base: 56.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.41
+    uncapped: 56.7
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 65.5
+    artifact_dirs: 31
+    catalog_earned: 66.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 49.5
+    catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 17.3
   facets:
-    access_clarity: 34.0
-    contract_governance: 13.6
-    contract_quality: 54.6
-    developer_ergonomics: 36.5
-    discoverability: 75.0
+    access_clarity: 61.7
+    contract_governance: 22.0
+    contract_quality: 60.6
+    developer_ergonomics: 65.1
+    discoverability: 86.7
     operational_transparency: 33.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -297,24 +414,26 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 39.0
+  previous_composite: 39.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 11
+      marker_coverage: 100.0
+      total: 8
     mcp: first-party
+    skills: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 23.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -328,6 +447,23 @@ security:
   name: Blotato Domain Security
   slug: blotato-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 5
+skills:
+- name: blotato-change-or-cancel-a-scheduled-post
+  slug: blotato-change-or-cancel-a-scheduled-post
+  url: https://artifacts.apis.io/blotato/skills/blotato-change-or-cancel-a-scheduled-post.md
+- name: blotato-create-a-visual-from-a-template
+  slug: blotato-create-a-visual-from-a-template
+  url: https://artifacts.apis.io/blotato/skills/blotato-create-a-visual-from-a-template.md
+- name: blotato-manage-weekly-schedule-slots
+  slug: blotato-manage-weekly-schedule-slots
+  url: https://artifacts.apis.io/blotato/skills/blotato-manage-weekly-schedule-slots.md
+- name: blotato-publish-a-post
+  slug: blotato-publish-a-post
+  url: https://artifacts.apis.io/blotato/skills/blotato-publish-a-post.md
+- name: blotato-social-media-agent-guide
+  slug: blotato-social-media-agent-guide
+  url: https://artifacts.apis.io/blotato/skills/blotato-social-media-agent-guide.md
 slug: blotato
 tags:
 - Social Media

@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -61,11 +63,27 @@ apis:
   baseurl_source: declared
   description: The Audience API from Apsis19b1 — 3 operation(s) for audience.
   name: Apsis19b1 Audience API
+  phrasing_intents:
+  - id: get_audience_keyspaces
+    intent: List audience keyspaces
+    question: Which audience keyspaces exist for my profiles?
+  - id: delete_audience_keyspaces_keyspaceDiscriminator_profiles_profileKey
+    intent: Permanently delete a profile
+    question: How do I permanently delete a profile and all its consents and events?
+  - id: put_audience_keyspaces_keyspaceDiscriminator_profiles_profileKey_locks
+    intent: Lock and delete a profile
+    question: Can I lock a profile so its data is permanently deleted?
+  phrasing_ops: 3
   slug: apsis19b1-audience-api
 - baseURL: https://api.apsis.one
   baseurl_source: declared
   description: The Oauth API from Apsis19b1 — 1 operation(s) for oauth.
   name: Apsis19b1 OAuth API
+  phrasing_intents:
+  - id: get_oauth_token
+    intent: Get an OAuth access token
+    question: How do I exchange an authorization code for an access token?
+  phrasing_ops: 1
   slug: apsis19b1-oauth-api
 artifact_total: 11
 common:
@@ -321,7 +339,7 @@ score:
     catalog_gap: 46.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 89.4
     contract_governance: 35.6
@@ -329,7 +347,7 @@ score:
     developer_ergonomics: 44.2
     discoverability: 85.7
     operational_transparency: 23.8
-  previous_composite: 49.0
+  previous_composite: 49.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -349,8 +367,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

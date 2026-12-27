@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 302
   human_in_the_loop: 10
@@ -2858,10 +2860,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.07
+      contribution: 4.02
       facet: regulatory
       mean: 20.4
-      score: 47.5
+      score: 47.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -2871,7 +2873,7 @@ score:
       weight: 0.1
     base: 70.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.2
+    uncapped: 74.16
   coverage:
     artifact_dirs: 45
     catalog_earned: 83.8
@@ -2879,7 +2881,7 @@ score:
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
     access_clarity: 70.2
     contract_governance: 35.6
@@ -2901,7 +2903,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 74.8
+  previous_composite: 74.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2917,9 +2919,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 47.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 47.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2942,18 +2944,25 @@ skill_count: 7
 skills:
 - name: check-broadband-service-and-disturbances-at-a-dutch-address
   slug: kpn-address-service-check
+  url: https://artifacts.apis.io/kpn/skills/kpn-address-service-check.md
 - name: configure-webhook-delivery-url-and-payload-privacy-per-applicati
   slug: kpn-configure-webhook-privacy
+  url: https://artifacts.apis.io/kpn/skills/kpn-configure-webhook-privacy.md
 - name: onboard-and-monitor-a-lorawan-device-on-the-kpn-lora-network
   slug: kpn-lora-device-onboarding
+  url: https://artifacts.apis.io/kpn/skills/kpn-lora-device-onboarding.md
 - name: rotate-a-kpn-webhook-signing-key-without-missing-a-delivery
   slug: kpn-rotate-webhook-signing-key
+  url: https://artifacts.apis.io/kpn/skills/kpn-rotate-webhook-signing-key.md
 - name: send-an-sms-over-the-kpn-network-and-handle-the-delivery-report
   slug: kpn-send-sms
+  url: https://artifacts.apis.io/kpn/skills/kpn-send-sms.md
 - name: raise-and-track-a-kpn-service-ticket-from-your-own-itsm
   slug: kpn-servicenow-ticket
+  url: https://artifacts.apis.io/kpn/skills/kpn-servicenow-ticket.md
 - name: check-for-a-recent-sim-swap-before-a-high-risk-action-camara
   slug: kpn-sim-swap-check
+  url: https://artifacts.apis.io/kpn/skills/kpn-sim-swap-check.md
 slug: kpn
 tags:
 - Telecommunications

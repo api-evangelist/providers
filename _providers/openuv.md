@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -18,7 +19,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -42,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-12-20'
+  score: 36.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -66,18 +69,39 @@ apis:
   conformant_ops: 1
   description: API status and per-key usage statistics
   name: OpenUV Account API
+  phrasing_intents:
+  - id: getApiStatus
+    intent: Check whether the OpenUV API is up
+    question: Is the OpenUV API currently available?
+  - id: getApiStatistics
+    intent: Get my API usage and cost
+    question: How many requests have I made on the UV index API today?
+  phrasing_ops: 2
   slug: openuv-account-api
 - baseURL: https://api.openuv.io/api/v1
   baseurl_source: declared
   description: Sun protection window recommendations
   name: OpenUV Protection API
+  phrasing_intents:
+  - id: getProtectionWindow
+    intent: Get the sun protection window for a location
+    question: When is the recommended sun protection window today for a city?
+  phrasing_ops: 1
   slug: openuv-protection-api
 - baseURL: https://api.openuv.io/api/v1
   baseurl_source: declared
   description: Current and forecasted UV index data
   name: OpenUV UV Index API
+  phrasing_intents:
+  - id: getCurrentUVIndex
+    intent: Get the current UV index and safe exposure times
+    question: What is the UV index right now at a given latitude and longitude?
+  - id: getUVForecast
+    intent: Get a UV index forecast for a location
+    question: How is the UV index forecast to change over the next few hours at a location?
+  phrasing_ops: 2
   slug: openuv-uv-index-api
-artifact_total: 57
+artifact_total: 59
 collections:
 - collection_type: postman
   name: OpenUV Account API
@@ -101,6 +125,66 @@ collections:
   name: OpenUV API
   slug: open-openuv
 common:
+- group: design
+  href: https://artifacts.apis.io/openuv/rules/openuv-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/openuv-rules.yml
+- group: design
+  href: https://artifacts.apis.io/openuv/rules/openuv-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/openuv-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/openuv/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/openuv/data-model/openuv-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/openuv-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/openuv/conventions/openuv-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/openuv-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/openuv/lifecycle/openuv-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/openuv-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/openuv/errors/openuv-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/openuv-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/openuv/conformance/openuv-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/openuv-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/openuv/overlays/openuv-account-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/openuv-account-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/openuv/hosts/openuv-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/openuv-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/openuv/integrations/openuv-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/openuv-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/openuv/packages/openuv-packages.yml
+  title: ''
+  type: Packages
+  url: packages/openuv-packages.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -130,20 +214,20 @@ common:
   url: https://www.openuv.io
 - group: start
   title: ''
-  type: Console
-  url: https://www.openuv.io/console
-- group: start
-  title: ''
-  type: Signup
-  url: https://www.openuv.io/auth/signup
-- group: start
-  title: ''
-  type: Login
-  url: https://www.openuv.io/auth/signin
+  type: SignUp
+  url: https://www.openuv.io
 - group: commercial
   title: ''
   type: Pricing
-  url: https://www.openuv.io/console
+  url: https://www.openuv.io
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.openuv.io/kb/tos
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.openuv.io/kb/privacy
 - group: commercial
   href: https://artifacts.apis.io/openuv/plans/openuv-plans-pricing.yml
   title: ''
@@ -157,15 +241,11 @@ common:
 - group: operate
   title: ''
   type: Support
-  url: mailto:support@openuv.io
+  url: mailto:support@fullstack.cafe
 - group: operate
   title: ''
   type: Contact
-  url: mailto:support@openuv.io
-- group: company
-  title: ''
-  type: Blog
-  url: https://www.openuv.io/blog
+  url: mailto:support@fullstack.cafe
 - group: build
   title: ''
   type: SDKs
@@ -190,10 +270,6 @@ common:
   title: ''
   type: Integrations
   url: https://homey.app/en-us/app/io.openuv/OpenUV/
-- group: build
-  title: ''
-  type: GitHubOrganization
-  url: https://github.com/OpenUV
 - group: other
   title: ''
   type: PublicAPIsListing
@@ -219,7 +295,7 @@ common:
   type: FinOps
   url: finops/openuv-finops.yml
 created: '2026-05-28'
-description: OpenUV provides a global real-time UV index API. The service combines meteorological inputs (ozone, cloud cover, area reflection) with NASA satellite sources to return current UV index, daily maximum UV, ozone level, safe sun-exposure times per Fitzpatrick skin type, and a recommended sun protection window for any geographic coordinate.
+description: OpenUV (OpenUV.io, operated by FullStack Cafe Ltd.) is a minimalistic global real-time UV Index REST JSON API for developers, innovators and smart home enthusiasts. Keyed GET requests return the current UV index, daily maximum UV, ozone level and hourly UV index forecasts for any latitude and longitude, based on publications of the Royal Netherlands Meteorological Institute (KNMI) and New Zealand's NIWA, with cloud and area-reflection corrections and sun protection recommendations by skin type. A free Personal plan and a paid Start-Up plan are offered.
 examples:
 - key_count: 1
   name: OpenUV Api Statistics Example
@@ -309,7 +385,7 @@ jsonld:
   property_count: 39
   slug: openuv-context
 layout: provider
-modified: '2026-05-29'
+modified: '2026-12-24'
 name: OpenUV
 nav: Providers
 network: true
@@ -319,14 +395,14 @@ overview: 'OpenUV publishes 1 API contract, indexed on the [APIs.io](https://api
   The OpenUV catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  OpenUV''s developer surface includes authentication, developer portal, developer console, signup flow, pricing, support, engineering blog, and 20 more developer resources.'
+  OpenUV''s developer surface includes authentication, developer portal, signup flow, pricing, support, tooling, and 31 more developer resources.'
 plans:
 - name: OpenUV Plans Pricing
-  plan_count: 5
+  plan_count: 2
   slug: openuv-plans-pricing
 random_paper: 29
 rate_limits:
-- limit_count: 5
+- limit_count: 2
   name: OpenUV Rate Limits
   slug: openuv-rate-limits
 rules:
@@ -355,49 +431,52 @@ rules:
   slug: openuv-rules
 score:
   band: thin
-  composite: 38.4
+  composite: 35.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.57
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 11.3
+      score: 18.7
       weight: 0.15
-    base: 38.93
+    base: 35.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.36
+    uncapped: 35.81
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 72.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 43.0
+    artifact_dirs: 34
+    catalog_earned: 82.0
+    catalog_earned_first_party: 16.0
+    catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -2.6
   facets:
-    access_clarity: 17.0
-    contract_governance: 27.3
-    contract_quality: 78.7
-    developer_ergonomics: 22.1
+    access_clarity: 44.7
+    contract_governance: 31.8
+    contract_quality: 34.7
+    developer_ergonomics: 23.8
     discoverability: 66.1
-    operational_transparency: 11.9
-  previous_composite: 38.3
+    operational_transparency: 19.0
+  previous_composite: 38.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
+      derived: 3
+      marker_coverage: 100.0
       total: 3
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 18.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -413,6 +492,14 @@ security:
   name: OpenUV Domain Security
   slug: openuv-domain-security
   summary_line: TLSv1.3
+skill_count: 2
+skills:
+- name: check-uv-exposure
+  slug: openuv-check-uv-exposure
+  url: https://artifacts.apis.io/openuv/skills/openuv-check-uv-exposure.md
+- name: monitor-api-usage
+  slug: openuv-monitor-api-usage
+  url: https://artifacts.apis.io/openuv/skills/openuv-monitor-api-usage.md
 slug: openuv
 solutions:
 - description: Drop-in UV layer for mobile and web weather products.

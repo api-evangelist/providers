@@ -29,7 +29,7 @@ agent_readiness:
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
-    dry_run_mode: false
+    dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
@@ -45,16 +45,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 60.0
-  scored_at: '2026-12-20'
+  score: 62.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -62,7 +64,7 @@ agentic_access:
   operation_count: 26
   slug: smsvertpro-com-agentic-access
   summary_line: 26 operations · 17 acting
-api_count: 2
+api_count: 1
 apis:
 - description: Hosted remote MCP server (streamable HTTP) letting AI assistants send SMS, check credits, read reports and replies, and run OTP flows; Bearer token or OAuth with dynamic client registration.
   name: SMS Vert Pro MCP Server
@@ -127,7 +129,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/smsvertpro-com/capabilities/smsvertpro-com-capability-edges.yml
   title: SMS Vert Pro Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/smsvertpro-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/smsvertpro-com/skills/_index.yml
@@ -197,12 +199,12 @@ common:
 - group: build
   href: https://artifacts.apis.io/smsvertpro-com/mcp/smsvertpro-com-tool-crosswalk.yml
   title: ''
-  type: ToolCrosswalk
+  type: X-ToolCrosswalk
   url: mcp/smsvertpro-com-tool-crosswalk.yml
 - group: build
   href: https://artifacts.apis.io/smsvertpro-com/integrations/smsvertpro-com-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/smsvertpro-com-integration-edges.yml
 - group: build
   href: https://artifacts.apis.io/smsvertpro-com/packages/smsvertpro-com-packages.yml
@@ -241,7 +243,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/smsvertpro-com/hosts/smsvertpro-com-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/smsvertpro-com-hosts.yml
 - group: auth
   href: https://artifacts.apis.io/smsvertpro-com/security/smsvertpro-com-domain-security.yml
@@ -318,7 +320,7 @@ modified: '2026-12-03'
 name: SMS Vert Pro
 nav: Providers
 network: true
-overview: 'SMS Vert Pro publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Authentification API, Compte API, Contacts API, and 5 more. Tagged areas include SMS, Marketing, Messaging, France, and MCP.
+overview: 'SMS Vert Pro publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Authentification API, Compte API, Contacts API, and 5 more. Tagged areas include SMS, Marketing, Messaging, France, and MCP.
 
 
   The SMS Vert Pro catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -349,7 +351,7 @@ rules:
   slug: smsvertpro-com-rules
 score:
   band: strong
-  composite: 57.0
+  composite: 55.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -364,9 +366,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.75
+    base: 55.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.96
+    uncapped: 55.33
   coverage:
     artifact_dirs: 29
     catalog_earned: 80.8
@@ -374,11 +376,11 @@ score:
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.0
+  delta: -1.7
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 80.6
+    contract_quality: 74.1
     developer_ergonomics: 52.9
     discoverability: 88.3
     operational_transparency: 33.3
@@ -390,14 +392,14 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 52.0
+  previous_composite: 57.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 7
     mcp: first-party
     skills: derived
@@ -407,9 +409,9 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 26.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -430,8 +432,10 @@ skill_count: 2
 skills:
 - name: otp-verification
   slug: smsvertpro-com-otp
+  url: https://artifacts.apis.io/smsvertpro-com/skills/smsvertpro-com-otp.md
 - name: send-sms
   slug: smsvertpro-com-send-sms
+  url: https://artifacts.apis.io/smsvertpro-com/skills/smsvertpro-com-send-sms.md
 slug: smsvertpro-com
 tags:
 - SMS

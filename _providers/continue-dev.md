@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -77,6 +79,32 @@ apis:
   baseurl_source: declared
   description: The Ide API from Continue — 8 operation(s) for ide.
   name: Continue Ide API
+  phrasing_intents:
+  - id: listAssistants
+    intent: List IDE assistants with full configs
+    question: Which AI assistants are available to me in the IDE?
+  - id: getAssistant
+    intent: Get one IDE assistant by slug
+    question: How do I fetch a single assistant's configuration by its owner and package slug?
+  - id: getFreeTrialStatus
+    intent: Check my IDE free trial status
+    question: Am I still on the free trial for chat and autocomplete?
+  - id: getModelsAddOnCheckoutUrl
+    intent: Get a checkout link for the models add-on
+    question: How do I buy the models add-on for my IDE?
+  - id: getPolicy
+    intent: Get the organization's IDE policy
+    question: What policy is configured for my organization?
+  - id: syncSecrets
+    intent: Resolve and sync IDE secrets
+    question: How do I resolve my IDE secrets by name?
+  - id: listAssistantFullSlugs
+    intent: List full assistant slugs (disabled)
+    question: Is the full assistant slug list still available?
+  - id: listOrganizations
+    intent: List organizations I belong to
+    question: Which organizations is my IDE account a member of?
+  phrasing_ops: 8
   slug: continue-dev-ide-api
 artifact_total: 68
 collections:
@@ -424,7 +452,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 53.2
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 64.0
     catalog_earned_first_party: 0.0
     catalog_gap: 51.0
@@ -455,8 +483,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -475,6 +503,7 @@ skill_count: 1
 skills:
 - name: continue-dev-list-assistants
   slug: continue-dev-list-assistants
+  url: https://artifacts.apis.io/continue-dev/skills/continue-dev-list-assistants.md
 slug: continue-dev
 solutions:
 - description: Codify coding standards as markdown checks; AI agents enforce them in CI on every pull request.

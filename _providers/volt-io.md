@@ -39,16 +39,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.3
-  scored_at: '2026-12-20'
+  score: 44.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -177,12 +179,47 @@ apis:
     question: Which accounts are trusted in Volt?
   phrasing_ops: 1
   slug: volt-io-trusted-accounts-api
-artifact_total: 23
+artifact_total: 46
 asyncapis:
 - description: ''
   name: Volt Io Webhooks
   slug: volt-io-webhooks
 common:
+- group: commercial
+  href: https://artifacts.apis.io/volt-io/finops/volt-io-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/volt-io-finops.yml
+- group: design
+  href: https://artifacts.apis.io/volt-io/rules/volt-io-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/volt-io-rules.yml
+- group: design
+  href: https://artifacts.apis.io/volt-io/json-ld/volt-io-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/volt-io-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/volt-io/vocabulary/volt-io-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/volt-io-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/volt-io/hosts/volt-io-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/volt-io-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/volt-io/integrations/volt-io-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/volt-io-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/volt-io/vendors/volt-io-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/volt-io-vendors.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -195,7 +232,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/volt-io/capabilities/volt-io-capability-edges.yml
   title: Volt Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/volt-io-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/volt-io/overlays/volt-io-accounts-overlay.yaml
@@ -395,6 +432,75 @@ finops:
   slug: volt-io-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: AccountBeneficiaryMinimalDetails
+  property_count: 2
+  slug: volt-io-account-beneficiary-minimal-details
+- name: AccountCloseRequest
+  property_count: 1
+  slug: volt-io-account-close-request
+- name: AccountDetails
+  property_count: 12
+  slug: volt-io-account-details
+- name: AccountHolderVerificationDetails
+  property_count: 8
+  slug: volt-io-account-holder-verification-details
+- name: AccountMinimalDetails
+  property_count: 11
+  slug: volt-io-account-minimal-details
+- name: AliasCloseRequest
+  property_count: 1
+  slug: volt-io-alias-close-request
+- name: AliasDetails
+  property_count: 9
+  slug: volt-io-alias-details
+- name: AliasMinimalDetails
+  property_count: 8
+  slug: volt-io-alias-minimal-details
+- name: AliasOrderDetails
+  property_count: 8
+  slug: volt-io-alias-order-details
+- name: AliasesOrderRequest
+  property_count: 3
+  slug: volt-io-aliases-order-request
+- name: ChangeAliasStateRequest
+  property_count: 1
+  slug: volt-io-change-alias-state-request
+- name: InternalTransactionRequest
+  property_count: 7
+  slug: volt-io-internal-transaction-request
+- name: NamedAccountOrderDetails
+  property_count: 7
+  slug: volt-io-named-account-order-details
+- name: NamedAccountOrderRequest
+  property_count: 3
+  slug: volt-io-named-account-order-request
+- name: PayoutTransactionRequest
+  property_count: 7
+  slug: volt-io-payout-transaction-request
+- name: RefundTransactionRequest
+  property_count: 7
+  slug: volt-io-refund-transaction-request
+- name: SettlementTransactionRequest
+  property_count: 7
+  slug: volt-io-settlement-transaction-request
+- name: SimulatedIncomingTransaction
+  property_count: 5
+  slug: volt-io-simulated-incoming-transaction
+- name: TransactionDetails
+  property_count: 21
+  slug: volt-io-transaction-details
+- name: TransactionMinimalDetails
+  property_count: 20
+  slug: volt-io-transaction-minimal-details
+- name: TrustedAccountMinimalDetails
+  property_count: 8
+  slug: volt-io-trusted-account-minimal-details
+jsonld:
+- class_count: 64
+  name: Volt Io Context
+  property_count: 81
+  slug: volt-io-context
 layout: provider
 modified: '2026-07-24'
 name: Volt
@@ -403,10 +509,10 @@ network: true
 overview: 'Volt publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Account Holder Verification API, Accounts API, Aliases API, and 9 more. Tagged areas include Payments, United Kingdom, Open Banking, Account-to-Account, and Real-Time Payments.
 
 
-  The Volt catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Volt catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Volt''s developer surface includes authentication, sandbox, pricing, signup flow, documentation, API reference, getting-started guide, and 37 more developer resources.'
+  Volt''s developer surface includes authentication, sandbox, pricing, signup flow, documentation, API reference, getting-started guide, and 44 more developer resources.'
 plans:
 - name: Volt Plans Pricing
   plan_count: 0
@@ -414,20 +520,20 @@ plans:
 random_paper: 34
 rules:
 - authorship: generated
-  effective_rule_count: 105
+  effective_rule_count: 107
   extends:
   - spectral:oas
   name: Volt API Rules
-  rule_count: 64
+  rule_count: 66
   severity_counts:
-    error: 56
+    error: 58
     hint: 0
     info: 1
     warn: 7
   slug: volt-io-rules
 score:
   band: developing
-  composite: 44.3
+  composite: 49.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -442,22 +548,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.31
+    base: 50.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.27
+    uncapped: 49.02
   coverage:
-    artifact_dirs: 36
-    catalog_earned: 41.5
+    artifact_dirs: 42
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.7
   facets:
     access_clarity: 14.9
-    contract_governance: 18.2
-    contract_quality: 58.3
-    developer_ergonomics: 59.4
+    contract_governance: 22.0
+    contract_quality: 71.8
+    developer_ergonomics: 64.0
     discoverability: 75.0
     operational_transparency: 47.6
   jurisdiction:
@@ -478,15 +584,15 @@ score:
       marker_coverage: 0.0
       total: 8
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 18.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -505,14 +611,20 @@ security:
   name: Volt Vulnerability Disclosure
   slug: volt-io-vulnerability-disclosure
   summary_line: security.txt · contact published
-skill_count: 3
+skill_count: 4
 skills:
-- name: Create a payout from a Volt Account
+- name: create-a-payout-from-a-volt-account
   slug: volt-io-create-payout
-- name: Order and activate Volt Account aliases
+  url: https://artifacts.apis.io/volt-io/skills/volt-io-create-payout.md
+- name: list-accounts
+  slug: volt-io-list-accounts
+  url: https://artifacts.apis.io/volt-io/skills/volt-io-list-accounts.md
+- name: order-and-activate-volt-account-aliases
   slug: volt-io-order-account-aliases
-- name: Verify a beneficiary account before payout
+  url: https://artifacts.apis.io/volt-io/skills/volt-io-order-account-aliases.md
+- name: verify-a-beneficiary-account-before-payout
   slug: volt-io-verify-beneficiary
+  url: https://artifacts.apis.io/volt-io/skills/volt-io-verify-beneficiary.md
 slug: volt-io
 tags:
 - Payments

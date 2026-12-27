@@ -182,6 +182,7 @@ skill_count: 1
 skills:
 - name: employeecostaustralia-com-enquiry-process
   slug: employeecostaustralia-com-enquiry-process
+  url: https://artifacts.apis.io/employeecostaustralia-com/skills/employeecostaustralia-com-enquiry-process.md
 slug: employeecostaustralia-com
 tags:
 - Employee Cost Calculator

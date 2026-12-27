@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -320,8 +322,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -340,10 +342,13 @@ skill_count: 3
 skills:
 - name: Export FieldView data
   slug: the-climate-corporation-export-field-data
+  url: https://artifacts.apis.io/the-climate-corporation/skills/the-climate-corporation-export-field-data.md
 - name: List a grower's fields and boundaries
   slug: the-climate-corporation-list-fields-and-boundaries
+  url: https://artifacts.apis.io/the-climate-corporation/skills/the-climate-corporation-list-fields-and-boundaries.md
 - name: Upload agronomic data to FieldView
   slug: the-climate-corporation-upload-agronomic-data
+  url: https://artifacts.apis.io/the-climate-corporation/skills/the-climate-corporation-upload-agronomic-data.md
 slug: the-climate-corporation
 tags:
 - Company

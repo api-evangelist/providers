@@ -22,7 +22,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: bearer
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
@@ -41,16 +41,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: documented
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.3
-  scored_at: '2026-12-20'
+  score: 47.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 87
   human_in_the_loop: 1
@@ -73,146 +75,462 @@ apis:
   baseurl_source: declared
   description: The A2a API from Macaroon Network — 2 operation(s) for a2a.
   name: Macaroon Network A2a API
+  phrasing_intents:
+  - id: a2a_jsonrpc_a2a_post
+    intent: Send an A2A JSON-RPC request
+    question: How do I call the A2A JSON-RPC 2.0 endpoint?
+  - id: a2a_health_a2a_health_get
+    intent: Check A2A liveness
+    question: Is the A2A service up?
+  phrasing_ops: 2
   slug: macaroonnetwork-com-a2a-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The AI FOR SCIENCE API from Macaroon Network — 3 operation(s) for ai for science.
   name: Macaroon Network AI FOR SCIENCE API
+  phrasing_intents:
+  - id: execute_polymathica_validated_solver_index_v1
+    intent: Search the validated Polymathica solver index
+    question: Which validated PDE solvers can I search in Polymathica?
+  - id: execute_vortx_dream_v1
+    intent: Explore heated-channel designs with VortX Dream
+    question: Can I explore heated-channel designs with a reference-validated surrogate?
+  - id: execute_vortx_pinn_v1
+    intent: Train and validate a heated-channel PINN
+    question: How do I train a PhysicsNeMo heated-channel PINN with real GPU fields?
+  phrasing_ops: 3
   slug: macaroonnetwork-com-ai-for-science-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The AI MODEL DATA API from Macaroon Network — 1 operation(s) for ai model data.
   name: Macaroon Network AI MODEL DATA API
+  phrasing_intents:
+  - id: execute_polymathica_scientific_model_search_v1
+    intent: Search scientific model records by topic
+    question: Can I find machine-learning model records on a given scientific topic?
+  phrasing_ops: 1
   slug: macaroonnetwork-com-ai-model-data-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The Auth.md API from Macaroon Network — 1 operation(s) for auth.md.
   name: Macaroon Network Auth.md API
+  phrasing_intents:
+  - id: auth_md_auth_md_get
+    intent: Discover the auth.md registration endpoint
+    question: Where is the auth.md registration endpoint for agent discovery?
+  phrasing_ops: 1
   slug: macaroonnetwork-com-auth-md-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The COMPLIANCE & RISK API from Macaroon Network — 12 operation(s) for compliance & risk.
   name: Macaroon Network COMPLIANCE & RISK API
+  phrasing_intents:
+  - id: execute_sanctions_pep_screening_v1
+    intent: Screen a name against sanctions and PEP lists
+    question: How do I screen a person against US, EU and UK sanctions lists and PEP data in one call?
+  - id: execute_federal_register_search_v1
+    intent: Search U.S. federal regulatory documents
+    question: How do I find proposed or final rules from a U.S. federal agency?
+  - id: execute_companies_house_live_discovery_v1
+    intent: Discover current UK companies
+    question: How do I find UK companies whose name contains a word and is still active?
+  - id: execute_companies_house_live_profile_v1
+    intent: Get the current profile of a UK company
+    question: How do I get the current status, type and SIC codes of a UK company?
+  - id: execute_companies_house_live_search_v1
+    intent: Search current UK company metadata
+    question: How do I search current UK company metadata by name?
+  - id: execute_nvd_cve_search_v1
+    intent: Search the full NVD CVE corpus
+    question: How do I search the complete NVD CVE corpus for a vulnerability?
+  - id: execute_sec_filing_search_v1
+    intent: Search SEC EDGAR filings
+    question: How do I search SEC filings by keyword, company or form type?
+  - id: execute_recalls_search_v1
+    intent: Search FDA product recalls
+    question: How do I find recent US food and drug recalls by manufacturer?
+  phrasing_ops: 12
   slug: macaroonnetwork-com-compliance-risk-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The COMPUTATIONAL RESEARCH API from Macaroon Network — 1 operation(s) for computational research.
   name: Macaroon Network COMPUTATIONAL RESEARCH API
+  phrasing_intents:
+  - id: execute_polymathica_solver_evidence_report_v1
+    intent: Get an evidence report for a Polymathica solver
+    question: Is a given Polymathica solver validated, and where is its evidence?
+  phrasing_ops: 1
   slug: macaroonnetwork-com-computational-research-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The DATA & EVIDENCE API from Macaroon Network — 3 operation(s) for data & evidence.
   name: Macaroon Network DATA & EVIDENCE API
+  phrasing_intents:
+  - id: execute_polymathica_archive_statistics_v1
+    intent: Summarize the Polymathica archive
+    question: What are the aggregate statistics for the Polymathica archive?
+  - id: execute_polymathica_archive_search_v1
+    intent: Search the Polymathica archive
+    question: Can I search the Polymathica archive by domain or file type?
+  - id: execute_polymathica_archive_record_v1
+    intent: Get one Polymathica archive record
+    question: How do I look up a single sanitized Polymathica record?
+  phrasing_ops: 3
   slug: macaroonnetwork-com-data-evidence-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The DATA & INFRASTRUCTURE API from Macaroon Network — 1 operation(s) for data & infrastructure.
   name: Macaroon Network DATA & INFRASTRUCTURE API
+  phrasing_intents:
+  - id: execute_polymathica_transaction_intelligence_v1
+    intent: Measure live marketplace commerce activity
+    question: What is the total volume and success rate across all payment rails right now?
+  phrasing_ops: 1
   slug: macaroonnetwork-com-data-infrastructure-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The DATA LOOKUP API from Macaroon Network — 23 operation(s) for data lookup.
   name: Macaroon Network DATA LOOKUP API
+  phrasing_intents:
+  - id: execute_tx_new_business_change_feed_v1
+    intent: List new Texas franchise taxpayers
+    question: Which Texas franchise taxpayers were newly added to the active roster since a date?
+  - id: execute_uk_logistics_operator_change_feed_v1
+    intent: List UK hauliers with licence changes
+    question: Which UK hauliers had their licence status changed or fleet size altered since a date?
+  - id: execute_uk_logistics_operator_risk_check_v1
+    intent: Check a UK haulier's licence and company status
+    question: Is a UK haulier's licence still valid while its registered company is dissolved?
+  - id: execute_nhtsa_vehicle_recall_search_v1
+    intent: Look up U.S. vehicle safety recalls
+    question: What safety recall affects a car by make, model and year?
+  - id: execute_us_weather_forecast_alerts_v1
+    intent: Get weather forecast and alerts for a location
+    question: What is the weather forecast and active alerts for a latitude and longitude?
+  - id: execute_uk_parliament_search_v1
+    intent: Search UK MPs and Bills
+    question: Who is a current or former MP in the UK Parliament?
+  - id: execute_world_bank_wdi_indicator_search_v1
+    intent: Search World Bank development indicators
+    question: What is the GDP or inflation for a country from the World Bank?
+  - id: execute_drug_medicine_metadata_search_v1
+    intent: Look up drug and medicine metadata
+    question: What active ingredients and dosage form does a medicine have?
+  phrasing_ops: 23
   slug: macaroonnetwork-com-data-lookup-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The DEVELOPER DATA API from Macaroon Network — 1 operation(s) for developer data.
   name: Macaroon Network DEVELOPER DATA API
+  phrasing_intents:
+  - id: execute_polymathica_scientific_code_search_v1
+    intent: Find scientific software repositories by topic
+    question: Which scientific software repositories exist for a given topic?
+  phrasing_ops: 1
   slug: macaroonnetwork-com-developer-data-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The Execute API from Macaroon Network — 1 operation(s) for execute.
   name: Macaroon Network Execute API
+  phrasing_intents:
+  - id: execute_payment_required_execute__capability_id__get
+    intent: Check the price of a capability
+    question: How much does a particular capability cost before I call it?
+  - id: execute_capability_execute__capability_id__post
+    intent: Call a capability with input
+    question: How do I run a capability with my own input data?
+  phrasing_ops: 2
   slug: macaroonnetwork-com-execute-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The FAITH & THEOLOGY API from Macaroon Network — 11 operation(s) for faith & theology.
   name: Macaroon Network FAITH & THEOLOGY API
+  phrasing_intents:
+  - id: execute_christian_scripture_passage_context_v1
+    intent: Get a verse with surrounding context
+    question: How do I get a Bible verse plus the ten verses before and after it?
+  - id: execute_christian_scripture_keyword_search_v1
+    intent: Concordance-style Bible keyword search
+    question: Can I search the Bible for a word and get every occurrence with source labels?
+  - id: execute_christian_scripture_reading_plan_v1
+    intent: Get today's reading from a Bible plan
+    question: What is today's reading from a seven-day gospel, psalm or wisdom plan?
+  - id: execute_christian_topic_scripture_guide_v1
+    intent: Get Bible passages on a topic
+    question: What Bible passages and reflection prompts exist for a given topic?
+  - id: execute_christian_scripture_lookup_v1
+    intent: Look up a Bible passage by reference
+    question: How do I look up a Bible verse by book, chapter and verse?
+  - id: execute_christian_salvation_guide_v1
+    intent: Get a scripture guide on salvation
+    question: What Bible passages and reflection steps explain salvation?
+  - id: execute_christian_passage_compare_v1
+    intent: Compare two Bible versions side by side
+    question: Can I compare a passage in the Berean Standard Bible and World English Bible without blending?
+  - id: execute_christian_devotional_blessing_v1
+    intent: Get a devotional blessing
+    question: Can I get a scripture-grounded blessing for reflection?
+  phrasing_ops: 11
   slug: macaroonnetwork-com-faith-theology-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The Health API from Macaroon Network — 1 operation(s) for health.
   name: Macaroon Network Health API
+  phrasing_intents:
+  - id: health_health_get
+    intent: Check the service health
+    question: Is the Macaroon Network service up and responding?
+  phrasing_ops: 1
   slug: macaroonnetwork-com-health-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The INFRASTRUCTURE & UTILITY API from Macaroon Network — 1 operation(s) for infrastructure & utility.
   name: Macaroon Network INFRASTRUCTURE & UTILITY API
+  phrasing_intents:
+  - id: execute_chain_state_snapshot_v1
+    intent: Get live chain state snapshot
+    question: What is the current block number and gas price on Base and Polygon?
+  phrasing_ops: 1
   slug: macaroonnetwork-com-infrastructure-utility-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The Internal API from Macaroon Network — 2 operation(s) for internal.
   name: Macaroon Network Internal API
+  phrasing_intents:
+  - id: internal_universal_search_internal_universal_search_post
+    intent: Run an internal universal search
+    question: How do I run a raw universal search from execute.py?
+  - id: commercial_page_view_internal_commercial_page_view_post
+    intent: Record a commercial page view
+    question: How do I record a commercial page view for a service?
+  phrasing_ops: 2
   slug: macaroonnetwork-com-internal-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The Listings API from Macaroon Network — 3 operation(s) for listings.
   name: Macaroon Network Listings API
+  phrasing_intents:
+  - id: get_listings_listings_get
+    intent: List all listings
+    question: What listings are available on Macaroon Network?
+  - id: create_listing_listings_post
+    intent: Create a listing
+    question: How do I publish a new agent capability listing?
+  - id: search_listings_listings_search_get
+    intent: Search listings by intent
+    question: Which listings match a given search intent?
+  - id: get_listing_listings__capability_id__get
+    intent: Get a listing
+    question: What does a specific listing say about its agent capability?
+  - id: delete_listing_listings__capability_id__delete
+    intent: Delete a listing
+    question: How do I remove a listing?
+  phrasing_ops: 5
   slug: macaroonnetwork-com-listings-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The Llms.txt API from Macaroon Network — 1 operation(s) for llms.txt.
   name: Macaroon Network Llms.txt API
+  phrasing_intents:
+  - id: llms_txt_llms_txt_get
+    intent: Read the llms.txt root document
+    question: What does llms.txt say about the service?
+  phrasing_ops: 1
   slug: macaroonnetwork-com-llms-txt-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The Macaroon Network Agent Services API from Macaroon Network — 1 operation(s) for macaroon network agent services.
   name: Macaroon Network Macaroon Network Agent Services API
+  phrasing_intents:
+  - id: api_root__get
+    intent: Probe the API root
+    question: What is the stable entry point for the Macaroon Network API?
+  phrasing_ops: 1
   slug: macaroonnetwork-com-macaroon-network-agent-services-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The Marketing API from Macaroon Network — 1 operation(s) for marketing.
   name: Macaroon Network Marketing API
+  phrasing_intents:
+  - id: marketing_email_signup_api_marketing_email_signup_post
+    intent: Sign up for marketing emails
+    question: How do I subscribe to the Macaroon Network marketing newsletter?
+  phrasing_ops: 1
   slug: macaroonnetwork-com-marketing-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The PRODUCT DEVELOPMENT API from Macaroon Network — 1 operation(s) for product development.
   name: Macaroon Network PRODUCT DEVELOPMENT API
+  phrasing_intents:
+  - id: execute_product_requirements_document_v2
+    intent: Generate a product requirements document from a brief
+    question: How do I turn a typed product brief into a deterministic requirements document?
+  phrasing_ops: 1
   slug: macaroonnetwork-com-product-development-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The Provider API from Macaroon Network — 3 operation(s) for provider.
   name: Macaroon Network Provider API
+  phrasing_intents:
+  - id: provider_whoami_api_provider_whoami_get
+    intent: Check my own provider identity
+    question: Which provider account am I authenticated as?
+  - id: submit_provider_candidate_api_provider_candidates_post
+    intent: Submit a provider candidate for review
+    question: How do I offer my capability as a provider?
+  - id: get_provider_candidate_status_api_provider_candidates__submission_id__get
+    intent: Check a provider candidate's review status
+    question: Has my provider candidate been accepted yet?
+  phrasing_ops: 3
   slug: macaroonnetwork-com-provider-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The Public API from Macaroon Network — 19 operation(s) for public.
   name: Macaroon Network Public API
+  phrasing_intents:
+  - id: public_marketplace_stats_api_public_stats_get
+    intent: Get the 24-hour independent sales count
+    question: How many independent sales happened in the last 24 hours?
+  - id: public_catalog_taxonomy_api_public_taxonomy_get
+    intent: List the public catalog categories
+    question: What categories does the public catalog cover?
+  - id: public_mcp_servers_api_public_mcp_servers_get
+    intent: List live MCP servers
+    question: Which MCP servers are currently live?
+  - id: public_sources_api_public_sources_get
+    intent: List reviewed public sources
+    question: Which public sources are reviewed and what are their coverage limits?
+  - id: public_services_api_public_services_get
+    intent: List public services
+    question: What public services are available?
+  - id: public_service_search_api_public_services_search_get
+    intent: Search public services
+    question: Can I search public services by keyword?
+  - id: public_gpt_faith_scripture_lookup_api_public_gpt_faith_scripture_lookup_post
+    intent: Look up verses in a scripture book
+    question: Can I get the verses from a specific chapter of a scripture book?
+  - id: public_gpt_faith_action_api_public_gpt_faith_action_post
+    intent: Ask a scripture question through a faith service
+    question: Can I ask a Bible question through a faith service with GPT?
+  phrasing_ops: 19
   slug: macaroonnetwork-com-public-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The Receipts API from Macaroon Network — 1 operation(s) for receipts.
   name: Macaroon Network Receipts API
+  phrasing_intents:
+  - id: get_receipt_api_receipts__receipt_id__get
+    intent: Get a receipt
+    question: How do I look up the provenance and limitations of a receipt?
+  phrasing_ops: 1
   slug: macaroonnetwork-com-receipts-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The RESEARCH & ANALYSIS API from Macaroon Network — 1 operation(s) for research & analysis.
   name: Macaroon Network RESEARCH & ANALYSIS API
+  phrasing_intents:
+  - id: execute_consensus_science_reviewer_v1
+    intent: Review evidence bundles for consensus
+    question: How do I get a consensus review of a bundle of evidence?
+  phrasing_ops: 1
   slug: macaroonnetwork-com-research-analysis-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The RESEARCH DATA API from Macaroon Network — 9 operation(s) for research data.
   name: Macaroon Network RESEARCH DATA API
+  phrasing_intents:
+  - id: execute_weathernext_point_forecast_v1
+    intent: Look up a point forecast from WeatherNext
+    question: Can I get a point-location weather forecast from WeatherNext for a location?
+  - id: execute_property_price_search_v1
+    intent: Search UK property sale prices
+    question: What did a house sell for in a UK town recently?
+  - id: execute_economic_indicator_search_v1
+    intent: Search macroeconomic indicator values
+    question: What is the inflation rate in the US and EU over recent years?
+  - id: execute_nih_reporter_grant_search_v1
+    intent: Search NIH biomedical research grants
+    question: Which NIH institutes fund research on a given disease?
+  - id: execute_commercial_use_licence_check_v1
+    intent: Check a dataset's commercial use licence
+    question: Is a given dataset, paper or model commercially reusable?
+  - id: execute_crossref_research_paper_metadata_v1
+    intent: Search research paper metadata
+    question: Can I get DOI metadata for a research paper without its abstract?
+  - id: execute_usgs_earthquake_event_search_v1
+    intent: Search recent earthquake events
+    question: What were the magnitude and depth of recent significant earthquakes?
+  - id: execute_polymathica_scientific_dataset_search_v1
+    intent: Find scientific datasets by topic
+    question: Where can I find scientific datasets on a given topic?
+  phrasing_ops: 9
   slug: macaroonnetwork-com-research-data-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The Robots.txt API from Macaroon Network — 1 operation(s) for robots.txt.
   name: Macaroon Network Robots.txt API
+  phrasing_intents:
+  - id: api_robots_robots_txt_get
+    intent: Tell indexers which paths to avoid
+    question: Which paths should crawlers avoid on the Macaroon Network?
+  phrasing_ops: 1
   slug: macaroonnetwork-com-robots-txt-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The Router API from Macaroon Network — 1 operation(s) for router.
   name: Macaroon Network Router API
+  phrasing_intents:
+  - id: router_resolve_api_router_resolve_post
+    intent: Resolve an agent intent with constraints
+    question: How do I ask the agent router to resolve a scientific intent?
+  phrasing_ops: 1
   slug: macaroonnetwork-com-router-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The SIMULATION & CFD API from Macaroon Network — 3 operation(s) for simulation & cfd.
   name: Macaroon Network SIMULATION & CFD API
+  phrasing_intents:
+  - id: execute_polymathica_heated_channel_job_v1
+    intent: Submit a heated-channel PINN GPU job
+    question: How do I submit a PINN job for a heated channel simulation?
+  - id: execute_vortx_validate_v1
+    intent: Validate CFD evidence against v1 criteria
+    question: Can I check whether my CFD convergence and mass-flow evidence meets v1 acceptance criteria?
+  - id: execute_polymathica_cfd_simulation_validator_v1
+    intent: Validate CFD simulation evidence
+    question: How do I validate CFD simulation results for convergence and continuity?
+  phrasing_ops: 3
   slug: macaroonnetwork-com-simulation-cfd-api
 - baseURL: https://api.macaroonnetwork.com
   baseurl_source: declared
   description: The .well Known API from Macaroon Network — 8 operation(s) for .well known.
   name: Macaroon Network .well Known API
+  phrasing_intents:
+  - id: a2a_agent_card__well_known_agent_card_json_get
+    intent: Get the A2A agent card
+    question: Where is the A2A agent card served?
+  - id: a2a_agent_card_legacy_path__well_known_agent_json_get
+    intent: Get the legacy A2A agent card
+    question: Does the older A2A path still serve the agent card?
+  - id: x402_well_known__well_known_x402_get
+    intent: Get the x402 compatibility document
+    question: Where is the x402 compatibility document?
+  - id: llms_txt__well_known_llms_txt_get
+    intent: Get the llms.txt listing
+    question: Where is the llms.txt listing of AI models?
+  - id: agent_capabilities__well_known_agent_capabilities_get
+    intent: Get the agent capabilities document
+    question: What capabilities does the agent advertise?
+  - id: ai_catalog__well_known_ai_catalog_json_get
+    intent: Get the AI catalog
+    question: Where is the AI catalog?
+  - id: api_catalog_linkset__well_known_api_catalog_get
+    intent: Get the API catalog linkset
+    question: Where is the API catalog linkset?
+  - id: oauth_protected_resource__well_known_oauth_protected_resource_get
+    intent: Get the OAuth protected resource metadata
+    question: Where is the OAuth protected resource metadata?
+  phrasing_ops: 8
   slug: macaroonnetwork-com-well-known-api
 artifact_total: 46
 common:
@@ -485,7 +803,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 70.2
     contract_governance: 31.8
@@ -501,7 +819,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 56.4
+  previous_composite: 56.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -518,8 +836,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -542,10 +860,13 @@ skill_count: 3
 skills:
 - name: Retrieve source-labelled scripture evidence for free
   slug: macaroonnetwork-com-bible-evidence-lookup
+  url: https://artifacts.apis.io/macaroonnetwork-com/skills/macaroonnetwork-com-bible-evidence-lookup.md
 - name: Discover a capability and buy one execution over x402
   slug: macaroonnetwork-com-discover-and-buy-capability
+  url: https://artifacts.apis.io/macaroonnetwork-com/skills/macaroonnetwork-com-discover-and-buy-capability.md
 - name: Route a natural-language intent to the right service and read its evidence
   slug: macaroonnetwork-com-route-intent-to-service
+  url: https://artifacts.apis.io/macaroonnetwork-com/skills/macaroonnetwork-com-route-intent-to-service.md
 slug: macaroonnetwork-com
 tags:
 - Agents

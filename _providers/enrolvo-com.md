@@ -208,6 +208,7 @@ skill_count: 1
 skills:
 - name: enrolvo-com-dataset-search-and-top
   slug: enrolvo-com-dataset-search-and-top
+  url: https://artifacts.apis.io/enrolvo-com/skills/enrolvo-com-dataset-search-and-top.md
 slug: enrolvo-com
 tags:
 - Continuing Education

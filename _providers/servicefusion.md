@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -416,14 +418,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 50.3
+  composite: 50.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.37
+      contribution: 2.46
       facet: regulatory
       mean: 15.1
-      score: 30.9
+      score: 31.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -433,7 +435,7 @@ score:
       weight: 0.1
     base: 48.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.26
+    uncapped: 50.35
   coverage:
     artifact_dirs: 31
     catalog_earned: 68.8
@@ -449,7 +451,7 @@ score:
     developer_ergonomics: 37.8
     discoverability: 85.7
     operational_transparency: 45.2
-  previous_composite: 50.2
+  previous_composite: 50.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -465,9 +467,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 31.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -486,8 +488,10 @@ skill_count: 2
 skills:
 - name: servicefusion-create-product
   slug: servicefusion-create-product
+  url: https://artifacts.apis.io/servicefusion/skills/servicefusion-create-product.md
 - name: servicefusion-customer-list-and-retrieve
   slug: servicefusion-customer-list-and-retrieve
+  url: https://artifacts.apis.io/servicefusion/skills/servicefusion-customer-list-and-retrieve.md
 slug: servicefusion
 tags:
 - Field Service Management

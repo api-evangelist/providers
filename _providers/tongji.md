@@ -14,8 +14,8 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
     cli: na
@@ -24,7 +24,7 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -38,17 +38,26 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-12-20'
-api_count: 7
+  score: 31.7
+  scored_at: '2026-12-26'
+agentic_access:
+- acting_count: 3
+  human_in_the_loop: 0
+  name: Tongji University Agentic Access
+  operation_count: 42
+  slug: tongji-agentic-access
+  summary_line: 42 operations · 3 acting
+api_count: 8
 apis:
 - description: Tongji University's own SAML 2.0 identity provider, registered into eduGAIN by CARSI, the CERNET Authentication and Resource Sharing Infrastructure — China's national research and education identity f
   name: Tongji University Shibboleth Identity Provider (CARSI / eduGAIN)
@@ -87,8 +96,73 @@ apis:
   description: Patent, software-copyright, project, funding, award, publication and monograph records from the university research-management systems.
   name: Tongji University Research API
   slug: tongji-research-api
-artifact_total: 31
+artifact_total: 36
 common:
+- group: agent
+  href: https://artifacts.apis.io/tongji/agentic-access/tongji-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/tongji-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/tongji/rules/tongji-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tongji-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tongji/rules/tongji-open-platform-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tongji-open-platform-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tongji/vocabulary/tongji-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/tongji-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/tongji/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/tongji/data-model/tongji-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/tongji-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/tongji/conventions/tongji-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/tongji-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/tongji/authentication/tongji-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/tongji-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/tongji/errors/tongji-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/tongji-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/tongji/conformance/tongji-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tongji-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/tongji/hosts/tongji-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/tongji-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/tongji/integrations/tongji-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/tongji-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/tongji/vendors/tongji-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/tongji-vendors.yml
 - group: company
   title: ''
   type: Website
@@ -114,11 +188,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/tongji-open-platform-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/tongji/scopes/tongji-open-platform-scopes.yml
-  title: ''
-  type: Scopes
-  url: scopes/tongji-open-platform-scopes.yml
 - group: other
   href: https://artifacts.apis.io/tongji/identity-federation/tongji-identity-federation.yml
   title: ''
@@ -237,13 +306,13 @@ modified: '2026-09-01'
 name: Tongji University
 nav: Providers
 network: true
-overview: 'Tongji University publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including AI Services API, Assets and Procurement API, Education Data Verification API, and 5 more. Tagged areas include University, Higher Education, Education, China, and Shanghai.
+overview: 'Tongji University is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including AI Services API, Assets and Procurement API, Education Data Verification API, and 5 more. Tagged areas include University, Higher Education, Education, China, and Shanghai.
 
 
-  The Tongji University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Tongji University catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Tongji University''s developer surface includes documentation, API reference, authentication, support, and 13 more developer resources.'
+  Tongji University''s developer surface includes authentication, documentation, API reference, support, and 25 more developer resources.'
 plans:
 - name: Tongji University Plans Pricing
   plan_count: 2
@@ -265,9 +334,21 @@ rules:
     info: 0
     warn: 0
   slug: tongji-open-platform-rules
+- authorship: generated
+  effective_rule_count: 116
+  extends:
+  - spectral:oas
+  name: Tongji University API Rules
+  rule_count: 75
+  severity_counts:
+    error: 67
+    hint: 0
+    info: 1
+    warn: 7
+  slug: tongji-rules
 score:
   band: thin
-  composite: 30.7
+  composite: 33.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -282,22 +363,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.24
+    base: 34.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.72
+    uncapped: 33.46
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 75.5
+    artifact_dirs: 30
+    catalog_earned: 80.0
     catalog_earned_first_party: 25.0
-    catalog_gap: 39.5
+    catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 2.8
   facets:
     access_clarity: 17.0
-    contract_governance: 15.2
-    contract_quality: 31.1
-    developer_ergonomics: 41.9
+    contract_governance: 33.3
+    contract_quality: 32.0
+    developer_ergonomics: 43.6
     discoverability: 71.4
     operational_transparency: 28.6
   jurisdiction:
@@ -307,28 +388,35 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 30.3
+  previous_composite: 30.7
   provenance:
-    conformance: first-party
+    agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
-      derived: 6
+      derived: 13
       marker_coverage: 100.0
-      total: 6
+      total: 13
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 13.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/tongji/tongji-2026-06-20T195456.png
 security:
+- kind: authentication
+  name: Tongji University Authentication
+  slug: tongji-authentication
+  summary_line: 2 schemes
 - kind: authentication
   name: Tongji University Open Platform Authentication
   slug: tongji-open-platform-authentication
@@ -337,6 +425,14 @@ security:
   name: Tongji University Domain Security
   slug: tongji-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 2
+skills:
+- name: tongji-education-data-verification
+  slug: tongji-education-data-verification
+  url: https://artifacts.apis.io/tongji/skills/tongji-education-data-verification.md
+- name: tongji-submit-and-fetch-ai-task
+  slug: tongji-submit-and-fetch-ai-task
+  url: https://artifacts.apis.io/tongji/skills/tongji-submit-and-fetch-ai-task.md
 slug: tongji
 tags:
 - University

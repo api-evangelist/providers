@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -109,18 +111,18 @@ overview: 'Atrisa is profiled on the [APIs.io](https://apis.io/) network. Tagged
 random_paper: 4
 score:
   band: minimal
-  composite: 2.7
+  composite: 2.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.1
+      contribution: -2.05
       facet: regulatory
       mean: 15.1
-      score: 1.1
+      score: 1.4
       weight: 0.15
     base: 4.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 2.72
+    uncapped: 2.77
   coverage:
     artifact_dirs: 12
     catalog_earned: 27.0
@@ -136,7 +138,7 @@ score:
     developer_ergonomics: 0.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 2.6
+  previous_composite: 2.7
   provenance:
     mcp: unknown
   regulatory:
@@ -144,9 +146,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 1.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 1.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

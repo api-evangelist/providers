@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 1
@@ -300,7 +302,7 @@ score:
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
@@ -314,7 +316,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.4
+  previous_composite: 43.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -331,8 +333,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -355,12 +357,16 @@ skill_count: 4
 skills:
 - name: hoshin-app-assess-roadmap
   slug: hoshin-app-assess-roadmap
+  url: https://artifacts.apis.io/hoshin-app/skills/hoshin-app-assess-roadmap.md
 - name: hoshin-app-create-cadence-and-schedule-meeting
   slug: hoshin-app-create-cadence-and-schedule-meeting
+  url: https://artifacts.apis.io/hoshin-app/skills/hoshin-app-create-cadence-and-schedule-meeting.md
 - name: hoshin-app-identity-whoami-and-list-members
   slug: hoshin-app-identity-whoami-and-list-members
+  url: https://artifacts.apis.io/hoshin-app/skills/hoshin-app-identity-whoami-and-list-members.md
 - name: hoshin-app-manage-sharing
   slug: hoshin-app-manage-sharing
+  url: https://artifacts.apis.io/hoshin-app/skills/hoshin-app-manage-sharing.md
 slug: hoshin-app
 tags:
 - Software

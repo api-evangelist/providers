@@ -33,7 +33,7 @@ agent_readiness:
     error_semantics: verified
     event_surface_described: false
     idempotency: na
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
@@ -44,16 +44,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.9
-  scored_at: '2026-12-20'
+  score: 46.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -73,6 +75,10 @@ apis:
   slug: xfeedapi-hosted-mcp
 artifact_total: 13
 common:
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.xfeedapi.com&
 - group: agent
   href: https://artifacts.apis.io/xfeedapi-com/agentic-access/xfeedapi-com-agentic-access.yml
   title: ''
@@ -165,12 +171,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/xfeedapi-com/hosts/xfeedapi-com-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/xfeedapi-com-hosts.yml
 - group: other
   href: https://artifacts.apis.io/xfeedapi-com/vendors/xfeedapi-com-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/xfeedapi-com-vendors.yml
 - group: start
   title: ''
@@ -259,7 +265,7 @@ mcp_servers:
 - description: Remote MCP server at mcp.xfeedapi.com requiring an API key; 8 tools listed.
   name: XFeedAPI Hosted MCP
   slug: xfeedapi-hosted-mcp
-modified: '2026-12-16'
+modified: '2026-12-21'
 name: XFeedAPI
 nav: Providers
 network: true
@@ -269,14 +275,14 @@ overview: 'XFeedAPI publishes 1 API contract, indexed on the [APIs.io](https://a
   The XFeedAPI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  XFeedAPI''s developer surface includes sandbox, getting-started guide, authentication, documentation, API reference, pricing, signup flow, and 29 more developer resources.'
+  XFeedAPI''s developer surface includes sandbox, getting-started guide, authentication, documentation, API reference, pricing, signup flow, and 30 more developer resources.'
 plans:
 - name: XFeedAPI Plans Pricing
   plan_count: 7
   slug: xfeedapi-com-plans-pricing
 random_paper: 2
 rate_limits:
-- limit_count: 6
+- limit_count: 12
   name: XFeedAPI Rate Limits
   slug: xfeedapi-com-rate-limits
 rules:
@@ -294,18 +300,18 @@ rules:
   slug: xfeedapi-com-rules
 score:
   band: strong
-  composite: 63.8
+  composite: 65.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.67
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 32.9
+      score: 32.0
       weight: 0.15
-    base: 61.14
+    base: 63.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.81
+    uncapped: 65.54
   coverage:
     artifact_dirs: 24
     catalog_earned: 83.8
@@ -313,11 +319,12 @@ score:
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.7
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 80.0
-    developer_ergonomics: 51.2
+    developer_ergonomics: 60.5
     discoverability: 85.0
     operational_transparency: 57.1
   needs_work:
@@ -326,6 +333,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 63.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -340,9 +348,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 32.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

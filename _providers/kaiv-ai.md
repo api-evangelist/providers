@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 48.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 2
@@ -65,46 +67,145 @@ apis:
   baseurl_source: declared
   description: Who the key belongs to, and signing out.
   name: kaiv-ai Account API
+  phrasing_intents:
+  - id: whoami
+    intent: Check which workspace a management key belongs to
+    question: Which workspace and person is my management key signed in as?
+  - id: signOut
+    intent: Revoke the management key I'm sending
+    question: How do I sign out of the bridge console on this machine?
+  phrasing_ops: 2
   slug: kaiv-ai-account-api
 - baseURL: https://api.kaiv.ai/api/bridge/v1
   baseurl_source: declared
   description: Tool-call records and usage figures.
   name: kaiv-ai Activity API
+  phrasing_intents:
+  - id: listToolCalls
+    intent: List tool calls made to the bridge
+    question: Which tools has the bridge called, and how long did each take?
+  - id: getMetrics
+    intent: Get tool-call usage metrics
+    question: How many tool calls has the bridge made over a time range?
+  phrasing_ops: 2
   slug: kaiv-ai-activity-api
 - baseURL: https://api.kaiv.ai/api/bridge/v1
   baseurl_source: declared
   description: Tool changes found when a source is read again, held until they are accepted.
   name: kaiv-ai Changes API
+  phrasing_intents:
+  - id: listRevisions
+    intent: List a server's tool changes
+    question: What tool changes have been made to my MCP server?
+  - id: promoteRevision
+    intent: Accept a held tool change
+    question: How do I make a held tool change live for AI clients?
+  - id: rejectRevision
+    intent: Reject a held tool change
+    question: Can I turn down a pending tool change and keep the current tools?
+  - id: setAutoPromote
+    intent: Auto-accept or hold tool changes
+    question: Can I have pending tool changes accepted automatically?
+  phrasing_ops: 4
   slug: kaiv-ai-changes-api
 - baseURL: https://api.kaiv.ai/api/bridge/v1
   baseurl_source: declared
   description: The credential Bridge sends to your API or MCP server. Stored encrypted, never shown to an AI client.
   name: kaiv-ai Credentials API
+  phrasing_intents:
+  - id: setServerCredential
+    intent: Save or clear the credential sent to an MCP server
+    question: How do I send my API key to an MCP server so it can call my API?
+  - id: testServerCredential
+    intent: Test the credential stored for an MCP server
+    question: Can I check that the credential saved for an MCP server actually works?
+  phrasing_ops: 2
   slug: kaiv-ai-credentials-api
 - baseURL: https://api.kaiv.ai/api/bridge/v1
   baseurl_source: declared
   description: A server that makes uploaded documents searchable.
   name: kaiv-ai Documents API
+  phrasing_intents:
+  - id: createDocumentsServer
+    intent: Create a documents server
+    question: How do I get a new documents server up and running?
+  - id: listDocuments
+    intent: List documents on a documents server
+    question: Which documents are queued, being read, ready or failed on my documents server?
+  - id: uploadDocument
+    intent: Upload a document to a documents server
+    question: How do I add a PDF or Word document to a documents server?
+  phrasing_ops: 3
   slug: kaiv-ai-documents-api
 - baseURL: https://api.kaiv.ai/api/bridge/v1
   baseurl_source: declared
   description: Gateway keys for AI clients that use a key instead of signing in.
   name: kaiv-ai Keys API
+  phrasing_intents:
+  - id: listKeys
+    intent: List the workspace's keys
+    question: Which keys exist in my workspace?
+  - id: createGatewayKey
+    intent: Create a gateway key for an AI client
+    question: How do I give an AI client a key to call my MCP servers?
+  - id: revokeKey
+    intent: Revoke a key
+    question: How do I immediately stop an AI client from calling my MCP servers?
+  phrasing_ops: 3
   slug: kaiv-ai-keys-api
 - baseURL: https://api.kaiv.ai/api/bridge/v1
   baseurl_source: declared
   description: A trial MCP server from a public spec, with no account.
   name: kaiv-ai No account API
+  phrasing_intents:
+  - id: createTrialServer
+    intent: Create a trial MCP server from an OpenAPI spec
+    question: Can I get a live MCP server for an OpenAPI spec without signing up?
+  phrasing_ops: 1
   slug: kaiv-ai-no-account-api
 - baseURL: https://api.kaiv.ai/api/bridge/v1
   baseurl_source: declared
   description: Rules for which tools a key may call.
   name: kaiv-ai Policies API
+  phrasing_intents:
+  - id: listPolicies
+    intent: List access control policies
+    question: Which policies are defined for my MCP server?
+  - id: createPolicy
+    intent: Create an access control policy
+    question: How do I deny a tool call for certain argument values?
+  phrasing_ops: 2
   slug: kaiv-ai-policies-api
 - baseURL: https://api.kaiv.ai/api/bridge/v1
   baseurl_source: declared
   description: Create a managed MCP server from a source, choose its tools and publish it.
   name: kaiv-ai Servers API
+  phrasing_intents:
+  - id: listServers
+    intent: List MCP servers in the workspace
+    question: Which MCP servers have I created in my workspace?
+  - id: createServer
+    intent: Create an MCP server from an API or database
+    question: How do I turn an OpenAPI spec into an MCP server?
+  - id: getServer
+    intent: Get an MCP server and its tools
+    question: What tools does a particular MCP server expose?
+  - id: deleteServer
+    intent: Delete an MCP server
+    question: How do I delete an MCP server I no longer need?
+  - id: replaceSpec
+    intent: Replace the OpenAPI spec of a server
+    question: Can I swap the OpenAPI spec a server was created from?
+  - id: introspectServer
+    intent: Read a server's source and register its tools
+    question: How does a server learn what tools it exposes?
+  - id: setDatabaseTls
+    intent: Set a database's certificate verification mode
+    question: How do I connect to a database without verifying its certificate?
+  - id: setApiBase
+    intent: Change the API address a server calls
+    question: Can I point an MCP server at a different API host?
+  phrasing_ops: 12
   slug: kaiv-ai-servers-api
 artifact_total: 23
 common:
@@ -344,13 +445,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 50.52
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
@@ -364,7 +465,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.1
+  previous_composite: 50.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -381,8 +482,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -405,10 +506,13 @@ skill_count: 3
 skills:
 - name: create-server
   slug: kaiv-ai-create-server
+  url: https://artifacts.apis.io/kaiv-ai/skills/kaiv-ai-create-server.md
 - name: invoke-tool
   slug: kaiv-ai-invoke-tool
+  url: https://artifacts.apis.io/kaiv-ai/skills/kaiv-ai-invoke-tool.md
 - name: publish-server
   slug: kaiv-ai-publish-server
+  url: https://artifacts.apis.io/kaiv-ai/skills/kaiv-ai-publish-server.md
 slug: kaiv-ai
 tags:
 - Artificial Intelligence

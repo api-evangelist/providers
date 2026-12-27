@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 55.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 1
@@ -350,7 +352,12 @@ apis:
     question: How do I remove a lender term sheet from a deal?
   phrasing_ops: 5
   slug: lev-term-sheets-api
-artifact_total: 64
+- baseURL: https://api.lev.com
+  baseurl_source: declared
+  description: The Index entities API from Lev, for index entities.
+  name: Lev Index entities API
+  slug: lev-index-api
+artifact_total: 94
 collections:
 - collection_type: postman
   name: Lev Account & Team API
@@ -665,6 +672,96 @@ finops:
   slug: lev-finops
   template: false
 image: https://www.lev.com/api/og?title=Lev&eyebrow=LEV&accent=commercial+real+estate.
+json_schemas:
+- name: AccountTeamMember
+  property_count: 6
+  slug: lev-account-team-member
+- name: ApiKey
+  property_count: 6
+  slug: lev-api-key
+- name: BillingSummary
+  property_count: 2
+  slug: lev-billing-summary
+- name: BooleanDeleteResult
+  property_count: 1
+  slug: lev-boolean-delete-result
+- name: ChecklistTask
+  property_count: 14
+  slug: lev-checklist-task
+- name: Company
+  property_count: 13
+  slug: lev-company
+- name: Contact
+  property_count: 21
+  slug: lev-contact
+- name: Credits
+  property_count: 3
+  slug: lev-credits
+- name: CurrentUserResponse
+  property_count: 5
+  slug: lev-current-user-response
+- name: DealDocument
+  property_count: 7
+  slug: lev-deal-document
+- name: DealFinancials
+  property_count: 42
+  slug: lev-deal-financials
+- name: DealIndexEntity
+  property_count: 5
+  slug: lev-deal-index-entity
+- name: DealIndexFactInsertResponse
+  property_count: 4
+  slug: lev-deal-index-fact-insert-response
+- name: DealIndexFact
+  property_count: 19
+  slug: lev-deal-index-fact
+- name: DealIndexObservation
+  property_count: 18
+  slug: lev-deal-index-observation
+- name: DealIndexSearchResult
+  property_count: 20
+  slug: lev-deal-index-search-result
+- name: DealIndexTaxonomyNode
+  property_count: 10
+  slug: lev-deal-index-taxonomy-node
+- name: DealMemoDetail
+  property_count: 13
+  slug: lev-deal-memo-detail
+- name: DealProperty
+  property_count: 10
+  slug: lev-deal-property
+- name: Deal
+  property_count: 18
+  slug: lev-deal
+- name: DealTeamMember
+  property_count: 9
+  slug: lev-deal-team-member
+- name: LenderDirectoryLender
+  property_count: 18
+  slug: lev-lender-directory-lender
+- name: LenderProgram
+  property_count: 10
+  slug: lev-lender-program
+- name: Note
+  property_count: 5
+  slug: lev-note
+- name: PhoneIn
+  property_count: 4
+  slug: lev-phone-in
+- name: Placement
+  property_count: 18
+  slug: lev-placement
+- name: TermSheet
+  property_count: 40
+  slug: lev-term-sheet
+- name: Vault
+  property_count: 5
+  slug: lev-vault
+jsonld:
+- class_count: 50
+  name: Lev Context
+  property_count: 246
+  slug: lev-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.lev.com over HTTP; 60 tools listed.
@@ -674,10 +771,10 @@ modified: '2026-09-16'
 name: Lev
 nav: Providers
 network: true
-overview: 'Lev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Account & Team API, API Keys API, Billing API, and 13 more. Tagged areas include Company, Commercial Real Estate, Real Estate, PropTech, and CRE Financing.
+overview: 'Lev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Account & Team API, API Keys API, Billing API, and 14 more. Tagged areas include Company, Commercial Real Estate, Real Estate, PropTech, and CRE Financing.
 
 
-  The Lev catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Lev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Lev''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 37 more developer resources.'
@@ -713,7 +810,7 @@ scopes:
   summary_line: 11 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 66.8
+  composite: 68.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -728,21 +825,21 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.63
+    base: 66.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.79
+    uncapped: 68.76
   coverage:
-    artifact_dirs: 41
-    catalog_earned: 68.5
+    artifact_dirs: 47
+    catalog_earned: 79.5
     catalog_earned_first_party: 24.0
-    catalog_gap: 46.5
+    catalog_gap: 35.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.0
   facets:
     access_clarity: 84.0
     contract_governance: 18.2
-    contract_quality: 63.5
+    contract_quality: 71.4
     developer_ergonomics: 68.0
     discoverability: 75.0
     operational_transparency: 66.7
@@ -758,8 +855,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 16
+      marker_coverage: 94.1
+      total: 17
     mcp: first-party
     skills: derived
   regulatory:
@@ -768,8 +865,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 39.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -792,14 +889,19 @@ skill_count: 5
 skills:
 - name: Create a Lev deal and place it with a lender
   slug: lev-create-deal-and-place
+  url: https://artifacts.apis.io/lev/skills/lev-create-deal-and-place.md
 - name: Run a Lev deal room and its diligence checklist
   slug: lev-deal-room-documents
+  url: https://artifacts.apis.io/lev/skills/lev-deal-room-documents.md
 - name: Find lenders for a deal and prepare outreach
   slug: lev-lender-search-and-outreach
+  url: https://artifacts.apis.io/lev/skills/lev-lender-search-and-outreach.md
 - name: Answer deal questions with source-backed facts
   slug: lev-source-backed-deal-facts
+  url: https://artifacts.apis.io/lev/skills/lev-source-backed-deal-facts.md
 - name: Sync Lev deals into an external system
   slug: lev-sync-deals
+  url: https://artifacts.apis.io/lev/skills/lev-sync-deals.md
 slug: lev
 tags:
 - Company

@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 19
 apis:
 - description: Official Anomalo MCP (Model Context Protocol) server, published by Anomalo as a Google Gemini CLI extension under the Apache-2.0 license. Runs locally over stdio against a customer's own Anomalo insta
@@ -385,7 +387,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 18.2
@@ -393,7 +395,7 @@ score:
     developer_ergonomics: 45.9
     discoverability: 78.6
     operational_transparency: 19.0
-  previous_composite: 39.0
+  previous_composite: 39.3
   provenance:
     conformance: derived
     contracts:
@@ -409,8 +411,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -429,12 +431,16 @@ skill_count: 4
 skills:
 - name: Check the data quality health of an Anomalo table
   slug: anomalo-check-table-health
+  url: https://artifacts.apis.io/anomalo/skills/anomalo-check-table-health.md
 - name: Summarize what is in an Anomalo-monitored table
   slug: anomalo-profile-table-data
+  url: https://artifacts.apis.io/anomalo/skills/anomalo-profile-table-data.md
 - name: Trigger an Anomalo check run and wait for the results
   slug: anomalo-run-checks-and-await-results
+  url: https://artifacts.apis.io/anomalo/skills/anomalo-run-checks-and-await-results.md
 - name: Triage a failed Anomalo check using table lineage
   slug: anomalo-triage-with-lineage
+  url: https://artifacts.apis.io/anomalo/skills/anomalo-triage-with-lineage.md
 slug: anomalo
 tags:
 - Data Quality

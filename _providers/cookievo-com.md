@@ -232,8 +232,10 @@ skill_count: 2
 skills:
 - name: look-up-dataset-rows
   slug: cookievo-com-look-up-dataset-rows
+  url: https://artifacts.apis.io/cookievo-com/skills/cookievo-com-look-up-dataset-rows.md
 - name: rank-and-summarize-dataset
   slug: cookievo-com-rank-and-summarize-dataset
+  url: https://artifacts.apis.io/cookievo-com/skills/cookievo-com-rank-and-summarize-dataset.md
 slug: cookievo-com
 tags:
 - Company

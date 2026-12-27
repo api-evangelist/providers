@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: served
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 77.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 297
   human_in_the_loop: 26
@@ -855,8 +857,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -878,14 +880,19 @@ skill_count: 5
 skills:
 - name: chat-with-the-codai-router
   slug: codai-ro-chat-with-the-codai-router
+  url: https://artifacts.apis.io/codai-ro/skills/codai-ro-chat-with-the-codai-router.md
 - name: fix-a-github-issue-with-resolve
   slug: codai-ro-fix-a-github-issue-with-resolve
+  url: https://artifacts.apis.io/codai-ro/skills/codai-ro-fix-a-github-issue-with-resolve.md
 - name: manage-persistent-memory
   slug: codai-ro-manage-persistent-memory
+  url: https://artifacts.apis.io/codai-ro/skills/codai-ro-manage-persistent-memory.md
 - name: research-the-web
   slug: codai-ro-research-the-web
+  url: https://artifacts.apis.io/codai-ro/skills/codai-ro-research-the-web.md
 - name: run-code-in-a-sandbox
   slug: codai-ro-run-code-in-a-sandbox
+  url: https://artifacts.apis.io/codai-ro/skills/codai-ro-run-code-in-a-sandbox.md
 slug: codai-ro
 tags:
 - Company

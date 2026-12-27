@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,18 +50,61 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://app.trellistech.com/api/v1
   baseurl_source: declared
   description: Trellis property contracts generated from Hono/Zod schemas.
   name: Trellis Properties API
+  phrasing_intents:
+  - id: getApiV1WorkspacesByWorkspaceIdProperties
+    intent: List properties in a workspace
+    question: Which properties are set up in my workspace?
+  - id: postApiV1WorkspacesByWorkspaceIdProperties
+    intent: Create a property
+    question: How do I add a new property to my workspace?
+  - id: getApiV1WorkspacesByWorkspaceIdPropertiesByPropertyId
+    intent: Get a property
+    question: What are the details of one property in my workspace?
+  - id: putApiV1WorkspacesByWorkspaceIdPropertiesByPropertyId
+    intent: Replace a property's fields
+    question: How do I overwrite a property's fields with a full set of values?
+  - id: deleteApiV1WorkspacesByWorkspaceIdPropertiesByPropertyId
+    intent: Delete a property from a workspace
+    question: How do I remove a property from my workspace?
+  - id: patchApiV1WorkspacesByWorkspaceIdPropertiesByPropertyId
+    intent: Update a property
+    question: How do I change a property's address or cleaning fee?
+  phrasing_ops: 6
   slug: trellistech-properties-api
 - baseURL: https://app.trellistech.com/api/v1
   baseurl_source: declared
   description: Trellis task contracts generated from Hono/Zod schemas.
   name: Trellis Tasks API
+  phrasing_intents:
+  - id: getApiV1WorkspacesByWorkspaceIdTasks
+    intent: List tasks in a workspace
+    question: How do I list all the maintenance tasks in my workspace?
+  - id: postApiV1WorkspacesByWorkspaceIdTasks
+    intent: Create a task
+    question: How do I create a new maintenance task in a workspace?
+  - id: getApiV1WorkspacesByWorkspaceIdTasksDailyWorkOrders
+    intent: Export daily work orders for a date
+    question: How do I get the daily work orders and costs for one day?
+  - id: getApiV1WorkspacesByWorkspaceIdTasksByTaskId
+    intent: Get a task
+    question: How do I look up one task by id?
+  - id: putApiV1WorkspacesByWorkspaceIdTasksByTaskId
+    intent: Replace a task's fields
+    question: How do I overwrite a task's priority, scheduled date or summary in full?
+  - id: deleteApiV1WorkspacesByWorkspaceIdTasksByTaskId
+    intent: Delete a task
+    question: How do I delete a task from a workspace?
+  - id: patchApiV1WorkspacesByWorkspaceIdTasksByTaskId
+    intent: Update a task
+    question: How do I update a task's priority or scheduled date?
+  phrasing_ops: 7
   slug: trellistech-tasks-api
 artifact_total: 14
 collections:
@@ -278,7 +323,7 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 55.3
     contract_governance: 18.2
@@ -286,7 +331,7 @@ score:
     developer_ergonomics: 66.9
     discoverability: 71.7
     operational_transparency: 38.1
-  previous_composite: 52.7
+  previous_composite: 53.1
   provenance:
     conformance: derived
     contracts:
@@ -302,8 +347,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -322,10 +367,13 @@ skill_count: 3
 skills:
 - name: Trellis Create & Assign Maintenance Task
   slug: trellistech-create-maintenance-task
+  url: https://artifacts.apis.io/trellistech/skills/trellistech-create-maintenance-task.md
 - name: Trellis Daily Work-Orders Report
   slug: trellistech-daily-work-orders-report
+  url: https://artifacts.apis.io/trellistech/skills/trellistech-daily-work-orders-report.md
 - name: Trellis Onboard Property
   slug: trellistech-onboard-property
+  url: https://artifacts.apis.io/trellistech/skills/trellistech-onboard-property.md
 slug: trellistech
 tags:
 - Company

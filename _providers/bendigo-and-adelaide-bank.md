@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 48.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -372,17 +374,17 @@ common:
 - group: other
   href: https://artifacts.apis.io/bendigo-and-adelaide-bank/hosts/bendigo-and-adelaide-bank-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/bendigo-and-adelaide-bank-hosts.yml
 - group: build
   href: https://artifacts.apis.io/bendigo-and-adelaide-bank/integrations/bendigo-and-adelaide-bank-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/bendigo-and-adelaide-bank-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/bendigo-and-adelaide-bank/vendors/bendigo-and-adelaide-bank-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/bendigo-and-adelaide-bank-vendors.yml
 - group: build
   href: https://artifacts.apis.io/bendigo-and-adelaide-bank/packages/bendigo-and-adelaide-bank-packages.yml
@@ -396,7 +398,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/bendigo-and-adelaide-bank/capabilities/bendigo-and-adelaide-bank-capability-edges.yml
   title: Bendigo and Adelaide Bank Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/bendigo-and-adelaide-bank-capability-edges.yml
 - group: operate
   title: ''
@@ -480,10 +482,6 @@ common:
   title: ''
   type: Newsroom
   url: https://www.bendigobank.com.au/media/
-- group: build
-  title: ''
-  type: GitHubOrganization
-  url: https://github.com/bendigoadelaide
 - group: auth
   href: https://artifacts.apis.io/bendigo-and-adelaide-bank/authentication/bendigo-and-adelaide-bank-authentication.yml
   title: ''
@@ -557,6 +555,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/bendigo-and-adelaide-bank-eligibility.yml
+coverage:
+  checked: '2026-12-22'
+  detail: No public OpenAPI or other machine-readable contract found despite probing known spec URLs.
+  evidence:
+  - status: 404
+    url: https://api.up.com.au/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-20'
 description: Bendigo and Adelaide Bank Limited (ASX:BEN) is one of Australia's largest retail banks, formed by the 2007 merger of the community-focused Bendigo Bank and the wholesale-strong Adelaide Bank, and headquartered in Bendigo, Victoria. The group serves millions of customers through the Bendigo Bank, Adelaide Bank, Rural Bank, and Up (neobank) brands, with a distinctive Community Bank branch-franchise model. As an authorised deposit-taking institution and accredited Consumer Data Right (CDR) data holder, the bank exposes public, unauthenticated Product Reference Data (PRD) APIs conforming to the Australian Consumer Data Standards, alongside the authenticated CDR consumer data-sharing surface governed by the ACCC/DSB rules.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bendigo-and-adelaide-bank.png
@@ -670,7 +676,7 @@ overview: 'Bendigo and Adelaide Bank publishes 2 API contracts, indexed on the [
   The Bendigo and Adelaide Bank catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Bendigo and Adelaide Bank''s developer surface includes changelog, developer portal, documentation, support, engineering blog, authentication, and 45 more developer resources.'
+  Bendigo and Adelaide Bank''s developer surface includes changelog, developer portal, documentation, support, engineering blog, authentication, and 44 more developer resources.'
 plans:
 - name: Bendigo and Adelaide Bank Plans Pricing
   plan_count: 0
@@ -682,16 +688,16 @@ rate_limits:
   slug: bendigo-and-adelaide-bank-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 56
+  effective_rule_count: 108
   extends:
   - spectral:oas
   name: Bendigo and Adelaide Bank API Rules
-  rule_count: 15
+  rule_count: 67
   severity_counts:
-    error: 12
+    error: 54
     hint: 0
-    info: 2
-    warn: 1
+    info: 5
+    warn: 8
   slug: bendigo-and-adelaide-bank-rules
 scopes:
 - name: Bendigo and Adelaide Bank Scopes
@@ -724,13 +730,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 52.03
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 25.5
     contract_governance: 35.6
@@ -748,7 +754,7 @@ score:
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 51.6
+  previous_composite: 52.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -769,8 +775,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 48.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -793,12 +799,16 @@ skill_count: 4
 skills:
 - name: browse-banking-products
   slug: bendigo-and-adelaide-bank-browse-products
+  url: https://artifacts.apis.io/bendigo-and-adelaide-bank/skills/bendigo-and-adelaide-bank-browse-products.md
 - name: cdr-read-account-data
   slug: bendigo-and-adelaide-bank-cdr-read-account-data
+  url: https://artifacts.apis.io/bendigo-and-adelaide-bank/skills/bendigo-and-adelaide-bank-cdr-read-account-data.md
 - name: up-manage-webhooks
   slug: bendigo-and-adelaide-bank-up-manage-webhooks
+  url: https://artifacts.apis.io/bendigo-and-adelaide-bank/skills/bendigo-and-adelaide-bank-up-manage-webhooks.md
 - name: up-review-and-categorize-transactions
   slug: bendigo-and-adelaide-bank-up-review-and-categorize-transactions
+  url: https://artifacts.apis.io/bendigo-and-adelaide-bank/skills/bendigo-and-adelaide-bank-up-review-and-categorize-transactions.md
 slug: bendigo-and-adelaide-bank
 tags:
 - Finance

@@ -240,6 +240,7 @@ skill_count: 1
 skills:
 - name: submit-commercial-laundry-enquiry
   slug: commerciallaundrycost-co-uk-submit-enquiry
+  url: https://artifacts.apis.io/commerciallaundrycost-co-uk/skills/commerciallaundrycost-co-uk-submit-enquiry.md
 slug: commerciallaundrycost-co-uk
 tags:
 - Company

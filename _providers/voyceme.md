@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Public Hasura GraphQL API for the VoyceMe platform — 332 queries, 21 public insert mutations, and 493 subscriptions across the voyce_ (comics platform), storypack_/storytech_ (AI characters), and blog
@@ -215,8 +217,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -236,8 +238,10 @@ skill_count: 2
 skills:
 - name: Explore VoyceMe AI characters
   slug: voyceme-ai-characters
+  url: https://artifacts.apis.io/voyceme/skills/voyceme-ai-characters.md
 - name: Browse the VoyceMe catalog
   slug: voyceme-browse-catalog
+  url: https://artifacts.apis.io/voyceme/skills/voyceme-browse-catalog.md
 slug: voyceme
 tags:
 - Company

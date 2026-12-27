@@ -36,22 +36,24 @@ agent_readiness:
     mcp_server: documented
     mcp_tool_quality: na
     model_metadata: na
-    onboarding_descriptor: false
+    onboarding_descriptor: true
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.6
-  scored_at: '2026-12-20'
+  score: 52.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 0
@@ -89,6 +91,7 @@ apis:
   slug: hugging-face-computer-vision-api
 - baseURL: https://datasets-server.huggingface.co
   baseurl_source: contract
+  conformant_ops: 2
   description: Row-level data access and preview endpoints
   name: Hugging Face Data Access API
   phrasing_intents:
@@ -102,7 +105,7 @@ apis:
   slug: hugging-face-data-access-api
 - baseURL: https://datasets-server.huggingface.co
   baseurl_source: contract
-  conformant_ops: 1
+  conformant_ops: 2
   description: Dataset validity and structure endpoints
   name: Hugging Face Dataset Info API
   phrasing_intents:
@@ -126,6 +129,7 @@ apis:
   slug: hugging-face-embeddings-api
 - baseURL: https://datasets-server.huggingface.co
   baseurl_source: contract
+  conformant_ops: 2
   description: Parquet files, size, statistics, and metadata
   name: Hugging Face Files & Metadata API
   phrasing_intents:
@@ -218,6 +222,7 @@ apis:
   slug: hugging-face-natural-language-processing-api
 - baseURL: https://datasets-server.huggingface.co
   baseurl_source: contract
+  conformant_ops: 2
   description: Search and filter dataset contents
   name: Hugging Face Search & Filter API
   phrasing_intents:
@@ -261,41 +266,49 @@ apis:
   slug: hugging-face-private-services-api
 - baseURL: https://huggingface.co
   baseurl_source: declared
+  conformant_ops: 1
   description: The following endpoints provide information about AI agents using the Hub.
   name: Hugging Face Agents API
   slug: hugging-face-agents-api
 - baseURL: https://huggingface.co
   baseurl_source: declared
+  conformant_ops: 1
   description: The following endpoints get information about your currently used user based on the passed token.
   name: Hugging Face Auth API
   slug: hugging-face-auth-api
 - baseURL: https://huggingface.co
   baseurl_source: declared
+  conformant_ops: 0
   description: The blogs API from Hugging Face, for blogs.
   name: Hugging Face Blogs API
   slug: hugging-face-blogs-api
 - baseURL: https://huggingface.co
   baseurl_source: declared
+  conformant_ops: 0
   description: Git-free storage buckets for files, powered by Xet. Buckets provide simple file storage without git versioning.
   name: Hugging Face Buckets API
   slug: hugging-face-buckets-api
 - baseURL: https://huggingface.co
   baseurl_source: declared
+  conformant_ops: 1
   description: Use Collections to group repositories from the Hub (Models, Datasets, Spaces and Papers) on a dedicated page. You can learn more about it in the Collections [guide](https://huggingface.co/docs/hub/col
   name: Hugging Face Collections API
   slug: hugging-face-collections-api
 - baseURL: https://huggingface.co
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Container image repositories, usable with the Hugging Face container registry (`docker push` / `docker pull`). Backed by bucket storage: the file endpoints mirror the bucket ones. Also includes the re'
   name: Hugging Face Containers API
   slug: hugging-face-containers-api
 - baseURL: https://huggingface.co
   baseurl_source: declared
+  conformant_ops: 1
   description: The following endpoints manage discussions.
   name: Hugging Face Discussions API
   slug: hugging-face-discussions-api
 - baseURL: https://huggingface.co
   baseurl_source: declared
+  conformant_ops: 1
   description: The following endpoints are for interacting with the Hub's documentation.
   name: Hugging Face Docs API
   slug: hugging-face-docs-api
@@ -311,16 +324,19 @@ apis:
   slug: hugging-face-inference-providers-api
 - baseURL: https://huggingface.co
   baseurl_source: declared
+  conformant_ops: 1
   description: The following endpoints manage jobs.
   name: Hugging Face Jobs API
   slug: hugging-face-jobs-api
 - baseURL: https://huggingface.co
   baseurl_source: declared
+  conformant_ops: 1
   description: Get information from all kernels on the Hub.
   name: Hugging Face Kernels API
   slug: hugging-face-kernels-api
 - baseURL: https://huggingface.co
   baseurl_source: declared
+  conformant_ops: 0
   description: The following endpoints fetch Hub notifications.
   name: Hugging Face Notifications API
   slug: hugging-face-notifications-api
@@ -331,21 +347,25 @@ apis:
   slug: hugging-face-oauth-api
 - baseURL: https://huggingface.co
   baseurl_source: declared
+  conformant_ops: 2
   description: The following endpoints let you interact with Hub Organizations and their members.
   name: Hugging Face Orgs API
   slug: hugging-face-orgs-api
 - baseURL: https://huggingface.co
   baseurl_source: declared
+  conformant_ops: 2
   description: The following endpoint gets information about papers.
   name: Hugging Face Papers API
   slug: hugging-face-papers-api
 - baseURL: https://huggingface.co
   baseurl_source: declared
+  conformant_ops: 1
   description: The following endpoints help get information about models, datasets, and Spaces stored on the Hub.
   name: Hugging Face Repo Search API
   slug: hugging-face-repo-search-api
 - baseURL: https://huggingface.co
   baseurl_source: declared
+  conformant_ops: 0
   description: The following endpoints manage resource groups. Resource groups are a Team or Enterprise feature.
   name: Hugging Face Resource Groups API
   slug: hugging-face-resource-groups-api
@@ -376,6 +396,7 @@ apis:
   slug: hugging-face-vps-api
 - baseURL: https://huggingface.co
   baseurl_source: declared
+  conformant_ops: 0
   description: The following endpoints are for use with webhooks.
   name: Hugging Face Webhooks API
   slug: hugging-face-webhooks-api
@@ -448,7 +469,7 @@ apis:
   slug: hugging-face-endpoints-api
 - baseURL: https://huggingface.co
   baseurl_source: declared
-  conformant_ops: 2
+  conformant_ops: 3
   description: Operations for managing and querying models on the Hub
   name: Hugging Face Models API
   phrasing_intents:
@@ -504,7 +525,7 @@ apis:
   slug: hugging-face-repos-api
 - baseURL: https://huggingface.co
   baseurl_source: declared
-  conformant_ops: 1
+  conformant_ops: 7
   description: Operations for managing and querying Spaces on the Hub
   name: Hugging Face Spaces API
   phrasing_intents:
@@ -534,6 +555,7 @@ apis:
   slug: hugging-face-text-generation-api
 - baseURL: https://huggingface.co
   baseurl_source: declared
+  conformant_ops: 4
   description: User account and organization management
   name: Hugging Face Users API
   phrasing_intents:
@@ -594,7 +616,7 @@ arazzos:
 - description: Read an endpoint's current state, then pause it if running or resume it if paused.
   name: Hugging Face Toggle Inference Endpoint State
   slug: hugging-face-toggle-endpoint-state-workflow
-artifact_total: 555
+artifact_total: 557
 collections:
 - collection_type: postman
   name: Hugging Face Dataset Viewer API
@@ -1223,6 +1245,39 @@ common:
   title: Agent Skills Index
   type: AgentSkills
   url: https://huggingface.co/.well-known/agent-skills/index.json
+- group: other
+  title: API Catalog (RFC 9727, live 2026-12-21)
+  type: APICatalog
+  url: https://huggingface.co/.well-known/api-catalog
+- group: other
+  href: https://artifacts.apis.io/hugging-face/well-known/hugging-face-api-catalog.json
+  title: API Catalog (snapshot 2026-12-21)
+  type: APICatalog
+  url: well-known/hugging-face-api-catalog.json
+- group: design
+  href: https://artifacts.apis.io/hugging-face/well-known/hugging-face-oauth-authorization-server.json
+  title: OAuth Authorization Server Metadata (snapshot 2026-12-21)
+  type: OAuthAuthorizationServerMetadata
+  url: well-known/hugging-face-oauth-authorization-server.json
+- group: start
+  href: https://artifacts.apis.io/hugging-face/well-known/hugging-face-api-onboarding.json
+  title: API Onboarding Descriptor (derived from a recorded agent onboarding, 2026-12-21)
+  type: APIOnboarding
+  url: well-known/hugging-face-api-onboarding.json
+- group: auth
+  title: Operation Certification (live-call conformance, 35 operations, 2026-12-21)
+  type: Certification
+  url: https://artifacts.apis.io/hugging-face/certification/status.yml
+- group: design
+  href: https://artifacts.apis.io/hugging-face/json-ld/hugging-face-agent-onboarding-howto.jsonld
+  title: 'HowTo: generate an image with Hugging Face as an AI agent'
+  type: JSONLD
+  url: json-ld/hugging-face-agent-onboarding-howto.jsonld
+- group: design
+  href: https://artifacts.apis.io/hugging-face/json-ld/hugging-face-agent-onboarding-faq.jsonld
+  title: 'FAQ: agent onboarding with Hugging Face'
+  type: JSONLD
+  url: json-ld/hugging-face-agent-onboarding-faq.jsonld
 created: '2024'
 description: Hugging Face operates a platform where the machine‑learning community can create, host, and collaborate on models, datasets, and applications. It offers free public hosting and paid compute, storage, and enterprise solutions—including inference endpoints, GPU resources, and access controls—for teams and organizations building AI.
 examples:
@@ -2467,6 +2522,14 @@ json_structures:
   property_count: 3
   slug: hugging-face-text-generation-inference-usage-structure
 jsonld:
+- class_count: 0
+  name: Hugging Face Agent Onboarding Faq Context
+  property_count: 0
+  slug: hugging-face-agent-onboarding-faq
+- class_count: 0
+  name: Hugging Face Agent Onboarding Howto Context
+  property_count: 0
+  slug: hugging-face-agent-onboarding-howto
 - class_count: 4
   name: Hugging Face Context
   property_count: 15
@@ -2507,10 +2570,10 @@ network: true
 overview: 'Hugging Face publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 54 APIs, including Chat Completions API, Computer Vision API, Data Access API, and 51 more. Tagged areas include Computer Vision, Embeddings, Image Generation, LLM, and Hugging Face.
 
 
-  The Hugging Face catalog on APIs.io includes 7 JSON-LD contexts and 3 Spectral governance rulesets.
+  The Hugging Face catalog on APIs.io includes 9 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Hugging Face''s developer surface includes CLI, authentication, developer portal, documentation, getting-started guide, pricing, API reference, and 110 more developer resources.'
+  Hugging Face''s developer surface includes CLI, authentication, developer portal, documentation, getting-started guide, pricing, API reference, and 117 more developer resources.'
 plans:
 - name: Hugging Face Plans Pricing
   plan_count: 17
@@ -2566,7 +2629,7 @@ scopes:
   summary_line: 19 scopes
 score:
   band: exemplar
-  composite: 85.4
+  composite: 86.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2576,7 +2639,7 @@ score:
       score: 51.2
       weight: 0.15
     - against: base
-      contribution: 2.77
+      contribution: 2.67
       facet: open_source
       score: 100.0
       weight: 0.1
@@ -2586,9 +2649,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 72.26
+    base: 73.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 85.43
+    uncapped: 86.33
   coverage:
     artifact_dirs: 52
     catalog_earned: 93.0
@@ -2596,13 +2659,13 @@ score:
     catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 12.2
+  delta: 0.9
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
     contract_quality: 68.3
     developer_ergonomics: 84.3
-    discoverability: 80.0
+    discoverability: 90.0
     operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -2618,7 +2681,7 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 73.2
+  previous_composite: 85.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2635,9 +2698,9 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 51.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 61.1

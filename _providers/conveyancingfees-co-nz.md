@@ -225,6 +225,7 @@ skill_count: 1
 skills:
 - name: request-conveyancing-quotes
   slug: conveyancingfees-co-nz-request-conveyancing-quotes
+  url: https://artifacts.apis.io/conveyancingfees-co-nz/skills/conveyancingfees-co-nz-request-conveyancing-quotes.md
 slug: conveyancingfees-co-nz
 tags:
 - Company

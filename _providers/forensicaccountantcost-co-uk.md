@@ -177,8 +177,10 @@ skill_count: 2
 skills:
 - name: forensicaccountantcost-co-uk-enquiry-process
   slug: forensicaccountantcost-co-uk-enquiry-process
+  url: https://artifacts.apis.io/forensicaccountantcost-co-uk/skills/forensicaccountantcost-co-uk-enquiry-process.md
 - name: forensicaccountantcost-co-uk-mcp-interaction
   slug: forensicaccountantcost-co-uk-mcp-interaction
+  url: https://artifacts.apis.io/forensicaccountantcost-co-uk/skills/forensicaccountantcost-co-uk-mcp-interaction.md
 slug: forensicaccountantcost-co-uk
 tags:
 - Company

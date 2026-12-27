@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: documented
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 41.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -69,29 +71,75 @@ apis:
   baseurl_source: declared
   description: The A2a API from Rett fra Bonden — 1 operation(s) for a2a.
   name: Rett fra Bonden A2a API
+  phrasing_intents:
+  - id: a2aJsonRpc
+    intent: Send a message between agents
+    question: How do two farmers send a message to each other through the agent-to-agent API?
+  phrasing_ops: 1
   slug: rettfrabonden-com-a2a-api
 - baseURL: https://rettfrabonden.com/api/marketplace
   baseurl_source: declared
   conformant_ops: 1
   description: The Marketplace API from Rett fra Bonden — 8 operation(s) for marketplace.
   name: Rett fra Bonden Marketplace API
+  phrasing_intents:
+  - id: searchProducers
+    intent: Search producers with a natural-language query
+    question: Can I search producers with a Norwegian or English phrase?
+  - id: listProducers
+    intent: List active producers
+    question: Which food producers are currently active on the marketplace?
+  - id: getProducer
+    intent: Get one producer by ID
+    question: How do I look up a single producer's details?
+  - id: discoverProducers
+    intent: Find producers by category, location or distance
+    question: Can I find organic producers within a certain distance of a town?
+  - id: registerProducer
+    intent: Register a new food producer
+    question: How do I register a new farm or food producer?
+  - id: getProducerInfo
+    intent: Get a producer's full profile
+    question: Where do I find a producer's address, products, hours and trust score?
+  - id: geocodePlace
+    intent: Geocode a Norwegian place name to coordinates
+    question: How do I get latitude and longitude for a Norwegian town?
+  - id: getAcpProductFeed
+    intent: Download the ACP product feed
+    question: Is there an ACP-conformant product feed for verified producers?
+  phrasing_ops: 8
   slug: rettfrabonden-com-marketplace-api
 - baseURL: https://rettfrabonden.com/api/marketplace
   baseurl_source: declared
   description: The Mcp API from Rett fra Bonden — 1 operation(s) for mcp.
   name: Rett fra Bonden MCP API
+  phrasing_intents:
+  - id: mcpEndpoint
+    intent: Connect to the Model Context Protocol endpoint
+    question: How do I connect an AI assistant to the Model Context Protocol endpoint?
+  phrasing_ops: 1
   slug: rettfrabonden-com-mcp-api
 - baseURL: https://rettfrabonden.com/api/marketplace
   baseurl_source: declared
   conformant_ops: 1
   description: The Stats API from Rett fra Bonden — 1 operation(s) for stats.
   name: Rett fra Bonden Stats API
+  phrasing_intents:
+  - id: getPlatformStats
+    intent: Get platform statistics
+    question: How many producers and cities does Rett fra Bonden cover?
+  phrasing_ops: 1
   slug: rettfrabonden-com-stats-api
 - baseURL: https://rettfrabonden.com/api/marketplace
   baseurl_source: declared
   conformant_ops: 0
   description: The .well Known API from Rett fra Bonden — 1 operation(s) for .well known.
   name: Rett fra Bonden .well Known API
+  phrasing_intents:
+  - id: getAgentCard
+    intent: Get the marketplace agent card
+    question: What does this marketplace's agent card advertise about its capabilities?
+  phrasing_ops: 1
   slug: rettfrabonden-com-well-known-api
 artifact_total: 18
 common:
@@ -371,7 +419,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 31.8
@@ -387,7 +435,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 52.9
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -404,8 +452,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -424,10 +472,13 @@ skill_count: 3
 skills:
 - name: Find local producers near a Norwegian place
   slug: rettfrabonden-com-find-local-producers
+  url: https://artifacts.apis.io/rettfrabonden-com/skills/rettfrabonden-com-find-local-producers.md
 - name: Answer market-day and certification questions
   slug: rettfrabonden-com-markets-and-certifications
+  url: https://artifacts.apis.io/rettfrabonden-com/skills/rettfrabonden-com-markets-and-certifications.md
 - name: Turn a shopping list into pickup orders
   slug: rettfrabonden-com-shopping-list-to-pickup-order
+  url: https://artifacts.apis.io/rettfrabonden-com/skills/rettfrabonden-com-shopping-list-to-pickup-order.md
 slug: rettfrabonden-com
 tags:
 - Local Food

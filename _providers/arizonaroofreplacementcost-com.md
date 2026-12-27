@@ -223,6 +223,7 @@ skill_count: 1
 skills:
 - name: enquiry-skill
   slug: arizonaroofreplacementcost-com-enquiry-skill
+  url: https://artifacts.apis.io/arizonaroofreplacementcost-com/skills/arizonaroofreplacementcost-com-enquiry-skill.md
 slug: arizonaroofreplacementcost-com
 tags:
 - Roofing

@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,18 +51,52 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 49.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - baseURL: https://api.monetate.net/api/data/v1/{retailerShortname}/production
   baseurl_source: declared
   description: Create and manage data schemas and send customer, product and catalog data into Monetate in real time for use by the decision engine. Covers schema CRUD, schema types, upload history, row-level data P
   name: Monetate Data API
+  phrasing_intents:
+  - id: getDataExampleSchema
+    intent: Get an example data record
+    question: How do I look up one example data record by id?
+  - id: postDataExampleSchema
+    intent: Create or update example_schema records
+    question: How do I send new data into the example_schema table?
+  phrasing_ops: 2
   slug: monetate-data-api
 - baseURL: https://api.monetate.net/api/metadata/v1/{retailerShortname}/production
   baseurl_source: declared
   description: Read-only API returning metadata about a Monetate account so that experience, page-event and custom-target identifiers seen in engine responses and analytics exports can be resolved to human-interpret
   name: Monetate Metadata API
+  phrasing_intents:
+  - id: getMetadataCustomtarget
+    intent: List custom targets
+    question: What custom targets are configured in my account?
+  - id: getMetadataCustomtargetByCustomtargetId
+    intent: Get a custom target
+    question: What details are stored for one custom target?
+  - id: getMetadataPageevent
+    intent: List page events
+    question: What page events have been recorded for my site?
+  - id: getMetadataPageeventByPageeventId
+    intent: Get a page event
+    question: What information is stored for one page event?
+  - id: getMetadataVariant
+    intent: List experience details
+    question: What experiences are configured in my account?
+  - id: getMetadataVariantByVariantId
+    intent: Get an experience
+    question: What are the details of one experience?
+  - id: getMetadataExperienceSummary
+    intent: List experience summaries
+    question: What experience summaries exist in my account?
+  - id: getMetadataExperienceSummaryByExperienceSummaryId
+    intent: Get an experience summary
+    question: What summary information is stored for one experience?
+  phrasing_ops: 10
   slug: monetate-metadata-api
 - description: Hosted Model Context Protocol server published on the monetate.com marketing site, advertised through RFC 8414 OAuth authorization-server metadata and RFC 9728 protected-resource metadata. Provided by
   name: Monetate Website MCP Server
@@ -69,26 +105,72 @@ apis:
   baseurl_source: declared
   description: The Decision API from Monetate — 1 operation(s) for decision.
   name: Monetate Decision API
+  phrasing_intents:
+  - id: decide
+    intent: Request a personalization decision for a device
+    question: How do I ask the engine for personalized actions when a user visits my site?
+  phrasing_ops: 1
   slug: monetate-decision-api
 - baseURL: https://engine.monetate.net/api/engine/v1
   baseurl_source: declared
   description: Product Catalog related endpoints.
   name: Monetate Product Catalog API
+  phrasing_intents:
+  - id: getDefaultcatalog
+    intent: List default catalogs for an account
+    question: Which default catalog is set for my account?
+  - id: postDefaultcatalog
+    intent: Set a default catalog for an account
+    question: How do I set a default catalog for an account?
+  - id: postBulkDefaultcatalog
+    intent: Set default catalogs for several accounts
+    question: Can I set default catalogs for many accounts at once?
+  phrasing_ops: 3
   slug: monetate-product-catalog-api
 - baseURL: https://engine.monetate.net/api/engine/v1
   baseurl_source: declared
   description: Schema related endpoints.
   name: Monetate Schema API
+  phrasing_intents:
+  - id: getSchema
+    intent: List active schemas for decisioning
+    question: Which schemas are currently active for targeting?
+  - id: postSchema
+    intent: Create a schema for sending data
+    question: How do I send data to Monetate?
+  - id: getSchemaBySchemaName
+    intent: Get a schema's details
+    question: What fields does a particular schema have?
+  - id: patchSchemaBySchemaName
+    intent: Update a data schema
+    question: How do I add new columns to an existing data schema?
+  - id: getSchematype
+    intent: List schema types and specs
+    question: What schema types does Monetate support?
+  - id: getSchematypeBySchemaType
+    intent: Get a schema type's details
+    question: What fields does the event schema type require?
+  phrasing_ops: 6
   slug: monetate-schema-api
 - baseURL: https://api.monetate.net/api/auth/v0
   baseurl_source: contract
   description: API methods for manipulating tokens.
   name: Monetate Token API
+  phrasing_intents:
+  - id: getRefresh
+    intent: Request a refreshed token
+    question: How do I get a new token to use for authenticated requests?
+  phrasing_ops: 1
   slug: monetate-token-api
 - baseURL: https://engine.monetate.net/api/engine/v1
   baseurl_source: declared
   description: File upload related endpoints.
   name: Monetate Upload API
+  phrasing_intents:
+  - id: getUploadBySchemaName
+    intent: Get upload history for a schema
+    question: What is the status of the most recent upload for a given schema?
+  phrasing_ops: 1
   slug: monetate-upload-api
 artifact_total: 25
 collections:
@@ -362,7 +444,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 46.8
     contract_governance: 18.2
@@ -376,7 +458,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.2
+  previous_composite: 53.7
   provenance:
     conformance: derived
     contracts:
@@ -392,8 +474,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -420,12 +502,16 @@ skill_count: 4
 skills:
 - name: monetate-load-customer-data
   slug: monetate-load-customer-data
+  url: https://artifacts.apis.io/monetate/skills/monetate-load-customer-data.md
 - name: monetate-mint-api-token
   slug: monetate-mint-api-token
+  url: https://artifacts.apis.io/monetate/skills/monetate-mint-api-token.md
 - name: monetate-request-decisions
   slug: monetate-request-decisions
+  url: https://artifacts.apis.io/monetate/skills/monetate-request-decisions.md
 - name: monetate-resolve-experience-metadata
   slug: monetate-resolve-experience-metadata
+  url: https://artifacts.apis.io/monetate/skills/monetate-resolve-experience-metadata.md
 slug: monetate
 tags:
 - Company

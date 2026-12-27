@@ -1,53 +1,56 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: high
+  label: Public (keyless reads; bearer key for partner scopes)
   onboarding: unknown
   pricing: unknown
-  public: false
+  public: true
   source:
   - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
-    agent_card: false
+    agent_card: conformant
     agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: documented
     markdown_negotiation: true
     mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
     model_metadata: na
-    onboarding_descriptor: false
-    openapi_examples: false
+    onboarding_descriptor: true
+    openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: true
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-12-20'
+  score: 53.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1023
   human_in_the_loop: 42
@@ -55,7 +58,7 @@ agentic_access:
   operation_count: 1245
   slug: bitpont-com-agentic-access
   summary_line: 1245 operations · 1023 acting · 42 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://www.bitpont.com/api/v1
   baseurl_source: declared
@@ -297,18 +300,110 @@ apis:
   description: The Workflows API from Bitpont — 3 operation(s) for workflows.
   name: Bitpont Workflows API
   slug: bitpont-com-workflows-api
-artifact_total: 57
+- baseURL: https://www.bitpont.com/api/v1
+  baseurl_source: declared
+  description: The Compatibility reads API from Bitpont, for compatibility reads.
+  name: Bitpont Compatibility reads API
+  slug: bitpont-com-compatibility-reads-api
+artifact_total: 59
 common:
-- group: other
-  href: https://artifacts.apis.io/bitpont-com/capabilities/bitpont-com-capability-edges.yml
-  title: Bitpont Business Capability Map
-  type: CapabilityMap
-  url: capabilities/bitpont-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/bitpont-com/skills/_index.yml
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/bitpont-com/conventions/bitpont-com-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/bitpont-com-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/bitpont-com/sandbox/bitpont-com-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/bitpont-com-sandbox.yml
+- group: design
+  href: https://artifacts.apis.io/bitpont-com/lifecycle/bitpont-com-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/bitpont-com-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/bitpont-com/a2a/bitpont-com-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/bitpont-com-a2a.yml
+- group: auth
+  href: https://artifacts.apis.io/bitpont-com/well-known/bitpont-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bitpont-com-security.txt
+- group: agent
+  href: https://artifacts.apis.io/bitpont-com/well-known/bitpont-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bitpont-com-well-known.yml
+- group: auth
+  href: https://artifacts.apis.io/bitpont-com/security/bitpont-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/bitpont-com-vulnerability-disclosure.yml
+- group: auth
+  title: ''
+  type: Authentication
+  url: https://www.bitpont.com/developers/authentication/
+- group: commercial
+  title: ''
+  type: Plans
+  url: https://www.bitpont.com/api/v1/access-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.bitpont.com/developers/free-access/
+- group: operate
+  title: ''
+  type: RateLimits
+  url: https://www.bitpont.com/api/v1/access-policy
+- group: design
+  title: ''
+  type: Errors
+  url: https://www.bitpont.com/developers/errors/
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.bitpont.com/contact/
+- group: other
+  title: ''
+  type: APICatalog
+  url: https://www.bitpont.com/.well-known/api-catalog
+- group: agent
+  title: ''
+  type: LLMsTxt
+  url: https://www.bitpont.com/llms.txt
+- group: start
+  title: ''
+  type: Onboarding
+  url: https://www.bitpont.com/.well-known/api-onboarding
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://www.bitpont.com/status/
+- group: auth
+  title: ''
+  type: SecurityTxt
+  url: https://www.bitpont.com/.well-known/security.txt
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://www.bitpont.com/developers/quickstart/#sandbox
+- group: company
+  title: ''
+  type: About
+  url: https://www.bitpont.com/about/
+- group: other
+  href: https://artifacts.apis.io/bitpont-com/capabilities/bitpont-com-capability-edges.yml
+  title: Bitpont Business Capability Map
+  type: X-CapabilityMap
+  url: capabilities/bitpont-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/bitpont-com/agentic-access/bitpont-com-agentic-access.yml
   title: ''
@@ -372,12 +467,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/bitpont-com/hosts/bitpont-com-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/bitpont-com-hosts.yml
 - group: other
   href: https://artifacts.apis.io/bitpont-com/vendors/bitpont-com-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/bitpont-com-vendors.yml
 - group: auth
   title: ''
@@ -449,37 +544,37 @@ modified: '2026-11-24'
 name: Bitpont
 nav: Providers
 network: true
-overview: 'Bitpont publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 48 APIs, including Aave Reads API, Across API, Agent Marinade API, and 45 more. Tagged areas include Company, Cryptocurrency, Exchange, DeFi, and Multi-Chain.
+overview: 'Bitpont publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 49 APIs, including Aave Reads API, Across API, Agent Marinade API, and 46 more. Tagged areas include Company, Cryptocurrency, Exchange, DeFi, and Multi-Chain.
 
 
   The Bitpont catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bitpont''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, and 22 more developer resources.'
+  Bitpont''s developer surface includes sandbox, authentication, pricing, support, changelog, documentation, API reference, and 41 more developer resources.'
 random_paper: 12
 rules:
 - authorship: generated
-  effective_rule_count: 99
+  effective_rule_count: 105
   extends:
   - spectral:oas
   name: Bitpont API Rules
-  rule_count: 58
+  rule_count: 64
   severity_counts:
-    error: 39
+    error: 44
     hint: 0
     info: 2
-    warn: 17
+    warn: 18
   slug: bitpont-com-rules
 score:
-  band: developing
-  composite: 47.6
+  band: strong
+  composite: 55.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.51
+      contribution: 1.31
       facet: regulatory
       mean: 20.6
-      score: 24.0
+      score: 29.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -487,39 +582,39 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.82
+    base: 54.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.63
+    uncapped: 54.95
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 27
     catalog_earned: 56.2
     catalog_earned_first_party: 0.0
     catalog_gap: 58.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 6.7
   facets:
-    access_clarity: 17.0
+    access_clarity: 25.5
     contract_governance: 22.0
-    contract_quality: 71.4
-    developer_ergonomics: 66.7
-    discoverability: 75.0
-    operational_transparency: 23.8
+    contract_quality: 71.0
+    developer_ergonomics: 73.7
+    discoverability: 91.7
+    operational_transparency: 38.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.5
+  previous_composite: 48.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 48
+      marker_coverage: 93.9
+      total: 49
     mcp: first-party
     skills: unknown
   regulatory:
@@ -527,10 +622,10 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 24.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 29.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -543,12 +638,18 @@ security:
   name: Bitpont Domain Security
   slug: bitpont-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Bitpont Vulnerability Disclosure
+  slug: bitpont-com-vulnerability-disclosure
+  summary_line: security.txt · contact published
 skill_count: 2
 skills:
 - name: bitpont-com-prepare-treasury-payment
   slug: bitpont-com-prepare-treasury-payment
+  url: https://artifacts.apis.io/bitpont-com/skills/bitpont-com-prepare-treasury-payment.md
 - name: bitpont-com-tron-swap
   slug: bitpont-com-tron-swap
+  url: https://artifacts.apis.io/bitpont-com/skills/bitpont-com-tron-swap.md
 slug: bitpont-com
 tags:
 - Company

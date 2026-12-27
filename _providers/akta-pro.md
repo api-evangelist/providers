@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 54.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -518,8 +520,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -538,12 +540,16 @@ skill_count: 4
 skills:
 - name: akta-pro-add-missing-company
   slug: akta-pro-add-missing-company
+  url: https://artifacts.apis.io/akta-pro/skills/akta-pro-add-missing-company.md
 - name: akta-pro-generate-company-list
   slug: akta-pro-generate-company-list
+  url: https://artifacts.apis.io/akta-pro/skills/akta-pro-generate-company-list.md
 - name: akta-pro-monitor-company-news
   slug: akta-pro-monitor-company-news
+  url: https://artifacts.apis.io/akta-pro/skills/akta-pro-monitor-company-news.md
 - name: akta-pro-resolve-and-enrich-company
   slug: akta-pro-resolve-and-enrich-company
+  url: https://artifacts.apis.io/akta-pro/skills/akta-pro-resolve-and-enrich-company.md
 slug: akta-pro
 tags:
 - Company

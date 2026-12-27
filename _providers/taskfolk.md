@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 72.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://taskfolk.ai/api
@@ -1060,7 +1062,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
@@ -1074,7 +1076,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 69.2
+  previous_composite: 69.6
   provenance:
     conformance: first-party
     contracts:
@@ -1090,8 +1092,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1110,14 +1112,19 @@ skill_count: 5
 skills:
 - name: taskfolk-agent-session-lifecycle
   slug: taskfolk-agent-session-lifecycle
+  url: https://artifacts.apis.io/taskfolk/skills/taskfolk-agent-session-lifecycle.md
 - name: taskfolk-product
   slug: taskfolk-product.skill
+  url: https://artifacts.apis.io/taskfolk/skills/taskfolk-product.skill.md
 - name: taskfolk-safe-writes-and-restore
   slug: taskfolk-safe-writes-and-restore
+  url: https://artifacts.apis.io/taskfolk/skills/taskfolk-safe-writes-and-restore.md
 - name: taskfolk-triage-and-plan
   slug: taskfolk-triage-and-plan
+  url: https://artifacts.apis.io/taskfolk/skills/taskfolk-triage-and-plan.md
 - name: taskfolk-webhook-consumer
   slug: taskfolk-webhook-consumer
+  url: https://artifacts.apis.io/taskfolk/skills/taskfolk-webhook-consumer.md
 slug: taskfolk
 tags:
 - Project Management

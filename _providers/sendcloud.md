@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: served
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 63.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 0
@@ -1225,10 +1227,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.28
+      contribution: 2.24
       facet: regulatory
       mean: 20.4
-      score: 35.6
+      score: 35.3
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -1238,7 +1240,7 @@ score:
       weight: 0.1
     base: 74.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 81.81
+    uncapped: 81.76
   coverage:
     artifact_dirs: 45
     catalog_earned: 96.0
@@ -1246,7 +1248,7 @@ score:
     catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 0.0
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
@@ -1268,7 +1270,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 82.3
+  previous_composite: 81.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1284,9 +1286,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 35.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 35.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1309,12 +1311,16 @@ skill_count: 4
 skills:
 - name: sendcloud-create-and-announce-shipment
   slug: sendcloud-create-and-announce-shipment
+  url: https://artifacts.apis.io/sendcloud/skills/sendcloud-create-and-announce-shipment.md
 - name: sendcloud-create-and-retrieve-parcel
   slug: sendcloud-create-and-retrieve-parcel
+  url: https://artifacts.apis.io/sendcloud/skills/sendcloud-create-and-retrieve-parcel.md
 - name: sendcloud-create-return
   slug: sendcloud-create-return
+  url: https://artifacts.apis.io/sendcloud/skills/sendcloud-create-return.md
 - name: sendcloud-orders-batch-create-and-retrieve
   slug: sendcloud-orders-batch-create-and-retrieve
+  url: https://artifacts.apis.io/sendcloud/skills/sendcloud-orders-batch-create-and-retrieve.md
 slug: sendcloud
 solutions:
 - description: EUR 33/month - 400 labels/month, 3 integrations, branded tracking.

@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
@@ -62,86 +64,285 @@ apis:
   baseurl_source: declared
   description: Access AI-generated insights on records
   name: Salesforce Einstein AI Record Insights API
+  phrasing_intents:
+  - id: getAIRecordInsights
+    intent: Get AI record insights for records
+    question: What factors does Einstein predict are driving a lead's conversion?
+  phrasing_ops: 1
   slug: salesforce-einstein-ai-record-insights-api
 - baseURL: https://api.einstein.ai/v2/vision
   baseurl_source: declared
   description: Monitor API usage and limits
   name: Salesforce Einstein API Usage API
+  phrasing_intents:
+  - id: getApiUsage
+    intent: Get Einstein API usage for the account
+    question: How much have I used the Einstein APIs this month?
+  phrasing_ops: 1
   slug: salesforce-einstein-api-usage-api
 - baseURL: https://api.einstein.ai/v2/vision
   baseurl_source: declared
   description: Manage Einstein Bot definitions
   name: Salesforce Einstein Bot Definitions API
+  phrasing_intents:
+  - id: listBots
+    intent: List Einstein Bots
+    question: Which Einstein Bots are configured in my org?
+  - id: getBot
+    intent: Get an Einstein Bot
+    question: How do I see the details of one Einstein Bot?
+  phrasing_ops: 2
   slug: salesforce-einstein-bot-definitions-api
 - baseURL: https://api.einstein.ai/v2/vision
   baseurl_source: declared
   description: Manage bot versions
   name: Salesforce Einstein Bot Versions API
+  phrasing_intents:
+  - id: listBotVersions
+    intent: List versions of an Einstein bot
+    question: Which versions of my Einstein bot exist?
+  - id: getBotVersion
+    intent: Get one version of an Einstein bot
+    question: What are the details of a specific Einstein bot version?
+  phrasing_ops: 2
   slug: salesforce-einstein-bot-versions-api
 - baseURL: https://api.einstein.ai/v2/vision
   baseurl_source: declared
   description: Manage analytics dashboards
   name: Salesforce Einstein Dashboards API
+  phrasing_intents:
+  - id: listDashboards
+    intent: List Einstein Analytics dashboards
+    question: Which Einstein Analytics dashboards exist in my org?
+  - id: getDashboard
+    intent: Get an Einstein Analytics dashboard
+    question: What does a specific Einstein Analytics dashboard contain?
+  phrasing_ops: 2
   slug: salesforce-einstein-dashboards-api
 - baseURL: https://api.einstein.ai/v2/vision
   baseurl_source: declared
   description: Manage text datasets for training models
   name: Salesforce Einstein Datasets API
+  phrasing_intents:
+  - id: listDatasets
+    intent: List text classification datasets
+    question: Which text classification datasets exist in my Einstein account?
+  - id: createDataset
+    intent: Create a text classification dataset
+    question: How do I create a new text classification dataset for Einstein?
+  - id: getDataset
+    intent: Get a text classification dataset
+    question: What are the details of one text classification dataset?
+  - id: deleteDataset
+    intent: Delete a text classification dataset
+    question: How do I delete a text classification dataset and its models?
+  phrasing_ops: 4
   slug: salesforce-einstein-datasets-api
 - baseURL: https://api.einstein.ai/v2/vision
   baseurl_source: declared
   description: Manage training examples within datasets
   name: Salesforce Einstein Examples API
+  phrasing_intents:
+  - id: listExamples
+    intent: List text examples in a dataset
+    question: What labeled text examples are in my Einstein dataset?
+  - id: addExample
+    intent: Add a labeled text example to a dataset
+    question: How do I add a new labeled example to an Einstein dataset?
+  phrasing_ops: 2
   slug: salesforce-einstein-examples-api
 - baseURL: https://api.einstein.ai/v2/vision
   baseurl_source: declared
   description: Provide feedback on generated content
   name: Salesforce Einstein Feedback API
+  phrasing_intents:
+  - id: submitFeedback
+    intent: Rate AI-generated content
+    question: How do I tell Einstein GPT whether a generated response was good or bad?
+  phrasing_ops: 1
   slug: salesforce-einstein-feedback-api
 - baseURL: https://api.einstein.ai/v2/vision
   baseurl_source: declared
   description: Generate AI-powered content
   name: Salesforce Einstein Generations API
+  phrasing_intents:
+  - id: generateFromPrompt
+    intent: Generate content from a prompt template
+    question: How do I generate personalized content from a prompt template?
+  - id: completePrompt
+    intent: Complete a raw prompt with the language model
+    question: Can I send raw text straight to the LLM without a template?
+  - id: chatGeneration
+    intent: Generate a chat response with message history
+    question: How do I generate a chat reply that remembers the conversation history?
+  phrasing_ops: 3
   slug: salesforce-einstein-generations-api
 - baseURL: https://api.einstein.ai/v2/vision
   baseurl_source: declared
   description: Manage analytics lenses (datasets)
   name: Salesforce Einstein Lenses API
+  phrasing_intents:
+  - id: listLenses
+    intent: List analytics lenses
+    question: Which analytics lenses are available in my Wave instance?
+  - id: getLens
+    intent: Get an analytics lens
+    question: What are the details of a specific analytics lens?
+  phrasing_ops: 2
   slug: salesforce-einstein-lenses-api
 - baseURL: https://api.einstein.ai/v2/vision
   baseurl_source: declared
   description: Send and receive bot messages
   name: Salesforce Einstein Messages API
+  phrasing_intents:
+  - id: sendMessage
+    intent: Send a message to a bot session
+    question: How do I send a user message to a bot session?
+  - id: getMessages
+    intent: Get a bot session's message history
+    question: What has been said in a bot session so far?
+  phrasing_ops: 2
   slug: salesforce-einstein-messages-api
 - baseURL: https://api.einstein.ai/v2/vision
   baseurl_source: declared
   description: Manage Einstein Discovery prediction models
   name: Salesforce Einstein Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List Einstein Discovery prediction models
+    question: Which Einstein Discovery prediction models have I built?
+  - id: getModel
+    intent: Get an Einstein Discovery prediction model
+    question: What are the details of one Discovery prediction model?
+  - id: deleteModel
+    intent: Delete an Einstein Discovery prediction model
+    question: How do I delete a Discovery prediction model?
+  - id: getEinsteinLlmModels
+    intent: List generative AI models for content generation
+    question: Which generative AI models can I use for content generation?
+  - id: getEinsteinLlmModelsByModelId
+    intent: Get a generative AI model's details
+    question: What are the details of one generative AI model?
+  - id: listModelsForDataset
+    intent: List models trained on a dataset
+    question: Which models were trained on a particular dataset?
+  - id: trainModel
+    intent: Train a text classification model on a dataset
+    question: How do I train a text classification model on my dataset?
+  - id: retrainModel
+    intent: Retrain an existing model with more data
+    question: Can I retrain a model I already built with additional data?
+  phrasing_ops: 11
   slug: salesforce-einstein-models-api
 - baseURL: https://api.einstein.ai/v2/vision
   baseurl_source: declared
   description: Manage Einstein prediction definitions
   name: Salesforce Einstein Prediction Definitions API
+  phrasing_intents:
+  - id: listPredictionDefinitions
+    intent: List Einstein prediction definitions
+    question: Which prediction definitions exist in my org?
+  - id: createPredictionDefinition
+    intent: Create an Einstein prediction definition
+    question: How do I build a prediction that scores accounts?
+  - id: getPredictionDefinition
+    intent: Get an Einstein prediction definition
+    question: What type and object does a prediction definition use?
+  - id: updatePredictionDefinition
+    intent: Update an Einstein prediction definition
+    question: Can I change the object a prediction runs on?
+  - id: deletePredictionDefinition
+    intent: Delete an Einstein prediction definition
+    question: How do I remove a prediction definition?
+  phrasing_ops: 5
   slug: salesforce-einstein-prediction-definitions-api
 - baseURL: https://api.einstein.ai/v2/vision
   baseurl_source: declared
   description: Make predictions using Discovery models
   name: Salesforce Einstein Predictions API
+  phrasing_intents:
+  - id: predict
+    intent: Make a prediction with an Einstein Discovery model
+    question: How do I get an explanation for a forecast from an Einstein Discovery model?
+  - id: analyzeSentiment
+    intent: Analyze text sentiment
+    question: How do I score the sentiment of a customer review?
+  - id: detectIntent
+    intent: Detect the intent behind text
+    question: How do I classify a customer message into a custom intent?
+  - id: listPredictions
+    intent: List predictions for a prediction definition
+    question: What predictions has a given Einstein Discovery model made?
+  - id: predictImage
+    intent: Classify an image with a trained model
+    question: How do I classify a product photo with a trained image model?
+  - id: detectObjects
+    intent: Detect objects in an image
+    question: How do I find the bounding boxes of objects in a picture?
+  phrasing_ops: 6
   slug: salesforce-einstein-predictions-api
 - baseURL: https://api.einstein.ai/v2/vision
   baseurl_source: declared
   description: Manage prompt templates for content generation
   name: Salesforce Einstein Prompt Templates API
+  phrasing_intents:
+  - id: listPromptTemplates
+    intent: List prompt templates
+    question: Which prompt templates exist in my org for Einstein Generative AI?
+  - id: createPromptTemplate
+    intent: Create a prompt template
+    question: How do I create a reusable prompt template for Einstein Generative AI?
+  - id: getPromptTemplate
+    intent: Get a prompt template
+    question: What does a particular prompt template contain?
+  - id: updatePromptTemplate
+    intent: Update a prompt template
+    question: Can I change the text of an existing prompt template?
+  - id: deletePromptTemplate
+    intent: Delete a prompt template
+    question: How do I delete a prompt template I no longer use?
+  phrasing_ops: 5
   slug: salesforce-einstein-prompt-templates-api
 - baseURL: https://api.einstein.ai/v2/vision
   baseurl_source: declared
   description: Manage bot conversation sessions
   name: Salesforce Einstein Sessions API
+  phrasing_intents:
+  - id: createSession
+    intent: Start a conversation with an Einstein Bot
+    question: How do I start a new chat session with an Einstein Bot?
+  - id: getSession
+    intent: Get the status of a bot session
+    question: Is a bot session still active?
+  - id: endSession
+    intent: End a bot conversation session
+    question: How do I end a customer's chat with an Einstein Bot?
+  phrasing_ops: 3
   slug: salesforce-einstein-sessions-api
 - baseURL: https://api.einstein.ai/v2/vision
   baseurl_source: declared
   description: Manage Einstein Discovery stories
   name: Salesforce Einstein Stories API
+  phrasing_intents:
+  - id: listStories
+    intent: List Einstein Discovery stories
+    question: Which Einstein Discovery stories have I created?
+  - id: createStory
+    intent: Create an Einstein Discovery story
+    question: How do I get Einstein Discovery to analyze a dataset and write a story?
+  - id: getStory
+    intent: Get an Einstein Discovery story
+    question: What are the details of one Einstein Discovery story?
+  - id: updateStory
+    intent: Update an Einstein Discovery story
+    question: Can I change the dataset or outcome variable of an existing story?
+  - id: deleteStory
+    intent: Delete an Einstein Discovery story
+    question: How do I delete an Einstein Discovery story?
+  - id: getStoryStats
+    intent: Get statistics from an Einstein Discovery story
+    question: What insights and statistics does an Einstein Discovery story give me?
+  phrasing_ops: 6
   slug: salesforce-einstein-stories-api
 artifact_total: 113
 collections:
@@ -636,13 +837,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 48.7
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 57.0
     catalog_earned_first_party: 0.0
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 36.2
     contract_governance: 27.3
@@ -650,7 +851,7 @@ score:
     developer_ergonomics: 57.0
     discoverability: 69.6
     operational_transparency: 14.3
-  previous_composite: 48.4
+  previous_composite: 48.7
   provenance:
     agentic_access: derived
     contracts:
@@ -664,8 +865,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -216,8 +216,10 @@ skill_count: 2
 skills:
 - name: binruleschecker-co-uk-enquiry-process
   slug: binruleschecker-co-uk-enquiry-process
+  url: https://artifacts.apis.io/binruleschecker-co-uk/skills/binruleschecker-co-uk-enquiry-process.md
 - name: binruleschecker-co-uk-mcp-workflow
   slug: binruleschecker-co-uk-mcp-workflow
+  url: https://artifacts.apis.io/binruleschecker-co-uk/skills/binruleschecker-co-uk-mcp-workflow.md
 slug: binruleschecker-co-uk
 tags:
 - Company

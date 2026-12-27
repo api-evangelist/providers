@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 46
   human_in_the_loop: 1
@@ -61,7 +63,7 @@ agentic_access:
   operation_count: 117
   slug: kore-wireless-agentic-access
   summary_line: 117 operations · 46 acting · 1 human-in-the-loop
-api_count: 8
+api_count: 9
 apis:
 - baseURL: https://api.korewireless.com/connectivity
   baseurl_source: declared
@@ -648,7 +650,7 @@ apis:
     question: How much data has one of my SIMs used?
   phrasing_ops: 2
   slug: kore-wireless-usagerecords-resource-api
-artifact_total: 59
+artifact_total: 96
 asyncapis:
 - description: ''
   name: Kore Wireless Event Streams Webhooks
@@ -680,6 +682,41 @@ collections:
   slug: open-kore-wireless-webhook
 common:
 - group: commercial
+  href: https://artifacts.apis.io/kore-wireless/finops/kore-wireless-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/kore-wireless-finops.yml
+- group: design
+  href: https://artifacts.apis.io/kore-wireless/rules/kore-wireless-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kore-wireless-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kore-wireless/json-ld/kore-wireless-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/kore-wireless-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/kore-wireless/vocabulary/kore-wireless-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/kore-wireless-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/kore-wireless/lifecycle/kore-wireless-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/kore-wireless-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/kore-wireless/hosts/kore-wireless-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/kore-wireless-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/kore-wireless/vendors/kore-wireless-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/kore-wireless-vendors.yml
+- group: commercial
   href: https://artifacts.apis.io/kore-wireless/plans/kore-wireless-plans-pricing.yml
   title: ''
   type: Plans
@@ -691,7 +728,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/kore-wireless/capabilities/kore-wireless-capability-edges.yml
   title: KORE Wireless Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/kore-wireless-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/kore-wireless/overlays/kore-wireless-connectivity-pro-overlay.yaml
@@ -952,18 +989,132 @@ finops:
   slug: kore-wireless-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: 200GetClient
+  property_count: 1
+  slug: kore-wireless-200-get-client
+- name: 200GetClients
+  property_count: 2
+  slug: kore-wireless-200-get-clients
+- name: 200GetToken
+  property_count: 4
+  slug: kore-wireless-200-get-token
+- name: 201CreateClient
+  property_count: 9
+  slug: kore-wireless-201-create-client
+- name: AccountRequest
+  property_count: 2
+  slug: kore-wireless-account-request
+- name: Account
+  property_count: 5
+  slug: kore-wireless-account
+- name: AllAccounts
+  property_count: 1
+  slug: kore-wireless-all-accounts
+- name: CommandMode
+  property_count: 0
+  slug: kore-wireless-command-mode
+- name: Command
+  property_count: 12
+  slug: kore-wireless-command
+- name: CreateClient
+  property_count: 4
+  slug: kore-wireless-create-client
+- name: DataSession
+  property_count: 16
+  slug: kore-wireless-data-session
+- name: ip_command_enum_payload_type
+  property_count: 0
+  slug: kore-wireless-ip-command-enum-payload-type
+- name: PaginatedSecretResponse
+  property_count: 2
+  slug: kore-wireless-paginated-secret-response
+- name: Ping200
+  property_count: 1
+  slug: kore-wireless-ping200
+- name: PlatformMapping
+  property_count: 1
+  slug: kore-wireless-platform-mapping
+- name: RatePlan
+  property_count: 19
+  slug: kore-wireless-rate-plan
+- name: SecretCreated
+  property_count: 5
+  slug: kore-wireless-secret-created
+- name: SecretResponse
+  property_count: 4
+  slug: kore-wireless-secret-response
+- name: sim_enum_status_update
+  property_count: 0
+  slug: kore-wireless-sim-enum-status-update
+- name: SimResetStatus
+  property_count: 0
+  slug: kore-wireless-sim-reset-status
+- name: Sim
+  property_count: 24
+  slug: kore-wireless-sim
+- name: SimStatus
+  property_count: 0
+  slug: kore-wireless-sim-status
+- name: SIMUsageList
+  property_count: 2
+  slug: kore-wireless-simusage-list
+- name: supersim.v1.esim_profile
+  property_count: 14
+  slug: kore-wireless-supersim-v1-esim-profile
+- name: supersim.v1.fleet
+  property_count: 15
+  slug: kore-wireless-supersim-v1-fleet
+- name: supersim.v1.ip_command
+  property_count: 13
+  slug: kore-wireless-supersim-v1-ip-command
+- name: supersim.v1.network_access_profile.network_access_profile_network
+  property_count: 6
+  slug: kore-wireless-supersim-v1-network-access-profile-network-access-profile-network
+- name: supersim.v1.network_access_profile
+  property_count: 7
+  slug: kore-wireless-supersim-v1-network-access-profile
+- name: supersim.v1.network
+  property_count: 5
+  slug: kore-wireless-supersim-v1-network
+- name: supersim.v1.settings_update
+  property_count: 8
+  slug: kore-wireless-supersim-v1-settings-update
+- name: supersim.v1.sim.billing_period
+  property_count: 8
+  slug: kore-wireless-supersim-v1-sim-billing-period
+- name: supersim.v1.sim
+  property_count: 10
+  slug: kore-wireless-supersim-v1-sim
+- name: supersim.v1.sim.sim_ip_address
+  property_count: 2
+  slug: kore-wireless-supersim-v1-sim-sim-ip-address
+- name: supersim.v1.sms_command
+  property_count: 9
+  slug: kore-wireless-supersim-v1-sms-command
+- name: supersim.v1.usage_record
+  property_count: 11
+  slug: kore-wireless-supersim-v1-usage-record
+- name: UsageList
+  property_count: 2
+  slug: kore-wireless-usage-list
+jsonld:
+- class_count: 120
+  name: Kore Wireless Context
+  property_count: 134
+  slug: kore-wireless-context
 layout: provider
 modified: '2026-07-25'
 name: KORE Wireless
 nav: Providers
 network: true
-overview: 'KORE Wireless publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Account API, Accounts API, Activation Profiles API, and 32 more. Tagged areas include Telecommunications, United States, IoT, eSIM, and Connectivity.
+overview: 'KORE Wireless publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Account API, Accounts API, Activation Profiles API, and 32 more. Tagged areas include Telecommunications, United States, IoT, eSIM, and Connectivity.
 
 
-  The KORE Wireless catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The KORE Wireless catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  KORE Wireless'' developer surface includes authentication, documentation, API reference, developer console, signup flow, engineering blog, product news, and 50 more developer resources.'
+  KORE Wireless'' developer surface includes authentication, documentation, API reference, developer console, signup flow, engineering blog, product news, and 57 more developer resources.'
 plans:
 - name: KORE Wireless Plans Pricing
   plan_count: 7
@@ -974,25 +1125,25 @@ plans:
 random_paper: 36
 rules:
 - authorship: generated
-  effective_rule_count: 108
+  effective_rule_count: 111
   extends:
   - spectral:oas
   name: KORE Wireless API Rules
-  rule_count: 67
+  rule_count: 70
   severity_counts:
-    error: 50
+    error: 41
     hint: 0
-    info: 7
-    warn: 10
+    info: 13
+    warn: 16
   slug: kore-wireless-rules
 scopes:
 - name: KORE Wireless Scopes
-  scope_count: 0
+  scope_count: 7
   slug: kore-wireless-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+  summary_line: 7 scopes · clientCredentials
 score:
   band: strong
-  composite: 56.4
+  composite: 61.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1007,24 +1158,24 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 54.82
+    base: 59.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.38
+    uncapped: 61.11
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 59.5
+    artifact_dirs: 44
+    catalog_earned: 80.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 55.5
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.5
+  delta: 4.7
   facets:
     access_clarity: 51.1
-    contract_governance: 31.8
-    contract_quality: 59.2
+    contract_governance: 35.6
+    contract_quality: 72.6
     developer_ergonomics: 63.4
     discoverability: 80.4
-    operational_transparency: 40.5
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1038,7 +1189,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 57.9
+  previous_composite: 56.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1055,8 +1206,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 28.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1077,18 +1228,24 @@ security:
   summary_line: no policy recorded
 skill_count: 6
 skills:
-- name: Authorize against KORE and manage API Clients
+- name: authorize-against-kore-and-manage-api-clients
   slug: kore-wireless-authorize-and-manage-api-clients
-- name: Exchange machine-to-machine messages with devices
+  url: https://artifacts.apis.io/kore-wireless/skills/kore-wireless-authorize-and-manage-api-clients.md
+- name: exchange-machine-to-machine-messages-with-devices
   slug: kore-wireless-exchange-device-messages
-- name: Register Super SIMs and control which networks they use
+  url: https://artifacts.apis.io/kore-wireless/skills/kore-wireless-exchange-device-messages.md
+- name: register-super-sims-and-control-which-networks-they-use
   slug: kore-wireless-manage-super-sim-fleet
-- name: Provision and manage a KORE ConnectivityPro subscription
+  url: https://artifacts.apis.io/kore-wireless/skills/kore-wireless-manage-super-sim-fleet.md
+- name: provision-and-manage-a-kore-connectivitypro-subscription
   slug: kore-wireless-provision-connectivity-subscription
-- name: Receive and verify KORE webhooks and event streams
+  url: https://artifacts.apis.io/kore-wireless/skills/kore-wireless-provision-connectivity-subscription.md
+- name: receive-and-verify-kore-webhooks-and-event-streams
   slug: kore-wireless-receive-and-verify-events
-- name: Report connectivity usage across KORE products
+  url: https://artifacts.apis.io/kore-wireless/skills/kore-wireless-receive-and-verify-events.md
+- name: report-connectivity-usage-across-kore-products
   slug: kore-wireless-report-connectivity-usage
+  url: https://artifacts.apis.io/kore-wireless/skills/kore-wireless-report-connectivity-usage.md
 slug: kore-wireless
 tags:
 - Telecommunications

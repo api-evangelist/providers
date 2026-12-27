@@ -249,8 +249,10 @@ skill_count: 2
 skills:
 - name: compare-conveyancing-routes
   slug: comparemyconveyancing-co-uk-compare-conveyancing-routes
+  url: https://artifacts.apis.io/comparemyconveyancing-co-uk/skills/comparemyconveyancing-co-uk-compare-conveyancing-routes.md
 - name: submit-conveyancing-enquiry
   slug: comparemyconveyancing-co-uk-submit-conveyancing-enquiry
+  url: https://artifacts.apis.io/comparemyconveyancing-co-uk/skills/comparemyconveyancing-co-uk-submit-conveyancing-enquiry.md
 slug: comparemyconveyancing-co-uk
 tags:
 - Company

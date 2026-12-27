@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 58.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -64,12 +66,43 @@ apis:
   conformant_ops: 1
   description: The CoreApi__service-info API from Mem — 1 operation(s) for coreapi__service-info.
   name: Mem CoreApi__service-info API
+  phrasing_intents:
+  - id: get_service_info_v1_service_info_get
+    intent: Get Mem service info
+    question: What is the current version and status of the Mem service?
+  phrasing_ops: 1
   slug: mem-coreapi-service-info-api
 - baseURL: https://api.mem.ai
   baseurl_source: declared
   conformant_ops: 0
   description: The external API from Mem — 53 operation(s) for external.
   name: Mem External API
+  phrasing_intents:
+  - id: getPublicClientOpenApiJson
+    intent: Get the public client OpenAPI JSON schema
+    question: Where is the OpenAPI JSON schema for the public client API?
+  - id: getPublicClientOpenApiYaml
+    intent: Get the public client OpenAPI YAML schema
+    question: Where is the public client OpenAPI YAML schema?
+  - id: app_src_api_routes_external_v0_views_root
+    intent: Get the public client root
+    question: What does the public client root endpoint return?
+  - id: app_src_api_routes_external_v0_views_create_mem
+    intent: Create a Mem
+    question: How do I create a Mem from raw content?
+  - id: app_src_api_routes_external_v0_views_append_mem
+    intent: Append to an existing Mem
+    question: How do I add more content to a Mem I already created?
+  - id: app_src_api_routes_external_v0_views_batch_create_mems
+    intent: Create many Mems at once
+    question: Can I create several Mems in one request?
+  - id: app_src_api_routes_external_v1_mem_it_views_mem_it
+    intent: Remember something with Mem It
+    question: How do I remember a web page or email with Mem?
+  - id: app_src_api_routes_external_v1_notes_views_create_note
+    intent: Create a note
+    question: How do I create a note from a Markdown block?
+  phrasing_ops: 63
   slug: mem-external-api
 artifact_total: 17
 collections:
@@ -338,8 +371,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -358,10 +391,13 @@ skill_count: 3
 skills:
 - name: Capture a note and file it into a collection
   slug: mem-capture-and-organize-note
+  url: https://artifacts.apis.io/mem/skills/mem-capture-and-organize-note.md
 - name: Capture anything with Mem It (asynchronous intelligent save)
   slug: mem-it-capture
+  url: https://artifacts.apis.io/mem/skills/mem-it-capture.md
 - name: Search and retrieve notes with semantic + attachment context
   slug: mem-search-and-retrieve
+  url: https://artifacts.apis.io/mem/skills/mem-search-and-retrieve.md
 slug: mem
 tags:
 - Company

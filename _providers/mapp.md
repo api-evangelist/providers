@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: served
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 52.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - baseURL: https://{engage-host}/api/rest/v19
@@ -1202,7 +1204,7 @@ score:
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.5
+  delta: 0.0
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
@@ -1215,7 +1217,7 @@ score:
     countries:
     - germany
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 71.2
+  previous_composite: 69.7
   provenance:
     conformance: first-party
     contracts:
@@ -1241,8 +1243,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 28.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1269,18 +1271,25 @@ skill_count: 7
 skills:
 - name: Run a Mapp Intelligence analysis through the Analytics API
   slug: mapp-analytics-run-analysis
+  url: https://artifacts.apis.io/mapp/skills/mapp-analytics-run-analysis.md
 - name: Pull Mapp Engage audit events into a SIEM
   slug: mapp-audit-log-to-siem
+  url: https://artifacts.apis.io/mapp/skills/mapp-audit-log-to-siem.md
 - name: Build, preview and publish a Mapp Engage segment
   slug: mapp-build-and-publish-segment
+  url: https://artifacts.apis.io/mapp/skills/mapp-build-and-publish-segment.md
 - name: Feed e-commerce behaviour into Mapp Engage
   slug: mapp-ecommerce-events
+  url: https://artifacts.apis.io/mapp/skills/mapp-ecommerce-events.md
 - name: Schedule and control a Mapp Engage mobile push campaign
   slug: mapp-mobile-push-campaign
+  url: https://artifacts.apis.io/mapp/skills/mapp-mobile-push-campaign.md
 - name: Sync a product catalog into Mapp Cloud
   slug: mapp-product-catalog-sync
+  url: https://artifacts.apis.io/mapp/skills/mapp-product-catalog-sync.md
 - name: Subscribe a contact and send a transactional message
   slug: mapp-subscribe-and-send-transactional
+  url: https://artifacts.apis.io/mapp/skills/mapp-subscribe-and-send-transactional.md
 slug: mapp
 tags:
 - Company

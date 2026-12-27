@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Versioned XML-over-HTTPS API for third-party sellers on Sears Marketplace (Sears.com, Kmart.com, ShopYourWay.com). GET calls export purchase orders, inventory, item classes, attributes, cancellation r
@@ -277,8 +279,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -298,10 +300,13 @@ skill_count: 3
 skills:
 - name: sears-holdings-catalog-inventory-pricing
   slug: sears-holdings-catalog-inventory-pricing
+  url: https://artifacts.apis.io/sears-holdings/skills/sears-holdings-catalog-inventory-pricing.md
 - name: sears-holdings-fulfill-purchase-order
   slug: sears-holdings-fulfill-purchase-order
+  url: https://artifacts.apis.io/sears-holdings/skills/sears-holdings-fulfill-purchase-order.md
 - name: sears-holdings-refunds-and-returns
   slug: sears-holdings-refunds-and-returns
+  url: https://artifacts.apis.io/sears-holdings/skills/sears-holdings-refunds-and-returns.md
 slug: sears-holdings
 tags:
 - Fortune 100

@@ -24,18 +24,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    cli: half
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: verified
+    event_surface_described: false
     idempotency: false
     markdown_negotiation: na
     mcp_registry_listing: hosted
-    mcp_server: documented
+    mcp_server: verified
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
@@ -44,20 +44,22 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 56.4
-  scored_at: '2026-12-20'
+  score: 54.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
-  name: pdfops-dev Agentic Access
+  name: PDFops Agentic Access
   operation_count: 29
   slug: pdfops-dev-agentic-access
   summary_line: 29 operations · 23 acting
@@ -65,15 +67,171 @@ api_count: 1
 apis:
 - baseURL: https://pdfops.dev
   baseurl_source: declared
-  description: Deterministic PDF manipulation API for filling AcroForm fields, merging, inspecting form fields, finding and extracting text and tables, generating invoices (including Factur-X), and rendering PDFs fr
-  name: PDFops API
-  slug: pdfops-api
-artifact_total: 19
-asyncapis:
-- description: ''
-  name: Pdfops Dev Webhooks
-  slug: pdfops-dev-webhooks
+  description: The Add Fields API from PDFops, for add fields.
+  name: PDFops Add Fields API
+  slug: pdfops-dev-add-fields-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Attach API from PDFops, for attach.
+  name: PDFops Attach API
+  slug: pdfops-dev-attach-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Delete Pages API from PDFops, for delete pages.
+  name: PDFops Delete Pages API
+  slug: pdfops-dev-delete-pages-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Detect Fields API from PDFops, for detect fields.
+  name: PDFops Detect Fields API
+  slug: pdfops-dev-detect-fields-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Edit API from PDFops, for edit.
+  name: PDFops Edit API
+  slug: pdfops-dev-edit-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Extract Pages API from PDFops, for extract pages.
+  name: PDFops Extract Pages API
+  slug: pdfops-dev-extract-pages-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Extract Text API from PDFops, for extract text.
+  name: PDFops Extract Text API
+  slug: pdfops-dev-extract-text-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Fill Form API from PDFops, for fill form.
+  name: PDFops Fill Form API
+  slug: pdfops-dev-fill-form-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Find Text API from PDFops, for find text.
+  name: PDFops Find Text API
+  slug: pdfops-dev-find-text-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Health API from PDFops, for health.
+  name: PDFops Health API
+  slug: pdfops-dev-health-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Html To Pdf API from PDFops, for html to pdf.
+  name: PDFops Html To Pdf API
+  slug: pdfops-dev-html-to-pdf-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Image To Pdf API from PDFops, for image to pdf.
+  name: PDFops Image To Pdf API
+  slug: pdfops-dev-image-to-pdf-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Inspect API from PDFops, for inspect.
+  name: PDFops Inspect API
+  slug: pdfops-dev-inspect-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Invoice API from PDFops, for invoice.
+  name: PDFops Invoice API
+  slug: pdfops-dev-invoice-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Merge API from PDFops, for merge.
+  name: PDFops Merge API
+  slug: pdfops-dev-merge-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Metadata API from PDFops, for metadata.
+  name: PDFops Metadata API
+  slug: pdfops-dev-metadata-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Office To Pdf API from PDFops, for office to pdf.
+  name: PDFops Office To Pdf API
+  slug: pdfops-dev-office-to-pdf-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Page Numbers API from PDFops, for page numbers.
+  name: PDFops Page Numbers API
+  slug: pdfops-dev-page-numbers-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Parse Invoice API from PDFops, for parse invoice.
+  name: PDFops Parse Invoice API
+  slug: pdfops-dev-parse-invoice-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Protect API from PDFops, for protect.
+  name: PDFops Protect API
+  slug: pdfops-dev-protect-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Rotate API from PDFops, for rotate.
+  name: PDFops Rotate API
+  slug: pdfops-dev-rotate-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Set Metadata API from PDFops, for set metadata.
+  name: PDFops Set Metadata API
+  slug: pdfops-dev-set-metadata-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Signup API from PDFops, for signup.
+  name: PDFops Signup API
+  slug: pdfops-dev-signup-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Split API from PDFops, for split.
+  name: PDFops Split API
+  slug: pdfops-dev-split-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Text To Pdf API from PDFops, for text to pdf.
+  name: PDFops Text To Pdf API
+  slug: pdfops-dev-text-to-pdf-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Unlock API from PDFops, for unlock.
+  name: PDFops Unlock API
+  slug: pdfops-dev-unlock-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Uploads API from PDFops, for uploads.
+  name: PDFops Uploads API
+  slug: pdfops-dev-uploads-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Usage API from PDFops, for usage.
+  name: PDFops Usage API
+  slug: pdfops-dev-usage-api
+- baseURL: https://pdfops.dev
+  baseurl_source: declared
+  description: The Watermark API from PDFops, for watermark.
+  name: PDFops Watermark API
+  slug: pdfops-dev-watermark-api
+artifact_total: 46
 common:
+- group: operate
+  href: https://artifacts.apis.io/pdfops-dev/changelog/pdfops-dev-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/pdfops-dev-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/pdfops-dev/conventions/pdfops-dev-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/pdfops-dev-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/pdfops-dev/lifecycle/pdfops-dev-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/pdfops-dev-lifecycle.yml
+- group: build
+  href: https://artifacts.apis.io/pdfops-dev/mcp/pdfops-dev-tool-crosswalk.yml
+  title: ''
+  type: X-ToolCrosswalk
+  url: mcp/pdfops-dev-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/pdfops-dev/agentic-access/pdfops-dev-agentic-access.yml
   title: ''
@@ -97,7 +255,7 @@ common:
 - group: build
   href: https://artifacts.apis.io/pdfops-dev/integrations/pdfops-dev-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/pdfops-dev-integration-edges.yml
 - group: auth
   href: https://artifacts.apis.io/pdfops-dev/security/pdfops-dev-vulnerability-disclosure.yml
@@ -144,11 +302,6 @@ common:
   title: ''
   type: DataModel
   url: data-model/pdfops-dev-data-model.yml
-- group: build
-  href: https://artifacts.apis.io/pdfops-dev/cli/pdfops-dev-cli.yml
-  title: ''
-  type: CLI
-  url: cli/pdfops-dev-cli.yml
 - group: auth
   href: https://artifacts.apis.io/pdfops-dev/authentication/pdfops-dev-authentication.yml
   title: ''
@@ -177,12 +330,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/pdfops-dev/hosts/pdfops-dev-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/pdfops-dev-hosts.yml
 - group: other
   href: https://artifacts.apis.io/pdfops-dev/vendors/pdfops-dev-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/pdfops-dev-vendors.yml
 - group: build
   href: https://artifacts.apis.io/pdfops-dev/packages/pdfops-dev-packages.yml
@@ -230,7 +383,7 @@ common:
 - group: start
   title: ''
   type: GettingStarted
-  url: https://pdfops.dev/playground
+  url: https://pdfops.dev/blog/getting-started
 - group: operate
   title: ''
   type: Support
@@ -254,12 +407,32 @@ common:
   title: Agent Skills
   type: AgentSkills
   url: https://github.com/pdfops/pdfops-mcp
+- group: start
+  title: ''
+  type: SignUp
+  url: https://pdfops.dev/docs/signup
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://pdfops.dev/docs
+- group: other
+  title: ''
+  type: Playground
+  url: https://pdfops.dev/playground
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://pdfops.dev/privacy
+- group: other
+  title: ''
+  type: Subprocessors
+  url: https://pdfops.dev/privacy
 created: '2026-10-30'
-description: PDFops provides a hosted PDF manipulation API designed for AI agents, no‑code platforms like n8n, and Python developers. It offers endpoints to fill AcroForm fields, merge PDFs, list form fields, generate invoices from JSON, and more, with deterministic, byte‑identical output. Free tier allows 100 requests per IP per month without a key, and paid plans start at $16/mo for higher limits. The service emphasizes low latency, global distribution, and easy integration across languages.
+description: PDFops is a hosted PDF API for AI agents, no-code platforms such as n8n and Zapier, and developers working in Python or TypeScript. It fills and creates form fields, merges, splits and edits pages, extracts and searches text and tables, and generates PDFs from HTML, Markdown, images or invoice data. Output is deterministic apart from HTML to PDF and password protection. Calls without a key are limited to 100 requests per IP per month, a free API key raises that to 250, and paid plans start at $16 a month. The same operations are available through a hosted MCP server.
 finops:
 - has_sources: true
   method: derived
-  name: pdfops-dev Finops
+  name: PDFops Finops
   primary_unit: subscription
   service_category: ''
   slug: pdfops-dev-finops
@@ -291,52 +464,52 @@ jsonld:
   slug: pdfops-dev-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at pdfops.dev requiring an API key.
-  name: pdfops-dev MCP Server
-  slug: pdfops-dev-mcp-yml
-modified: '2026-12-16'
-name: pdfops-dev
+- description: Remote MCP server at pdfops.dev; 25 tools listed.
+  name: PDFops MCP Server
+  slug: pdfops-mcp-server
+modified: '2026-12-24'
+name: PDFops
 nav: Providers
 network: true
-overview: 'pdfops-dev publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: PDFops API. Tagged areas include Company, PDF, Artificial Intelligence, No-Code, and Python.
+overview: 'PDFops publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Add Fields API, Attach API, Delete Pages API, and 26 more. Tagged areas include Company, PDF, Artificial Intelligence, No-Code, and Python.
 
 
-  The pdfops-dev catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The PDFops catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  pdfops-dev''s developer surface includes CLI, authentication, documentation, pricing, engineering blog, getting-started guide, support, and 31 more developer resources.'
+  PDFops'' developer surface includes changelog, authentication, documentation, pricing, engineering blog, getting-started guide, support, and 39 more developer resources.'
 plans:
-- name: pdfops-dev Plans Pricing
+- name: PDFops Plans Pricing
   plan_count: 4
   slug: pdfops-dev-plans-pricing
 random_paper: 16
 rate_limits:
-- limit_count: 1
-  name: pdfops-dev Rate Limits
+- limit_count: 4
+  name: PDFops Rate Limits
   slug: pdfops-dev-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 97
+  effective_rule_count: 104
   extends:
   - spectral:oas
-  name: pdfops-dev API Rules
-  rule_count: 56
+  name: PDFops API Rules
+  rule_count: 63
   severity_counts:
-    error: 38
+    error: 46
     hint: 0
-    info: 2
-    warn: 16
+    info: 4
+    warn: 13
   slug: pdfops-dev-rules
 score:
-  band: strong
-  composite: 60.4
+  band: exemplar
+  composite: 67.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.06
+      contribution: 3.09
       facet: regulatory
       mean: 15.1
-      score: 28.8
+      score: 35.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -344,31 +517,31 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.01
+    base: 64.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.36
+    uncapped: 67.3
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 85.8
-    catalog_earned_first_party: 20.0
-    catalog_gap: 29.3
+    artifact_dirs: 39
+    catalog_earned: 89.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.2
+  delta: 6.9
   facets:
-    access_clarity: 68.1
+    access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 73.6
-    developer_ergonomics: 57.6
+    contract_quality: 72.7
+    developer_ergonomics: 62.2
     discoverability: 85.0
-    operational_transparency: 33.3
+    operational_transparency: 57.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.2
+  previous_composite: 60.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -376,7 +549,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 1
+      total: 29
     mcp: first-party
     skills: derived
   regulatory:
@@ -384,9 +557,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 35.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: rising
   upsert:
     applies: true
@@ -394,21 +567,22 @@ score:
 screenshot: https://apis.io/screenshots/pdfops-dev/pdfops-dev-2026-11-03T141030.png
 security:
 - kind: authentication
-  name: pdfops-dev Authentication
+  name: PDFops Authentication
   slug: pdfops-dev-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: pdfops-dev Domain Security
+  name: PDFops Domain Security
   slug: pdfops-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: pdfops-dev Vulnerability Disclosure
+  name: PDFops Vulnerability Disclosure
   slug: pdfops-dev-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1
 skills:
 - name: pdfops-dev-fill-pdf-form
   slug: pdfops-dev-fill-pdf-form
+  url: https://artifacts.apis.io/pdfops-dev/skills/pdfops-dev-fill-pdf-form.md
 slug: pdfops-dev
 tags:
 - Company

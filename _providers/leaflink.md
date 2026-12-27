@@ -41,16 +41,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-12-20'
+  score: 37.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 165
   human_in_the_loop: 0
@@ -1997,8 +1999,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 21.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2021,16 +2023,22 @@ skill_count: 6
 skills:
 - name: Dispatch a delivery and manage transportation
   slug: leaflink-dispatch-delivery
+  url: https://artifacts.apis.io/leaflink/skills/leaflink-dispatch-delivery.md
 - name: Onboard and verify a wholesale customer
   slug: leaflink-onboard-customer
+  url: https://artifacts.apis.io/leaflink/skills/leaflink-onboard-customer.md
 - name: Reconcile payments and invoices
   slug: leaflink-payments-and-invoices
+  url: https://artifacts.apis.io/leaflink/skills/leaflink-payments-and-invoices.md
 - name: Process orders received
   slug: leaflink-process-received-orders
+  url: https://artifacts.apis.io/leaflink/skills/leaflink-process-received-orders.md
 - name: Reconcile inventory across facilities
   slug: leaflink-reconcile-inventory
+  url: https://artifacts.apis.io/leaflink/skills/leaflink-reconcile-inventory.md
 - name: Sync a brand product catalog
   slug: leaflink-sync-product-catalog
+  url: https://artifacts.apis.io/leaflink/skills/leaflink-sync-product-catalog.md
 slug: leaflink
 tags:
 - Cannabis

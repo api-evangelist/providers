@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -34,21 +34,23 @@ agent_readiness:
     model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-12-20'
-api_count: 6
+  score: 15.1
+  scored_at: '2026-12-26'
+api_count: 7
 apis:
 - description: Node.js is a JavaScript runtime built on Chrome's V8 engine that powers server-side applications and tooling across the JavaScript ecosystem.
   name: Node.js
@@ -68,8 +70,72 @@ apis:
 - description: Express is a fast, unopinionated, minimalist web framework for Node.js used for building HTTP APIs and web applications.
   name: Express
   slug: express
-artifact_total: 11
+- description: OpenJS Foundation API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-20); not the provider's own document.
+  name: OpenJS Foundation API
+  slug: openjs-foundation-api
+artifact_total: 15
 common:
+- group: design
+  href: https://artifacts.apis.io/openjs-foundation/rules/openjs-foundation-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/openjs-foundation-rules.yml
+- group: design
+  href: https://artifacts.apis.io/openjs-foundation/json-ld/openjs-foundation-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/openjs-foundation-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/openjs-foundation/vocabulary/openjs-foundation-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/openjs-foundation-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/openjs-foundation/data-model/openjs-foundation-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/openjs-foundation-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/openjs-foundation/conformance/openjs-foundation-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/openjs-foundation-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/openjs-foundation/llms/openjs-foundation-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/openjs-foundation-llms.txt
+- group: other
+  href: https://artifacts.apis.io/openjs-foundation/hosts/openjs-foundation-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/openjs-foundation-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/openjs-foundation/integrations/openjs-foundation-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/openjs-foundation-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/openjs-foundation/vendors/openjs-foundation-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/openjs-foundation-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://terms-of-use.openjsf.org/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://openjsf.org/blog/register-today-for-openjs-world-and-openjs-foundation-collaborator-summit
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://privacy-policy.openjsf.org/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://openjsf.org/blog/quick-start-for-new-sovereign-tech-fund-activities-to-strengthen-javascript
 - group: commercial
   href: https://artifacts.apis.io/openjs-foundation/plans/openjs-foundation-plans-pricing.yml
   title: ''
@@ -158,15 +224,27 @@ finops:
   slug: openjs-foundation-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/openjs-foundation.png
+json_schemas:
+- name: GetStatusResponse
+  property_count: 2
+  slug: openjs-foundation-get-status-response
+jsonld:
+- class_count: 1
+  name: Openjs Foundation Context
+  property_count: 2
+  slug: openjs-foundation-context
 layout: provider
 modified: '2026-07-25'
 name: OpenJS Foundation
 nav: Providers
 network: true
-overview: 'OpenJS Foundation is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include JavaScript, Linux Foundation, Node.js, Web, and API Frameworks.
+overview: 'OpenJS Foundation is listed with 7 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include JavaScript, Linux Foundation, Node.js, Web, and API Frameworks.
 
 
-  OpenJS Foundation''s developer surface includes documentation, engineering blog, and 14 more developer resources.'
+  The OpenJS Foundation catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  OpenJS Foundation''s developer surface includes signup flow, getting-started guide, documentation, engineering blog, and 25 more developer resources.'
 plans:
 - name: OpenJS Foundation Plans Pricing
   plan_count: 3
@@ -176,46 +254,66 @@ rate_limits:
 - limit_count: 5
   name: OpenJS Foundation Rate Limits
   slug: openjs-foundation-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 73
+  extends:
+  - spectral:oas
+  name: OpenJS Foundation API Rules
+  rule_count: 32
+  severity_counts:
+    error: 30
+    hint: 0
+    info: 1
+    warn: 1
+  slug: openjs-foundation-rules
 score:
-  band: emerging
-  composite: 14.2
+  band: thin
+  composite: 31.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.27
+      contribution: 1.54
       facet: regulatory
       mean: 15.1
-      score: 13.3
+      score: 25.4
       weight: 0.15
-    base: 14.49
+    base: 30.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.22
+    uncapped: 31.85
   coverage:
-    artifact_dirs: 9
-    catalog_earned: 41.0
+    artifact_dirs: 23
+    catalog_earned: 57.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 74.0
+    catalog_gap: 57.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 15.6
   facets:
-    access_clarity: 6.4
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 11.6
-    discoverability: 62.5
+    access_clarity: 34.0
+    contract_governance: 22.0
+    contract_quality: 18.4
+    developer_ergonomics: 23.3
+    discoverability: 69.6
     operational_transparency: 35.7
-  previous_composite: 14.0
-  provenance: null
+  previous_composite: 16.2
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 25.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

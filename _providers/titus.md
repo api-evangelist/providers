@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 48.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 1
@@ -66,36 +68,149 @@ apis:
   baseurl_source: declared
   description: The Authorizations API from Titus — 4 operation(s) for authorizations.
   name: Titus Authorizations API
+  phrasing_intents:
+  - id: postV1Authorizations
+    intent: Create an authorization
+    question: How do I create an authorization for a customer?
+  - id: getV1Authorizations
+    intent: List authorizations
+    question: Which authorizations are pending for a customer?
+  - id: getV1AuthorizationsById
+    intent: Get an authorization
+    question: What is the status of a specific authorization?
+  - id: postV1AuthorizationsByIdCapture
+    intent: Capture an authorization
+    question: How do I capture an authorized amount?
+  - id: postV1AuthorizationsByIdVoid
+    intent: Void an authorization
+    question: How do I cancel an authorization before capture?
+  phrasing_ops: 5
   slug: titus-authorizations-api
 - baseURL: https://api.gotitus.com
   baseurl_source: declared
   description: The BusinessConnections API from Titus — 4 operation(s) for businessconnections.
   name: Titus Business Connections API
+  phrasing_intents:
+  - id: getV1BusinessConnections
+    intent: List business connections
+    question: Which businesses have I connected to my platform?
+  - id: getV1BusinessConnectionsById
+    intent: Get a business connection
+    question: What details are stored for one business connection?
+  - id: deleteV1BusinessConnectionsById
+    intent: Delete a business connection by ID
+    question: How do I disconnect a business by its connection ID?
+  - id: postV1BusinessConnectionsConnectUrl
+    intent: Generate a business connection URL
+    question: How do I send a business to connect to my platform?
+  - id: deleteV1BusinessConnectionsByExternalIdByExternalId
+    intent: Delete a business connection by external ID
+    question: Can I disconnect a business using the ID I set onboarding?
+  phrasing_ops: 5
   slug: titus-businessconnections-api
 - baseURL: https://api.gotitus.com
   baseurl_source: declared
   description: The Checkouts API from Titus — 6 operation(s) for checkouts.
   name: Titus Checkouts API
+  phrasing_intents:
+  - id: postV1Checkouts
+    intent: Create a checkout
+    question: How do I create a checkout for a customer?
+  - id: getV1Checkouts
+    intent: List checkouts
+    question: Which checkouts have I created?
+  - id: getV1CheckoutsById
+    intent: Get a checkout
+    question: What is the status of a checkout?
+  - id: patchV1CheckoutsById
+    intent: Update a checkout
+    question: Can I change the amount or description on a checkout?
+  - id: postV1CheckoutsByIdConfirm
+    intent: Charge a card against a checkout
+    question: How do I charge a card against a checkout?
+  - id: postV1CheckoutsByIdCancel
+    intent: Cancel a checkout
+    question: Can I cancel a checkout that's still open?
+  - id: getV1CheckoutsByIdManageTransactionLink
+    intent: Get a manage transaction link
+    question: How do I get a link to manage a transaction?
+  - id: postV1CheckoutsByIdRefunds
+    intent: Refund a checkout
+    question: How do I refund a checkout?
+  phrasing_ops: 9
   slug: titus-checkouts-api
 - baseURL: https://api.gotitus.com
   baseurl_source: declared
   description: The Customers API from Titus — 6 operation(s) for customers.
   name: Titus Customers API
+  phrasing_intents:
+  - id: postV1Customers
+    intent: Create a customer
+    question: How do I add a new customer to Titus?
+  - id: getV1Customers
+    intent: List customers
+    question: How do I find customers by email or phone number?
+  - id: getV1CustomersById
+    intent: Get a customer
+    question: What details are stored for one customer?
+  - id: patchV1CustomersById
+    intent: Update a customer
+    question: How do I change a customer's email or phone number?
+  - id: postV1CustomersByIdPortalSession
+    intent: Generate a customer portal URL
+    question: How does a customer add or remove payment methods?
+  - id: postV1CustomersByIdPaymentMethodSession
+    intent: Generate a card-adding popup URL
+    question: How do I get a customer to add a card to their account?
+  - id: getV1CustomersByIdPaymentMethods
+    intent: List a customer's saved cards
+    question: Which cards has a customer saved?
+  - id: postV1CustomersByIdPaymentMethodsByPaymentMethodIdDetach
+    intent: Revoke off-session authorization for a card
+    question: How do I stop a business from charging a customer's card off-session?
+  phrasing_ops: 8
   slug: titus-customers-api
 - baseURL: https://api.gotitus.com
   baseurl_source: declared
   description: The Listings API from Titus — 1 operation(s) for listings.
   name: Titus Listings API
+  phrasing_intents:
+  - id: getV1ListingsSearch
+    intent: Get listing data for an address
+    question: Is there a listing for a property at a given address?
+  phrasing_ops: 1
   slug: titus-listings-api
 - baseURL: https://api.gotitus.com
   baseurl_source: declared
   description: The PlatformPayouts API from Titus — 4 operation(s) for platformpayouts.
   name: Titus Platform Payouts API
+  phrasing_intents:
+  - id: getV1PlatformPayouts
+    intent: List platform payouts
+    question: Which payouts has my platform made?
+  - id: getV1PlatformPayoutsBalance
+    intent: Get the outstanding platform payout balance
+    question: How much has my platform earned but not yet been paid out?
+  - id: getV1PlatformPayoutsById
+    intent: Get a platform payout
+    question: What is the status of one platform payout?
+  - id: getV1PlatformPayoutsByIdTransactions
+    intent: List transactions in a platform payout
+    question: Which transactions make up a particular platform payout?
+  phrasing_ops: 4
   slug: titus-platformpayouts-api
 - baseURL: https://api.gotitus.com
   baseurl_source: declared
   description: The Refunds API from Titus — 1 operation(s) for refunds.
   name: Titus Refunds API
+  phrasing_intents:
+  - id: getV1Refunds
+    intent: List refunds across checkouts
+    question: Which refunds have I issued across all my checkouts?
+  - id: postV1Refunds
+    intent: Refund a checkout
+    question: How do I refund a customer's checkout?
+  phrasing_ops: 2
   slug: titus-refunds-api
 - baseURL: https://api.gotitus.com
   baseurl_source: declared
@@ -315,13 +430,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 49.97
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.0
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
@@ -335,7 +450,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.5
+  previous_composite: 50.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -351,8 +466,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 18.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

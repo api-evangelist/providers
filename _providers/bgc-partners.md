@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 7
 apis:
 - description: FMX Futures Exchange launched September 23, 2024, initially listing SOFR futures (the largest notional futures contract in the world) and adding U.S. Treasury futures in Q1 2025. Equity partners inclu
@@ -73,6 +75,65 @@ apis:
   slug: gfi-group
 artifact_total: 13
 common:
+- group: company
+  title: ''
+  type: Website
+  url: https://www.bgcg.com
+- group: auth
+  href: https://artifacts.apis.io/bgc-partners/security/bgc-partners-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/bgc-partners-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/bgc-partners/well-known/bgc-partners-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bgc-partners-www-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bgc-partners/well-known/bgc-partners-www-gfigroup-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bgc-partners-www-gfigroup-com-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bgc-partners/well-known/bgc-partners-www-fenicsust-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bgc-partners-www-fenicsust-com-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bgc-partners/well-known/bgc-partners-www-fenicsmd-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bgc-partners-www-fenicsmd-com-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bgc-partners/well-known/bgc-partners-www-fenicsfx-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bgc-partners-www-fenicsfx-com-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bgc-partners/well-known/bgc-partners-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bgc-partners-security.txt
+- group: agent
+  href: https://artifacts.apis.io/bgc-partners/well-known/bgc-partners-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bgc-partners-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bgc-partners/hosts/bgc-partners-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/bgc-partners-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/bgc-partners/integrations/bgc-partners-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/bgc-partners-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/bgc-partners/vendors/bgc-partners-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/bgc-partners-vendors.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -143,10 +204,6 @@ common:
   title: ''
   type: ClearingPartner
   url: https://www.lch.com
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/bgc-group/
 - group: design
   href: https://artifacts.apis.io/bgc-partners/vocabulary/bgc-partners-vocabulary.yml
   title: ''
@@ -172,6 +229,13 @@ common:
   title: ''
   type: FinOps
   url: finops/bgc-partners-finops.yml
+coverage:
+  detail: the company publishes developer documentation but serves no machine-readable contract from it
+  evidence:
+  - status: 403
+    url: https://www.fmxfutures.com/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-05'
 description: 'BGC Group, Inc. (NASDAQ: BGC), formerly BGC Partners, is a global brokerage and financial technology firm. Headquartered in New York and London, BGC operates electronic and voice broking across foreign exchange, interest rate derivatives, fixed income, energy and commodities, equity derivatives, credit, and futures. Its technology portfolio includes the FMX division (FMX UST, FMX FX, and FMX Futures Exchange — launched September 23, 2024 for SOFR futures), Fenics Market Data (the exclusive data distributor for BGC and its affiliates), Capitalab (post-trade optimization), Lucera (LumeMarkets cross-asset trading platform and Lucera Connect/Compute infrastructure), and GFI Group. BGC spun off Newmark Group (NASDAQ: NMRK) on November 30, 2018. Public developer documentation is generally gated behind sales engagement; protocol specifications (FIX, ITCH/SoupBinTCP, BIMP, BOP) exist for institutional clients.'
 finops:
@@ -199,7 +263,7 @@ overview: 'BGC Group is listed with 7 APIs on the [APIs.io](https://apis.io/) ne
   The BGC Group catalog on APIs.io includes 1 JSON-LD context.
 
 
-  BGC Group''s developer surface includes developer portal, product news, and 21 more developer resources.'
+  BGC Group''s developer surface includes developer portal, product news, and 32 more developer resources.'
 plans:
 - name: BGC Group Plans Pricing
   plan_count: 6
@@ -211,7 +275,7 @@ rate_limits:
   slug: bgc-partners-rate-limits
 score:
   band: emerging
-  composite: 22.9
+  composite: 24.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -220,23 +284,23 @@ score:
       mean: 20.6
       score: 28.2
       weight: 0.15
-    base: 21.76
+    base: 22.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.9
+    uncapped: 23.97
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 12
     catalog_earned: 55.5
     catalog_earned_first_party: 0.0
     catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 1.1
   facets:
     access_clarity: 23.4
     contract_governance: 13.6
     contract_quality: 12.7
     developer_ergonomics: 18.6
-    discoverability: 73.2
+    discoverability: 83.9
     operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -245,7 +309,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 23.0
+  previous_composite: 22.9
   provenance: null
   regulatory:
     applies: true
@@ -253,8 +317,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 28.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

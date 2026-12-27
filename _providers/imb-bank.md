@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 48.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -63,36 +65,107 @@ apis:
   baseurl_source: declared
   description: Banking Account Balance endpoints
   name: IMB Bank Banking Account Balances API
+  phrasing_intents:
+  - id: listBankingBalancesBulk
+    intent: Get balances for many accounts at once
+    question: How do I get the current balances for all my accounts in one call?
+  - id: listBankingBalancesSpecificAccounts
+    intent: Get balances for a list of accounts
+    question: Can I request balances for a specific set of accounts in a single request?
+  - id: getBankingBalance
+    intent: Get the balance of one account
+    question: What is the current balance of a single bank account?
+  phrasing_ops: 3
   slug: imb-bank-banking-account-balances-api
 - baseURL: https://openbank.openbanking.imb.com.au/cds-au/v1/banking/products
   baseurl_source: declared
   description: Banking Account Direct Debit endpoints
   name: IMB Bank Banking Account Direct Debits API
+  phrasing_intents:
+  - id: listDirectDebits
+    intent: List direct debit authorisations for one account
+    question: Which direct debit authorisations are set up on a single bank account?
+  - id: listDirectDebitsBulk
+    intent: List direct debits across filtered accounts
+    question: Can I get direct debit authorisations for all accounts in a product category?
+  - id: listDirectDebitsSpecificAccounts
+    intent: List direct debits for a list of accounts
+    question: Can I fetch direct debit authorisations for several accounts in one request?
+  phrasing_ops: 3
   slug: imb-bank-banking-account-direct-debits-api
 - baseURL: https://openbank.openbanking.imb.com.au/cds-au/v1/banking/products
   baseurl_source: declared
   description: Banking Account Scheduled Payment endpoints
   name: IMB Bank Banking Account Scheduled Payments API
+  phrasing_intents:
+  - id: listScheduledPayments
+    intent: List scheduled payments on an account
+    question: Which scheduled payments are set up on a particular account?
+  - id: listScheduledPaymentsBulk
+    intent: List scheduled payments across several accounts
+    question: Can I get scheduled payments for all accounts of a certain product category?
+  - id: listScheduledPaymentsSpecificAccounts
+    intent: List scheduled payments for a list of accounts
+    question: Can I fetch scheduled payments for a specific set of accounts in one request?
+  - id: listInstalmentPlans
+    intent: List instalment plans on an account
+    question: What instalment plans are set up on a single account?
+  - id: listInstalmentPlansBulk
+    intent: List instalment plans across several accounts
+    question: Can I get instalment plans for all accounts of a certain status?
+  phrasing_ops: 5
   slug: imb-bank-banking-account-scheduled-payments-api
 - baseURL: https://openbank.openbanking.imb.com.au/cds-au/v1/banking/products
   baseurl_source: declared
   description: Banking Account Transaction endpoints
   name: IMB Bank Banking Account Transactions API
+  phrasing_intents:
+  - id: listBankingTransactions
+    intent: List transactions on an account
+    question: What transactions have been posted to a bank account?
+  - id: getBankingTransactionDetail
+    intent: Get a transaction's details
+    question: What are the full details of one transaction on an account?
+  phrasing_ops: 2
   slug: imb-bank-banking-account-transactions-api
 - baseURL: https://openbank.openbanking.imb.com.au/cds-au/v1/banking/products
   baseurl_source: declared
   description: Banking Account endpoints
   name: IMB Bank Banking Accounts API
+  phrasing_intents:
+  - id: listBankingAccounts
+    intent: List a customer's bank accounts
+    question: Which bank accounts does a customer have?
+  - id: getBankingAccountDetail
+    intent: Get a bank account's details
+    question: What are the details of one specific bank account?
+  phrasing_ops: 2
   slug: imb-bank-banking-accounts-api
 - baseURL: https://openbank.openbanking.imb.com.au/cds-au/v1/banking/products
   baseurl_source: declared
   description: Banking Payee endpoints
   name: IMB Bank Banking Payees API
+  phrasing_intents:
+  - id: listBankingPayees
+    intent: List pre-registered payees
+    question: Which payees have I registered for future payments?
+  - id: getBankingPayeeDetail
+    intent: Get a payee's details
+    question: What details are stored for a specific payee?
+  phrasing_ops: 2
   slug: imb-bank-banking-payees-api
 - baseURL: https://openbank.openbanking.imb.com.au/cds-au/v1/banking/products
   baseurl_source: declared
   description: Banking Product endpoints
   name: IMB Bank Banking Products API
+  phrasing_intents:
+  - id: listBankingProducts
+    intent: List open banking products
+    question: Which bank accounts and cards are currently on offer?
+  - id: getBankingProductDetail
+    intent: Get a product's details
+    question: What are the features of a specific account?
+  phrasing_ops: 2
   slug: imb-bank-banking-products-api
 artifact_total: 20
 collections:
@@ -310,7 +383,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.0
   facets:
     access_clarity: 27.7
     contract_governance: 31.8
@@ -325,7 +398,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 41.9
+  previous_composite: 41.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -346,8 +419,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 38.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -367,6 +440,7 @@ skill_count: 1
 skills:
 - name: Browse IMB Bank banking products
   slug: imb-bank-browse-products
+  url: https://artifacts.apis.io/imb-bank/skills/imb-bank-browse-products.md
 slug: imb-bank
 tags:
 - Finance

@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: The DIPS HL7 FHIR R4 API exposes core clinical and administrative data from the DIPS Arena EHR — Patient, Person, RelatedPerson, Practitioner, PractitionerRole, Organization, Location, HealthcareServi
@@ -64,46 +66,136 @@ apis:
   baseurl_source: declared
   description: The Account API from DIPS — 2 operation(s) for account.
   name: DIPS Account API
+  phrasing_intents:
+  - id: login
+    intent: Open the account login page
+    question: Where do I go to log in to my DIPS account?
+  - id: login-post-usernamepassword
+    intent: Log in with username and password
+    question: How do I log in to my account using a username and password?
+  - id: logout-get
+    intent: Open the account logout page
+    question: Where is the web page that shows when a user logs out?
+  - id: logout
+    intent: Log out the current user
+    question: How do I log out the user who is currently signed in?
+  phrasing_ops: 4
   slug: dips-account-api
 - baseURL: https://api.dips.no/dips.oauth
   baseurl_source: declared
   description: The Connect API from DIPS — 7 operation(s) for connect.
   name: DIPS Connect API
+  phrasing_intents:
+  - id: authorize
+    intent: Start an OpenID Connect authorization flow
+    question: How do I send a user to the login page so they can get an authorization code?
+  - id: callback
+    intent: Handle the authorization callback
+    question: What happens after the user logs in and is redirected back?
+  - id: endsession-callback-get
+    intent: Handle a GET logout callback
+    question: What does the GET callback return after a user logs out?
+  - id: endsession-callback-post
+    intent: Handle a POST logout callback
+    question: Is there a POST form callback for logout?
+  - id: endsession
+    intent: End a user's session
+    question: How do I log a user out of the federation service?
+  - id: endsession-post
+    intent: End a user's session with a POST body
+    question: Can I send the logout request in a POST body?
+  - id: revocation
+    intent: Revoke an access or refresh token
+    question: Can I invalidate a reference access token before it expires?
+  - id: token
+    intent: Exchange an authorization code for tokens
+    question: How do I turn an authorization code into an access token?
+  phrasing_ops: 9
   slug: dips-connect-api
 - baseURL: https://api.dips.no/dips.oauth
   baseurl_source: declared
   description: The Consent API from DIPS — 1 operation(s) for consent.
   name: DIPS Consent API
+  phrasing_intents:
+  - id: consent-post
+    intent: Submit consent to log in
+    question: How does a user accept the consent screen and log in?
+  - id: consent
+    intent: Open the login consent page
+    question: Where do I send a user to log in with DIPS?
+  phrasing_ops: 2
   slug: dips-consent-api
 - baseURL: https://api.dips.no/dips.oauth
   baseurl_source: declared
   description: The * API from DIPS — 1 operation(s) for *.
   name: DIPS * API
+  phrasing_intents:
+  - id: post-wildcard-callbacks
+    intent: Enable external IDP integrations
+    question: How do I enable external identity provider integrations?
+  - id: get-client-resources
+    intent: Get the web client resources
+    question: Where are the scripts, stylesheets and images for the web client?
+  phrasing_ops: 2
   slug: dips-default-api
 - baseURL: https://api.dips.no/dips.oauth
   baseurl_source: declared
   description: The Home API from DIPS — 1 operation(s) for home.
   name: DIPS Home API
+  phrasing_intents:
+  - id: error
+    intent: Show the error page after a sign-in failure
+    question: What happens if a user's sign-in fails and they land on the error page?
+  phrasing_ops: 1
   slug: dips-home-api
 - baseURL: https://api.dips.no/dips.oauth
   baseurl_source: declared
   description: The Login API from DIPS — 1 operation(s) for login.
   name: DIPS Login API
+  phrasing_intents:
+  - id: resume
+    intent: Resume a login flow
+    question: How do I continue a login session I left off?
+  phrasing_ops: 1
   slug: dips-login-api
 - baseURL: https://api.dips.no/dips.oauth
   baseurl_source: declared
   description: The Status API from DIPS — 2 operation(s) for status.
   name: DIPS Status API
+  phrasing_intents:
+  - id: health
+    intent: Check the server and its dependencies
+    question: Is the server up and all its dependencies healthy?
+  - id: get-status-ping
+    intent: Ping the server to see if it is alive
+    question: Is the server currently alive?
+  phrasing_ops: 2
   slug: dips-status-api
 - baseURL: https://api.dips.no/dips.oauth
   baseurl_source: declared
   description: The .well Known API from DIPS — 2 operation(s) for .well known.
   name: DIPS .well Known API
+  phrasing_intents:
+  - id: openid-configuration
+    intent: Get OpenID Connect discovery metadata
+    question: Where do I find the OpenID Connect discovery document for the DIPS Federation Service?
+  - id: getjwks
+    intent: Get the federation service's public key set
+    question: Where do I get the public keys the federation service signs ID tokens with?
+  phrasing_ops: 2
   slug: dips-well-known-api
 - baseURL: https://api.dips.no/fhir
   baseurl_source: declared
   description: The User Role API from DIPS — 2 operation(s) for user role.
   name: DIPS User Role API
+  phrasing_intents:
+  - id: selectuserrole
+    intent: Select a user role
+    question: How do I switch the role a user is signed in as?
+  - id: userroles
+    intent: List user roles
+    question: Which roles can a user choose from?
+  phrasing_ops: 2
   slug: dips-user-role-api
 artifact_total: 20
 common:
@@ -315,7 +407,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
     access_clarity: 57.4
     contract_governance: 31.8
@@ -331,7 +423,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 51.3
+  previous_composite: 52.1
   provenance:
     conformance: first-party
     contracts:
@@ -347,8 +439,8 @@ score:
     regime: Health
     regime_id: health
     score: 42.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -367,10 +459,13 @@ skill_count: 3
 skills:
 - name: dips-authenticate-and-select-role
   slug: dips-authenticate-and-select-role
+  url: https://artifacts.apis.io/dips/skills/dips-authenticate-and-select-role.md
 - name: dips-check-service-health
   slug: dips-check-service-health
+  url: https://artifacts.apis.io/dips/skills/dips-check-service-health.md
 - name: dips-read-patient-fhir
   slug: dips-read-patient-fhir
+  url: https://artifacts.apis.io/dips/skills/dips-read-patient-fhir.md
 slug: dips
 tags:
 - Company

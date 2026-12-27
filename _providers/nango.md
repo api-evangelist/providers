@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -69,26 +71,99 @@ apis:
   baseurl_source: spec
   description: Trigger one-shot actions.
   name: Nango Actions API
+  phrasing_intents:
+  - id: triggerAction
+    intent: Trigger an integration action
+    question: How do I run an action defined in an integration?
+  phrasing_ops: 1
   slug: nango-actions-api
 - baseURL: https://api.nango.dev
   baseurl_source: spec
   description: Manage end-user connections and credentials.
   name: Nango Connections API
+  phrasing_intents:
+  - id: listConnections
+    intent: List my connections
+    question: Which connections have I set up in Nango?
+  - id: importConnection
+    intent: Import a connection
+    question: How do I import a saved connection from another account?
+  - id: getConnection
+    intent: Get a connection and its credentials
+    question: Where can I see the credentials stored for one connection?
+  - id: patchConnection
+    intent: Update a connection
+    question: Can I edit an existing connection's settings?
+  - id: deleteConnection
+    intent: Delete a connection
+    question: How do I remove a connection I no longer use?
+  - id: setConnectionMetadata
+    intent: Set metadata on a connection
+    question: How do I attach metadata to a connection?
+  - id: editConnectionMetadata
+    intent: Edit metadata on a connection
+    question: Can I change just one field of a connection's metadata?
+  phrasing_ops: 7
   slug: nango-connections-api
 - baseURL: https://api.nango.dev
   baseurl_source: spec
   description: Manage integration definitions.
   name: Nango Integrations API
+  phrasing_intents:
+  - id: listIntegrations
+    intent: List integrations
+    question: Which integrations are configured in my Nango account?
+  - id: createIntegration
+    intent: Create an integration
+    question: How do I add a new integration for a connected account?
+  - id: getIntegration
+    intent: Get an integration
+    question: What are the details of a specific integration?
+  - id: updateIntegration
+    intent: Update an integration
+    question: Can I change the settings of an existing integration?
+  - id: deleteIntegration
+    intent: Delete an integration
+    question: How do I remove an integration I no longer use?
+  phrasing_ops: 5
   slug: nango-integrations-api
 - baseURL: https://api.nango.dev
   baseurl_source: spec
   description: Proxy requests to upstream APIs with credential injection.
   name: Nango Proxy API
+  phrasing_intents:
+  - id: proxyGet
+    intent: Proxy a GET request to an upstream API
+    question: How do I fetch data from an upstream API through Nango?
+  - id: proxyPost
+    intent: Proxy a POST request to an upstream API
+    question: How do I create a resource on an upstream API through Nango?
+  - id: proxyPut
+    intent: Proxy a PUT request to an upstream API
+    question: How do I update a resource on an upstream API through Nango?
+  - id: proxyPatch
+    intent: Proxy a PATCH request through Nango
+    question: Can I send a raw PATCH request to an upstream API through Nango?
+  - id: proxyDelete
+    intent: Proxy a DELETE request to an upstream API
+    question: How do I delete a resource on an upstream API through Nango?
+  phrasing_ops: 5
   slug: nango-proxy-api
 - baseURL: https://api.nango.dev
   baseurl_source: spec
   description: Manage and trigger data syncs.
   name: Nango Syncs API
+  phrasing_intents:
+  - id: getSyncRecords
+    intent: Get records from a sync
+    question: How do I fetch the records a sync pulled for a connection?
+  - id: triggerSync
+    intent: Trigger a sync
+    question: How do I kick off a sync for a connection?
+  - id: getSyncStatus
+    intent: Check a sync's status
+    question: Is my sync still running or has it finished?
+  phrasing_ops: 3
   slug: nango-syncs-api
 artifact_total: 38
 collections:
@@ -328,13 +403,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 55.02
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 54.5
     catalog_earned_first_party: 12.0
     catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 70.2
     contract_governance: 13.6
@@ -342,7 +417,7 @@ score:
     developer_ergonomics: 57.4
     discoverability: 66.7
     operational_transparency: 54.8
-  previous_composite: 54.9
+  previous_composite: 55.0
   provenance:
     agentic_access: derived
     contracts:
@@ -357,8 +432,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

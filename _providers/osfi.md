@@ -20,7 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    cli: na
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,21 +36,23 @@ agent_readiness:
     model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.3
-  scored_at: '2026-12-20'
-api_count: 9
+  score: 22.4
+  scored_at: '2026-12-26'
+api_count: 10
 apis:
 - description: 'Public register of the federally regulated financial institutions OSFI supervises, including every federally regulated insurer with its Authorized Insurance Classes, FI industry group, trade name and '
   name: OSFI Who We Regulate Register
@@ -79,8 +81,43 @@ apis:
 - description: Publicly disclosable regulatory returns filed by federally regulated cooperative retail associations — M4 Consolidated Balance Sheet, BA BASEL III Capital Adequacy Reporting (BCAR), E3 Return of Allow
   name: OSFI Retail Associations Financial Data
   slug: osfi-retail-associations-financial-data
-artifact_total: 36
+- baseURL: http://demo.ckan.org
+  baseurl_source: declared
+  description: OSFI API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-24); not the provider's own document.
+  name: OSFI API
+  slug: osfi-api
+artifact_total: 41
 common:
+- group: commercial
+  href: https://artifacts.apis.io/osfi/finops/osfi-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/osfi-finops.yml
+- group: design
+  href: https://artifacts.apis.io/osfi/rules/osfi-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/osfi-rules.yml
+- group: design
+  href: https://artifacts.apis.io/osfi/json-ld/osfi-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/osfi-context.jsonld
+- group: operate
+  href: https://artifacts.apis.io/osfi/lifecycle/osfi-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/osfi-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/osfi/hosts/osfi-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/osfi-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/osfi/vendors/osfi-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/osfi-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/osfi/security/osfi-domain-security.yml
   title: ''
@@ -201,11 +238,6 @@ common:
   title: ''
   type: Conformance
   url: conformance/osfi-conformance.yml
-- group: build
-  href: https://artifacts.apis.io/osfi/packages/osfi-packages.yml
-  title: ''
-  type: Packages
-  url: packages/osfi-packages.yml
 - group: design
   href: https://artifacts.apis.io/osfi/data-model/osfi-data-model.yml
   title: ''
@@ -221,11 +253,6 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
-- group: agent
-  href: https://artifacts.apis.io/osfi/llms/osfi-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/osfi-llms.txt
 - group: operate
   href: https://artifacts.apis.io/osfi/rate-limits/osfi-rate-limits.yml
   title: ''
@@ -346,9 +373,16 @@ common:
   title: ''
   type: DataLicense
   url: data-license/osfi-data-license.yml
+coverage:
+  detail: the company publishes developer documentation but serves no machine-readable contract from it
+  evidence:
+  - status: 200
+    url: https://www.osfi-bsif.gc.ca/en
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-25'
-description: The Office of the Superintendent of Financial Institutions (OSFI / BSIF) is Canada's federal prudential regulator, supervising more than 400 federally regulated financial institutions and over 1,200 private pension plans. On the insurance side OSFI supervises federally regulated life insurance companies, property and casualty insurers, mortgage insurers and fraternal benefit societies for solvency and capital adequacy — issuing the LICAT, MCT and BAAT capital guidelines and collecting the LF1/LF2/LF3, PC1-PC4 and MI1-MI5 regulatory returns. It does NOT regulate market conduct; that sits with the provinces (FSRA in Ontario, AMF in Quebec), and Canada has no open-insurance mandate — Consumer-Driven Banking excludes insurance entirely. OSFI publishes no first-party developer portal and no OpenAPI — developer.osfi-bsif.gc.ca, api.osfi-bsif.gc.ca and docs.osfi-bsif.gc.ca do not resolve, and /developers, /api and /developer all return 404. Its real machine-readable surface is its
-  insurance and banking regulatory data (FINDAT) plus the "Who we regulate" register, published as datastore-active datasets on Canada's Open Government portal and readable anonymously through the CKAN 3 Action API (datastore_search; the SQL passthrough datastore_search_sql is disabled on the portal) — OSFI ships a step-by-step API usage guide PDF with each dataset. The filing side (the Regulatory Reporting System) is institution-gated behind a Bank of Canada Connect login. Everything else is a documentation-and-rulebook corpus of 313 guidance-library pages and 142 financial reporting instruction pages.
+description: 'The Office of the Superintendent of Financial Institutions (OSFI / BSIF) is Canada''s federal prudential regulator, supervising federally regulated banks, trust and loan companies, insurers and private pension plans for solvency and capital adequacy. On the insurance side it supervises life insurers, property and casualty insurers, mortgage insurers and fraternal benefit societies, issuing the LICAT, MCT and BAAT capital guidelines and collecting the LF1/LF2/LF3, PC1-PC4 and MI regulatory returns. It does not regulate market conduct; that sits with the provinces (FSRA in Ontario, AMF in Quebec). OSFI publishes no first-party developer portal or OpenAPI. Its machine-readable surface is its regulatory financial data (FINDAT) and the "Who we regulate" register, published as datastore-active datasets on Canada''s Open Government portal and readable anonymously through the CKAN 3 Action API (datastore_search), with a step-by-step API usage guide PDF shipped alongside each dataset.
+  The filing side (the Regulatory Reporting System) is institution-gated behind a Bank of Canada Connect login. The rest is a documentation-and-rulebook corpus: the guidance library and the financial reporting instructions.'
 examples:
 - key_count: 5
   name: OSFI Datastore Search Banks Bcar Example
@@ -376,7 +410,7 @@ finops:
   service_category: ''
   slug: osfi-finops
   template: true
-image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+image: https://www.osfi-bsif.gc.ca/themes/custom/osfi_wxt/logo.svg
 json_schemas:
 - name: OSFI FINDAT regulatory-return data point (calendar-month return series)
   property_count: 16
@@ -384,6 +418,12 @@ json_schemas:
 - name: OSFI FINDAT regulatory-return data point (fiscal-quarter return series)
   property_count: 17
   slug: osfi-financial-return-datapoint
+- name: GetApiSearchDatasetResponse
+  property_count: 1
+  slug: osfi-get-api-search-dataset-response
+- name: GetApi3ActionGroupListResponse
+  property_count: 3
+  slug: osfi-get-api3-action-group-list-response
 - name: OSFI Who We Regulate — federally regulated financial institution record
   property_count: 14
   slug: osfi-who-we-regulate-financial-institutions
@@ -395,6 +435,10 @@ jsonld:
   name: Osfi Banks Context
   property_count: 0
   slug: osfi-banks
+- class_count: 2
+  name: Osfi Context
+  property_count: 4
+  slug: osfi-context
 - class_count: 0
   name: Osfi Foreign Bank Branches Context
   property_count: 0
@@ -428,29 +472,42 @@ jsonld:
   property_count: 0
   slug: osfi-who-we-regulate
 layout: provider
-modified: '2026-07-25'
+modified: '2026-12-24'
 name: OSFI
 nav: Providers
 network: true
-overview: 'OSFI is listed with 9 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Canada, Regulator, Life Insurance, and Property and Casualty.
+overview: 'OSFI is listed with 10 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Canada, Regulator, Life Insurance, and Property and Casualty.
 
 
-  The OSFI catalog on APIs.io includes 9 JSON-LD contexts.
+  The OSFI catalog on APIs.io includes 10 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  OSFI''s developer surface includes documentation, developer portal, product news, YouTube channel, getting-started guide, API reference, support, and 50 more developer resources.'
+  OSFI''s developer surface includes documentation, developer portal, product news, YouTube channel, getting-started guide, API reference, support, and 54 more developer resources.'
 plans:
 - name: OSFI Plans Pricing
   plan_count: 1
   slug: osfi-plans-pricing
 random_paper: 33
 rate_limits:
-- limit_count: 3
+- limit_count: 2
   name: OSFI Rate Limits
   slug: osfi-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 82
+  extends:
+  - spectral:oas
+  name: OSFI API Rules
+  rule_count: 41
+  severity_counts:
+    error: 39
+    hint: 0
+    info: 1
+    warn: 1
+  slug: osfi-rules
 score:
   band: developing
-  composite: 45.9
+  composite: 46.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -459,24 +516,24 @@ score:
       mean: 16.6
       score: 17.8
       weight: 0.15
-    base: 45.7
+    base: 46.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.88
+    uncapped: 46.47
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 79.0
-    catalog_earned_first_party: 25.0
-    catalog_gap: 36.0
+    artifact_dirs: 37
+    catalog_earned: 79.5
+    catalog_earned_first_party: 21.0
+    catalog_gap: 35.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.6
   facets:
     access_clarity: 44.7
-    contract_governance: 33.3
-    contract_quality: 30.0
+    contract_governance: 47.0
+    contract_quality: 27.0
     developer_ergonomics: 55.2
     discoverability: 80.4
-    operational_transparency: 47.6
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -484,9 +541,14 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 45.7
+  previous_composite: 45.9
   provenance:
     conformance: first-party
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
     mcp: derived
     skills: derived
   regulatory:
@@ -495,8 +557,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 17.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -514,12 +576,15 @@ security:
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
 skills:
-- name: Discover what OSFI publishes machine-readably
+- name: discover-osfi-data-surface
   slug: osfi-discover-osfi-data-surface
-- name: Look up a federally regulated financial institution
+  url: https://artifacts.apis.io/osfi/skills/osfi-discover-osfi-data-surface.md
+- name: look-up-a-regulated-institution
   slug: osfi-look-up-a-regulated-institution
-- name: Pull an OSFI regulatory return series
+  url: https://artifacts.apis.io/osfi/skills/osfi-look-up-a-regulated-institution.md
+- name: pull-a-regulatory-return-series
   slug: osfi-pull-a-regulatory-return-series
+  url: https://artifacts.apis.io/osfi/skills/osfi-pull-a-regulatory-return-series.md
 slug: osfi
 tags:
 - Insurance

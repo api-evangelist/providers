@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: The GraphQL API the Strangeworks Python SDK is built on. Exposes the workspace a user's API key belongs to, the compute backends available to it, and mutations for uploading workspace files, initiatin
@@ -270,8 +272,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -291,10 +293,13 @@ skill_count: 3
 skills:
 - name: Discover which Strangeworks compute backends are available and online
   slug: strangeworks-discover-backends
+  url: https://artifacts.apis.io/strangeworks/skills/strangeworks-discover-backends.md
 - name: Submit a compute job to a Strangeworks resource and poll it to completion
   slug: strangeworks-submit-and-poll-job
+  url: https://artifacts.apis.io/strangeworks/skills/strangeworks-submit-and-poll-job.md
 - name: Subscribe to Strangeworks job events instead of polling
   slug: strangeworks-webhook-job-events
+  url: https://artifacts.apis.io/strangeworks/skills/strangeworks-webhook-job-events.md
 slug: strangeworks
 tags:
 - Company

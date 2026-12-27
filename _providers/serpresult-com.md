@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 1
@@ -465,8 +467,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -485,18 +487,25 @@ skill_count: 7
 skills:
 - name: serpresult-com-billing-purchase
   slug: serpresult-com-billing-purchase
+  url: https://artifacts.apis.io/serpresult-com/skills/serpresult-com-billing-purchase.md
 - name: bulk
   slug: serpresult-com-bulk-skill
+  url: https://artifacts.apis.io/serpresult-com/skills/serpresult-com-bulk-skill.md
 - name: getme
   slug: serpresult-com-getme-skill
+  url: https://artifacts.apis.io/serpresult-com/skills/serpresult-com-getme-skill.md
 - name: serpresult-com-manage-api-keys
   slug: serpresult-com-manage-api-keys
+  url: https://artifacts.apis.io/serpresult-com/skills/serpresult-com-manage-api-keys.md
 - name: query
   slug: serpresult-com-query-skill
+  url: https://artifacts.apis.io/serpresult-com/skills/serpresult-com-query-skill.md
 - name: serpresult-com-search-multiple
   slug: serpresult-com-search-multiple
+  url: https://artifacts.apis.io/serpresult-com/skills/serpresult-com-search-multiple.md
 - name: usage-summary
   slug: serpresult-com-usage-summary-skill
+  url: https://artifacts.apis.io/serpresult-com/skills/serpresult-com-usage-summary-skill.md
 slug: serpresult-com
 tags:
 - Search

@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -65,51 +67,122 @@ apis:
   baseurl_source: declared
   description: The Accounts API from dbt — 1 operation(s) for accounts.
   name: dbt Accounts API
+  phrasing_intents:
+  - id: listAccounts
+    intent: List accounts
+    question: Which accounts exist in my dbt Cloud organization?
+  phrasing_ops: 1
   slug: dbt-accounts-api
 - baseURL: https://cloud.getdbt.com/api/v3
   baseurl_source: declared
   description: The Environments API from dbt — 1 operation(s) for environments.
   name: dbt Environments API
+  phrasing_intents:
+  - id: listEnvironments
+    intent: List environments in an account
+    question: What environments exist in my dbt Cloud account?
+  phrasing_ops: 1
   slug: dbt-environments-api
 - baseURL: https://cloud.getdbt.com/api/v3
   baseurl_source: declared
   description: The Jobs API from dbt — 1 operation(s) for jobs.
   name: dbt Jobs API
+  phrasing_intents:
+  - id: listJobs
+    intent: List scheduled jobs in an account
+    question: Which scheduled jobs exist in my dbt Cloud account?
+  - id: createJob
+    intent: Create a scheduled job
+    question: How do I schedule a job to run automatically?
+  phrasing_ops: 2
   slug: dbt-jobs-api
 - baseURL: https://semantic-layer.cloud.getdbt.com/api/graphql
   baseurl_source: contract
   description: The Metrics API from dbt — 1 operation(s) for metrics.
   name: dbt Metrics API
+  phrasing_intents:
+  - id: executeSemanticQuery
+    intent: Run a Semantic Layer GraphQL query
+    question: How do I run a MetricFlow query against the semantic layer?
+  phrasing_ops: 1
   slug: dbt-metrics-api
 - baseURL: https://cloud.getdbt.com/api/v3
   baseurl_source: declared
   description: The Projects API from dbt — 2 operation(s) for projects.
   name: dbt Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List projects in an account
+    question: Which dbt Cloud projects exist in my account?
+  - id: getProject
+    intent: Get a project
+    question: What are the details of one project in my account?
+  phrasing_ops: 2
   slug: dbt-projects-api
 - baseURL: https://cloud.getdbt.com/api/v3
   baseurl_source: declared
   description: The Runs API from dbt — 4 operation(s) for runs.
   name: dbt Runs API
+  phrasing_intents:
+  - id: triggerJobRun
+    intent: Trigger a job run
+    question: How do I kick off a job run in dbt Cloud?
+  - id: listRuns
+    intent: List runs in an account
+    question: Which runs have happened in my account?
+  - id: getRun
+    intent: Get a run
+    question: What happened in a specific run?
+  - id: listRunArtifacts
+    intent: List artifacts from a run
+    question: What artifacts came out of a run?
+  phrasing_ops: 4
   slug: dbt-runs-api
 - baseURL: https://cloud.getdbt.com/api/v3
   baseurl_source: declared
   description: The FastAPI API from dbt — 1 operation(s) for fastapi.
   name: dbt Fast API
+  phrasing_intents:
+  - id: root__get
+    intent: Check the Fast API health
+    question: Is the Fast API up and responding?
+  phrasing_ops: 1
   slug: dbt-fastapi-api
 - baseURL: https://cloud.getdbt.com/api/v3
   baseurl_source: declared
   description: The Private API from dbt — 1 operation(s) for private.
   name: dbt Private API
+  phrasing_intents:
+  - id: handle_http_get_private_graphql_get
+    intent: Run a private GraphQL query
+    question: How do I run a private GraphQL query against the dbt Cloud API?
+  - id: handle_http_post_private_graphql_post
+    intent: Run a private GraphQL mutation
+    question: How do I run a private GraphQL mutation?
+  phrasing_ops: 2
   slug: dbt-private-api
 - baseURL: https://cloud.getdbt.com/api/v3
   baseurl_source: declared
   description: The Ready API from dbt — 1 operation(s) for ready.
   name: dbt Ready API
+  phrasing_intents:
+  - id: ready____ready_get
+    intent: Check the server is up
+    question: Is the server up?
+  phrasing_ops: 1
   slug: dbt-ready-api
 - baseURL: https://cloud.getdbt.com/api/v3
   baseurl_source: declared
   description: The Graph QL API from dbt — 1 operation(s) for graph ql.
   name: dbt Graph QL API
+  phrasing_intents:
+  - id: handle_http_get_graphql_get
+    intent: Run a GraphQL query over GET
+    question: Can I send a dbt Cloud GraphQL query as a GET request?
+  - id: handle_http_post_graphql_post
+    intent: Run a GraphQL query over POST
+    question: How do I send a GraphQL query to dbt Cloud with a POST body?
+  phrasing_ops: 2
   slug: dbt-graph-ql-api
 arazzos:
 - description: Walk from the first account to its projects to its jobs to build a hierarchy snapshot.
@@ -480,13 +553,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 53.38
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 87.0
     catalog_earned_first_party: 12.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 78.7
     contract_governance: 27.3
@@ -500,7 +573,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.1
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     contracts:
@@ -514,8 +587,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

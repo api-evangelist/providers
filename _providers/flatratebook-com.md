@@ -209,6 +209,7 @@ skill_count: 1
 skills:
 - name: flatratebook-com-search-and-retrieve-row
   slug: flatratebook-com-search-and-retrieve-row
+  url: https://artifacts.apis.io/flatratebook-com/skills/flatratebook-com-search-and-retrieve-row.md
 slug: flatratebook-com
 tags:
 - Field Service Management

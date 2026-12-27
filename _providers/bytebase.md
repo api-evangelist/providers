@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 161
   human_in_the_loop: 4
@@ -921,7 +923,7 @@ score:
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
@@ -929,7 +931,7 @@ score:
     developer_ergonomics: 44.8
     discoverability: 73.2
     operational_transparency: 42.9
-  previous_composite: 52.7
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -946,8 +948,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -970,12 +972,16 @@ skill_count: 4
 skills:
 - name: bytebase-create-issue-with-comment
   slug: bytebase-create-issue-with-comment
+  url: https://artifacts.apis.io/bytebase/skills/bytebase-create-issue-with-comment.md
 - name: bytebase-login
   slug: bytebase-login
+  url: https://artifacts.apis.io/bytebase/skills/bytebase-login.md
 - name: bytebase-serviceaccount-create-and-retrieve
   slug: bytebase-serviceaccount-create-and-retrieve
+  url: https://artifacts.apis.io/bytebase/skills/bytebase-serviceaccount-create-and-retrieve.md
 - name: bytebase-workspace-management
   slug: bytebase-workspace-management
+  url: https://artifacts.apis.io/bytebase/skills/bytebase-workspace-management.md
 slug: bytebase
 tags:
 - Database

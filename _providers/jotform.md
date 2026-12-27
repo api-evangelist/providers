@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 49.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -714,8 +716,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 62.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -742,14 +744,19 @@ skill_count: 5
 skills:
 - name: form-creator
   slug: jotform-form-creator
+  url: https://artifacts.apis.io/jotform/skills/jotform-form-creator.md
 - name: jotform-list-forms-and-submissions
   slug: jotform-list-forms-and-submissions
+  url: https://artifacts.apis.io/jotform/skills/jotform-list-forms-and-submissions.md
 - name: jotform-manage-submissions
   slug: jotform-manage-submissions
+  url: https://artifacts.apis.io/jotform/skills/jotform-manage-submissions.md
 - name: jotform-register-webhook
   slug: jotform-register-webhook
+  url: https://artifacts.apis.io/jotform/skills/jotform-register-webhook.md
 - name: jotform-reports
   slug: jotform-reports
+  url: https://artifacts.apis.io/jotform/skills/jotform-reports.md
 slug: jotform
 tags:
 - Forms

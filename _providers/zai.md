@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 52
   human_in_the_loop: 0
@@ -958,8 +960,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 41.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -978,10 +980,13 @@ skill_count: 3
 skills:
 - name: Create a PayTo agreement and collect a payment
   slug: zai-create-payto-agreement-and-collect
+  url: https://artifacts.apis.io/zai/skills/zai-create-payto-agreement-and-collect.md
 - name: Issue a Virtual Account and register a PayID
   slug: zai-issue-virtual-account-and-payid
+  url: https://artifacts.apis.io/zai/skills/zai-issue-virtual-account-and-payid.md
 - name: Onboard a user and collect a marketplace payment
   slug: zai-onboard-user-and-collect-payment
+  url: https://artifacts.apis.io/zai/skills/zai-onboard-user-and-collect-payment.md
 slug: zai
 tags:
 - Payments

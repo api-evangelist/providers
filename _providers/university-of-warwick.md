@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Warwick's Shibboleth SAML 2.0 identity provider. Publishes unauthenticated, machine-readable federation metadata as a SAML EntityDescriptor with entityID https://idp.warwick.ac.uk/idp/shibboleth, a sh
@@ -72,22 +74,72 @@ apis:
   baseurl_source: declared
   description: Departments and modules.
   name: University of Warwick Administration API
+  phrasing_intents:
+  - id: listDepartments
+    intent: List all departments
+    question: Which departments does Warwick offer?
+  - id: retrieveDepartment
+    intent: Get a department
+    question: What is the name of a department given its code?
+  - id: listDepartmentModules
+    intent: List a department's modules
+    question: Which modules does a department offer?
+  - id: listModules
+    intent: List all modules
+    question: What modules are available across the university?
+  phrasing_ops: 4
   slug: university-of-warwick-administration-api
 - baseURL: https://tabula.warwick.ac.uk/api/v1
   baseurl_source: declared
   description: Long-running asynchronous job instances.
   name: University of Warwick Jobs API
+  phrasing_intents:
+  - id: retrieveJob
+    intent: Check the status of a long-running job
+    question: Has my long-running job finished yet?
+  phrasing_ops: 1
   slug: university-of-warwick-jobs-api
 - baseURL: https://wrap.warwick.ac.uk/cgi/oai2
   baseurl_source: declared
   description: Open Archives Initiative Protocol for Metadata Harvesting, version 2.0.
   name: University of Warwick OAI PMH API
+  phrasing_intents:
+  - id: oaiPmhRequest
+    intent: Harvest records from the research repository
+    question: How do I harvest research outputs from Warwick's repository?
+  phrasing_ops: 1
   slug: university-of-warwick-oai-pmh-api
 - baseURL: https://tabula.warwick.ac.uk/api/v1
   baseurl_source: declared
   conformant_ops: 3
   description: Term dates, term weeks, holiday dates, and module/member timetables.
   name: University of Warwick Timetabling API
+  phrasing_intents:
+  - id: retrieveTermDates
+    intent: List term dates for the academic years
+    question: When do terms start and end this academic year at Warwick?
+  - id: retrieveTermDatesIcal
+    intent: Download term dates as an iCalendar file
+    question: Can I subscribe to the term dates as an iCalendar feed?
+  - id: retrieveTermDatesForYear
+    intent: Get term dates for one academic year
+    question: What are the term dates for a specific academic year?
+  - id: retrieveTermWeeks
+    intent: List term weeks for the current year
+    question: How are the weeks numbered across the terms this year?
+  - id: retrieveTermWeeksForYear
+    intent: List the weeks of each term
+    question: How are the weeks numbered across the terms?
+  - id: retrieveHolidayDates
+    intent: List university holiday dates
+    question: When are the university's statutory holidays?
+  - id: retrieveHolidayDatesIcal
+    intent: Download holiday dates as an iCalendar file
+    question: Can I subscribe to the holiday dates as an iCalendar feed?
+  - id: retrieveModuleTimetable
+    intent: Get a module's timetable events
+    question: What lectures and seminars are scheduled for a module?
+  phrasing_ops: 10
   slug: university-of-warwick-timetabling-api
 artifact_total: 26
 common:
@@ -333,13 +385,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 49.97
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 52.5
     catalog_earned_first_party: 0.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 25.5
     contract_governance: 31.8
@@ -355,7 +407,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 49.7
+  previous_composite: 50.0
   provenance:
     conformance: first-party
     contracts:
@@ -369,8 +421,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 48.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

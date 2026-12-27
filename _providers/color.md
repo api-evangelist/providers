@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,23 +51,68 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://api.color.com/api/v1/external
   baseurl_source: declared
   description: Eligibility entries and eligibility-file uploads for a population.
   name: Color Eligibility API
+  phrasing_intents:
+  - id: eligibility_entries_list
+    intent: List eligibility entries
+    question: Which people are eligible for a test in a given population?
+  - id: eligibility_entries_create
+    intent: Add an eligibility entry
+    question: How do I add a person to a testing eligibility population?
+  - id: eligibility_entries_read
+    intent: Get an eligibility entry
+    question: Has a particular person been added to a testing eligibility population?
+  - id: eligibility_entries_update
+    intent: Update an eligibility entry
+    question: Can I change the testing cadence on an existing eligibility entry?
+  phrasing_ops: 4
   slug: color-eligibility-api
 - baseURL: https://api.color.com/api/v1/external
   baseurl_source: declared
   description: 'Read-side queries across a population: participants, results, samples, self-reported results.'
   name: Color Populations API
+  phrasing_intents:
+  - id: populations_eligibility_list
+    intent: Upload a population's eligibility list
+    question: How do I upload the list of people eligible for a testing population?
+  - id: populations_participants_list
+    intent: List participants in a population
+    question: Which participants have been enrolled in a population?
+  - id: populations_results_list
+    intent: List test results for a population
+    question: What test results have been released for a population?
+  - id: populations_samples_list
+    intent: List samples collected for a population
+    question: Which samples have been collected for a population?
+  - id: populations_samples_read
+    intent: Get a sample by barcode
+    question: What is the status of a specific test kit sample?
+  - id: populations_self_reported_results_list
+    intent: List self-reported results for a population
+    question: What self-reported test results have been submitted for a population?
+  phrasing_ops: 6
   slug: color-populations-api
 - baseURL: https://api.color.com/api/v1/external
   baseurl_source: declared
   description: 'Lab/LIMS sample lifecycle: accession, result reporting, destruction.'
   name: Color Samples API
+  phrasing_intents:
+  - id: postSamplesBySampleBarcodeAccession
+    intent: Record a sample's arrival at the lab
+    question: How do I mark a test sample as arrived in the lab?
+  - id: postSamplesBySampleBarcodeResults
+    intent: Record a sample's test result
+    question: How do I report a positive or negative test result for a sample?
+  - id: postSamplesBySampleBarcodeDestroy
+    intent: Record destruction of an unapproved sample
+    question: How do I record that an unapproved sample was destroyed?
+  phrasing_ops: 3
   slug: color-samples-api
 artifact_total: 15
 common:
@@ -331,7 +378,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.1
+  delta: 0.0
   facets:
     access_clarity: 38.3
     contract_governance: 31.8
@@ -339,7 +386,7 @@ score:
     developer_ergonomics: 51.7
     discoverability: 73.2
     operational_transparency: 28.6
-  previous_composite: 50.4
+  previous_composite: 47.3
   provenance:
     conformance: first-party
     contracts:
@@ -361,8 +408,8 @@ score:
     regime: Health
     regime_id: health
     score: 24.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -389,12 +436,16 @@ skill_count: 4
 skills:
 - name: Manage Color eligibility entries one at a time
   slug: color-eligibility-entry-management
+  url: https://artifacts.apis.io/color/skills/color-eligibility-entry-management.md
 - name: Upload a Color eligibility file
   slug: color-eligibility-upload
+  url: https://artifacts.apis.io/color/skills/color-eligibility-upload.md
 - name: Report lab sample events to Color (LIMS integration)
   slug: color-lab-sample-lifecycle
+  url: https://artifacts.apis.io/color/skills/color-lab-sample-lifecycle.md
 - name: Pull participant, sample and result data for a Color population
   slug: color-population-reporting
+  url: https://artifacts.apis.io/color/skills/color-population-reporting.md
 slug: color
 tags:
 - Company

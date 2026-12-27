@@ -18,7 +18,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -28,7 +28,7 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-12-20'
+  score: 24.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 2
@@ -59,7 +61,7 @@ agentic_access:
   operation_count: 48
   slug: argo-agentic-access
   summary_line: 48 operations · 29 acting · 2 human-in-the-loop
-api_count: 3
+api_count: 5
 apis:
 - description: Kubernetes-native API for the Argo Events event-driven automation framework. Exposes CRD-based resources including EventSource, EventBus, and Sensor for triggering Argo Workflows and Kubernetes action
   name: Argo Events API
@@ -127,7 +129,62 @@ apis:
   description: Operations for managing workflow executions
   name: Argo Workflows API
   slug: argo-workflows-api
-artifact_total: 212
+- baseURL: https://localhost:2746/api/v1
+  baseurl_source: declared
+  description: The ArchivedWorkflowService API from Argo, for archivedworkflowservice.
+  name: Argo Archived Workflow Service API
+  slug: argo-archivedworkflowservice-api
+- baseURL: https://localhost:2746/api/v1
+  baseurl_source: declared
+  description: The ArtifactService API from Argo, for artifactservice.
+  name: Argo Artifact Service API
+  slug: argo-artifactservice-api
+- baseURL: https://localhost:2746/api/v1
+  baseurl_source: declared
+  description: The ClusterWorkflowTemplateService API from Argo, for clusterworkflowtemplateservice.
+  name: Argo Cluster Workflow Template Service API
+  slug: argo-clusterworkflowtemplateservice-api
+- baseURL: https://localhost:2746/api/v1
+  baseurl_source: declared
+  description: The CronWorkflowService API from Argo, for cronworkflowservice.
+  name: Argo Cron Workflow Service API
+  slug: argo-cronworkflowservice-api
+- baseURL: https://localhost:2746/api/v1
+  baseurl_source: declared
+  description: The EventSourceService API from Argo, for eventsourceservice.
+  name: Argo Event Source Service API
+  slug: argo-eventsourceservice-api
+- baseURL: https://localhost:2746/api/v1
+  baseurl_source: declared
+  description: The InfoService API from Argo, for infoservice.
+  name: Argo Info Service API
+  slug: argo-infoservice-api
+- baseURL: https://localhost:2746/api/v1
+  baseurl_source: declared
+  description: The SensorService API from Argo, for sensorservice.
+  name: Argo Sensor Service API
+  slug: argo-sensorservice-api
+- baseURL: https://localhost:2746/api/v1
+  baseurl_source: declared
+  description: The SyncService API from Argo, for syncservice.
+  name: Argo Sync Service API
+  slug: argo-syncservice-api
+- baseURL: https://localhost:2746/api/v1
+  baseurl_source: declared
+  description: The WorkflowService API from Argo, for workflowservice.
+  name: Argo Workflow Service API
+  slug: argo-workflowservice-api
+- baseURL: https://localhost:2746/api/v1
+  baseurl_source: declared
+  description: The WorkflowTemplateService API from Argo, for workflowtemplateservice.
+  name: Argo Workflow Template Service API
+  slug: argo-workflowtemplateservice-api
+- baseURL: https://localhost:2746/api/v1
+  baseurl_source: declared
+  description: The Event Service API from Argo, for event service.
+  name: Argo Event Service API
+  slug: argo-event-service-api
+artifact_total: 251
 asyncapis:
 - description: Argo Events is a Kubernetes-native event-driven automation framework that listens to over 20 event sources and triggers Argo Workflows, Kubernetes objects, HTTP requests, and other actions in response
   name: Argo Events
@@ -176,6 +233,66 @@ collections:
   name: Argo Workflows API
   slug: open-argo-workflows
 common:
+- group: design
+  href: https://artifacts.apis.io/argo/rules/argo-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/argo-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/argo/rules/argo-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/argo-rules.yml
+- group: design
+  href: https://artifacts.apis.io/argo/rules/argo-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/argo-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/argo/rules/argo-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/argo-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/argo/vocabulary/argo-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/argo-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/argo/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/argo/data-model/argo-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/argo-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/argo/errors/argo-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/argo-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/argo/conformance/argo-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/argo-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/argo/hosts/argo-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/argo-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/argo/integrations/argo-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/argo-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/argo/vendors/argo-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/argo-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/argo/plans/argo-plans-pricing.yml
   title: ''
@@ -194,7 +311,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/argo/capabilities/argo-capability-edges.yml
   title: Argo Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/argo-capability-edges.yml
 - group: operate
   title: ''
@@ -238,10 +355,6 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://argoproj.github.io/
-- group: docs
-  title: ''
-  type: Documentation
   url: https://argoproj.github.io/
 - group: build
   title: ''
@@ -479,6 +592,12 @@ integrations:
 - description: Argo Workflows uses S3 as an artifact repository for passing data between workflow steps.
   name: Amazon S3
 json_schemas:
+- name: AppProject
+  property_count: 2
+  slug: argo-app-project
+- name: ApplicationList
+  property_count: 1
+  slug: argo-application-list
 - name: Argo CD Application Spec
   property_count: 4
   slug: argo-application
@@ -530,12 +649,81 @@ json_schemas:
 - name: VersionMessage
   property_count: 5
   slug: argo-cd-version-message
+- name: ClusterList
+  property_count: 1
+  slug: argo-cluster-list
+- name: Cluster
+  property_count: 4
+  slug: argo-cluster
+- name: CronWorkflowCreateRequest
+  property_count: 3
+  slug: argo-cron-workflow-create-request
+- name: CronWorkflowList
+  property_count: 3
+  slug: argo-cron-workflow-list
+- name: CronWorkflow
+  property_count: 5
+  slug: argo-cron-workflow
+- name: CronWorkflowUpdateRequest
+  property_count: 3
+  slug: argo-cron-workflow-update-request
+- name: InfoResponse
+  property_count: 2
+  slug: argo-info-response
+- name: ProjectList
+  property_count: 1
+  slug: argo-project-list
+- name: RepositoryList
+  property_count: 1
+  slug: argo-repository-list
+- name: Repository
+  property_count: 4
+  slug: argo-repository
 - name: Argo Rollout Spec
   property_count: 5
   slug: argo-rollout
+- name: Settings
+  property_count: 6
+  slug: argo-settings
+- name: SyncRequest
+  property_count: 5
+  slug: argo-sync-request
+- name: VersionMessage
+  property_count: 5
+  slug: argo-version-message
+- name: Version
+  property_count: 8
+  slug: argo-version
+- name: WorkflowCreateRequest
+  property_count: 4
+  slug: argo-workflow-create-request
+- name: WorkflowList
+  property_count: 3
+  slug: argo-workflow-list
+- name: WorkflowResumeRequest
+  property_count: 3
+  slug: argo-workflow-resume-request
+- name: WorkflowRetryRequest
+  property_count: 5
+  slug: argo-workflow-retry-request
 - name: Argo Workflow Spec
   property_count: 4
   slug: argo-workflow
+- name: WorkflowStopRequest
+  property_count: 4
+  slug: argo-workflow-stop-request
+- name: WorkflowTemplateCreateRequest
+  property_count: 3
+  slug: argo-workflow-template-create-request
+- name: WorkflowTemplateList
+  property_count: 3
+  slug: argo-workflow-template-list
+- name: WorkflowTemplate
+  property_count: 4
+  slug: argo-workflow-template
+- name: WorkflowTemplateUpdateRequest
+  property_count: 3
+  slug: argo-workflow-template-update-request
 - name: Arguments
   property_count: 2
   slug: argo-workflows-arguments
@@ -802,13 +990,13 @@ modified: '2026-05-19'
 name: Argo
 nav: Providers
 network: true
-overview: 'Argo publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Events API, Applications API, Clusters API, and 11 more. Tagged areas include CNCF, CI/CD, GitOps, Kubernetes, and Open Source.
+overview: 'Argo publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Events API, Applications API, Clusters API, and 22 more. Tagged areas include CNCF, CI/CD, GitOps, Kubernetes, and Open Source.
 
 
-  The Argo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Argo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  Argo''s developer surface includes authentication, documentation, engineering blog, support, and 20 more developer resources.'
+  Argo''s developer surface includes authentication, engineering blog, support, and 32 more developer resources.'
 plans:
 - name: Argo Plans Pricing
   plan_count: 3
@@ -843,6 +1031,18 @@ rules:
     warn: 4
   slug: argo-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 99
+  extends:
+  - spectral:oas
+  name: Argo API Rules
+  rule_count: 58
+  severity_counts:
+    error: 42
+    hint: 0
+    info: 8
+    warn: 8
+  slug: argo-rules
+- authorship: generated
   effective_rule_count: 57
   extends:
   - spectral:oas
@@ -856,7 +1056,7 @@ rules:
   slug: argo-spectral-rules
 score:
   band: developing
-  composite: 47.0
+  composite: 48.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -866,7 +1066,7 @@ score:
       score: 18.0
       weight: 0.15
     - against: base
-      contribution: 4.31
+      contribution: 4.15
       facet: open_source
       score: 85.0
       weight: 0.1
@@ -876,43 +1076,46 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 41.88
+    base: 43.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.03
+    uncapped: 48.47
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 58.0
+    artifact_dirs: 36
+    catalog_earned: 67.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.0
+    catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: -0.3
   facets:
     access_clarity: 12.8
-    contract_governance: 27.3
-    contract_quality: 63.4
-    developer_ergonomics: 46.5
+    contract_governance: 31.8
+    contract_quality: 66.2
+    developer_ergonomics: 48.3
     discoverability: 62.5
     operational_transparency: 35.7
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 46.8
+  previous_composite: 48.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
-      total: 12
+      total: 23
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -927,6 +1130,14 @@ security:
   name: Argo Domain Security
   slug: argo-domain-security
   summary_line: TLSv1.3 · HSTS
+skill_count: 2
+skills:
+- name: argo-create-and-sync-application
+  slug: argo-create-and-sync-application
+  url: https://artifacts.apis.io/argo/skills/argo-create-and-sync-application.md
+- name: argo-project-management
+  slug: argo-project-management
+  url: https://artifacts.apis.io/argo/skills/argo-project-management.md
 slug: argo
 tags:
 - CNCF

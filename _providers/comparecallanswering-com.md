@@ -225,8 +225,10 @@ skill_count: 2
 skills:
 - name: compare-call-answering-models
   slug: comparecallanswering-com-compare-call-answering-models
+  url: https://artifacts.apis.io/comparecallanswering-com/skills/comparecallanswering-com-compare-call-answering-models.md
 - name: submit-a-call-answering-enquiry
   slug: comparecallanswering-com-submit-a-call-answering-enquiry
+  url: https://artifacts.apis.io/comparecallanswering-com/skills/comparecallanswering-com-submit-a-call-answering-enquiry.md
 slug: comparecallanswering-com
 tags:
 - Company

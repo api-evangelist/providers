@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: most
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -100,7 +102,27 @@ apis:
   description: Search and retrieve venue information
   name: Ticketmaster Venues API
   slug: ticketmaster-venues-api
-artifact_total: 39
+- baseURL: https://app.ticketmaster.com/discovery/v2
+  baseurl_source: declared
+  description: Search and retrieve attraction information.
+  name: Ticketmaster Discovery Attractions API
+  slug: live-nation-entertainment-attractions-api
+- baseURL: https://app.ticketmaster.com/discovery/v2
+  baseurl_source: declared
+  description: Search and retrieve classification/genre information.
+  name: Ticketmaster Discovery Classifications API
+  slug: live-nation-entertainment-classifications-api
+- baseURL: https://app.ticketmaster.com/discovery/v2
+  baseurl_source: declared
+  description: Search and retrieve event information.
+  name: Ticketmaster Discovery Events API
+  slug: live-nation-entertainment-events-api
+- baseURL: https://app.ticketmaster.com/discovery/v2
+  baseurl_source: declared
+  description: Search and retrieve venue information.
+  name: Ticketmaster Discovery Venues API
+  slug: live-nation-entertainment-venues-api
+artifact_total: 43
 collections:
 - collection_type: open
   name: Ticketmaster Discovery Attractions API
@@ -392,7 +414,7 @@ modified: '2026-05-19'
 name: Ticketmaster
 nav: Providers
 network: true
-overview: 'Ticketmaster publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Availability API, Offerings API, Attractions API, and 5 more. Tagged areas include Commerce, Concerts, Entertainment, Event, and Sports.
+overview: 'Ticketmaster publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Availability API, Offerings API, Attractions API, and 9 more. Tagged areas include Commerce, Concerts, Entertainment, Event, and Sports.
 
 
   The Ticketmaster catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -434,7 +456,7 @@ rules:
   slug: ticketmaster-rules
 score:
   band: developing
-  composite: 49.7
+  composite: 49.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -443,9 +465,9 @@ score:
       mean: 15.1
       score: 19.8
       weight: 0.15
-    base: 48.95
+    base: 48.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.65
+    uncapped: 49.03
   coverage:
     artifact_dirs: 38
     catalog_earned: 68.0
@@ -453,11 +475,11 @@ score:
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.0
+  delta: -0.7
   facets:
     access_clarity: 36.2
     contract_governance: 31.8
-    contract_quality: 64.9
+    contract_quality: 62.4
     developer_ergonomics: 54.7
     discoverability: 73.2
     operational_transparency: 26.2
@@ -467,7 +489,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.7
+  previous_composite: 49.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -475,7 +497,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 7
+      total: 11
     mcp: unknown
   regulatory:
     applies: true
@@ -483,9 +505,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

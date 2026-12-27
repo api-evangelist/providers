@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -52,28 +54,72 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://api.unirateapi.com
   baseurl_source: declared
   description: Precious metals prices (Gold, Silver, Platinum, Palladium) - Pro subscription required
   name: UniRate API Commodity API
+  phrasing_intents:
+  - id: getApiCommoditiesSymbols
+    intent: List commodity symbols and units
+    question: What commodity symbols and units does the API support?
+  - id: getApiCommoditiesRates
+    intent: Get live commodity prices
+    question: What is the live price of gold or Brent crude?
+  - id: getApiCommoditiesConvert
+    intent: Convert commodities to currencies and vice versa
+    question: How many US dollars is a ton of copper worth today?
+  - id: getApiCommoditiesHistoricalRates
+    intent: Get commodity prices for one day
+    question: What did gold cost on a specific past date?
+  - id: getApiCommoditiesHistoricalTimeseries
+    intent: Get commodity prices over a date range
+    question: Can I get a time series of oil prices between two dates?
+  phrasing_ops: 5
   slug: unirateapi-commodity-api
 - baseURL: https://api.unirateapi.com
   baseurl_source: declared
   description: Current exchange rates and conversion operations
   name: UniRate API Currency API
+  phrasing_intents:
+  - id: getApiRates
+    intent: Get exchange rates between currencies
+    question: What is the exchange rate from USD to EUR?
+  - id: getApiConvert
+    intent: Convert an amount between currencies
+    question: How many euros is 100 US dollars?
+  - id: getApiCurrencies
+    intent: List all supported currencies
+    question: Which currencies does the currency API support?
+  phrasing_ops: 3
   slug: unirateapi-currency-api
 - baseURL: https://api.unirateapi.com
   baseurl_source: declared
   description: Historical exchange rates data (1999-2026)
   name: UniRate API Historical Currency API
+  phrasing_intents:
+  - id: getApiHistoricalRates
+    intent: Get historical exchange rates for a date
+    question: What were the exchange rates on a specific past date?
+  - id: getApiHistoricalTimeseries
+    intent: Get a historical rate time series
+    question: How has a currency's value changed over a date range?
+  - id: getApiHistoricalLimits
+    intent: Check historical data limits per currency
+    question: Which currencies have the most historical data available?
+  phrasing_ops: 3
   slug: unirateapi-historical-currency-api
 - baseURL: https://api.unirateapi.com
   baseurl_source: declared
   description: The VAT Rates API from UniRate API — 1 operation(s) for vat rates.
   name: UniRate API VAT Rates API
+  phrasing_intents:
+  - id: getApiVatRates
+    intent: Get VAT rates for countries
+    question: What VAT rates apply in a given country?
+  phrasing_ops: 1
   slug: unirateapi-vat-rates-api
 artifact_total: 14
 common:
@@ -274,7 +320,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 72.3
     contract_governance: 18.2
@@ -282,7 +328,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 65.0
     operational_transparency: 33.3
-  previous_composite: 52.8
+  previous_composite: 52.9
   provenance:
     conformance: derived
     contracts:
@@ -298,8 +344,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -319,8 +365,10 @@ skill_count: 2
 skills:
 - name: unirateapi-convert-currency
   slug: unirateapi-convert-currency
+  url: https://artifacts.apis.io/unirateapi/skills/unirateapi-convert-currency.md
 - name: unirateapi-historical-timeseries
   slug: unirateapi-historical-timeseries
+  url: https://artifacts.apis.io/unirateapi/skills/unirateapi-historical-timeseries.md
 slug: unirateapi
 tags:
 - Currency

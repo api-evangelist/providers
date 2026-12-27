@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: full
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 71.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 149
   human_in_the_loop: 2
@@ -691,7 +693,7 @@ apis:
     question: How do I publish a case routing rule to an application?
   phrasing_ops: 1
   slug: didit-publish-api
-artifact_total: 57
+artifact_total: 59
 asyncapis:
 - description: ''
   name: Didit Webhooks
@@ -1073,8 +1075,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 39.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1089,14 +1091,25 @@ security:
   name: Didit Domain Security
   slug: didit-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Didit Vulnerability Disclosure
+  slug: didit-vulnerability-disclosure
+  summary_line: security.txt · contact published
+- kind: trust-center
+  name: Didit Trust Center
+  slug: didit-trust-center
+  summary_line: SOC 2, ISO 27001
 skill_count: 3
 skills:
 - name: Run a hosted KYC verification session
   slug: didit-hosted-kyc-session
+  url: https://artifacts.apis.io/didit/skills/didit-hosted-kyc-session.md
 - name: Business verification (KYB) lookup
   slug: didit-kyb-business-lookup
+  url: https://artifacts.apis.io/didit/skills/didit-kyb-business-lookup.md
 - name: Standalone ID verification + face match
   slug: didit-standalone-id-facematch
+  url: https://artifacts.apis.io/didit/skills/didit-standalone-id-facematch.md
 slug: didit
 tags:
 - Identity

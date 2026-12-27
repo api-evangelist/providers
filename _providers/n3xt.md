@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -50,64 +52,191 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 53.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://openapi.n3xt.io
   baseurl_source: declared
   description: The Approvals API from N3XT — 2 operation(s) for approvals.
   name: N3XT Approvals API
+  phrasing_intents:
+  - id: GetById
+    intent: Get an approval request
+    question: What is the status of a specific approval request?
+  - id: UpdateStatus
+    intent: Approve or decline an approval request
+    question: How do I approve a payment approval request?
+  - id: List
+    intent: List approval requests
+    question: Which approval requests do I need to review?
+  phrasing_ops: 3
   slug: n3xt-approvals-api
 - baseURL: https://openapi.n3xt.io
   baseurl_source: declared
   description: The Businesses API from N3XT — 2 operation(s) for businesses.
   name: N3XT Businesses API
+  phrasing_intents:
+  - id: GetBusinesses
+    intent: Find businesses
+    question: How do I find a business by name?
+  - id: GetBusinessByID
+    intent: Get a business
+    question: How do I look up one business by ID?
+  phrasing_ops: 2
   slug: n3xt-businesses-api
 - baseURL: https://openapi.n3xt.io
   baseurl_source: declared
   description: The Contacts API from N3XT — 2 operation(s) for contacts.
   name: N3XT Contacts API
+  phrasing_intents:
+  - id: ListContacts
+    intent: List my contacts
+    question: Which contacts do I have saved for my bank account?
+  - id: CreateContact
+    intent: Create a contact
+    question: How do I add a new contact to my account?
+  - id: DeleteContact
+    intent: Delete a contact
+    question: How do I remove a contact from my account?
+  phrasing_ops: 3
   slug: n3xt-contacts-api
 - baseURL: https://openapi.n3xt.io
   baseurl_source: declared
   description: The Ndd Routes API from N3XT — 2 operation(s) for ndd routes.
   name: N3XT Ndd Routes API
+  phrasing_intents:
+  - id: NDDMint
+    intent: Mint NDD tokens into a wallet
+    question: How do I mint NDD tokens into a recipient's wallet?
+  - id: NDDBurn
+    intent: Burn NDD tokens from a wallet
+    question: How do I redeem NDD tokens from a wallet?
+  phrasing_ops: 2
   slug: n3xt-ndd-routes-api
 - baseURL: https://openapi.n3xt.io
   baseurl_source: declared
   description: The Payments API from N3XT — 5 operation(s) for payments.
   name: N3XT Payments API
+  phrasing_intents:
+  - id: InstantPayment
+    intent: Send an instant payment to a business
+    question: How do I send an instant payment to another business?
+  - id: CreatePaymentRequest
+    intent: Request a payment from another business
+    question: How do I ask another business to pay me?
+  - id: ListPaymentRequests
+    intent: List incoming and outgoing payment requests
+    question: Which payment requests have I sent or received?
+  - id: UpdatePaymentRequestStatus
+    intent: Update a payment request's status
+    question: How do I accept or decline a payment request?
+  - id: GetPaymentRequestById
+    intent: Get a payment request by ID
+    question: What are the details of a specific payment request?
+  - id: ListPayments
+    intent: List my payments
+    question: What payments have I made?
+  - id: GetPaymentById
+    intent: Get a payment by ID
+    question: What are the details of one payment?
+  phrasing_ops: 7
   slug: n3xt-payments-api
 - baseURL: https://openapi.n3xt.io
   baseurl_source: declared
   description: The Programmable API from N3XT — 5 operation(s) for programmable.
   name: N3XT Programmable API
+  phrasing_intents:
+  - id: GetProgrammablePayment
+    intent: Get a programmable payment
+    question: How do I look up one programmable payment by its ID?
+  - id: ListProgrammablePayments
+    intent: List programmable payments
+    question: Which programmable payments has my business sent or received?
+  - id: CreateProgrammablePaymentRequest
+    intent: Request a programmable payment
+    question: How do I send a programmable payment from my wallet to a counterparty?
+  - id: FulfillProgrammablePayment
+    intent: Fulfill a programmable payment
+    question: How do I mark a programmable payment fulfilled?
+  - id: CancelProgrammablePayment
+    intent: Cancel a programmable payment
+    question: How do I cancel a programmable payment before it is fulfilled?
+  - id: UpdatePaymentRequestStatus
+    intent: Update a payment request status
+    question: How do I change the status of a payment, fulfillment or cancellation request?
+  phrasing_ops: 6
   slug: n3xt-programmable-api
 - baseURL: https://openapi.n3xt.io
   baseurl_source: declared
   conformant_ops: 2
   description: The System API from N3XT — 2 operation(s) for system.
   name: N3XT System API
+  phrasing_intents:
+  - id: Status
+    intent: Check the API server status
+    question: Is the n3xt API server up and responding?
+  - id: FullStatus
+    intent: Get the full server status
+    question: What is the full server status including dependencies?
+  phrasing_ops: 2
   slug: n3xt-system-api
 - baseURL: https://openapi.n3xt.io
   baseurl_source: declared
   description: The Transfers API from N3XT — 1 operation(s) for transfers.
   name: N3XT Transfers API
+  phrasing_intents:
+  - id: InternalTransfer
+    intent: Transfer money between wallets in my business
+    question: How do I move money from one of my business wallets to another?
+  phrasing_ops: 1
   slug: n3xt-transfers-api
 - baseURL: https://openapi.n3xt.io
   baseurl_source: declared
   description: The Users API from N3XT — 2 operation(s) for users.
   name: N3XT Users API
+  phrasing_intents:
+  - id: Me
+    intent: Get the current user
+    question: How do I see the details of the user I'm logged in as?
+  - id: User
+    intent: Get a user by ID
+    question: How do I fetch a user's details when I know their ID?
+  phrasing_ops: 2
   slug: n3xt-users-api
 - baseURL: https://openapi.n3xt.io
   baseurl_source: declared
   description: The Wallets API from N3XT — 6 operation(s) for wallets.
   name: N3XT Wallets API
+  phrasing_intents:
+  - id: Wallets
+    intent: List my wallets
+    question: Which wallets are linked to my account?
+  - id: WalletById
+    intent: Get a wallet's details
+    question: What are the details of one specific wallet?
+  - id: GenerateWalletRegistrationMessage
+    intent: Generate a registration message for a public wallet
+    question: How do I get a registration message for a public wallet?
+  - id: RegisterPublicWallet
+    intent: Register a public wallet
+    question: How do I register a public wallet with a signature?
+  - id: ListPublicWalletOnboardingRequests
+    intent: List onboarding requests for a public wallet
+    question: Which onboarding requests exist for a public wallet address?
+  - id: CancelPublicWalletOnboardingRequest
+    intent: Cancel a public wallet onboarding request
+    question: How do I cancel a public wallet onboarding request?
+  phrasing_ops: 6
   slug: n3xt-wallets-api
 - baseURL: https://openapi.n3xt.io
   baseurl_source: declared
   description: The Audit Trail API from N3XT — 1 operation(s) for audit trail.
   name: N3XT Audit Trail API
+  phrasing_intents:
+  - id: List
+    intent: List audit trail records
+    question: Who changed what in my business wallet recently?
+  phrasing_ops: 1
   slug: n3xt-audit-trail-api
 artifact_total: 42
 collections:
@@ -398,7 +527,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
     access_clarity: 25.5
     contract_governance: 31.8
@@ -406,7 +535,7 @@ score:
     developer_ergonomics: 65.7
     discoverability: 75.0
     operational_transparency: 19.0
-  previous_composite: 48.1
+  previous_composite: 47.5
   provenance:
     conformance: first-party
     contracts:
@@ -422,8 +551,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 35.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -450,8 +579,10 @@ skill_count: 2
 skills:
 - name: Create and fulfill a programmable payment with N3XT
   slug: n3xt-request-and-fulfill-programmable-payment
+  url: https://artifacts.apis.io/n3xt/skills/n3xt-request-and-fulfill-programmable-payment.md
 - name: Send an instant USD payment with N3XT
   slug: n3xt-send-instant-payment
+  url: https://artifacts.apis.io/n3xt/skills/n3xt-send-instant-payment.md
 slug: n3xt
 tags:
 - Company

@@ -26,7 +26,7 @@ agent_readiness:
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
@@ -37,29 +37,46 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-12-20'
+  score: 0.7
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.hived.space/en
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.hived.space/newsroom
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.hived.space/blog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.hived.space/ship-with-hived
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://help.hived.space/
 - group: other
   href: https://artifacts.apis.io/hived/hosts/hived-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/hived-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/hived/vendors/hived-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/hived-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/hived/security/hived-domain-security.yml
   title: ''
@@ -68,27 +85,31 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/hived
+  url: https://hived.space
 coverage:
-  checked: '2026-12-03'
-  detail: The provider's main website https://hived.com returns HTTP 404, and no API docs or contracts could be located.
+  checked: '2026-12-23'
+  detail: Provider's documentation pages (e.g., https://help.hived.space/en) are HTML without a discoverable OpenAPI/Swagger spec.
   evidence:
-  - status: 404
-    url: https://hived.com
-  reason: not-a-software-company
-  state: none
+  - status: 200
+    url: https://help.hived.space/en
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-12-03'
-description: 'Hived is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: HIVED provides same‑day, next‑day and two‑day electric parcel delivery services across the United States. Their 100 % electric fleet offers live tracking, carbon‑neutral shipping, and reliable logistics that boost repeat purchases for e‑commerce merchants. The company emphasizes sustainability, speed, and customer satisfaction, positioning itself as a modern alternative to traditional courier services.
+image: https://framerusercontent.com/assets/Suy9qYXaF8e6bVZ9VifvncDNVw.jpg
 layout: provider
 modified: '2026-12-03'
 name: Hived
 nav: Providers
 network: true
-overview: Hived is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: 'Hived is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Logistics, Delivery, Electric, and Sustainability.
+
+
+  Hived''s developer surface includes support, engineering blog, getting-started guide, documentation, and 4 more developer resources.'
 random_paper: 8
 score:
   band: minimal
-  composite: 0.7
+  composite: 8.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -97,23 +118,23 @@ score:
       mean: 15.1
       score: 2.2
       weight: 0.15
-    base: 2.68
+    base: 10.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.75
+    uncapped: 8.65
   coverage:
-    artifact_dirs: 5
-    catalog_earned: 15.0
+    artifact_dirs: 9
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 7.9
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 26.8
+    developer_ergonomics: 27.9
+    discoverability: 50.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -121,19 +142,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 0.4
-  provenance: null
+  previous_composite: 0.7
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 2.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -143,9 +163,13 @@ security:
 - kind: domain-security
   name: Hived Domain Security
   slug: hived-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: hived
 tags:
 - Company
-website: https://equityzen.com/company/hived
+- Logistics
+- Delivery
+- Electric
+- Sustainability
+website: https://hived.space
 ---

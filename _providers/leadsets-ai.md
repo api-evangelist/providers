@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Leadsets provides a B2B contact data API with endpoints for people and company search, enrichment, email verification, and website scraping.
@@ -260,7 +262,7 @@ rules:
   slug: leadsets-ai-rules
 score:
   band: developing
-  composite: 43.5
+  composite: 44.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -269,9 +271,9 @@ score:
       mean: 15.1
       score: 17.4
       weight: 0.15
-    base: 43.14
+    base: 43.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.48
+    uncapped: 44.14
   coverage:
     artifact_dirs: 22
     catalog_earned: 74.8
@@ -285,7 +287,7 @@ score:
     contract_governance: 35.6
     contract_quality: 28.9
     developer_ergonomics: 45.8
-    discoverability: 76.7
+    discoverability: 83.3
     operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -300,7 +302,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.5
+  previous_composite: 44.1
   provenance:
     conformance: first-party
     contracts:
@@ -321,8 +323,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

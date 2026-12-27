@@ -208,6 +208,7 @@ skill_count: 1
 skills:
 - name: enquiry
   slug: businessvaluenow-com-enquiry
+  url: https://artifacts.apis.io/businessvaluenow-com/skills/businessvaluenow-com-enquiry.md
 slug: businessvaluenow-com
 tags:
 - Business Valuation

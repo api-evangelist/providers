@@ -230,6 +230,7 @@ skill_count: 1
 skills:
 - name: dataset
   slug: batesio-com-dataset-skill
+  url: https://artifacts.apis.io/batesio-com/skills/batesio-com-dataset-skill.md
 slug: batesio-com
 tags:
 - Document Management

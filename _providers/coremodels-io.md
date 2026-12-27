@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 56.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -69,6 +71,32 @@ apis:
   baseurl_source: declared
   description: The IntegrationApi API from coremodels-io — 7 operation(s) for integrationapi.
   name: coremodels-io Integration API
+  phrasing_intents:
+  - id: getV1ByProjectIdFetchNode
+    intent: Get one node by project
+    question: How do I fetch a single node by its ID in a project?
+  - id: getV1ByProjectIdFetchNodes
+    intent: List nodes by project
+    question: How do I list all nodes of a given type in a project?
+  - id: getV1ByProjectIdFetchImportProfiles
+    intent: List import profiles by project
+    question: What import profiles are configured for a project?
+  - id: postV1ByProjectIdNode
+    intent: Create a node by project
+    question: How do I create a new node in a project?
+  - id: putV1ByProjectIdNode
+    intent: Replace a node by project
+    question: How do I overwrite a node's properties in a project?
+  - id: getV1ByProjectIdRestoreNodeById
+    intent: Restore a deleted node by project
+    question: How do I restore a node I deleted from a project?
+  - id: deleteV1ByProjectIdNodeById
+    intent: Delete a node by project
+    question: How do I delete a node from a project?
+  - id: postV1ByProjectIdRelation
+    intent: Create a relation between nodes
+    question: How do I link two nodes together in a project?
+  phrasing_ops: 8
   slug: coremodels-io-integrationapi-api
 artifact_total: 13
 common:
@@ -307,13 +335,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 51.69
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
@@ -327,7 +355,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.6
+  previous_composite: 51.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -344,8 +372,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -364,12 +392,16 @@ skill_count: 4
 skills:
 - name: create-node
   slug: coremodels-io-create-node
+  url: https://artifacts.apis.io/coremodels-io/skills/coremodels-io-create-node.md
 - name: fetch-node
   slug: coremodels-io-fetch-node
+  url: https://artifacts.apis.io/coremodels-io/skills/coremodels-io-fetch-node.md
 - name: fetch-nodes
   slug: coremodels-io-fetch-nodes
+  url: https://artifacts.apis.io/coremodels-io/skills/coremodels-io-fetch-nodes.md
 - name: update-node
   slug: coremodels-io-update-node
+  url: https://artifacts.apis.io/coremodels-io/skills/coremodels-io-update-node.md
 slug: coremodels-io
 tags:
 - Company

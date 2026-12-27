@@ -202,6 +202,7 @@ skill_count: 1
 skills:
 - name: basementexcavationcost-co-uk-enquiry
   slug: basementexcavationcost-co-uk-enquiry
+  url: https://artifacts.apis.io/basementexcavationcost-co-uk/skills/basementexcavationcost-co-uk-enquiry.md
 slug: basementexcavationcost-co-uk
 tags:
 - Company

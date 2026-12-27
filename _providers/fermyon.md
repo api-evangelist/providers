@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 0
@@ -670,8 +672,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -694,12 +696,16 @@ skill_count: 4
 skills:
 - name: fermyon-authenticate-to-fermyon-cloud
   slug: fermyon-authenticate-to-fermyon-cloud
+  url: https://artifacts.apis.io/fermyon/skills/fermyon-authenticate-to-fermyon-cloud.md
 - name: fermyon-deploy-a-spin-application
   slug: fermyon-deploy-a-spin-application
+  url: https://artifacts.apis.io/fermyon/skills/fermyon-deploy-a-spin-application.md
 - name: fermyon-provision-and-link-cloud-state
   slug: fermyon-provision-and-link-cloud-state
+  url: https://artifacts.apis.io/fermyon/skills/fermyon-provision-and-link-cloud-state.md
 - name: fermyon-roll-back-a-deployment
   slug: fermyon-roll-back-a-deployment
+  url: https://artifacts.apis.io/fermyon/skills/fermyon-roll-back-a-deployment.md
 slug: fermyon
 tags:
 - Compute

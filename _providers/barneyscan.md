@@ -36,8 +36,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 0
 coverage:
@@ -64,7 +66,7 @@ modified: '2026-07-18'
 name: Barneyscan
 nav: Providers
 network: true
-overview: Barneyscan is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Scanners, Color Imaging, Graphic Arts, and Prepress.
+overview: Barneyscan is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Scanners, Color Imaging, Graphic Arts, and Pre-Press.
 random_paper: 22
 score:
   band: minimal
@@ -101,8 +103,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -114,7 +116,7 @@ tags:
 - Scanners
 - Color Imaging
 - Graphic Arts
-- Prepress
+- Pre-Press
 - Imaging Software
 - Defunct
 - Historical

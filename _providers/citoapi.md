@@ -17,18 +17,19 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
@@ -38,26 +39,40 @@ agent_readiness:
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: verified
+    openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-12-20'
+  score: 49.7
+  scored_at: '2026-12-26'
+agentic_access:
+- acting_count: 4
+  human_in_the_loop: 0
+  name: Cito CS2 API Agentic Access
+  operation_count: 1436
+  slug: citoapi-agentic-access
+  summary_line: 1436 operations · 4 acting
 api_count: 1
 apis:
 - description: Cito UFC API provides esports data including UFC match info and statistics.
   name: Cito UFC API
   slug: cito-ufc-api
+- baseURL: https://api.citoapi.com/api/v1
+  baseurl_source: declared
+  description: Cito Golf API provides historical and live golf data, tour information, player headshots, and sportsbook odds.
+  name: Cito Golf API
+  slug: citoapi-golf-api
 - baseURL: https://api.citoapi.com/api/v1
   baseurl_source: declared
   description: 'Bare Knuckle Fighting Championship: every event since 2018, full cards, results, round-by-round punch statistics, fighters, official rankings and live cards.'
@@ -303,16 +318,180 @@ apis:
     question: Is the server up and running?
   phrasing_ops: 1
   slug: citoapi-utility-api
-artifact_total: 26
+- baseURL: https://api.citoapi.com
+  baseurl_source: declared
+  description: 'Affliction: Banned and Day of Reckoning, 2008-2009: cards, results, fighters and official round-by-round stats in /ufc''s shape. Fighters with a UFC record share their UFC slug.'
+  name: Cito CS2 API Affliction API
+  slug: citoapi-affliction-api
+- baseURL: https://api.citoapi.com
+  baseurl_source: declared
+  description: Bellator fight cards and results from 2009 through 2024, with official round stats for selected bouts on Bellator 131 through 147 and Bellator 172. Fighters with a UFC record share their UFC slug.
+  name: Cito CS2 API Bellator API
+  slug: citoapi-bellator-api
+- baseURL: https://api.citoapi.com
+  baseurl_source: declared
+  description: 'BRAVE Combat Federation (BRAVE CF), every card since BRAVE CF 1 (September 2016) plus upcoming cards: card order, results (winner, method, round, time), weight classes, title fights, fighter profiles,'
+  name: Cito CS2 API BRAVE CF API
+  slug: citoapi-brave-cf-api
+- baseURL: https://api.citoapi.com
+  baseurl_source: declared
+  description: 'Cage Warriors since 2002: cards, results, champions, odds, scorecards, referees, and fighter profiles.'
+  name: Cito CS2 API Cage Warriors API
+  slug: citoapi-cage-warriors-api
+- baseURL: https://api.citoapi.com
+  baseurl_source: declared
+  description: The Coverage API from Cito CS2 API, for coverage.
+  name: Cito CS2 API Coverage API
+  slug: citoapi-coverage-api
+- baseURL: https://api.citoapi.com
+  baseurl_source: declared
+  description: The Dota2 API from Cito CS2 API, for dota2.
+  name: Cito CS2 API Dota2 API
+  slug: citoapi-dota2-api
+- baseURL: https://api.citoapi.com
+  baseurl_source: declared
+  description: 'DREAM, 2008-2012: cards, results, fighters and official round-by-round stats in /ufc''s shape. Fighters with a UFC record share their UFC slug.'
+  name: Cito CS2 API DREAM API
+  slug: citoapi-dream-api
+- baseURL: https://api.citoapi.com
+  baseurl_source: declared
+  description: 'EliteXC, 2007-2008: cards, results, fighters and official round-by-round stats in /ufc''s shape. Fighters with a UFC record share their UFC slug.'
+  name: Cito CS2 API Elite XC API
+  slug: citoapi-elitexc-api
+- baseURL: https://api.citoapi.com
+  baseurl_source: declared
+  description: 'Fight Nation Championship (FNC), every card since FNC 1 (October 2019) plus upcoming cards: card order, results, weight classes, discipline tagging (MMA, boxing, bare-knuckle), title fights, fighter p'
+  name: Cito CS2 API FNC API
+  slug: citoapi-fnc-api
+- baseURL: https://api.citoapi.com
+  baseurl_source: declared
+  description: Golf covers the PGA Tour, LIV Golf, DP World Tour, LPGA, Korn Ferry, PGA Tour Champions and majors. Use /golf/tours for tour codes and /golf/coverage for availability. Live leaderboards and odds delta
+  name: Cito CS2 API Golf API
+  slug: citoapi-golf-api
+- baseURL: https://api.citoapi.com
+  baseurl_source: declared
+  description: 'KSW since 2004: cards, results, divisional rankings, champions, odds, scorecards, referees, and fighter profiles.'
+  name: Cito CS2 API KSW API
+  slug: citoapi-ksw-api
+- baseURL: https://api.citoapi.com
+  baseurl_source: declared
+  description: 'LoL esports: schedule, live games, matches, games, teams, players, leagues, tournaments.'
+  name: Cito CS2 API League of Legends API
+  slug: citoapi-league-of-legends-api
+- baseURL: https://api.citoapi.com
+  baseurl_source: declared
+  description: 'Legacy Fighting Alliance (LFA) since 2017: cards, results, odds, referees, and fighter profiles.'
+  name: Cito CS2 API LFA API
+  slug: citoapi-lfa-api
+- baseURL: https://api.citoapi.com
+  baseurl_source: declared
+  description: The Lol API from Cito CS2 API, for lol.
+  name: Cito CS2 API Lol API
+  slug: citoapi-lol-api
+- baseURL: https://api.citoapi.com
+  baseurl_source: declared
+  description: 'Every non-UFC promotion above at once: a fighter''s whole non-UFC career, cross-promotion search and bout queries: cards, results, fighters and official round-by-round stats in /ufc''s shape. Fighters w'
+  name: Cito CS2 API MMA (all promotions) API
+  slug: citoapi-mma-all-promotions-api
+- baseURL: https://api.citoapi.com
+  baseurl_source: declared
+  description: The Odds API from Cito CS2 API, for odds.
+  name: Cito CS2 API Odds API
+  slug: citoapi-odds-api
+- baseURL: https://api.citoapi.com
+  baseurl_source: declared
+  description: 'OKTAGON MMA, every card since Oktagon 1 (2016) plus the upcoming schedule, with live fight status during a card. Round-by-round stats from Oktagon''s own strike log on most bouts since Oktagon 1: signi'
+  name: Cito CS2 API OKTAGON API
+  slug: citoapi-oktagon-api
+- baseURL: https://api.citoapi.com
+  baseurl_source: declared
+  description: 'ONE Championship since 2011: cards, results, rankings, champions, odds, fighter profiles, and multi-discipline bouts (MMA, Muay Thai, kickboxing, submission grappling).'
+  name: Cito CS2 API ONE Championship API
+  slug: citoapi-one-championship-api
+- baseURL: https://api.citoapi.com
+  baseurl_source: declared
+  description: 'Professional Fighters League, every card since 2018 plus the upcoming schedule, with live fight status during a card. Results only (winner, method, round, time): PFL publishes no official strike stats'
+  name: Cito CS2 API PFL API
+  slug: citoapi-pfl-api
+- baseURL: https://api.citoapi.com
+  baseurl_source: declared
+  description: 'PRIDE 1 (1997) to PRIDE 34 (2007), Bushido and the Grand Prix shows. PRIDE rounds: 10 minutes, then 5: cards, results, fighters and official round-by-round stats in /ufc''s shape. Fighters with a UFC r'
+  name: Cito CS2 API PRIDE API
+  slug: citoapi-pride-api
+- baseURL: https://api.citoapi.com
+  baseurl_source: declared
+  description: 'RIZIN Fighting Federation since 2015: cards, results, champions, odds, scorecards, referees, and fighter profiles.'
+  name: Cito CS2 API RIZIN API
+  slug: citoapi-rizin-api
+- baseURL: https://api.citoapi.com
+  baseurl_source: declared
+  description: 'Strikeforce and Strikeforce Challengers, 2006-2013: cards, results, fighters and official round-by-round stats in /ufc''s shape. Fighters with a UFC record share their UFC slug.'
+  name: Cito CS2 API Strikeforce API
+  slug: citoapi-strikeforce-api
+- baseURL: https://api.citoapi.com
+  baseurl_source: declared
+  description: The Valorant API from Cito CS2 API, for valorant.
+  name: Cito CS2 API Valorant API
+  slug: citoapi-valorant-api
+- baseURL: https://api.citoapi.com
+  baseurl_source: declared
+  description: 'World Extreme Cagefighting, 2001 until it merged into the UFC in 2010: cards, results, fighters and official round-by-round stats in /ufc''s shape. Fighters with a UFC record share their UFC slug.'
+  name: Cito CS2 API WEC API
+  slug: citoapi-wec-api
+- baseURL: https://api.citoapi.com/api/v1/golf
+  baseurl_source: declared
+  description: Cito Golf API provides historical golf data, strokes‑gained metrics, OWGR/WAGR rankings, course layouts, and sportsbook odds (no‑vig consensus and CLV). Access requires an API key (401 when missing).
+  name: Cito Golf API
+  slug: citoapi-golf-api
+- baseURL: https://api.citoapi.com/api/v1
+  baseurl_source: declared
+  description: Cito Golf API provides historical and live golf data, tour information, player headshots, and sportsbook odds.
+  name: Cito Golf API
+  slug: citoapi-golf-api
+artifact_total: 71
 asyncapis:
 - description: ''
   name: Citoapi Webhooks
   slug: citoapi-webhooks
 common:
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.citoapi.com<!--
+- group: agent
+  href: https://artifacts.apis.io/citoapi/agentic-access/citoapi-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/citoapi-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/citoapi/finops/citoapi-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/citoapi-finops.yml
+- group: agent
+  href: https://artifacts.apis.io/citoapi/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/citoapi/overlays/citoapi-bkfc-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/citoapi-bkfc-api-phrasing-overlay.yaml
+- group: build
+  href: https://artifacts.apis.io/citoapi/packages/citoapi-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/citoapi-packages.yml
+- group: build
+  href: https://artifacts.apis.io/citoapi/packages/citoapi-packages.yml
+  title: ''
+  type: Packages
+  url: packages/citoapi-packages.yml
 - group: other
   href: https://artifacts.apis.io/citoapi/capabilities/citoapi-capability-edges.yml
   title: Cito CS2 API Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/citoapi-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/citoapi/rules/citoapi-rules.yml
@@ -382,12 +561,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/citoapi/hosts/citoapi-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/citoapi-hosts.yml
 - group: other
   href: https://artifacts.apis.io/citoapi/vendors/citoapi-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/citoapi-vendors.yml
 - group: design
   title: ''
@@ -490,6 +669,54 @@ json_schemas:
 - name: BkfcBout
   property_count: 17
   slug: citoapi-bkfc-bout
+- name: DotaFrame
+  property_count: 20
+  slug: citoapi-dota-frame
+- name: DotaLeader
+  property_count: 31
+  slug: citoapi-dota-leader
+- name: DotaLive
+  property_count: 37
+  slug: citoapi-dota-live
+- name: DotaMatch
+  property_count: 24
+  slug: citoapi-dota-match
+- name: DotaProps
+  property_count: 5
+  slug: citoapi-dota-props
+- name: DotaStat
+  property_count: 30
+  slug: citoapi-dota-stat
+- name: GolfCourseFit
+  property_count: 20
+  slug: citoapi-golf-course-fit
+- name: GolfCourseIntelligence
+  property_count: 38
+  slug: citoapi-golf-course-intelligence
+- name: GolfCourseProfile
+  property_count: 34
+  slug: citoapi-golf-course-profile
+- name: GolfCourseRanking
+  property_count: 14
+  slug: citoapi-golf-course-ranking
+- name: GolfCourse
+  property_count: 24
+  slug: citoapi-golf-course
+- name: GolfQuote
+  property_count: 43
+  slug: citoapi-golf-quote
+- name: MmaBout
+  property_count: 30
+  slug: citoapi-mma-bout
+- name: MmaEvent
+  property_count: 18
+  slug: citoapi-mma-event
+- name: MmaFighter
+  property_count: 22
+  slug: citoapi-mma-fighter
+- name: MmaStatRow
+  property_count: 21
+  slug: citoapi-mma-stat-row
 - name: QrGenerateBody
   property_count: 8
   slug: citoapi-qr-generate-body
@@ -518,38 +745,38 @@ modified: '2026-10-08'
 name: Cito CS2 API
 nav: Providers
 network: true
-overview: 'Cito CS2 API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including BKFC API, Call of Duty API, CS2 API, and 8 more. Tagged areas include Company, Esports, Gaming, and Data.
+overview: 'Cito CS2 API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Cito Golf API, BKFC API, Call of Duty API, and 35 more. Tagged areas include Company, Esports, Gaming, Data, and Sports Data.
 
 
   The Cito CS2 API catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Cito CS2 API''s developer surface includes changelog, authentication, sandbox, documentation, API reference, getting-started guide, support, and 29 more developer resources.'
+  Cito CS2 API''s developer surface includes changelog, authentication, sandbox, documentation, API reference, getting-started guide, support, and 36 more developer resources.'
 plans:
 - name: Cito CS2 API Plans Pricing
   plan_count: 4
   slug: citoapi-plans-pricing
 random_paper: 25
 rate_limits:
-- limit_count: 4
+- limit_count: 7
   name: Cito CS2 API Rate Limits
   slug: citoapi-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 58
+  effective_rule_count: 107
   extends:
   - spectral:oas
   name: Cito CS2 API API Rules
-  rule_count: 17
+  rule_count: 66
   severity_counts:
-    error: 8
+    error: 44
     hint: 0
     info: 5
-    warn: 4
+    warn: 17
   slug: citoapi-rules
 score:
   band: strong
-  composite: 61.4
+  composite: 66.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -564,41 +791,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.42
+    base: 65.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.42
+    uncapped: 65.99
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 81.8
+    artifact_dirs: 41
+    catalog_earned: 86.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 33.3
+    catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 4.6
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 71.9
-    developer_ergonomics: 53.5
-    discoverability: 64.3
+    contract_quality: 72.2
+    developer_ergonomics: 71.5
+    discoverability: 73.2
     operational_transparency: 64.3
-  previous_composite: 61.2
+  previous_composite: 61.4
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 10
+      total: 34
     mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -608,16 +837,26 @@ security:
 - kind: authentication
   name: Cito CS2 API Authentication
   slug: citoapi-authentication
-  summary_line: 1 scheme
+  summary_line: 2 schemes
 - kind: domain-security
   name: Cito CS2 API Domain Security
   slug: citoapi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: citoapi-generate-qr-code
+  slug: citoapi-generate-qr-code
+  url: https://artifacts.apis.io/citoapi/skills/citoapi-generate-qr-code.md
 slug: citoapi
 tags:
 - Company
 - Esports
 - Gaming
 - Data
+- Sports Data
+- Live Scores
+- Player Stats
+- Odds
+- Developer Tools
 website: https://citoapi.com/
 ---

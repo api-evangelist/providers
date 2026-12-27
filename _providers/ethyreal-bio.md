@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 7.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 89
   human_in_the_loop: 5
@@ -275,8 +277,8 @@ score:
     regime: Health
     regime_id: health
     score: 15.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -296,10 +298,13 @@ skill_count: 3
 skills:
 - name: Read the Ethyreal Bio leadership and board roster
   slug: ethyreal-bio-read-leadership-roster
+  url: https://artifacts.apis.io/ethyreal-bio/skills/ethyreal-bio-read-leadership-roster.md
 - name: Search Ethyreal Bio and read its published policies
   slug: ethyreal-bio-search-and-read-policies
+  url: https://artifacts.apis.io/ethyreal-bio/skills/ethyreal-bio-search-and-read-policies.md
 - name: Track Ethyreal Bio press releases
   slug: ethyreal-bio-track-press-releases
+  url: https://artifacts.apis.io/ethyreal-bio/skills/ethyreal-bio-track-press-releases.md
 slug: ethyreal-bio
 tags:
 - Company

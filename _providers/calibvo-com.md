@@ -220,6 +220,7 @@ skill_count: 1
 skills:
 - name: dataset
   slug: calibvo-com-dataset
+  url: https://artifacts.apis.io/calibvo-com/skills/calibvo-com-dataset.md
 slug: calibvo-com
 tags:
 - Artificial Intelligence

@@ -203,6 +203,7 @@ skill_count: 1
 skills:
 - name: chartervsown-com-main
   slug: chartervsown-com-main
+  url: https://artifacts.apis.io/chartervsown-com/skills/chartervsown-com-main.md
 slug: chartervsown-com
 tags:
 - Aviation

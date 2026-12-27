@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: 'The curl command-line tool transfers data to or from a server using URL syntax, supporting protocols including DICT, FILE, FTP, FTPS, GOPHER, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, MQTT, POP3, POP3S, '
@@ -58,6 +60,31 @@ apis:
   slug: libcurl
 artifact_total: 7
 common:
+- group: auth
+  href: https://artifacts.apis.io/curl/well-known/curl-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/curl-security.txt
+- group: agent
+  href: https://artifacts.apis.io/curl/well-known/curl-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/curl-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/curl/hosts/curl-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/curl-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/curl/integrations/curl-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/curl-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/curl/vendors/curl-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/curl-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/curl/plans/curl-plans-pricing.yml
   title: ''
@@ -125,6 +152,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/curl-data-license.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://curl.se/libcurl/c/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://curl.se/docs/tutorial.html
+coverage:
+  checked: '2026-12-20'
+  detail: The provider's documentation site does not host a machine‑readable OpenAPI/AsyncAPI/GraphQL spec.
+  evidence:
+  - status: 404
+    url: https://curl.se/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2024-01-01'
 description: cURL is a command-line tool and library for transferring data with URLs. Originally released in 1997 by Daniel Stenberg, cURL is the de facto standard tool used by developers for testing, automating, and scripting interactions with HTTP, HTTPS, FTP, and many other URL-based protocols. It ships in two primary forms - the curl command-line binary used directly in shells and scripts, and libcurl, a portable C library that powers data transfer features inside thousands of applications, operating systems, devices, and programming languages.
 finops:
@@ -144,7 +187,7 @@ network: true
 overview: 'cURL is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include API Client, Command Line, Data Transfer, FTP, and HTTP.
 
 
-  cURL''s developer surface includes support, engineering blog, and 13 more developer resources.'
+  cURL''s developer surface includes support, engineering blog, API reference, getting-started guide, and 18 more developer resources.'
 plans:
 - name: cURL Plans Pricing
   plan_count: 3
@@ -156,7 +199,7 @@ rate_limits:
   slug: curl-rate-limits
 score:
   band: emerging
-  composite: 20.1
+  composite: 23.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -165,34 +208,35 @@ score:
       mean: 18.4
       score: 13.3
       weight: 0.15
-    base: 20.9
+    base: 24.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.14
+    uncapped: 23.56
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 38.0
     catalog_earned_first_party: 0.0
     catalog_gap: 77.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 3.5
   facets:
     access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 7.8
-    developer_ergonomics: 30.2
-    discoverability: 57.1
+    developer_ergonomics: 41.9
+    discoverability: 67.9
     operational_transparency: 35.7
-  previous_composite: 19.9
-  provenance: null
+  previous_composite: 20.1
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 13.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

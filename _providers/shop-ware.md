@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 0
@@ -62,151 +64,505 @@ apis:
   baseurl_source: declared
   description: The API Partners API from Shop-Ware — 2 operation(s) for api partners.
   name: Shop-Ware API Partners API
+  phrasing_intents:
+  - id: getApiV1PartnersByPartnerIdAuthorizations
+    intent: List a partner's current authorizations (v1)
+    question: Which API scopes has a partner been granted in the v1 API?
+  - id: getApiV2PartnersByPartnerIdAuthorizations
+    intent: List a partner's current authorizations (v2)
+    question: Which scopes has a partner been granted in the v2 API?
+  phrasing_ops: 2
   slug: shop-ware-api-partners-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Appointments API from Shop-Ware — 4 operation(s) for appointments.
   name: Shop-Ware Appointments API
+  phrasing_intents:
+  - id: getApiV1TenantsByTenantIdAppointments
+    intent: List appointments (v1)
+    question: Which appointments are scheduled at a shop in the v1 API?
+  - id: postApiV1TenantsByTenantIdAppointments
+    intent: Create an appointment (v1)
+    question: How do I schedule a technician appointment in the v1 API?
+  - id: getApiV1TenantsByTenantIdAppointmentsById
+    intent: Get an appointment (v1)
+    question: How do I read one appointment record for a tenant through the v1 API?
+  - id: putApiV1TenantsByTenantIdAppointmentsById
+    intent: Update an appointment (v1)
+    question: How do I reschedule an existing appointment in the v1 API?
+  - id: deleteApiV1TenantsByTenantIdAppointmentsById
+    intent: Delete an appointment (v1)
+    question: How do I cancel a customer's booking through the v1 API?
+  - id: getApiV2TenantsByTenantIdAppointments
+    intent: List appointments (v2)
+    question: Which appointments are scheduled at a shop in the v2 API?
+  - id: postApiV2TenantsByTenantIdAppointments
+    intent: Create an appointment (v2)
+    question: How do I schedule a technician appointment in the v2 API?
+  - id: getApiV2TenantsByTenantIdAppointmentsById
+    intent: Get an appointment (v2)
+    question: What does the v2 API return for a single appointment?
+  phrasing_ops: 10
   slug: shop-ware-appointments-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Assignments API from Shop-Ware — 4 operation(s) for assignments.
   name: Shop-Ware Assignments API
+  phrasing_intents:
+  - id: getApiV1TenantsByTenantIdAssignments
+    intent: List tenant assignments (v1)
+    question: Which users or roles are assigned to my tenant in the v1 API?
+  - id: getApiV1TenantsByTenantIdAssignmentsById
+    intent: Get a tenant assignment (v1)
+    question: How do I look up one assignment by ID in the v1 API?
+  - id: getApiV2TenantsByTenantIdAssignments
+    intent: List tenant assignments (v2)
+    question: Which assignments exist for my tenant in the v2 API?
+  - id: getApiV2TenantsByTenantIdAssignmentsById
+    intent: Get a tenant assignment (v2)
+    question: How do I fetch one assignment by ID in the v2 API?
+  phrasing_ops: 4
   slug: shop-ware-assignments-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Canned Jobs API from Shop-Ware — 2 operation(s) for canned jobs.
   name: Shop-Ware Canned Jobs API
+  phrasing_intents:
+  - id: getApiV1TenantsByTenantIdCannedJobs
+    intent: List canned jobs
+    question: What canned jobs are available for my tenant?
+  - id: getApiV1TenantsByTenantIdCannedJobsById
+    intent: Get a canned job
+    question: How do I look up one canned job by ID?
+  phrasing_ops: 2
   slug: shop-ware-canned-jobs-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Categories API from Shop-Ware — 2 operation(s) for categories.
   name: Shop-Ware Categories API
+  phrasing_intents:
+  - id: getApiV1TenantsByTenantIdCategories
+    intent: List a tenant's categories
+    question: What categories exist in my shop's catalog?
+  - id: getApiV1TenantsByTenantIdCategoriesById
+    intent: Get one category
+    question: How do I look up a single category by its ID?
+  phrasing_ops: 2
   slug: shop-ware-categories-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Contacts API from Shop-Ware — 2 operation(s) for contacts.
   name: Shop-Ware Contacts API
+  phrasing_intents:
+  - id: getApiV1TenantsByTenantIdCustomersByCustomerIdContacts
+    intent: List a corporate customer's contacts
+    question: Who are the contacts on a corporate customer account?
+  - id: postApiV1TenantsByTenantIdCustomersByCustomerIdContacts
+    intent: Add a contact to a corporate customer
+    question: How do I add a new contact to a corporate customer account?
+  - id: putApiV1TenantsByTenantIdCustomersByCustomerIdContactsById
+    intent: Update a customer contact
+    question: Can I change a contact's email on a corporate customer account?
+  phrasing_ops: 3
   slug: shop-ware-contacts-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Customers API from Shop-Ware — 2 operation(s) for customers.
   name: Shop-Ware Customers API
+  phrasing_intents:
+  - id: getApiV1TenantsByTenantIdCustomers
+    intent: List customers in a tenant
+    question: How do I list all customers in a tenant?
+  - id: postApiV1TenantsByTenantIdCustomers
+    intent: Create a customer
+    question: How do I add a new customer to a tenant?
+  - id: getApiV1TenantsByTenantIdCustomersById
+    intent: Get a customer
+    question: How do I look up one customer by ID?
+  - id: putApiV1TenantsByTenantIdCustomersById
+    intent: Update a customer
+    question: How do I change a customer's email or address?
+  phrasing_ops: 4
   slug: shop-ware-customers-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Estimates API from Shop-Ware — 2 operation(s) for estimates.
   name: Shop-Ware Estimates API
+  phrasing_intents:
+  - id: putApiV1TenantsByTenantIdEstimatesByEstimateIdCannedJobsByCannedJobId
+    intent: Add a canned job to an estimate
+    question: How do I add a saved job to an estimate?
+  - id: deleteApiV1TenantsByTenantIdEstimatesByEstimateIdServicesByServiceId
+    intent: Remove a service from an estimate
+    question: How do I remove a service from an estimate?
+  phrasing_ops: 2
   slug: shop-ware-estimates-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The GP Exceptions API from Shop-Ware — 2 operation(s) for gp exceptions.
   name: Shop-Ware GP Exceptions API
+  phrasing_intents:
+  - id: getApiV1TenantsByTenantIdGpExceptions
+    intent: List GP exceptions for a tenant
+    question: Which general practitioner exceptions have been raised for a tenant?
+  - id: getApiV1TenantsByTenantIdGpExceptionsById
+    intent: Get a GP exception
+    question: What are the details of one GP exception?
+  phrasing_ops: 2
   slug: shop-ware-gp-exceptions-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Integrator Tags API from Shop-Ware — 2 operation(s) for integrator tags.
   name: Shop-Ware Integrator Tags API
+  phrasing_intents:
+  - id: getApiV1TenantsByTenantIdIntegratorTags
+    intent: List integrator tags on a tenant
+    question: Which integrator tags have been set on my tenant?
+  - id: postApiV1TenantsByTenantIdIntegratorTags
+    intent: Tag an entity with an integrator tag
+    question: How do I attach a tag to a customer or payment?
+  - id: getApiV1TenantsByTenantIdIntegratorTagsById
+    intent: Get an integrator tag
+    question: What value does a specific integrator tag hold?
+  - id: putApiV1TenantsByTenantIdIntegratorTagsById
+    intent: Update an integrator tag
+    question: How do I change the value of an existing integrator tag?
+  - id: deleteApiV1TenantsByTenantIdIntegratorTagsById
+    intent: Delete an integrator tag
+    question: How do I remove an integrator tag?
+  phrasing_ops: 5
   slug: shop-ware-integrator-tags-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Inventory API from Shop-Ware — 3 operation(s) for inventory.
   name: Shop-Ware Inventory API
+  phrasing_intents:
+  - id: getApiV1TenantsByTenantIdInventories
+    intent: List a tenant's inventory
+    question: What is the on-hand quantity of every part in my shop?
+  - id: getApiV1TenantsByTenantIdInventoriesActiveRosPartsNetValue
+    intent: Get net value of parts on active ROs
+    question: What is the total net value of parts assigned to active work orders?
+  - id: getApiV1TenantsByTenantIdInventoriesById
+    intent: Get one inventory item
+    question: How do I look up a single part's details by its ID?
+  - id: putApiV1TenantsByTenantIdInventoriesById
+    intent: Update an inventory item
+    question: Can I change the cost or MSRP of a part?
+  phrasing_ops: 4
   slug: shop-ware-inventory-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Labels API from Shop-Ware — 2 operation(s) for labels.
   name: Shop-Ware Labels API
+  phrasing_intents:
+  - id: getApiV1TenantsByTenantIdLabels
+    intent: List labels for a tenant
+    question: What labels are defined for my tenant?
+  - id: getApiV1TenantsByTenantIdLabelsById
+    intent: Get a label by ID
+    question: How do I fetch one label by its ID?
+  phrasing_ops: 2
   slug: shop-ware-labels-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Notes API from Shop-Ware — 2 operation(s) for notes.
   name: Shop-Ware Notes API
+  phrasing_intents:
+  - id: getApiV1TenantsByTenantIdNotes
+    intent: List notes for a repair order
+    question: Which notes have been added to a repair order?
+  - id: postApiV1TenantsByTenantIdNotes
+    intent: Add a note to a repair order
+    question: How do I add a note to a repair order?
+  - id: getApiV1TenantsByTenantIdNotesById
+    intent: Get a note on my tenant
+    question: How do I read a single note left on a tenant?
+  - id: putApiV1TenantsByTenantIdNotesById
+    intent: Update a note on a repair order
+    question: Can I edit the description of a note on a repair order?
+  phrasing_ops: 4
   slug: shop-ware-notes-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Past Recommendations API from Shop-Ware — 2 operation(s) for past recommendations.
   name: Shop-Ware Past Recommendations API
+  phrasing_intents:
+  - id: getApiV1TenantsByTenantIdPastRecommendations
+    intent: List past recommendations
+    question: Which past recommendations did my shop make for a customer?
+  - id: getApiV1TenantsByTenantIdPastRecommendationsById
+    intent: Get a past recommendation
+    question: What did a past recommendation say?
+  phrasing_ops: 2
   slug: shop-ware-past-recommendations-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Pay Rates API from Shop-Ware — 3 operation(s) for pay rates.
   name: Shop-Ware Pay Rates API
+  phrasing_intents:
+  - id: getApiV1TenantsByTenantIdPayRates
+    intent: List pay rates for a tenant
+    question: What pay rates are set for a tenant?
+  - id: postApiV1TenantsByTenantIdPayRates
+    intent: Create pay rates for an employee
+    question: How do I set pay rates for a specific employee?
+  - id: putApiV1TenantsByTenantIdPayRates
+    intent: Update a tenant's pay rates
+    question: How do I change the pay rates for a tenant?
+  - id: getApiV1TenantsByTenantIdPayRatesById
+    intent: Get one pay rate
+    question: What are the details of a single pay rate?
+  - id: postApiV1TenantsByTenantIdPayRatesDelete
+    intent: Delete pay rates
+    question: How do I remove several pay rates at once?
+  phrasing_ops: 5
   slug: shop-ware-pay-rates-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Payment Transactions API from Shop-Ware — 2 operation(s) for payment transactions.
   name: Shop-Ware Payment Transactions API
+  phrasing_intents:
+  - id: getApiV1TenantsByTenantIdPaymentTransactions
+    intent: List a tenant's payment transactions
+    question: Which payments have been processed for a store?
+  - id: getApiV1TenantsByTenantIdPaymentTransactionsById
+    intent: Get a payment transaction
+    question: What are the details of one payment transaction?
+  phrasing_ops: 2
   slug: shop-ware-payment-transactions-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Payments API from Shop-Ware — 3 operation(s) for payments.
   name: Shop-Ware Payments API
+  phrasing_intents:
+  - id: getApiV1TenantsByTenantIdPaymentsCustomerPaymentTypes
+    intent: List a tenant's custom payment types
+    question: Which custom payment types are configured for my tenant?
+  - id: getApiV1TenantsByTenantIdPayments
+    intent: List a tenant's payments
+    question: What payments have been processed in my tenant?
+  - id: getApiV1TenantsByTenantIdPaymentsById
+    intent: Get a payment by ID
+    question: How do I look up one payment by its ID?
+  phrasing_ops: 3
   slug: shop-ware-payments-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Purchase Records API from Shop-Ware — 2 operation(s) for purchase records.
   name: Shop-Ware Purchase Records API
+  phrasing_intents:
+  - id: getApiV1TenantsByTenantIdPurchaseRecords
+    intent: List purchase records
+    question: What purchase records have been recorded for my tenant?
+  - id: getApiV1TenantsByTenantIdPurchaseRecordsById
+    intent: Get a purchase record
+    question: How do I look up one purchase record by its ID?
+  phrasing_ops: 2
   slug: shop-ware-purchase-records-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Recommendations API from Shop-Ware — 2 operation(s) for recommendations.
   name: Shop-Ware Recommendations API
+  phrasing_intents:
+  - id: getApiV1TenantsByTenantIdRecommendations
+    intent: List recommendations for a tenant
+    question: Which product recommendations exist for one of my customers?
+  - id: postApiV1TenantsByTenantIdRecommendations
+    intent: Create a repair recommendation
+    question: How do I recommend a repair job to a customer?
+  - id: getApiV1TenantsByTenantIdRecommendationsById
+    intent: Get a repair recommendation
+    question: What does a specific repair recommendation say?
+  - id: putApiV1TenantsByTenantIdRecommendationsById
+    intent: Update a repair recommendation
+    question: Can I change the description of a recommendation?
+  phrasing_ops: 4
   slug: shop-ware-recommendations-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Repair Orders API from Shop-Ware — 5 operation(s) for repair orders.
   name: Shop-Ware Repair Orders API
+  phrasing_intents:
+  - id: postApiV1TenantsByTenantIdRepairOrdersByIdStart
+    intent: Start a repair order
+    question: How do I kick off a repair order once the estimate is approved?
+  - id: postApiV1TenantsByTenantIdRepairOrdersByIdShare
+    intent: Text a repair order to the customer
+    question: How do I send a customer a text with a link to their repair order?
+  - id: getApiV1TenantsByTenantIdRepairOrders
+    intent: List repair orders (v1)
+    question: What repair orders exist in my v1 repair order list?
+  - id: postApiV1TenantsByTenantIdRepairOrders
+    intent: Create a repair order (v1)
+    question: How do I create a repair order through the v1 API?
+  - id: getApiV1TenantsByTenantIdRepairOrdersById
+    intent: Get a repair order (v1)
+    question: What are the details of one repair order from the v1 API?
+  - id: putApiV1TenantsByTenantIdRepairOrdersById
+    intent: Update a repair order (v1)
+    question: How do I change the technician or status of a repair order with the v1 API?
+  - id: getApiV2TenantsByTenantIdRepairOrders
+    intent: List repair orders (v2)
+    question: What repair orders exist in my v2 repair order list?
+  - id: postApiV2TenantsByTenantIdRepairOrders
+    intent: Create a repair order (v2)
+    question: How do I create a repair order through the v2 API?
+  phrasing_ops: 8
   slug: shop-ware-repair-orders-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Services API from Shop-Ware — 2 operation(s) for services.
   name: Shop-Ware Services API
+  phrasing_intents:
+  - id: getApiV1TenantsByTenantIdServices
+    intent: List a tenant's services
+    question: Which repair services have been assigned to a technician?
+  - id: getApiV1TenantsByTenantIdServicesById
+    intent: Get a service
+    question: How do I look up one repair service by ID?
+  - id: putApiV1TenantsByTenantIdServicesById
+    intent: Update a service's comment
+    question: How do I add a comment to a repair service?
+  phrasing_ops: 3
   slug: shop-ware-services-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Shift clocks API from Shop-Ware — 1 operation(s) for shift clocks.
   name: Shop-Ware Shift clocks API
+  phrasing_intents:
+  - id: getApiV1TenantsByTenantIdTimeClocks
+    intent: List time clocks for a tenant
+    question: How do I see when employees clocked in and out at a tenant?
+  phrasing_ops: 1
   slug: shop-ware-shift-clocks-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Shops API from Shop-Ware — 2 operation(s) for shops.
   name: Shop-Ware Shops API
+  phrasing_intents:
+  - id: getApiV1TenantsByTenantIdShops
+    intent: List all shops in a tenant
+    question: Which shops exist in my tenant?
+  - id: getApiV1TenantsByTenantIdShopsById
+    intent: Get one shop by ID
+    question: How do I look up a single shop by its ID?
+  phrasing_ops: 2
   slug: shop-ware-shops-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Staff Members API from Shop-Ware — 3 operation(s) for staff members.
   name: Shop-Ware Staff Members API
+  phrasing_intents:
+  - id: getApiV1TenantsByTenantIdStaffs
+    intent: List staff members
+    question: Which staff members are set up in my tenant?
+  - id: postApiV1TenantsByTenantIdStaffs
+    intent: Create a staff member
+    question: How do I add a new technician or advisor to a shop?
+  - id: putApiV1TenantsByTenantIdStaffs
+    intent: Update an existing staff member
+    question: How do I change an existing staff member's email or shop?
+  - id: getApiV1TenantsByTenantIdStaffsById
+    intent: Get a staff member
+    question: How do I look up one staff member by ID?
+  - id: putApiV1TenantsByTenantIdStaffsById
+    intent: Update a staff member
+    question: How do I change a technician's email and shop assignment?
+  - id: postApiV1TenantsByTenantIdStaffsNotification
+    intent: Notify staff
+    question: How do I send a notification to all staff?
+  phrasing_ops: 6
   slug: shop-ware-staff-members-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Staff shift clocks API from Shop-Ware — 1 operation(s) for staff shift clocks.
   name: Shop-Ware Staff shift clocks API
+  phrasing_intents:
+  - id: getApiV1TenantsByTenantIdStaffsByStaffIdTimeClocks
+    intent: List a staff member's shift clocks
+    question: How do I see when a staff member clocked in and out?
+  phrasing_ops: 1
   slug: shop-ware-staff-shift-clocks-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Statuses API from Shop-Ware — 2 operation(s) for statuses.
   name: Shop-Ware Statuses API
+  phrasing_intents:
+  - id: getApiV1TenantsByTenantIdStatuses
+    intent: List statuses for a tenant
+    question: What statuses are defined for my tenant?
+  - id: getApiV1TenantsByTenantIdStatusesById
+    intent: Get a status by ID
+    question: How do I fetch one status by its ID?
+  phrasing_ops: 2
   slug: shop-ware-statuses-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Tenants API from Shop-Ware — 2 operation(s) for tenants.
   name: Shop-Ware Tenants API
+  phrasing_intents:
+  - id: getApiV1Tenants
+    intent: List tenants I can access
+    question: Which tenants can my API client see?
+  - id: getApiV1TenantsById
+    intent: Get one tenant
+    question: How do I look up a single tenant by ID?
+  phrasing_ops: 2
   slug: shop-ware-tenants-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Vehicles API from Shop-Ware — 2 operation(s) for vehicles.
   name: Shop-Ware Vehicles API
+  phrasing_intents:
+  - id: getApiV1TenantsByTenantIdVehicles
+    intent: List a tenant's vehicles
+    question: Which vehicles are registered to a customer?
+  - id: postApiV1TenantsByTenantIdVehicles
+    intent: Add a vehicle
+    question: How do I register a new car for a customer?
+  - id: getApiV1TenantsByTenantIdVehiclesById
+    intent: Get a vehicle
+    question: What details are stored for one vehicle?
+  - id: putApiV1TenantsByTenantIdVehiclesById
+    intent: Update a vehicle
+    question: How do I change a vehicle's registration expiry date?
+  phrasing_ops: 4
   slug: shop-ware-vehicles-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Vendors API from Shop-Ware — 2 operation(s) for vendors.
   name: Shop-Ware Vendors API
+  phrasing_intents:
+  - id: getApiV1TenantsByTenantIdVendors
+    intent: List vendors in a tenant
+    question: Which vendors are set up in my tenant?
+  - id: getApiV1TenantsByTenantIdVendorsById
+    intent: Get a vendor
+    question: What details are stored for one vendor?
+  phrasing_ops: 2
   slug: shop-ware-vendors-api
 - baseURL: https://api.shop-ware.com
   baseurl_source: declared
   description: The Webhooks API from Shop-Ware — 2 operation(s) for webhooks.
   name: Shop-Ware Webhooks API
+  phrasing_intents:
+  - id: getApiV1Webhooks
+    intent: List registered webhooks
+    question: Which webhooks are registered in my shop?
+  - id: postApiV1Webhooks
+    intent: Register a webhook
+    question: How do I get notified when an order is placed by registering a webhook?
+  - id: getApiV1WebhooksById
+    intent: Get a webhook
+    question: What URL and events does a specific webhook have?
+  - id: putApiV1WebhooksById
+    intent: Update a webhook
+    question: Can I change the URL a webhook posts to?
+  - id: deleteApiV1WebhooksById
+    intent: Delete a webhook
+    question: How do I stop a webhook from firing?
+  phrasing_ops: 5
   slug: shop-ware-webhooks-api
 artifact_total: 72
 asyncapis:
@@ -511,7 +867,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 63.8
     contract_governance: 18.2
@@ -519,7 +875,7 @@ score:
     developer_ergonomics: 45.9
     discoverability: 73.2
     operational_transparency: 26.2
-  previous_composite: 47.6
+  previous_composite: 48.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -536,8 +892,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 19.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -556,10 +912,13 @@ skill_count: 3
 skills:
 - name: Manage Shop-Ware customers and vehicles
   slug: shop-ware-manage-customers-vehicles
+  url: https://artifacts.apis.io/shop-ware/skills/shop-ware-manage-customers-vehicles.md
 - name: Manage Shop-Ware repair orders
   slug: shop-ware-manage-repair-orders
+  url: https://artifacts.apis.io/shop-ware/skills/shop-ware-manage-repair-orders.md
 - name: Subscribe to Shop-Ware webhooks
   slug: shop-ware-subscribe-webhooks
+  url: https://artifacts.apis.io/shop-ware/skills/shop-ware-subscribe-webhooks.md
 slug: shop-ware
 tags:
 - Company

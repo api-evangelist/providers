@@ -185,6 +185,7 @@ skill_count: 1
 skills:
 - name: exhibitionstandcost-co-uk-main
   slug: exhibitionstandcost-co-uk-main
+  url: https://artifacts.apis.io/exhibitionstandcost-co-uk/skills/exhibitionstandcost-co-uk-main.md
 slug: exhibitionstandcost-co-uk
 tags:
 - Company

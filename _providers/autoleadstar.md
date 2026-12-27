@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: A first-party Model Context Protocol tool manifest published by Fullpath for AI assistants. Thirteen tools with real JSON Schema inputSchemas covering consent management, shoppers, audiences, tasks, l
@@ -59,36 +61,104 @@ apis:
   baseurl_source: declared
   description: Operations related to activities
   name: AutoLeadStar Activities API
+  phrasing_intents:
+  - id: listActivities
+    intent: List a dealership's activities
+    question: What activities have been logged for a lead at my dealership?
+  phrasing_ops: 1
   slug: autoleadstar-activities-api
 - baseURL: https://api.fullpath.com/v1
   baseurl_source: declared
   description: Operations related to appointments
   name: AutoLeadStar Appointments API
+  phrasing_intents:
+  - id: listAppointments
+    intent: List appointments at a dealership
+    question: What appointments are scheduled at a dealership?
+  phrasing_ops: 1
   slug: autoleadstar-appointments-api
 - baseURL: https://api.fullpath.com/v1
   baseurl_source: declared
   description: Operations related to audiences
   name: AutoLeadStar Audiences API
+  phrasing_intents:
+  - id: listShopperAudiences
+    intent: List audiences a shopper belongs to
+    question: Which audiences is a particular shopper a member of?
+  - id: listAudiences
+    intent: List audiences at a dealership
+    question: What audiences exist at my dealership?
+  - id: getAudienceById
+    intent: Get an audience
+    question: How many shoppers are in a given audience?
+  - id: listAudienceShoppers
+    intent: List shoppers in an audience
+    question: Who are the shoppers in a particular audience?
+  phrasing_ops: 4
   slug: autoleadstar-audiences-api
 - baseURL: https://api.fullpath.com/v1
   baseurl_source: declared
   description: Vendor Consent Management API for listing integrated dealers and reading/writing communication consent. Defaults to `https://fullpath.com/api/v2/external/consent-management`.
   name: AutoLeadStar Consents API
+  phrasing_intents:
+  - id: listDealers
+    intent: List dealers with consent integration
+    question: Which dealers have a consent-management integration with my vendor account?
+  - id: getConsent
+    intent: Check a contact's consent status
+    question: Has a specific email or phone opted in to text or email?
+  - id: storeConsents
+    intent: Store consent records in bulk
+    question: How do I bulk record opt-ins for many contacts?
+  phrasing_ops: 3
   slug: autoleadstar-consents-api
 - baseURL: https://api.fullpath.com/v1
   baseurl_source: declared
   description: Operations related to leads
   name: AutoLeadStar Leads API
+  phrasing_intents:
+  - id: listLeads
+    intent: List leads for a dealership
+    question: How do I pull leads into a dashboard for a dealership?
+  phrasing_ops: 1
   slug: autoleadstar-leads-api
 - baseURL: https://api.fullpath.com/v1
   baseurl_source: declared
   description: Operations related to shoppers
   name: AutoLeadStar Shoppers API
+  phrasing_intents:
+  - id: listShoppers
+    intent: List shoppers at a dealership
+    question: Which shoppers have come in to a dealership?
+  - id: getShopperById
+    intent: Get one shopper
+    question: What are the details of one shopper?
+  - id: listShopperAudiences
+    intent: List audiences a shopper belongs to
+    question: Which audiences is a particular shopper in?
+  - id: listShopperEvents
+    intent: List events for a shopper
+    question: What did a shopper do on the website or in the CRM?
+  - id: listShopperEmails
+    intent: List email addresses for a shopper
+    question: Which email addresses are on file for a shopper?
+  - id: listShopperPhones
+    intent: List phone numbers for a shopper
+    question: Which phone numbers are linked to a shopper?
+  - id: listAudienceShoppers
+    intent: List shoppers in an audience
+    question: Who is in a particular audience?
+  phrasing_ops: 7
   slug: autoleadstar-shoppers-api
 - baseURL: https://api.fullpath.com/v1
   baseurl_source: declared
   description: Operations related to tasks
   name: AutoLeadStar Tasks API
+  phrasing_intents:
+  - id: listTasks
+    intent: List tasks for a dealership
+    question: What tasks are assigned to a particular user at my dealership?
+  phrasing_ops: 1
   slug: autoleadstar-tasks-api
 artifact_total: 28
 collections:
@@ -352,7 +422,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 55.3
     contract_governance: 31.8
@@ -368,7 +438,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 56.6
+  previous_composite: 56.9
   provenance:
     conformance: first-party
     contracts:
@@ -388,8 +458,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -416,12 +486,16 @@ skill_count: 4
 skills:
 - name: Build a shopper 360 profile
   slug: autoleadstar-build-a-shopper-360
+  url: https://artifacts.apis.io/autoleadstar/skills/autoleadstar-build-a-shopper-360.md
 - name: Export a dealership audience
   slug: autoleadstar-export-an-audience
+  url: https://artifacts.apis.io/autoleadstar/skills/autoleadstar-export-an-audience.md
 - name: Record and verify communication consent
   slug: autoleadstar-record-communication-consent
+  url: https://artifacts.apis.io/autoleadstar/skills/autoleadstar-record-communication-consent.md
 - name: Sync the dealership sales pipeline
   slug: autoleadstar-sync-the-sales-pipeline
+  url: https://artifacts.apis.io/autoleadstar/skills/autoleadstar-sync-the-sales-pipeline.md
 slug: autoleadstar
 tags:
 - Company

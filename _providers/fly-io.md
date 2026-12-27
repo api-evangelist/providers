@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 60.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 70
   human_in_the_loop: 2
@@ -775,8 +777,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -803,8 +805,10 @@ skill_count: 2
 skills:
 - name: fly-io-create-app-with-ip-and-deploy-token
   slug: fly-io-create-app-with-ip-and-deploy-token
+  url: https://artifacts.apis.io/fly-io/skills/fly-io-create-app-with-ip-and-deploy-token.md
 - name: fly-io-tokens-request-flow
   slug: fly-io-tokens-request-flow
+  url: https://artifacts.apis.io/fly-io/skills/fly-io-tokens-request-flow.md
 slug: fly-io
 tags:
 - Platform

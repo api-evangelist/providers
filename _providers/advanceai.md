@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 31.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -337,8 +339,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 30.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -365,12 +367,16 @@ skill_count: 4
 skills:
 - name: advanceai-authenticate
   slug: advanceai-authenticate
+  url: https://artifacts.apis.io/advanceai/skills/advanceai-authenticate.md
 - name: advanceai-document-verification
   slug: advanceai-document-verification
+  url: https://artifacts.apis.io/advanceai/skills/advanceai-document-verification.md
 - name: advanceai-face-comparison
   slug: advanceai-face-comparison
+  url: https://artifacts.apis.io/advanceai/skills/advanceai-face-comparison.md
 - name: advanceai-liveness-detection
   slug: advanceai-liveness-detection
+  url: https://artifacts.apis.io/advanceai/skills/advanceai-liveness-detection.md
 slug: advanceai
 tags:
 - Company

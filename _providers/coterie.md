@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -135,6 +137,14 @@ collections:
   name: Coterie Commercial Insurance API
   slug: open-coterie
 common:
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://coterieinsurance.com/developers
+- group: company
+  title: ''
+  type: Blog
+  url: https://coterieinsurance.com/blog
 - group: design
   href: https://artifacts.apis.io/coterie/rules/coterie-rules.yml
   title: ''
@@ -320,13 +330,13 @@ modified: '2026-06-25'
 name: Coterie Insurance
 nav: Providers
 network: true
-overview: 'Coterie Insurance publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Applications API, Documents API, Industry API, and 7 more. Tagged areas include Insurance, Commercial Insurance, Small Business, Embedded Insurance, and Insurtech.
+overview: 'Coterie Insurance publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Applications API, Documents API, Industry API, and 7 more. Tagged areas include Fintech, Insurance, Commercial Insurance, Small Business, and Embedded Insurance.
 
 
   The Coterie Insurance catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Coterie Insurance''s developer surface includes support, API reference, authentication, documentation, engineering blog, and 24 more developer resources.'
+  Coterie Insurance''s developer surface includes engineering blog, support, API reference, authentication, documentation, and 26 more developer resources.'
 plans:
 - name: Coterie Insurance Plans Pricing
   plan_count: 2
@@ -356,7 +366,7 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 42.4
+  composite: 44.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -371,9 +381,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.66
+    base: 43.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.4
+    uncapped: 44.26
   coverage:
     artifact_dirs: 30
     catalog_earned: 66.8
@@ -381,15 +391,15 @@ score:
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 15.7
+  delta: 1.9
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
     contract_quality: 60.8
-    developer_ergonomics: 37.8
+    developer_ergonomics: 47.1
     discoverability: 67.9
     operational_transparency: 23.8
-  previous_composite: 26.7
+  previous_composite: 42.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -406,9 +416,9 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 26.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -426,14 +436,19 @@ skill_count: 4
 skills:
 - name: coterie-bind-and-retrieve-policy
   slug: coterie-bind-and-retrieve-policy
+  url: https://artifacts.apis.io/coterie/skills/coterie-bind-and-retrieve-policy.md
 - name: coterie-manage-application
   slug: coterie-manage-application
+  url: https://artifacts.apis.io/coterie/skills/coterie-manage-application.md
 - name: coterie-manage-webhooks
   slug: coterie-manage-webhooks
+  url: https://artifacts.apis.io/coterie/skills/coterie-manage-webhooks.md
 - name: coterie-quotes-workflow
   slug: coterie-quotes-workflow
+  url: https://artifacts.apis.io/coterie/skills/coterie-quotes-workflow.md
 slug: coterie
 tags:
+- Fintech
 - Insurance
 - Commercial Insurance
 - Small Business

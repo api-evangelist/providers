@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,38 +50,122 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://api.godiligent.ai
   baseurl_source: declared
   description: Customer Due Diligence
   name: Diligent CDD API
+  phrasing_intents:
+  - id: postCdds
+    intent: Perform CDD on a business
+    question: How do I run a CDD check on a company's website?
+  - id: getCdds
+    intent: List CDD cases
+    question: Which businesses have CDD cases opened in a date range?
+  - id: postCddsBulk
+    intent: Run CDD on many businesses at once
+    question: Can I perform CDD checks on a batch of companies in one request?
+  - id: getCddsById
+    intent: Get a CDD case
+    question: What are the results of a CDD case I already submitted?
+  - id: getCddsByIdReport
+    intent: Get a CDD report
+    question: Where do I download the full CDD report for a business?
+  - id: postCddsByIdRunChecks
+    intent: Run risk checks on a completed CDD case
+    question: How do I trigger risk checks on a CDD case that's already completed?
+  - id: postCddsByIdDocuments
+    intent: Add a document to a CDD case
+    question: How do I upload a document to a CDD case?
+  - id: postCddsByIdPullRegistryDocuments
+    intent: Pull registry documents for a CDD case
+    question: How do I pull the official registry documents for a company in a CDD case?
+  phrasing_ops: 9
   slug: diligent-cdd-api
 - baseURL: https://api.godiligent.ai
   baseurl_source: declared
   description: Company Information
   name: Diligent Company API
+  phrasing_intents:
+  - id: postBlockedCompanies
+    intent: Block a company
+    question: How do I block a company that is on my blocked list?
+  - id: getBlockedCompanies
+    intent: List blocked companies
+    question: Which companies are on my blocked list?
+  - id: deleteBlockedCompaniesById
+    intent: Unblock a company
+    question: How do I remove a company from the blocked list?
+  - id: getCompaniesIdentify
+    intent: Identify a company
+    question: Can I identify a company by its legal name and country?
+  phrasing_ops: 4
   slug: diligent-company-api
 - baseURL: https://api.godiligent.ai
   baseurl_source: declared
   description: Instant Website Screening API
   name: Diligent Instant Screening (experimental) API
+  phrasing_intents:
+  - id: postScreen
+    intent: Screen a website for operational status
+    question: Is this website up and operational right now?
+  phrasing_ops: 1
   slug: diligent-instant-screening-experimental-api
 - baseURL: https://api.godiligent.ai
   baseurl_source: declared
   description: Website monitoring and alerts for changes and risks
   name: Diligent Monitorings API
+  phrasing_intents:
+  - id: getMonitoringAlerts
+    intent: List monitoring alerts
+    question: Which monitoring alerts have I seen?
+  - id: postMonitoringAlertsAcknowledge
+    intent: Acknowledge monitoring alerts
+    question: How do I mark a monitoring alert as seen?
+  - id: postMonitorings
+    intent: Create a monitoring
+    question: How do I start monitoring a website?
+  - id: getMonitorings
+    intent: List monitorings
+    question: What websites am I monitoring?
+  - id: postMonitoringsBulkCreate
+    intent: Create many monitorings at once
+    question: Can I add several websites to monitoring in one request?
+  - id: deleteMonitoringsByIdDeactivate
+    intent: Deactivate a monitoring
+    question: How do I stop a monitoring without deleting it?
+  phrasing_ops: 6
   slug: diligent-monitorings-api
 - baseURL: https://api.godiligent.ai
   baseurl_source: declared
   description: Name screening remediation
   name: Diligent Name Screening API
+  phrasing_intents:
+  - id: postV1NameScreeningsAlertsRemediate
+    intent: Submit a screened alert for AI remediation
+    question: How do I get Diligent's AI to resolve hits on a name screening alert I already ran?
+  phrasing_ops: 1
   slug: diligent-name-screening-api
 - baseURL: https://api.godiligent.ai
   baseurl_source: declared
   description: '## How to Secure Webhook Deliveries To ensure that webhook payloads are securely transmitted and verified. This guide explains how to configure and validate webhook deliveries using a shared secret. #'
   name: Diligent Webhooks API
+  phrasing_intents:
+  - id: registerWebhook
+    intent: Register or update a webhook
+    question: How do I send Diligent events to my own endpoint?
+  - id: listWebhooks
+    intent: List registered webhooks
+    question: Which webhooks are registered on my account?
+  - id: listWebhookDeliveries
+    intent: List recent deliveries of a webhook
+    question: Did my webhook endpoint receive a particular event?
+  - id: redeliverWebhook
+    intent: Redeliver a webhook event
+    question: My webhook endpoint missed an event, can I resend it?
+  phrasing_ops: 4
   slug: diligent-webhooks-api
 artifact_total: 21
 asyncapis:
@@ -332,7 +418,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 0.0
   facets:
     access_clarity: 59.6
     contract_governance: 18.2
@@ -340,7 +426,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 14.3
-  previous_composite: 53.3
+  previous_composite: 50.6
   provenance:
     conformance: derived
     contracts:
@@ -360,8 +446,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -384,12 +470,16 @@ skill_count: 4
 skills:
 - name: Set up ongoing monitoring and handle alerts
   slug: diligent-monitoring
+  url: https://artifacts.apis.io/diligent/skills/diligent-monitoring.md
 - name: Remediate a name-screening alert
   slug: diligent-name-screening-remediation
+  url: https://artifacts.apis.io/diligent/skills/diligent-name-screening-remediation.md
 - name: Perform a Customer Due Diligence (CDD) case
   slug: diligent-perform-cdd
+  url: https://artifacts.apis.io/diligent/skills/diligent-perform-cdd.md
 - name: Register and verify Diligent webhooks
   slug: diligent-webhooks
+  url: https://artifacts.apis.io/diligent/skills/diligent-webhooks.md
 slug: diligent
 tags:
 - Company

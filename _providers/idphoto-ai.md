@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -65,16 +67,73 @@ apis:
   baseurl_source: declared
   description: The ID Photo API V1 API from idphoto-ai — 5 operation(s) for id photo api v1.
   name: idphoto-ai ID Photo API V1 API
+  phrasing_intents:
+  - id: get_signed_url_v1_getSignedUrl_post
+    intent: Get a signed upload URL for an ID photo
+    question: How do I get a signed URL to upload an ID photo for a given spec?
+  - id: make_id_photo_watermark_with_key_v1_getIdPhotoWatermark__tempAuthKey__post
+    intent: Watermark an uploaded ID photo
+    question: How do I add a watermark to an ID photo I already uploaded?
+  - id: get_full_photo_no_bg_v1_getFullPhotoNoBg_post
+    intent: Get an ID photo with no background
+    question: Can I download an ID photo with the background removed?
+  - id: getIdPhotoNoWatermark_v1_getIdPhotoNoWatermark_post
+    intent: Get an ID photo without the watermark
+    question: How do I get an ID photo without the watermark overlay?
+  - id: remake_v1_remake_post
+    intent: Remake an ID photo from a new image
+    question: How do I remake an ID photo using a different image?
+  phrasing_ops: 5
   slug: idphoto-ai-id-photo-api-v1-api
 - baseURL: https://api-us.idphotoapp.com
   baseurl_source: declared
   description: The ID Photo API V2 API from idphoto-ai — 25 operation(s) for id photo api v2.
   name: idphoto-ai ID Photo API V2 API
+  phrasing_intents:
+  - id: do_health_check_v2_health_get
+    intent: Check the service health
+    question: Is the ID photo service up and responding?
+  - id: make_id_photo_v2_make_id_photo_post
+    intent: Make an ID photo from a base64 image
+    question: How do I generate a driver's license photo from a selfie?
+  - id: make_id_photo_v2_makeIdPhoto_post
+    intent: Generate an ID photo (legacy endpoint)
+    question: Is there an older endpoint that still makes ID photos from base64?
+  - id: make_id_photo_watermark_v2_makeIdPhotoWatermark_post
+    intent: Generate an ID photo with a watermark
+    question: How do I add a watermark to a generated ID photo?
+  - id: get_id_photo_no_watermark_v2_getIdPhotoNoWatermark_post
+    intent: Get an ID photo without a watermark
+    question: Can I download an ID photo without the watermark?
+  - id: get_signed_url_v2_getSignedUrl_post
+    intent: Get a signed URL for an ID photo
+    question: How do I get a temporary link to download an ID photo?
+  - id: make_id_photo_watermark_with_key_v2_getIdPhotoWatermark__tempAuthKey__post
+    intent: Upload a watermark photo with a temporary key
+    question: Can I upload a watermark photo using a temporary authorization key?
+  - id: remake_v2_remake_post
+    intent: Remake an ID photo from a base64 image
+    question: How do I recreate an ID photo from a new image?
+  phrasing_ops: 25
   slug: idphoto-ai-id-photo-api-v2-api
 - baseURL: https://api-us.idphotoapp.com
   baseurl_source: declared
   description: The misc API from idphoto-ai — 4 operation(s) for misc.
   name: idphoto-ai Misc API
+  phrasing_intents:
+  - id: do_health_check_misc_health_get
+    intent: Check the service is up
+    question: Is the service up right now?
+  - id: version_check_misc_versionSsss_get
+    intent: Check the service version
+    question: Which version of the service is running?
+  - id: region_check_misc_region_get
+    intent: Check the server region
+    question: Which region is the service deployed in?
+  - id: query_daily_usage_misc_dailyUsage_post
+    intent: Query daily usage for a date range
+    question: How many requests did I make each day over a date range?
+  phrasing_ops: 4
   slug: idphoto-ai-misc-api
 artifact_total: 18
 common:
@@ -283,13 +342,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 44.89
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
@@ -303,7 +362,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.8
+  previous_composite: 44.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -320,8 +379,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -340,6 +399,7 @@ skill_count: 1
 skills:
 - name: make-id-photo
   slug: idphoto-ai-make-id-photo
+  url: https://artifacts.apis.io/idphoto-ai/skills/idphoto-ai-make-id-photo.md
 slug: idphoto-ai
 tags:
 - Artificial Intelligence

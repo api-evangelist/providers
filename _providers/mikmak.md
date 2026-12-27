@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: MikMak Aura provides real-time intelligence, fueled by AI, to connect marketing spend across channels to actual sales performance at retailers.
@@ -545,8 +547,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -569,10 +571,13 @@ skill_count: 3
 skills:
 - name: mikmak-insights-report
   slug: mikmak-insights-report
+  url: https://artifacts.apis.io/mikmak/skills/mikmak-insights-report.md
 - name: mikmak-product-detail
   slug: mikmak-product-detail
+  url: https://artifacts.apis.io/mikmak/skills/mikmak-product-detail.md
 - name: mikmak-where-to-buy
   slug: mikmak-where-to-buy
+  url: https://artifacts.apis.io/mikmak/skills/mikmak-where-to-buy.md
 slug: mikmak
 tags:
 - Analytics

@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -48,64 +50,146 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 51.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.signal-ai.com
   baseurl_source: declared
   description: 'The Affinity API endpoints allow API users to leverage the power of the Signal AI Knowledge Graph, derived from billions of documents and updated regularly. The Signal AI Knowledge Graph consists of: '
   name: Signal AI Affinity API
+  phrasing_intents:
+  - id: post-affinity
+    intent: Explore connections between concepts over time
+    question: How do I see how a company's topic affinity changed month by month?
+  phrasing_ops: 1
   slug: signal-ai-affinity-api
 - baseURL: https://api.signal-ai.com
   baseurl_source: declared
   description: The Categories API from Signal AI — 2 operation(s) for categories.
   name: Signal AI Categories API
+  phrasing_intents:
+  - id: get-categories-iptc
+    intent: List IPTC media topics categories
+    question: What media topics categories does IPTC cover?
+  - id: get-category-iptc
+    intent: Get one IPTC media topics category
+    question: What does a specific IPTC media topics category cover?
+  phrasing_ops: 2
   slug: signal-ai-categories-api
 - baseURL: https://api.signal-ai.com
   baseurl_source: declared
   description: The Content Metrics API from Signal AI — 1 operation(s) for content metrics.
   name: Signal AI Content Metrics API
+  phrasing_intents:
+  - id: get-metrics
+    intent: Get aggregated news coverage metrics
+    question: How much news coverage has a company received over time?
+  phrasing_ops: 1
   slug: signal-ai-content-metrics-api
 - baseURL: https://api.signal-ai.com
   baseurl_source: declared
   description: The Content Search API from Signal AI — 2 operation(s) for content search.
   name: Signal AI Content Search API
+  phrasing_intents:
+  - id: search-documents
+    intent: Search Signal AI's indexed content
+    question: How do I find news articles about a company's latest earnings?
+  - id: get-document
+    intent: Get a document by id
+    question: How do I fetch the full text of one document?
+  phrasing_ops: 2
   slug: signal-ai-content-search-api
 - baseURL: https://api.signal-ai.com
   baseurl_source: declared
   description: The Entities API from Signal AI — 2 operation(s) for entities.
   name: Signal AI Entities API
+  phrasing_intents:
+  - id: find-entities
+    intent: Search trained entities by name
+    question: Can I find an entity by name in the trained entity database?
+  - id: get-entity
+    intent: Get a trained entity by id
+    question: How do I fetch one trained entity by its id?
+  phrasing_ops: 2
   slug: signal-ai-entities-api
 - baseURL: https://api.signal-ai.com
   baseurl_source: declared
   description: 'The Events API endpoint identifies significant clusters of news coverage about entities and topics of interest, allowing users to easily identify news events that could impact them or their business, '
   name: Signal AI Events API
+  phrasing_intents:
+  - id: get-event-by-hash
+    intent: Look up an event by hash
+    question: How do I get the details of a single event when I have its hash?
+  - id: search-events
+    intent: Search events
+    question: How do I find events that match certain criteria?
+  phrasing_ops: 2
   slug: signal-ai-events-api
 - baseURL: https://api.signal-ai.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Openapi.json API from Signal AI — 1 operation(s) for openapi.json.
   name: Signal AI Openapi.json API
+  phrasing_intents:
+  - id: get-spec
+    intent: Get the OpenAPI specification
+    question: Where is the OpenAPI spec for the Signal AI API?
+  phrasing_ops: 1
   slug: signal-ai-openapi-json-api
 - baseURL: https://api.signal-ai.com
   baseurl_source: declared
   description: The Publication sources API from Signal AI — 3 operation(s) for publication sources.
   name: Signal AI Publication sources API
+  phrasing_intents:
+  - id: get-source-locations
+    intent: List countries where publications are published
+    question: Which countries have publication sources available?
+  - id: find-sources
+    intent: Search publication sources
+    question: How do I find a newspaper or news site by name?
+  - id: get-source
+    intent: Get a publication source
+    question: How do I look up one publication source by id?
+  phrasing_ops: 3
   slug: signal-ai-publication-sources-api
 - baseURL: https://api.signal-ai.com
   baseurl_source: declared
   description: The Risk Events API from Signal AI — 3 operation(s) for risk events.
   name: Signal AI Risk Events API
+  phrasing_intents:
+  - id: risk-events-search
+    intent: Search significant risk events from news
+    question: What happened in the news that could impact a company's risk?
+  - id: risk-events-definitions
+    intent: List risk event definitions
+    question: What kinds of risk events does Signal AI detect?
+  - id: risk-events-scores
+    intent: Score a cohort for risk events
+    question: How exposed is a company to a particular risk over a date range?
+  phrasing_ops: 3
   slug: signal-ai-risk-events-api
 - baseURL: https://api.signal-ai.com
   baseurl_source: declared
   description: The Topics API from Signal AI — 2 operation(s) for topics.
   name: Signal AI Topics API
+  phrasing_intents:
+  - id: get-topic
+    intent: Get an AI trained topic
+    question: What does a particular AI trained topic contain?
+  - id: find-topics
+    intent: Search AI trained topics by name
+    question: Which AI trained topics match a keyword?
+  phrasing_ops: 2
   slug: signal-ai-topics-api
 - baseURL: https://api.signal-ai.com
   baseurl_source: declared
   description: 'Organisation administration for the Signal AI API. `GET /users` returns all users in the organisation of the authenticated API credential, and requires a credential carrying the `manage-organisation` '
   name: Signal AI Organisation API
+  phrasing_intents:
+  - id: list-users
+    intent: List users in my organisation
+    question: Who are the users in my organisation?
+  phrasing_ops: 1
   slug: signal-ai-organisation-api
 artifact_total: 33
 collections:
@@ -376,7 +460,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
     access_clarity: 27.7
     contract_governance: 31.8
@@ -384,7 +468,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 75.0
     operational_transparency: 69.0
-  previous_composite: 53.0
+  previous_composite: 53.8
   provenance:
     conformance: first-party
     contracts:
@@ -400,8 +484,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -420,10 +504,13 @@ skill_count: 3
 skills:
 - name: Signal AI knowledge-graph affinity
   slug: signal-ai-affinity
+  url: https://artifacts.apis.io/signal-ai/skills/signal-ai-affinity.md
 - name: Signal AI content search and metrics
   slug: signal-ai-content-search
+  url: https://artifacts.apis.io/signal-ai/skills/signal-ai-content-search.md
 - name: Signal AI events and risk events
   slug: signal-ai-events
+  url: https://artifacts.apis.io/signal-ai/skills/signal-ai-events.md
 slug: signal-ai
 tags:
 - Company

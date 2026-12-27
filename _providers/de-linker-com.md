@@ -6,6 +6,7 @@ access_model:
   pricing: unknown
   public: false
   source:
+  - authentication
   - security
   trial: false
   try_now: false
@@ -17,7 +18,7 @@ agent_readiness:
     agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: open
     cli: na
     consent_identity: signal
     delegated_identity: false
@@ -38,16 +39,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.6
-  scored_at: '2026-12-20'
+  score: 51.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -57,36 +60,71 @@ agentic_access:
   summary_line: 5 operations
 api_count: 1
 apis:
-- description: Keyless JSON feed providing specifications and compatibility data for solar inverter and battery storage models.
-  name: Engineering Feed
+- description: Public read-only JSON feed of published hybrid inverters and commercial LFP battery cabinets, with datasheet figures cited to the manufacturer document and page, and manufacturer-released inverter-bat
+  name: EU BESS Engineering Feed API
   slug: engineering-feed
 - baseURL: https://eu-bess-grid-mcp.srchesterjohn.workers.dev
   baseurl_source: declared
-  description: Commercial 30 kW - 5 MWh OEM equipment specifications and PDF citations
-  name: EU C&I BESS Grid Compliance API - Commercial OEM Catalog
-  slug: de-linker-com-commercial-catalog-api
+  description: Grid-connection thresholds and standards for commercial battery storage projects in Germany, Austria, Switzerland and Denmark, including VDE-AR-N 4105 versus 4110, ZEREZ-ID, NELEV and EnWG 14a. Keyles
+  name: EU Grid Compliance API
+  slug: grid-compliance-api
 - baseURL: https://eu-bess-grid-mcp.srchesterjohn.workers.dev
   baseurl_source: declared
-  description: Two-way OEM inverter-battery compatibility and mandatory meter/STS requirements
-  name: EU C&I BESS Grid Compliance API - Inverter-Battery Compatibility
-  slug: de-linker-com-compatibility-api
+  description: Published commercial inverter and battery specifications for 30 kW to 5 MWh systems, searchable by brand, device class, power and capacity, with manufacturer datasheet links and page references. Keyle
+  name: EU C&I BESS Equipment Specifications API
+  slug: commercial-equipment-api
 - baseURL: https://eu-bess-grid-mcp.srchesterjohn.workers.dev
   baseurl_source: declared
-  description: EU CN 2026 tariff codes and ADR dangerous-goods transport classifications
-  name: EU C&I BESS Grid Compliance API - CN 2026 Customs & ADR
-  slug: de-linker-com-customs-adr-api
+  description: Commercial inverter and battery pairing checks against manufacturer compatibility documents, with the meter, CT and transfer-switch requirements that apply. Keyless and read-only.
+  name: Inverter-Battery Compatibility API
+  slug: compatibility-api
 - baseURL: https://eu-bess-grid-mcp.srchesterjohn.workers.dev
   baseurl_source: declared
-  description: European DACH & Denmark C&I BESS grid-connection rules and German VDE thresholds
-  name: EU C&I BESS Grid Compliance API - Grid Connection Standards
-  slug: de-linker-com-grid-compliance-api
-- baseURL: https://eu-bess-grid-mcp.srchesterjohn.workers.dev
-  baseurl_source: declared
-  description: Health and capability status endpoints
-  name: EU C&I BESS Grid Compliance API - Health
-  slug: de-linker-com-system-api
-artifact_total: 18
+  description: EU Combined Nomenclature (CN 2026) customs codes and ADR dangerous-goods transport classifications for commercial battery storage equipment. Keyless and read-only.
+  name: EU Customs & ADR Classification API
+  slug: customs-adr-api
+artifact_total: 23
 common:
+- group: operate
+  href: https://artifacts.apis.io/de-linker-com/changelog/de-linker-com-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/de-linker-com-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/de-linker-com/conventions/de-linker-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/de-linker-com-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/de-linker-com/authentication/de-linker-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/de-linker-com-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/de-linker-com/lifecycle/de-linker-com-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/de-linker-com-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/de-linker-com/overlays/de-linker-com-commercial-catalog-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/de-linker-com-commercial-catalog-api-overlay.yaml
+- group: build
+  href: https://artifacts.apis.io/de-linker-com/mcp/de-linker-com-tool-crosswalk.yml
+  title: ''
+  type: X-ToolCrosswalk
+  url: mcp/de-linker-com-tool-crosswalk.yml
+- group: build
+  href: https://artifacts.apis.io/de-linker-com/packages/de-linker-com-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/de-linker-com-packages.yml
+- group: build
+  href: https://artifacts.apis.io/de-linker-com/packages/de-linker-com-packages.yml
+  title: ''
+  type: Packages
+  url: packages/de-linker-com-packages.yml
 - group: agent
   href: https://artifacts.apis.io/de-linker-com/skills/_index.yml
   title: ''
@@ -142,10 +180,6 @@ common:
   title: ''
   type: ErrorCatalog
   url: errors/de-linker-com-problem-types.yml
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://de-linker.com/solar-panels-without-battery/
 - group: auth
   href: https://artifacts.apis.io/de-linker-com/security/de-linker-com-vulnerability-disclosure.yml
   title: ''
@@ -179,21 +213,17 @@ common:
 - group: other
   href: https://artifacts.apis.io/de-linker-com/hosts/de-linker-com-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/de-linker-com-hosts.yml
 - group: other
   href: https://artifacts.apis.io/de-linker-com/vendors/de-linker-com-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/de-linker-com-vendors.yml
 - group: commercial
   title: ''
   type: TermsOfService
   url: https://de-linker.com/terms-of-sale/
-- group: start
-  title: ''
-  type: SignUp
-  url: https://de-linker.com/my-account/register/
 - group: auth
   href: https://artifacts.apis.io/de-linker-com/security/de-linker-com-vulnerability-disclosure.yml
   title: ''
@@ -221,6 +251,14 @@ common:
   title: ''
   type: Documentation
   url: https://de-linker.com/llms.txt
+- group: agent
+  title: ''
+  type: LLMsTxt
+  url: https://de-linker.com/llms.txt
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://eu-bess-grid-mcp.srchesterjohn.workers.dev/docs
 - group: docs
   title: ''
   type: APIReference
@@ -237,12 +275,20 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://de-linker.com/privacy-policy/
+- group: other
+  title: ''
+  type: Subprocessors
+  url: https://de-linker.com/privacy-policy/
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://de-linker.com/privacy-policy/
 - group: agent
   title: Agent Skills Index
   type: AgentSkills
   url: https://de-linker.com/.well-known/agent-skills/index.json
 created: '2026-11-30'
-description: Linker Technology GmbH (Barleben, Germany; de-linker.com) supplies European commercial and industrial (C&I) battery energy storage, solar inverters and related equipment from brands such as GoodWe, Pylontech, SAJ and Chint. It publishes two keyless, read-only engineering APIs. The EU C&I BESS Grid Compliance API (OpenAPI 3.0.3, with a Streamable HTTP MCP server) covers 30 kW to 5 MWh systems -- VDE-AR-N 4105/4110 grid-connection thresholds and Germany, Austria, Switzerland and Denmark rules, EU CN 2026 customs codes and ADR transport classification, C&I OEM datasheet specs, and inverter-battery compatibility. The Engineering Feed is a JSON feed of inverter and battery model specifications and compatibility references.
+description: Linker Technology GmbH (Barleben, Germany; de-linker.com) is a European B2B supplier of commercial and industrial (C&I) battery energy storage systems from 30 kW to 5 MWh, hybrid inverters and energy management accessories from GoodWe, Pylontech, SAJ and Chint, selling to solar installers and EPC contractors. It publishes keyless, read-only engineering APIs. The EU C&I BESS Grid Compliance API (OpenAPI 3.1.0 REST, with a Streamable HTTP MCP server) covers VDE-AR-N 4105/4110 grid-connection thresholds and Germany, Austria, Switzerland and Denmark rules, EU CN 2026 customs codes and ADR transport classification, manufacturer datasheet specifications, and inverter-battery compatibility. The Engineering Feed is a JSON feed of published inverter and battery models, cited datasheet figures and manufacturer-released pairings.
 image: https://de-linker.com/wp-content/plugins/linker-commerce/assets/social/cards/hubs/default-en.jpg
 json_schemas:
 - name: CommercialProductsResponse
@@ -272,68 +318,76 @@ mcp_servers:
   slug: server-card-json
 - description: Remote MCP server at eu-bess-grid-mcp.srchesterjohn.workers.dev; 4 tools listed.
   name: EU C&I BESS Grid Compliance & Datasheet Reference MCP server
-  slug: eu-c-i-bess-grid-compliance-datasheet-reference-mcp-server
-modified: '2026-12-06'
+  slug: io-github-linker-technology-gmbh-eu-bess-grid-mcp
+modified: '2026-12-24'
 name: Linker Technology
 nav: Providers
 network: true
-overview: 'Linker Technology publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including EU C&I BESS Grid Compliance API - Commercial OEM Catalog, EU C&I BESS Grid Compliance API - Inverter-Battery Compatibility, EU C&I BESS Grid Compliance API - CN 2026 Customs & ADR, and 3 more. Tagged areas include Energy, Solar, Storage, Inverters, and Batteries.
+overview: 'Linker Technology publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including EU Grid Compliance API, EU C&I BESS Equipment Specifications API, Inverter-Battery Compatibility API, and 2 more. Tagged areas include Energy, Solar, Storage, Inverters, and Batteries.
 
 
   The Linker Technology catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Linker Technology''s developer surface includes getting-started guide, signup flow, documentation, API reference, engineering blog, support, and 28 more developer resources.'
+  Linker Technology''s developer surface includes changelog, authentication, getting-started guide, documentation, API reference, engineering blog, support, and 37 more developer resources.'
+plans:
+- name: Linker Technology Plans Pricing
+  plan_count: 0
+  slug: de-linker-com-plans-pricing
 random_paper: 15
+rate_limits:
+- limit_count: 0
+  name: Linker Technology Rate Limits
+  slug: de-linker-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 100
+  effective_rule_count: 102
   extends:
   - spectral:oas
   name: Linker Technology API Rules
-  rule_count: 59
+  rule_count: 61
   severity_counts:
-    error: 57
+    error: 59
     hint: 0
     info: 1
     warn: 1
   slug: de-linker-com-rules
 score:
   band: developing
-  composite: 47.4
+  composite: 53.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.1
+      contribution: 2.73
       facet: regulatory
       mean: 13.2
-      score: 20.5
+      score: 31.4
       weight: 0.15
-    base: 46.31
+    base: 50.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.4
+    uncapped: 53.23
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 59.2
+    artifact_dirs: 30
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.9
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 5.8
   facets:
-    access_clarity: 27.7
+    access_clarity: 17.0
     contract_governance: 35.6
-    contract_quality: 68.9
-    developer_ergonomics: 41.2
+    contract_quality: 75.6
+    developer_ergonomics: 55.2
     discoverability: 91.7
-    operational_transparency: 14.3
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.8
+  previous_composite: 47.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -343,21 +397,25 @@ score:
       marker_coverage: 100.0
       total: 5
     mcp: first-party
-    skills: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 31.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
 security:
+- kind: authentication
+  name: Linker Technology Authentication
+  slug: de-linker-com-authentication
+  summary_line: none · 1 scheme
 - kind: domain-security
   name: Linker Technology Domain Security
   slug: de-linker-com-domain-security
@@ -366,6 +424,17 @@ security:
   name: Linker Technology Vulnerability Disclosure
   slug: de-linker-com-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 3
+skills:
+- name: check-grid-connection-rules
+  slug: de-linker-com-check-grid-connection-rules
+  url: https://artifacts.apis.io/de-linker-com/skills/de-linker-com-check-grid-connection-rules.md
+- name: classify-storage-shipment
+  slug: de-linker-com-classify-storage-shipment
+  url: https://artifacts.apis.io/de-linker-com/skills/de-linker-com-classify-storage-shipment.md
+- name: select-compatible-storage-equipment
+  slug: de-linker-com-select-compatible-storage-equipment
+  url: https://artifacts.apis.io/de-linker-com/skills/de-linker-com-select-compatible-storage-equipment.md
 slug: de-linker-com
 tags:
 - Energy

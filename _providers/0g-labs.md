@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Ethereum-compatible JSON-RPC endpoint for the 0G Chain mainnet ("Aristotle", chain ID 16661), an AI-focused Layer 1 with sub-second finality. Standard EVM methods (eth_chainId, eth_call, eth_sendRawTr
@@ -65,31 +67,103 @@ apis:
   baseurl_source: declared
   description: The Account API from 0G Labs — 5 operation(s) for account.
   name: 0G Labs Account API
+  phrasing_intents:
+  - id: getAccount
+    intent: Get my account metadata
+    question: When was my account created and onboarded?
+  - id: getAccountFunds
+    intent: Get my net spendable funds
+    question: How much can I spend right now, including on-chain balance?
+  - id: getAccountUsageDaily
+    intent: Get daily usage by day
+    question: How much did I use each day this month?
+  - id: getAccountUsageHistory
+    intent: Get my usage history
+    question: What has my account used over time?
+  - id: getAccountUsageStats
+    intent: Get aggregated usage stats
+    question: What are my total usage totals for a date range?
+  phrasing_ops: 5
   slug: 0g-labs-account-api
 - baseURL: https://router-api.0g.ai/v1
   baseurl_source: declared
   description: The API Key API from 0G Labs — 2 operation(s) for api key.
   name: 0G Labs API Key API
+  phrasing_intents:
+  - id: getApiKeys
+    intent: List my API keys
+    question: Which API keys have I created for my LLM service access?
+  - id: postApiKeys
+    intent: Create an API key for LLM service access
+    question: How do I create an API key that can only call certain models?
+  - id: deleteApiKeysByKeyId
+    intent: Revoke an API key
+    question: How do I revoke an API key I no longer trust?
+  - id: patchApiKeysByKeyId
+    intent: Update an API key
+    question: Can I change the credit limit or reset period of an existing API key?
+  phrasing_ops: 4
   slug: 0g-labs-api-key-api
 - baseURL: https://router-api.0g.ai/v1
   baseurl_source: declared
   description: The Inference API from 0G Labs — 11 operation(s) for inference.
   name: 0G Labs Inference API
+  phrasing_intents:
+  - id: postAsyncImagesEdits
+    intent: Submit an async image edit job
+    question: How do I send a prompt to edit an existing image asynchronously?
+  - id: postAsyncImagesGenerations
+    intent: Submit an async image generation job
+    question: How do I generate an image from a text prompt?
+  - id: postAudioTranscriptions
+    intent: Transcribe audio to text
+    question: How do I transcribe a voice recording into text?
+  - id: postChatCompletions
+    intent: Send a chat completion request
+    question: How do I send a chat request to an AI model through 0G Router?
+  - id: postImagesEdits
+    intent: Edit an image with AI
+    question: How do I inpaint or vary an existing image with AI?
+  - id: postImagesGenerations
+    intent: Generate images with AI
+    question: How do I generate images from a text prompt?
+  - id: postMessages
+    intent: Send an Anthropic chat request
+    question: How do I send a chat request in the Anthropic Messages API format?
+  - id: postRoutingPreview
+    intent: Preview which provider would be selected
+    question: Which provider would 0G Router pick for my request without routing it?
+  phrasing_ops: 11
   slug: 0g-labs-inference-api
 - baseURL: https://router-api.0g.ai/v1
   baseurl_source: declared
   description: The Models API from 0G Labs — 1 operation(s) for models.
   name: 0G Labs Models API
+  phrasing_intents:
+  - id: getModels
+    intent: List available AI models
+    question: Which AI models can I call through the 0G Router?
+  phrasing_ops: 1
   slug: 0g-labs-models-api
 - baseURL: https://router-api.0g.ai/v1
   baseurl_source: declared
   description: The Provider API from 0G Labs — 1 operation(s) for provider.
   name: 0G Labs Provider API
+  phrasing_intents:
+  - id: getProviders
+    intent: List TEE-acknowledged compute providers
+    question: Which trusted compute providers are available for my model?
+  phrasing_ops: 1
   slug: 0g-labs-provider-api
 - baseURL: https://router-api.0g.ai/v1
   baseurl_source: declared
   description: The Service Types API from 0G Labs — 1 operation(s) for service types.
   name: 0G Labs Service Types API
+  phrasing_intents:
+  - id: getServiceTypes
+    intent: List service types available to route to
+    question: Which service types can I route requests to?
+  phrasing_ops: 1
   slug: 0g-labs-service-types-api
 artifact_total: 19
 collections:
@@ -403,7 +477,7 @@ score:
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 18.2
@@ -411,7 +485,7 @@ score:
     developer_ergonomics: 81.4
     discoverability: 64.3
     operational_transparency: 40.5
-  previous_composite: 51.9
+  previous_composite: 52.1
   provenance:
     conformance: derived
     contracts:
@@ -427,8 +501,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

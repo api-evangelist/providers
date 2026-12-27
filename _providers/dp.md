@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 99
   human_in_the_loop: 0
@@ -420,7 +422,7 @@ score:
     catalog_gap: 46.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.3
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
@@ -428,7 +430,7 @@ score:
     developer_ergonomics: 60.5
     discoverability: 73.2
     operational_transparency: 4.8
-  previous_composite: 46.2
+  previous_composite: 44.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -445,8 +447,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -465,38 +467,55 @@ skill_count: 17
 skills:
 - name: bohrium-database
   slug: dp-bohrium-database
+  url: https://artifacts.apis.io/dp/skills/dp-bohrium-database.md
 - name: bohrium-dataset
   slug: dp-bohrium-dataset
+  url: https://artifacts.apis.io/dp/skills/dp-bohrium-dataset.md
 - name: bohrium-file
   slug: dp-bohrium-file
+  url: https://artifacts.apis.io/dp/skills/dp-bohrium-file.md
 - name: bohrium-image
   slug: dp-bohrium-image
+  url: https://artifacts.apis.io/dp/skills/dp-bohrium-image.md
 - name: bohrium-job
   slug: dp-bohrium-job
+  url: https://artifacts.apis.io/dp/skills/dp-bohrium-job.md
 - name: bohrium-knowledge-base
   slug: dp-bohrium-knowledge-base
+  url: https://artifacts.apis.io/dp/skills/dp-bohrium-knowledge-base.md
 - name: bohrium-lkm
   slug: dp-bohrium-lkm
+  url: https://artifacts.apis.io/dp/skills/dp-bohrium-lkm.md
 - name: bohrium-mentor
   slug: dp-bohrium-mentor
+  url: https://artifacts.apis.io/dp/skills/dp-bohrium-mentor.md
 - name: bohrium-node
   slug: dp-bohrium-node
+  url: https://artifacts.apis.io/dp/skills/dp-bohrium-node.md
 - name: bohrium-paper-search
   slug: dp-bohrium-paper-search
+  url: https://artifacts.apis.io/dp/skills/dp-bohrium-paper-search.md
 - name: bohrium-pdf-parser
   slug: dp-bohrium-pdf-parser
+  url: https://artifacts.apis.io/dp/skills/dp-bohrium-pdf-parser.md
 - name: bohrium-project
   slug: dp-bohrium-project
+  url: https://artifacts.apis.io/dp/skills/dp-bohrium-project.md
 - name: bohrium-sandbox
   slug: dp-bohrium-sandbox
+  url: https://artifacts.apis.io/dp/skills/dp-bohrium-sandbox.md
 - name: bohrium-scholar-search
   slug: dp-bohrium-scholar-search
+  url: https://artifacts.apis.io/dp/skills/dp-bohrium-scholar-search.md
 - name: bohrium-sciencepedia
   slug: dp-bohrium-sciencepedia
+  url: https://artifacts.apis.io/dp/skills/dp-bohrium-sciencepedia.md
 - name: bohrium-tools
   slug: dp-bohrium-tools
+  url: https://artifacts.apis.io/dp/skills/dp-bohrium-tools.md
 - name: bohrium-web-search
   slug: dp-bohrium-web-search
+  url: https://artifacts.apis.io/dp/skills/dp-bohrium-web-search.md
 slug: dp
 tags:
 - Company

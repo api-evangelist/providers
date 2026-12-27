@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Agent2Agent (A2A) protocol surface: a public agent card at https://api.clix.so/.well-known/agent-card.json (0.3.0 shape by default, 1.0 shape under the A2A-Version: 1.0 header; graded conformant) and '
@@ -390,7 +392,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 55.3
     contract_governance: 31.8
@@ -405,7 +407,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 52.0
+  previous_composite: 52.1
   provenance:
     conformance: first-party
     contracts:
@@ -421,8 +423,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -441,18 +443,25 @@ skill_count: 7
 skills:
 - name: clix-api-triggered-campaigns
   slug: clix-so-api-triggered-campaigns
+  url: https://artifacts.apis.io/clix-so/skills/clix-so-api-triggered-campaigns.md
 - name: Clix
   slug: clix-so-docs-skill
+  url: https://artifacts.apis.io/clix-so/skills/clix-so-docs-skill.md
 - name: clix-event-tracking
   slug: clix-so-event-tracking
+  url: https://artifacts.apis.io/clix-so/skills/clix-so-event-tracking.md
 - name: clix-integration
   slug: clix-so-integration
+  url: https://artifacts.apis.io/clix-so/skills/clix-so-integration.md
 - name: clix-personalization
   slug: clix-so-personalization
+  url: https://artifacts.apis.io/clix-so/skills/clix-so-personalization.md
 - name: clix-so-send-push-notification
   slug: clix-so-send-push-notification
+  url: https://artifacts.apis.io/clix-so/skills/clix-so-send-push-notification.md
 - name: clix-user-management
   slug: clix-so-user-management
+  url: https://artifacts.apis.io/clix-so/skills/clix-so-user-management.md
 slug: clix-so
 tags:
 - Push Notifications

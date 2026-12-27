@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -63,6 +65,23 @@ apis:
   baseurl_source: declared
   description: The Cloud Natural Language Documents API from Google Cloud Natural Language — 5 operation(s) for cloud natural language documents.
   name: Google Cloud Natural Language Cloud Natural Language Documents API
+  phrasing_intents:
+  - id: language.documents.moderateText
+    intent: Moderate text for harmful content
+    question: How do I check a document for harmful or sensitive content?
+  - id: language.documents.analyzeEntities
+    intent: Find named entities in text
+    question: Which people, organizations and locations are mentioned in a document?
+  - id: language.documents.annotateText
+    intent: Annotate text with all features
+    question: Can I get entities, sentiment and syntax in one call?
+  - id: language.documents.classifyText
+    intent: Classify text into categories
+    question: How do I categorize a document into topics?
+  - id: language.documents.analyzeSentiment
+    intent: Analyze sentiment in text
+    question: What is the sentiment of this text?
+  phrasing_ops: 5
   slug: google-cloud-natural-language-documents-api
 artifact_total: 32
 collections:
@@ -449,13 +468,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 73.33
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 85.8
     catalog_earned_first_party: 20.0
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
@@ -463,7 +482,7 @@ score:
     developer_ergonomics: 73.4
     discoverability: 73.2
     operational_transparency: 69.0
-  previous_composite: 73.2
+  previous_composite: 73.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -480,8 +499,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 38.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -504,6 +523,7 @@ skill_count: 1
 skills:
 - name: analyze-text
   slug: google-cloud-natural-language-analyze-text
+  url: https://artifacts.apis.io/google-cloud-natural-language/skills/google-cloud-natural-language-analyze-text.md
 slug: google-cloud-natural-language
 tags:
 - Entity Recognition

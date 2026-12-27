@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: documented
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 46.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -61,7 +63,7 @@ agentic_access:
   operation_count: 3
   slug: awardsecrets-com-agentic-access
   summary_line: 3 operations · 2 acting
-api_count: 2
+api_count: 1
 apis:
 - baseURL: https://awardsecrets.com
   baseurl_source: declared
@@ -71,7 +73,7 @@ apis:
 - description: Remote MCP server (streamable HTTP) exposing the how_to_book_with_points tool, which answers how to book a flight with points from published award charts; usable without a key under per-address limits
   name: AwardSecrets MCP Server
   slug: awardsecrets-com-mcp
-artifact_total: 17
+artifact_total: 18
 common:
 - group: other
   href: https://artifacts.apis.io/awardsecrets-com/capabilities/awardsecrets-com-capability-edges.yml
@@ -268,7 +270,7 @@ modified: '2026-12-02'
 name: AwardSecrets
 nav: Providers
 network: true
-overview: 'AwardSecrets publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Points API, and 1 more. Tagged areas include Travel, Awards, Flights, Points, and Company.
+overview: 'AwardSecrets publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Points API, and 1 more. Tagged areas include Travel, Awards, Flights, Points, and Company.
 
 
   The AwardSecrets catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -320,7 +322,7 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 66.0
     contract_governance: 22.0
@@ -334,7 +336,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.2
+  previous_composite: 51.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -342,7 +344,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 4
+      total: 1
     mcp: first-party
     skills: derived
   regulatory:
@@ -351,8 +353,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -367,12 +369,18 @@ security:
   name: AwardSecrets Domain Security
   slug: awardsecrets-com-domain-security
   summary_line: TLSv1.3 · DMARC
+- kind: vulnerability-disclosure
+  name: AwardSecrets Vulnerability Disclosure
+  slug: awardsecrets-com-vulnerability-disclosure
+  summary_line: security.txt · contact published
 skill_count: 2
 skills:
 - name: how-to-book-with-points
   slug: awardsecrets-com-how-to-book-with-points
+  url: https://artifacts.apis.io/awardsecrets-com/skills/awardsecrets-com-how-to-book-with-points.md
 - name: search-award-availability
   slug: awardsecrets-com-search_award_availability
+  url: https://artifacts.apis.io/awardsecrets-com/skills/awardsecrets-com-search_award_availability.md
 slug: awardsecrets-com
 tags:
 - Travel

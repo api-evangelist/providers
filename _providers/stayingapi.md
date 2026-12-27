@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 75.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -461,7 +463,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
@@ -469,7 +471,7 @@ score:
     developer_ergonomics: 74.4
     discoverability: 85.0
     operational_transparency: 78.6
-  previous_composite: 70.1
+  previous_composite: 70.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -486,8 +488,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -507,32 +509,46 @@ skill_count: 14
 skills:
 - name: stayingapi-availability-alert
   slug: stayingapi-availability-alert
+  url: https://artifacts.apis.io/stayingapi/skills/stayingapi-availability-alert.md
 - name: stayingapi-cheapest-link-resolver
   slug: stayingapi-cheapest-link-resolver
+  url: https://artifacts.apis.io/stayingapi/skills/stayingapi-cheapest-link-resolver.md
 - name: stayingapi-comp-set-benchmark
   slug: stayingapi-comp-set-benchmark
+  url: https://artifacts.apis.io/stayingapi/skills/stayingapi-comp-set-benchmark.md
 - name: stayingapi-cross-ota-price-comparison
   slug: stayingapi-cross-ota-price-comparison
+  url: https://artifacts.apis.io/stayingapi/skills/stayingapi-cross-ota-price-comparison.md
 - name: stayingapi-event-radar
   slug: stayingapi-event-radar
+  url: https://artifacts.apis.io/stayingapi/skills/stayingapi-event-radar.md
 - name: stayingapi-mcp-agent-scouting
   slug: stayingapi-mcp-agent-scouting
+  url: https://artifacts.apis.io/stayingapi/skills/stayingapi-mcp-agent-scouting.md
 - name: stayingapi-mcp
   slug: stayingapi-mcp
+  url: https://artifacts.apis.io/stayingapi/skills/stayingapi-mcp.md
 - name: stayingapi-new-inventory-lead-gen
   slug: stayingapi-new-inventory-lead-gen
+  url: https://artifacts.apis.io/stayingapi/skills/stayingapi-new-inventory-lead-gen.md
 - name: stayingapi-portfolio-feed
   slug: stayingapi-portfolio-feed
+  url: https://artifacts.apis.io/stayingapi/skills/stayingapi-portfolio-feed.md
 - name: stayingapi-price-drop-watcher
   slug: stayingapi-price-drop-watcher
+  url: https://artifacts.apis.io/stayingapi/skills/stayingapi-price-drop-watcher.md
 - name: stayingapi-rate-parity-monitor
   slug: stayingapi-rate-parity-monitor
+  url: https://artifacts.apis.io/stayingapi/skills/stayingapi-rate-parity-monitor.md
 - name: stayingapi-review-intelligence-digest
   slug: stayingapi-review-intelligence-digest
+  url: https://artifacts.apis.io/stayingapi/skills/stayingapi-review-intelligence-digest.md
 - name: stayingapi-search
   slug: stayingapi-search
+  url: https://artifacts.apis.io/stayingapi/skills/stayingapi-search.md
 - name: stayingapi-str-market-scan
   slug: stayingapi-str-market-scan
+  url: https://artifacts.apis.io/stayingapi/skills/stayingapi-str-market-scan.md
 slug: stayingapi
 tags:
 - Travel

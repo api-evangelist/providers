@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.4
-  scored_at: '2026-12-20'
+  score: 61.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 102
   human_in_the_loop: 10
@@ -404,8 +406,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -428,12 +430,16 @@ skill_count: 4
 skills:
 - name: indraft-io-billing-management
   slug: indraft-io-billing-management
+  url: https://artifacts.apis.io/indraft-io/skills/indraft-io-billing-management.md
 - name: indraft-io-opportunity-create-and-advance
   slug: indraft-io-opportunity-create-and-advance
+  url: https://artifacts.apis.io/indraft-io/skills/indraft-io-opportunity-create-and-advance.md
 - name: indraft-io-upsert-company
   slug: indraft-io-upsert-company
+  url: https://artifacts.apis.io/indraft-io/skills/indraft-io-upsert-company.md
 - name: indraft-io-upsert-contact
   slug: indraft-io-upsert-contact
+  url: https://artifacts.apis.io/indraft-io/skills/indraft-io-upsert-contact.md
 slug: indraft-io
 tags:
 - Company

@@ -10,6 +10,7 @@ access_model:
   public: false
   source:
   - authentication
+  - scopes
   - rate-limits
   - security
   trial: false
@@ -18,7 +19,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
@@ -42,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.3
-  scored_at: '2026-12-20'
+  score: 37.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 142
   human_in_the_loop: 0
@@ -63,95 +66,103 @@ api_count: 10
 apis:
 - baseURL: https://searchads360.googleapis.com
   baseurl_source: declared
-  description: The AudienceInsights API from Google Search Ads 360 Reporting — 1 operation(s) for audienceinsights.
+  description: The AudienceInsights API from Google Search Ads 360 Reporting, part of the Search Ads 360 reporting and conversion surface.
   name: Google Search Ads 360 Reporting Audience Insights API
   slug: google-search-ads-360-audienceinsights-api
 - baseURL: https://doubleclicksearch.googleapis.com
   baseurl_source: declared
-  description: The Conversion API from Google Search Ads 360 Reporting — 4 operation(s) for conversion.
+  description: The Conversion API from Google Search Ads 360 Reporting, part of the Search Ads 360 reporting and conversion surface.
   name: Google Search Ads 360 Reporting Conversion API
   slug: google-search-ads-360-conversion-api
 - baseURL: https://searchads360.googleapis.com
   baseurl_source: declared
-  description: The Customers API from Google Search Ads 360 Reporting — 146 operation(s) for customers.
-  name: Google Search Ads 360 Reporting Customers API
-  slug: google-search-ads-360-customers-api
-- baseURL: https://searchads360.googleapis.com
-  baseurl_source: declared
-  description: The GeoTargetConstants API from Google Search Ads 360 Reporting — 1 operation(s) for geotargetconstants.
+  description: The GeoTargetConstants API from Google Search Ads 360 Reporting, part of the Search Ads 360 reporting and conversion surface.
   name: Google Search Ads 360 Reporting Geo Target Constants API
   slug: google-search-ads-360-geotargetconstants-api
 - baseURL: https://searchads360.googleapis.com
   baseurl_source: declared
-  description: The Incentives API from Google Search Ads 360 Reporting — 1 operation(s) for incentives.
+  description: The Incentives API from Google Search Ads 360 Reporting, part of the Search Ads 360 reporting and conversion surface.
   name: Google Search Ads 360 Reporting Incentives API
   slug: google-search-ads-360-incentives-api
 - baseURL: https://searchads360.googleapis.com
   baseurl_source: declared
-  description: The KeywordThemeConstants API from Google Search Ads 360 Reporting — 1 operation(s) for keywordthemeconstants.
+  description: The KeywordThemeConstants API from Google Search Ads 360 Reporting, part of the Search Ads 360 reporting and conversion surface.
   name: Google Search Ads 360 Reporting Keyword Theme Constants API
   slug: google-search-ads-360-keywordthemeconstants-api
 - baseURL: https://doubleclicksearch.googleapis.com
   baseurl_source: declared
-  description: The Reports API from Google Search Ads 360 Reporting — 5 operation(s) for reports.
+  description: The Reports API from Google Search Ads 360 Reporting, part of the Search Ads 360 reporting and conversion surface.
   name: Google Search Ads 360 Reporting Reports API
   slug: google-search-ads-360-reports-api
 - baseURL: https://doubleclicksearch.googleapis.com
   baseurl_source: declared
-  description: The SavedColumns API from Google Search Ads 360 Reporting — 1 operation(s) for savedcolumns.
+  description: The SavedColumns API from Google Search Ads 360 Reporting, part of the Search Ads 360 reporting and conversion surface.
   name: Google Search Ads 360 Reporting Saved Columns API
   slug: google-search-ads-360-savedcolumns-api
 - baseURL: https://searchads360.googleapis.com
   baseurl_source: declared
-  description: The SearchAds360Fields API from Google Search Ads 360 Reporting — 2 operation(s) for searchads360fields.
+  description: The SearchAds360Fields API from Google Search Ads 360 Reporting, part of the Search Ads 360 reporting and conversion surface.
   name: Google Search Ads 360 Reporting Search Ads360 Fields API
   slug: google-search-ads-360-searchads360fields-api
 - baseURL: https://searchads360.googleapis.com
   baseurl_source: declared
-  description: The V23:generateConversionRates API from Google Search Ads 360 Reporting — 1 operation(s) for v23:generateconversionrates.
+  description: The V23:generateConversionRates API from Google Search Ads 360 Reporting, part of the Search Ads 360 reporting and conversion surface.
   name: Google Search Ads 360 Reporting V23:generate Conversion Rates API
   slug: google-search-ads-360-v23-generateconversionrates-api
 - baseURL: https://searchads360.googleapis.com
   baseurl_source: declared
-  description: The V23:listBenchmarksAvailableDates API from Google Search Ads 360 Reporting — 1 operation(s) for v23:listbenchmarksavailabledates.
+  description: The V23:listBenchmarksAvailableDates API from Google Search Ads 360 Reporting, part of the Search Ads 360 reporting and conversion surface.
   name: Google Search Ads 360 Reporting V23:list Benchmarks Available Dates API
   slug: google-search-ads-360-v23-listbenchmarksavailabledates-api
 - baseURL: https://searchads360.googleapis.com
   baseurl_source: declared
-  description: The V23:listBenchmarksLocations API from Google Search Ads 360 Reporting — 1 operation(s) for v23:listbenchmarkslocations.
+  description: The V23:listBenchmarksLocations API from Google Search Ads 360 Reporting, part of the Search Ads 360 reporting and conversion surface.
   name: Google Search Ads 360 Reporting V23:list Benchmarks Locations API
   slug: google-search-ads-360-v23-listbenchmarkslocations-api
 - baseURL: https://searchads360.googleapis.com
   baseurl_source: declared
-  description: The V23:listBenchmarksProducts API from Google Search Ads 360 Reporting — 1 operation(s) for v23:listbenchmarksproducts.
+  description: The V23:listBenchmarksProducts API from Google Search Ads 360 Reporting, part of the Search Ads 360 reporting and conversion surface.
   name: Google Search Ads 360 Reporting V23:list Benchmarks Products API
   slug: google-search-ads-360-v23-listbenchmarksproducts-api
 - baseURL: https://searchads360.googleapis.com
   baseurl_source: declared
-  description: The V23:listBenchmarksSources API from Google Search Ads 360 Reporting — 1 operation(s) for v23:listbenchmarkssources.
+  description: The V23:listBenchmarksSources API from Google Search Ads 360 Reporting, part of the Search Ads 360 reporting and conversion surface.
   name: Google Search Ads 360 Reporting V23:list Benchmarks Sources API
   slug: google-search-ads-360-v23-listbenchmarkssources-api
 - baseURL: https://searchads360.googleapis.com
   baseurl_source: declared
-  description: The V23:listPlannableLocations API from Google Search Ads 360 Reporting — 1 operation(s) for v23:listplannablelocations.
+  description: The V23:listPlannableLocations API from Google Search Ads 360 Reporting, part of the Search Ads 360 reporting and conversion surface.
   name: Google Search Ads 360 Reporting V23:list Plannable Locations API
   slug: google-search-ads-360-v23-listplannablelocations-api
 - baseURL: https://searchads360.googleapis.com
   baseurl_source: declared
-  description: The V23:listPlannableProducts API from Google Search Ads 360 Reporting — 1 operation(s) for v23:listplannableproducts.
+  description: The V23:listPlannableProducts API from Google Search Ads 360 Reporting, part of the Search Ads 360 reporting and conversion surface.
   name: Google Search Ads 360 Reporting V23:list Plannable Products API
   slug: google-search-ads-360-v23-listplannableproducts-api
 - baseURL: https://searchads360.googleapis.com
   baseurl_source: declared
-  description: The V23:listPlannableUserInterests API from Google Search Ads 360 Reporting — 1 operation(s) for v23:listplannableuserinterests.
+  description: The V23:listPlannableUserInterests API from Google Search Ads 360 Reporting, part of the Search Ads 360 reporting and conversion surface.
   name: Google Search Ads 360 Reporting V23:list Plannable User Interests API
   slug: google-search-ads-360-v23-listplannableuserinterests-api
 - baseURL: https://searchads360.googleapis.com
   baseurl_source: declared
-  description: The V23:listPlannableUserLists API from Google Search Ads 360 Reporting — 1 operation(s) for v23:listplannableuserlists.
+  description: The V23:listPlannableUserLists API from Google Search Ads 360 Reporting, part of the Search Ads 360 reporting and conversion surface.
   name: Google Search Ads 360 Reporting V23:list Plannable User Lists API
   slug: google-search-ads-360-v23-listplannableuserlists-api
-artifact_total: 34
+- description: The gRPC surface of the Search Ads 360 Reporting API (package google.ads.searchads360.v0.services, default host searchads360.googleapis.com) - SearchAds360Service Search/SearchStream, SearchAds360Fiel
+  name: Google Search Ads 360 Reporting gRPC API (v0)
+  slug: google-search-ads-360-reporting-grpc
+- baseURL: https://searchads360.googleapis.com
+  baseurl_source: declared
+  description: The Google Search Ads 360 Reporting API API from Google Search Ads 360 Reporting, for google search ads 360 reporting api.
+  name: Google Search Ads 360 Reporting Google Search Ads 360 Reporting API
+  slug: google-search-ads-360-google-search-ads-360-reporting-api-api
+- baseURL: https://searchads360.googleapis.com
+  baseurl_source: declared
+  description: The Customers API from Google Search Ads 360 Reporting, for customers.
+  name: Google Search Ads 360 Reporting Customers API
+  slug: google-search-ads-360-customers-api
+artifact_total: 41
 collections:
 - collection_type: postman
   name: Google Search Ads 360 Reporting Customers API
@@ -169,6 +180,29 @@ collections:
   name: Google Search Ads 360 Reporting API
   slug: open-openapi
 common:
+- group: agent
+  href: https://artifacts.apis.io/google-search-ads-360/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/google-search-ads-360/errors/google-search-ads-360-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-search-ads-360-error-codes.yml
+- group: other
+  href: https://artifacts.apis.io/google-search-ads-360/overlays/google-search-ads-360-audienceinsights-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/google-search-ads-360-audienceinsights-api-overlay.yaml
+- group: auth
+  title: ''
+  type: Security
+  url: https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
 - group: design
   href: https://artifacts.apis.io/google-search-ads-360/rules/google-search-ads-360-rules.yml
   title: ''
@@ -241,12 +275,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/google-search-ads-360/hosts/google-search-ads-360-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/google-search-ads-360-hosts.yml
 - group: build
   href: https://artifacts.apis.io/google-search-ads-360/integrations/google-search-ads-360-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/google-search-ads-360-integration-edges.yml
 - group: build
   href: https://artifacts.apis.io/google-search-ads-360/packages/google-search-ads-360-packages.yml
@@ -258,18 +292,6 @@ common:
   title: ''
   type: Packages
   url: packages/google-search-ads-360-packages.yml
-- group: auth
-  title: ''
-  type: Security
-  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
-- group: start
-  title: ''
-  type: Sandbox
-  url: https://play.google.com/console/about/
-- group: start
-  title: ''
-  type: Login
-  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-452358027:1794458144340449
 - group: commercial
   href: https://artifacts.apis.io/google-search-ads-360/plans/google-search-ads-360-plans-pricing.yml
   title: ''
@@ -288,12 +310,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/google-search-ads-360/capabilities/google-search-ads-360-capability-edges.yml
   title: Google Search Ads 360 Reporting Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/google-search-ads-360-capability-edges.yml
 - group: company
   title: ''
   type: Website
-  url: https://www.google.com/
+  url: https://marketingplatform.google.com/about/search-ads-360/
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -338,7 +360,35 @@ common:
 - group: docs
   title: ''
   type: Documentation
-  url: https://developers.google.com/search-ads
+  url: https://developers.google.com/search-ads/reporting/overview
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.google.com/search-ads/reporting/api/reference/rpc
+- group: build
+  title: ''
+  type: SDKs
+  url: https://developers.google.com/search-ads/reporting/client-libraries/client-libraries
+- group: company
+  title: ''
+  type: Blog
+  url: https://developers.google.com/search-ads/announcements
+- group: company
+  title: ''
+  type: Blog
+  url: https://blog.google/products/marketingplatform/360/
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.google.com/marketingplatform
+- group: operate
+  title: ''
+  type: ContactSales
+  url: https://marketingplatform.google.com/about/contact-us/
+- group: start
+  title: ''
+  type: Login
+  url: https://searchads.google.com/ds/cm/cm
 - group: auth
   title: ''
   type: Authentication
@@ -347,6 +397,10 @@ common:
   title: ''
   type: Pricing
   url: https://marketingplatform.google.com/about/search-ads-360/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://developers.google.com/search-ads/terms
 - group: commercial
   title: ''
   type: TermsOfService
@@ -384,7 +438,7 @@ common:
   type: DataLicense
   url: data-license/google-search-ads-360-data-license.yml
 created: '2026-03-13'
-description: The Search Ads 360 Reporting API enables automated report downloading and programmatic access to search advertising campaign data across multiple search engines. It provides search and streaming methods for querying campaign, ad group, keyword, and conversion data using a SQL-like query language.
+description: Search Ads 360 is Google Marketing Platform's enterprise search campaign management product, used by agencies and advertisers to plan, buy, measure and optimize search advertising across Google Ads, Microsoft Advertising and other engines. The Search Ads 360 Reporting API (searchads360.googleapis.com) gives programmatic access to campaign, ad group, keyword, asset and conversion data through search and streaming methods driven by the Search Ads 360 Query Language, alongside the legacy DoubleClick Search API (doubleclicksearch.googleapis.com) for conversion uploads, saved columns and asynchronous reports.
 finops:
 - has_sources: true
   method: derived
@@ -400,17 +454,17 @@ jsonld:
   property_count: 268
   slug: google-search-ads-360-context
 layout: provider
-modified: '2026-09-16'
+modified: '2026-12-24'
 name: Google Search Ads 360 Reporting
 nav: Providers
 network: true
-overview: 'Google Search Ads 360 Reporting publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Audience Insights API, Conversion API, Customers API, and 15 more. Tagged areas include Campaign Management, Conversion, Keywords, Reporting, and Search Ads 360.
+overview: 'Google Search Ads 360 Reporting publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Audience Insights API, Conversion API, Geo Target Constants API, and 17 more. Tagged areas include Advertising, Campaign Management, Google Marketing Platform, Conversion, and Keywords.
 
 
   The Google Search Ads 360 Reporting catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Search Ads 360 Reporting''s developer surface includes changelog, sandbox, authentication, developer portal, getting-started guide, documentation, pricing, and 39 more developer resources.'
+  Google Search Ads 360 Reporting''s developer surface includes sandbox, changelog, authentication, developer portal, getting-started guide, documentation, API reference, and 49 more developer resources.'
 plans:
 - name: Google Search Ads 360 Reporting Plans Pricing
   plan_count: 0
@@ -433,16 +487,16 @@ rules:
     warn: 3
   slug: google-search-ads-360-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 107
+  effective_rule_count: 111
   extends:
   - spectral:oas
   name: Google Search Ads 360 Reporting API Rules
-  rule_count: 66
+  rule_count: 70
   severity_counts:
     error: 56
     hint: 0
     info: 2
-    warn: 8
+    warn: 12
   slug: google-search-ads-360-rules
 scopes:
 - name: Google Search Ads 360 Reporting Scopes
@@ -451,7 +505,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 63.3
+  composite: 65.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -466,42 +520,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.11
+    base: 62.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.33
+    uncapped: 65.58
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 46
     catalog_earned: 74.2
     catalog_earned_first_party: 12.0
     catalog_gap: 40.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 2.3
   facets:
     access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 76.2
-    developer_ergonomics: 57.0
-    discoverability: 78.6
+    contract_quality: 75.5
+    developer_ergonomics: 72.7
+    discoverability: 71.4
     operational_transparency: 78.6
-  previous_composite: 65.9
+  previous_composite: 63.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 18
+      marker_coverage: 89.5
+      total: 19
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -520,13 +575,32 @@ security:
   name: Google Search Ads 360 Reporting Vulnerability Disclosure
   slug: google-search-ads-360-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 5
+skills:
+- name: google-search-ads-360-reports-fetch
+  slug: google-search-ads-360-reports-fetch
+  url: https://artifacts.apis.io/google-search-ads-360/skills/google-search-ads-360-reports-fetch.md
+- name: request-legacy-async-report
+  slug: google-search-ads-360-request-legacy-async-report
+  url: https://artifacts.apis.io/google-search-ads-360/skills/google-search-ads-360-request-legacy-async-report.md
+- name: run-sa360-query-report
+  slug: google-search-ads-360-run-sa360-query-report
+  url: https://artifacts.apis.io/google-search-ads-360/skills/google-search-ads-360-run-sa360-query-report.md
+- name: google-search-ads-360-search-ads-360-fields
+  slug: google-search-ads-360-search-ads-360-fields
+  url: https://artifacts.apis.io/google-search-ads-360/skills/google-search-ads-360-search-ads-360-fields.md
+- name: upload-offline-conversions
+  slug: google-search-ads-360-upload-offline-conversions
+  url: https://artifacts.apis.io/google-search-ads-360/skills/google-search-ads-360-upload-offline-conversions.md
 slug: google-search-ads-360
 tags:
+- Advertising
 - Campaign Management
+- Google Marketing Platform
 - Conversion
 - Keywords
 - Reporting
 - Search Ads 360
 - Search Advertising
-website: https://www.google.com/
+website: https://marketingplatform.google.com/about/search-ads-360/
 ---

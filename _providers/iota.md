@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: most
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 94
   human_in_the_loop: 1
@@ -68,81 +70,380 @@ apis:
   baseurl_source: declared
   description: The auth API from IOTA — 2 operation(s) for auth.
   name: IOTA Auth API
+  phrasing_intents:
+  - id: authenticate
+    intent: Authenticate to the node
+    question: How do I log in to the Wasp node?
+  - id: authInfo
+    intent: Check the node's authentication mode
+    question: Is the node using password authentication?
+  phrasing_ops: 2
   slug: iota-auth-api
 - baseURL: https://api.mainnet.iota.cafe:443
   baseurl_source: declared
   description: The chains API from IOTA — 18 operation(s) for chains.
   name: IOTA Chains API
+  phrasing_intents:
+  - id: getChainInfo
+    intent: Get information about a chain
+    question: What is the current state of my deployed chain?
+  - id: removeAccessNode
+    intent: Remove an access node
+    question: How do I stop trusting a node as an access node?
+  - id: addAccessNode
+    intent: Add a trusted node as an access node
+    question: How do I trust a new node to act as an access node?
+  - id: activateChain
+    intent: Activate a chain
+    question: How do I activate a chain I deployed?
+  - id: callView
+    intent: Call a view function on a contract
+    question: How do I read a contract's state without sending a transaction?
+  - id: setChainRecord
+    intent: Set a chain's record
+    question: How do I record which access nodes a chain uses?
+  - id: getCommitteeInfo
+    intent: Get committee information
+    question: Who is the current committee of my chain?
+  - id: getContracts
+    intent: List contracts deployed on the chain
+    question: Which contracts are deployed on my chain?
+  phrasing_ops: 19
   slug: iota-chains-api
 - baseURL: https://api.mainnet.iota.cafe:443
   baseurl_source: declared
   description: 'Coin and balance queries: balances, coins list, metadata, supply'
   name: IOTA Coin Query API
+  phrasing_intents:
+  - id: iotax_getAllBalances
+    intent: Get an address's balances for every coin type
+    question: What are the total balances across every coin type an address owns?
+  - id: iotax_getAllCoins
+    intent: List every coin object an address owns
+    question: Which individual coin objects does a given address currently hold?
+  - id: iotax_getBalance
+    intent: Get an address's balance for one coin type
+    question: How much of a single coin type is an address holding?
+  - id: iotax_getCirculatingSupply
+    intent: Get the circulating supply summary
+    question: What is the current circulating supply summary for the IOTA network?
+  - id: iotax_getCoinMetadata
+    intent: Get metadata for a coin
+    question: What is the symbol and number of decimals for a given coin?
+  - id: iotax_getCoins
+    intent: Look up coin objects with the getCoins method
+    question: How do I call the getCoins method to fetch the Coin objects an address owns?
+  - id: iotax_getTotalSupply
+    intent: Get the total supply of a coin
+    question: What is the total supply of a coin?
+  phrasing_ops: 7
   slug: iota-coin-query-api
 - baseURL: https://api.mainnet.iota.cafe:443
   baseurl_source: declared
   description: The corecontracts API from IOTA — 18 operation(s) for corecontracts.
   name: IOTA Corecontracts API
+  phrasing_intents:
+  - id: accountsGetAccountBalance
+    intent: Get an account's assets
+    question: How much of each asset does an account hold?
+  - id: accountsGetAccountNonce
+    intent: Get an account's transaction nonce
+    question: What is the current transaction counter for an account?
+  - id: accountsGetTotalAssets
+    intent: List all assets stored on the chain
+    question: Which assets are currently stored on the chain?
+  - id: blocklogGetLatestBlockInfo
+    intent: Get the latest block's info
+    question: What is the height and hash of the most recent block?
+  - id: blocklogGetRequestReceiptsOfLatestBlock
+    intent: Get receipts of the latest block
+    question: Which requests were processed in the latest block?
+  - id: blocklogGetRequestIDsForLatestBlock
+    intent: List request IDs in the latest block
+    question: Which requests were included in the latest block?
+  - id: blocklogGetBlockInfo
+    intent: Get a block's info by index
+    question: What is the height and hash of a specific block?
+  - id: blocklogGetRequestReceiptsOfBlock
+    intent: Get receipts of a block
+    question: Which requests succeeded in a given block?
+  phrasing_ops: 18
   slug: iota-corecontracts-api
 - baseURL: https://api.mainnet.iota.cafe:443
   baseurl_source: declared
   description: Indexer-exclusive methods for advanced queries, events, dynamic fields, IOTA Names
   name: IOTA Extended API
+  phrasing_intents:
+  - id: iotax_getCheckpointAddressMetrics
+    intent: Get address metrics at a checkpoint
+    question: How do I get address metrics for a specific checkpoint?
+  - id: iotax_getDynamicFieldObject
+    intent: Get a dynamic field object
+    question: How do I read the details of one dynamic field on an object?
+  - id: iotax_getDynamicFieldObjectV2
+    intent: Get a dynamic field with content options
+    question: Can I fetch a dynamic field along with its content?
+  - id: iotax_getDynamicFields
+    intent: List an object's dynamic fields
+    question: Which dynamic field objects belong to a given object?
+  - id: iotax_getLatestAddressMetrics
+    intent: Get the latest metrics for an address
+    question: What are the latest metrics for a given address, like its balance and transaction count?
+  - id: iotax_getMoveCallMetrics
+    intent: Get Move call metrics for an address
+    question: How many Move calls has an address made?
+  - id: iotax_getNetworkMetrics
+    intent: Get IOTA network metrics
+    question: What are the current network traffic and throughput figures on IOTA?
+  - id: iotax_getOwnedObjects
+    intent: List an address's owned objects
+    question: What objects does a particular address own?
+  phrasing_ops: 16
   slug: iota-extended-api
 - baseURL: https://api.mainnet.iota.cafe:443
   baseurl_source: declared
   description: Governance, staking, validator, epoch, and system state queries
   name: IOTA Governance API
+  phrasing_intents:
+  - id: iotax_getAllEpochAddressMetrics
+    intent: Get address metrics for an epoch
+    question: How many addresses participated in staking during a past epoch?
+  - id: iotax_getCommitteeInfo
+    intent: Get committee information for an epoch
+    question: Who is on the validator committee for a given epoch?
+  - id: iotax_getCurrentEpoch
+    intent: Get the current epoch info
+    question: What epoch is the IOTA network on right now?
+  - id: iotax_getEpochMetrics
+    intent: List epoch metrics
+    question: Where can I get a slim list of epoch metrics rather than full epoch info?
+  - id: iotax_getEpochs
+    intent: List full epoch info
+    question: Can I see the full info for a list of epochs?
+  - id: iotax_getLatestIotaSystemState
+    intent: Get system state on older networks (protocol < 5)
+    question: How do I read the IOTA system state on a node older than release 0.11?
+  - id: iotax_getLatestIotaSystemStateV2
+    intent: Get system state on newer networks (protocol >= 5)
+    question: What returns the IOTA system state on nodes running release 0.11 or newer?
+  - id: iotax_getParticipationMetrics
+    intent: Get current staking participation metrics
+    question: How many unique addresses have delegated stake in the current epoch?
+  phrasing_ops: 14
   slug: iota-governance-api
 - baseURL: https://api.mainnet.iota.cafe:443
   baseurl_source: declared
   description: The Health API from IOTA — 1 operation(s) for health.
   name: IOTA Health API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check the node's health
+    question: Is my Wasp node up and running?
+  phrasing_ops: 1
   slug: iota-health-api
 - baseURL: https://api.mainnet.iota.cafe:443
   baseurl_source: declared
   description: The metrics API from IOTA — 3 operation(s) for metrics.
   name: IOTA Metrics API
+  phrasing_intents:
+  - id: getChainMessageMetrics
+    intent: Get message metrics for the chain
+    question: How many messages has the chain processed?
+  - id: getChainPipeMetrics
+    intent: Get pipe event metrics for the chain
+    question: How many pipe events has the chain received?
+  - id: getChainWorkflowMetrics
+    intent: Get workflow metrics for the chain
+    question: How many workflow events has the chain processed?
+  phrasing_ops: 3
   slug: iota-metrics-api
 - baseURL: https://api.mainnet.iota.cafe:443
   baseurl_source: declared
   description: 'Move smart contract introspection: modules, functions, structs'
   name: IOTA Move Utils API
+  phrasing_intents:
+  - id: iota_getMoveFunctionArgTypes
+    intent: Get argument types of a Move function
+    question: What types do the arguments of a Move function have?
+  - id: iota_getNormalizedMoveFunction
+    intent: Get a structured representation of a Move function
+    question: How is a Move function structured in normalized form?
+  - id: iota_getNormalizedMoveModule
+    intent: Get a structured representation of a Move module
+    question: How is a Move module structured in normalized form?
+  - id: iota_getNormalizedMoveModulesByPackage
+    intent: Get all Move modules in a package
+    question: Which Move modules are in a given package?
+  - id: iota_getNormalizedMoveStruct
+    intent: Get a structured representation of a Move struct
+    question: How is a Move struct structured in normalized form?
+  phrasing_ops: 5
   slug: iota-move-utils-api
 - baseURL: https://api.mainnet.iota.cafe:443
   baseurl_source: declared
   description: The node API from IOTA — 11 operation(s) for node.
   name: IOTA Node API
+  phrasing_intents:
+  - id: getConfiguration
+    intent: Get the Wasp node configuration
+    question: What configuration does my Wasp node use?
+  - id: generateDKS
+    intent: Run a distributed key generation
+    question: How do I generate a distributed key share with trusted peers?
+  - id: getDKSInfo
+    intent: Get information about a shared address DKS
+    question: What does the DKG configuration look like for a shared address?
+  - id: getInfo
+    intent: Get private information about this node
+    question: What private details does the node report about itself?
+  - id: ownerCertificate
+    intent: Get the node owner certificate
+    question: Who owns the node, and how can I verify it?
+  - id: getAllPeers
+    intent: List all configured peers
+    question: Which peers are configured on my node?
+  - id: getPeeringIdentity
+    intent: Get the current node's peering identity
+    question: What is my node's own peering identity?
+  - id: getTrustedPeers
+    intent: List trusted peers
+    question: Which peers have I trusted?
+  phrasing_ops: 12
   slug: iota-node-api
 - baseURL: https://api.mainnet.iota.cafe:443
   baseurl_source: declared
   description: 'Core read operations: objects, checkpoints, transactions, events, protocol config'
   name: IOTA Read API
+  phrasing_intents:
+  - id: iota_getChainIdentifier
+    intent: Get the genesis checkpoint digest
+    question: How do I get the genesis checkpoint digest of the IOTA chain?
+  - id: iota_getCheckpoint
+    intent: Get a checkpoint
+    question: How do I fetch a single checkpoint by sequence number?
+  - id: iota_getCheckpoints
+    intent: List checkpoints
+    question: What checkpoints has the IOTA chain executed so far?
+  - id: iota_getEvents
+    intent: Get transaction events
+    question: What transaction events have been emitted on the chain?
+  - id: iota_getLatestCheckpointSequenceNumber
+    intent: Get the latest executed checkpoint sequence number
+    question: What is the sequence number of the latest checkpoint executed?
+  - id: iota_getObject
+    intent: Get an object's information
+    question: How do I look up an object by its ID?
+  - id: iota_getProtocolConfig
+    intent: Get the protocol config
+    question: What protocol configuration is the node running?
+  - id: iota_multiGetObjects
+    intent: Get several objects at once
+    question: Can I fetch multiple objects in a single request?
+  phrasing_ops: 11
   slug: iota-read-api
 - baseURL: https://api.mainnet.iota.cafe:443
   baseurl_source: declared
   description: The requests API from IOTA — 1 operation(s) for requests.
   name: IOTA Requests API
+  phrasing_intents:
+  - id: offLedger
+    intent: Send an off-ledger request
+    question: How do I send a request that is not recorded on the ledger?
+  phrasing_ops: 1
   slug: iota-requests-api
 - baseURL: https://api.mainnet.iota.cafe:443
   baseurl_source: declared
   description: Build unsigned transactions for transfers, staking, Move calls (unsafe_ prefix)
   name: IOTA Transaction Builder API
+  phrasing_intents:
+  - id: unsafe_batchTransaction
+    intent: Create an unsigned batched transaction
+    question: Can I bundle several unsigned transactions into one batch?
+  - id: unsafe_mergeCoins
+    intent: Merge several coins into one
+    question: How do I combine multiple IOTA coins into a single coin?
+  - id: unsafe_moveCall
+    intent: Execute a Move function call
+    question: Can I call a Move function on the network without signing?
+  - id: unsafe_pay
+    intent: Send coins to a list of addresses
+    question: How do I send coins to several addresses in one unsigned transaction?
+  - id: unsafe_payAllIota
+    intent: Send all IOTA to one recipient
+    question: How do I send every IOTA coin I hold to one address?
+  - id: unsafe_payIota
+    intent: Send IOTA to a list of addresses
+    question: Can I send IOTA to several addresses in one unsigned transaction?
+  - id: unsafe_publish
+    intent: Publish a Move package
+    question: How do I publish a Move package to the network without signing?
+  - id: unsafe_requestAddStake
+    intent: Add stake to a validator's pool
+    question: How do I stake coins with a validator using several coins?
+  phrasing_ops: 15
   slug: iota-transaction-builder-api
 - baseURL: https://api.mainnet.iota.cafe:443
   baseurl_source: declared
   description: The users API from IOTA — 4 operation(s) for users.
   name: IOTA Users API
+  phrasing_intents:
+  - id: getUsers
+    intent: List all users
+    question: Which users are registered on the node?
+  - id: addUser
+    intent: Add a user
+    question: How do I create a new user with a password and permissions?
+  - id: deleteUser
+    intent: Delete a user
+    question: How do I remove a user account?
+  - id: getUser
+    intent: Get a user
+    question: What permissions does a particular user have?
+  - id: changeUserPassword
+    intent: Change a user's password
+    question: How do I reset a user's password?
+  - id: changeUserPermissions
+    intent: Change a user's permissions
+    question: How do I grant a user different permissions?
+  phrasing_ops: 6
   slug: iota-users-api
 - baseURL: https://api.mainnet.iota.cafe:443
   baseurl_source: declared
   description: Transaction execution, dry run, and dev inspection
   name: IOTA Write API
+  phrasing_intents:
+  - id: iota_devInspectTransactionBlock
+    intent: Inspect a transaction without committing it
+    question: How do I see what a transaction would do before sending it?
+  - id: iota_dryRunTransactionBlock
+    intent: Dry-run a transaction and report gas cost
+    question: Can I estimate the gas cost of a transaction without committing it?
+  - id: iota_executeTransactionBlock
+    intent: Execute a transaction and wait for results
+    question: How do I send a transaction and wait for its effects?
+  - id: iota_getTotalTransactionBlocks
+    intent: Get total transaction block count
+    question: How many transaction blocks has this IOTA node recorded so far?
+  - id: iota_getTransactionBlock
+    intent: Get a transaction block by its ID
+    question: How do I fetch one transaction block by its ID?
+  - id: iota_isTransactionIndexedOnNode
+    intent: Check whether a transaction is indexed on the node
+    question: Has a transaction been indexed on this full node yet?
+  - id: iota_multiGetTransactionBlocks
+    intent: Fetch several transaction blocks at once
+    question: Can I fetch a list of transaction blocks in one request?
+  phrasing_ops: 7
   slug: iota-write-api
 - baseURL: https://api.mainnet.iota.cafe:443
   baseurl_source: declared
   description: The Ws API from IOTA — 1 operation(s) for ws.
   name: IOTA Ws API
+  phrasing_intents:
+  - id: getV1Ws
+    intent: Connect to the Wasp node over WebSocket
+    question: How do I connect to the Wasp node over WebSocket?
+  phrasing_ops: 1
   slug: iota-ws-api
 artifact_total: 59
 collections:
@@ -438,7 +739,7 @@ rules:
   slug: iota-rules
 score:
   band: developing
-  composite: 52.0
+  composite: 51.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -448,9 +749,9 @@ score:
       score: 19.1
       weight: 0.15
     - against: base
-      contribution: 3.82
+      contribution: 3.43
       facet: open_source
-      score: 86.5
+      score: 82.6
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -460,15 +761,15 @@ score:
       weight: 0.1
     base: 48.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.05
+    uncapped: 51.66
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 58.5
     catalog_earned_first_party: 0.0
     catalog_gap: 56.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: -0.3
   facets:
     access_clarity: 23.4
     contract_governance: 13.6
@@ -478,8 +779,8 @@ score:
     operational_transparency: 35.7
   open_source:
     applies: true
-    score: 86.5
-  previous_composite: 51.5
+    score: 82.6
+  previous_composite: 52.0
   provenance:
     agentic_access: derived
     contracts:
@@ -493,8 +794,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

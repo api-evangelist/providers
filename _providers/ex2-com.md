@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 63.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -61,36 +63,72 @@ apis:
   baseurl_source: declared
   description: The Compare API from ex2-com — 1 operation(s) for compare.
   name: ex2-com Compare API
+  phrasing_intents:
+  - id: comparePlans
+    intent: Compare plans side by side
+    question: How does the green power plan compare with the green expert plan?
+  phrasing_ops: 1
   slug: ex2-com-compare-api
 - baseURL: https://www.ex2.com
   baseurl_source: declared
   conformant_ops: 1
   description: The Domains API from ex2-com — 2 operation(s) for domains.
   name: ex2-com Domains API
+  phrasing_intents:
+  - id: getDomainPricing
+    intent: Get one-year domain prices
+    question: How much does it cost to register a .com domain for a year?
+  - id: checkDomainAvailability
+    intent: Check a domain name's availability
+    question: Is my desired domain name still available to register?
+  phrasing_ops: 2
   slug: ex2-com-domains-api
 - baseURL: https://www.ex2.com
   baseurl_source: declared
   conformant_ops: 1
   description: The Ex2 Catalogue API API from ex2-com — 1 operation(s) for ex2 catalogue api.
   name: ex2-com Ex2 Catalogue API
+  phrasing_intents:
+  - id: getApiIndex
+    intent: List the API's endpoints and product lines
+    question: Which endpoints does the v1 API expose?
+  phrasing_ops: 1
   slug: ex2-com-ex2-catalogue-api-api
 - baseURL: https://www.ex2.com
   baseurl_source: declared
   conformant_ops: 1
   description: The Migration API from ex2-com — 1 operation(s) for migration.
   name: ex2-com Migration API
+  phrasing_intents:
+  - id: quoteMigration
+    intent: Get a quote for moving a site to Ex2
+    question: How much does it cost to move my site to Ex2?
+  phrasing_ops: 1
   slug: ex2-com-migration-api
 - baseURL: https://www.ex2.com
   baseurl_source: declared
   conformant_ops: 2
   description: The Plans API from ex2-com — 2 operation(s) for plans.
   name: ex2-com Plans API
+  phrasing_intents:
+  - id: listPlans
+    intent: List plans and prices
+    question: What plans and prices are available in my currency?
+  - id: getPlan
+    intent: Get a plan's full specification
+    question: What does a particular plan include, with its full specification table?
+  phrasing_ops: 2
   slug: ex2-com-plans-api
 - baseURL: https://www.ex2.com
   baseurl_source: declared
   conformant_ops: 1
   description: The Status API from ex2-com — 1 operation(s) for status.
   name: ex2-com Status API
+  phrasing_intents:
+  - id: getStatus
+    intent: Check the status of the catalogue API and account actions
+    question: Is the catalogue API up right now?
+  phrasing_ops: 1
   slug: ex2-com-status-api
 artifact_total: 21
 common:
@@ -330,13 +368,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 55.83
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 70.2
     contract_governance: 22.0
@@ -350,7 +388,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.4
+  previous_composite: 55.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -366,8 +404,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 52.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -96,111 +98,377 @@ apis:
   baseurl_source: spec
   description: The Accounts API from StackOne — 5 operation(s) for accounts.
   name: StackOne Accounts API
+  phrasing_intents:
+  - id: stackone_get_account_meta_info
+    intent: Get meta information for an account
+    question: Can I get metadata about a marketing account?
+  - id: stackone_get_account
+    intent: Get a marketing account
+    question: How do I look up a marketing account by ID?
+  - id: stackone_delete_account
+    intent: Delete a marketing account
+    question: How do I delete a marketing account?
+  - id: stackone_list_linked_accounts
+    intent: List linked marketing accounts
+    question: Which marketing accounts are linked to my account?
+  - id: crm_list_accounts
+    intent: List CRM accounts
+    question: How do I list accounts from the CRM?
+  - id: crm_get_account
+    intent: Get a CRM account
+    question: How do I fetch one CRM account?
+  phrasing_ops: 6
   slug: stackone-accounts-api
 - baseURL: https://api.stackone.com
   baseurl_source: spec
   description: The Applications API from StackOne — 4 operation(s) for applications.
   name: StackOne Applications API
+  phrasing_intents:
+  - id: ats_get_application
+    intent: Get an application
+    question: How do I look up one application in the ATS?
+  - id: ats_update_application
+    intent: Update an application
+    question: How do I change an application's status or questionnaire?
+  - id: ats_get_application_offer
+    intent: Get one offer for an application
+    question: What offer did a candidate receive for an application?
+  - id: ats_list_applications_offers
+    intent: List offers for an application
+    question: Which offers have been made for a given application?
+  - id: ats_list_applications
+    intent: List applications
+    question: How do I list all applications in the ATS?
+  - id: ats_create_application
+    intent: Submit a new application
+    question: How do I submit a candidate's application to a job?
+  phrasing_ops: 6
   slug: stackone-applications-api
 - baseURL: https://api.stackone.com
   baseurl_source: spec
   description: The Campaigns API from StackOne — 2 operation(s) for campaigns.
   name: StackOne Campaigns API
+  phrasing_intents:
+  - id: marketing_get_campaign
+    intent: Get a marketing campaign
+    question: How do I look up one marketing campaign by id?
+  - id: marketing_list_campaigns
+    intent: List marketing campaigns
+    question: Which marketing campaigns exist in my account?
+  phrasing_ops: 2
   slug: stackone-campaigns-api
 - baseURL: https://api.stackone.com
   baseurl_source: spec
   description: The Candidates API from StackOne — 4 operation(s) for candidates.
   name: StackOne Candidates API
+  phrasing_intents:
+  - id: ats_list_candidates
+    intent: List candidates in the ATS
+    question: How do I pull a list of candidates from the applicant tracking system?
+  - id: ats_create_candidate
+    intent: Add a candidate to the ATS
+    question: How do I add a new candidate to the applicant tracking system?
+  - id: ats_get_candidate
+    intent: Get one candidate
+    question: How do I look up a single candidate by ID?
+  - id: ats_update_candidate
+    intent: Update a candidate
+    question: How do I change a candidate's title or company?
+  - id: ats_list_candidate_notes
+    intent: List a candidate's notes
+    question: What notes have been added to a candidate?
+  - id: ats_create_candidate_note
+    intent: Add a note to a candidate
+    question: How do I add a private note to a candidate?
+  - id: ats_get_candidate_note
+    intent: Get one candidate note
+    question: How do I read a single note on a candidate?
+  phrasing_ops: 7
   slug: stackone-candidates-api
 - baseURL: https://api.stackone.com
   baseurl_source: spec
   description: The Companies API from StackOne — 2 operation(s) for companies.
   name: StackOne Companies API
+  phrasing_intents:
+  - id: hris_list_companies
+    intent: List companies in the HR system
+    question: Which companies are in our HR system?
+  - id: hris_get_company
+    intent: Get one company
+    question: What details are stored for one company?
+  phrasing_ops: 2
   slug: stackone-companies-api
 - baseURL: https://api.stackone.com
   baseurl_source: spec
   description: The Connect Sessions API from StackOne — 2 operation(s) for connect sessions.
   name: StackOne Connect Sessions API
+  phrasing_intents:
+  - id: stackone_authenticate_connect_session
+    intent: Authenticate a connect session
+    question: How do I authenticate a connect session with a token?
+  - id: stackone_create_connect_session
+    intent: Create a connect session
+    question: How do I create a connect session for a provider?
+  phrasing_ops: 2
   slug: stackone-connect-sessions-api
 - baseURL: https://api.stackone.com
   baseurl_source: spec
   description: The Contacts API from StackOne — 2 operation(s) for contacts.
   name: StackOne Contacts API
+  phrasing_intents:
+  - id: crm_get_contact
+    intent: Get a contact
+    question: How do I look up one contact by ID?
+  - id: crm_update_contact
+    intent: Update a contact
+    question: How do I change a contact's phone number or email?
+  - id: crm_list_contacts
+    intent: List contacts
+    question: How do I list all contacts in my account?
+  - id: crm_create_contact
+    intent: Create a contact
+    question: How do I add a new person to my CRM?
+  phrasing_ops: 4
   slug: stackone-contacts-api
 - baseURL: https://api.stackone.com
   baseurl_source: spec
   description: The Departments API from StackOne — 2 operation(s) for departments.
   name: StackOne Departments API
+  phrasing_intents:
+  - id: ats_list_departments
+    intent: List recruitment departments
+    question: Which departments are set up in the recruitment system?
+  - id: ats_get_department
+    intent: Get a recruitment department
+    question: What are the details of one recruitment department?
+  phrasing_ops: 2
   slug: stackone-departments-api
 - baseURL: https://api.stackone.com
   baseurl_source: spec
   description: The Employees API from StackOne — 4 operation(s) for employees.
   name: StackOne Employees API
+  phrasing_intents:
+  - id: hris_list_employee_time_off_requests
+    intent: List one employee's time off requests
+    question: How do I see the vacation requests on file for a single employee?
+  - id: hris_create_employee_time_off_request
+    intent: Submit a time off request for an employee
+    question: How do I submit a vacation request on behalf of an employee?
+  - id: hris_get_employees_time_off_request
+    intent: Get one employee time off request
+    question: How do I look up a single vacation request for an employee?
+  - id: hris_get_employee
+    intent: Get an employee's profile
+    question: How do I pull up one employee's profile and job details?
+  - id: hris_update_employee
+    intent: Update an employee's profile
+    question: How do I change an employee's job title or work email?
+  - id: hris_list_employees
+    intent: List employees
+    question: How do I get a list of all employees in my account?
+  - id: hris_create_employee
+    intent: Add an employee
+    question: How do I add a new employee to the HR system?
+  phrasing_ops: 7
   slug: stackone-employees-api
 - baseURL: https://api.stackone.com
   baseurl_source: spec
   description: The Employments API from StackOne — 2 operation(s) for employments.
   name: StackOne Employments API
+  phrasing_intents:
+  - id: hris_get_employment
+    intent: Get one employment record
+    question: How do I look up a single employee's employment record?
+  - id: hris_list_employments
+    intent: List employment records
+    question: Which employees have employment records in the HR system?
+  phrasing_ops: 2
   slug: stackone-employments-api
 - baseURL: https://api.stackone.com
   baseurl_source: spec
   description: The Interview Stages API from StackOne — 2 operation(s) for interview stages.
   name: StackOne Interview Stages API
+  phrasing_intents:
+  - id: ats_get_interview_stage
+    intent: Get one interview stage
+    question: What are the details of a single interview stage?
+  - id: ats_list_interview_stages
+    intent: List interview stages
+    question: Which interview stages exist in my ATS?
+  phrasing_ops: 2
   slug: stackone-interview-stages-api
 - baseURL: https://api.stackone.com
   baseurl_source: spec
   description: The Interviews API from StackOne — 2 operation(s) for interviews.
   name: StackOne Interviews API
+  phrasing_intents:
+  - id: ats_get_interview
+    intent: Get one interview
+    question: How do I look up a single interview by ID?
+  - id: ats_list_interviews
+    intent: List interviews
+    question: Which interviews have been scheduled?
+  phrasing_ops: 2
   slug: stackone-interviews-api
 - baseURL: https://api.stackone.com
   baseurl_source: spec
   description: The Job Postings API from StackOne — 2 operation(s) for job postings.
   name: StackOne Job Postings API
+  phrasing_intents:
+  - id: ats_get_job_posting
+    intent: Get one job posting
+    question: How do I fetch a single job posting by ID?
+  - id: ats_list_job_postings
+    intent: List job postings
+    question: Which job postings are open in my account?
+  phrasing_ops: 2
   slug: stackone-job-postings-api
 - baseURL: https://api.stackone.com
   baseurl_source: spec
   description: The Jobs API from StackOne — 2 operation(s) for jobs.
   name: StackOne Jobs API
+  phrasing_intents:
+  - id: ats_list_jobs
+    intent: List jobs in the unified ATS
+    question: Which jobs are listed in the unified applicant tracking system?
+  - id: ats_get_job
+    intent: Get a job in the unified ATS
+    question: What details are stored for one job in the unified ATS?
+  phrasing_ops: 2
   slug: stackone-jobs-api
 - baseURL: https://api.stackone.com
   baseurl_source: spec
   description: The Lists API from StackOne — 2 operation(s) for lists.
   name: StackOne Lists API
+  phrasing_intents:
+  - id: crm_list_lists
+    intent: List CRM contact lists
+    question: Which contact lists exist in my CRM account?
+  - id: crm_get_list
+    intent: Get a contact list
+    question: What are the details of one contact list?
+  phrasing_ops: 2
   slug: stackone-lists-api
 - baseURL: https://api.stackone.com
   baseurl_source: spec
   description: The Locations API from StackOne — 4 operation(s) for locations.
   name: StackOne Locations API
+  phrasing_intents:
+  - id: hris_list_locations
+    intent: List HR locations
+    question: Which HR locations are configured for my account?
+  - id: ats_get_location
+    intent: Get an ATS location
+    question: What are the details of one location in the applicant tracking system?
+  - id: hris_get_location
+    intent: Get an HR location
+    question: What are the details of one HR location?
+  - id: ats_list_locations
+    intent: List ATS locations
+    question: Which locations are set up in the applicant tracking system?
+  phrasing_ops: 4
   slug: stackone-locations-api
 - baseURL: https://api.stackone.com
   baseurl_source: spec
   description: The Offers API from StackOne — 2 operation(s) for offers.
   name: StackOne Offers API
+  phrasing_intents:
+  - id: ats_get_offer
+    intent: Get an offer
+    question: What are the details of a specific offer?
+  - id: ats_list_offers
+    intent: List offers
+    question: Which offers exist for an account?
+  - id: ats_create_offer
+    intent: Create an offer
+    question: How do I create a new job offer?
+  phrasing_ops: 3
   slug: stackone-offers-api
 - baseURL: https://api.stackone.com
   baseurl_source: spec
   description: The Proxy API from StackOne — 1 operation(s) for proxy.
   name: StackOne Proxy API
+  phrasing_intents:
+  - id: stackone_proxy_request
+    intent: Proxy a request to another service
+    question: How do I call an external API through the unified proxy?
+  phrasing_ops: 1
   slug: stackone-proxy-api
 - baseURL: https://api.stackone.com
   baseurl_source: spec
   description: The Rejected Reasons API from StackOne — 2 operation(s) for rejected reasons.
   name: StackOne Rejected Reasons API
+  phrasing_intents:
+  - id: ats_get_rejected_reason
+    intent: Get one rejected reason
+    question: What is the reason a candidate was rejected?
+  - id: ats_list_rejected_reasons
+    intent: List rejected reasons
+    question: Which reasons can I give for rejecting a candidate?
+  phrasing_ops: 2
   slug: stackone-rejected-reasons-api
 - baseURL: https://api.stackone.com
   baseurl_source: spec
   description: The Templates API from StackOne — 6 operation(s) for templates.
   name: StackOne Templates API
+  phrasing_intents:
+  - id: marketing_get_omni_channel_template
+    intent: Get an omni-channel template
+    question: How do I view the messages in an omni-channel template?
+  - id: marketing_update_omni_channel_template
+    intent: Update an omni-channel template
+    question: How do I change the messages in an omni-channel template?
+  - id: marketing_get_push_template
+    intent: Get a push template
+    question: What does a push template contain?
+  - id: marketing_update_push_template
+    intent: Update a push template
+    question: How do I edit the messages in a push template?
+  - id: marketing_list_push_templates
+    intent: List push templates
+    question: Which push templates exist in my account?
+  - id: marketing_create_push_template
+    intent: Create a push template
+    question: How do I create a new push template?
+  - id: marketing_list_email_templates
+    intent: List email templates
+    question: What email templates are available?
+  - id: marketing_create_email_template
+    intent: Create an email template
+    question: How do I create an email template?
+  phrasing_ops: 12
   slug: stackone-templates-api
 - baseURL: https://api.stackone.com
   baseurl_source: spec
   description: The Time Off API from StackOne — 2 operation(s) for time off.
   name: StackOne Time Off API
+  phrasing_intents:
+  - id: hris_get_time_off_request
+    intent: Get a time off request
+    question: How do I look up one time off request by ID?
+  - id: hris_update_time_off_request
+    intent: Update a time off request
+    question: How do I approve or reject a leave request?
+  - id: hris_list_time_off_requests
+    intent: List time off requests
+    question: Which employees have taken time off this year?
+  - id: hris_create_time_off_request
+    intent: Request time off
+    question: How do I submit a vacation request?
+  phrasing_ops: 4
   slug: stackone-time-off-api
 - baseURL: https://api.stackone.com
   baseurl_source: spec
   description: The Users API from StackOne — 2 operation(s) for users.
   name: StackOne Users API
+  phrasing_intents:
+  - id: ats_get_user
+    intent: Get one ATS user
+    question: How do I look up one talent sourcing user by ID?
+  - id: ats_list_users
+    intent: List ATS users
+    question: Which talent sourcing users are in my ATS?
+  phrasing_ops: 2
   slug: stackone-users-api
 artifact_total: 595
 collections:
@@ -1423,13 +1691,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 50.28
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 56.3
     catalog_earned_first_party: 12.0
     catalog_gap: 58.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 57.4
     contract_governance: 9.8
@@ -1437,7 +1705,7 @@ score:
     developer_ergonomics: 59.8
     discoverability: 58.3
     operational_transparency: 45.2
-  previous_composite: 50.1
+  previous_composite: 50.3
   provenance:
     agentic_access: derived
     contracts:
@@ -1452,8 +1720,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

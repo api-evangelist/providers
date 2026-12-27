@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,20 +48,35 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.isellercommerce.com/support
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.isellercommerce.com/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://dashboard.isellercommerce.com/register
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.isellercommerce.com/legal/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.isellercommerce.com/pricing
 - group: other
   href: https://artifacts.apis.io/iseller/hosts/iseller-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/iseller-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/iseller/vendors/iseller-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/iseller-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/iseller/security/iseller-domain-security.yml
   title: ''
@@ -68,72 +85,75 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/iseller
+  url: https://www.isellercommerce.com
 coverage:
-  checked: '2026-12-04'
-  detail: The company's website returns HTTP 204 with no content and provides no API documentation or contracts.
+  checked: '2026-12-23'
+  detail: API spec endpoints like https://api.isellercommerce.com/openapi.json returned 404, and no documentation host provides a machine-readable spec.
   evidence:
-  - status: 204
-    url: https://iseller.com
-  reason: not-a-software-company
-  state: none
+  - status: 404
+    url: https://api.isellercommerce.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-12-04'
-description: 'Iseller is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: iSeller is an e‑commerce platform that enables merchants to sell products across physical stores, online storefronts, and social media channels. It offers a unified point‑of‑sale system, integrated payment processing, and tools to quickly set up a storefront in minutes. The service emphasizes ease of use, multi‑channel sales, and flexible inventory management, aiming to simplify commerce for businesses of any size.
+image: https://www.isellercommerce.com/assets/images/touch-icon-192x192.png
 layout: provider
 modified: '2026-12-04'
 name: Iseller
 nav: Providers
 network: true
-overview: Iseller is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: 'Iseller is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include E-Commerce, Retail, Point-of-Sale, Multi-Channel, and Payments.
+
+
+  Iseller''s developer surface includes support, signup flow, pricing, and 5 more developer resources.'
 random_paper: 32
 score:
   band: minimal
-  composite: 0.7
+  composite: 11.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.93
+      contribution: -2.11
       facet: regulatory
-      mean: 15.1
-      score: 2.2
+      mean: 19.5
+      score: 5.4
       weight: 0.15
-    base: 2.68
+    base: 13.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.75
+    uncapped: 11.04
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 15.0
+    artifact_dirs: 8
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 10.3
   facets:
-    access_clarity: 0.0
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 26.8
-    operational_transparency: 0.0
+    developer_ergonomics: 4.7
+    discoverability: 48.2
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 0.4
-  provenance: null
+  previous_composite: 0.7
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 2.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    matched_via: tags
+    regime: Payments
+    regime_id: payments
+    score: 5.4
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -143,9 +163,13 @@ security:
 - kind: domain-security
   name: Iseller Domain Security
   slug: iseller-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS
 slug: iseller
 tags:
-- Company
-website: https://equityzen.com/company/iseller
+- E-Commerce
+- Retail
+- Point-of-Sale
+- Multi-Channel
+- Payments
+website: https://www.isellercommerce.com
 ---

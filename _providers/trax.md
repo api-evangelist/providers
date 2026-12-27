@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: 'Partner-facing REST API for the Trax retail intelligence platform: master data (stores, products, regions, retailers, targets, audit cycle sets), visit planning (routes, visit types, tasks, assortment'
@@ -196,6 +198,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/trax-data-license.yml
+- group: company
+  title: ''
+  type: Blog
+  url: https://traxretail.com/blog
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -243,7 +249,7 @@ overview: 'Trax is listed with 2 APIs on the [APIs.io](https://apis.io/) network
   The Trax catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Trax''s developer surface includes getting-started guide, documentation, API reference, engineering blog, support, authentication, and 23 more developer resources.'
+  Trax''s developer surface includes getting-started guide, documentation, API reference, engineering blog, support, authentication, and 24 more developer resources.'
 random_paper: 7
 rate_limits:
 - limit_count: 1
@@ -283,7 +289,7 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 29.8
     contract_governance: 35.6
@@ -291,7 +297,7 @@ score:
     developer_ergonomics: 62.8
     discoverability: 75.0
     operational_transparency: 19.0
-  previous_composite: 40.6
+  previous_composite: 40.8
   provenance:
     conformance: first-party
     contracts:
@@ -306,8 +312,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -334,5 +340,10 @@ tags:
 - Retail Execution
 - Merchandising
 - Software-as-a-Service
+- Retail Management
+- In-store Analytics
+- Shelf Execution
+- Pricing Compliance
+- Field Team Productivity
 website: https://traxretail.com/
 ---

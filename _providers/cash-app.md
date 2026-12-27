@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 56
   human_in_the_loop: 3
@@ -1195,8 +1197,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1219,10 +1221,13 @@ skill_count: 3
 skills:
 - name: cash-app-accept-payment
   slug: cash-app-accept-payment
+  url: https://artifacts.apis.io/cash-app/skills/cash-app-accept-payment.md
 - name: cash-app-provision-keys-and-webhooks
   slug: cash-app-provision-keys-and-webhooks
+  url: https://artifacts.apis.io/cash-app/skills/cash-app-provision-keys-and-webhooks.md
 - name: cash-app-refund-payment
   slug: cash-app-refund-payment
+  url: https://artifacts.apis.io/cash-app/skills/cash-app-refund-payment.md
 slug: cash-app
 tags:
 - Financial Services

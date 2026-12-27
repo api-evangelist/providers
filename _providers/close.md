@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 58.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 160
   human_in_the_loop: 0
@@ -1952,7 +1954,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.7
+  delta: 0.0
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
@@ -1960,7 +1962,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 75.0
     operational_transparency: 95.2
-  previous_composite: 77.4
+  previous_composite: 76.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1983,8 +1985,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 39.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2011,14 +2013,19 @@ skill_count: 5
 skills:
 - name: Page through and bulk-extract Close data without hitting the ceilings
   slug: close-bulk-extract-and-paginate
+  url: https://artifacts.apis.io/close/skills/close-bulk-extract-and-paginate.md
 - name: Connect an agent to the Close MCP server at the right privilege level
   slug: close-connect-the-mcp-server
+  url: https://artifacts.apis.io/close/skills/close-connect-the-mcp-server.md
 - name: Create a Close lead and log the first touch
   slug: close-create-lead-and-log-first-touch
+  url: https://artifacts.apis.io/close/skills/close-create-lead-and-log-first-touch.md
 - name: Open and advance a Close opportunity through a pipeline
   slug: close-manage-opportunity-pipeline
+  url: https://artifacts.apis.io/close/skills/close-manage-opportunity-pipeline.md
 - name: Subscribe to Close webhooks and verify deliveries
   slug: close-subscribe-to-webhooks
+  url: https://artifacts.apis.io/close/skills/close-subscribe-to-webhooks.md
 slug: close
 tags:
 - CRM

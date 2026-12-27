@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 63.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: FLORA's hosted remote Model Context Protocol server. Streamable HTTP at https://agents.flora.ai/mcp, authenticated with OAuth 2.1 + PKCE (RFC 8414 authorization-server metadata and RFC 9728 protected-
@@ -561,7 +563,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
@@ -576,7 +578,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 68.3
+  previous_composite: 68.6
   provenance:
     conformance: first-party
     contracts:
@@ -596,8 +598,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 32.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -620,12 +622,16 @@ skill_count: 4
 skills:
 - name: Generate directly from a model, without a saved Technique
   slug: flora-fauna-generate-without-a-technique
+  url: https://artifacts.apis.io/flora-fauna/skills/flora-fauna-generate-without-a-technique.md
 - name: Read and patch a FLORA project canvas
   slug: flora-fauna-patch-a-project-canvas
+  url: https://artifacts.apis.io/flora-fauna/skills/flora-fauna-patch-a-project-canvas.md
 - name: Run a FLORA Technique and collect its outputs
   slug: flora-fauna-run-a-technique
+  url: https://artifacts.apis.io/flora-fauna/skills/flora-fauna-run-a-technique.md
 - name: Upload a local file and use it as a Technique input
   slug: flora-fauna-upload-and-attach-an-asset
+  url: https://artifacts.apis.io/flora-fauna/skills/flora-fauna-upload-and-attach-an-asset.md
 slug: flora-fauna
 tags:
 - Creative AI

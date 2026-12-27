@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: documented
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Entitlement-gated hosted Model Context Protocol server (atomadic-mcp 0.6.9) at mcp.atomadic.tech: 68 tools across agents, compliance, DeFi, escrow, identity, inference, ratchet, reputation, RNG, SLA, '
@@ -930,8 +932,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 25.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -954,12 +956,16 @@ skill_count: 4
 skills:
 - name: Check EU AI Act compliance and certify drift
   slug: atomadic-tech-check-eu-ai-act-compliance
+  url: https://artifacts.apis.io/atomadic-tech/skills/atomadic-tech-check-eu-ai-act-compliance.md
 - name: Pay for a call with x402
   slug: atomadic-tech-pay-per-call-with-x402
+  url: https://artifacts.apis.io/atomadic-tech/skills/atomadic-tech-pay-per-call-with-x402.md
 - name: Run an agent-to-agent escrow
   slug: atomadic-tech-run-an-agent-escrow
+  url: https://artifacts.apis.io/atomadic-tech/skills/atomadic-tech-run-an-agent-escrow.md
 - name: Secure a session with RatchetGate
   slug: atomadic-tech-secure-a-session-with-ratchetgate
+  url: https://artifacts.apis.io/atomadic-tech/skills/atomadic-tech-secure-a-session-with-ratchetgate.md
 slug: atomadic-tech
 tags:
 - Company

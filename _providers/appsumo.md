@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -63,11 +65,27 @@ apis:
   baseurl_source: spec
   description: License management for AppSumo marketplace purchases
   name: AppSumo Licenses API
+  phrasing_intents:
+  - id: getLicense
+    intent: Get a license key's details
+    question: What are the details of a license key a customer bought?
+  - id: activateLicense
+    intent: Activate a license key
+    question: How do I activate a license key for a customer?
+  - id: deactivateLicense
+    intent: Deactivate a license key
+    question: How do I deactivate a license key?
+  phrasing_ops: 3
   slug: appsumo-licenses-api
 - baseURL: https://appsumo.com/api/v2
   baseurl_source: spec
   description: Partner profile management
   name: AppSumo Profile API
+  phrasing_intents:
+  - id: getPartnerProfile
+    intent: Get my partner profile
+    question: Which partner profile does my API key belong to?
+  phrasing_ops: 1
   slug: appsumo-profile-api
 artifact_total: 22
 collections:
@@ -407,13 +425,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 53.14
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 69.4
     catalog_earned_first_party: 12.0
     catalog_gap: 45.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 68.1
     contract_governance: 31.8
@@ -421,7 +439,7 @@ score:
     developer_ergonomics: 56.3
     discoverability: 61.7
     operational_transparency: 19.0
-  previous_composite: 53.0
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -438,8 +456,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -458,6 +476,7 @@ skill_count: 1
 skills:
 - name: appsumo-licenses-skill
   slug: appsumo-licenses-skill
+  url: https://artifacts.apis.io/appsumo/skills/appsumo-licenses-skill.md
 slug: appsumo
 tags:
 - Marketplace

@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 83.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 793
   human_in_the_loop: 69
@@ -7351,7 +7353,7 @@ score:
     catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 0.0
   facets:
     access_clarity: 91.5
     contract_governance: 35.6
@@ -7364,7 +7366,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 93.5
+  previous_composite: 93.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -7387,8 +7389,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 49.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -7415,28 +7417,40 @@ skill_count: 12
 skills:
 - name: telnyx-ai-assistants-curl
   slug: telnyx-ai-assistants-curl
+  url: https://artifacts.apis.io/telnyx/skills/telnyx-ai-assistants-curl.md
 - name: telnyx-cli
   slug: telnyx-cli
+  url: https://artifacts.apis.io/telnyx/skills/telnyx-cli.md
 - name: telnyx-create-and-manage-number-order
   slug: telnyx-create-and-manage-number-order
+  url: https://artifacts.apis.io/telnyx/skills/telnyx-create-and-manage-number-order.md
 - name: telnyx-messaging-curl
   slug: telnyx-messaging-curl
+  url: https://artifacts.apis.io/telnyx/skills/telnyx-messaging-curl.md
 - name: telnyx-numbers-curl
   slug: telnyx-numbers-curl
+  url: https://artifacts.apis.io/telnyx/skills/telnyx-numbers-curl.md
 - name: telnyx-oauth-curl
   slug: telnyx-oauth-curl
+  url: https://artifacts.apis.io/telnyx/skills/telnyx-oauth-curl.md
 - name: telnyx-provision-number
   slug: telnyx-provision-number
+  url: https://artifacts.apis.io/telnyx/skills/telnyx-provision-number.md
 - name: telnyx-send-sms
   slug: telnyx-send-sms
+  url: https://artifacts.apis.io/telnyx/skills/telnyx-send-sms.md
 - name: telnyx-verify-curl
   slug: telnyx-verify-curl
+  url: https://artifacts.apis.io/telnyx/skills/telnyx-verify-curl.md
 - name: telnyx-voice-curl
   slug: telnyx-voice-curl
+  url: https://artifacts.apis.io/telnyx/skills/telnyx-voice-curl.md
 - name: telnyx-x402-create-quote-and-settle-payment
   slug: telnyx-x402-create-quote-and-settle-payment
+  url: https://artifacts.apis.io/telnyx/skills/telnyx-x402-create-quote-and-settle-payment.md
 - name: telnyx-x402-payment
   slug: telnyx-x402-payment
+  url: https://artifacts.apis.io/telnyx/skills/telnyx-x402-payment.md
 slug: telnyx
 tags:
 - Communications

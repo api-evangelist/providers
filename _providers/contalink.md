@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -62,41 +64,96 @@ apis:
   baseurl_source: declared
   description: Obtiene la balanza de comprobación según los parámetros enviados
   name: Contalink Balanza de comprobación API
+  phrasing_intents:
+  - id: getAccountingTrialBalance
+    intent: Get a trial balance
+    question: How do I get a trial balance for a date range?
+  phrasing_ops: 1
   slug: contalink-balanza-de-comprobaci-n-api
 - baseURL: https://794lol2h95.execute-api.us-east-1.amazonaws.com/prod
   baseurl_source: declared
   description: Carga un documento fiscal al sistema
   name: Contalink Cargar un documento fiscal API
+  phrasing_intents:
+  - id: postInvoicesUpload
+    intent: Upload a fiscal document
+    question: How do I upload a Spanish fiscal invoice to Contalink?
+  phrasing_ops: 1
   slug: contalink-cargar-un-documento-fiscal-api
 - baseURL: https://794lol2h95.execute-api.us-east-1.amazonaws.com/prod
   baseurl_source: declared
   description: Realiza la conciliación por medio del UUID de la factura proporcionada.
   name: Contalink Conciliación API
+  phrasing_intents:
+  - id: postConciliationCreate
+    intent: Conciliar un pago de factura
+    question: ¿Cómo concilio un pago de factura con el monto, banco, forma de pago y fecha?
+  phrasing_ops: 1
   slug: contalink-conciliaci-n-api
 - baseURL: https://794lol2h95.execute-api.us-east-1.amazonaws.com/prod
   baseurl_source: declared
   description: Obtiene un listado de los documentos fiscales que correspondan a los filtros enviados
   name: Contalink Listado de documentos fiscales API
+  phrasing_intents:
+  - id: getInvoicesList
+    intent: List fiscal documents for a company
+    question: How do I get the fiscal invoices issued or received by a company?
+  phrasing_ops: 1
   slug: contalink-listado-de-documentos-fiscales-api
 - baseURL: https://794lol2h95.execute-api.us-east-1.amazonaws.com/prod
   baseurl_source: declared
   description: Gestiona altas y bajas de los movimientos que se dan en los bancos, tarjetas, cajas, etc.
   name: Contalink Movimientos bancarios API
+  phrasing_intents:
+  - id: postTreasuryBankTransactions
+    intent: Record a bank transaction
+    question: How do I record a deposit into a bank account?
+  - id: deleteTreasuryBankTransactionsById
+    intent: Delete a bank transaction
+    question: Can I delete a bank transaction I recorded by mistake?
+  - id: getTreasuryBankTransactionsById
+    intent: Get a bank transaction
+    question: What details are stored for one bank transaction?
+  phrasing_ops: 3
   slug: contalink-movimientos-bancarios-api
 - baseURL: https://794lol2h95.execute-api.us-east-1.amazonaws.com/prod
   baseurl_source: declared
   description: Gestiona altas, bajas y cambios de las pólizas manuales.
   name: Contalink Pólizas manuales API
+  phrasing_intents:
+  - id: postAccountingManualAccountingPolicy
+    intent: Create a manual accounting policy
+    question: How do I record a manual journal entry in Contalink?
+  - id: deleteAccountingManualAccountingPolicyByPolicyid
+    intent: Delete a manual accounting policy
+    question: Can I remove a manual policy from the books?
+  - id: getAccountingManualAccountingPolicyByPolicyid
+    intent: Get a manual accounting policy
+    question: What entries make up a manual policy?
+  - id: patchAccountingManualAccountingPolicyByPolicyid
+    intent: Edit a manual accounting policy
+    question: How do I correct the entries in a manual policy?
+  phrasing_ops: 4
   slug: contalink-p-lizas-manuales-api
 - baseURL: https://794lol2h95.execute-api.us-east-1.amazonaws.com/prod
   baseurl_source: declared
   description: Obtiene el saldo de una cuenta contable
   name: Contalink Saldo de una cuenta API
+  phrasing_intents:
+  - id: getAccountingGetAccountBalanceByAccountnumber
+    intent: Get a ledger account's balance
+    question: What is the balance of a ledger account as of a given date?
+  phrasing_ops: 1
   slug: contalink-saldo-de-una-cuenta-api
 - baseURL: https://794lol2h95.execute-api.us-east-1.amazonaws.com/prod
   baseurl_source: declared
   description: Valida los status de vigencia y pago de un documento fiscal
   name: Contalink Status de documentos fiscales API
+  phrasing_intents:
+  - id: getInvoicesCheckStatusByUuid
+    intent: Check the status of a fiscal document
+    question: Has my fiscal invoice been accepted or rejected?
+  phrasing_ops: 1
   slug: contalink-status-de-documentos-fiscales-api
 artifact_total: 25
 collections:
@@ -332,8 +389,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 15.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -352,10 +409,13 @@ skill_count: 3
 skills:
 - name: Post a manual accounting policy and check the balance
   slug: contalink-post-manual-policy
+  url: https://artifacts.apis.io/contalink/skills/contalink-post-manual-policy.md
 - name: Reconcile an invoice payment against a bank movement
   slug: contalink-reconcile-invoice-payment
+  url: https://artifacts.apis.io/contalink/skills/contalink-reconcile-invoice-payment.md
 - name: Upload a CFDI and verify its status
   slug: contalink-upload-and-verify-cfdi
+  url: https://artifacts.apis.io/contalink/skills/contalink-upload-and-verify-cfdi.md
 slug: contalink
 tags:
 - Company

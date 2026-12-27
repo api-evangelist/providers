@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 73.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 95
   human_in_the_loop: 2
@@ -469,8 +471,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -496,14 +498,19 @@ skill_count: 5
 skills:
 - name: saturation-io-contacts-create-and-retrieve
   slug: saturation-io-contacts-create-and-retrieve
+  url: https://artifacts.apis.io/saturation-io/skills/saturation-io-contacts-create-and-retrieve.md
 - name: saturation-io-create-and-enable-rate-pack
   slug: saturation-io-create-and-enable-rate-pack
+  url: https://artifacts.apis.io/saturation-io/skills/saturation-io-create-and-enable-rate-pack.md
 - name: saturation-io-create-and-submit-purchase-order
   slug: saturation-io-create-and-submit-purchase-order
+  url: https://artifacts.apis.io/saturation-io/skills/saturation-io-create-and-submit-purchase-order.md
 - name: saturation-io-create-and-test-webhook
   slug: saturation-io-create-and-test-webhook
+  url: https://artifacts.apis.io/saturation-io/skills/saturation-io-create-and-test-webhook.md
 - name: saturation-io-create-transaction-with-items
   slug: saturation-io-create-transaction-with-items
+  url: https://artifacts.apis.io/saturation-io/skills/saturation-io-create-transaction-with-items.md
 slug: saturation-io
 tags:
 - Film

@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The Healthie GraphQL API is the single contract behind the entire Healthie platform — the same API that powers the Healthie web, iOS, and Android applications is available to partners building branded
@@ -440,7 +442,7 @@ score:
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 0.0
   facets:
     access_clarity: 87.2
     contract_governance: 29.5
@@ -448,7 +450,7 @@ score:
     developer_ergonomics: 71.5
     discoverability: 66.7
     operational_transparency: 90.5
-  previous_composite: 68.2
+  previous_composite: 67.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -469,8 +471,8 @@ score:
     regime: Health
     regime_id: health
     score: 19.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -494,14 +496,19 @@ skill_count: 5
 skills:
 - name: healthie-bill-and-claim
   slug: healthie-bill-and-claim
+  url: https://artifacts.apis.io/healthie/skills/healthie-bill-and-claim.md
 - name: healthie-book-an-appointment
   slug: healthie-book-an-appointment
+  url: https://artifacts.apis.io/healthie/skills/healthie-book-an-appointment.md
 - name: healthie-explore-the-schema
   slug: healthie-explore-the-schema
+  url: https://artifacts.apis.io/healthie/skills/healthie-explore-the-schema.md
 - name: healthie-onboard-a-client
   slug: healthie-onboard-a-client
+  url: https://artifacts.apis.io/healthie/skills/healthie-onboard-a-client.md
 - name: healthie-subscribe-to-events
   slug: healthie-subscribe-to-events
+  url: https://artifacts.apis.io/healthie/skills/healthie-subscribe-to-events.md
 slug: healthie
 tags:
 - API-First

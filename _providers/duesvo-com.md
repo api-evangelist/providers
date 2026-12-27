@@ -209,6 +209,7 @@ skill_count: 1
 skills:
 - name: duesvo-com-search-and-retrieve-row
   slug: duesvo-com-search-and-retrieve-row
+  url: https://artifacts.apis.io/duesvo-com/skills/duesvo-com-search-and-retrieve-row.md
 slug: duesvo-com
 tags:
 - Membership

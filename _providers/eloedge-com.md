@@ -23,7 +23,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: bearer
     cli: na
-    consent_identity: signal
+    consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-12-20'
+  score: 25.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'eloedge-com API as documented publicly: 29 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
@@ -299,7 +301,7 @@ score:
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 76.6
     contract_governance: 35.6
@@ -307,7 +309,7 @@ score:
     developer_ergonomics: 39.0
     discoverability: 66.7
     operational_transparency: 38.1
-  previous_composite: 47.8
+  previous_composite: 48.1
   provenance:
     conformance: first-party
     contracts:
@@ -327,8 +329,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -352,6 +354,7 @@ skill_count: 1
 skills:
 - name: eloedge-com-fetch-health-and-data
   slug: eloedge-com-fetch-health-and-data
+  url: https://artifacts.apis.io/eloedge-com/skills/eloedge-com-fetch-health-and-data.md
 slug: eloedge-com
 tags:
 - Artificial Intelligence

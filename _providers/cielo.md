@@ -6,11 +6,13 @@ access_model:
   pricing: unknown
   public: false
   source:
+  - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -23,7 +25,7 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: documented
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -33,21 +35,23 @@ agent_readiness:
     model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: false
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-12-20'
-api_count: 13
+  score: 17.6
+  scored_at: '2026-12-26'
+api_count: 14
 apis:
 - description: The Cielo E-commerce API (also known as Cielo API 3.0) is the company's flagship online payment processing API. It accepts credit cards from Visa, Mastercard, Amex, Elo, Aura, JCB, Diners, Discover, a
   name: Cielo E-commerce API
@@ -88,8 +92,77 @@ apis:
 - description: 'Cielo Tap on Phone (Cielo Tap) is the company''s SoftPOS solution: it turns an NFC-capable smartphone into a card acceptance device with no separate hardware. Tap on Phone SDKs are distributed through '
   name: Cielo Tap on Phone
   slug: cielo-tap-on-phone
-artifact_total: 54
+- baseURL: https://apisandbox.cieloecommerce.cielo.com.br
+  baseurl_source: declared
+  description: Cielo API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-21); not the provider's own document.
+  name: Cielo API
+  slug: cielo-api
+artifact_total: 61
 common:
+- group: company
+  title: ''
+  type: Website
+  url: https://www.cielo.com.br
+- group: design
+  href: https://artifacts.apis.io/cielo/rules/cielo-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cielo-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cielo/json-ld/cielo-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/cielo-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/cielo/vocabulary/cielo-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/cielo-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/cielo/data-model/cielo-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/cielo-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/cielo/changelog/cielo-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/cielo-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/cielo/authentication/cielo-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/cielo-authentication.yml
+- group: build
+  href: https://artifacts.apis.io/cielo/errors/cielo-decline-codes.yml
+  title: ''
+  type: DeclineCodes
+  url: errors/cielo-decline-codes.yml
+- group: design
+  href: https://artifacts.apis.io/cielo/conformance/cielo-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cielo-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/cielo/hosts/cielo-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/cielo-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/cielo/integrations/cielo-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/cielo-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/cielo/vendors/cielo-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/cielo-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/cielo/packages/cielo-packages.yml
+  title: ''
+  type: Packages
+  url: packages/cielo-packages.yml
 - group: auth
   href: https://artifacts.apis.io/cielo/security/cielo-domain-security.yml
   title: ''
@@ -289,45 +362,76 @@ integrations:
   name: Apple Pay, Google Pay, Samsung Pay
 - description: Pre-built e-commerce connectors documented on docs.cielo.com.br for major Brazilian commerce platforms.
   name: VTEX, Magento, WooCommerce, Shopify-style platforms
+json_schemas:
+- name: PostCieloSecuritySysWebHmlOauthV2MulesofthmlProtocolOpenidCo
+  property_count: 3
+  slug: cielo-post-cielo-security-sys-web-hml-oauth-v2-mulesofthml-protocol-openid-co
+- name: PostRecResponse
+  property_count: 1
+  slug: cielo-post-rec-response
+- name: Post1SalesRequest
+  property_count: 3
+  slug: cielo-post1-sales-request
+jsonld:
+- class_count: 3
+  name: Cielo Context
+  property_count: 7
+  slug: cielo-context
 layout: provider
 modified: '2026-05-25'
 name: Cielo
 nav: Providers
 network: true
-overview: 'Cielo is listed with 13 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Payments, Acquiring, Fintech, Brazil, and Point-of-Sale.
+overview: 'Cielo is listed with 14 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Payments, Acquiring, Fintech, Brazil, and Point-of-Sale.
 
 
-  Cielo''s developer surface includes developer portal, documentation, developer console, signup flow, pricing, getting-started guide, API reference, and 33 more developer resources.'
+  The Cielo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Cielo''s developer surface includes changelog, authentication, developer portal, documentation, developer console, signup flow, pricing, and 46 more developer resources.'
 random_paper: 4
+rules:
+- authorship: generated
+  effective_rule_count: 81
+  extends:
+  - spectral:oas
+  name: Cielo API Rules
+  rule_count: 40
+  severity_counts:
+    error: 38
+    hint: 0
+    info: 1
+    warn: 1
+  slug: cielo-rules
 score:
-  band: thin
-  composite: 30.8
+  band: developing
+  composite: 41.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.84
+      contribution: -0.21
       facet: regulatory
       mean: 19.5
-      score: 13.9
+      score: 18.1
       weight: 0.15
-    base: 31.66
+    base: 42.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.82
+    uncapped: 41.92
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 40.0
+    artifact_dirs: 24
+    catalog_earned: 59.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 75.0
+    catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 11.1
   facets:
     access_clarity: 40.4
-    contract_governance: 0.0
-    contract_quality: 0.0
+    contract_governance: 22.0
+    contract_quality: 23.9
     developer_ergonomics: 79.1
     discoverability: 71.4
-    operational_transparency: 4.8
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -335,23 +439,34 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 30.6
-  provenance: null
+  previous_composite: 30.8
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 13.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 18.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/cielo/cielo-2026-06-20T174344.png
 security:
+- kind: authentication
+  name: Cielo Authentication
+  slug: cielo-authentication
+  summary_line: 1 scheme
 - kind: domain-security
   name: Cielo Domain Security
   slug: cielo-domain-security
@@ -398,5 +513,5 @@ use_cases:
   name: Recurring Payments and Tokenization
 - description: Partner apps and fintechs surface enrolled merchant discounts to cardholders through the Cielo Promo API, retrieving promotion lists, establishment data, and cardholder transaction history.
   name: Merchant Promotion Distribution
-website: https://developercielo.github.io/
+website: https://www.cielo.com.br
 ---

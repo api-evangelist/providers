@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'The Buzz API is the programmable surface of the Agilix Learning Suite. It is a command-style HTTP API rather than a path-and-method REST API: every one of its 291 documented operations is issued as PO'
@@ -256,7 +258,7 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
     access_clarity: 29.8
     contract_governance: 0.0
@@ -264,7 +266,7 @@ score:
     developer_ergonomics: 71.5
     discoverability: 75.0
     operational_transparency: 71.4
-  previous_composite: 48.4
+  previous_composite: 49.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -279,8 +281,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 37.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -308,8 +310,10 @@ skill_count: 2
 skills:
 - name: agilix-buzz-data-stream-webhook
   slug: agilix-buzz-data-stream-webhook
+  url: https://artifacts.apis.io/agilix/skills/agilix-buzz-data-stream-webhook.md
 - name: agilix-buzz-oauth-application-identity
   slug: agilix-buzz-oauth-application-identity
+  url: https://artifacts.apis.io/agilix/skills/agilix-buzz-oauth-application-identity.md
 slug: agilix
 tags:
 - Company

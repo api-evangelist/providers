@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: REST API for merchants to originate Aplazo installment loans at checkout, retrieve loan status, and process refunds and cancellations. Credentials (apiToken + merchantId) are exchanged at POST /api/au
@@ -206,14 +208,14 @@ overview: 'Aplazo is listed with 1 API on the [APIs.io](https://apis.io/) networ
 random_paper: 7
 score:
   band: emerging
-  composite: 25.4
+  composite: 25.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.86
+      contribution: -1.79
       facet: regulatory
       mean: 19.5
-      score: 7.1
+      score: 7.6
       weight: 0.15
     - against: base
       contribution: -0.25
@@ -222,7 +224,7 @@ score:
       weight: 0.1
     base: 27.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.4
+    uncapped: 25.48
   coverage:
     artifact_dirs: 24
     catalog_earned: 37.0
@@ -230,7 +232,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.1
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -248,7 +250,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 25.1
+  previous_composite: 25.4
   provenance:
     mcp: derived
     skills: derived
@@ -257,9 +259,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 7.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 7.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -279,8 +281,10 @@ skill_count: 2
 skills:
 - name: offer-aplazo-buy-now-pay-later-at-checkout
   slug: aplazo-checkout-loan
+  url: https://artifacts.apis.io/aplazo/skills/aplazo-checkout-loan.md
 - name: refund-or-cancel-an-aplazo-loan
   slug: aplazo-refund-loan
+  url: https://artifacts.apis.io/aplazo/skills/aplazo-refund-loan.md
 slug: aplazo
 tags:
 - Company

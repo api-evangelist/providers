@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -65,41 +67,151 @@ apis:
   conformant_ops: 1
   description: Large daily exports of the entire Scryfall card database.
   name: Scryfall Bulk Data API
+  phrasing_intents:
+  - id: listBulkData
+    intent: List bulk data exports
+    question: Which bulk data exports are currently available?
+  - id: getBulkDataById
+    intent: Get a bulk data export by ID
+    question: How do I download a bulk data file by its ID?
+  - id: getBulkDataByType
+    intent: Get a bulk data export by type
+    question: How do I get the full card set exports as one file?
+  phrasing_ops: 3
   slug: scryfall-bulk-data-api
 - baseURL: https://api.scryfall.com
   baseurl_source: declared
   conformant_ops: 0
   description: Look up, search, and fetch Magic card objects in many ways.
   name: Scryfall Cards API
+  phrasing_intents:
+  - id: searchCards
+    intent: 'Search Magic: The Gathering cards'
+    question: How do I find every card that matches a full-text search like 'blue sorcery'?
+  - id: getCardByName
+    intent: Find a card by name
+    question: How do I look up a Magic card when I only remember part of its name?
+  - id: autocompleteCardNames
+    intent: Suggest card name completions
+    question: How do I autocomplete a partial Magic card name?
+  - id: getRandomCard
+    intent: Get a random Magic card
+    question: Can I pull a random card from the database?
+  - id: getCardCollection
+    intent: Look up several cards by identifier
+    question: How do I fetch a list of cards when I have a mix of IDs, names and collector numbers?
+  - id: getCardById
+    intent: Get a card by Scryfall ID
+    question: How do I fetch a card when I already have its Scryfall ID?
+  - id: getCardBySetAndNumber
+    intent: Get a card by set and collector number
+    question: How do I find a card when I only know its set code and collector number?
+  - id: getLocalizedCard
+    intent: Get a card in a language
+    question: How do I get a card's text translated into another language?
+  phrasing_ops: 13
   slug: scryfall-cards-api
 - baseURL: https://api.scryfall.com
   baseurl_source: declared
   conformant_ops: 17
   description: Convenience lists of Magic data points (card names, types, supertypes, etc.).
   name: Scryfall Catalogs API
+  phrasing_intents:
+  - id: catalogCardNames
+    intent: List every card name in Magic
+    question: What is the full list of every Magic card name in Scryfall?
+  - id: catalogArtistNames
+    intent: List every Magic artist
+    question: Which artists have illustrated Magic cards?
+  - id: catalogWordBank
+    intent: List every word used in card names
+    question: What words appear in Magic card names?
+  - id: catalogCreatureTypes
+    intent: List every creature type
+    question: What creature types exist in Magic?
+  - id: catalogPlaneswalkerTypes
+    intent: List every planeswalker subtype
+    question: What subtypes do planeswalkers have?
+  - id: catalogLandTypes
+    intent: List every land subtype
+    question: What land types exist in Magic?
+  - id: catalogArtifactTypes
+    intent: List every artifact subtype
+    question: What artifact types exist in Magic?
+  - id: catalogEnchantmentTypes
+    intent: List every enchantment subtype
+    question: What enchantment types exist in Magic?
+  phrasing_ops: 17
   slug: scryfall-catalogs-api
 - baseURL: https://api.scryfall.com
   baseurl_source: declared
   conformant_ops: 2
   description: Records of card-object migrations and merges.
   name: Scryfall Migrations API
+  phrasing_intents:
+  - id: listMigrations
+    intent: List card object migration records
+    question: What card object migrations has Scryfall published?
+  - id: getMigrationById
+    intent: Get a card object migration record
+    question: What does a specific card object migration record contain?
+  phrasing_ops: 2
   slug: scryfall-migrations-api
 - baseURL: https://api.scryfall.com
   baseurl_source: declared
   description: Oracle rulings, WotC release notes, and Scryfall notes for a card.
   name: Scryfall Rulings API
+  phrasing_intents:
+  - id: getRulingsByCardId
+    intent: Get rulings for a card by Scryfall ID
+    question: What rulings exist for a card when I have its Scryfall ID?
+  - id: getRulingsByMultiverseId
+    intent: Get rulings for a card by multiverse ID
+    question: Can I look up a card's rulings using its Gatherer multiverse ID?
+  - id: getRulingsByMtgoId
+    intent: Get rulings for a card by Magic Online ID
+    question: How do I get rulings for a card from its Magic Online catalog ID?
+  - id: getRulingsByArenaId
+    intent: Get rulings for a card by Magic Arena ID
+    question: What rulings apply to a card identified by its Magic Arena ID?
+  - id: getRulingsBySetAndNumber
+    intent: Get rulings for a card by set and number
+    question: What rulings exist for a specific card in a set?
+  phrasing_ops: 5
   slug: scryfall-rulings-api
 - baseURL: https://api.scryfall.com
   baseurl_source: declared
   conformant_ops: 3
   description: 'List and retrieve Magic: The Gathering set metadata.'
   name: Scryfall Sets API
+  phrasing_intents:
+  - id: listSets
+    intent: List all Magic sets
+    question: 'Which Magic: The Gathering sets exist?'
+  - id: getSetByCode
+    intent: Look up a set by its code
+    question: How do I look up a set by its three-letter code?
+  - id: getSetByTcgplayerId
+    intent: Look up a set by TCGplayer ID
+    question: How do I find a set using its TCGplayer groupId?
+  - id: getSetByScryfallId
+    intent: Look up a set by its Scryfall ID
+    question: How do I fetch a set using its Scryfall ID?
+  phrasing_ops: 4
   slug: scryfall-sets-api
 - baseURL: https://api.scryfall.com
   baseurl_source: declared
   conformant_ops: 0
   description: All card symbols and their semantics.
   name: Scryfall Symbology API
+  phrasing_intents:
+  - id: listSymbology
+    intent: List all card symbols
+    question: What mana symbols are documented in Scryfall?
+  - id: parseMana
+    intent: Parse a mana cost into mana values
+    question: How many mana does a spell's cost convert to?
+  phrasing_ops: 2
   slug: scryfall-symbology-api
 artifact_total: 83
 collections:
@@ -588,14 +700,14 @@ rules:
   slug: scryfall-rules
 score:
   band: strong
-  composite: 55.6
+  composite: 55.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.81
+      contribution: 2.94
       facet: regulatory
       mean: 13.3
-      score: 32.0
+      score: 32.9
       weight: 0.15
     - against: base
       contribution: -3.17
@@ -610,15 +722,15 @@ score:
       weight: 0.1
     base: 56.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.62
+    uncapped: 55.75
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 63.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.2
   facets:
     access_clarity: 53.2
     contract_governance: 41.7
@@ -629,7 +741,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 55.1
+  previous_composite: 55.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -645,9 +757,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 32.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -666,6 +778,7 @@ skill_count: 1
 skills:
 - name: scryfall-search-and-fetch
   slug: scryfall-search-and-fetch
+  url: https://artifacts.apis.io/scryfall/skills/scryfall-search-and-fetch.md
 slug: scryfall
 solutions:
 - description: Powering thousands of fan-built deck builders, collection trackers, and tools.

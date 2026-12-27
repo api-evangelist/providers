@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -379,14 +381,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.04
+      contribution: 1.01
       facet: regulatory
       mean: 15.1
-      score: 22.0
+      score: 21.8
       weight: 0.15
     base: 45.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.54
+    uncapped: 46.51
   coverage:
     artifact_dirs: 41
     catalog_earned: 69.0
@@ -394,7 +396,7 @@ score:
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
     access_clarity: 53.2
     contract_governance: 31.8
@@ -402,7 +404,7 @@ score:
     developer_ergonomics: 33.1
     discoverability: 66.1
     operational_transparency: 7.1
-  previous_composite: 45.7
+  previous_composite: 46.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -418,9 +420,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 21.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -440,6 +442,7 @@ skill_count: 1
 skills:
 - name: saas-alerts-events-fetch
   slug: saas-alerts-events-fetch
+  url: https://artifacts.apis.io/saas-alerts/skills/saas-alerts-events-fetch.md
 slug: saas-alerts
 tags:
 - MSP

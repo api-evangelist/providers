@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 47.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -66,16 +68,31 @@ apis:
   baseurl_source: declared
   description: The Questions API from Fairing — 1 operation(s) for questions.
   name: Fairing Questions API
+  phrasing_intents:
+  - id: retrieve-questions
+    intent: List all questions
+    question: What questions are available in the Fairing Questions API?
+  phrasing_ops: 1
   slug: fairing-questions-api
 - baseURL: https://app.fairing.co/api
   baseurl_source: declared
   description: The Responses API from Fairing — 1 operation(s) for responses.
   name: Fairing Responses API
+  phrasing_intents:
+  - id: retrieve-responses
+    intent: List responses to questions
+    question: How do I see all the answers people have given to a question?
+  phrasing_ops: 1
   slug: fairing-responses-api
 - baseURL: https://app.fairing.co/api
   baseurl_source: declared
   description: The Sources API from Fairing — 1 operation(s) for sources.
   name: Fairing Sources API
+  phrasing_intents:
+  - id: post_sources
+    intent: Create a source
+    question: How do I create a source for a customer?
+  phrasing_ops: 1
   slug: fairing-sources-api
 artifact_total: 14
 common:
@@ -298,7 +315,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 76.6
     contract_governance: 18.2
@@ -312,7 +329,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.2
+  previous_composite: 47.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -329,8 +346,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -349,10 +366,13 @@ skill_count: 3
 skills:
 - name: post-sources
   slug: post-sources
+  url: https://artifacts.apis.io/fairing/skills/post-sources.md
 - name: retrieve-questions
   slug: retrieve-questions
+  url: https://artifacts.apis.io/fairing/skills/retrieve-questions.md
 - name: retrieve-responses
   slug: retrieve-responses
+  url: https://artifacts.apis.io/fairing/skills/retrieve-responses.md
 slug: fairing
 tags:
 - Post-Purchase

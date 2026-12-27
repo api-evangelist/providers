@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 35.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -62,26 +64,69 @@ apis:
   baseurl_source: declared
   description: Create, update and inspect enrichment campaigns.
   name: LeadGenius Campaigns API
+  phrasing_intents:
+  - id: createCampaign
+    intent: Create an enrichment campaign
+    question: How do I create a campaign that appends new contacts to my records?
+  - id: updateCampaign
+    intent: Update a campaign's webhook URL
+    question: How do I change the webhook URL on an existing campaign?
+  phrasing_ops: 2
   slug: leadgenius-campaigns-api
 - baseURL: https://leadgenius.com/api/v1/
   baseurl_source: declared
   description: Submit accounts and contacts that should be excluded from enrichment.
   name: LeadGenius Exclusion API
+  phrasing_intents:
+  - id: uploadExclusionRecords
+    intent: Exclude accounts and contacts from enrichment
+    question: How do I stop LeadGenius from enriching certain company records?
+  phrasing_ops: 1
   slug: leadgenius-exclusion-api
 - baseURL: https://leadgenius.com/api/v1/
   baseurl_source: declared
   description: Real-time single-record account/contact enrichment and contact append.
   name: LeadGenius Rapid Enrichment API
+  phrasing_intents:
+  - id: createRapidEnrichmentRequest
+    intent: Submit a rapid enrichment request
+    question: How do I enrich a company's record in real time?
+  - id: listEnrichmentRequests
+    intent: List rapid enrichment requests
+    question: Which rapid enrichment requests have I submitted?
+  - id: retrieveEnrichedRecord
+    intent: Get an enriched record
+    question: What data came back for a rapid enrichment request?
+  phrasing_ops: 3
   slug: leadgenius-rapid-enrichment-api
 - baseURL: https://leadgenius.com/api/v1/
   baseurl_source: declared
   description: Upload records to a campaign and retrieve enriched results.
   name: LeadGenius Records API
+  phrasing_intents:
+  - id: getUploadRequestSample
+    intent: Get a sample upload payload for a campaign
+    question: What field names and campaign identifier does a campaign need for enrichment records?
+  - id: uploadRecordsToCampaign
+    intent: Upload account and contact records to a campaign
+    question: How do I send up to 200 account and contact records to a campaign for enrichment?
+  - id: retrieveCampaignRecords
+    intent: Check a campaign's status and retrieve its records
+    question: Has my enrichment campaign finished, and what records came back?
+  phrasing_ops: 3
   slug: leadgenius-records-api
 - baseURL: https://leadgenius.com/api/v1/
   baseurl_source: declared
   description: Subscription usage and enrichment request statistics.
   name: LeadGenius Usage API
+  phrasing_intents:
+  - id: getApiUsageStats
+    intent: Check API subscription usage
+    question: How many records have I uploaded, enriched and deduplicated under my API subscription?
+  - id: getEnrichmentStats
+    intent: Get enrichment request statistics
+    question: How many enrichment requests have I made recently?
+  phrasing_ops: 2
   slug: leadgenius-usage-api
 - baseURL: https://leadgenius.com/api/v1/
   baseurl_source: declared
@@ -338,7 +383,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 34.0
     contract_governance: 18.2
@@ -346,7 +391,7 @@ score:
     developer_ergonomics: 8.7
     discoverability: 73.2
     operational_transparency: 23.8
-  previous_composite: 37.4
+  previous_composite: 37.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -369,8 +414,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -389,10 +434,13 @@ skill_count: 3
 skills:
 - name: Append a buying committee to an account with LeadGenius
   slug: leadgenius-append-buying-committee
+  url: https://artifacts.apis.io/leadgenius/skills/leadgenius-append-buying-committee.md
 - name: Run a batch enrichment campaign with LeadGenius
   slug: leadgenius-batch-campaign-enrichment
+  url: https://artifacts.apis.io/leadgenius/skills/leadgenius-batch-campaign-enrichment.md
 - name: Enrich a company in real time with LeadGenius
   slug: leadgenius-rapid-enrich-account
+  url: https://artifacts.apis.io/leadgenius/skills/leadgenius-rapid-enrich-account.md
 slug: leadgenius
 tags:
 - Company

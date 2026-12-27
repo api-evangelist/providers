@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: full
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 26.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 1
@@ -80,43 +82,125 @@ apis:
   baseurl_source: declared
   description: Audit and decision log access (Admin API).
   name: Cerbos Admin Audit API
+  phrasing_intents:
+  - id: adminListAuditLog
+    intent: List audit log entries
+    question: Can I see the audit trail of policy decisions Cerbos made?
+  phrasing_ops: 1
   slug: cerbos-admin-audit-api
 - baseURL: http://localhost:3592
   baseurl_source: declared
   description: Policy management (Admin API).
   name: Cerbos Admin Policies API
+  phrasing_intents:
+  - id: adminAddOrUpdatePolicy
+    intent: Add or update policies (POST)
+    question: How do I add or update policies with a POST request?
+  - id: adminAddOrUpdatePolicyPut
+    intent: Add or update policies (PUT)
+    question: Can I replace a policy definition with a PUT request?
+  - id: adminGetPolicy
+    intent: Get a policy by id
+    question: How do I fetch one policy definition by its id?
+  - id: adminListPolicies
+    intent: List policies
+    question: Which policies are defined in my policy store?
+  - id: adminInspectPolicies
+    intent: Inspect policy definitions
+    question: Can I see the full definitions of every policy in the store?
+  - id: adminDeletePolicy
+    intent: Delete a policy
+    question: How do I permanently delete a policy?
+  - id: adminDisablePolicy
+    intent: Disable a policy
+    question: How do I disable a policy without deleting it?
+  - id: adminEnablePolicy
+    intent: Enable a disabled policy
+    question: How do I re-enable a policy I disabled?
+  phrasing_ops: 8
   slug: cerbos-admin-policies-api
 - baseURL: http://localhost:3592
   baseurl_source: declared
   description: JSON schema management (Admin API).
   name: Cerbos Admin Schemas API
+  phrasing_intents:
+  - id: adminAddOrUpdateSchema
+    intent: Add or update JSON schemas
+    question: How do I upload a new JSON schema for my resources?
+  - id: adminGetSchema
+    intent: Get a schema by id
+    question: How do I fetch one schema definition by its id?
+  - id: adminDeleteSchema
+    intent: Delete a schema
+    question: How do I remove a schema definition?
+  - id: adminListSchemas
+    intent: List all schemas
+    question: Which schemas are defined in my policy admin?
+  phrasing_ops: 4
   slug: cerbos-admin-schemas-api
 - baseURL: http://localhost:3592
   baseurl_source: declared
   description: Policy store administration (Admin API).
   name: Cerbos Admin Store API
+  phrasing_intents:
+  - id: adminPurgeStoreRevisions
+    intent: Purge policy revision history
+    question: How do I clear the policy store's revision history?
+  - id: adminReloadStore
+    intent: Reload the policy store
+    question: How do I force the policy store to reload its policies?
+  phrasing_ops: 2
   slug: cerbos-admin-store-api
 - baseURL: http://localhost:3592
   baseurl_source: declared
   description: Evaluate authorization decisions.
   name: Cerbos Check API
+  phrasing_intents:
+  - id: checkResources
+    intent: Check whether a principal can act on resources
+    question: Can I check whether a user is allowed to read or write several resources at once?
+  phrasing_ops: 1
   slug: cerbos-check-api
 - baseURL: http://localhost:3592
   baseurl_source: declared
   description: Generate query plans for resource filtering.
   name: Cerbos Plan API
+  phrasing_intents:
+  - id: planResources
+    intent: Plan a principal's access to resources
+    question: Can I see the conditions under which a user can perform an action on a resource kind?
+  phrasing_ops: 1
   slug: cerbos-plan-api
 - baseURL: http://localhost:3592
   baseurl_source: declared
   description: PDP server metadata.
   name: Cerbos Server API
+  phrasing_intents:
+  - id: serverInfo
+    intent: Get the Cerbos PDP server version
+    question: Which version of the Cerbos PDP am I connected to?
+  - id: swaggerSpec
+    intent: Download the PDP server's OpenAPI spec
+    question: Where can I download the OpenAPI specification served by the PDP?
+  phrasing_ops: 2
   slug: cerbos-server-api
 - baseURL: localhost:3593
   baseurl_source: declared
   description: OpenID AuthZEN standards-compliant evaluation endpoints.
   name: Cerbos Auth ZEN API
+  phrasing_intents:
+  - id: authzenConfiguration
+    intent: Discover OpenID AuthZEN settings
+    question: Where can I find the OpenID AuthZEN discovery document?
+  - id: authzenEvaluation
+    intent: Check one subject's access to a resource
+    question: Can a given subject be allowed an action on a resource?
+  - id: authzenEvaluations
+    intent: Check access for many subjects in one request
+    question: Can I check authorization for several different subjects at once?
+  phrasing_ops: 3
   slug: cerbos-auth-zen-api
-artifact_total: 91
+artifact_total: 92
 collections:
 - collection_type: open
   name: Cerbos PDP REST Admin Audit API
@@ -565,9 +649,9 @@ score:
       score: 37.8
       weight: 0.15
     - against: base
-      contribution: 3.15
+      contribution: 3.2
       facet: open_source
-      score: 94.6
+      score: 95.1
       weight: 0.1
     - against: peer mean
       contribution: 1.51
@@ -577,15 +661,15 @@ score:
       weight: 0.1
     base: 63.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.18
+    uncapped: 71.23
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 75.8
     catalog_earned_first_party: 12.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 85.1
     contract_governance: 22.0
@@ -595,8 +679,8 @@ score:
     operational_transparency: 35.7
   open_source:
     applies: true
-    score: 94.6
-  previous_composite: 71.3
+    score: 95.1
+  previous_composite: 71.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -613,8 +697,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -637,8 +721,10 @@ security:
   name: Cerbos Trust Center
   slug: cerbos-trust-center
   summary_line: SOC 2
-skill_count: 1
+skill_count: 2
 skills:
+- name: cerbos-policy
+  slug: cerbos-policy-2
 - name: cerbos-policy
   slug: cerbos-policy
 slug: cerbos

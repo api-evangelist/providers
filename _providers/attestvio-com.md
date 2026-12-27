@@ -181,6 +181,7 @@ skill_count: 1
 skills:
 - name: dataset-tools
   slug: attestvio-com-dataset-tools
+  url: https://artifacts.apis.io/attestvio-com/skills/attestvio-com-dataset-tools.md
 slug: attestvio-com
 tags:
 - Company

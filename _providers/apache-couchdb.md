@@ -15,10 +15,10 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-12-20'
+  score: 28.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -106,7 +108,7 @@ apis:
   description: Server-level information and utilities
   name: Apache CouchDB Server API
   slug: apache-couchdb-server-api
-artifact_total: 131
+artifact_total: 135
 asyncapis:
 - description: AsyncAPI 2.6 description of the Apache CouchDB database `_changes` feed. CouchDB exposes a per-database, append-only stream of document mutations at `GET /{db}/_changes` (and `POST /{db}/_changes` for
   name: Apache CouchDB _changes Feed
@@ -271,6 +273,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/apache-couchdb-data-license.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://couchdb.apache.org/
 created: '2026-03-16'
 description: Apache CouchDB is an open-source distributed document-oriented NoSQL database governed by the Apache Software Foundation. It uses JSON for data storage, a RESTful HTTP/JSON API for all database operations, and the Couch Replication Protocol for multi-primary synchronization across servers, mobile devices, and browsers. CouchDB supports Mango queries, MapReduce views, and offline-first application architectures.
 examples:
@@ -532,6 +538,10 @@ json_structures:
   property_count: 3
   slug: apache-couchdb-write-response-structure
 jsonld:
+- class_count: 24
+  name: Apache Couchdb Context
+  property_count: 60
+  slug: apache-couchdb-context
 - class_count: 26
   name: Apache Couchdb Http Api Context
   property_count: 62
@@ -544,10 +554,10 @@ network: true
 overview: 'Apache CouchDB is listed with 9 APIs on the [APIs.io](https://apis.io/) network, including Authentication API, Changes API, Cluster API, and 6 more. Tagged areas include Apache, Database, Document Store, JSON, and NoSQL.
 
 
-  The Apache CouchDB catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Apache CouchDB catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Apache CouchDB''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, release notes, support, and 17 more developer resources.'
+  Apache CouchDB''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, release notes, support, and 18 more developer resources.'
 plans:
 - name: Apache CouchDB Plans Pricing
   plan_count: 3
@@ -582,6 +592,18 @@ rules:
     warn: 3
   slug: apache-couchdb-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 111
+  extends:
+  - spectral:oas
+  name: Apache CouchDB API Rules
+  rule_count: 70
+  severity_counts:
+    error: 63
+    hint: 0
+    info: 2
+    warn: 5
+  slug: apache-couchdb-rules
+- authorship: generated
   effective_rule_count: 74
   extends:
   - spectral:oas
@@ -595,7 +617,7 @@ rules:
   slug: apache-couchdb-spectral-rules
 score:
   band: developing
-  composite: 41.2
+  composite: 41.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -605,7 +627,7 @@ score:
       score: 24.6
       weight: 0.15
     - against: base
-      contribution: 0.19
+      contribution: 0.14
       facet: open_source
       score: 40.0
       weight: 0.1
@@ -615,20 +637,20 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 38.05
+    base: 38.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.19
+    uncapped: 41.68
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 36
     catalog_earned: 65.5
     catalog_earned_first_party: 0.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.5
   facets:
     access_clarity: 8.5
-    contract_governance: 13.6
+    contract_governance: 18.2
     contract_quality: 38.6
     developer_ergonomics: 70.9
     discoverability: 62.5
@@ -636,22 +658,25 @@ score:
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 40.9
+  previous_composite: 41.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 10
       marker_coverage: 100.0
       total: 10
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -670,6 +695,14 @@ security:
   name: Apache CouchDB Vulnerability Disclosure
   slug: apache-couchdb-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: apache-couchdb-authentication-session-flow
+  slug: apache-couchdb-authentication-session-flow
+  url: https://artifacts.apis.io/apache-couchdb/skills/apache-couchdb-authentication-session-flow.md
+- name: apache-couchdb-manage-document
+  slug: apache-couchdb-manage-document
+  url: https://artifacts.apis.io/apache-couchdb/skills/apache-couchdb-manage-document.md
 slug: apache-couchdb
 tags:
 - Apache

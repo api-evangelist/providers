@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 49.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -63,46 +65,151 @@ apis:
   baseurl_source: declared
   description: Business/Scale; trials get a daily preview of 100 lookups. Removed listings with their last known data, earlier versions of inspection reports and insurance records, and 6 months of change events.
   name: encarapi-com Archive API
+  phrasing_intents:
+  - id: getApiInspectionByIdVersions
+    intent: List inspection report versions
+    question: Which earlier inspection reports did we hold for a listing?
+  - id: getApiRecordByIdVersions
+    intent: List insurance record versions
+    question: What insurance history versions exist for a listing?
+  phrasing_ops: 2
   slug: encarapi-com-archive-api
 - baseURL: https://api.encarapi.com
   baseurl_source: declared
   description: Search & list vehicles
   name: encarapi-com Catalog API
+  phrasing_intents:
+  - id: getApiCatalog
+    intent: Search and list used cars
+    question: What is the newest used car listing in the Encar catalog?
+  phrasing_ops: 1
   slug: encarapi-com-catalog-api
 - baseURL: https://api.encarapi.com
   baseurl_source: declared
   description: Filter facets & valid values
   name: encarapi-com Discovery API
+  phrasing_intents:
+  - id: getApiEnums
+    intent: List valid filter values with counts
+    question: Which values are valid for each car filter field?
+  - id: getApiNav
+    intent: Get filter facets for a selection
+    question: What car makes are available in a city?
+  - id: getApiModelSearch
+    intent: Autocomplete car model suggestions
+    question: What car models match a partial name like 's63' or 'm3 coupe'?
+  phrasing_ops: 3
   slug: encarapi-com-discovery-api
 - baseURL: https://api.encarapi.com
   baseurl_source: declared
   description: 'Business/Scale (and trials). Used excavators from 굴삭기나라 (direct-nara.co.kr), Korea''s dedicated construction-equipment marketplace: crawler and wheeled excavators, with maker, model, year, operating ho'
   name: encarapi-com Equipment API
+  phrasing_intents:
+  - id: getApiCatalogEquipment
+    intent: List used excavators and construction equipment
+    question: What crawler excavators under 200 hours are for sale in Korea?
+  - id: getApiCatalogEquipmentEnums
+    intent: Get filter values for equipment listings
+    question: What weight class codes are valid for excavators?
+  - id: getApiCatalogEquipmentExport
+    intent: Download the full equipment inventory as CSV
+    question: Can I download all active excavators as a CSV?
+  phrasing_ops: 3
   slug: encarapi-com-equipment-api
 - baseURL: https://api.encarapi.com
   baseurl_source: declared
   description: Lease-takeover (리스) and rental (렌트) listings - same shape and filters as /api/catalog, kept separate because these price by monthly payment, not a purchase price.
   name: encarapi-com Leasing API
+  phrasing_intents:
+  - id: getApiCatalogLeasing
+    intent: List lease-takeover and rental listings
+    question: Which used cars can I lease or rent instead of buy?
+  phrasing_ops: 1
   slug: encarapi-com-leasing-api
 - baseURL: https://api.encarapi.com
   baseurl_source: declared
   description: 'Business/Scale. Trials can test the change feed (last 7 days) and bulk lookups (1,000 ids per day), but not the full export. Hold a local copy of the catalog: one bulk export for the baseline, then in'
   name: encarapi-com Sync API
+  phrasing_intents:
+  - id: getApiCatalogExport
+    intent: Download the full active car catalog as CSV
+    question: How do I get a complete copy of the active car catalog to keep locally?
+  - id: getApiCatalogChanges
+    intent: Get incremental catalog changes
+    question: How do I sync only the cars that were added, updated or removed since my last sync?
+  - id: postApiVehicleBulk
+    intent: Bulk fetch vehicle detail for up to 500 IDs
+    question: How do I backfill detailed vehicle data for a large batch of car IDs at once?
+  - id: postApiInspectionBulk
+    intent: Bulk fetch inspection reports for up to 500 IDs
+    question: How do I get inspection reports for a batch of car IDs in one request?
+  - id: postApiRecordBulk
+    intent: Bulk fetch insurance records for up to 500 IDs
+    question: How do I bulk fetch insurance history records for a list of car IDs?
+  phrasing_ops: 5
   slug: encarapi-com-sync-api
 - baseURL: https://api.encarapi.com
   baseurl_source: declared
   description: Downloadable make/model/badge lists (CSV). Fetch once, cache for a day, and drive your dropdowns from these - no offline mapping, no per-click facet calls.
   name: encarapi-com Taxonomy API
+  phrasing_intents:
+  - id: getApiTaxonomyMakesCsv
+    intent: Download the makes list as CSV
+    question: How do I get every car make with its active listing count in a CSV?
+  - id: getApiTaxonomyModelsCsv
+    intent: Download the models list as CSV
+    question: How do I get every model with its active listing count in a CSV?
+  - id: getApiTaxonomyBadgesCsv
+    intent: Download the badges list as CSV
+    question: How do I get every badge with its active listing count in a CSV?
+  - id: getApiTaxonomyOptionPackages
+    intent: Look up option codes and packages
+    question: What do the option codes and packages mean on a car listing?
+  phrasing_ops: 4
   slug: encarapi-com-taxonomy-api
 - baseURL: https://api.encarapi.com
   baseurl_source: declared
   description: 'Business/Scale (and trials). Encar''s truck, bus and special-vehicle marketplace (화물·특장·버스): cargo trucks (Porter, Bongo, Mighty, Xcient ...), wing bodies, dump and construction trucks, cranes, tankers'
   name: encarapi-com Trucks API
+  phrasing_intents:
+  - id: getApiCatalogTrucks
+    intent: List trucks, buses and special vehicles
+    question: What cargo trucks and buses are for sale in Korea?
+  - id: getApiCatalogTrucksById
+    intent: Get one truck listing with inspection report
+    question: What are the dimensions and inspection report of a specific truck?
+  - id: getApiCatalogTrucksEnums
+    intent: List valid truck filter values
+    question: Which body types and fuels can I filter trucks by?
+  - id: getApiCatalogTrucksExport
+    intent: Download the full truck inventory as CSV
+    question: Can I download every active truck listing as a CSV?
+  phrasing_ops: 4
   slug: encarapi-com-trucks-api
 - baseURL: https://api.encarapi.com
   baseurl_source: declared
   description: Per-vehicle detail, history & inspection
   name: encarapi-com Vehicle API
+  phrasing_intents:
+  - id: postApiVehicleByIdRefresh
+    intent: Request a refresh of a listing's detail bundle
+    question: How do I get the latest vehicle, insurance and inspection detail for a listing?
+  - id: getApiVehicleByVinByVin
+    intent: Look up a vehicle by VIN
+    question: What is the VIN history of a car, including every listing it has had?
+  - id: getApiVehicleById
+    intent: Get full vehicle detail and photos
+    question: What are the full specifications, photos and equipment of a listing?
+  - id: getApiRecordById
+    intent: Get a vehicle's accident and ownership record
+    question: How many accidents and repairs has a car had?
+  - id: getApiPriceCheckById
+    intent: Check a listing's price against the market
+    question: Is this car priced below, in line with or above market?
+  - id: getApiInspectionById
+    intent: Get a vehicle's inspection report
+    question: What does the official inspection report say about a car?
+  phrasing_ops: 6
   slug: encarapi-com-vehicle-api
 artifact_total: 22
 common:
@@ -311,13 +418,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 44.01
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 72.0
     catalog_earned_first_party: 12.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 36.2
     contract_governance: 19.7
@@ -331,7 +438,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.8
+  previous_composite: 44.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -348,8 +455,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

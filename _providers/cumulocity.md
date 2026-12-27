@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -9,18 +9,20 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    cli: quarter
-    consent_identity: false
+    cli: full
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
@@ -30,7 +32,7 @@ agent_readiness:
     idempotency: false
     markdown_negotiation: na
     mcp_registry_listing: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
@@ -39,16 +41,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-12-20'
+  score: 39.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 154
   human_in_the_loop: 9
@@ -56,7 +60,7 @@ agentic_access:
   operation_count: 278
   slug: cumulocity-agentic-access
   summary_line: 278 operations · 154 acting · 9 human-in-the-loop
-api_count: 4
+api_count: 8
 apis:
 - baseURL: mqtt://{tenant}.cumulocity.com:1883
   baseurl_source: declared
@@ -1118,7 +1122,7 @@ apis:
     question: Where are the user, group and role collection URIs?
   phrasing_ops: 1
   slug: cumulocity-user-api-api
-artifact_total: 209
+artifact_total: 226
 asyncapis:
 - description: Constrained-device MQTT broker fronting the Cumulocity REST API with a CSV-based SmartREST 2.0 payload format that saves up to 80% of mobile traffic versus JSON. Supports static templates for common o
   name: Cumulocity MQTT and SmartREST API
@@ -1785,18 +1789,54 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cumulocity.png
 json_schemas:
+- name: AlarmDefinition
+  property_count: 8
+  slug: cumulocity-alarm-definition
 - name: Cumulocity Alarm
   property_count: 12
   slug: cumulocity-alarm
+- name: AssetDefinition
+  property_count: 8
+  slug: cumulocity-asset-definition
+- name: Asset
+  property_count: 14
+  slug: cumulocity-asset
+- name: ConnectorSpecification
+  property_count: 9
+  slug: cumulocity-connector-specification
 - name: Cumulocity Event
   property_count: 8
   slug: cumulocity-event
+- name: ExplorerMessage
+  property_count: 15
+  slug: cumulocity-explorer-message
 - name: Cumulocity Managed Object
   property_count: 22
   slug: cumulocity-managed-object
+- name: Mapping
+  property_count: 35
+  slug: cumulocity-mapping
+- name: MappingStatus
+  property_count: 23
+  slug: cumulocity-mapping-status
+- name: MeasurementDefinition
+  property_count: 8
+  slug: cumulocity-measurement-definition
 - name: Cumulocity Measurement
   property_count: 7
   slug: cumulocity-measurement
+- name: PaginatedDefinitionList
+  property_count: 5
+  slug: cumulocity-paginated-definition-list
+- name: PropertyDefinition
+  property_count: 9
+  slug: cumulocity-property-definition
+- name: ServiceConfiguration
+  property_count: 34
+  slug: cumulocity-service-configuration
+- name: TestResult
+  property_count: 10
+  slug: cumulocity-test-result
 json_structures:
 - name: Cumulocity Alarm Structure
   property_count: 12
@@ -1810,11 +1850,15 @@ jsonld:
   property_count: 22
   slug: cumulocity-context
 layout: provider
+mcp_servers:
+- description: Open-source Model Context Protocol server published by the Cumulocity-IoT GitHub organization that exposes Cumulocity device management, measurements, alarms and dynamic-mapper tools over the MCP prot
+  name: Cumulocity MCP Server
+  slug: mcp-server-c8y
 modified: '2026-05-25'
 name: Cumulocity
 nav: Providers
 network: true
-overview: 'Cumulocity publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 62 APIs, including MQTT and SmartREST API, MQTT Service API, Alarms API, and 59 more. Tagged areas include IoT, Industrial IoT, AIoT, Device Management, and Digital Twin.
+overview: 'Cumulocity publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 62 APIs, including MQTT and SmartREST API, MQTT Service API, Alarms API, and 59 more. Tagged areas include IoT, Industrial IoT, AIoT, Device Management, and Digital Twin.
 
 
   The Cumulocity catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
@@ -1869,16 +1913,21 @@ rules:
     info: 4
     warn: 4
   slug: cumulocity-rules
+scopes:
+- name: Cumulocity Scopes
+  scope_count: 0
+  slug: cumulocity-scopes
+  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 68.7
+  composite: 72.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.57
+      contribution: 3.96
       facet: regulatory
       mean: 15.1
-      score: 32.2
+      score: 41.5
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -1886,40 +1935,43 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 63.55
+    base: 65.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.74
+    uncapped: 72.16
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 48
     catalog_earned: 79.5
     catalog_earned_first_party: 12.0
     catalog_gap: 35.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.4
+  delta: 3.5
   facets:
     access_clarity: 74.5
-    contract_governance: 13.6
-    contract_quality: 75.0
-    developer_ergonomics: 70.2
-    discoverability: 80.4
+    contract_governance: 31.8
+    contract_quality: 78.8
+    developer_ergonomics: 65.7
+    discoverability: 78.3
     operational_transparency: 47.6
-  previous_composite: 71.1
+  previous_composite: 68.7
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
-      callable: 8.8
+      callable: 8.3
       derived: 0
-      marker_coverage: 86.7
-      total: 60
+      marker_coverage: 81.3
+      total: 64
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 41.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1934,6 +1986,17 @@ security:
   name: Cumulocity Domain Security
   slug: cumulocity-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: query-device-telemetry
+  slug: cumulocity-query-device-telemetry
+  url: https://artifacts.apis.io/cumulocity/skills/cumulocity-query-device-telemetry.md
+- name: raise-and-resolve-alarm
+  slug: cumulocity-raise-and-resolve-alarm
+  url: https://artifacts.apis.io/cumulocity/skills/cumulocity-raise-and-resolve-alarm.md
+- name: send-device-operation
+  slug: cumulocity-send-device-operation
+  url: https://artifacts.apis.io/cumulocity/skills/cumulocity-send-device-operation.md
 slug: cumulocity
 tags:
 - IoT

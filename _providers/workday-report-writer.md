@@ -13,18 +13,19 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: quarter
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
@@ -39,16 +40,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: documented
+    rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-12-20'
+  score: 39.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -180,7 +183,7 @@ apis:
     question: Can I rename an existing Prism Analytics table?
   phrasing_ops: 4
   slug: workday-report-writer-tables-api
-artifact_total: 59
+artifact_total: 64
 collections:
 - collection_type: postman
   name: Workday Report Writer Workday Prism Analytics Buckets agentDefinition API
@@ -240,6 +243,100 @@ collections:
   name: Workday Report Writer Workday WQL API
   slug: open-workday-report-writer-wql
 common:
+- group: operate
+  href: https://artifacts.apis.io/workday-report-writer/rate-limits/workday-report-writer-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/workday-report-writer-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/workday-report-writer/rules/workday-report-writer-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/workday-report-writer-rules.yml
+- group: design
+  href: https://artifacts.apis.io/workday-report-writer/rules/workday-report-writer-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/workday-report-writer-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/workday-report-writer/json-ld/workday-report-writer-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/workday-report-writer-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/workday-report-writer/vocabulary/workday-report-writer-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/workday-report-writer-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/workday-report-writer/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/workday-report-writer/data-model/workday-report-writer-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/workday-report-writer-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/workday-report-writer/conventions/workday-report-writer-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/workday-report-writer-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/workday-report-writer/lifecycle/workday-report-writer-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/workday-report-writer-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/workday-report-writer/errors/workday-report-writer-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/workday-report-writer-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/workday-report-writer/conformance/workday-report-writer-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/workday-report-writer-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/workday-report-writer/overlays/workday-report-writer-agentdefinition-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/workday-report-writer-agentdefinition-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/workday-report-writer/llms/workday-report-writer-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/workday-report-writer-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/workday-report-writer/well-known/workday-report-writer-explore-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/workday-report-writer-explore-security.txt
+- group: agent
+  href: https://artifacts.apis.io/workday-report-writer/well-known/workday-report-writer-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/workday-report-writer-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/workday-report-writer/hosts/workday-report-writer-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/workday-report-writer-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/workday-report-writer/vendors/workday-report-writer-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/workday-report-writer-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/workday-report-writer/packages/workday-report-writer-packages.yml
+  title: ''
+  type: Packages
+  url: packages/workday-report-writer-packages.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://signin.resourcecenter.workday.com/login/login.htm?fromURI=%2Fapp%2Fworkdayciam_workdaycommunity_1%2Fexk1lccolxpyQ8feC4x7%2Fsso%2Fsaml%3FSAMLRequest%3DfVJNb%252BIwEL3zKyrfiXGUlK4FSFnYDyQKtLB72AsanElrNbZTj7OFf9%252BQ9HOlZU72eN7ze88eEZiyklkd7u0tPtZIoXfR1MGUlmR7OGa1t9IBaZIWDJIMSm6y64WMo4GsvAtOuZL9AzuPAiL0QTvbweazMVstvy1WP%252BbLXXyV5EWh9nmRAsA%252B3SeAapjEySDJh5heQhFDkabDDvobPTU8Y9bQsl7HRlTj3FIAG5r%252BIL7si7gfJ1shpPgihfjTQWeNWW0htPD7ECqSnJO%252Bs9pGHsnVXqFCG9BHT84%252F5HCMlDMcqoq%252F7JUGs3tdO2Nqq8NxJzgeHkSpmlQO1fHmqsBpchhyIsdPyXSXr19y%252B6ptru3d%252Bbj23RDJn9vtur9ebbYdSfYa49RZqg36Dfq%252FWuGv28W7ozdhn1yclHBQxCYt0%252Bi0l21yfnIWOeIfR9%252FBlVw2uueztSu1Orb9U3133kD4vz0Ribaj837Rjko0oMssz5snIPbGk5Wle5p6hIBjFnyN7IJPep2Yz%252F938gw%253D%26RelayState%3Dhttps%253A%252F%252Fcommunity.workday.com%252Ftrust%252Fstatus
 - group: commercial
   href: https://artifacts.apis.io/workday-report-writer/plans/workday-report-writer-plans-pricing.yml
   title: ''
@@ -253,7 +350,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/workday-report-writer/capabilities/workday-report-writer-capability-edges.yml
   title: Workday Report Writer Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/workday-report-writer-capability-edges.yml
 - group: company
   title: ''
@@ -303,18 +400,10 @@ common:
   title: ''
   type: Portal
   url: https://developer.workday.com/about
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://doc.workday.com/reader/J1YvI9CYZUWl1U7_PSHyHA/KfHiRHLBJB0O63TxIyZCFA
 - group: docs
   title: ''
   type: Documentation
   url: https://community.workday.com/api
-- group: auth
-  title: ''
-  type: Authentication
-  url: https://doc.workday.com/admin-guide/en-us/workday-api/authentication/index.html
 - group: start
   title: ''
   type: Sandbox
@@ -323,10 +412,6 @@ common:
   title: ''
   type: Hub
   url: https://community.workday.com/
-- group: operate
-  title: ''
-  type: RateLimits
-  url: https://doc.workday.com/reader/J1YvI9CYZUWl1U7_PSHyHA/a3a_TL5Tde61ZFJKLtycjg
 - group: commercial
   title: ''
   type: TermsOfService
@@ -426,6 +511,11 @@ json_schemas:
 - name: Workday Prism Analytics Table Schema
   property_count: 1
   slug: workday-report-writer-prism-table
+jsonld:
+- class_count: 16
+  name: Workday Report Writer Context
+  property_count: 39
+  slug: workday-report-writer-context
 layout: provider
 modified: '2026-05-19'
 name: Workday Report Writer
@@ -434,10 +524,10 @@ network: true
 overview: 'Workday Report Writer publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Agent Definition API, Buckets API, Custom Reports API, and 6 more. Tagged areas include Analytics, Enterprise, ERP, Finance, and HRMS.
 
 
-  The Workday Report Writer catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Workday Report Writer catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Workday Report Writer''s developer surface includes authentication, developer portal, getting-started guide, documentation, sandbox, support, engineering blog, and 26 more developer resources.'
+  Workday Report Writer''s developer surface includes authentication, developer portal, documentation, sandbox, support, engineering blog, signup flow, and 42 more developer resources.'
 plans:
 - name: Workday Report Writer Plans Pricing
   plan_count: 1
@@ -459,19 +549,36 @@ rules:
     info: 2
     warn: 3
   slug: workday-report-writer-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 111
+  extends:
+  - spectral:oas
+  name: Workday Report Writer API Rules
+  rule_count: 70
+  severity_counts:
+    error: 52
+    hint: 0
+    info: 11
+    warn: 7
+  slug: workday-report-writer-rules
+scopes:
+- name: Workday Report Writer Scopes
+  scope_count: 0
+  slug: workday-report-writer-scopes
+  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 49.8
+  band: strong
+  composite: 59.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.71
+      contribution: 3.63
       facet: regulatory
       mean: 15.1
-      score: 19.8
+      score: 39.3
       weight: 0.15
     - against: base
-      contribution: 0.02
+      contribution: -0.72
       facet: open_source
       score: 50.0
       weight: 0.1
@@ -481,44 +588,47 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.82
+    base: 57.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.84
+    uncapped: 59.43
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 47.7
+    artifact_dirs: 44
+    catalog_earned: 61.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.4
+    catalog_gap: 53.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 9.6
   facets:
     access_clarity: 53.2
-    contract_governance: 9.8
-    contract_quality: 61.6
-    developer_ergonomics: 57.0
-    discoverability: 62.5
-    operational_transparency: 38.1
+    contract_governance: 35.6
+    contract_quality: 69.7
+    developer_ergonomics: 58.7
+    discoverability: 69.6
+    operational_transparency: 47.6
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 52.4
+  previous_composite: 49.8
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 8
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 39.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -535,7 +645,15 @@ security:
 - kind: trust-center
   name: Workday Report Writer Trust Center
   slug: workday-report-writer-trust-center
-  summary_line: SOC 2, ISO 27001, FedRAMP, GDPR
+  summary_line: trust center published
+skill_count: 2
+skills:
+- name: workday-report-writer-tables-create-update
+  slug: workday-report-writer-tables-create-update
+  url: https://artifacts.apis.io/workday-report-writer/skills/workday-report-writer-tables-create-update.md
+- name: workday-report-writer-upload-file-to-bucket
+  slug: workday-report-writer-upload-file-to-bucket
+  url: https://artifacts.apis.io/workday-report-writer/skills/workday-report-writer-upload-file-to-bucket.md
 slug: workday-report-writer
 solutions:
 - description: End-to-end workforce and people analytics built on Report Writer, RaaS, and WQL across the Workday HCM suite.

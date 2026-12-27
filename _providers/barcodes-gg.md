@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -62,26 +64,93 @@ apis:
   baseurl_source: declared
   description: Usage of the calling token.
   name: Barcodes.GG Account API
+  phrasing_intents:
+  - id: getTokenUsage
+    intent: Check my API token's usage
+    question: How many requests has my API token used and how many remain?
+  phrasing_ops: 1
   slug: barcodes-gg-account-api
 - baseURL: https://barcodes.gg/api
   baseurl_source: declared
   description: Barcode to product, and style code to barcodes (v2).
   name: Barcodes.GG Barcodes API
+  phrasing_intents:
+  - id: lookupBarcode
+    intent: Look up a product by barcode
+    question: What product and size does a given UPC or EAN barcode belong to?
+  - id: lookupBarcodesBySku
+    intent: List barcodes for a style code
+    question: Which barcodes are held for a style code, with their sizes?
+  phrasing_ops: 2
   slug: barcodes-gg-barcodes-api
 - baseURL: https://barcodes.gg/api
   baseurl_source: declared
   description: Product images. No token needed.
   name: Barcodes.GG Images API
+  phrasing_intents:
+  - id: getImageByUid
+    intent: Get a product image by unique ID
+    question: How do I fetch the image of one exact product variant from its unique ID?
+  - id: getImageByStyleCode
+    intent: Get a product image by style code
+    question: How do I get the image stored for a style code?
+  phrasing_ops: 2
   slug: barcodes-gg-images-api
 - baseURL: https://barcodes.gg/api
   baseurl_source: declared
   description: Unversioned v1 endpoints that remain available. They do not add the v2 response metadata to error responses.
   name: Barcodes.GG Legacy v1 API
+  phrasing_intents:
+  - id: lookupBarcodeV1
+    intent: Look up a product by barcode (v1)
+    question: How do I resolve a UPC or EAN to a product and size with the v1 API?
+  - id: lookupBarcodesBySkuV1
+    intent: List barcodes for a style code (v1)
+    question: How do I get every barcode stored for a style code with the v1 API?
+  - id: searchProductsV1
+    intent: Search products (v1)
+    question: How do I search products by text with the v1 API?
+  - id: lookupProductBySkuV1
+    intent: Get a product by style code (v1)
+    question: How do I fetch the first product stored under a style code with the v1 API?
+  - id: listLatestProductsV1
+    intent: List latest products (v1)
+    question: How do I list products added in the last 7 days with the v1 API?
+  - id: getProductDetailsV1
+    intent: Get product details with the size run (v1)
+    question: How do I get a product's full size run with EAN and UPC for each size using v1?
+  phrasing_ops: 6
   slug: barcodes-gg-legacy-v1-api
 - baseURL: https://barcodes.gg/api
   baseurl_source: declared
   description: Product search, lookup, details and release lists (v2).
   name: Barcodes.GG Products API
+  phrasing_intents:
+  - id: searchProducts
+    intent: Search products by name or style code
+    question: How do I find a sneaker by its style code?
+  - id: searchProductsBulk
+    intent: Look up many style codes at once
+    question: Can I resolve a batch of style codes in one call?
+  - id: lookupProductBySku
+    intent: Get all variants for a style code
+    question: What sizes and colours are stored under a style code?
+  - id: lookupProductByUid
+    intent: Get one product variant by unique ID
+    question: How do I fetch a single product variant when I have its unique ID?
+  - id: getProductDetails
+    intent: Get a product with its full size run
+    question: What sizes and barcodes does a product come in?
+  - id: listUpcomingProducts
+    intent: List products coming out soon
+    question: Which sneakers are releasing in the coming months?
+  - id: listLatestProducts
+    intent: List products recently added to the database
+    question: What's the newest product in the database?
+  - id: getProductAlternatives
+    intent: Map a product across StockX and GOAT
+    question: What StockX and GOAT SKU and slug does a product have?
+  phrasing_ops: 8
   slug: barcodes-gg-products-api
 artifact_total: 19
 common:
@@ -311,13 +380,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 55.06
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
@@ -331,7 +400,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.7
+  previous_composite: 55.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -348,8 +417,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -369,6 +438,7 @@ skill_count: 1
 skills:
 - name: barcodes-gg-search-and-detail
   slug: barcodes-gg-search-and-detail
+  url: https://artifacts.apis.io/barcodes-gg/skills/barcodes-gg-search-and-detail.md
 slug: barcodes-gg
 tags:
 - Company

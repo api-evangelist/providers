@@ -37,22 +37,24 @@ agent_readiness:
     mcp_server: platform
     mcp_tool_quality: na
     model_metadata: na
-    onboarding_descriptor: false
+    onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.6
-  scored_at: '2026-12-20'
+  score: 44.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -115,6 +117,7 @@ apis:
   slug: deepl-correcttext-api
 - baseURL: https://api.deepl.com/v3
   baseurl_source: declared
+  conformant_ops: 1
   description: Please note that this is the spec for the (old) v2 glossary endpoint. We recommend users switch to the newer v3 glossary endpoints, which support editability and multilinguality. The *glossary* functi
   name: DeepL Manage Glossaries API
   phrasing_intents:
@@ -140,6 +143,7 @@ apis:
   slug: deepl-manageglossaries-api
 - baseURL: https://api.deepl.com/v3
   baseurl_source: declared
+  conformant_ops: 0
   description: The *glossary* functions allow you to create, inspect, edit and delete glossaries. Glossaries created with the glossary function can be used in translate requests by specifying the `glossary_id` param
   name: DeepL Manage Multilingual Glossaries API
   phrasing_intents:
@@ -171,6 +175,7 @@ apis:
   slug: deepl-managemultilingualglossaries-api
 - baseURL: https://api.deepl.com/v3
   baseurl_source: declared
+  conformant_ops: 0
   description: 'The *Spoken Terms* functions allow you to create, inspect, edit and delete Spoken Terms collections. Spoken Terms improve speech recognition in the Voice API: they ensure specific words and phrases, s'
   name: DeepL Manage Spoken Terms API
   phrasing_intents:
@@ -202,6 +207,7 @@ apis:
   slug: deepl-managespokenterms-api
 - baseURL: https://api.deepl.com/v3
   baseurl_source: declared
+  conformant_ops: 4
   description: Information about API usage and value ranges
   name: DeepL Meta Information API
   phrasing_intents:
@@ -241,6 +247,7 @@ apis:
   slug: deepl-rephrasetext-api
 - baseURL: https://api.deepl.com/v3
   baseurl_source: declared
+  conformant_ops: 0
   description: The Style Rules API from DeepL — 5 operation(s) for style rules.
   name: DeepL Style Rules API
   phrasing_intents:
@@ -298,6 +305,7 @@ apis:
   slug: deepl-translatetext-api
 - baseURL: https://api.deepl.com/v3
   baseurl_source: declared
+  conformant_ops: 0
   description: 'The translation memory endpoints allow you to manage your account''s translation memories, used to store and reuse previously created translations. You can list and retrieve translation memories, page '
   name: DeepL Translation Memories API
   phrasing_intents:
@@ -357,10 +365,11 @@ apis:
   slug: deepl-managestyleprofiles-api
 - baseURL: https://api.deepl.com
   baseurl_source: declared
+  conformant_ops: 0
   description: 'The example document endpoints allow you to manage your account''s example documents. An example document is a document written in the language you translate into. Translations that reference it adapt '
   name: DeepL Example Documents API
   slug: deepl-exampledocuments-api
-artifact_total: 62
+artifact_total: 67
 asyncapis:
 - description: WebSocket streaming API for real-time voice transcription and translation. After obtaining a streaming URL and token via the REST API (POST /v3/voice/realtime), establish a WebSocket connection to str
   name: DeepL Voice API - WebSocket Streaming
@@ -717,6 +726,25 @@ common:
   title: ''
   type: DataLicense
   url: data-license/deepl-data-license.yml
+- group: start
+  href: https://artifacts.apis.io/deepl/well-known/deepl-api-onboarding.json
+  title: API Onboarding Descriptor (derived from a recorded agent onboarding, 2026-12-19)
+  type: APIOnboarding
+  url: well-known/deepl-api-onboarding.json
+- group: auth
+  title: Operation Certification (live-call conformance, 5 operations, 2026-12-19)
+  type: Certification
+  url: https://artifacts.apis.io/deepl/certification/status.yml
+- group: design
+  href: https://artifacts.apis.io/deepl/json-ld/deepl-agent-onboarding-howto.jsonld
+  title: 'HowTo: translate a document with an AI agent and DeepL'
+  type: JSONLD
+  url: json-ld/deepl-agent-onboarding-howto.jsonld
+- group: design
+  href: https://artifacts.apis.io/deepl/json-ld/deepl-agent-onboarding-faq.jsonld
+  title: 'FAQ: agent onboarding with DeepL'
+  type: JSONLD
+  url: json-ld/deepl-agent-onboarding-faq.jsonld
 created: '2024-11-07'
 description: DeepL is an AI-powered translation service that delivers high-quality machine translation between dozens of languages, with support for context-aware translation, document translation, glossaries, and rephrasing/improvement via DeepL Write. The DeepL API is offered in Pro and Free tiers and exposes endpoints for text translation, document translation, glossaries, language metadata, usage, and write/rephrase.
 finops:
@@ -763,6 +791,14 @@ json_schemas:
   property_count: 0
   slug: deepl-voice-target-media-content-type
 jsonld:
+- class_count: 0
+  name: Deepl Agent Onboarding Faq Context
+  property_count: 0
+  slug: deepl-agent-onboarding-faq
+- class_count: 0
+  name: Deepl Agent Onboarding Howto Context
+  property_count: 0
+  slug: deepl-agent-onboarding-howto
 - class_count: 3
   name: Deepl Context
   property_count: 9
@@ -779,10 +815,10 @@ network: true
 overview: 'DeepL publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Voice API, Admin API, Correct Text API, and 14 more. Tagged areas include Artificial Intelligence, Deep Learning, Glossary, Localization, and Machine Learning.
 
 
-  The DeepL catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
+  The DeepL catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  DeepL''s developer surface includes CLI, changelog, support, signup flow, getting-started guide, API reference, authentication, and 59 more developer resources.'
+  DeepL''s developer surface includes CLI, changelog, support, signup flow, getting-started guide, API reference, authentication, and 63 more developer resources.'
 plans:
 - name: DeepL Plans Pricing
   plan_count: 6
@@ -895,8 +931,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -923,10 +959,13 @@ skill_count: 3
 skills:
 - name: deepl-translate-documents
   slug: deepl-translate-documents
+  url: https://artifacts.apis.io/deepl/skills/deepl-translate-documents.md
 - name: translate-text
   slug: deepl-translate-text
+  url: https://artifacts.apis.io/deepl/skills/deepl-translate-text.md
 - name: deepl-voiceapi-stream-reconnect
   slug: deepl-voiceapi-stream-reconnect
+  url: https://artifacts.apis.io/deepl/skills/deepl-voiceapi-stream-reconnect.md
 slug: deepl
 tags:
 - Artificial Intelligence
@@ -937,5 +976,12 @@ tags:
 - Machine Translation
 - Translation
 - Real-Time
+use_cases:
+- description: Upload Word, PowerPoint, PDF, HTML or text files and download them translated, layout preserved.
+  name: Translate documents with formatting intact
+- description: Translate strings and messages between 30+ languages with automatic source detection.
+  name: Translate text in an agent or app
+- description: Apply glossaries, style rules and translation memories so product and brand terms translate the same way every time.
+  name: Keep terminology consistent
 website: https://www.deepl.com/
 ---

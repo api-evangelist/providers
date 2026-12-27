@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -64,26 +66,102 @@ apis:
   baseurl_source: declared
   description: A set of non resource based endpoints that power various components within Apperio. These endpoints primarily support discovery and data investigation.
   name: Apperio Analytics API
+  phrasing_intents:
+  - id: getApiV1DataAnalytics
+    intent: Get analytics data over a date range
+    question: How much work-in-progress did we have last month?
+  phrasing_ops: 1
   slug: apperio-analytics-api
 - baseURL: https://app.apperio.com/api/v1
   baseurl_source: declared
   description: The e-billing endpoints provide access to the e-billing invoices in Apperio. They allow you to retrieve information about the invoices and the approval workflow, and also to approve and reject invoice
   name: Apperio E-billing API
+  phrasing_intents:
+  - id: getApiV1EbillingInvoicesByInvoiceId
+    intent: Get an e-billing invoice
+    question: What are the details of an e-billing invoice?
+  - id: postApiV1EbillingInvoicesByInvoiceIdStatus
+    intent: Change an e-billing invoice's status
+    question: How do I mark an e-bill as queried?
+  - id: getApiV1EbillingInvoicesByInvoiceIdApprovalWorkflow
+    intent: Get an e-bill's approval workflow
+    question: Which approval steps does an e-bill go through?
+  - id: postApiV1EbillingInvoicesByInvoiceIdApprovalStateByInvoiceApprovalStateIdApprove
+    intent: Approve an e-bill
+    question: How do I approve an e-bill?
+  - id: postApiV1EbillingInvoicesByInvoiceIdApprovalStateByInvoiceApprovalStateIdReject
+    intent: Reject an e-bill
+    question: How do I reject an e-bill?
+  - id: postApiV1EbillingInvoicesByInvoiceIdApprovalStateByInvoiceApprovalStateIdAdjust
+    intent: Adjust an e-bill's payable amount
+    question: How do I change the amount an e-bill is payable?
+  - id: postApiV1EbillingInvoicesByInvoiceIdApprovalStateByInvoiceApprovalStateIdQuery
+    intent: Query an e-bill
+    question: How do I ask questions about an e-bill?
+  - id: putApiV1EbillingInvoicesByInvoiceIdAttributes
+    intent: Set attributes on an e-bill
+    question: How do I set custom attributes on an e-bill?
+  phrasing_ops: 13
   slug: apperio-e-billing-api
 - baseURL: https://app.apperio.com/api/v1
   baseurl_source: declared
   description: 'The filter endpoints provide resource discovery in Apperio. This has two basic mechanisms. Firstly there are the resource discovery endpoints. These are: * `/api/v1/filter/engagements/` * `/api/v1/fil'
   name: Apperio Filter API
+  phrasing_intents:
+  - id: getApiV1FilterEngagements
+    intent: Search matters
+    question: Which matters are over budget or nearly so?
+  - id: getApiV1FilterInvoices
+    intent: Search invoices
+    question: Which invoices are flagged or have withholding tax?
+  - id: getApiV1FilterMatterTags
+    intent: Search matter tags
+    question: Which matter tags have the most matters tagged?
+  - id: getApiV1FilterMatterTagSets
+    intent: List matter tag sets
+    question: What matter tag sets exist for grouping matters?
+  - id: getApiV1FilterMatterTagSetsByMatterTagSetId
+    intent: Get a matter tag set
+    question: What does a specific matter tag set contain?
+  - id: postApiV1FilterMatterTagSetsByMatterTagSetIdMatterTags
+    intent: Create a matter tag
+    question: How do I create a new tag for grouping matters?
+  - id: getApiV1FilterMatterTagSetsByMatterTagSetIdMatterTagsByMatterTagId
+    intent: Get a matter tag in a tag set
+    question: What name does a particular tag go by in a matter tag set?
+  - id: putApiV1FilterMatterTagSetsByMatterTagSetIdMatterTagsByMatterTagId
+    intent: Rename a matter tag
+    question: How do I rename an existing matter tag?
+  phrasing_ops: 11
   slug: apperio-filter-api
 - baseURL: https://app.apperio.com/api/v1
   baseurl_source: declared
   description: A set of endpoints returning information about a specific matter.
   name: Apperio Matter information API
+  phrasing_intents:
+  - id: getApiV1MattersByMatterIdHeader
+    intent: Get a matter's header data
+    question: What does the matter header show for a client matter?
+  phrasing_ops: 1
   slug: apperio-matter-information-api
 - baseURL: https://app.apperio.com/api/v1
   baseurl_source: declared
   description: The users endpoints allow you to manage your API tokens. Tokens are used to authenticate requests to the Apperio API. You can list your existing tokens, delete tokens that are no longer needed, and ac
   name: Apperio Users API
+  phrasing_intents:
+  - id: getApiV1UsersTokens
+    intent: List my API tokens
+    question: Which API tokens do I currently have?
+  - id: postApiV1UsersTokens
+    intent: Create an API token
+    question: How do I get a new API token?
+  - id: deleteApiV1UsersTokensByTokenId
+    intent: Delete an API token
+    question: How do I permanently remove an API token?
+  - id: putApiV1UsersTokensByTokenIdStatus
+    intent: Activate or deactivate an API token
+    question: Can I temporarily disable a token without deleting it?
+  phrasing_ops: 4
   slug: apperio-users-api
 artifact_total: 19
 collections:
@@ -301,7 +379,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
     access_clarity: 31.9
     contract_governance: 18.2
@@ -309,7 +387,7 @@ score:
     developer_ergonomics: 59.9
     discoverability: 73.2
     operational_transparency: 45.2
-  previous_composite: 46.9
+  previous_composite: 47.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -326,8 +404,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -350,10 +428,13 @@ skill_count: 3
 skills:
 - name: Discover and analyze legal spend
   slug: apperio-discover-legal-spend
+  url: https://artifacts.apis.io/apperio/skills/apperio-discover-legal-spend.md
 - name: Review and approve an e-billing invoice
   slug: apperio-ebilling-approval
+  url: https://artifacts.apis.io/apperio/skills/apperio-ebilling-approval.md
 - name: Organize matters with tags
   slug: apperio-matter-tagging
+  url: https://artifacts.apis.io/apperio/skills/apperio-matter-tagging.md
 slug: apperio
 tags:
 - Legal

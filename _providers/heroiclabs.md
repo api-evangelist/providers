@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 241
   human_in_the_loop: 5
@@ -546,8 +548,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -566,10 +568,13 @@ skill_count: 3
 skills:
 - name: Authenticate a player and read their account
   slug: heroiclabs-authenticate-and-get-account
+  url: https://artifacts.apis.io/heroiclabs/skills/heroiclabs-authenticate-and-get-account.md
 - name: Read and write player storage objects
   slug: heroiclabs-read-write-storage
+  url: https://artifacts.apis.io/heroiclabs/skills/heroiclabs-read-write-storage.md
 - name: Submit and read a leaderboard score
   slug: heroiclabs-submit-leaderboard-score
+  url: https://artifacts.apis.io/heroiclabs/skills/heroiclabs-submit-leaderboard-score.md
 slug: heroiclabs
 tags:
 - Game Backend

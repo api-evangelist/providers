@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 64.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -484,7 +486,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 68.1
     contract_governance: 18.2
@@ -492,7 +494,7 @@ score:
     developer_ergonomics: 69.8
     discoverability: 75.0
     operational_transparency: 23.8
-  previous_composite: 55.8
+  previous_composite: 55.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -509,8 +511,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -529,16 +531,22 @@ skill_count: 6
 skills:
 - name: Build a prospect list with The Hog
   slug: the-hog-build-prospect-list
+  url: https://artifacts.apis.io/the-hog/skills/the-hog-build-prospect-list.md
 - name: thehog-cli
   slug: the-hog-cli-provider-skill
+  url: https://artifacts.apis.io/the-hog/skills/the-hog-cli-provider-skill.md
 - name: Run structured deep research with The Hog
   slug: the-hog-deep-research
+  url: https://artifacts.apis.io/the-hog/skills/the-hog-deep-research.md
 - name: Scrape and extract web data with The Hog
   slug: the-hog-scrape-and-extract
+  url: https://artifacts.apis.io/the-hog/skills/the-hog-scrape-and-extract.md
 - name: Monitor social signals with The Hog
   slug: the-hog-social-monitoring
+  url: https://artifacts.apis.io/the-hog/skills/the-hog-social-monitoring.md
 - name: Thehog
   slug: the-hog-thehog-provider-skill
+  url: https://artifacts.apis.io/the-hog/skills/the-hog-thehog-provider-skill.md
 slug: the-hog
 tags:
 - Company

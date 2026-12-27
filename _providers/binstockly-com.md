@@ -239,6 +239,7 @@ skill_count: 1
 skills:
 - name: dataset-skill
   slug: binstockly-com-dataset-skill
+  url: https://artifacts.apis.io/binstockly-com/skills/binstockly-com-dataset-skill.md
 slug: binstockly-com
 tags:
 - Auto Parts

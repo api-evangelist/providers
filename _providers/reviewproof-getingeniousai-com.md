@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.5
-  scored_at: '2026-12-20'
+  score: 26.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 1
@@ -216,7 +218,7 @@ apis:
   description: The Prove Review Is Real API from ReviewProof (Ingenious AI), for prove review is real.
   name: ReviewProof (Ingenious AI) Prove Review Is Real API
   slug: reviewproof-getingeniousai-com-prove-review-is-real-api
-artifact_total: 47
+artifact_total: 48
 common:
 - group: other
   href: https://artifacts.apis.io/reviewproof-getingeniousai-com/capabilities/reviewproof-getingeniousai-com-capability-edges.yml
@@ -383,6 +385,10 @@ plans:
   plan_count: 3
   slug: reviewproof-getingeniousai-com-plans-pricing
 random_paper: 36
+rate_limits:
+- limit_count: 0
+  name: ReviewProof (Ingenious AI) Rate Limits
+  slug: reviewproof-getingeniousai-com-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -417,13 +423,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 50.06
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.1
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -437,7 +443,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.3
+  previous_composite: 50.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -454,8 +460,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -473,10 +479,13 @@ skill_count: 3
 skills:
 - name: reviewproof-getingeniousai-com-billing-redeem
   slug: reviewproof-getingeniousai-com-billing-redeem
+  url: https://artifacts.apis.io/reviewproof-getingeniousai-com/skills/reviewproof-getingeniousai-com-billing-redeem.md
 - name: reviewproof-getingeniousai-com-import-and-export
   slug: reviewproof-getingeniousai-com-import-and-export
+  url: https://artifacts.apis.io/reviewproof-getingeniousai-com/skills/reviewproof-getingeniousai-com-import-and-export.md
 - name: reviewproof-getingeniousai-com-verify-provenance
   slug: reviewproof-getingeniousai-com-verify-provenance
+  url: https://artifacts.apis.io/reviewproof-getingeniousai-com/skills/reviewproof-getingeniousai-com-verify-provenance.md
 slug: reviewproof-getingeniousai-com
 tags:
 - Company

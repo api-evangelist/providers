@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 61
   human_in_the_loop: 0
@@ -1756,7 +1758,7 @@ score:
     catalog_gap: 29.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.8
+  delta: 0.0
   facets:
     access_clarity: 74.5
     contract_governance: 33.3
@@ -1770,7 +1772,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 72.7
+  previous_composite: 71.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1787,8 +1789,8 @@ score:
     regime: Health
     regime_id: health
     score: 36.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1815,14 +1817,19 @@ skill_count: 5
 skills:
 - name: clarivate-counter-sushi-harvest
   slug: clarivate-counter-sushi-harvest
+  url: https://artifacts.apis.io/clarivate/skills/clarivate-counter-sushi-harvest.md
 - name: clarivate-derwent-patent-search
   slug: clarivate-derwent-patent-search
+  url: https://artifacts.apis.io/clarivate/skills/clarivate-derwent-patent-search.md
 - name: clarivate-wos-document-lookup
   slug: clarivate-wos-document-lookup
+  url: https://artifacts.apis.io/clarivate/skills/clarivate-wos-document-lookup.md
 - name: clarivate-wos-journal-metrics
   slug: clarivate-wos-journal-metrics
+  url: https://artifacts.apis.io/clarivate/skills/clarivate-wos-journal-metrics.md
 - name: clarivate-wos-researcher-profile
   slug: clarivate-wos-researcher-profile
+  url: https://artifacts.apis.io/clarivate/skills/clarivate-wos-researcher-profile.md
 slug: clarivate
 tags:
 - Analytics

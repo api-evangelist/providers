@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: mqtts://mqtt.aedifion.io:8883
@@ -696,7 +698,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.8
+  delta: 0.0
   facets:
     access_clarity: 46.8
     contract_governance: 31.8
@@ -712,7 +714,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 62.0
+  previous_composite: 61.2
   provenance:
     conformance: first-party
     contracts:
@@ -732,8 +734,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 28.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -756,16 +758,22 @@ skill_count: 6
 skills:
 - name: Configure alerts and notification channels
   slug: aedifion-alerts-and-monitoring
+  url: https://artifacts.apis.io/aedifion/skills/aedifion-alerts-and-monitoring.md
 - name: Run analytics and act on optimization findings
   slug: aedifion-analytics-and-tasks
+  url: https://artifacts.apis.io/aedifion/skills/aedifion-analytics-and-tasks.md
 - name: Authenticate and discover a building
   slug: aedifion-authenticate-and-discover
+  url: https://artifacts.apis.io/aedifion/skills/aedifion-authenticate-and-discover.md
 - name: Deploy and supervise autonomous controls apps
   slug: aedifion-controls-apps
+  url: https://artifacts.apis.io/aedifion/skills/aedifion-controls-apps.md
 - name: Read and import building timeseries
   slug: aedifion-read-timeseries
+  url: https://artifacts.apis.io/aedifion/skills/aedifion-read-timeseries.md
 - name: Write a setpoint to building equipment safely
   slug: aedifion-write-setpoint-safely
+  url: https://artifacts.apis.io/aedifion/skills/aedifion-write-setpoint-safely.md
 slug: aedifion
 tags:
 - Building Automation

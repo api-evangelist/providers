@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Real-time and historic crypto data from more than 200+ exchanges
@@ -54,6 +56,28 @@ apis:
   slug: brave-newcoin
 artifact_total: 2
 common:
+- group: other
+  href: https://artifacts.apis.io/brave-newcoin/hosts/brave-newcoin-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/brave-newcoin-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/brave-newcoin/vendors/brave-newcoin-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/brave-newcoin-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://bravenewcoin.com/terms-and-conditions
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://bravenewcoin.com/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://bravenewcoin.com/insights/news
 - group: auth
   href: https://artifacts.apis.io/brave-newcoin/security/brave-newcoin-domain-security.yml
   title: ''
@@ -71,59 +95,68 @@ common:
   title: ''
   type: Blog
   url: https://bravenewcoin.com/rss/insights
+coverage:
+  checked: '2026-12-23'
+  detail: Developers page provides HTML docs but no machine-readable OpenAPI spec was found.
+  evidence:
+  - status: 0
+    url: https://api.bravenewcoin.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-28'
-description: Real-time and historic crypto data from more than 200+ exchanges
+description: Brave New Coin provides real-time and historic cryptocurrency market data, price feeds, and analytics sourced from over 200 exchanges worldwide. The platform offers comprehensive API access for developers to integrate crypto price, volume, and market insights into applications, dashboards, and trading tools, supporting a wide range of digital assets and blockchain ecosystems.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/brave-newcoin.png
 layout: provider
 modified: '2026-05-28'
 name: Brave NewCoin
 nav: Providers
 network: true
-overview: 'Brave NewCoin is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Cryptocurrency and Public APIs.
+overview: 'Brave NewCoin is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Cryptocurrency, Public APIs, Market Data, Crypto Prices, and Blockchain.
 
 
-  Brave NewCoin''s developer surface includes engineering blog and 3 more developer resources.'
+  Brave NewCoin''s developer surface includes engineering blog and 8 more developer resources.'
 random_paper: 8
 score:
   band: minimal
-  composite: 4.5
+  composite: 10.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.77
+      contribution: -1.56
       facet: regulatory
-      mean: 15.1
-      score: 3.3
+      mean: 20.6
+      score: 10.2
       weight: 0.15
-    base: 6.25
+    base: 11.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 4.48
+    uncapped: 10.05
   coverage:
-    artifact_dirs: 5
-    catalog_earned: 22.0
+    artifact_dirs: 11
+    catalog_earned: 32.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 93.0
+    catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 5.6
   facets:
-    access_clarity: 0.0
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.6
-    discoverability: 39.3
+    discoverability: 58.9
     operational_transparency: 0.0
-  previous_composite: 4.0
-  provenance: null
+  previous_composite: 4.5
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 3.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    matched_via: tags
+    regime: Securities & Market Data
+    regime_id: securities_market_data
+    score: 10.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -138,5 +171,8 @@ slug: brave-newcoin
 tags:
 - Cryptocurrency
 - Public APIs
+- Market Data
+- Crypto Prices
+- Blockchain
 website: https://bravenewcoin.com/developers
 ---

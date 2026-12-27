@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.8
-  scored_at: '2026-12-20'
+  score: 43.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -316,8 +318,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 17.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -337,10 +339,13 @@ skill_count: 3
 skills:
 - name: onchain-and-market-intel
   slug: checkpoint402-com-onchain-and-market-intel
+  url: https://artifacts.apis.io/checkpoint402-com/skills/checkpoint402-com-onchain-and-market-intel.md
 - name: sanctions-screening
   slug: checkpoint402-com-sanctions-screening
+  url: https://artifacts.apis.io/checkpoint402-com/skills/checkpoint402-com-sanctions-screening.md
 - name: token-due-diligence
   slug: checkpoint402-com-token-due-diligence
+  url: https://artifacts.apis.io/checkpoint402-com/skills/checkpoint402-com-token-due-diligence.md
 slug: checkpoint402-com
 tags:
 - Company

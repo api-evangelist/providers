@@ -1,12 +1,13 @@
 ---
 access_model:
-  confidence: medium
-  label: Self-serve signup
-  onboarding: self-serve
+  confidence: low
+  label: Unknown
+  onboarding: unknown
   pricing: unknown
   public: false
   source:
   - authentication
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -38,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: most
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 57.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1000
   human_in_the_loop: 19
@@ -1100,7 +1103,39 @@ apis:
     question: How do I rename a Scrum backlog?
   phrasing_ops: 39
   slug: bitrix24-work-groups-api
-artifact_total: 108
+- baseURL: https://{installation}.bitrix24.com/rest/
+  baseurl_source: declared
+  description: The event-log API from Bitrix24, for event-log.
+  name: Bitrix24 Event Log API
+  phrasing_intents:
+  - id: main_eventlog_field_get
+    intent: Get the description of an event log field
+    question: What does a particular event log field mean?
+  - id: main_eventlog_field_list
+    intent: List event log fields
+    question: Which fields are logged in the event log?
+  - id: main_eventlog_get
+    intent: Get one event log entry
+    question: What happened in a single event log entry?
+  - id: main_eventlog_list
+    intent: List event log entries
+    question: Which events have been logged in Bitrix24?
+  - id: main_eventlog_tail
+    intent: Get new event log entries
+    question: What new events have been logged since my last read?
+  phrasing_ops: 5
+  slug: bitrix24-event-log-api
+- baseURL: https://{installation}.bitrix24.com/rest/
+  baseurl_source: declared
+  description: The General API from Bitrix24, for general.
+  name: Bitrix24 General API
+  phrasing_intents:
+  - id: batch
+    intent: Send many requests in one call
+    question: How do I run several Bitrix24 API calls in a single request?
+  phrasing_ops: 1
+  slug: bitrix24-general-api
+artifact_total: 110
 collections:
 - collection_type: open
   name: Bitrix24 REST BIconnector API
@@ -1426,7 +1461,7 @@ modified: '2026-05-11'
 name: Bitrix24
 nav: Providers
 network: true
-overview: 'Bitrix24 publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 52 APIs, including BIconnector API, Business Processes API, Calendar API, and 49 more. Tagged areas include CRM, Collaboration, Project Management, Task, and Telephony.
+overview: 'Bitrix24 publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 54 APIs, including BIconnector API, Business Processes API, Calendar API, and 51 more. Tagged areas include CRM, Collaboration, Project Management, Task, and Telephony.
 
 
   The Bitrix24 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -1479,7 +1514,7 @@ score:
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.8
+  delta: 0.0
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
@@ -1493,7 +1528,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 57.1
+  previous_composite: 54.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1510,8 +1545,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1534,12 +1569,16 @@ skill_count: 4
 skills:
 - name: bitrix24-add-item-to-cart
   slug: bitrix24-add-item-to-cart
+  url: https://artifacts.apis.io/bitrix24/skills/bitrix24-add-item-to-cart.md
 - name: bitrix24-add-payment-system
   slug: bitrix24-add-payment-system
+  url: https://artifacts.apis.io/bitrix24/skills/bitrix24-add-payment-system.md
 - name: bitrix24-bind-unbind-event
   slug: bitrix24-bind-unbind-event
+  url: https://artifacts.apis.io/bitrix24/skills/bitrix24-bind-unbind-event.md
 - name: bitrix24-create-trade-catalog
   slug: bitrix24-create-trade-catalog
+  url: https://artifacts.apis.io/bitrix24/skills/bitrix24-create-trade-catalog.md
 slug: bitrix24
 tags:
 - CRM

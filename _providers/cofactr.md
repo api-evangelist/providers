@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -67,11 +69,24 @@ apis:
   baseurl_source: declared
   description: Execute multiple product queries in a single request. Each batch member is an operation against the products API expressed as a relative URL; members are fulfilled concurrently and returned in order.
   name: Cofactr Batch API
+  phrasing_intents:
+  - id: batchProducts
+    intent: Run several product queries in one request
+    question: Can I send many product queries in a single request?
+  phrasing_ops: 1
   slug: cofactr-batch-api
 - baseURL: https://graph.cofactr.com
   baseurl_source: declared
   description: Search, view, and autocomplete electronic component products. Every product is a unique combination of manufacturer (`mfr`) and manufacturer part number (`mpn`), identified by a Cofactr ID (CPID). Pro
   name: Cofactr Products API
+  phrasing_intents:
+  - id: listProducts
+    intent: Search electronic component products
+    question: How do I find a chip by its manufacturer part number?
+  - id: getProduct
+    intent: View one product
+    question: How do I look up a single product by its ID?
+  phrasing_ops: 2
   slug: cofactr-products-api
 arazzos:
 - description: Search the Cofactr Knowledge Graph for a part, then view its full detail.
@@ -314,7 +329,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 31.9
     contract_governance: 18.2
@@ -322,7 +337,7 @@ score:
     developer_ergonomics: 69.2
     discoverability: 73.2
     operational_transparency: 21.4
-  previous_composite: 51.2
+  previous_composite: 51.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -339,8 +354,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -363,8 +378,10 @@ skill_count: 2
 skills:
 - name: Batch-resolve a BOM against Cofactr
   slug: cofactr-batch-part-lookup
+  url: https://artifacts.apis.io/cofactr/skills/cofactr-batch-part-lookup.md
 - name: Find an electronic component with Cofactr
   slug: cofactr-find-component
+  url: https://artifacts.apis.io/cofactr/skills/cofactr-find-component.md
 slug: cofactr
 tags:
 - Company

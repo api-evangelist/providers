@@ -198,6 +198,7 @@ skill_count: 1
 skills:
 - name: capanix-com-dataset
   slug: capanix-com-dataset
+  url: https://artifacts.apis.io/capanix-com/skills/capanix-com-dataset.md
 slug: capanix-com
 tags:
 - Audit

@@ -5,7 +5,8 @@ access_model:
   onboarding: unknown
   pricing: unknown
   public: false
-  source: []
+  source:
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -14,7 +15,7 @@ agent_readiness:
     agent_card: false
     agent_skills: false
     agentic_access: false
-    agentic_commerce: false
+    agentic_commerce: platform
     auth_clarity: false
     cli: na
     consent_identity: false
@@ -36,59 +37,103 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-12-20'
-api_count: 0
-artifact_total: 0
+  score: 4.4
+  scored_at: '2026-12-26'
+api_count: 1
+apis:
+- description: GraphQL API for Pat McGrath Labs e-commerce platform.
+  name: Pat McGrath Labs GraphQL API
+  slug: pat-mcgrath-labs-graphql-api
+artifact_total: 2
 common:
+- group: agent
+  href: https://artifacts.apis.io/pat-mcgrath-labs/llms/pat-mcgrath-labs-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/pat-mcgrath-labs-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/pat-mcgrath-labs/well-known/pat-mcgrath-labs-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/pat-mcgrath-labs-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/pat-mcgrath-labs/hosts/pat-mcgrath-labs-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/pat-mcgrath-labs-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/pat-mcgrath-labs/vendors/pat-mcgrath-labs-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/pat-mcgrath-labs-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.patmcgrath.com/pages/privacy-policy-2023
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.patmcgrath.com/blogs/news
+- group: start
+  title: ''
+  type: Login
+  url: https://www.patmcgrath.com/account/login
+- group: auth
+  href: https://artifacts.apis.io/pat-mcgrath-labs/security/pat-mcgrath-labs-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/pat-mcgrath-labs-domain-security.yml
 - group: company
   title: ''
   type: Website
   url: https://www.patmcgrath.com
 created: '2026-12-18'
-description: 'Pat McGrath Labs is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Pat McGrath Labs is a luxury makeup brand founded by renowned makeup artist Pat McGrath. The company offers high‑end cosmetics, including eyeshadows, lipsticks, foundations and limited‑edition collections. Known for editorial‑inspired, bold colors and innovative textures, Pat McGrath Labs serves professional artists and consumers worldwide, emphasizing creativity, inclusivity and premium quality.
 layout: provider
 modified: '2026-12-18'
 name: Pat McGrath Labs
 nav: Providers
 network: true
-overview: Pat McGrath Labs is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: Pat McGrath Labs is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cosmetics, Beauty, Makeup, and Luxury.
 random_paper: 15
 score:
   band: minimal
-  composite: 0.4
+  composite: 9.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.21
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 7.0
       weight: 0.15
-    base: 2.68
+    base: 10.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.42
+    uncapped: 9.75
   coverage:
-    artifact_dirs: 0
-    catalog_earned: 15.0
+    artifact_dirs: 10
+    catalog_earned: 35.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 8.1
   facets:
-    access_clarity: 0.0
+    access_clarity: 19.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
+    discoverability: 71.4
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -96,23 +141,34 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: never_enriched
-  provenance: null
+  previous_composite: 1.6
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 7.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+security:
+- kind: domain-security
+  name: Pat McGrath Labs Domain Security
+  slug: pat-mcgrath-labs-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: pat-mcgrath-labs
 tags:
 - Company
+- Cosmetics
+- Beauty
+- Makeup
+- Luxury
+- Brands
 website: https://www.patmcgrath.com
 ---

@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 66.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -744,8 +746,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -772,12 +774,16 @@ skill_count: 4
 skills:
 - name: Advance a Lightfield opportunity through its pipeline
   slug: lightfield-advance-opportunity
+  url: https://artifacts.apis.io/lightfield/skills/lightfield-advance-opportunity.md
 - name: Create a Lightfield account and linked contact
   slug: lightfield-create-account-and-contact
+  url: https://artifacts.apis.io/lightfield/skills/lightfield-create-account-and-contact.md
 - name: Summarize a Lightfield meeting and log the follow-up
   slug: lightfield-meeting-followup
+  url: https://artifacts.apis.io/lightfield/skills/lightfield-meeting-followup.md
 - name: Draft and send a Lightfield email through a connected mailbox
   slug: lightfield-send-outbound-email
+  url: https://artifacts.apis.io/lightfield/skills/lightfield-send-outbound-email.md
 slug: lightfield
 tags:
 - Company

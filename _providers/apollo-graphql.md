@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 49.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 12
 apis:
 - description: Whether your team is new to GraphQL, or seasoned experts, learn why Apollo is the fastest and safest way to build and scale your APIs.
@@ -93,7 +95,7 @@ apis:
   description: Apollo GraphQL API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-07); not the provider's own document.
   name: Apollo GraphQL API
   slug: apollo-graphql-api
-artifact_total: 67
+artifact_total: 68
 common:
 - group: design
   href: https://artifacts.apis.io/apollo-graphql/rules/apollo-graphql-rules.yml
@@ -555,7 +557,7 @@ score:
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 93.6
     contract_governance: 22.0
@@ -563,7 +565,7 @@ score:
     developer_ergonomics: 69.1
     discoverability: 85.0
     operational_transparency: 54.8
-  previous_composite: 61.3
+  previous_composite: 61.5
   provenance:
     conformance: derived
     contracts:
@@ -578,8 +580,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -595,7 +597,7 @@ security:
   name: Apollo GraphQL Domain Security
   slug: apollo-graphql-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
-skill_count: 14
+skill_count: 15
 skills:
 - name: apollo-client
   slug: apollo-client
@@ -623,6 +625,8 @@ skills:
   slug: rover
 - name: rust-best-practices
   slug: rust-best-practices
+- name: skill-creator
+  slug: skill-creator-2
 - name: skill-creator
   slug: skill-creator
 slug: apollo-graphql

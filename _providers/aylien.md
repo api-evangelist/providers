@@ -18,7 +18,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.3
-  scored_at: '2026-12-20'
+  score: 29.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -146,7 +148,7 @@ apis:
   description: The trends API from AYLIEN — 1 operation(s) for trends.
   name: AYLIEN Trends API
   slug: aylien-trends-api
-artifact_total: 124
+artifact_total: 133
 collections:
 - collection_type: open
   name: AYLIEN News Absa API
@@ -200,6 +202,66 @@ collections:
   name: AYLIEN News Absa trends API
   slug: open-aylien-trends-api
 common:
+- group: design
+  href: https://artifacts.apis.io/aylien/rules/aylien-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aylien-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aylien/rules/aylien-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aylien-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aylien/json-ld/aylien-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aylien-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aylien/vocabulary/aylien-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/aylien-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/aylien/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/aylien/data-model/aylien-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/aylien-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/aylien/errors/aylien-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/aylien-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/aylien/conformance/aylien-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/aylien-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/aylien/hosts/aylien-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/aylien-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/aylien/vendors/aylien-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/aylien-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/aylien/packages/aylien-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/aylien-packages.yml
+- group: build
+  href: https://artifacts.apis.io/aylien/packages/aylien-packages.yml
+  title: ''
+  type: Packages
+  url: packages/aylien-packages.yml
 - group: agent
   href: https://artifacts.apis.io/aylien/agentic-access/aylien-agentic-access.yml
   title: ''
@@ -215,10 +277,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/aylien-authentication.yml
-- group: company
-  title: ''
-  type: Website
-  url: https://aylien.com
 - group: docs
   title: ''
   type: Documentation
@@ -227,10 +285,6 @@ common:
   title: ''
   type: GitHubOrg
   url: https://github.com/AYLIEN
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/aylien
 - group: company
   title: ''
   type: Blog
@@ -247,18 +301,6 @@ common:
   title: ''
   type: X
   url: https://twitter.com/aylien
-- group: commercial
-  title: ''
-  type: Plans
-  url: https://raw.githubusercontent.com/api-evangelist/aylien/refs/heads/main/plans/plans.yml
-- group: operate
-  title: ''
-  type: RateLimits
-  url: https://raw.githubusercontent.com/api-evangelist/aylien/refs/heads/main/rate-limits/rate-limits.yml
-- group: commercial
-  title: ''
-  type: FinOps
-  url: https://raw.githubusercontent.com/api-evangelist/aylien/refs/heads/main/finops/finops.yml
 coverage:
   checked: '2026-12-20'
   detail: 'Marked dead 2026-12-20: aylien.com no longer resolves; AYLIEN was acquired by Quantexa in February 2023.'
@@ -279,6 +321,24 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/aylien.png
 json_schemas:
+- name: Autocompletes
+  property_count: 1
+  slug: aylien-autocompletes
+- name: Histograms
+  property_count: 7
+  slug: aylien-histograms
+- name: RelatedStories
+  property_count: 6
+  slug: aylien-related-stories
+- name: Stories
+  property_count: 5
+  slug: aylien-stories
+- name: TimeSeriesList
+  property_count: 4
+  slug: aylien-time-series-list
+- name: Trends
+  property_count: 4
+  slug: aylien-trends
 - name: AggregatedSentiment
   property_count: 3
   slug: news-api-AggregatedSentiment
@@ -523,6 +583,10 @@ json_schemas:
   property_count: 3
   slug: text-api-SurfaceForm
 jsonld:
+- class_count: 68
+  name: Aylien Context
+  property_count: 181
+  slug: aylien-context
 - class_count: 0
   name: News Api Context
   property_count: 0
@@ -539,10 +603,10 @@ network: true
 overview: 'AYLIEN publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Absa API, Autocomplete API, Classify API, and 14 more. Tagged areas include News Intelligence, Text Analysis, Natural Language Processing, Sentiment Analysis, and Entity Recognition.
 
 
-  The AYLIEN catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
+  The AYLIEN catalog on APIs.io includes 3 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  AYLIEN''s developer surface includes authentication, documentation, engineering blog, pricing, and 10 more developer resources.'
+  AYLIEN''s developer surface includes authentication, documentation, engineering blog, pricing, and 17 more developer resources.'
 plans:
 - name: Plans
   plan_count: 4
@@ -564,9 +628,21 @@ rules:
     info: 2
     warn: 3
   slug: aylien-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 108
+  extends:
+  - spectral:oas
+  name: AYLIEN API Rules
+  rule_count: 67
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 7
+  slug: aylien-rules
 score:
   band: thin
-  composite: 29.8
+  composite: 35.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -581,40 +657,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.07
+    base: 36.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.84
+    uncapped: 35.16
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 51.3
+    artifact_dirs: 29
+    catalog_earned: 65.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 63.8
+    catalog_gap: 49.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 3.4
   facets:
     access_clarity: 10.6
-    contract_governance: 9.8
-    contract_quality: 57.1
-    developer_ergonomics: 17.4
+    contract_governance: 22.0
+    contract_quality: 65.5
+    developer_ergonomics: 26.2
     discoverability: 66.1
     operational_transparency: 26.2
-  previous_composite: 29.7
+  previous_composite: 31.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 17
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -628,6 +707,11 @@ security:
   name: AYLIEN Domain Security
   slug: aylien-domain-security
   summary_line: no transport/DNS hardening detected
+skill_count: 1
+skills:
+- name: aylien-list-stories
+  slug: aylien-list-stories
+  url: https://artifacts.apis.io/aylien/skills/aylien-list-stories.md
 slug: aylien
 tags:
 - News Intelligence
@@ -639,5 +723,4 @@ tags:
 - Article Extraction
 - Summarization
 - Concept Detection
-website: https://aylien.com
 ---

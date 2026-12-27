@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 57.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -507,8 +509,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -535,14 +537,19 @@ skill_count: 5
 skills:
 - name: Fetch Fireflies meeting intelligence
   slug: fireflies-fetch-meeting-intelligence
+  url: https://artifacts.apis.io/fireflies/skills/fireflies-fetch-meeting-intelligence.md
 - name: Firefliesai
   slug: fireflies-firefliesai-provider-skill
+  url: https://artifacts.apis.io/fireflies/skills/fireflies-firefliesai-provider-skill.md
 - name: Record and stream a live Fireflies meeting
   slug: fireflies-record-and-stream-a-live-meeting
+  url: https://artifacts.apis.io/fireflies/skills/fireflies-record-and-stream-a-live-meeting.md
 - name: Share and organize Fireflies meetings
   slug: fireflies-share-and-organize-meetings
+  url: https://artifacts.apis.io/fireflies/skills/fireflies-share-and-organize-meetings.md
 - name: Upload audio to Fireflies and await transcription
   slug: fireflies-upload-and-await-transcription
+  url: https://artifacts.apis.io/fireflies/skills/fireflies-upload-and-await-transcription.md
 slug: fireflies
 tags:
 - Artificial Intelligence

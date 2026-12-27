@@ -1,0 +1,188 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    per_operation_cost_declared: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    ratelimit_headers_declared: na
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-26'
+api_count: 0
+artifact_total: 1
+common:
+- group: other
+  href: https://artifacts.apis.io/sixfold-bioscience/hosts/sixfold-bioscience-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/sixfold-bioscience-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/sixfold-bioscience/vendors/sixfold-bioscience-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/sixfold-bioscience-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/sixfold-bioscience/security/sixfold-bioscience-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/sixfold-bioscience-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.sixfold.bio
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.sixfold.bio/team
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.sixfold.bio/news
+- group: operate
+  title: ''
+  type: Contact
+  url: https://www.sixfold.bio/contact
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.sixfold.bio/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.sixfold.bio/terms
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/sixfold-bio
+- group: company
+  title: ''
+  type: LinkedIn
+  url: https://www.linkedin.com/company/sixfoldbioscience/
+- group: other
+  title: ''
+  type: X
+  url: https://twitter.com/sixfold_bio
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://www.sixfold.bio/privacy
+coverage:
+  checked: '2026-12-23'
+  detail: sixfold.bio is a Webflow marketing site for an RNA-delivery biotech (Platform, Team, News, Contact, legal pages only); its sitemap lists no docs, the GitHub org sixfold-bio has 0 public repos, and api.sixfold.bio does not resolve.
+  evidence:
+  - status: 200
+    url: https://www.sixfold.bio
+  - status: 200
+    url: https://www.sixfold.bio/sitemap.xml
+  - status: 404
+    url: https://www.sixfold.bio/llms.txt
+  - status: 200
+    url: https://github.com/sixfold-bio
+  reason: no-developer-program
+  state: none
+created: '2026-12-23'
+description: Sixfold Bioscience (Sixfold Bioscience Ltd, sixfold.bio) is a Y Combinator-backed UK biotechnology company working on delivery for RNA therapeutics. Its Mergo platform is a programmable RNA tag that encodes RNA modifications and design elements to influence where RNAi medicines are delivered, aiming to reach cell types beyond the liver. The company does not publish a developer program, API documentation or machine-readable API contract.
+layout: provider
+modified: '2026-12-23'
+name: Sixfold Bioscience
+nav: Providers
+network: true
+overview: Sixfold Bioscience is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, RNA Therapeutics, Drug Delivery, and Life Sciences.
+random_paper: 10
+score:
+  band: minimal
+  composite: 8.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.42
+      facet: regulatory
+      mean: 12.1
+      score: 9.3
+      weight: 0.15
+    base: 8.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.42
+  coverage:
+    artifact_dirs: 6
+    catalog_earned: 25.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 90.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 48.2
+    operational_transparency: 4.8
+  provenance: null
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 9.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Sixfold Bioscience Domain Security
+  slug: sixfold-bioscience-domain-security
+  summary_line: TLSv1.3 · HSTS
+slug: sixfold-bioscience
+tags:
+- Company
+- Biotechnology
+- RNA Therapeutics
+- Drug Delivery
+- Life Sciences
+- Artificial Intelligence
+website: https://www.sixfold.bio
+---

@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 59.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 88
   human_in_the_loop: 1
@@ -987,7 +989,7 @@ score:
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 15.9
@@ -1001,7 +1003,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 78.1
+  previous_composite: 75.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1018,8 +1020,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 47.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1046,26 +1048,37 @@ skill_count: 11
 skills:
 - name: clickhouse-architecture-advisor
   slug: clickhouse-architecture-advisor
+  url: https://artifacts.apis.io/clickhouse/skills/clickhouse-architecture-advisor.md
 - name: clickhouse-best-practices
   slug: clickhouse-best-practices
+  url: https://artifacts.apis.io/clickhouse/skills/clickhouse-best-practices.md
 - name: chdb-datastore
   slug: clickhouse-chdb-datastore
+  url: https://artifacts.apis.io/clickhouse/skills/clickhouse-chdb-datastore.md
 - name: chdb-sql
   slug: clickhouse-chdb-sql
+  url: https://artifacts.apis.io/clickhouse/skills/clickhouse-chdb-sql.md
 - name: clickstack-otel-collector
   slug: clickhouse-clickstack-otel-collector
+  url: https://artifacts.apis.io/clickhouse/skills/clickhouse-clickstack-otel-collector.md
 - name: infra-clickhouse
   slug: clickhouse-infra-clickhouse
+  url: https://artifacts.apis.io/clickhouse/skills/clickhouse-infra-clickhouse.md
 - name: infra-postgres
   slug: clickhouse-infra-postgres
+  url: https://artifacts.apis.io/clickhouse/skills/clickhouse-infra-postgres.md
 - name: clickhouse-js-node-coding
   slug: clickhouse-js-node-coding
+  url: https://artifacts.apis.io/clickhouse/skills/clickhouse-js-node-coding.md
 - name: clickhouse-js-node-rowbinary
   slug: clickhouse-js-node-rowbinary
+  url: https://artifacts.apis.io/clickhouse/skills/clickhouse-js-node-rowbinary.md
 - name: clickhouse-js-node-troubleshooting
   slug: clickhouse-js-node-troubleshooting
+  url: https://artifacts.apis.io/clickhouse/skills/clickhouse-js-node-troubleshooting.md
 - name: clickhouse-managed-postgres-rca
   slug: clickhouse-managed-postgres-rca
+  url: https://artifacts.apis.io/clickhouse/skills/clickhouse-managed-postgres-rca.md
 slug: clickhouse
 tags:
 - ClickHouse

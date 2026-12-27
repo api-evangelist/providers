@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 0
@@ -270,8 +272,8 @@ score:
     regime: Health
     regime_id: health
     score: 15.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -291,10 +293,13 @@ skill_count: 3
 skills:
 - name: Read the Colossal Biosciences newsroom
   slug: colossal-biosciences-read-newsroom
+  url: https://artifacts.apis.io/colossal-biosciences/skills/colossal-biosciences-read-newsroom.md
 - name: Search colossal.com and resolve results
   slug: colossal-biosciences-search-site
+  url: https://artifacts.apis.io/colossal-biosciences/skills/colossal-biosciences-search-site.md
 - name: Browse Colossal species pages and media
   slug: colossal-biosciences-species-pages
+  url: https://artifacts.apis.io/colossal-biosciences/skills/colossal-biosciences-species-pages.md
 slug: colossal-biosciences
 tags:
 - Company

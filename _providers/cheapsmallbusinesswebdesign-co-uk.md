@@ -245,6 +245,7 @@ skill_count: 1
 skills:
 - name: submit-web-design-enquiry
   slug: cheapsmallbusinesswebdesign-co-uk-submit-web-design-enquiry
+  url: https://artifacts.apis.io/cheapsmallbusinesswebdesign-co-uk/skills/cheapsmallbusinesswebdesign-co-uk-submit-web-design-enquiry.md
 slug: cheapsmallbusinesswebdesign-co-uk
 tags:
 - Company

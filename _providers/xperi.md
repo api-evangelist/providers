@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,10 +48,33 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/xperi/hosts/xperi-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/xperi-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/xperi/integrations/xperi-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/xperi-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/xperi/vendors/xperi-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/xperi-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://investor.xperi.com/news/default.aspx
+- group: other
+  title: ''
+  type: Leadership
+  url: https://investor.xperi.com/governance/leadership/default.aspx
 - group: company
   title: ''
   type: Website
@@ -100,6 +125,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/xperi-data-license.yml
+coverage:
+  checked: '2026-12-20'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or MCP spec was found on the API host.
+  evidence:
+  - status: error
+    url: https://api.xperi.com
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: 'Xperi Inc. (NYSE: XPER) is an entertainment technology company whose licensed technologies power audio, video, and media discovery experiences across connected cars, consumer electronics, pay-TV, and streaming media platforms. Its brands include DTS immersive audio, HD Radio digital broadcast radio, IMAX Enhanced certification, and the TiVo video platform. Xperi ships its technologies to automakers, device makers, and video providers through commercial licensing and integration programs rather than a public developer API; no public developer portal or API documentation was found, though its TiVo engineering organization maintains an open-source presence on GitHub.'
 image: https://xperi.com/wp-content/uploads/2022/05/xperi-logo-small.svg
@@ -111,11 +144,11 @@ network: true
 overview: 'Xperi is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Entertainment, Media, Audio, Connected Vehicles, and Consumer Electronics.
 
 
-  Xperi''s developer surface includes engineering blog and 10 more developer resources.'
+  Xperi''s developer surface includes engineering blog and 15 more developer resources.'
 random_paper: 32
 score:
   band: emerging
-  composite: 11.8
+  composite: 12.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -124,11 +157,11 @@ score:
       mean: 15.1
       score: 9.6
       weight: 0.15
-    base: 12.58
+    base: 12.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.76
+    uncapped: 12.11
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -140,18 +173,19 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.3
-    discoverability: 55.4
+    discoverability: 58.9
     operational_transparency: 4.8
-  previous_composite: 11.5
-  provenance: null
+  previous_composite: 11.8
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 9.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

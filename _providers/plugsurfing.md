@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 3
@@ -64,11 +66,45 @@ apis:
   baseurl_source: declared
   description: Handle the ordering and fulfillment process for physical charging keys
   name: Plugsurfing Charging Key Orders API
+  phrasing_intents:
+  - id: createChargingKeyOrder
+    intent: Order a charging key
+    question: How do I order a charging key for a user?
+  - id: listChargingKeyOrders
+    intent: List a user's charging key orders
+    question: Which charging keys has a user ordered?
+  - id: getChargingKeyOrderReceiptUrl
+    intent: Get a charging key order receipt
+    question: Where can I download the receipt for a charging key order?
+  - id: getChargingKeyOrderConfiguration
+    intent: Get charging key pricing per country
+    question: What does it cost to order a charging key in each country?
+  phrasing_ops: 4
   slug: plugsurfing-charging-key-orders-api
 - baseURL: https://{environment}.plugsurfing.com
   baseurl_source: declared
   description: Manage physical and virtual charging keys including creation, activation, updates, and status management. Essential for user access to charging stations.
   name: Plugsurfing Charging Keys API
+  phrasing_intents:
+  - id: activateUserChargingKey
+    intent: Activate a user's charging key
+    question: How do I activate a charging key so a user can start charging?
+  - id: updateUserChargingKey
+    intent: Edit a charging key
+    question: Can I rename a charging key or disable it for a user?
+  - id: listUserChargingKeys
+    intent: List a user's charging keys
+    question: Which charging keys are linked to a user, active or inactive?
+  - id: createUserChargingKey
+    intent: Create a charging key for a user
+    question: How do I issue a new charging key to a user?
+  - id: createPncChargingKey
+    intent: Create a Plug&Charge key
+    question: How do I create a Plug&Charge key for a user's vehicle?
+  - id: createChargingKeyReservation
+    intent: Reserve a charging key
+    question: How do I link a physical RFID chip to a visual number?
+  phrasing_ops: 6
   slug: plugsurfing-charging-keys-api
 - baseURL: https://{environment}.plugsurfing.com
   baseurl_source: declared
@@ -79,61 +115,232 @@ apis:
   baseurl_source: declared
   description: E-Mobility Provider specific endpoints for managing charging keys
   name: Plugsurfing EMP Charging Keys API
+  phrasing_intents:
+  - id: listEmpChargingKeys
+    intent: List EMP charging keys
+    question: Which EMP charging keys belong to a fleet?
+  - id: createEmpChargingKey
+    intent: Create an EMP charging key
+    question: How do I issue a new EMP charging key?
+  - id: renameEmpChargingKey
+    intent: Rename an EMP charging key
+    question: Can I rename an EMP charging key?
+  - id: enableEmpChargingKey
+    intent: Enable an EMP charging key
+    question: Can I turn an EMP charging key back on?
+  - id: disableEmpChargingKey
+    intent: Disable an EMP charging key
+    question: How do I stop a charging key from working?
+  - id: transferEmpChargingKey
+    intent: Transfer an EMP charging key
+    question: Can I move an EMP charging key to another fleet?
+  phrasing_ops: 6
   slug: plugsurfing-emp-charging-keys-api
 - baseURL: https://{environment}.plugsurfing.com
   baseurl_source: declared
   description: E-Mobility Provider specific endpoints for managing fleets
   name: Plugsurfing EMP Fleets API
+  phrasing_intents:
+  - id: createFleet
+    intent: Create a fleet organization
+    question: How do I create a new fleet organization for my business?
+  - id: renameFleet
+    intent: Rename a fleet
+    question: How do I rename an existing fleet?
+  - id: getFleetInvitationCodes
+    intent: List a fleet's active invitation codes
+    question: Which invitation codes are still active for my fleet?
+  phrasing_ops: 3
   slug: plugsurfing-emp-fleets-api
 - baseURL: https://{environment}.plugsurfing.com
   baseurl_source: declared
   description: E-Mobility Provider specific endpoints for location search and information
   name: Plugsurfing EMP Geosearch API
+  phrasing_intents:
+  - id: searchEmpLocationsByRadius
+    intent: Find charging stations within a radius
+    question: Which EV chargers are nearest to a point?
+  - id: searchEmpLocationsByRectangle
+    intent: Find charging stations in a rectangle
+    question: Can I search chargers inside a bounding box?
+  - id: searchEmpLocationsByRoute
+    intent: Find charging stations along a route
+    question: Can I find chargers along a driver's route?
+  - id: getEmpLocationById
+    intent: Get a charging location's details
+    question: What are the details of one charging station?
+  - id: getEmpLocationLiveData
+    intent: Get live charging data for a location
+    question: Which chargers at a location are in use right now?
+  - id: getEmpLocationsBatch
+    intent: List charging locations in pages
+    question: Can I page through all charging locations?
+  phrasing_ops: 6
   slug: plugsurfing-emp-geosearch-api
 - baseURL: https://{environment}.plugsurfing.com
   baseurl_source: declared
   description: E-Mobility Provider specific endpoints for managing orders
   name: Plugsurfing EMP Orders API
+  phrasing_intents:
+  - id: listEmpChargingKeyOrders
+    intent: List charging key orders
+    question: Which charging key orders have been placed for my fleet?
+  - id: createEmpChargingKeyOrder
+    intent: Order charging keys for a fleet
+    question: How do I order physical charging keys for my fleet?
+  - id: assignEmpChargingKeyOrder
+    intent: Assign a charging key order
+    question: How do I mark a charging key order as assigned?
+  - id: getEmpProducts
+    intent: List available charging key products
+    question: Which charging key products can I order?
+  phrasing_ops: 4
   slug: plugsurfing-emp-orders-api
 - baseURL: https://{environment}.plugsurfing.com
   baseurl_source: declared
   description: E-Mobility Provider specific endpoints for managing charging sessions
   name: Plugsurfing EMP Sessions API
+  phrasing_intents:
+  - id: startRemoteSessionEmp
+    intent: Start a remote charging session
+    question: How do I start a remote charge on a specific connector with a charging key?
+  - id: stopRemoteSessionEmp
+    intent: Stop a remote charging session
+    question: How do I end a remote charging session I started?
+  - id: getSessionReceiptEmp
+    intent: Get a session's receipt
+    question: Where do I get a PDF receipt for a charging session?
+  - id: getSessionByIdEmp
+    intent: Get a charging session
+    question: What are the details of a remote charging session?
+  phrasing_ops: 4
   slug: plugsurfing-emp-sessions-api
 - baseURL: https://{environment}.plugsurfing.com
   baseurl_source: declared
   description: Search and retrieve detailed information about charging locations and stations
   name: Plugsurfing Geosearch API
+  phrasing_intents:
+  - id: searchLocationsByRadius
+    intent: Find chargers within a radius
+    question: Which EV chargers are within a 500-meter radius of a point?
+  - id: searchLocationsByRectangle
+    intent: Find chargers in a rectangle
+    question: Can I search for chargers within a bounding box?
+  - id: searchLocationsByRoute
+    intent: Find chargers along a route
+    question: Can I find chargers along a route I'm driving?
+  - id: getLocationById
+    intent: Get a charger location's details
+    question: What are the prices and connector types at a charger location?
+  - id: getLocationLiveData
+    intent: Get live charging status of a location
+    question: Which chargers at a location are currently in use?
+  - id: getLocationsBatch
+    intent: Pull charger locations in batches
+    question: How do I sync the latest charger location data?
+  - id: listOperators
+    intent: List charging point operators
+    question: Which charging point operators are available through geosearch?
+  phrasing_ops: 7
   slug: plugsurfing-geosearch-api
 - baseURL: https://{environment}.plugsurfing.com
   baseurl_source: declared
   description: Manage payment methods and handle transaction processing for charging services
   name: Plugsurfing Payment Options API
+  phrasing_intents:
+  - id: listPaymentOptions
+    intent: List a user's payment methods
+    question: Which payment methods are on a user's account?
+  - id: createPaymentOption
+    intent: Add a payment method to a user
+    question: How do I add a card to a user's account?
+  - id: createStripeSetupIntent
+    intent: Get a Stripe SetupIntent for a payment method
+    question: How does a user confirm a new card with Stripe?
+  - id: deletePaymentOption
+    intent: Remove a stored payment method
+    question: How do I delete a payment method from a user?
+  - id: listPrepaid
+    intent: Get a user's prepaid balance
+    question: How much prepaid credit does a user have?
+  - id: getStripePublishableApiKey
+    intent: Get the Stripe publishable API key
+    question: What Stripe publishable key do I need to confirm a SetupIntent?
+  phrasing_ops: 6
   slug: plugsurfing-payment-options-api
 - baseURL: https://{environment}.plugsurfing.com
   baseurl_source: declared
   description: Control charging sessions remotely including starting and stopping sessions, and monitoring session status
   name: Plugsurfing Remote Charging API
+  phrasing_intents:
+  - id: startRemoteSession
+    intent: Start a remote charging session
+    question: How do I start a remote charging session on a connector?
+  - id: stopRemoteSession
+    intent: Stop a remote charging session
+    question: How do I stop a remote charging session?
+  phrasing_ops: 2
   slug: plugsurfing-remote-charging-api
 - baseURL: https://{environment}.plugsurfing.com
   baseurl_source: declared
   description: Access and manage charging session data including history, status, and detailed session information
   name: Plugsurfing Sessions API
+  phrasing_intents:
+  - id: listSessions
+    intent: List a user's charging session history
+    question: How do I see all the charging sessions a user has completed?
+  - id: getSessionById
+    intent: Get a charging session's details
+    question: How much energy did a specific charging session deliver?
+  - id: getSessionReceipt
+    intent: Get a charging session receipt
+    question: How do I get a PDF receipt for a completed charging session?
+  - id: retrySessionPayment
+    intent: Retry a failed charging session payment
+    question: How do I retry a charging session payment that failed?
+  phrasing_ops: 4
   slug: plugsurfing-sessions-api
 - baseURL: https://{environment}.plugsurfing.com
   baseurl_source: declared
   description: Manage user group memberships
   name: Plugsurfing User Groups API
+  phrasing_intents:
+  - id: createUserGroupMembership
+    intent: Add a user to a user group
+    question: How do I put a user into a user group?
+  - id: deleteUserGroupMembership
+    intent: Remove a user from a user group
+    question: How do I take a user out of a user group?
+  phrasing_ops: 2
   slug: plugsurfing-user-groups-api
 - baseURL: https://{environment}.plugsurfing.com
   baseurl_source: declared
   description: Manage user accounts including creation, retrieval, updates, and deletion. Handles user-specific data and preferences.
   name: Plugsurfing Users API
+  phrasing_intents:
+  - id: createUser
+    intent: Create a Drive user
+    question: How do I create a user in the Drive API?
+  - id: getUser
+    intent: Get a Drive user's details
+    question: How do I look up a user's details by ID?
+  - id: updateUser
+    intent: Update a Drive user's email or billing address
+    question: How do I change a user's email or VAT number?
+  - id: deleteUser
+    intent: Delete a Drive user
+    question: How do I remove a user and their charging keys?
+  phrasing_ops: 4
   slug: plugsurfing-users-api
 - baseURL: https://{environment}.plugsurfing.com
   baseurl_source: declared
   description: Redeem vouchers
   name: Plugsurfing Vouchers API
+  phrasing_intents:
+  - id: redeem
+    intent: Redeem a voucher code
+    question: How do I redeem a promotional voucher for a user?
+  phrasing_ops: 1
   slug: plugsurfing-vouchers-api
 artifact_total: 43
 asyncapis:
@@ -423,13 +630,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 51.87
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 55.8
     catalog_earned_first_party: 0.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
@@ -442,7 +649,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 51.4
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -458,8 +665,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 23.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

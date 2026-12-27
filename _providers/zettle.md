@@ -17,20 +17,21 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: na
     markdown_negotiation: na
     mcp_registry_listing: na
@@ -43,16 +44,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-12-20'
+  score: 43.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -90,7 +93,11 @@ apis:
   description: The payout API from Zettle — 1 operation(s) for payout.
   name: Zettle Payout API
   slug: zettle-payout-api
-artifact_total: 25
+artifact_total: 27
+asyncapis:
+- description: ''
+  name: Zettle Webhooks
+  slug: zettle-webhooks
 collections:
 - collection_type: open
   name: Finance accounts API
@@ -99,6 +106,85 @@ collections:
   name: Finance accounts payout API
   slug: open-zettle-payout-api
 common:
+- group: design
+  href: https://artifacts.apis.io/zettle/rules/zettle-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/zettle-rules.yml
+- group: design
+  href: https://artifacts.apis.io/zettle/rules/zettle-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/zettle-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/zettle/json-ld/zettle-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/zettle-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/zettle/vocabulary/zettle-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/zettle-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/zettle/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/zettle/asyncapi/zettle-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/zettle-webhooks.yml
+- group: operate
+  href: https://artifacts.apis.io/zettle/changelog/zettle-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/zettle-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/zettle/errors/zettle-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/zettle-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/zettle/conformance/zettle-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/zettle-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/zettle/well-known/zettle-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/zettle-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/zettle/hosts/zettle-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/zettle-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/zettle/integrations/zettle-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/zettle-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/zettle/vendors/zettle-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/zettle-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/zettle/packages/zettle-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/zettle-packages.yml
+- group: build
+  href: https://artifacts.apis.io/zettle/packages/zettle-packages.yml
+  title: ''
+  type: Packages
+  url: packages/zettle-packages.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.zettle.com/
 - group: agent
   href: https://artifacts.apis.io/zettle/agentic-access/zettle-agentic-access.yml
   title: ''
@@ -119,10 +205,6 @@ common:
   title: ''
   type: OAuthScopes
   url: scopes/zettle-scopes.yml
-- group: company
-  title: ''
-  type: Website
-  url: https://www.zettle.com/
 - group: docs
   title: ''
   type: Documentation
@@ -135,10 +217,6 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/zettle/
-- group: company
-  title: ''
-  type: Blog
-  url: https://www.zettle.com/blog
 - group: commercial
   title: ''
   type: Pricing
@@ -166,7 +244,15 @@ common:
   title: ''
   type: FinOps
   url: finops/zettle-finops.yml
-created: 2026-06-13
+coverage:
+  checked: '2026-12-22'
+  detail: Documentation pages are rendered as JavaScript SPAs with no accessible OpenAPI or other machine‑readable contract.
+  evidence:
+  - status: 200
+    url: https://developer.zettle.com/docs/api/finance/overview
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-06-13'
 description: Zettle by PayPal is a cloud-based point-of-sale platform (formerly iZettle) that provides REST APIs for managing product inventory, processing card payments, tracking purchases, handling refunds, and accessing merchant financial and account data.
 examples:
 - key_count: 3
@@ -210,10 +296,10 @@ network: true
 overview: 'Zettle publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Accounts API, Payout API, and 6 more. Tagged areas include Point-of-Sale, Payments, Inventory, Finance, and PayPal.
 
 
-  The Zettle catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Zettle catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Zettle''s developer surface includes authentication, documentation, engineering blog, pricing, and 11 more developer resources.'
+  Zettle''s developer surface includes changelog, authentication, documentation, pricing, and 25 more developer resources.'
 plans:
 - name: Zettle Plans Pricing
   plan_count: 1
@@ -235,14 +321,26 @@ rules:
     info: 2
     warn: 3
   slug: zettle-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 93
+  extends:
+  - spectral:oas
+  name: Zettle API Rules
+  rule_count: 52
+  severity_counts:
+    error: 50
+    hint: 0
+    info: 1
+    warn: 1
+  slug: zettle-rules
 scopes:
 - name: Zettle Scopes
   scope_count: 1
   slug: zettle-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: thin
-  composite: 34.5
+  band: developing
+  composite: 42.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -251,41 +349,44 @@ score:
       mean: 19.5
       score: 19.8
       weight: 0.15
-    base: 34.48
+    base: 41.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.53
+    uncapped: 42.03
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 53.3
+    artifact_dirs: 32
+    catalog_earned: 55.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 61.8
+    catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 7.5
   facets:
     access_clarity: 12.8
-    contract_governance: 9.8
-    contract_quality: 60.6
-    developer_ergonomics: 27.9
+    contract_governance: 22.0
+    contract_quality: 63.0
+    developer_ergonomics: 41.2
     discoverability: 66.1
-    operational_transparency: 26.2
-  previous_composite: 34.4
+    operational_transparency: 47.6
+  previous_composite: 34.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 2
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

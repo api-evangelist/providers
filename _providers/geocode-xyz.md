@@ -1,11 +1,12 @@
 ---
 access_model:
   confidence: low
-  label: Unknown
+  label: Freemium
   onboarding: unknown
-  pricing: unknown
+  pricing: freemium
   public: false
   source:
+  - plans
   - security
   trial: false
   try_now: false
@@ -37,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,14 +49,37 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Provides worldwide forward/reverse geocoding, batch geocoding and geoparsing
   name: Geocode.xyz
   slug: geocodexyz
-artifact_total: 2
+artifact_total: 3
 common:
+- group: commercial
+  href: https://artifacts.apis.io/geocode-xyz/plans/geocode-xyz-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/geocode-xyz-plans-pricing.yml
+- group: other
+  href: https://artifacts.apis.io/geocode-xyz/hosts/geocode-xyz-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/geocode-xyz-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/geocode-xyz/vendors/geocode-xyz-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/geocode-xyz-vendors.yml
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://geocode.xyz/pricing
+- group: start
+  title: ''
+  type: Login
+  url: https://geocode.xyz/login
 - group: company
   title: ''
   type: Blog
@@ -66,7 +92,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://geocode.xyz/api
+  url: https://geocode.xyz/
 - group: other
   title: ''
   type: PublicAPIsListing
@@ -80,21 +106,25 @@ coverage:
   reason: no-machine-readable-spec
   state: unreadable
 created: '2026-05-28'
-description: Provides worldwide forward/reverse geocoding, batch geocoding and geoparsing
+description: Geocode.xyz offers a comprehensive geocoding service that supports worldwide forward and reverse geocoding, batch processing of large datasets, and advanced geoparsing capabilities. Users can convert addresses to latitude and longitude, retrieve location details from coordinates, and extract geographic information from free‑form text, all via a simple HTTP API with generous rate limits and flexible output formats. The platform is designed for developers, analysts, and businesses needing reliable location data at scale.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/geocode-xyz.png
 layout: provider
 modified: '2026-10-06'
 name: Geocode.xyz
 nav: Providers
 network: true
-overview: 'Geocode.xyz is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Geocoding and Public APIs.
+overview: 'Geocode.xyz is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Geocoding, Public APIs, Location Data, Mapping, and Developer Tools.
 
 
-  Geocode.xyz''s developer surface includes engineering blog and 3 more developer resources.'
+  Geocode.xyz''s developer surface includes pricing, engineering blog, and 7 more developer resources.'
+plans:
+- name: Geocode.xyz Plans Pricing
+  plan_count: 3
+  slug: geocode-xyz-plans-pricing
 random_paper: 14
 score:
-  band: minimal
-  composite: 4.3
+  band: emerging
+  composite: 15.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -103,35 +133,36 @@ score:
       mean: 15.1
       score: 2.2
       weight: 0.15
-    base: 6.25
+    base: 16.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 4.32
+    uncapped: 15.04
   coverage:
-    artifact_dirs: 5
-    catalog_earned: 22.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 93.0
+    artifact_dirs: 13
+    catalog_earned: 44.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 10.7
   facets:
-    access_clarity: 0.0
+    access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.6
-    discoverability: 39.3
+    discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 4.0
-  provenance: null
+  previous_composite: 4.3
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 2.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -146,5 +177,8 @@ slug: geocode-xyz
 tags:
 - Geocoding
 - Public APIs
-website: https://geocode.xyz/api
+- Location Data
+- Mapping
+- Developer Tools
+website: https://geocode.xyz/
 ---

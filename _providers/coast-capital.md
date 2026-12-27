@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -47,10 +49,25 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 10.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 3
 common:
+- group: other
+  href: https://artifacts.apis.io/coast-capital/hosts/coast-capital-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/coast-capital-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/coast-capital/integrations/coast-capital-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/coast-capital-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/coast-capital/vendors/coast-capital-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/coast-capital-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/coast-capital/security/coast-capital-domain-security.yml
   title: ''
@@ -76,11 +93,6 @@ common:
   title: ''
   type: Conformance
   url: conformance/coast-capital-conformance.yml
-- group: agent
-  href: https://artifacts.apis.io/coast-capital/llms/coast-capital-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/coast-capital-llms.txt
 - group: company
   title: ''
   type: Website
@@ -93,6 +105,18 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/coast-capital-savings
+- group: company
+  title: ''
+  type: Blog
+  url: https://blog.coastcapitalsavings.com/
+coverage:
+  checked: '2026-12-22'
+  detail: No public developer portal or API documentation is available; the website is for sale.
+  evidence:
+  - status: 200
+    url: https://www.coastcapital.com
+  reason: no-developer-program
+  state: none
 created: '2026-07-23'
 description: 'Coast Capital Savings is a member-owned financial co-operative headquartered in Surrey, British Columbia, serving over 600,000 members across roughly 45 branches. On November 1, 2018 it became Canada''s first British Columbia-based federal credit union (regulated federally rather than provincially), and in May 2026 it completed a merger with Prospera Credit Union. With approximately $21.9 billion CAD in total assets it is one of Canada''s largest credit unions. As a cooperative credit union rather than a Schedule I/II bank, Coast Capital operates within Canada''s voluntary and still-fragmented open-finance landscape: the federal Consumer-Driven Banking (open banking) framework legislated under Budget 2024 and the Fall Economic Statement 2024, with the Financial Consumer Agency of Canada (FCAC) as overseer, is not yet operational. Coast Capital publishes NO public first-party developer portal or documented API; consumer financial-data access today is aggregator-mediated (e.g.
   Plaid) via screen-scraping/credential-based connections rather than a first-party API.'
@@ -105,7 +129,7 @@ network: true
 overview: 'Coast Capital Savings is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Financial Services, Banking, Canada, Credit Union, and Cooperative.
 
 
-  Coast Capital Savings'' developer surface includes authentication and 8 more developer resources.'
+  Coast Capital Savings'' developer surface includes authentication, engineering blog, and 10 more developer resources.'
 random_paper: 37
 scopes:
 - name: Coast Capital Savings Scopes
@@ -114,7 +138,7 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: emerging
-  composite: 12.3
+  composite: 12.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -123,22 +147,22 @@ score:
       mean: 20.4
       score: 24.2
       weight: 0.15
-    base: 11.74
+    base: 12.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.31
+    uncapped: 12.79
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.5
   facets:
     access_clarity: 8.5
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 11.6
+    developer_ergonomics: 14.0
     discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
@@ -148,17 +172,18 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 12.5
+  previous_composite: 12.3
   provenance:
     conformance: first-party
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 24.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 83.1
-  scored_at: '2026-12-20'
+  score: 83.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -694,8 +696,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 44.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -722,10 +724,13 @@ skill_count: 3
 skills:
 - name: manage-account
   slug: manage-account
+  url: https://artifacts.apis.io/eventwren/skills/manage-account.md
 - name: post-an-event
   slug: post-an-event
+  url: https://artifacts.apis.io/eventwren/skills/post-an-event.md
 - name: search-events
   slug: search-events
+  url: https://artifacts.apis.io/eventwren/skills/search-events.md
 slug: eventwren
 tags:
 - Agents

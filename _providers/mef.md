@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: full
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 158
   human_in_the_loop: 0
@@ -69,266 +71,873 @@ apis:
   baseurl_source: declared
   description: The alarm API from MEF — 2 operation(s) for alarm.
   name: MEF Alarm API
+  phrasing_intents:
+  - id: listAlarms
+    intent: List alarms
+    question: Which alarms are currently active?
+  - id: retrieveAlarm
+    intent: Get an alarm by ID
+    question: What details are stored for one alarm?
+  phrasing_ops: 2
   slug: mef-alarm-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The appointment API from MEF — 2 operation(s) for appointment.
   name: MEF Appointment API
+  phrasing_intents:
+  - id: listAppointment
+    intent: List appointments
+    question: Which appointments are available for a work order?
+  - id: createAppointment
+    intent: Create an appointment
+    question: How do I book an appointment for a work order?
+  - id: retrieveAppointment
+    intent: Get an appointment
+    question: What are the details of one appointment?
+  - id: patchAppointment
+    intent: Update an appointment
+    question: Can I change the time of an appointment I created?
+  phrasing_ops: 4
   slug: mef-appointment-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The appointment operations API from MEF — 1 operation(s) for appointment operations.
   name: MEF appointment operations API
+  phrasing_intents:
+  - id: cancelAppointment
+    intent: Cancel an appointment
+    question: How do I cancel an appointment with a buyer?
+  phrasing_ops: 1
   slug: mef-appointment-operations-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The cancelProductOrder API from MEF — 2 operation(s) for cancelproductorder.
   name: MEF Cancel Product Order API
+  phrasing_intents:
+  - id: listCancelProductOrder
+    intent: List product order cancellation requests
+    question: Which product order cancellation requests have been submitted?
+  - id: createCancelProductOrder
+    intent: Cancel a product order
+    question: How do I cancel a product order with a seller?
+  - id: retrieveCancelProductOrder
+    intent: Get a product order cancellation request
+    question: What is the status of a specific product order cancellation request?
+  phrasing_ops: 3
   slug: mef-cancelproductorder-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The cancelTestJob API from MEF — 2 operation(s) for canceltestjob.
   name: MEF Cancel Test Job API
+  phrasing_intents:
+  - id: listCancelTestJob
+    intent: List test job cancellation requests
+    question: Which test job cancellation requests have been submitted?
+  - id: createCancelTestJob
+    intent: Cancel a test job
+    question: How do I cancel a test job the seller is running?
+  - id: retrieveCancelTestJob
+    intent: Get a test job cancellation request
+    question: What is the status of a specific test job cancellation request?
+  phrasing_ops: 3
   slug: mef-canceltestjob-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The category API from MEF — 2 operation(s) for category.
   name: MEF Category API
+  phrasing_intents:
+  - id: listCategory
+    intent: List product categories
+    question: What product categories exist in the catalog?
+  - id: retrieveCategory
+    intent: Get a product category
+    question: How do I look up one product category by its ID?
+  phrasing_ops: 2
   slug: mef-category-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The charge API from MEF — 2 operation(s) for charge.
   name: MEF Charge API
+  phrasing_intents:
+  - id: listCharge
+    intent: List charges for a product order
+    question: Which charges were raised for a product order?
+  - id: retrieveCharge
+    intent: Get a charge
+    question: What is the status of a specific charge?
+  - id: patchCharge
+    intent: Update a charge
+    question: Can I update the items on a charge?
+  phrasing_ops: 3
   slug: mef-charge-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The CIM Incident API from MEF — 2 operation(s) for cim incident.
   name: MEF CIM Incident API
+  phrasing_intents:
+  - id: listCimIncident
+    intent: List circuit impairment incidents
+    question: Which circuit impairments have been reported to the seller?
+  - id: retrieveCimIncident
+    intent: Get a circuit impairment incident
+    question: What is the status of a specific circuit impairment?
+  phrasing_ops: 2
   slug: mef-cim-incident-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The Customer Bill API from MEF — 3 operation(s) for customer bill.
   name: MEF Customer Bill API
+  phrasing_intents:
+  - id: listCustomerBill
+    intent: List a customer's bills
+    question: What bills has my customer been sent?
+  - id: retrieveCustomerBill
+    intent: Get a customer bill
+    question: How do I open one bill to see its line items?
+  - id: retrieveCustomerBillItem
+    intent: Get a bill line item
+    question: How do I look up one charge on a bill?
+  phrasing_ops: 3
   slug: mef-customer-bill-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: Mechanism for SOF to publish *Service* notifications to BUS
   name: MEF Event listeners API
+  phrasing_intents:
+  - id: ServiceCreateEvent
+    intent: Receive service creation notifications
+    question: How do I get notified when a service is created?
+  - id: serviceDeleteEvent
+    intent: Receive service deletion notifications
+    question: How do I know when a service is deleted?
+  - id: serviceStateChangeEvent
+    intent: Receive service state change notifications
+    question: How do I get notified when a service's state changes?
+  - id: serviceAttributeValueChangeEvent
+    intent: Receive service attribute value change notifications
+    question: How do I get notified when a service attribute value changes?
+  phrasing_ops: 4
   slug: mef-event-listeners-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: Mechanisms for BUS to subscribe/unsubscribe to *Notifications*.
   name: MEF Event Subscription Hub API
+  phrasing_intents:
+  - id: hubCreate
+    intent: Create a notification hub
+    question: How do I set up a hub to receive notifications about service catalog changes?
+  - id: hubGet
+    intent: Get a notification hub
+    question: What is configured on a notification hub I already created?
+  - id: hubDelete
+    intent: Delete a notification hub
+    question: How do I stop receiving notifications by deleting a hub?
+  phrasing_ops: 3
   slug: mef-eventsubscriptionhub-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The faultManagementJob API from MEF — 9 operation(s) for faultmanagementjob.
   name: MEF Fault Management Job API
+  phrasing_intents:
+  - id: listFaultManagementJob
+    intent: List fault management jobs
+    question: Which fault management jobs are running on a service?
+  - id: createFaultManagementJob
+    intent: Create a fault management job
+    question: How do I schedule a continuous link trace on a service?
+  - id: retrieveFaultManagementJob
+    intent: Get a fault management job
+    question: What is the current state of a fault management job?
+  - id: resumeFaultManagementJob
+    intent: Resume a suspended fault management job
+    question: How do I restart a fault management job that was suspended?
+  - id: suspendFaultManagementJob
+    intent: Suspend a fault management job
+    question: How do I pause a fault management job temporarily?
+  - id: listCancelFaultManagementJob
+    intent: List cancel fault management jobs
+    question: Which fault management jobs have been cancelled?
+  - id: createCancelFaultManagementJob
+    intent: Cancel a fault management job
+    question: How do I cancel a fault management job before it finishes?
+  - id: retrieveCancelFaultManagementJob
+    intent: Get a cancel fault management job
+    question: What is the status of a fault management job cancellation request?
+  phrasing_ops: 12
   slug: mef-faultmanagementjob-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The faultManagementReport API from MEF — 3 operation(s) for faultmanagementreport.
   name: MEF Fault Management Report API
+  phrasing_intents:
+  - id: listFaultManagementReport
+    intent: List fault management reports
+    question: Which fault management reports were generated for a given job?
+  - id: retrieveFaultManagementReport
+    intent: Get a fault management report
+    question: What are the details of one fault management report?
+  - id: faultManagementReportComplexQuery
+    intent: Run a complex fault management report query
+    question: Can I run a complex query across fault management reports with a granular timeframe?
+  phrasing_ops: 3
   slug: mef-faultmanagementreport-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The geographicAddress API from MEF — 1 operation(s) for geographicaddress.
   name: MEF Geographic Address API
+  phrasing_intents:
+  - id: retrieveGeographicAddress
+    intent: Get a geographic address
+    question: How do I look up a postal address by its ID?
+  phrasing_ops: 1
   slug: mef-geographicaddress-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The geographicAddressValidation API from MEF — 2 operation(s) for geographicaddressvalidation.
   name: MEF Geographic Address Validation API
+  phrasing_intents:
+  - id: createGeographicAddressValidation
+    intent: Validate a geographic address
+    question: How do I check whether a street address is valid in a country?
+  - id: retrieveGeographicAddressValidation
+    intent: Get a geographic address validation
+    question: What was the result of a geographic address validation I requested?
+  phrasing_ops: 2
   slug: mef-geographicaddressvalidation-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The geographicSite API from MEF — 2 operation(s) for geographicsite.
   name: MEF Geographic Site API
+  phrasing_intents:
+  - id: listGeographicSite
+    intent: Find geographic sites in a place
+    question: Which geographic sites exist in a given address?
+  - id: retrieveGeographicSite
+    intent: Get a geographic site
+    question: What details are stored for one geographic site?
+  phrasing_ops: 2
   slug: mef-geographicsite-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The incident API from MEF — 2 operation(s) for incident.
   name: MEF Incident API
+  phrasing_intents:
+  - id: listIncident
+    intent: List incidents
+    question: Which incidents are open with a given priority or severity?
+  - id: retrieveIncident
+    intent: Get an incident
+    question: How do I see the details of one incident?
+  phrasing_ops: 2
   slug: mef-incident-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The modifyProductOrderItemRequestedDeliveryDate API from MEF — 2 operation(s) for modifyproductorderitemrequesteddeliverydate.
   name: MEF Modify Product Order Item Requested Delivery Date API
+  phrasing_intents:
+  - id: listModifyProductOrderItemRequestedDeliveryDate
+    intent: List requested delivery date changes
+    question: Which product order items have a requested delivery date change?
+  - id: createModifyProductOrderItemRequestedDeliveryDate
+    intent: Request a new delivery date for an order item
+    question: Can I ask the seller to deliver a product order item by a different requested completion date?
+  - id: retrieveModifyProductOrderItemRequestedDeliveryDate
+    intent: Get a delivery date change request
+    question: What is the status of one delivery date change request?
+  phrasing_ops: 3
   slug: mef-modifyproductorderitemrequesteddeliverydate-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The modifyTestJob API from MEF — 2 operation(s) for modifytestjob.
   name: MEF Modify Test Job API
+  phrasing_intents:
+  - id: listModifyTestJob
+    intent: List modify test jobs
+    question: Which test jobs have been modified recently?
+  - id: createModifyTestJob
+    intent: Modify a test job
+    question: How do I change the start or end time of a test job?
+  - id: retrieveModifyTestJob
+    intent: Get a modify test job
+    question: What are the details of one modified test job?
+  phrasing_ops: 3
   slug: mef-modifytestjob-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The performanceJob API from MEF — 9 operation(s) for performancejob.
   name: MEF Performance Job API
+  phrasing_intents:
+  - id: listPerformanceJob
+    intent: List performance monitoring jobs
+    question: Which performance jobs are running for a given service?
+  - id: createPerformanceJob
+    intent: Create a performance monitoring job
+    question: How do I start performance monitoring on a service?
+  - id: retrievePerformanceJob
+    intent: Get a performance monitoring job
+    question: What schedule and state is a performance job on?
+  - id: resumePerformanceJob
+    intent: Resume a suspended performance job
+    question: How do I restart a performance job I suspended?
+  - id: suspendPerformanceJob
+    intent: Suspend a performance monitoring job
+    question: Can I pause performance monitoring on a service?
+  - id: listCancelPerformanceJob
+    intent: List cancel performance job requests
+    question: Which performance jobs have been cancelled?
+  - id: createCancelPerformanceJob
+    intent: Cancel a performance monitoring job
+    question: How do I stop performance monitoring on a service?
+  - id: retrieveCancelPerformanceJob
+    intent: Get a cancel performance job request
+    question: What is the status of a cancel performance job request?
+  phrasing_ops: 12
   slug: mef-performancejob-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The performanceProfile API from MEF — 2 operation(s) for performanceprofile.
   name: MEF Performance Profile API
+  phrasing_intents:
+  - id: listPerformanceProfile
+    intent: List performance monitoring profiles
+    question: Which performance profiles exist for a given job type?
+  - id: createPerformanceProfile
+    intent: Create a performance monitoring profile
+    question: How do I set up a performance profile that collects data at a given granularity?
+  - id: deletePerformanceProfile
+    intent: Delete a performance monitoring profile
+    question: How do I remove a performance profile I no longer need?
+  - id: retrievePerformanceProfile
+    intent: Get a performance monitoring profile
+    question: What granularity and reporting period does a specific performance profile use?
+  - id: modifyPerformanceProfile
+    intent: Update a performance monitoring profile
+    question: Can I change the job priority of an existing performance profile?
+  phrasing_ops: 5
   slug: mef-performanceprofile-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The Pricing Discovery API from MEF — 1 operation(s) for pricing discovery.
   name: MEF Pricing Discovery API
+  phrasing_intents:
+  - id: pricingDiscoveryRequest
+    intent: Get pricing and terms for a product
+    question: How do I get pricing terms for a product offering configuration?
+  phrasing_ops: 1
   slug: mef-pricing-discovery-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The product API from MEF — 2 operation(s) for product.
   name: MEF Product API
+  phrasing_intents:
+  - id: listProduct
+    intent: List products in the inventory
+    question: Which products are available in the seller's inventory?
+  - id: retrieveProduct
+    intent: Get a product by ID
+    question: How do I look up one product by its ID?
+  phrasing_ops: 2
   slug: mef-product-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The Product Offering Availability API from MEF — 1 operation(s) for product offering availability.
   name: MEF Product Offering Availability API
+  phrasing_intents:
+  - id: productOfferingAvailabilityRequest
+    intent: Find available product configurations
+    question: Which product configurations are available for a product specification?
+  phrasing_ops: 1
   slug: mef-product-offering-availability-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The productOffering API from MEF — 2 operation(s) for productoffering.
   name: MEF Product Offering API
+  phrasing_intents:
+  - id: listProductOffering
+    intent: List product offerings
+    question: Which product offerings are available for a given market segment?
+  - id: retrieveProductOffering
+    intent: Get a product offering
+    question: How do I look up one product offering by ID?
+  phrasing_ops: 2
   slug: mef-productoffering-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: Operations for managing the Product Offering Qualification request.
   name: MEF Product Offering Qualification API
+  phrasing_intents:
+  - id: listProductOfferingQualification
+    intent: List product offering qualification requests
+    question: Which product offering qualification requests has my buyer sent?
+  - id: createProductOfferingQualification
+    intent: Request product offering qualification
+    question: How do I ask a seller whether they can deliver a product to my address?
+  - id: retrieveProductOfferingQualification
+    intent: Get a product offering qualification request
+    question: What did a seller say about a product offering qualification I requested?
+  phrasing_ops: 3
   slug: mef-productofferingqualification-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The productOrder API from MEF — 2 operation(s) for productorder.
   name: MEF Product Order API
+  phrasing_intents:
+  - id: listProductOrder
+    intent: List product orders
+    question: What product orders have I placed?
+  - id: createProductOrder
+    intent: Place a product order
+    question: How do I order a new product offering?
+  - id: retrieveProductOrder
+    intent: Get a product order
+    question: What is the status of a specific product order?
+  - id: patchProductOrder
+    intent: Update a product order
+    question: Can I change the contact details on an existing product order?
+  phrasing_ops: 4
   slug: mef-productorder-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The quote API from MEF — 2 operation(s) for quote.
   name: MEF Quote API
+  phrasing_intents:
+  - id: listQuote
+    intent: List quotes
+    question: Which quotes have I requested for a project?
+  - id: createQuote
+    intent: Request a quote for a product
+    question: How do I ask a seller how much an installation will cost?
+  - id: retrieveQuote
+    intent: Get a quote by ID
+    question: What are the details of a specific quote?
+  phrasing_ops: 3
   slug: mef-quote-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The quote operations API from MEF — 2 operation(s) for quote operations.
   name: MEF quote operations API
+  phrasing_intents:
+  - id: cancelQuote
+    intent: Cancel a quote
+    question: How do I cancel a quote the buyer no longer wants?
+  - id: declineQuote
+    intent: Decline a quote
+    question: How do I decline a quote a buyer has submitted?
+  phrasing_ops: 2
   slug: mef-quote-operations-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The resumeTestJob API from MEF — 2 operation(s) for resumetestjob.
   name: MEF Resume Test Job API
+  phrasing_intents:
+  - id: listResumeTestJob
+    intent: List test job resumption requests
+    question: Which test job resumption requests were created after a certain date?
+  - id: createResumeTestJob
+    intent: Resume a test job
+    question: How do I resume a test job that was previously suspended?
+  - id: retrieveResumeTestJob
+    intent: Get a test job resumption request
+    question: What is the status of a specific test job resumption request?
+  phrasing_ops: 3
   slug: mef-resumetestjob-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The searchTimeSlot API from MEF — 1 operation(s) for searchtimeslot.
   name: MEF Search Time Slot API
+  phrasing_intents:
+  - id: createSearchTimeSlot
+    intent: Search available appointment time slots
+    question: Can I find available times for a technician to visit a customer?
+  phrasing_ops: 1
   slug: mef-searchtimeslot-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: Mechanisms for BUS to query and retrieve *ServiceInstances*.
   name: MEF Service API
+  phrasing_intents:
+  - id: serviceFind
+    intent: List services
+    question: Which services are currently active?
+  - id: serviceGet
+    intent: Get a service
+    question: How do I look up one service by its ID?
+  phrasing_ops: 2
   slug: mef-service-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: Operations for Service Order Resource
   name: MEF Service Order API
+  phrasing_intents:
+  - id: listServiceOrder
+    intent: List service orders
+    question: Which service orders are still in progress?
+  - id: createServiceOrder
+    intent: Create a service order
+    question: How do I place a new service order for a customer?
+  - id: retrieveServiceOrder
+    intent: Get a service order
+    question: What is the status of a specific service order?
+  phrasing_ops: 3
   slug: mef-service-order-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: Mechanism for SOF to publish *ServiceSpecification* notifications to BUS
   name: MEF Service Specification Notification API
+  phrasing_intents:
+  - id: serviceSpecificationCreateNotification
+    intent: Notify of a service specification creation
+    question: How does the orchestration function tell business applications a service specification was created?
+  - id: serviceSpecificationDeleteNotification
+    intent: Notify on service specification deletion
+    question: How does the orchestrator tell business listeners a service specification was deleted?
+  - id: serviceSpecificationChangeNotification
+    intent: Notify of a service specification state change
+    question: How does the orchestration function tell business applications a service specification changed state?
+  phrasing_ops: 3
   slug: mef-servicespecificationnotification-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: Groups all operations related to subscribed topics and subscription management.
   name: MEF Subscription API
+  phrasing_intents:
+  - id: subscriptionList
+    intent: List my topic subscriptions
+    question: Which topics am I subscribed to?
+  - id: subscribeTopic
+    intent: Subscribe to a topic
+    question: How do I subscribe to a topic so I can start receiving its data?
+  - id: unsubscribeTopic
+    intent: Unsubscribe from a topic
+    question: How do I stop receiving a topic's data by removing my subscription?
+  - id: subscriptionById
+    intent: Get a topic subscription
+    question: What protocol and topic does a specific subscription use?
+  phrasing_ops: 4
   slug: mef-subscription-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The suspendTestJob API from MEF — 2 operation(s) for suspendtestjob.
   name: MEF Suspend Test Job API
+  phrasing_intents:
+  - id: listSuspendTestJob
+    intent: List test job suspension requests
+    question: Which test jobs have been suspended in the service verification system?
+  - id: createSuspendTestJob
+    intent: Suspend a test job
+    question: How do I suspend a test job during service verification?
+  - id: retrieveSuspendTestJob
+    intent: Get a suspended test job
+    question: What is the status of a suspended test job?
+  phrasing_ops: 3
   slug: mef-suspendtestjob-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The tapi-common API from MEF — 18 operation(s) for tapi-common.
   name: MEF Tapi Common API
+  phrasing_intents:
+  - id: getDataContext
+    intent: Get the TAPI data context
+    question: What is the current TAPI data context?
+  - id: getDataContextConnection={uuid}
+    intent: Get a connectivity connection
+    question: How do I read a single connectivity connection by its UUID?
+  - id: getDataContextConnection={uuid}SwitchControl={switchControlUuid}
+    intent: Get a switch control on a connection
+    question: Can I read a switch control attached to a connectivity connection?
+  - id: getDataContextConnectivityService={uuid}
+    intent: Get a connectivity service
+    question: How do I fetch a connectivity service by UUID?
+  - id: getDataContextNwTopologyService
+    intent: Get the network topology service
+    question: Which network topology service is available in the TAPI context?
+  - id: getDataContextPathCompService={uuid}
+    intent: Get a path computation service
+    question: How do I fetch a path computation service by UUID?
+  - id: getDataContextPath={uuid}
+    intent: Get a computed path
+    question: How do I read a computed path by its UUID?
+  - id: getDataContextServiceInterfacePoint={uuid}
+    intent: Get a service interface point
+    question: How do I fetch a service interface point by UUID?
+  phrasing_ops: 18
   slug: mef-tapi-common-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The tapi-connectivity API from MEF — 6 operation(s) for tapi-connectivity.
   name: MEF Tapi Connectivity API
+  phrasing_intents:
+  - id: postOperationsCreateConnectivityService
+    intent: Create a connectivity service
+    question: How do I provision a new connectivity service?
+  - id: postOperationsDeleteConnectivityService
+    intent: Delete a connectivity service
+    question: How do I tear down a connectivity service I no longer need?
+  - id: postOperationsGetConnectionDetails
+    intent: Get connection details for a service
+    question: What connection details are available for a connectivity service?
+  - id: postOperationsGetConnectivityServiceDetails
+    intent: Get details of a connectivity service
+    question: What are the details of a specific connectivity service?
+  - id: postOperationsGetConnectivityServiceList
+    intent: List connectivity services
+    question: Which connectivity services do I have provisioned?
+  - id: postOperationsUpdateConnectivityService
+    intent: Update a connectivity service
+    question: How do I change the details of an existing connectivity service?
+  phrasing_ops: 6
   slug: mef-tapi-connectivity-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The tapi-path-computation API from MEF — 3 operation(s) for tapi-path-computation.
   name: MEF Tapi Path Computation API
+  phrasing_intents:
+  - id: postOperationsComputeP2PPath
+    intent: Compute a point-to-point path
+    question: Can I compute a new point-to-point path for a service?
+  - id: postOperationsDeleteP2PPath
+    intent: Delete a point-to-point path
+    question: How do I tear down a point-to-point path?
+  - id: postOperationsOptimizeP2PPath
+    intent: Optimize a point-to-point path
+    question: Can I optimize an existing point-to-point path?
+  phrasing_ops: 3
   slug: mef-tapi-path-computation-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The tapi-topology API from MEF — 5 operation(s) for tapi-topology.
   name: MEF Tapi Topology API
+  phrasing_intents:
+  - id: postOperationsGetLinkDetails
+    intent: Get details of a network link
+    question: What are the details of a specific link in the network topology?
+  - id: postOperationsGetNodeDetails
+    intent: Get details of a network node
+    question: What are the details of a specific node in the network topology?
+  - id: postOperationsGetNodeEdgePointDetails
+    intent: Get details of a node edge point
+    question: What are the details of a specific edge point on a node?
+  - id: postOperationsGetTopologyDetails
+    intent: Get details of a network topology
+    question: What are the details of a specific network topology?
+  - id: postOperationsGetTopologyList
+    intent: List network topologies
+    question: Which network topologies are available?
+  phrasing_ops: 5
   slug: mef-tapi-topology-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The testJob API from MEF — 2 operation(s) for testjob.
   name: MEF Test Job API
+  phrasing_intents:
+  - id: listTestJob
+    intent: List service test jobs
+    question: Which service test jobs are scheduled for a given service?
+  - id: createTestJob
+    intent: Create a service test job
+    question: How do I schedule a test between two services?
+  - id: retrieveTestJob
+    intent: Get a service test job
+    question: What are the details of one test job?
+  phrasing_ops: 3
   slug: mef-testjob-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The testProfile API from MEF — 2 operation(s) for testprofile.
   name: MEF Test Profile API
+  phrasing_intents:
+  - id: listTestProfile
+    intent: List test profiles
+    question: Which test profiles are defined for a service specification?
+  - id: createTestProfile
+    intent: Create a test profile
+    question: How do I define a test profile for a service?
+  - id: retrieveTestProfile
+    intent: Get a test profile
+    question: What configuration does a specific test profile have?
+  - id: deleteTestProfile
+    intent: Delete a test profile
+    question: How do I remove a test profile?
+  - id: modifyTestProfile
+    intent: Update a test profile
+    question: Can I change the status of an existing test profile?
+  phrasing_ops: 5
   slug: mef-testprofile-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: Groups all operations related to the available topic.
   name: MEF Topic API
+  phrasing_intents:
+  - id: topicList
+    intent: List topics available for subscription
+    question: Which topics can I subscribe to for performance monitoring data?
+  - id: topicById
+    intent: Get an available topic
+    question: What details are available for a specific topic?
+  phrasing_ops: 2
   slug: mef-topic-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The troubleTicket operations API from MEF — 3 operation(s) for troubleticket operations.
   name: MEF troubleTicket operations API
+  phrasing_intents:
+  - id: cancelTroubleTicket
+    intent: Cancel a trouble ticket
+    question: How do I cancel a trouble ticket a buyer opened?
+  - id: closeTroubleTicket
+    intent: Close a trouble ticket
+    question: How do I close a trouble ticket and confirm its resolution?
+  - id: reopenTroubleTicket
+    intent: Reopen a trouble ticket
+    question: How do I reopen a trouble ticket that was closed?
+  phrasing_ops: 3
   slug: mef-troubleticket-operations-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The workorder API from MEF — 2 operation(s) for workorder.
   name: MEF Workorder API
+  phrasing_intents:
+  - id: retrieveWorkOrder
+    intent: Get a work order by ID
+    question: What is the status and details of a work order?
+  - id: listWorkOrder
+    intent: List work orders
+    question: Which work orders are open for a trouble ticket?
+  phrasing_ops: 2
   slug: mef-workorder-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The events subscription API from MEF, for events subscription.
   name: MEF events subscription API
+  phrasing_intents:
+  - id: registerListener
+    intent: Subscribe to alarm notifications
+    question: How do I get notified when an alarm is raised?
+  - id: retrieveHub
+    intent: Get an alarm notification hub
+    question: What is the status of a notification hub I registered?
+  - id: unregisterListener
+    intent: Unsubscribe from alarm notifications
+    question: How do I stop receiving alarm notifications?
+  phrasing_ops: 3
   slug: mef-events-subscription-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The Buyer/Client's endpoint to send particular event types notifications to.
   name: MEF Notification listeners API
+  phrasing_intents:
+  - id: alarmCommentEvent
+    intent: Notify on an alarm attribute value change
+    question: How do I send an alarm attribute value change notification?
+  - id: alarmCreateEvent
+    intent: Notify on a new alarm
+    question: How do I send an alarm creation notification?
+  - id: alarmDeleteEvent
+    intent: Notify on an alarm deletion
+    question: How do I send an alarm deletion notification?
+  - id: alarmAcknowledgeEvent
+    intent: Notify on an alarm state change
+    question: How do I send an alarm state change notification?
+  - id: listenToAppointmentAttributeValueChangeEvent
+    intent: Notify on an appointment attribute value change
+    question: How do I send an appointment attribute value change notification?
+  - id: listenToAppointmentStatusChangeEvent
+    intent: Notify on an appointment status change
+    question: How do I send an appointment status change notification?
+  - id: listenToCustomerBillCreateEvent
+    intent: Notify on a customer bill creation
+    question: How do I send a customer bill creation notification?
+  - id: listenToCustomerBillStateChangeEvent
+    intent: Notify on a customer bill state change
+    question: How do I send a customer bill state change notification?
+  phrasing_ops: 80
   slug: mef-notification-listeners-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The Performance Report API from MEF, for performance report.
   name: MEF Performance Report API
+  phrasing_intents:
+  - id: listPerformanceReport
+    intent: List performance reports
+    question: Which performance reports were generated for a given service?
+  - id: createPerformanceReport
+    intent: Create a performance report
+    question: How do I generate a performance report for a monitored object?
+  - id: retrievePerformanceReport
+    intent: Get a performance report
+    question: What are the details of one performance report?
+  - id: performanceReportComplexQuery
+    intent: Run a complex performance report query
+    question: Can I run a complex query across performance reports with many filters?
+  phrasing_ops: 4
   slug: mef-performance-report-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The Product Specification API from MEF, for product specification.
   name: MEF Product Specification API
+  phrasing_intents:
+  - id: listProductSpecification
+    intent: List product specifications
+    question: Which product specifications exist in the catalog?
+  - id: retrieveProductSpecification
+    intent: Get a product specification
+    question: How do I look up one product specification by ID?
+  phrasing_ops: 2
   slug: mef-product-specification-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: Mechanisms for BUS to query and retrieve *ServiceSpecifications*.
   name: MEF Service Specification API
+  phrasing_intents:
+  - id: serviceSpecificationFind
+    intent: List service specifications from the catalog
+    question: Which service specifications are available in the catalog?
+  - id: serviceSpecificationGet
+    intent: Retrieve a service specification
+    question: How do I look up one service specification by its id?
+  phrasing_ops: 2
   slug: mef-service-specification-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The Test Result API from MEF, for test result.
   name: MEF Test Result API
+  phrasing_intents:
+  - id: listTestResult
+    intent: List test results
+    question: Which test results were run on a particular test job?
+  - id: retrieveTestResult
+    intent: Get a test result
+    question: How do I see the details of one test result?
+  phrasing_ops: 2
   slug: mef-test-result-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The trackingRecord API from MEF, for trackingrecord.
   name: MEF Tracking Record API
+  phrasing_intents:
+  - id: listTrackingRecord
+    intent: List tracking records of job or report changes
+    question: What changes have been logged on a fault management job or report?
+  phrasing_ops: 1
   slug: mef-trackingrecord-api
 - baseURL: https://{server}:{port}{basePath}
   baseurl_source: declared
   description: The Trouble Ticket API from MEF, for trouble ticket.
   name: MEF Trouble Ticket API
+  phrasing_intents:
+  - id: listTroubleTicket
+    intent: List trouble tickets
+    question: Which trouble tickets has my buyer account raised?
+  - id: createTroubleTicket
+    intent: Report a trouble ticket
+    question: How do I report a problem with the product to the seller?
+  - id: retrieveTroubleTicket
+    intent: Get a trouble ticket
+    question: What is the status of a specific trouble ticket?
+  - id: patchTroubleTicket
+    intent: Update a trouble ticket
+    question: Can I change the priority of a trouble ticket I already opened?
+  phrasing_ops: 4
   slug: mef-trouble-ticket-api
 artifact_total: 283
 asyncapis:
@@ -1366,7 +1975,7 @@ score:
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.9
+  delta: 0.0
   facets:
     access_clarity: 38.3
     contract_governance: 22.0
@@ -1381,7 +1990,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 59.5
+  previous_composite: 54.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1398,8 +2007,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 24.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1418,16 +2027,22 @@ skill_count: 6
 skills:
 - name: lso-legato-service-order-and-inventory
   slug: mef-legato-service-order-and-inventory
+  url: https://artifacts.apis.io/mef/skills/mef-legato-service-order-and-inventory.md
 - name: lso-performance-and-fault-management-jobs
   slug: mef-performance-and-fault-jobs
+  url: https://artifacts.apis.io/mef/skills/mef-performance-and-fault-jobs.md
 - name: run-an-lso-api-as-an-mcp-server
   slug: mef-run-lso-mcp-server
+  url: https://artifacts.apis.io/mef/skills/mef-run-lso-mcp-server.md
 - name: lso-sonata-quote-to-order
   slug: mef-sonata-quote-to-order
+  url: https://artifacts.apis.io/mef/skills/mef-sonata-quote-to-order.md
 - name: subscribe-to-lso-events
   slug: mef-subscribe-to-lso-events
+  url: https://artifacts.apis.io/mef/skills/mef-subscribe-to-lso-events.md
 - name: lso-trouble-ticket-lifecycle
   slug: mef-trouble-ticket-lifecycle
+  url: https://artifacts.apis.io/mef/skills/mef-trouble-ticket-lifecycle.md
 slug: mef
 tags:
 - Telecommunications

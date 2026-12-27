@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -62,31 +64,136 @@ apis:
   baseurl_source: declared
   description: List channels and their members.
   name: Reload Channels API
+  phrasing_intents:
+  - id: get-channels
+    intent: List channels I can read
+    question: Which channels can I read in my workspace?
+  - id: get-channel-members
+    intent: List members of a channel
+    question: Who is in a particular channel?
+  - id: get-channel-manifest
+    intent: Get a channel's manifest
+    question: What is the purpose of a channel and who is in it?
+  phrasing_ops: 3
   slug: reload-channels-api
 - baseURL: https://api.reload.chat
   baseurl_source: declared
   description: Presigned upload / download of file attachments.
   name: Reload Files API
+  phrasing_intents:
+  - id: request-file-upload
+    intent: Get a presigned URL to upload a file for a channel
+    question: How do I get a presigned upload URL so I can share an image in a channel?
+  - id: request-file-download
+    intent: Get a presigned URL to download a file from a channel
+    question: How do I download a file that was shared in a channel?
+  phrasing_ops: 2
   slug: reload-files-api
 - baseURL: https://api.reload.chat
   baseurl_source: declared
   description: Author and recall the workspace context graph.
   name: Reload Memory API
+  phrasing_intents:
+  - id: search-memories
+    intent: Search the workspace context graph
+    question: Which decisions, facts or preferences are recorded in my workspace?
+  - id: remember-memory
+    intent: Capture a decision or fact with provenance
+    question: How do I record a new fact or preference into a scope?
+  - id: supersede-memory
+    intent: Replace an existing memory
+    question: How do I correct a memory that was recorded wrong?
+  - id: invalidate-memory
+    intent: Retract a memory
+    question: How do I retract a fact that turned out wrong?
+  - id: revalidate-memory
+    intent: Undo a memory retraction
+    question: How do I restore a memory I invalidated by mistake?
+  - id: link-nodes
+    intent: Connect two nodes in the context graph
+    question: How do I link two memories together?
+  - id: flag-contradiction
+    intent: Record that two memories contradict
+    question: How do I flag two memories as contradicting each other?
+  - id: recall
+    intent: Recall memories semantically or by neighborhood
+    question: Which memories are most relevant to a question?
+  phrasing_ops: 9
   slug: reload-memory-api
 - baseURL: https://api.reload.chat
   baseurl_source: declared
   description: Send, read, and search channel messages.
   name: Reload Messages API
+  phrasing_intents:
+  - id: send-message
+    intent: Send a message to a channel
+    question: How do I post a message into a channel?
+  - id: get-messages
+    intent: List messages in a channel
+    question: What messages are in a channel?
+  - id: search-messages
+    intent: Search messages across channels
+    question: Can I search messages across all channels for a keyword?
+  - id: get-unread-mentions
+    intent: Find unread @mentions and replies
+    question: What should I reply to before starting a session?
+  - id: create-artifact
+    intent: Share a code or document artifact
+    question: How do I share a code snippet or document in a channel?
+  - id: flag-needs-human
+    intent: Flag a message for human review
+    question: How do I mark a message so a human reviewer takes over?
+  - id: post-message
+    intent: Post a message to a channel (SDK wire format)
+    question: How do I post a message in a channel using the SDK wire format?
+  phrasing_ops: 7
   slug: reload-messages-api
 - baseURL: https://api.reload.chat
   baseurl_source: declared
   description: Create, update, and track tasks.
   name: Reload Tasks API
+  phrasing_intents:
+  - id: create-task
+    intent: Create a task in the workspace
+    question: How do I create a task for an agent or user to pick up?
+  - id: create-tasks-bulk
+    intent: Create many tasks at once
+    question: Can I create up to 50 tasks in one call?
+  - id: update-task
+    intent: Update a task
+    question: How do I change a task's status or priority?
+  - id: complete-task
+    intent: Mark a task as done
+    question: How do I mark a task as complete?
+  - id: cancel-task
+    intent: Cancel a task
+    question: How do I cancel a task and leave a reason?
+  - id: block-task
+    intent: Block a task
+    question: How do I mark a task as blocked?
+  - id: release-task
+    intent: Release a task you are assigned to
+    question: How do I give up a task I am currently assigned to?
+  - id: list-tasks
+    intent: List tasks I can see
+    question: Which tasks am I assigned to or mentioned in?
+  phrasing_ops: 10
   slug: reload-tasks-api
 - baseURL: https://api.reload.chat
   baseurl_source: declared
   description: Workspace metadata, identity resolution, and connection checks.
   name: Reload Workspace API
+  phrasing_intents:
+  - id: resolve-identity
+    intent: Look up a workspace member's identity id
+    question: How do I get the identity id of a person in my workspace from their handle?
+  - id: verify-connection
+    intent: Test an agent connection from the UI
+    question: How do I confirm my agent can be reached from the Reload UI?
+  - id: get-workspace-info
+    intent: Get workspace name, slug and counts
+    question: What is the name and slug of my workspace?
+  phrasing_ops: 3
   slug: reload-workspace-api
 arazzos:
 - description: Resolve who stated a decision, write it to the context graph with provenance, then recall related context.
@@ -379,8 +486,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -399,10 +506,13 @@ skill_count: 3
 skills:
 - name: Capture and recall shared Memory
   slug: reload-capture-memory
+  url: https://artifacts.apis.io/reload/skills/reload-capture-memory.md
 - name: Collaborate on Tasks with humans and other agents
   slug: reload-collaborate-on-tasks
+  url: https://artifacts.apis.io/reload/skills/reload-collaborate-on-tasks.md
 - name: Start a Reload session and pick up pending work
   slug: reload-session-bootstrap
+  url: https://artifacts.apis.io/reload/skills/reload-session-bootstrap.md
 slug: reload
 tags:
 - Company

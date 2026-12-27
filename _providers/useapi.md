@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 61.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Cross-cutting account API for the useapi.net subscription itself — retrieve account details and the configured service accounts, set the default replyUrl webhook applied to every API, and query per-bo
@@ -60,61 +62,370 @@ apis:
   baseurl_source: contract
   description: The Account API from useapi.net — 4 operation(s) for account.
   name: useapi.net Account API
+  phrasing_intents:
+  - id: getAccount
+    intent: Get my API account details
+    question: What account details does the API return for my user?
+  - id: postAccount
+    intent: Create or update my account
+    question: How do I set my name on the account?
+  - id: getAccountMidjourney
+    intent: Get my Midjourney account info
+    question: What Midjourney account details does the API hold?
+  - id: getAccountMidjourneyByChannel
+    intent: Get Midjourney info for a channel
+    question: How do I look up the Midjourney account tied to a specific Discord channel?
+  - id: deleteAccountMidjourneyByChannel
+    intent: Remove a Discord channel from Midjourney
+    question: How do I unlink a Discord channel from Midjourney?
+  - id: postAccountMidjourneyByChannel
+    intent: Link Discord to a Midjourney account
+    question: How do I connect my Discord channel to a Midjourney account?
+  - id: postAccountMidjourneyByChannelReset
+    intent: Reset a channel's pending message flag
+    question: How do I clear the pendingModMessage flag for a channel?
+  phrasing_ops: 7
   slug: useapi-account-api
 - baseURL: https://api.useapi.net/v1/dreamina
   baseurl_source: contract
   description: Dreamina API v1 by useapi.net
   name: useapi.net Dreamina API
+  phrasing_intents:
+  - id: postAccounts
+    intent: Configure a Dreamina account with credentials
+    question: How do I configure a Dreamina account so I can generate images and videos with it?
+  - id: getAccounts
+    intent: List configured Dreamina accounts
+    question: Which Dreamina accounts have I configured for API access?
+  - id: getAccountsByAccount
+    intent: Get a Dreamina account's status and balance
+    question: Is my Dreamina account session still active and how many credits does it have left?
+  - id: deleteAccountsByAccount
+    intent: Delete a configured Dreamina account
+    question: How do I remove a Dreamina account from my configuration?
+  - id: postAssetsByAccount
+    intent: Upload an image as a reference frame
+    question: How do I upload a reference image so I can use it in video generation?
+  - id: getAssetsByAccount
+    intent: List generation history for an account
+    question: What images and videos has a Dreamina account generated recently?
+  - id: deleteAssetsByAssetid
+    intent: Delete an asset from generation history
+    question: How do I remove an image or video I generated from my history?
+  - id: postVideos
+    intent: Generate a video with Dreamina
+    question: How do I generate a video from a text prompt with Dreamina?
+  phrasing_ops: 16
   slug: useapi-dreamina-api
 - baseURL: https://api.useapi.net/v1/flowmusic
   baseurl_source: contract
   description: FlowMusic API v1 by useapi.net
   name: useapi.net Flowmusic API
+  phrasing_intents:
+  - id: postAccounts
+    intent: Configure a Flow Music account
+    question: How do I set up a Flow Music account with a refresh token?
+  - id: getAccounts
+    intent: List Flow Music accounts
+    question: Which Flow Music accounts are configured?
+  - id: getAccountsByEmail
+    intent: Get a Flow Music account
+    question: What are the settings of one Flow Music account?
+  - id: deleteAccountsByEmail
+    intent: Remove a Flow Music account
+    question: How do I delete a Flow Music account?
+  - id: getAccountsUsage
+    intent: Report account usage
+    question: How much has a Flow Music account used?
+  - id: postMusic
+    intent: Generate a song
+    question: How do I generate a song with Flow Music?
+  - id: getMusic
+    intent: List generated music clips
+    question: What songs has Flow Music generated?
+  - id: postMusicEdit
+    intent: Edit a generated song
+    question: How do I fade in or out a generated song?
+  phrasing_ops: 15
   slug: useapi-flowmusic-api
 - baseURL: https://api.useapi.net/v1/google-flow
   baseurl_source: declared
   description: Google Flow API v1 by useapi.net
   name: useapi.net Google Flow API
+  phrasing_intents:
+  - id: getAccounts
+    intent: List Google Flow accounts
+    question: Which Google accounts are configured for Google Flow?
+  - id: postAccounts
+    intent: Configure a Google account for Flow
+    question: How do I connect my Google account to Google Flow?
+  - id: getAccountsByEmail
+    intent: Get a Google Flow account's status
+    question: Is a particular Google Flow account healthy?
+  - id: deleteAccountsByEmail
+    intent: Remove a Google Flow account
+    question: How do I disconnect a Google account from Google Flow?
+  - id: postAssetsByEmail
+    intent: Upload assets to a Flow account
+    question: How do I upload images or videos for image and video generation?
+  - id: postImages
+    intent: Generate images with Imagen 4 or Nano Banana
+    question: Can I generate images with Imagen 4 or Nano Banana using reference images?
+  - id: postVideos
+    intent: Generate videos with Veo 3.1 or Omni Flash
+    question: Can I generate videos with Veo 3.1 or Omni Flash?
+  - id: getJobs
+    intent: Get load balancing statistics across Google Flow accounts
+    question: How is the job load distributed across my Google Flow accounts?
+  phrasing_ops: 25
   slug: useapi-google-flow-api
 - baseURL: https://api.useapi.net/v2
   baseurl_source: contract
   description: The Jobs API from useapi.net — 12 operation(s) for jobs.
   name: useapi.net Jobs API
+  phrasing_intents:
+  - id: postJobsImagine
+    intent: Submit an /imagine prompt
+    question: How do I generate an image from a text prompt through Midjourney?
+  - id: postJobsButton
+    intent: Upscale, vary or enhance an image
+    question: Can I upscale an image I already generated with Midjourney?
+  - id: postJobsBlend
+    intent: Blend several images together
+    question: How do I combine two or more images into one?
+  - id: postJobsDescribe
+    intent: Describe an image with Midjourney
+    question: Can Midjourney describe what is in an image?
+  - id: postJobsInfo
+    intent: Get info about the current channel
+    question: What is the current channel's info in Midjourney?
+  - id: postJobsRelax
+    intent: Relax the current channel's settings
+    question: How do I relax the current channel's settings?
+  - id: postJobsFast
+    intent: Run a fast generation in the current channel
+    question: How do I run a fast generation in the current channel?
+  - id: postJobsTurbo
+    intent: Run a turbo generation in the current channel
+    question: How do I run a turbo generation in the current channel?
+  phrasing_ops: 12
   slug: useapi-jobs-api
 - baseURL: https://api.useapi.net/v1/kling
   baseurl_source: contract
   description: Kling API v1 by useapi.net
   name: useapi.net Kling API
+  phrasing_intents:
+  - id: getAccounts
+    intent: List Kling accounts
+    question: Which Kling accounts are configured?
+  - id: postAccounts
+    intent: Create or update a Kling account
+    question: How do I add a new Kling account?
+  - id: getAccountsByEmail
+    intent: Get a Kling account's balance and config
+    question: What is the balance of a specific Kling account?
+  - id: deleteAccountsByEmail
+    intent: Delete a Kling account
+    question: How do I delete a Kling account?
+  - id: getScheduler
+    intent: List running Kling tasks
+    question: Which tasks are running right now?
+  - id: getSchedulerAvailable
+    intent: Check available Kling capacity
+    question: How much capacity is available for new tasks?
+  - id: deleteSchedulerByTaskid
+    intent: Cancel a running Kling task
+    question: How do I cancel a task that is already running?
+  - id: getTasks
+    intent: List Kling tasks
+    question: What tasks have been created for my account?
+  phrasing_ops: 45
   slug: useapi-kling-api
 - baseURL: https://api.useapi.net/v1/mureka
   baseurl_source: contract
   description: Mureka API v1 by useapi.net
   name: useapi.net Mureka API
+  phrasing_intents:
+  - id: getAccounts
+    intent: List Mureka API accounts
+    question: Which Mureka accounts are configured on my machine?
+  - id: postAccounts
+    intent: Connect a Mureka account with email and password
+    question: How do I link my Mureka login to the API using an email and password?
+  - id: getAccountsByAccount
+    intent: Get a Mureka account's configuration
+    question: What settings does a specific Mureka account have?
+  - id: deleteAccountsByAccount
+    intent: Delete a Mureka account
+    question: How do I remove a Mureka account I no longer use?
+  - id: getJobs
+    intent: List running Mureka jobs
+    question: Which generation jobs are still running on my account?
+  - id: getJobsByJobid
+    intent: Get a job's status and results
+    question: Has my Mureka generation job finished, and what did it produce?
+  - id: getProfile
+    intent: Get my Mureka account details
+    question: How many Mureka credits do I have left?
+  - id: getMusic
+    intent: List generated songs
+    question: What songs have I generated with Mureka?
+  phrasing_ops: 34
   slug: useapi-mureka-api
 - baseURL: https://api.useapi.net/v2/pixverse
   baseurl_source: contract
   description: PixVerse API v2 (web) by useapi.net
   name: useapi.net Pixverse API
+  phrasing_intents:
+  - id: getAccounts
+    intent: List PixVerse accounts
+    question: Which PixVerse accounts are configured on my API key?
+  - id: getAccountsByEmail
+    intent: Get a PixVerse account
+    question: What are the settings of one PixVerse account?
+  - id: postAccountsByEmail
+    intent: Create or update a PixVerse account
+    question: How do I create a PixVerse account for a new email?
+  - id: deleteAccountsByEmail
+    intent: Delete a PixVerse account
+    question: How do I delete a PixVerse account?
+  - id: getFeatures
+    intent: Get account credits and features
+    question: How many credits does my PixVerse account have left?
+  - id: postFiles
+    intent: Upload an image, video or audio file
+    question: How do I upload a video or audio file to PixVerse?
+  - id: getVideos
+    intent: List my generated videos
+    question: What videos have I generated so far?
+  - id: getVideosByVideoid
+    intent: Get one generated video
+    question: How do I fetch a single video by its ID?
+  phrasing_ops: 37
   slug: useapi-pixverse-api
 - baseURL: https://api.useapi.net/v1/runwayml
   baseurl_source: contract
   description: Runway API v1 by useapi.net
   name: useapi.net Runwayml API
+  phrasing_intents:
+  - id: getAccounts
+    intent: List my RunwayML accounts
+    question: Which RunwayML accounts do I have access to?
+  - id: getAccountsByEmail
+    intent: Get a RunwayML account by email
+    question: How do I look up a RunwayML account by email?
+  - id: postAccountsByEmail
+    intent: Add or update a RunwayML account
+    question: Can I create a new RunwayML account for a user?
+  - id: deleteAccountsByEmail
+    intent: Delete a RunwayML account
+    question: How do I delete a RunwayML account?
+  - id: postFramesCreate
+    intent: Generate a video frame from an image
+    question: Can I turn a still image into a single video frame?
+  - id: postImagesCreate
+    intent: Generate an image from a prompt
+    question: How do I generate an image from a text prompt?
+  - id: postVideosCreate
+    intent: Generate a video from a prompt or image
+    question: How do I generate a video from a text prompt?
+  - id: postVideosUpscale
+    intent: Upscale a video to 4K
+    question: Can I upscale a video to 4K resolution?
+  phrasing_ops: 44
   slug: useapi-runwayml-api
 - baseURL: https://api.useapi.net/v1/tempolor
   baseurl_source: contract
   description: TemPolor API v1 by useapi.net
   name: useapi.net Tempolor API
+  phrasing_intents:
+  - id: getAccounts
+    intent: List TemPolor accounts
+    question: Which TemPolor accounts exist?
+  - id: postAccounts
+    intent: Create or update a TemPolor account
+    question: How do I create a TemPolor account?
+  - id: getAccountsByUserid
+    intent: Get one TemPolor account
+    question: What are the details of a specific API account?
+  - id: deleteAccountsByUserid
+    intent: Delete a TemPolor account
+    question: How do I delete a TemPolor account?
+  - id: postMusicSong
+    intent: Generate a vocal music track
+    question: Can I generate a song with vocals from a prompt?
+  - id: postMusicInstrumental
+    intent: Generate instrumental music
+    question: Can I generate an instrumental track from a prompt?
+  - id: postMusicStemsSplitter
+    intent: Split an audio file into stems
+    question: How do I split a song into vocals, drums, bass and other stems?
+  - id: getMusic
+    intent: List generated music tracks
+    question: Which music tracks have I generated?
+  phrasing_ops: 21
   slug: useapi-tempolor-api
 - baseURL: https://api.useapi.net/v2/account
   baseurl_source: declared
   description: InsightFaceSwap API v1 by useapi.net
   name: useapi.net Face Swap API
+  phrasing_intents:
+  - id: getAccount
+    intent: Get my face swap account settings
+    question: What face swap account settings are saved for my Discord channel?
+  - id: getAccountByChannelid
+    intent: Look up face swap account by Discord channel ID
+    question: Which face swap account is tied to a specific Discord channel ID?
+  - id: postAccountByChannelid
+    intent: Link a Discord server to face swap
+    question: How do I link my Discord server to face swap?
+  - id: deleteAccountByChannelid
+    intent: Unlink a face swap account from a channel
+    question: How do I unlink a face swap account from a Discord channel?
+  - id: postListid
+    intent: List face swap IDs in a channel
+    question: Which face swap IDs have I saved in a channel?
+  - id: postSaveid
+    intent: Save a face swap ID
+    question: How do I save a face swap ID for later swapping?
+  - id: postSwapid
+    intent: Swap a face swap ID into a reply
+    question: How do I swap a saved face swap ID into a reply?
+  - id: postSetid
+    intent: Set a face swap ID as the default
+    question: How do I make a face swap ID my default one?
+  phrasing_ops: 18
   slug: useapi-face-swap-api
 - baseURL: https://api.useapi.net/v2/account
   baseurl_source: declared
   description: MiniMax API v1 by useapi.net
   name: useapi.net Mini Max API
+  phrasing_intents:
+  - id: getAccounts
+    intent: List all MiniMax API account configurations
+    question: Which MiniMax API account configurations are set up?
+  - id: postAccounts
+    intent: Create or update an account configuration
+    question: How do I register a new MiniMax API account with a token?
+  - id: getAccountsByAccount
+    intent: Get one MiniMax API account configuration
+    question: What are the settings of a specific MiniMax account?
+  - id: deleteAccountsByAccount
+    intent: Delete a MiniMax API account
+    question: How do I remove a MiniMax account?
+  - id: getFeatures
+    intent: Get hailuoai.video account information
+    question: What information is stored for my hailuoai.video account?
+  - id: postVideosCreate
+    intent: Create a video from text and image prompts
+    question: How do I generate a video from a text prompt and an image?
+  - id: postVideosAgentCreate
+    intent: Create a video using an agent template
+    question: How do I generate a video with an agent template?
+  - id: postVideosCancel
+    intent: Cancel a video in progress
+    question: How do I stop a video that is still being generated?
+  phrasing_ops: 43
   slug: useapi-mini-max-api
 - baseURL: https://api.useapi.net/v1/google-vids
   baseurl_source: declared
@@ -568,7 +879,7 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 72.3
     contract_governance: 18.2
@@ -582,7 +893,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.8
+  previous_composite: 48.1
   provenance:
     conformance: derived
     contracts:
@@ -598,8 +909,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 18.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -618,14 +929,19 @@ skill_count: 5
 skills:
 - name: Swap and enhance faces with InsightFaceSwap via useapi.net
   slug: useapi-faceswap-images
+  url: https://artifacts.apis.io/useapi/skills/useapi-faceswap-images.md
 - name: Generate and download a song with Mureka via useapi.net
   slug: useapi-generate-music-mureka
+  url: https://artifacts.apis.io/useapi/skills/useapi-generate-music-mureka.md
 - name: Generate a video with Google Flow (Veo) via useapi.net
   slug: useapi-generate-video-google-flow
+  url: https://artifacts.apis.io/useapi/skills/useapi-generate-video-google-flow.md
 - name: Operate useapi.net — link accounts, set webhooks, watch usage
   slug: useapi-operate-accounts-and-webhooks
+  url: https://artifacts.apis.io/useapi/skills/useapi-operate-accounts-and-webhooks.md
 - name: Generate and upscale a Runway video via useapi.net
   slug: useapi-runway-generate-and-upscale
+  url: https://artifacts.apis.io/useapi/skills/useapi-runway-generate-and-upscale.md
 slug: useapi
 tags:
 - Company

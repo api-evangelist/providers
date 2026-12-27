@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -62,66 +64,221 @@ apis:
   baseurl_source: declared
   description: Operations for managing the delivery lifecycle. Use these endpoints to trigger a shipment, cancel an active delivery, or check whether a pickup location falls within an operating area.
   name: Cabify Delivery API
+  phrasing_intents:
+  - id: cancelParcels
+    intent: Cancel deliveries in progress
+    question: Can I cancel a delivery that is already being picked up?
+  - id: deliverPickup
+    intent: Check pickup coverage
+    question: Is a given pickup address within the delivery operating area?
+  phrasing_ops: 2
   slug: cabify-delivery-api
 - baseURL: https://cabify.com/api/v4
   baseurl_source: declared
   description: This method returns prices, Id's and all the information for products that are available at the origin point. Before requesting a journey as a first step it is necessary to obtain the different produc
   name: Cabify Estimates API
+  phrasing_intents:
+  - id: getEstimation
+    intent: Estimate ride prices at an origin
+    question: What prices and product IDs are available for rides from my pickup point?
+  phrasing_ops: 1
   slug: cabify-estimates-api
 - baseURL: https://cabify.com/api/v4
   baseurl_source: declared
   description: A hub is a physical location (such as a warehouse or store) where parcels are stored until they are ready to be picked up by a driver. You can reference a hub in pickup or drop-off information using i
   name: Cabify Hubs API
+  phrasing_intents:
+  - id: getV1Hubs
+    intent: List my client hubs
+    question: Which pickup and drop-off hubs are set up on my account?
+  - id: postV1Hubs
+    intent: Create a client hub
+    question: How do I add a new pickup or drop-off hub to my account?
+  - id: getV1HubsNoneByHubExternalId
+    intent: Get a client hub by external ID
+    question: What address and contact are on file for a hub I created?
+  - id: putV1HubsNoneByHubExternalId
+    intent: Update a client hub by external ID
+    question: How do I change the address or instructions on a hub?
+  - id: getHub
+    intent: Look up a hub by coordinates
+    question: Is this location inside a hub with meeting points?
+  phrasing_ops: 5
   slug: cabify-hubs-api
 - baseURL: https://cabify.com/api/v4
   baseurl_source: declared
   description: This section covers the mobility solution for all companies looking to transport their employees in a simple, safe and comfortable way. We offer different types of vehicles with private drivers and pr
   name: Cabify Journeys API
+  phrasing_intents:
+  - id: cancelJourney
+    intent: Cancel an active journey
+    question: Can I cancel a ride before a driver is assigned?
+  - id: getJourneyState
+    intent: Get a journey's live state
+    question: Where is the driver assigned to my ride and what vehicle is it?
+  - id: createJourney
+    intent: Request a ride
+    question: How do I book a ride for an employee?
+  - id: getJourney
+    intent: Get a journey's booking details
+    question: Has my journey finished and what was the final price?
+  - id: keepSearching
+    intent: Keep searching for drivers
+    question: What if no drivers are available after I create a journey?
+  phrasing_ops: 5
   slug: cabify-journeys-api
 - baseURL: https://cabify.com/api/v4
   baseurl_source: declared
   description: The label API from Cabify — 1 operation(s) for label.
   name: Cabify Label API
+  phrasing_intents:
+  - id: warehouseLabelParcel
+    intent: Get a warehouse label for a parcel (deprecated)
+    question: Can I still get a warehouse label for a parcel with the older endpoint?
+  phrasing_ops: 1
   slug: cabify-label-api
 - baseURL: https://cabify.com/api/v4
   baseurl_source: declared
   description: Cabify offers to its clients a feature where the client’s employees have to input a journey motive or a project or a dynamic cost center associated with the new journey before requesting it. This is u
   name: Cabify Labels API
+  phrasing_intents:
+  - id: createLabel
+    intent: Create a journey label
+    question: How do I add a new journey label for employees to select?
+  - id: getLabels
+    intent: List journey labels
+    question: What journey labels are available for employees to choose from?
+  - id: updateLabel
+    intent: Update a journey label
+    question: How do I rename or deactivate an existing journey label?
+  - id: getLabelById
+    intent: Get a journey label
+    question: What name and description does a specific journey label have?
+  phrasing_ops: 4
   slug: cabify-labels-api
 - baseURL: https://cabify.com/api/v4
   baseurl_source: declared
   description: A parcel is the package you need to ship. Each parcel is identified by a unique ID and contains a pickup point (where the driver collects the package) and a drop-off point (the destination). Parcels m
   name: Cabify Parcels API
+  phrasing_intents:
+  - id: addParcels
+    intent: Create parcels to ship
+    question: How do I create parcels to be shipped later?
+  - id: getParcels
+    intent: List parcels by state
+    question: Which parcels are still in transit or delivered?
+  - id: createProofConfigurationParcel
+    intent: Set a parcel's proof of delivery methods
+    question: How do I require a photo when a parcel is delivered?
+  - id: proofConfigurationParcel
+    intent: Get a parcel's proof of delivery settings
+    question: Which proof of delivery methods are set up for a parcel?
+  - id: deleteParcels
+    intent: Delete parcels that haven't shipped
+    question: Can I delete parcels that haven't been shipped yet?
+  - id: getParcel
+    intent: Get a parcel's full details
+    question: What are the full details of a parcel?
+  - id: updateParcel
+    intent: Update a parcel's details
+    question: Can I change a parcel's pickup or drop-off location?
+  - id: getTipParcel
+    intent: Get a parcel's tip
+    question: Has a tip been added to a parcel?
+  phrasing_ops: 11
   slug: cabify-parcels-api
 - baseURL: https://cabify.com/api/v4
   baseurl_source: declared
   description: Sales objects are created once a journey transitions into the terminated state and they are associated with the user who requested the journey (which not necessarily is the rider). <br> <br>The transi
   name: Cabify Sales API
+  phrasing_intents:
+  - id: getJourneySales
+    intent: Get the sales of a journey
+    question: What was the fare and tax for a completed journey?
+  - id: getSales
+    intent: List the client's sales for a date range
+    question: How much has my business made in a given currency over a period?
+  - id: getUserSales
+    intent: List one user's sales for a date range
+    question: What has a particular rider paid me over a period?
+  phrasing_ops: 3
   slug: cabify-sales-api
 - baseURL: https://cabify.com/api/v4
   baseurl_source: declared
   description: The shipment API from Cabify — 2 operation(s) for shipment.
   name: Cabify Shipment API
+  phrasing_intents:
+  - id: EstimateShipParcels
+    intent: Estimate the cost and timing of a shipment
+    question: How much will it cost to ship these parcels and when will they be delivered?
+  - id: shipParcels
+    intent: Ship parcels
+    question: How do I mark parcels as ready to ship?
+  phrasing_ops: 2
   slug: cabify-shipment-api
 - baseURL: https://cabify.com/api/v4
   baseurl_source: declared
   description: The shipping_types API from Cabify — 1 operation(s) for shipping_types.
   name: Cabify Shipping Types API
+  phrasing_intents:
+  - id: shippingTypesAvailable
+    intent: List shipping types available for a location
+    question: Which shipping types can I offer for a pickup location?
+  phrasing_ops: 1
   slug: cabify-shipping-types-api
 - baseURL: https://cabify.com/api/v4
   baseurl_source: declared
   description: Track the real-time status and location of your parcels at any point during their delivery.
   name: Cabify Status API
+  phrasing_intents:
+  - id: statusParcel
+    intent: Get a parcel's current status
+    question: Where is my parcel right now?
+  - id: timelineParcel
+    intent: Get a parcel's state history
+    question: What has happened to my parcel over time?
+  phrasing_ops: 2
   slug: cabify-status-api
 - baseURL: https://cabify.com/api/v4
   baseurl_source: declared
   description: The users API from Cabify — 4 operation(s) for users.
   name: Cabify Users API
+  phrasing_intents:
+  - id: getUsers
+    intent: List users on my account
+    question: Which users belong to my Cabify account?
+  - id: createUsers
+    intent: Create users in bulk
+    question: How do I add several new users to my account at once?
+  - id: getApiV4Users
+    intent: List users with filters
+    question: Can I list only active users?
+  - id: updateUsers
+    intent: Update users in bulk
+    question: Can I update several users' details in one call?
+  - id: getUserByEmail
+    intent: Look up a user by email
+    question: How do I find a user by their email address?
+  - id: getUserById
+    intent: Get a user by ID
+    question: How do I fetch one user when I know their ID?
+  phrasing_ops: 6
   slug: cabify-users-api
 - baseURL: https://cabify.com/api/v4
   baseurl_source: declared
   description: Subscribe to event-driven notifications to receive live updates about parcel status changes, location updates, and proof of delivery codes.
   name: Cabify Webhooks API
+  phrasing_intents:
+  - id: deleteWebhook
+    intent: Unsubscribe from a webhook
+    question: How do I stop receiving parcel update notifications?
+  - id: getWebhook
+    intent: List active webhook subscriptions
+    question: Which webhook subscriptions are active on my account?
+  - id: subscribeWebhook
+    intent: Subscribe to parcel update notifications
+    question: How do I get real-time notifications when parcels change status?
+  phrasing_ops: 3
   slug: cabify-webhooks-api
 artifact_total: 34
 asyncapis:
@@ -377,7 +534,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.0
   facets:
     access_clarity: 27.7
     contract_governance: 18.2
@@ -393,7 +550,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 53.8
+  previous_composite: 51.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -410,8 +567,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -434,8 +591,10 @@ skill_count: 2
 skills:
 - name: Book and track a Cabify journey
   slug: cabify-book-and-track-journey
+  url: https://artifacts.apis.io/cabify/skills/cabify-book-and-track-journey.md
 - name: Create and ship a Cabify parcel
   slug: cabify-create-and-ship-parcel
+  url: https://artifacts.apis.io/cabify/skills/cabify-create-and-ship-parcel.md
 slug: cabify
 tags:
 - Company

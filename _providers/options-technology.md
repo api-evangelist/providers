@@ -15,7 +15,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
@@ -39,16 +39,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.3
-  scored_at: '2026-12-20'
+  score: 6.5
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: WebSocket-based (WebAssembly) JavaScript/TypeScript market data API for browser and Node.js, installed as npm package '@activfinancial/one-api' (latest 1.1.4). Supports snapshots, real-time subscripti
@@ -56,6 +58,39 @@ apis:
   slug: activ-web-one-api
 artifact_total: 4
 common:
+- group: agent
+  href: https://artifacts.apis.io/options-technology/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/options-technology/lifecycle/options-technology-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/options-technology-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/options-technology/hosts/options-technology-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/options-technology-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/options-technology/integrations/options-technology-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/options-technology-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/options-technology/vendors/options-technology-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/options-technology-vendors.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.options-it.com/register-for-options-london-summer-social-thursday-2nd-july-2026/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.options-it.com/about/leadership/
 - group: company
   title: ''
   type: BlogRSS
@@ -158,11 +193,6 @@ common:
   title: ''
   type: Compliance
   url: https://www.options-it.com/about/security/
-- group: agent
-  href: https://artifacts.apis.io/options-technology/llms/options-technology-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/options-technology-llms.txt
 - group: other
   href: https://artifacts.apis.io/options-technology/privacy/options-technology-privacy-policy.yml
   title: ''
@@ -173,6 +203,13 @@ common:
   title: ''
   type: Attestations
   url: compliance/options-technology-compliance.yml
+coverage:
+  detail: the company publishes developer documentation but serves no machine-readable contract from it
+  evidence:
+  - status: 200
+    url: https://www.options-it.com/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-21'
 description: Options Technology (Options IT) is a capital markets managed services and trading infrastructure provider founded in 1993, backed by private equity firm Abry Partners since 2019, serving over 550 firms globally. Its market data business, built on the 2021 acquisition of ACTIV Financial, sells low-latency raw and normalized exchange feeds delivered over colocated multicast and TCP, real-time streaming into AWS, GCP, and Azure, tickerplant snapshot and time-series services, and lossless data capture with raw .pcap files. The commercial relationship is sales-gated and entitlement-managed, but the ACTIV Web One API - a WebSocket plus WebAssembly JavaScript API distributed via npm - has genuinely public developer documentation, tutorials, and an in-browser playground at weboneapi.activfinancial.com.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/options-technology.png
@@ -184,11 +221,11 @@ network: true
 overview: 'Options Technology is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Market Data, Real-Time, Streaming, and Trading Infrastructure.
 
 
-  Options Technology''s developer surface includes developer portal, documentation, engineering blog, support, API reference, getting-started guide, authentication, and 19 more developer resources.'
+  Options Technology''s developer surface includes signup flow, developer portal, documentation, engineering blog, support, API reference, getting-started guide, and 25 more developer resources.'
 random_paper: 29
 score:
   band: thin
-  composite: 30.0
+  composite: 34.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -197,34 +234,36 @@ score:
       mean: 20.6
       score: 16.3
       weight: 0.15
-    base: 30.65
+    base: 35.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.0
+    uncapped: 34.46
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 4.5
   facets:
-    access_clarity: 29.8
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 69.8
-    discoverability: 73.2
-    operational_transparency: 26.2
-  previous_composite: 29.6
-  provenance: null
+    developer_ergonomics: 76.0
+    discoverability: 75.0
+    operational_transparency: 33.3
+  previous_composite: 30.0
+  provenance:
+    mcp: unknown
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 16.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

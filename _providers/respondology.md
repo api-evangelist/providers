@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 29.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://webhooks.respondology.io/
@@ -61,11 +63,30 @@ apis:
   baseurl_source: declared
   description: Send comments to Respondology for moderation and analysis, update or remove them as needed, and check their current processing status.
   name: Respondology Comments API
+  phrasing_intents:
+  - id: postExternalApiV1Comments
+    intent: Submit a comment for moderation or analysis
+    question: How do I send a social media comment to Respondology for moderation?
+  - id: patchExternalApiV1CommentsById
+    intent: Update a submitted comment
+    question: Can I edit a comment I already submitted?
+  - id: getExternalApiV1CommentsById
+    intent: Check a comment's status
+    question: Has my comment been processed yet?
+  - id: deleteExternalApiV1CommentsById
+    intent: Delete a submitted comment
+    question: How do I remove a comment I submitted by mistake?
+  phrasing_ops: 4
   slug: respondology-comments-api
 - baseURL: https://webhooks.respondology.io/
   baseurl_source: declared
   description: The following table lists all of the possible moderation rejection reasons that may be returned in the `moderation_reasons` array when a comment is rejected, ordered alphabetically. If a comment is re
   name: Respondology Moderation Reasons API
+  phrasing_intents:
+  - id: getModerationReasons
+    intent: List moderation rejection reasons
+    question: What reasons can I use to reject a comment?
+  phrasing_ops: 1
   slug: respondology-moderation-reasons-api
 - baseURL: https://webhooks.respondology.io/
   baseurl_source: declared
@@ -76,6 +97,20 @@ apis:
   baseurl_source: declared
   description: Submit posts to Respondology for moderation and analysis, update or remove them as needed, and check their current processing status.
   name: Respondology Posts API
+  phrasing_intents:
+  - id: postExternalApiV1Posts
+    intent: Submit a post for moderation or analysis
+    question: How do I send a social media post to Respondology for moderation?
+  - id: patchExternalApiV1PostsById
+    intent: Update a submitted post
+    question: Can I correct the caption on a post I already submitted?
+  - id: getExternalApiV1PostsById
+    intent: Check a post's status
+    question: Has my submitted post been processed yet?
+  - id: deleteExternalApiV1PostsById
+    intent: Delete a submitted post
+    question: Can I remove a post I submitted earlier?
+  phrasing_ops: 4
   slug: respondology-posts-api
 artifact_total: 17
 asyncapis:
@@ -293,8 +328,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -317,10 +352,13 @@ skill_count: 3
 skills:
 - name: respondology-handle-result-webhooks
   slug: respondology-handle-result-webhooks
+  url: https://artifacts.apis.io/respondology/skills/respondology-handle-result-webhooks.md
 - name: respondology-moderate-a-comment
   slug: respondology-moderate-a-comment
+  url: https://artifacts.apis.io/respondology/skills/respondology-moderate-a-comment.md
 - name: respondology-submit-a-post
   slug: respondology-submit-a-post
+  url: https://artifacts.apis.io/respondology/skills/respondology-submit-a-post.md
 slug: respondology
 tags:
 - Company

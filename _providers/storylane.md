@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - description: 'The Storylane External API allows Enterprise plan customers to programmatically list published demos, retrieve demo details including chapters and steps, manage demo links, create new shareable links '
@@ -352,7 +354,7 @@ score:
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 85.1
     contract_governance: 18.2
@@ -360,7 +362,7 @@ score:
     developer_ergonomics: 50.6
     discoverability: 80.0
     operational_transparency: 69.0
-  previous_composite: 61.7
+  previous_composite: 61.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -375,8 +377,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -400,12 +402,16 @@ skill_count: 4
 skills:
 - name: storylane-audit-demo-library
   slug: storylane-audit-demo-library
+  url: https://artifacts.apis.io/storylane/skills/storylane-audit-demo-library.md
 - name: storylane-media-to-published-demo
   slug: storylane-media-to-published-demo
+  url: https://artifacts.apis.io/storylane/skills/storylane-media-to-published-demo.md
 - name: storylane-personalized-demo-for-account
   slug: storylane-personalized-demo-for-account
+  url: https://artifacts.apis.io/storylane/skills/storylane-personalized-demo-for-account.md
 - name: storylane-verify-webhook
   slug: storylane-verify-webhook
+  url: https://artifacts.apis.io/storylane/skills/storylane-verify-webhook.md
 slug: storylane
 tags:
 - Interactive Demos

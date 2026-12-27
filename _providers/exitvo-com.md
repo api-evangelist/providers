@@ -208,6 +208,7 @@ skill_count: 1
 skills:
 - name: dataset-tools
   slug: exitvo-com-dataset-tools
+  url: https://artifacts.apis.io/exitvo-com/skills/exitvo-com-dataset-tools.md
 slug: exitvo-com
 tags:
 - Company

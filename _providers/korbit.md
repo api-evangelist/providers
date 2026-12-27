@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -340,7 +342,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
@@ -355,7 +357,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 38.8
+  previous_composite: 39.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -372,8 +374,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 11.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -392,14 +394,19 @@ skill_count: 5
 skills:
 - name: Fund a Korbit account and withdraw
   slug: korbit-fund-and-withdraw
+  url: https://artifacts.apis.io/korbit/skills/korbit-fund-and-withdraw.md
 - name: Read Korbit market data
   slug: korbit-market-data
+  url: https://artifacts.apis.io/korbit/skills/korbit-market-data.md
 - name: Monitor Korbit orders, fills and balances
   slug: korbit-monitor-orders-and-fills
+  url: https://artifacts.apis.io/korbit/skills/korbit-monitor-orders-and-fills.md
 - name: Place a Korbit order safely
   slug: korbit-place-order-safely
+  url: https://artifacts.apis.io/korbit/skills/korbit-place-order-safely.md
 - name: Stream Korbit market and account state over WebSocket
   slug: korbit-stream-account-state
+  url: https://artifacts.apis.io/korbit/skills/korbit-stream-account-state.md
 slug: korbit
 tags:
 - Company

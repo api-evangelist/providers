@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 58
   human_in_the_loop: 0
@@ -788,7 +790,7 @@ score:
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 35.6
@@ -802,7 +804,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 60.5
+  previous_composite: 59.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -819,8 +821,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 25.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -839,16 +841,22 @@ skill_count: 6
 skills:
 - name: sonetel-buy-a-phone-number
   slug: sonetel-buy-a-phone-number
+  url: https://artifacts.apis.io/sonetel/skills/sonetel-buy-a-phone-number.md
 - name: sonetel-create-an-ivr-voice-app
   slug: sonetel-create-an-ivr-voice-app
+  url: https://artifacts.apis.io/sonetel/skills/sonetel-create-an-ivr-voice-app.md
 - name: sonetel-get-an-access-token
   slug: sonetel-get-an-access-token
+  url: https://artifacts.apis.io/sonetel/skills/sonetel-get-an-access-token.md
 - name: sonetel-make-a-callback-call
   slug: sonetel-make-a-callback-call
+  url: https://artifacts.apis.io/sonetel/skills/sonetel-make-a-callback-call.md
 - name: sonetel-manage-call-recordings
   slug: sonetel-manage-call-recordings
+  url: https://artifacts.apis.io/sonetel/skills/sonetel-manage-call-recordings.md
 - name: sonetel-transcribe-an-audio-file
   slug: sonetel-transcribe-an-audio-file
+  url: https://artifacts.apis.io/sonetel/skills/sonetel-transcribe-an-audio-file.md
 slug: sonetel
 tags:
 - Company

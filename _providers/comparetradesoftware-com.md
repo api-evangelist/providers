@@ -248,8 +248,10 @@ skill_count: 2
 skills:
 - name: compare-trade-job-software
   slug: comparetradesoftware-com-compare-trade-job-software
+  url: https://artifacts.apis.io/comparetradesoftware-com/skills/comparetradesoftware-com-compare-trade-job-software.md
 - name: submit-software-enquiry
   slug: comparetradesoftware-com-submit-software-enquiry
+  url: https://artifacts.apis.io/comparetradesoftware-com/skills/comparetradesoftware-com-submit-software-enquiry.md
 slug: comparetradesoftware-com
 tags:
 - Company

@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,19 +48,19 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
 - group: other
   href: https://artifacts.apis.io/ictero-medical/hosts/ictero-medical-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/ictero-medical-hosts.yml
 - group: other
   href: https://artifacts.apis.io/ictero-medical/vendors/ictero-medical-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/ictero-medical-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/ictero-medical/security/ictero-medical-domain-security.yml
@@ -68,52 +70,52 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.nasdaqprivatemarket.com/
+  url: https://icteromedical.com
 coverage:
   checked: '2026-12-03'
   detail: No public API documentation or machine‑readable contracts were found for Ictero Medical.
   evidence:
-  - status: unreachable
-    url: https://ictero-medical.com
+  - status: 200
+    url: https://icteromedical.com
   reason: not-a-software-company
   state: none
 created: '2026-12-03'
-description: 'Ictero Medical is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Ictero Medical develops minimally invasive gallbladder ablation technology, offering patients surgical benefits without the risks associated with traditional procedures. Founded from the Texas Medical Center Biodesign fellowship, the team combines engineers, scientists, clinicians, and entrepreneurs to create innovative medical solutions. Their flagship CholeSafe System provides a definitive, safe treatment for gallstone disease, aiming to address pressing clinical needs in healthcare.
 layout: provider
 modified: '2026-12-03'
 name: Ictero Medical
 nav: Providers
 network: true
-overview: Ictero Medical is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: Ictero Medical is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Medical, Device, Healthcare, and Technology.
 random_paper: 10
 score:
   band: minimal
-  composite: 0.9
+  composite: 2.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.77
+      contribution: -1.68
       facet: regulatory
-      mean: 15.1
-      score: 3.3
+      mean: 12.1
+      score: 0.9
       weight: 0.15
-    base: 2.68
+    base: 4.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.91
+    uncapped: 2.78
   coverage:
-    artifact_dirs: 7
-    catalog_earned: 15.0
+    artifact_dirs: 8
+    catalog_earned: 25.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 1.9
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
+    discoverability: 44.6
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -121,19 +123,17 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 0.4
+  previous_composite: 0.9
   provenance:
     mcp: unknown
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 3.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 0.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -144,9 +144,13 @@ security:
 - kind: domain-security
   name: Ictero Medical Domain Security
   slug: ictero-medical-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3
 slug: ictero-medical
 tags:
 - Company
-website: https://www.nasdaqprivatemarket.com/
+- Medical
+- Device
+- Healthcare
+- Technology
+website: https://icteromedical.com
 ---

@@ -41,16 +41,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.3
-  scored_at: '2026-12-20'
+  score: 52.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 293
   human_in_the_loop: 0
@@ -97,7 +99,7 @@ apis:
 - description: 'Official hosted Model Context Protocol server at https://mcp.limblecmms.com/mcp (Streamable HTTP) that exposes Limble CMMS data and actions to MCP clients (Cursor, Claude Desktop, Claude Code, GitHub '
   name: Limble MCP Server
   slug: limble-mcp-server
-artifact_total: 83
+artifact_total: 92
 asyncapis:
 - description: ''
   name: Limble Cmms Webhooks
@@ -503,12 +505,27 @@ json_schemas:
 - name: Asset
   property_count: 10
   slug: limble-cmms-asset
+- name: Budget
+  property_count: 12
+  slug: limble-cmms-budget
 - name: Location
   property_count: 14
   slug: limble-cmms-location
 - name: Part
   property_count: 21
   slug: limble-cmms-part
+- name: PmOccurrence
+  property_count: 9
+  slug: limble-cmms-pm-occurrence
+- name: PmSchedule
+  property_count: 8
+  slug: limble-cmms-pm-schedule
+- name: PmScheduleUpdateInput
+  property_count: 7
+  slug: limble-cmms-pm-schedule-update-input
+- name: PmTemplate
+  property_count: 8
+  slug: limble-cmms-pm-template
 - name: PurchaseOrder
   property_count: 27
   slug: limble-cmms-purchase-order
@@ -563,7 +580,7 @@ modified: '2026-06-05'
 name: Limble CMMS
 nav: Providers
 network: true
-overview: 'Limble CMMS publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Routes API, and 2 more. Tagged areas include CMMS, Maintenance Management, Asset Management, Manufacturing, and Facility Management.
+overview: 'Limble CMMS publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Limble API V2, Routes API, and 1 more. Tagged areas include CMMS, Maintenance Management, Asset Management, Manufacturing, and Facility Management.
 
 
   The Limble CMMS catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
@@ -604,7 +621,7 @@ rules:
   slug: limble-cmms-rules
 score:
   band: exemplar
-  composite: 74.6
+  composite: 74.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -619,38 +636,38 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 68.28
+    base: 68.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.62
+    uncapped: 74.92
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 45
     catalog_earned: 75.3
     catalog_earned_first_party: 24.0
     catalog_gap: 39.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.3
   facets:
     access_clarity: 85.1
     contract_governance: 14.4
-    contract_quality: 77.5
+    contract_quality: 74.7
     developer_ergonomics: 62.2
-    discoverability: 75.0
+    discoverability: 85.0
     operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 74.5
+  previous_composite: 74.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 100.0
-      total: 1
+      marker_coverage: 50.0
+      total: 2
     mcp: first-party
     skills: derived
   regulatory:
@@ -665,8 +682,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -689,6 +706,20 @@ security:
   name: Limble CMMS Trust Center
   slug: limble-cmms-trust-center
   summary_line: SOC 2, GDPR
+skill_count: 4
+skills:
+- name: limble-cmms-asset-registry
+  slug: limble-cmms-asset-registry
+  url: https://artifacts.apis.io/limble-cmms/skills/limble-cmms-asset-registry.md
+- name: limble-cmms-purchase-order-flow
+  slug: limble-cmms-purchase-order-flow
+  url: https://artifacts.apis.io/limble-cmms/skills/limble-cmms-purchase-order-flow.md
+- name: limble-cmms-work-order-lifecycle
+  slug: limble-cmms-work-order-lifecycle
+  url: https://artifacts.apis.io/limble-cmms/skills/limble-cmms-work-order-lifecycle.md
+- name: limble-cmms-work-request-intake
+  slug: limble-cmms-work-request-intake
+  url: https://artifacts.apis.io/limble-cmms/skills/limble-cmms-work-request-intake.md
 slug: limble-cmms
 tags:
 - CMMS

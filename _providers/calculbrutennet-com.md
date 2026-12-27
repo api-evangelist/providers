@@ -185,8 +185,10 @@ skill_count: 2
 skills:
 - name: calculbrutennet-com-enquiry-process
   slug: calculbrutennet-com-enquiry-process
+  url: https://artifacts.apis.io/calculbrutennet-com/skills/calculbrutennet-com-enquiry-process.md
 - name: calculbrutennet-com-find-top-rows
   slug: calculbrutennet-com-find-top-rows
+  url: https://artifacts.apis.io/calculbrutennet-com/skills/calculbrutennet-com-find-top-rows.md
 slug: calculbrutennet-com
 tags:
 - French

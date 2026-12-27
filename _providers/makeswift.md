@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,38 +50,149 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.makeswift.com
   baseurl_source: declared
   description: The locale API from Makeswift — 3 operation(s) for locale.
   name: Makeswift Locale API
+  phrasing_intents:
+  - id: locale_SiteLocaleController_createV2_v2
+    intent: Create a locale for a site
+    question: How do I add a new language to my site?
+  - id: locale_SiteLocaleController_listV2_v2
+    intent: List a site's locales
+    question: Which locales are configured for my site?
+  - id: locale_SiteLocaleController_getV2_v2
+    intent: Get a site locale
+    question: What are the details of one locale?
+  - id: locale_SiteLocaleController_updateV2_v2
+    intent: Update a site locale
+    question: Can I change the domain of an existing locale?
+  - id: locale_SiteLocaleController_deleteV2_v2
+    intent: Delete a site locale
+    question: How do I remove a language from my site?
+  - id: locale_SiteLocaleController_restoreV2_v2
+    intent: Restore a deleted locale
+    question: Can I bring back a locale I deleted by mistake?
+  phrasing_ops: 6
   slug: makeswift-locale-api
 - baseURL: https://api.makeswift.com
   baseurl_source: declared
   description: The page API from Makeswift — 2 operation(s) for page.
   name: Makeswift Page API
+  phrasing_intents:
+  - id: page_PageController_createV6_v6
+    intent: Create a page
+    question: How do I add a new page to my site?
+  - id: page_PageController_listV6_v6
+    intent: List a site's pages
+    question: What pages exist in my site?
+  - id: page_PageController_getV6_v6
+    intent: Get a page
+    question: How do I fetch a single page by its ID or pathname?
+  - id: page_PageController_updateV6_v6
+    intent: Update a page
+    question: How do I rename an existing page?
+  - id: page_PageController_deleteV6_v6
+    intent: Delete a page
+    question: How do I remove a page from my site?
+  phrasing_ops: 5
   slug: makeswift-page-api
 - baseURL: https://api.makeswift.com
   baseurl_source: declared
   description: The site API from Makeswift — 3 operation(s) for site.
   name: Makeswift Site API
+  phrasing_intents:
+  - id: site_SiteController_createV2_v2
+    intent: Create a site
+    question: How do I create a new site in a workspace?
+  - id: site_SiteController_listV2_v2
+    intent: List sites in a workspace
+    question: Which sites exist in my Makeswift workspace?
+  - id: site_SiteController_getOneV2_v2
+    intent: Get a site
+    question: What is the host origin and default locale of one site?
+  - id: site_SiteController_updateOneV2_v2
+    intent: Update a site
+    question: Can I change a site's host origin or default locale?
+  - id: site_SiteController_deleteV2_v2
+    intent: Delete a site
+    question: How do I delete a site?
+  - id: site_SiteController_duplicateV2_v2
+    intent: Duplicate a site
+    question: How do I copy a site with all its content?
+  phrasing_ops: 6
   slug: makeswift-site-api
 - baseURL: https://api.makeswift.com
   baseurl_source: declared
   description: The region API from Makeswift — 3 operation(s) for region.
   name: Makeswift Region API
+  phrasing_intents:
+  - id: region_RegionResourceApiController_createRegion_v1
+    intent: Create a region
+    question: How do I add a new region to a site locale?
+  - id: region_RegionResourceApiController_listRegions_v1
+    intent: List a site's regions
+    question: Which regions exist in my site for a given locale?
+  - id: region_RegionResourceApiController_createRegionsBatch_v1
+    intent: Create many regions at once
+    question: Can I create up to a thousand regions in one request?
+  - id: region_RegionResourceApiController_getRegion_v1
+    intent: Get a region
+    question: How do I fetch one region's element tree?
+  - id: region_RegionResourceApiController_updateRegion_v1
+    intent: Replace a region's element tree
+    question: How do I replace a region's elements?
+  - id: region_RegionResourceApiController_deleteRegion_v1
+    intent: Delete a region
+    question: How do I delete a region without publishing?
+  phrasing_ops: 6
   slug: makeswift-region-api
 - baseURL: https://api.makeswift.com
   baseurl_source: declared
   description: The swatch API from Makeswift — 2 operation(s) for swatch.
   name: Makeswift Swatch API
+  phrasing_intents:
+  - id: swatch_SwatchResourceApiController_createSwatch_v4
+    intent: Create a swatch
+    question: How do I add a new swatch to my site?
+  - id: swatch_SwatchResourceApiController_listSwatches_v4
+    intent: List a site's swatches
+    question: What color swatches are saved on my site?
+  - id: swatch_SwatchResourceApiController_getSwatchById_v4
+    intent: Get a swatch
+    question: What hue, saturation and lightness does a swatch have?
+  - id: swatch_SwatchResourceApiController_updateSwatch_v4
+    intent: Update a swatch
+    question: Can I change a swatch's hue or name?
+  - id: swatch_SwatchResourceApiController_deleteSwatch_v4
+    intent: Delete a swatch
+    question: How do I remove a swatch from my site?
+  phrasing_ops: 5
   slug: makeswift-swatch-api
 - baseURL: https://api.makeswift.com
   baseurl_source: declared
   description: The typography API from Makeswift — 2 operation(s) for typography.
   name: Makeswift Typography API
+  phrasing_intents:
+  - id: typography_TypographyResourceApiController_createTypography_v4
+    intent: Create a site typography style
+    question: How do I define a new typography style for my site?
+  - id: typography_TypographyResourceApiController_listTypographies_v4
+    intent: List site typography styles
+    question: What typography styles are defined for my site?
+  - id: typography_TypographyResourceApiController_getTypographyById_v4
+    intent: Get a site typography style
+    question: How do I look up one typography style by ID?
+  - id: typography_TypographyResourceApiController_updateTypography_v4
+    intent: Update a site typography style
+    question: Can I rename a typography style?
+  - id: typography_TypographyResourceApiController_deleteTypography_v4
+    intent: Delete a site typography
+    question: How do I delete a custom font I uploaded to my site?
+  phrasing_ops: 5
   slug: makeswift-typography-api
 artifact_total: 19
 collections:
@@ -281,7 +394,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 18.2
@@ -289,7 +402,7 @@ score:
     developer_ergonomics: 69.2
     discoverability: 71.7
     operational_transparency: 33.3
-  previous_composite: 53.2
+  previous_composite: 53.5
   provenance:
     conformance: derived
     contracts:
@@ -305,8 +418,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -325,10 +438,13 @@ skill_count: 3
 skills:
 - name: Configure Makeswift Localization
   slug: makeswift-configure-localization
+  url: https://artifacts.apis.io/makeswift/skills/makeswift-configure-localization.md
 - name: Manage Makeswift Pages
   slug: makeswift-manage-pages
+  url: https://artifacts.apis.io/makeswift/skills/makeswift-manage-pages.md
 - name: Manage Makeswift Sites
   slug: makeswift-manage-sites
+  url: https://artifacts.apis.io/makeswift/skills/makeswift-manage-sites.md
 slug: makeswift
 tags:
 - Company

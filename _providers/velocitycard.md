@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 1
@@ -288,7 +290,7 @@ rules:
   slug: velocitycard-rules
 score:
   band: developing
-  composite: 41.4
+  composite: 48.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -303,9 +305,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.11
+    base: 49.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.36
+    uncapped: 48.81
   coverage:
     artifact_dirs: 33
     catalog_earned: 65.8
@@ -313,23 +315,23 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 7.4
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 35.4
+    contract_quality: 65.2
     developer_ergonomics: 39.0
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 41.0
+  previous_composite: 41.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 33.3
-      derived: 4
+      callable: 100.0
+      derived: 0
       marker_coverage: 100.0
-      total: 6
+      total: 2
     mcp: derived
     skills: derived
   regulatory:
@@ -338,9 +340,9 @@ score:
     regime: Payments
     regime_id: payments
     score: 19.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -358,8 +360,10 @@ skill_count: 2
 skills:
 - name: velocitycard-issue-virtual-card
   slug: velocitycard-issue-virtual-card
+  url: https://artifacts.apis.io/velocitycard/skills/velocitycard-issue-virtual-card.md
 - name: velocitycard-load-and-transfer-funds
   slug: velocitycard-load-and-transfer-funds
+  url: https://artifacts.apis.io/velocitycard/skills/velocitycard-load-and-transfer-funds.md
 slug: velocitycard
 tags:
 - Card Issuing

@@ -190,6 +190,7 @@ skill_count: 1
 skills:
 - name: executivesearchfees-co-uk-enquiry-process
   slug: executivesearchfees-co-uk-enquiry-process
+  url: https://artifacts.apis.io/executivesearchfees-co-uk/skills/executivesearchfees-co-uk-enquiry-process.md
 slug: executivesearchfees-co-uk
 tags:
 - Executive Search

@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -63,21 +65,68 @@ apis:
   baseurl_source: declared
   description: Operations related to freelancer service charge invoices
   name: Malt Fee Invoices API
+  phrasing_intents:
+  - id: findFeeInvoices
+    intent: List service charge invoices
+    question: How much has Malt charged me in service fees this month?
+  - id: getFeeInvoice
+    intent: Get a service charge invoice
+    question: What are the details of one of my fee invoices?
+  - id: getFeeInvoicePdf
+    intent: Download a service charge invoice as PDF
+    question: Can I download a fee invoice as a PDF?
+  phrasing_ops: 3
   slug: malt-fee-invoices-api
 - baseURL: https://api.malt.com
   baseurl_source: declared
   description: Operations related to freelancer invoices
   name: Malt Invoices API
+  phrasing_intents:
+  - id: findInvoices
+    intent: List invoices in a date range
+    question: Which invoices have I issued between two dates?
+  - id: getInvoice
+    intent: Get an invoice
+    question: What are the details of one invoice?
+  - id: getInvoicePdf
+    intent: Download an invoice as PDF
+    question: Can I download an invoice as a PDF?
+  phrasing_ops: 3
   slug: malt-invoices-api
 - baseURL: https://api.malt.com
   baseurl_source: declared
   description: Operations related to freelancer payments
   name: Malt Payments API
+  phrasing_intents:
+  - id: findPayments
+    intent: List payments received as a freelancer
+    question: How much has my client paid me this month?
+  phrasing_ops: 1
   slug: malt-payments-api
 - baseURL: https://api.malt.com
   baseurl_source: declared
   description: Manage users
   name: Malt SCIM API
+  phrasing_intents:
+  - id: findUsers
+    intent: Query existing users
+    question: How do I find users in Malt by a filter?
+  - id: createUser
+    intent: Create a user
+    question: How do I add a new user to Malt?
+  - id: deleteUser
+    intent: Delete a user
+    question: How do I delete a user from Malt?
+  - id: getUserById
+    intent: Fetch an existing user
+    question: How do I look up a user by their ID?
+  - id: modifyUser
+    intent: Deactivate a user
+    question: How do I deactivate a user without deleting them?
+  - id: replaceUser
+    intent: Replace a user's details
+    question: How do I overwrite all of a user's details at once?
+  phrasing_ops: 6
   slug: malt-scim-api
 artifact_total: 15
 common:
@@ -340,7 +389,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 0.0
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
@@ -356,7 +405,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 55.1
+  previous_composite: 52.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -373,8 +422,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 28.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -397,10 +446,13 @@ skill_count: 3
 skills:
 - name: Reconcile Malt freelancer revenue for a period
   slug: malt-freelancer-revenue-reconciliation
+  url: https://artifacts.apis.io/malt/skills/malt-freelancer-revenue-reconciliation.md
 - name: Retrieve a Malt invoice document as a PDF
   slug: malt-invoice-document-retrieval
+  url: https://artifacts.apis.io/malt/skills/malt-invoice-document-retrieval.md
 - name: Provision and offboard Malt users via SCIM 2.0
   slug: malt-scim-user-lifecycle
+  url: https://artifacts.apis.io/malt/skills/malt-scim-user-lifecycle.md
 slug: malt
 tags:
 - Company

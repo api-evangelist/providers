@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 151
   human_in_the_loop: 2
@@ -2339,7 +2341,7 @@ score:
     catalog_gap: 48.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 28.0
@@ -2347,7 +2349,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 50.0
-  previous_composite: 55.7
+  previous_composite: 56.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2364,8 +2366,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2384,12 +2386,16 @@ skill_count: 4
 skills:
 - name: Submit bulk conversions to Partnerize and monitor the job
   slug: partnerize-bulk-conversions-and-jobs
+  url: https://artifacts.apis.io/partnerize/skills/partnerize-bulk-conversions-and-jobs.md
 - name: Review Partnerize commissions and reconcile partner payables
   slug: partnerize-commission-and-payables-review
+  url: https://artifacts.apis.io/partnerize/skills/partnerize-commission-and-payables-review.md
 - name: Recruit and onboard a partner onto a Partnerize campaign
   slug: partnerize-onboard-partner-to-campaign
+  url: https://artifacts.apis.io/partnerize/skills/partnerize-onboard-partner-to-campaign.md
 - name: Report on partner performance in a Partnerize campaign
   slug: partnerize-partner-performance-report
+  url: https://artifacts.apis.io/partnerize/skills/partnerize-partner-performance-report.md
 slug: partnerize
 tags:
 - Affiliate Marketing

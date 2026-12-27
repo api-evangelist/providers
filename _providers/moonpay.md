@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Server and client API for on-ramp, off-ramp, swaps, quotes, sessions, customers (KYC), payment methods, transactions, and virtual accounts.
@@ -322,8 +324,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 39.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -351,18 +353,25 @@ skill_count: 7
 skills:
 - name: moonpay-auth
   slug: moonpay-auth
+  url: https://artifacts.apis.io/moonpay/skills/moonpay-auth.md
 - name: moonpay-buy-crypto
   slug: moonpay-buy-crypto
+  url: https://artifacts.apis.io/moonpay/skills/moonpay-buy-crypto.md
 - name: moonpay-deposit
   slug: moonpay-deposit
+  url: https://artifacts.apis.io/moonpay/skills/moonpay-deposit.md
 - name: moonpay-export-data
   slug: moonpay-export-data
+  url: https://artifacts.apis.io/moonpay/skills/moonpay-export-data.md
 - name: moonpay-mcp
   slug: moonpay-mcp
+  url: https://artifacts.apis.io/moonpay/skills/moonpay-mcp.md
 - name: moonpay-swap-tokens
   slug: moonpay-swap-tokens
+  url: https://artifacts.apis.io/moonpay/skills/moonpay-swap-tokens.md
 - name: moonpay-virtual-account
   slug: moonpay-virtual-account
+  url: https://artifacts.apis.io/moonpay/skills/moonpay-virtual-account.md
 slug: moonpay
 tags:
 - Company

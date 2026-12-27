@@ -18,7 +18,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.1
-  scored_at: '2026-12-20'
+  score: 36.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -109,10 +111,64 @@ collections:
   name: positionstack
   slug: open-positionstack
 common:
+- group: agent
+  href: https://artifacts.apis.io/positionstack/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/positionstack/rules/positionstack-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/positionstack-rules.yml
+- group: design
+  href: https://artifacts.apis.io/positionstack/rules/positionstack-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/positionstack-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/positionstack/data-model/positionstack-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/positionstack-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/positionstack/errors/positionstack-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/positionstack-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/positionstack/conformance/positionstack-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/positionstack-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/positionstack/overlays/positionstack-forward-geocoding-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/positionstack-forward-geocoding-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/positionstack/llms/positionstack-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/positionstack-llms.txt
+- group: other
+  href: https://artifacts.apis.io/positionstack/hosts/positionstack-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/positionstack-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/positionstack/vendors/positionstack-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/positionstack-vendors.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://positionstack.com/login
 - group: other
   href: https://artifacts.apis.io/positionstack/capabilities/positionstack-capability-edges.yml
   title: positionstack Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/positionstack-capability-edges.yml
 - group: operate
   title: ''
@@ -326,7 +382,7 @@ overview: 'positionstack publishes 1 API contract, indexed on the [APIs.io](http
   The positionstack catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  positionstack''s developer surface includes authentication, developer portal, signup flow, pricing, documentation, getting-started guide, engineering blog, and 22 more developer resources.'
+  positionstack''s developer surface includes authentication, developer portal, signup flow, pricing, documentation, getting-started guide, engineering blog, and 33 more developer resources.'
 plans:
 - name: positionstack Plans Pricing
   plan_count: 5
@@ -365,7 +421,7 @@ rules:
   slug: positionstack-rules
 score:
   band: strong
-  composite: 58.4
+  composite: 59.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -374,40 +430,43 @@ score:
       mean: 15.1
       score: 18.7
       weight: 0.15
-    base: 57.87
+    base: 58.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.41
+    uncapped: 59.04
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 81.0
+    artifact_dirs: 40
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 34.0
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 68.1
-    contract_governance: 27.3
+    contract_governance: 22.0
     contract_quality: 72.9
-    developer_ergonomics: 57.0
+    developer_ergonomics: 63.3
     discoverability: 73.2
     operational_transparency: 31.0
   previous_composite: 58.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 2
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

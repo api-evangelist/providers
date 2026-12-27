@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 8.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the MOMA Therapeutics website at momatx.com: the route index of the site''s content management system, catalogued as one site surface rather than as separate '
@@ -265,8 +267,8 @@ score:
     regime: Health
     regime_id: health
     score: 14.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -286,10 +288,13 @@ skill_count: 3
 skills:
 - name: moma-therapeutics-harvest-publications
   slug: moma-therapeutics-harvest-publications
+  url: https://artifacts.apis.io/moma-therapeutics/skills/moma-therapeutics-harvest-publications.md
 - name: moma-therapeutics-resolve-people
   slug: moma-therapeutics-resolve-people
+  url: https://artifacts.apis.io/moma-therapeutics/skills/moma-therapeutics-resolve-people.md
 - name: moma-therapeutics-track-news-archive
   slug: moma-therapeutics-track-news-archive
+  url: https://artifacts.apis.io/moma-therapeutics/skills/moma-therapeutics-track-news-archive.md
 slug: moma-therapeutics
 tags:
 - Company

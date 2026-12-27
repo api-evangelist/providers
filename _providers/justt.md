@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 57.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -474,7 +476,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 55.3
     contract_governance: 31.8
@@ -482,7 +484,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 75.0
     operational_transparency: 52.4
-  previous_composite: 59.6
+  previous_composite: 59.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -499,8 +501,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 28.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -523,12 +525,16 @@ skill_count: 4
 skills:
 - name: Receive and verify Justt webhooks
   slug: justt-handle-webhooks
+  url: https://artifacts.apis.io/justt/skills/justt-handle-webhooks.md
 - name: Submit evidence for a Justt chargeback
   slug: justt-submit-evidence
+  url: https://artifacts.apis.io/justt/skills/justt-submit-evidence.md
 - name: Triage Justt chargebacks and set the fight/accept decision
   slug: justt-triage-and-decide-disputes
+  url: https://artifacts.apis.io/justt/skills/justt-triage-and-decide-disputes.md
 - name: Work Justt pre-chargeback alerts
   slug: justt-work-pre-chargeback-alerts
+  url: https://artifacts.apis.io/justt/skills/justt-work-pre-chargeback-alerts.md
 slug: justt
 tags:
 - Company

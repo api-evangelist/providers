@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,20 +48,19 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://huniverse.co.kr/sub/news/list
 - group: other
   href: https://artifacts.apis.io/huniverseglobal/hosts/huniverseglobal-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/huniverseglobal-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/huniverseglobal/vendors/huniverseglobal-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/huniverseglobal-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/huniverseglobal/security/huniverseglobal-domain-security.yml
   title: ''
@@ -68,44 +69,57 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/huniverseglobal
+  url: https://huniverse.co.kr
+coverage:
+  checked: '2026-12-23'
+  detail: attempted to fetch OpenAPI spec at known endpoints (e.g., /openapi.json, /swagger.json) on huniverse.co.kr and api.co.kr, all returned 404, and no documentation host was identified
+  evidence:
+  - status: 404
+    url: https://huniverse.co.kr/openapi.json
+  - status: 404
+    url: https://huniverse.co.kr/swagger.json
+  - status: 404
+    url: https://api.co.kr/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-12-03'
 description: 'Huniverseglobal is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+image: https://huniverse.co.kr/resources/img/home/OI_3.png
 layout: provider
 modified: '2026-12-03'
 name: Huniverseglobal
 nav: Providers
 network: true
-overview: Huniverseglobal is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: Huniverseglobal is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare IT, Cloud Saas, and Big Data.
 random_paper: 10
 score:
   band: minimal
-  composite: 0.7
+  composite: 1.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.93
+      contribution: -1.68
       facet: regulatory
-      mean: 15.1
-      score: 2.2
+      mean: 12.1
+      score: 0.9
       weight: 0.15
-    base: 2.68
+    base: 3.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.75
+    uncapped: 1.53
   coverage:
-    artifact_dirs: 5
-    catalog_earned: 15.0
+    artifact_dirs: 7
+    catalog_earned: 17.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 98.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.8
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
+    discoverability: 32.1
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -113,18 +127,16 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 0.4
+  previous_composite: 0.7
   provenance: null
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 2.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 0.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -135,9 +147,11 @@ security:
 - kind: domain-security
   name: Huniverseglobal Domain Security
   slug: huniverseglobal-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.2
 slug: huniverseglobal
 tags:
-- Company
-website: https://equityzen.com/company/huniverseglobal
+- Healthcare IT
+- Cloud Saas
+- Big Data
+website: https://huniverse.co.kr
 ---

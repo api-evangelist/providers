@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 28.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -61,56 +63,195 @@ apis:
   baseurl_source: declared
   description: The Agent Context Files API from Beam AI — 3 operation(s) for agent context files.
   name: Beam AI Agent Context Files API
+  phrasing_intents:
+  - id: AgentContextFilesController_uploadFile
+    intent: Upload a file to an agent's context
+    question: How do I give an agent a file to read when it runs?
+  - id: AgentContextFilesController_getFileDownloadLink
+    intent: Get a download link for an agent context file
+    question: How do I download a file an agent has in its context?
+  - id: AgentContextFilesController_deleteFile
+    intent: Delete a file from an agent's context
+    question: How do I remove a file from an agent's context?
+  phrasing_ops: 3
   slug: beam-ai-agent-context-files-api
 - baseURL: https://api.beamstudio.ai
   baseurl_source: declared
   description: The Agent Graph API from Beam AI — 12 operation(s) for agent graph.
   name: Beam AI Agent Graph API
+  phrasing_intents:
+  - id: AgentGraphController_addNode
+    intent: Add a node to an agent graph
+    question: How do I add a new step to an agent's workflow graph?
+  - id: AgentGraphController_addEdge
+    intent: Connect two nodes in an agent graph
+    question: How do I connect two nodes in an agent workflow graph?
+  - id: AgentGraphController_updateEdge
+    intent: Update an edge in an agent workflow graph
+    question: How do I change the condition on an edge in my agent's workflow graph?
+  - id: AgentGraphController_testTool
+    intent: Test a node in an agent graph
+    question: How do I test a single node in an agent workflow graph?
+  - id: AgentGraphController_updateNode
+    intent: Update a node in an agent graph
+    question: How do I change the configuration of an existing node in an agent graph?
+  - id: AgentGraphController_getAgentGraphLite
+    intent: Get an agent graph's nodes without config
+    question: How do I get just the nodes of an agent graph without their configuration?
+  - id: AgentGraphController_getNodeById
+    intent: Get one node's details in an agent graph
+    question: How do I see the tool configuration and input/output of one node?
+  - id: AgentGraphController_updateNodeParams
+    intent: Update a node's input and output parameters
+    question: How do I change which inputs a node tool takes or which outputs it returns?
+  phrasing_ops: 12
   slug: beam-ai-agent-graph-api
 - baseURL: https://api.beamstudio.ai
   baseurl_source: declared
   description: The Agent Setup API from Beam AI — 6 operation(s) for agent setup.
   name: Beam AI Agent Setup API
+  phrasing_intents:
+  - id: AgentSetupController_session
+    intent: Get an agent's setup session state
+    question: What configuration and progress has an agent setup session reached?
+  - id: BeamAgentController_processInformation
+    intent: Process agent setup steps
+    question: How do I generate Standard Operating Procedures for a new agent?
+  - id: BeamAgentController_addIntroductionFeedback
+    intent: Submit feedback on agent setup context
+    question: Can I give feedback on the context suggested for a new agent?
+  - id: BeamAgentController_addStepFeedback
+    intent: Give feedback on a setup step
+    question: Can I give feedback on one specific setup step?
+  - id: BeamAgentController_uploadFiles
+    intent: Upload context files during setup
+    question: How do I upload documents or images to give context during agent setup?
+  - id: BeamAgentController_uploadFile
+    intent: Add context files to an existing agent
+    question: Can I add documents or images to an agent that already exists?
+  phrasing_ops: 6
   slug: beam-ai-agent-setup-api
 - baseURL: https://api.beamstudio.ai
   baseurl_source: declared
   description: The Agent Skills API from Beam AI — 1 operation(s) for agent skills.
   name: Beam AI Agent Skills API
+  phrasing_intents:
+  - id: AgentSkillController_importSkill
+    intent: Import a skill into an agent from a zip
+    question: How do I add a skill to an agent by uploading a zip file?
+  phrasing_ops: 1
   slug: beam-ai-agent-skills-api
 - baseURL: https://api.beamstudio.ai
   baseurl_source: declared
   description: The Agent Task API from Beam AI — 12 operation(s) for agent task.
   name: Beam AI Agent Task API
+  phrasing_intents:
+  - id: AgentTaskController_getSseUpdates
+    intent: Subscribe to real-time task updates
+    question: How do I get live updates as an agent task runs?
+  - id: AgentTaskController_createTaskSession
+    intent: Create an agent task
+    question: How do I queue a new task for an agent to execute?
+  - id: AgentTaskController_allTasks
+    intent: List agent tasks
+    question: Which agent tasks have been run in my workspace?
+  - id: AgentTaskController_agentAnalyticsDetail
+    intent: Get agent task analytics
+    question: What are the success rates and performance metrics for an agent's tasks?
+  - id: AgentTaskController_submitUserInput
+    intent: Submit user input to a task
+    question: How do I give the agent user input it needs to continue a task?
+  - id: AgentTaskController_submitUserRejection
+    intent: Reject a task that needs consent
+    question: How do I stop an agent task that requires user consent?
+  - id: AgentTaskController_submitUserConsent
+    intent: Approve a task that needs consent
+    question: How do I approve an agent task that paused for user consent?
+  - id: AgentTaskController_getLatestExecutions
+    intent: Get recent task executions
+    question: What were the most recent task executions in my workspace?
+  phrasing_ops: 13
   slug: beam-ai-agent-task-api
 - baseURL: https://api.beamstudio.ai
   baseurl_source: declared
   description: The Agent Views API from Beam AI — 4 operation(s) for agent views.
   name: Beam AI Agent Views API
+  phrasing_intents:
+  - id: AgentViewController_listViews
+    intent: List agent views
+    question: Which agent views exist in my workspace?
+  - id: AgentViewController_getView
+    intent: Get an agent view
+    question: What is the definition of a particular agent view?
+  - id: AgentViewController_listRecords
+    intent: List records in an agent view
+    question: How do I see the data records in an agent view?
+  - id: AgentViewController_listLinkedRecords
+    intent: List records linked to a record
+    question: Which records are linked to a given record in a link column?
+  phrasing_ops: 4
   slug: beam-ai-agent-views-api
 - baseURL: https://api.beamstudio.ai
   baseurl_source: declared
   description: The Agents API from Beam AI — 2 operation(s) for agents.
   name: Beam AI Agents API
+  phrasing_intents:
+  - id: AgentController_findMany
+    intent: List agents in the workspace
+    question: Which agents are available in my workspace?
+  - id: AgentController_updateAgent
+    intent: Update an agent
+    question: How do I rename or change an agent's instructions?
+  phrasing_ops: 2
   slug: beam-ai-agents-api
 - baseURL: https://api.beamstudio.ai
   baseurl_source: declared
   description: The Complete Agent Graph API from Beam AI — 2 operation(s) for complete agent graph.
   name: Beam AI Complete Agent Graph API
+  phrasing_intents:
+  - id: CompleteAgentGraphController_updateAgentGraph
+    intent: Update an agent's draft graph
+    question: How do I replace the draft graph of an existing agent?
+  - id: CompleteAgentGraphController_createAgentGraph
+    intent: Create an agent with a complete graph
+    question: How do I create a new agent with its full graph and tool configurations?
+  phrasing_ops: 2
   slug: beam-ai-complete-agent-graph-api
 - baseURL: https://api.beamstudio.ai
   baseurl_source: declared
   description: The Custom Tool API from Beam AI — 1 operation(s) for custom tool.
   name: Beam AI Custom Tool API
+  phrasing_intents:
+  - id: CustomToolController_fetchPreferredModels
+    intent: List preferred models for a custom tool
+    question: Which models does my custom tool prefer to use?
+  phrasing_ops: 1
   slug: beam-ai-custom-tool-api
 - baseURL: https://api.beamstudio.ai
   baseurl_source: declared
   description: The Tool API from Beam AI — 3 operation(s) for tool.
   name: Beam AI Tool API
+  phrasing_intents:
+  - id: ToolController_getActiveTools
+    intent: List active tools in a workspace
+    question: Which tools are currently active in my workspace?
+  - id: ToolController_optimizeTool
+    intent: Optimize a tool's performance
+    question: How do I improve a tool's performance based on usage?
+  - id: ToolController_getToolOptimizationStatus
+    intent: Check a tool optimization's status
+    question: Has my tool optimization finished?
+  phrasing_ops: 3
   slug: beam-ai-tool-api
 - baseURL: https://api.beamstudio.ai
   baseurl_source: declared
   description: The User API from Beam AI — 1 operation(s) for user.
   name: Beam AI User API
+  phrasing_intents:
+  - id: UserController_findCurrentUser
+    intent: Get my own user profile
+    question: Which workspaces do I belong to?
+  phrasing_ops: 1
   slug: beam-ai-user-api
 artifact_total: 37
 common:
@@ -394,7 +535,7 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 44.7
     contract_governance: 35.6
@@ -402,7 +543,7 @@ score:
     developer_ergonomics: 54.1
     discoverability: 75.0
     operational_transparency: 23.8
-  previous_composite: 50.9
+  previous_composite: 51.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -425,8 +566,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -445,8 +586,10 @@ skill_count: 2
 skills:
 - name: beam-ai-add-node-edge-publish
   slug: beam-ai-add-node-edge-publish
+  url: https://artifacts.apis.io/beam-ai/skills/beam-ai-add-node-edge-publish.md
 - name: beam-ai-agent-context-files
   slug: beam-ai-agent-context-files
+  url: https://artifacts.apis.io/beam-ai/skills/beam-ai-agent-context-files.md
 slug: beam-ai
 tags:
 - Company

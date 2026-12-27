@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 58.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -343,7 +345,7 @@ rules:
   slug: capabilities-work-rules
 score:
   band: strong
-  composite: 65.3
+  composite: 66.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -358,9 +360,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.07
+    base: 63.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.3
+    uncapped: 65.96
   coverage:
     artifact_dirs: 29
     catalog_earned: 76.8
@@ -368,13 +370,13 @@ score:
     catalog_gap: 38.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.7
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
     contract_quality: 80.5
     developer_ergonomics: 66.9
-    discoverability: 81.7
+    discoverability: 88.3
     operational_transparency: 69.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -399,8 +401,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -426,10 +428,13 @@ skill_count: 3
 skills:
 - name: find-api-for-a-problem
   slug: capabilities-work-find-api-for-a-problem
+  url: https://artifacts.apis.io/capabilities-work/skills/capabilities-work-find-api-for-a-problem.md
 - name: find-api
   slug: capabilities-work-find-api-provider-skill
+  url: https://artifacts.apis.io/capabilities-work/skills/capabilities-work-find-api-provider-skill.md
 - name: request-setup-help
   slug: capabilities-work-request-setup-help
+  url: https://artifacts.apis.io/capabilities-work/skills/capabilities-work-request-setup-help.md
 slug: capabilities-work
 tags:
 - Company

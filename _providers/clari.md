@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 55.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 1
@@ -686,8 +688,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -714,12 +716,16 @@ skill_count: 4
 skills:
 - name: clari-copilot-call-intelligence
   slug: clari-copilot-call-intelligence
+  url: https://artifacts.apis.io/clari/skills/clari-copilot-call-intelligence.md
 - name: clari-copilot-crm-sync
   slug: clari-copilot-crm-sync
+  url: https://artifacts.apis.io/clari/skills/clari-copilot-crm-sync.md
 - name: clari-export-forecast
   slug: clari-export-forecast
+  url: https://artifacts.apis.io/clari/skills/clari-export-forecast.md
 - name: clari-ingest-partner-data
   slug: clari-ingest-partner-data
+  url: https://artifacts.apis.io/clari/skills/clari-ingest-partner-data.md
 slug: clari
 tags:
 - Revenue Operations

@@ -18,7 +18,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 19.2
-  scored_at: '2026-12-20'
+  score: 22.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -96,7 +98,7 @@ apis:
   description: Register and manage webhook endpoints.
   name: Spinwheel Webhooks API
   slug: spinwheel-webhooks-api
-artifact_total: 22
+artifact_total: 25
 collections:
 - collection_type: open
   name: Spinwheel Embedded Debt Solutions Bank Accounts API
@@ -123,10 +125,80 @@ collections:
   name: Spinwheel Embedded Debt Solutions API
   slug: open-spinwheel
 common:
+- group: design
+  href: https://artifacts.apis.io/spinwheel/rules/spinwheel-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/spinwheel-rules.yml
+- group: design
+  href: https://artifacts.apis.io/spinwheel/vocabulary/spinwheel-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/spinwheel-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/spinwheel/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/spinwheel/changelog/spinwheel-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/spinwheel-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/spinwheel/conformance/spinwheel-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/spinwheel-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/spinwheel/llms/spinwheel-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/spinwheel-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/spinwheel/well-known/spinwheel-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/spinwheel-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/spinwheel/hosts/spinwheel-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/spinwheel-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/spinwheel/integrations/spinwheel-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/spinwheel-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/spinwheel/vendors/spinwheel-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/spinwheel-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://spinwheel.io/legal/privacy-policy
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.spinwheel.io/auth/signIn
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.spinwheel.io/changelog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.spinwheel.io/reference
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.spinwheel.io/docs/getting-started/llms.txt
 - group: other
   href: https://artifacts.apis.io/spinwheel/capabilities/spinwheel-capability-edges.yml
   title: Spinwheel Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/spinwheel-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/spinwheel/agentic-access/spinwheel-agentic-access.yml
@@ -143,10 +215,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/spinwheel-authentication.yml
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/spinwheel
 - group: company
   title: ''
   type: Website
@@ -196,7 +264,7 @@ overview: 'Spinwheel publishes 1 API contract, indexed on the [APIs.io](https://
   The Spinwheel catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Spinwheel''s developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
+  Spinwheel''s developer surface includes changelog, API reference, getting-started guide, authentication, documentation, engineering blog, and 19 more developer resources.'
 plans:
 - name: Spinwheel Plans Pricing
   plan_count: 2
@@ -220,15 +288,15 @@ rules:
     warn: 2
   slug: spinwheel-rules
 score:
-  band: emerging
-  composite: 25.4
+  band: thin
+  composite: 37.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.86
+      contribution: -0.72
       facet: regulatory
       mean: 19.5
-      score: 7.1
+      score: 14.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -236,41 +304,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 27.96
+    base: 38.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.39
+    uncapped: 37.0
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 46.5
+    artifact_dirs: 27
+    catalog_earned: 47.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.5
+    catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 11.6
   facets:
-    access_clarity: 4.3
-    contract_governance: 13.6
-    contract_quality: 46.6
-    developer_ergonomics: 31.4
-    discoverability: 66.1
-    operational_transparency: 7.1
-  previous_composite: 25.1
+    access_clarity: 12.8
+    contract_governance: 22.0
+    contract_quality: 49.2
+    developer_ergonomics: 54.1
+    discoverability: 73.2
+    operational_transparency: 21.4
+  previous_composite: 25.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 7.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 14.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -284,6 +355,17 @@ security:
   name: Spinwheel Domain Security
   slug: spinwheel-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: spinwheel-connect-user-sms
+  slug: spinwheel-connect-user-sms
+  url: https://artifacts.apis.io/spinwheel/skills/spinwheel-connect-user-sms.md
+- name: spinwheel-manage-bank-account
+  slug: spinwheel-manage-bank-account
+  url: https://artifacts.apis.io/spinwheel/skills/spinwheel-manage-bank-account.md
+- name: spinwheel-request-liability-data
+  slug: spinwheel-request-liability-data
+  url: https://artifacts.apis.io/spinwheel/skills/spinwheel-request-liability-data.md
 slug: spinwheel
 tags:
 - Fintech

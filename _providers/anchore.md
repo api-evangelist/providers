@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -65,31 +67,76 @@ apis:
   baseurl_source: declared
   description: The Images API from Anchore — 2 operation(s) for images.
   name: Anchore Images API
+  phrasing_intents:
+  - id: listImages
+    intent: List analyzed images
+    question: Which container images have been analyzed by Anchore Enterprise?
+  - id: addImage
+    intent: Submit an image for analysis
+    question: How do I submit a container image for vulnerability scanning?
+  - id: getImage
+    intent: Get details of an analyzed image
+    question: What are the details of a specific analyzed image?
+  phrasing_ops: 3
   slug: anchore-images-api
 - baseURL: https://anchore.example.com/v2
   baseurl_source: declared
   description: The Policies API from Anchore — 2 operation(s) for policies.
   name: Anchore Policies API
+  phrasing_intents:
+  - id: checkImagePolicy
+    intent: Check an image against a policy
+    question: Is this image digest compliant with my security policy?
+  - id: listPolicies
+    intent: List security policies
+    question: Which security policies are configured in Anchore Enterprise?
+  - id: createPolicy
+    intent: Create a security policy
+    question: How do I create a new security policy?
+  phrasing_ops: 3
   slug: anchore-policies-api
 - baseURL: https://anchore.example.com/v2
   baseurl_source: declared
   description: The Registries API from Anchore — 1 operation(s) for registries.
   name: Anchore Registries API
+  phrasing_intents:
+  - id: listRegistries
+    intent: List configured container registries
+    question: Which container registries are configured in Anchore Enterprise?
+  phrasing_ops: 1
   slug: anchore-registries-api
 - baseURL: https://anchore.example.com/v2
   baseurl_source: declared
   description: The SBOM API from Anchore — 1 operation(s) for sbom.
   name: Anchore SBOM API
+  phrasing_intents:
+  - id: getImageSbom
+    intent: Get an image's Software Bill of Materials
+    question: What are the components inside a container image?
+  phrasing_ops: 1
   slug: anchore-sbom-api
 - baseURL: https://anchore.example.com/v2
   baseurl_source: declared
   description: The Subscriptions API from Anchore — 1 operation(s) for subscriptions.
   name: Anchore Subscriptions API
+  phrasing_intents:
+  - id: listSubscriptions
+    intent: List image event subscriptions
+    question: Which image tags am I subscribed to for events?
+  - id: createSubscription
+    intent: Subscribe to events for an image tag
+    question: How do I get notified when a specific image tag is scanned?
+  phrasing_ops: 2
   slug: anchore-subscriptions-api
 - baseURL: https://anchore.example.com/v2
   baseurl_source: declared
   description: The Vulnerabilities API from Anchore — 1 operation(s) for vulnerabilities.
   name: Anchore Vulnerabilities API
+  phrasing_intents:
+  - id: getImageVulnerabilities
+    intent: Get vulnerabilities for an image
+    question: What CVEs and vulnerabilities are found in a scanned image?
+  phrasing_ops: 1
   slug: anchore-vulnerabilities-api
 arazzos:
 - description: Submit a container image for analysis, poll until analyzed, then pull its vulnerabilities and policy evaluation.
@@ -417,13 +464,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 37.68
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 69.0
     catalog_earned_first_party: 0.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 14.9
     contract_governance: 27.3
@@ -431,7 +478,7 @@ score:
     developer_ergonomics: 33.7
     discoverability: 71.7
     operational_transparency: 19.0
-  previous_composite: 37.4
+  previous_composite: 37.7
   provenance:
     agentic_access: derived
     contracts:
@@ -445,8 +492,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

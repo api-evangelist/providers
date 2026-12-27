@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 219
   human_in_the_loop: 1
@@ -1839,7 +1841,7 @@ score:
     catalog_gap: 52.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.0
   facets:
     access_clarity: 27.7
     contract_governance: 35.6
@@ -1852,7 +1854,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - global
-  previous_composite: 58.5
+  previous_composite: 54.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1873,8 +1875,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 34.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1897,12 +1899,16 @@ skill_count: 4
 skills:
 - name: onboard-an-api-invoker-and-discover-northbound-service-apis-with
   slug: 3gpp-capif-onboard-and-discover
+  url: https://artifacts.apis.io/3gpp/skills/3gpp-capif-onboard-and-discover.md
 - name: subscribe-to-ue-monitoring-events-through-the-nef
   slug: 3gpp-nef-monitoring-events
+  url: https://artifacts.apis.io/3gpp/skills/3gpp-nef-monitoring-events.md
 - name: deliver-non-ip-data-and-trigger-iot-devices-through-the-nef
   slug: 3gpp-nef-nidd-and-device-triggering
+  url: https://artifacts.apis.io/3gpp/skills/3gpp-nef-nidd-and-device-triggering.md
 - name: request-quality-of-service-on-demand-for-an-application-session
   slug: 3gpp-nef-qos-on-demand
+  url: https://artifacts.apis.io/3gpp/skills/3gpp-nef-qos-on-demand.md
 slug: 3gpp
 tags:
 - Telecommunications

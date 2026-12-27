@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: most
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: Cosign is a command-line tool for signing, verifying, and storing container images and OCI artifacts. It supports keyless signing, hardware-backed keys, KMS providers, in-toto and SLSA attestations, a
@@ -287,7 +289,7 @@ rate_limits:
   slug: cosign-rate-limits
 score:
   band: developing
-  composite: 45.4
+  composite: 45.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -297,13 +299,13 @@ score:
       score: 24.6
       weight: 0.15
     - against: base
-      contribution: 3.43
+      contribution: 3.55
       facet: open_source
-      score: 74.8
+      score: 76.0
       weight: 0.1
     base: 40.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.4
+    uncapped: 45.52
   coverage:
     artifact_dirs: 28
     catalog_earned: 35.0
@@ -311,7 +313,7 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.1
   facets:
     access_clarity: 6.4
     contract_governance: 18.2
@@ -321,8 +323,8 @@ score:
     operational_transparency: 52.4
   open_source:
     applies: true
-    score: 74.8
-  previous_composite: 44.1
+    score: 76.0
+  previous_composite: 45.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -333,8 +335,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -358,10 +360,13 @@ skill_count: 3
 skills:
 - name: Attest an SBOM and verify it
   slug: cosign-attest-and-verify-sbom
+  url: https://artifacts.apis.io/cosign/skills/cosign-attest-and-verify-sbom.md
 - name: Sign a container image keylessly
   slug: cosign-sign-container-image-keyless
+  url: https://artifacts.apis.io/cosign/skills/cosign-sign-container-image-keyless.md
 - name: Verify a container image signature
   slug: cosign-verify-container-image
+  url: https://artifacts.apis.io/cosign/skills/cosign-verify-container-image.md
 slug: cosign
 tags:
 - Apache 2.0

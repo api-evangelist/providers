@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 54.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Statute-cited remote online notarization requirements for all 50 U.S. states and the District of Columbia: effective date, notary fee cap, identity-verification standard, record-retention period, sign'
@@ -437,7 +439,7 @@ score:
     catalog_gap: 57.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 31.9
     contract_governance: 18.2
@@ -445,7 +447,7 @@ score:
     developer_ergonomics: 52.8
     discoverability: 68.3
     operational_transparency: 64.3
-  previous_composite: 52.9
+  previous_composite: 53.0
   provenance:
     conformance: derived
     contracts:
@@ -461,8 +463,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -489,12 +491,16 @@ skill_count: 4
 skills:
 - name: place-and-track-an-order
   slug: signsealship-place-and-track-an-order
+  url: https://artifacts.apis.io/signsealship/skills/signsealship-place-and-track-an-order.md
 - name: run-a-verified-closing
   slug: signsealship-run-a-verified-closing
+  url: https://artifacts.apis.io/signsealship/skills/signsealship-run-a-verified-closing.md
 - name: seal-and-verify-a-document
   slug: signsealship-seal-and-verify-a-document
+  url: https://artifacts.apis.io/signsealship/skills/signsealship-seal-and-verify-a-document.md
 - name: Sign
   slug: signsealship-sign-skill
+  url: https://artifacts.apis.io/signsealship/skills/signsealship-sign-skill.md
 slug: signsealship
 tags:
 - Notarization

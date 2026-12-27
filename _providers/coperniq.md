@@ -40,16 +40,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-12-20'
+  score: 34.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 87
   human_in_the_loop: 0
@@ -683,7 +685,7 @@ apis:
   slug: coperniq-utilities-api
 - baseURL: https://api.coperniq.io/v1
   baseurl_source: declared
-  description: The Catalog Items API from Coperniq — 2 operation(s) for catalog items.
+  description: The Catalog Items API from Coperniq, for catalog items.
   name: Coperniq Catalog Items API
   phrasing_intents:
   - id: list-catalog-items
@@ -705,7 +707,7 @@ apis:
   slug: coperniq-catalog-items-api
 - baseURL: https://api.coperniq.io/v1
   baseurl_source: declared
-  description: The Form Templates API from Coperniq — 2 operation(s) for form templates.
+  description: The Form Templates API from Coperniq, for form templates.
   name: Coperniq Form Templates API
   phrasing_intents:
   - id: list-form-templates
@@ -721,7 +723,7 @@ apis:
   slug: coperniq-form-templates-api
 - baseURL: https://api.coperniq.io/v1
   baseurl_source: declared
-  description: The Line Items API from Coperniq — 2 operation(s) for line items.
+  description: The Line Items API from Coperniq, for line items.
   name: Coperniq Line Items API
   phrasing_intents:
   - id: list-project-line-items
@@ -737,7 +739,7 @@ apis:
   slug: coperniq-line-items-api
 - baseURL: https://api.coperniq.io/v1
   baseurl_source: declared
-  description: The Work Orders API from Coperniq — 9 operation(s) for work orders.
+  description: The Work Orders API from Coperniq, for work orders.
   name: Coperniq Work Orders API
   phrasing_intents:
   - id: list-work-orders
@@ -766,7 +768,7 @@ apis:
     question: What are the details of one work order?
   phrasing_ops: 15
   slug: coperniq-work-orders-api
-artifact_total: 73
+artifact_total: 178
 asyncapis:
 - description: ''
   name: Coperniq Webhooks
@@ -858,6 +860,41 @@ collections:
   slug: open-coperniq-workorders-api
 common:
 - group: commercial
+  href: https://artifacts.apis.io/coperniq/finops/coperniq-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/coperniq-finops.yml
+- group: design
+  href: https://artifacts.apis.io/coperniq/rules/coperniq-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/coperniq-rules.yml
+- group: design
+  href: https://artifacts.apis.io/coperniq/json-ld/coperniq-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/coperniq-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/coperniq/vocabulary/coperniq-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/coperniq-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/coperniq/hosts/coperniq-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/coperniq-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/coperniq/integrations/coperniq-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/coperniq-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/coperniq/vendors/coperniq-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/coperniq-vendors.yml
+- group: commercial
   href: https://artifacts.apis.io/coperniq/plans/coperniq-plans-pricing.yml
   title: ''
   type: Plans
@@ -865,7 +902,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/coperniq/capabilities/coperniq-capability-edges.yml
   title: Coperniq Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/coperniq-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/coperniq/overlays/coperniq-openapi-overlay.yaml
@@ -893,16 +930,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/coperniq-authentication.yml
-- group: build
-  href: https://artifacts.apis.io/coperniq/packages/coperniq-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/coperniq-packages.yml
-- group: build
-  href: https://artifacts.apis.io/coperniq/packages/coperniq-packages.yml
-  title: ''
-  type: Packages
-  url: packages/coperniq-packages.yml
 - group: agent
   href: https://artifacts.apis.io/coperniq/mcp/coperniq-mcp.yml
   title: ''
@@ -1063,6 +1090,324 @@ finops:
   slug: coperniq-finops
   template: false
 image: https://framerusercontent.com/assets/f2W0W5l9aLIr0KH47O4tLLBZnE.png
+json_schemas:
+- name: Account
+  property_count: 15
+  slug: coperniq-account
+- name: AccountUpdate
+  property_count: 9
+  slug: coperniq-account-update
+- name: AccountUpsert
+  property_count: 8
+  slug: coperniq-account-upsert
+- name: AHJ
+  property_count: 52
+  slug: coperniq-ahj
+- name: AHJUpdate
+  property_count: 1
+  slug: coperniq-ahjupdate
+- name: ApiKeyResponse
+  property_count: 6
+  slug: coperniq-api-key-response
+- name: AppointmentCreate
+  property_count: 4
+  slug: coperniq-appointment-create
+- name: AppointmentListResponse
+  property_count: 2
+  slug: coperniq-appointment-list-response
+- name: Appointment
+  property_count: 11
+  slug: coperniq-appointment
+- name: AppointmentUpdate
+  property_count: 5
+  slug: coperniq-appointment-update
+- name: AssetCreate
+  property_count: 15
+  slug: coperniq-asset-create
+- name: Asset
+  property_count: 21
+  slug: coperniq-asset
+- name: AssetUpdate
+  property_count: 15
+  slug: coperniq-asset-update
+- name: BillCreate
+  property_count: 9
+  slug: coperniq-bill-create
+- name: BillListResponse
+  property_count: 4
+  slug: coperniq-bill-list-response
+- name: BillPaymentListResponse
+  property_count: 0
+  slug: coperniq-bill-payment-list-response
+- name: BillPayment
+  property_count: 12
+  slug: coperniq-bill-payment
+- name: Bill
+  property_count: 20
+  slug: coperniq-bill
+- name: BillUpdate
+  property_count: 7
+  slug: coperniq-bill-update
+- name: CallCreate
+  property_count: 11
+  slug: coperniq-call-create
+- name: Call
+  property_count: 15
+  slug: coperniq-call
+- name: CatalogItemCreate
+  property_count: 11
+  slug: coperniq-catalog-item-create
+- name: CatalogItem
+  property_count: 17
+  slug: coperniq-catalog-item
+- name: CatalogItemUpdate
+  property_count: 9
+  slug: coperniq-catalog-item-update
+- name: CompanyTax
+  property_count: 6
+  slug: coperniq-company-tax
+- name: ContactCreate
+  property_count: 6
+  slug: coperniq-contact-create
+- name: Contact
+  property_count: 7
+  slug: coperniq-contact
+- name: ContactUpdate
+  property_count: 6
+  slug: coperniq-contact-update
+- name: CreateLabelRequest
+  property_count: 3
+  slug: coperniq-create-label-request
+- name: File
+  property_count: 10
+  slug: coperniq-file
+- name: FileUploadResponse
+  property_count: 4
+  slug: coperniq-file-upload-response
+- name: Files_deleteProjectFile_Response_200
+  property_count: 0
+  slug: coperniq-files-delete-project-file-response-200
+- name: Files_deleteRequestFile_Response_200
+  property_count: 0
+  slug: coperniq-files-delete-request-file-response-200
+- name: FolderContentsItem
+  property_count: 0
+  slug: coperniq-folder-contents-item
+- name: FolderCreateResponse
+  property_count: 9
+  slug: coperniq-folder-create-response
+- name: Folder
+  property_count: 10
+  slug: coperniq-folder
+- name: Folders_deleteFolder_Response_200
+  property_count: 0
+  slug: coperniq-folders-delete-folder-response-200
+- name: FoldersListItem
+  property_count: 0
+  slug: coperniq-folders-list-item
+- name: FormDetail
+  property_count: 17
+  slug: coperniq-form-detail
+- name: Form
+  property_count: 16
+  slug: coperniq-form
+- name: FormTemplateDetail
+  property_count: 11
+  slug: coperniq-form-template-detail
+- name: FormTemplateSummary
+  property_count: 8
+  slug: coperniq-form-template-summary
+- name: FormTemplateUpdate
+  property_count: 10
+  slug: coperniq-form-template-update
+- name: FormUpdate
+  property_count: 9
+  slug: coperniq-form-update
+- name: Forms_attachFileToFormFieldFromUrl_Response_200
+  property_count: 6
+  slug: coperniq-forms-attach-file-to-form-field-from-url-response-200
+- name: Forms_createProjectForm_Response_201
+  property_count: 6
+  slug: coperniq-forms-create-project-form-response-201
+- name: InvoiceCreate
+  property_count: 9
+  slug: coperniq-invoice-create
+- name: InvoiceListResponse
+  property_count: 4
+  slug: coperniq-invoice-list-response
+- name: Invoice
+  property_count: 20
+  slug: coperniq-invoice
+- name: InvoiceUpdate
+  property_count: 5
+  slug: coperniq-invoice-update
+- name: Label
+  property_count: 6
+  slug: coperniq-label
+- name: LineItem
+  property_count: 10
+  slug: coperniq-line-item
+- name: Measurement
+  property_count: 7
+  slug: coperniq-measurement
+- name: NoteCreateOnWorkOrderResponse
+  property_count: 4
+  slug: coperniq-note-create-on-work-order-response
+- name: NoteCreateResponse
+  property_count: 4
+  slug: coperniq-note-create-response
+- name: NoteCreate
+  property_count: 2
+  slug: coperniq-note-create
+- name: Note
+  property_count: 5
+  slug: coperniq-note
+- name: NoteUpdate
+  property_count: 1
+  slug: coperniq-note-update
+- name: Notes_listWorkOrderNotes_Response_200
+  property_count: 2
+  slug: coperniq-notes-list-work-order-notes-response-200
+- name: OpportunityForm
+  property_count: 14
+  slug: coperniq-opportunity-form
+- name: Opportunity
+  property_count: 35
+  slug: coperniq-opportunity
+- name: OpportunityUpsert
+  property_count: 12
+  slug: coperniq-opportunity-upsert
+- name: PaymentCreate
+  property_count: 5
+  slug: coperniq-payment-create
+- name: PaymentListResponse
+  property_count: 0
+  slug: coperniq-payment-list-response
+- name: Payment
+  property_count: 12
+  slug: coperniq-payment
+- name: ProjectCreate
+  property_count: 13
+  slug: coperniq-project-create
+- name: ProjectLineItemsPutRequest
+  property_count: 2
+  slug: coperniq-project-line-items-put-request
+- name: Project
+  property_count: 22
+  slug: coperniq-project
+- name: ProjectUpdate
+  property_count: 12
+  slug: coperniq-project-update
+- name: ProjectWithPhaseInstances
+  property_count: 10
+  slug: coperniq-project-with-phase-instances
+- name: Properties_listProperties_Response_200
+  property_count: 7
+  slug: coperniq-properties-list-properties-response-200
+- name: QuoteCreate
+  property_count: 12
+  slug: coperniq-quote-create
+- name: Quote
+  property_count: 18
+  slug: coperniq-quote
+- name: QuoteUpdate
+  property_count: 10
+  slug: coperniq-quote-update
+- name: Quotes_getQuotePdf_Response_200
+  property_count: 2
+  slug: coperniq-quotes-get-quote-pdf-response-200
+- name: ReminderCreate
+  property_count: 6
+  slug: coperniq-reminder-create
+- name: ReminderListResponse
+  property_count: 2
+  slug: coperniq-reminder-list-response
+- name: Reminder
+  property_count: 14
+  slug: coperniq-reminder
+- name: ReminderUpdate
+  property_count: 6
+  slug: coperniq-reminder-update
+- name: Role
+  property_count: 3
+  slug: coperniq-role
+- name: SiteCreate
+  property_count: 8
+  slug: coperniq-site-create
+- name: Site
+  property_count: 12
+  slug: coperniq-site
+- name: SiteUpdate
+  property_count: 8
+  slug: coperniq-site-update
+- name: Team
+  property_count: 3
+  slug: coperniq-team
+- name: TimesheetCreate
+  property_count: 11
+  slug: coperniq-timesheet-create
+- name: Timesheet
+  property_count: 19
+  slug: coperniq-timesheet
+- name: TimesheetUpdate
+  property_count: 11
+  slug: coperniq-timesheet-update
+- name: UserInvite
+  property_count: 5
+  slug: coperniq-user-invite
+- name: User
+  property_count: 6
+  slug: coperniq-user
+- name: Users_inviteUser_Response_201
+  property_count: 2
+  slug: coperniq-users-invite-user-response-201
+- name: Utility
+  property_count: 14
+  slug: coperniq-utility
+- name: UtilityUpdate
+  property_count: 1
+  slug: coperniq-utility-update
+- name: VendorCreate
+  property_count: 9
+  slug: coperniq-vendor-create
+- name: Vendor
+  property_count: 14
+  slug: coperniq-vendor
+- name: VendorUpdate
+  property_count: 9
+  slug: coperniq-vendor-update
+- name: Vendors_createVendorProjectLink_Response_200
+  property_count: 1
+  slug: coperniq-vendors-create-vendor-project-link-response-200
+- name: Vendors_deleteVendorProjectLink_Response_200
+  property_count: 1
+  slug: coperniq-vendors-delete-vendor-project-link-response-200
+- name: WorkOrderCreateResponse
+  property_count: 8
+  slug: coperniq-work-order-create-response
+- name: WorkOrderLineItem
+  property_count: 9
+  slug: coperniq-work-order-line-item
+- name: WorkOrderLineItemsPutRequest
+  property_count: 2
+  slug: coperniq-work-order-line-items-put-request
+- name: WorkOrder
+  property_count: 26
+  slug: coperniq-work-order
+- name: WorkOrderTemplate
+  property_count: 18
+  slug: coperniq-work-order-template
+- name: WorkOrderUpdate
+  property_count: 12
+  slug: coperniq-work-order-update
+- name: Workflow
+  property_count: 8
+  slug: coperniq-workflow
+jsonld:
+- class_count: 120
+  name: Coperniq Context
+  property_count: 105
+  slug: coperniq-context
 layout: provider
 mcp_servers:
 - description: Coperniq publishes an official documentation MCP server (via Fern) so AI clients such as Claude Code and Cursor can query the Coperniq API documentation, endpoints, and schemas directly. This is a doc
@@ -1075,10 +1420,10 @@ network: true
 overview: 'Coperniq publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Accounts API, ahJs API, Appointments API, and 29 more. Tagged areas include Company, Climate, Solar, Construction, and Field Service Management.
 
 
-  The Coperniq catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Coperniq catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Coperniq''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, pricing, and 35 more developer resources.'
+  Coperniq''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, pricing, and 40 more developer resources.'
 plans:
 - name: Coperniq Plans Pricing
   plan_count: 2
@@ -1106,7 +1451,7 @@ rules:
   slug: coperniq-rules
 score:
   band: strong
-  composite: 58.9
+  composite: 62.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1121,23 +1466,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.2
+    base: 62.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.89
+    uncapped: 62.54
   coverage:
-    artifact_dirs: 39
-    catalog_earned: 60.5
+    artifact_dirs: 45
+    catalog_earned: 81.8
     catalog_earned_first_party: 16.0
-    catalog_gap: 54.5
+    catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.6
   facets:
     access_clarity: 63.8
-    contract_governance: 18.2
-    contract_quality: 66.4
-    developer_ergonomics: 62.2
-    discoverability: 71.7
+    contract_governance: 22.0
+    contract_quality: 79.8
+    developer_ergonomics: 59.8
+    discoverability: 75.0
     operational_transparency: 61.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -1155,15 +1500,15 @@ score:
       marker_coverage: 87.5
       total: 32
     mcp: first-party
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 15.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1180,12 +1525,15 @@ security:
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
 skills:
-- name: Onboard a new customer project
+- name: onboard-a-new-customer-project
   slug: coperniq-onboard-project
-- name: Quote a customer and collect payment
+  url: https://artifacts.apis.io/coperniq/skills/coperniq-onboard-project.md
+- name: quote-a-customer-and-collect-payment
   slug: coperniq-quote-to-invoice
-- name: Sync projects into an external system
+  url: https://artifacts.apis.io/coperniq/skills/coperniq-quote-to-invoice.md
+- name: sync-projects-into-an-external-system
   slug: coperniq-sync-projects
+  url: https://artifacts.apis.io/coperniq/skills/coperniq-sync-projects.md
 slug: coperniq
 tags:
 - Company

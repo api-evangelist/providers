@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 53.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Hosted remote Model Context Protocol server exposing 18 Toksta tools — campaigns, creator discovery, lists, enrichment, content-fit and audience-fit analysis, and job control — to Claude and ChatGPT c
@@ -59,47 +61,149 @@ apis:
   baseurl_source: declared
   description: The Account API from toksta — 1 operation(s) for account.
   name: toksta Account API
+  phrasing_intents:
+  - id: getAccountUsage
+    intent: Get usage and credit summary for the billing month
+    question: How many credits have I used this billing month?
+  phrasing_ops: 1
   slug: toksta-account-api
 - baseURL: https://api.toksta.com
   baseurl_source: declared
   description: The Analysis API from toksta — 6 operation(s) for analysis.
   name: toksta Analysis API
+  phrasing_intents:
+  - id: startContentMatch
+    intent: Start a LinkedIn content-fit analysis
+    question: How do I measure how well a creator's content fits a topic?
+  - id: startAudienceMatch
+    intent: Start a LinkedIn audience-fit analysis
+    question: How do I find creators whose audience matches my target?
+  - id: getContentMatchResults
+    intent: Get content-fit analysis results
+    question: What content-fit scores did my analysis return?
+  - id: getContentMatchPosts
+    intent: Get the matched posts for content-fit
+    question: Which posts did the content-fit analysis find for each creator?
+  - id: getAudienceMatchResults
+    intent: Get audience-fit analysis results
+    question: What audience-fit scores did my analysis return?
+  - id: getAudienceMatchDetails
+    intent: Get detailed audience-fit breakdowns
+    question: Who are the top engagers in a creator's audience?
+  phrasing_ops: 6
   slug: toksta-analysis-api
 - baseURL: https://api.toksta.com
   baseurl_source: declared
   description: The Campaigns API from toksta — 2 operation(s) for campaigns.
   name: toksta Campaigns API
+  phrasing_intents:
+  - id: listCampaigns
+    intent: List my campaigns
+    question: Which campaigns have I created?
+  - id: createCampaign
+    intent: Create a campaign
+    question: How do I create a campaign to target creators by keyword and audience?
+  - id: getCampaign
+    intent: Get a campaign
+    question: What are the details of one campaign?
+  phrasing_ops: 3
   slug: toksta-campaigns-api
 - baseURL: https://api.toksta.com
   baseurl_source: declared
   description: The Creator Lists API from toksta — 2 operation(s) for creator lists.
   name: toksta Creator Lists API
+  phrasing_intents:
+  - id: listCreatorLists
+    intent: List my creator lists
+    question: Which creator lists have I saved?
+  - id: createCreatorList
+    intent: Create a creator list
+    question: How do I save a list of creators to a new list?
+  - id: saveCreatorsToList
+    intent: Add creators to an existing list
+    question: How do I add creators to a list I already made?
+  phrasing_ops: 3
   slug: toksta-creator-lists-api
 - baseURL: https://api.toksta.com
   baseurl_source: declared
   description: The Creators API from toksta — 4 operation(s) for creators.
   name: toksta Creators API
+  phrasing_intents:
+  - id: searchCreators
+    intent: Search public creators by keyword
+    question: How do I find public creators matching a keyword?
+  - id: discoverySearchCreators
+    intent: Rank creators by keyword relevance
+    question: How do I find the most relevant LinkedIn creators for a keyword?
+  - id: findThoughtLeaders
+    intent: Find thought leaders for a topic
+    question: How do I find thought leaders on a topic with at least five keywords?
+  - id: getCreator
+    intent: Get a public creator's profile
+    question: How do I fetch one public creator's profile and metrics?
+  phrasing_ops: 4
   slug: toksta-creators-api
 - baseURL: https://api.toksta.com
   baseurl_source: declared
   description: The Enrichment API from toksta — 2 operation(s) for enrichment.
   name: toksta Enrichment API
+  phrasing_intents:
+  - id: startCreatorEnrichment
+    intent: Start enriching a creator's profile
+    question: How do I pull LinkedIn profile data for a set of creators?
+  - id: getEnrichmentResults
+    intent: Get enriched creator profile results
+    question: Where do I fetch the enriched profile data for creators I started?
+  phrasing_ops: 2
   slug: toksta-enrichment-api
 - baseURL: https://api.toksta.com
   baseurl_source: declared
   description: The Evidence API from toksta — 1 operation(s) for evidence.
   name: toksta Evidence API
+  phrasing_intents:
+  - id: getSearchResultPosts
+    intent: Get the posts behind keyword search results
+    question: Which LinkedIn posts back the keyword evidence for a creator selection?
+  phrasing_ops: 1
   slug: toksta-evidence-api
 - baseURL: https://api.toksta.com
   baseurl_source: declared
   description: The Jobs API from toksta — 4 operation(s) for jobs.
   name: toksta Jobs API
+  phrasing_intents:
+  - id: getJobStatus
+    intent: Check a discovery job's status
+    question: Has my creator-discovery job finished yet?
+  - id: getJobResults
+    intent: Fetch one discovery job's results
+    question: How do I get the full result of a single discovery job?
+  - id: getBulkJobResults
+    intent: Fetch results for several discovery jobs at once
+    question: How do I fetch the results of several creator-discovery jobs in one request?
+  - id: cancelJob
+    intent: Cancel a running discovery job
+    question: How do I stop a discovery job that's still running?
+  phrasing_ops: 4
   slug: toksta-jobs-api
 - baseURL: https://api.toksta.com
   baseurl_source: declared
   conformant_ops: 1
   description: The System API from toksta — 4 operation(s) for system.
   name: toksta System API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check the service is up
+    question: Is the Toksta service up right now?
+  - id: getReady
+    intent: Check the service is ready
+    question: Is the service ready to accept my requests?
+  - id: getVersion
+    intent: Get the service version
+    question: Which version of the service is running?
+  - id: getV1
+    intent: List v1 endpoint metadata
+    question: What endpoints does the v1 API expose?
+  phrasing_ops: 4
   slug: toksta-system-api
 artifact_total: 23
 collections:
@@ -329,8 +433,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -349,12 +453,16 @@ skill_count: 4
 skills:
 - name: Discover and shortlist B2B creators
   slug: toksta-discover-and-shortlist-creators
+  url: https://artifacts.apis.io/toksta/skills/toksta-discover-and-shortlist-creators.md
 - name: Enrich creators and read the bill
   slug: toksta-enrich-creators
+  url: https://artifacts.apis.io/toksta/skills/toksta-enrich-creators.md
 - name: Run a thought-leader discovery job
   slug: toksta-run-a-thought-leader-discovery-job
+  url: https://artifacts.apis.io/toksta/skills/toksta-run-a-thought-leader-discovery-job.md
 - name: Score creator fit for a campaign
   slug: toksta-score-creator-fit-for-a-campaign
+  url: https://artifacts.apis.io/toksta/skills/toksta-score-creator-fit-for-a-campaign.md
 slug: toksta
 tags:
 - Company

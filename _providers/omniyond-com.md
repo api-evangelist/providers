@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -66,16 +68,64 @@ apis:
   baseurl_source: declared
   description: Model Context Protocol surface.
   name: omniyond-com MCP API
+  phrasing_intents:
+  - id: mcp
+    intent: Send a Model Context Protocol request
+    question: How do I send a Model Context Protocol request over Streamable HTTP?
+  phrasing_ops: 1
   slug: omniyond-com-mcp-api
 - baseURL: https://omniyond.com
   baseurl_source: declared
   description: Schedule and manage HTTP jobs.
   name: omniyond-com Scheduler API
+  phrasing_intents:
+  - id: scheduleJob
+    intent: Schedule an HTTP job to run on a schedule
+    question: How do I call a webhook once or on a recurring schedule?
+  - id: getJob
+    intent: Get a scheduled job
+    question: What is the schedule and status of a job I scheduled?
+  - id: cancelJob
+    intent: Cancel a scheduled job
+    question: How do I stop a scheduled job and get its unused credit back?
+  - id: restartJob
+    intent: Restart a failed or paused job
+    question: How do I retry a job that failed or was paused?
+  - id: getJobResults
+    intent: Get a job's run results
+    question: What did a scheduled job return on each run?
+  phrasing_ops: 5
   slug: omniyond-com-scheduler-api
 - baseURL: https://omniyond.com
   baseurl_source: declared
   description: Standalone paid utility endpoints.
   name: omniyond-com Utility API
+  phrasing_intents:
+  - id: hello
+    intent: Ping the paid hello endpoint
+    question: How much does the paid hello-world endpoint cost?
+  - id: qr
+    intent: Generate a QR code from text
+    question: How do I turn a URL into a scannable QR code?
+  - id: ogImage
+    intent: Render a social media image
+    question: How do I generate a social media image for a link preview?
+  - id: pdf
+    intent: Render a PDF from HTML or a URL
+    question: How do I turn a web page into a PDF?
+  - id: screenshot
+    intent: Take a screenshot of a web page
+    question: How do I capture a screenshot of a URL?
+  - id: extract
+    intent: Extract a web page as markdown or links
+    question: How do I scrape a JavaScript-heavy web page into clean markdown?
+  - id: createLink
+    intent: Create a short link
+    question: How do I shorten a long URL into a short redirect?
+  - id: getLink
+    intent: Get stats for a short link
+    question: How many clicks has my short link received?
+  phrasing_ops: 9
   slug: omniyond-com-utility-api
 artifact_total: 18
 common:
@@ -303,13 +353,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 48.11
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
@@ -323,7 +373,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.9
+  previous_composite: 48.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -340,8 +390,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -360,6 +410,7 @@ skill_count: 1
 skills:
 - name: schedule-job
   slug: omniyond-com-schedule-job
+  url: https://artifacts.apis.io/omniyond-com/skills/omniyond-com-schedule-job.md
 slug: omniyond-com
 tags:
 - Artificial Intelligence

@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - scopes
   - rate-limits
   - security
   trial: false
@@ -29,7 +30,7 @@ agent_readiness:
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
-    idempotency: false
+    idempotency: documented
     markdown_negotiation: na
     mcp_registry_listing: hosted
     mcp_server: verified
@@ -41,31 +42,33 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 64.6
-  scored_at: '2026-12-20'
+  score: 67.9
+  scored_at: '2026-12-26'
 agentic_access:
-- acting_count: 37
+- acting_count: 38
   human_in_the_loop: 0
   name: parcelLab Agentic Access
-  operation_count: 77
+  operation_count: 78
   slug: parcellab-agentic-access
-  summary_line: 77 operations · 37 acting
+  summary_line: 78 operations · 38 acting
 api_count: 2
 apis:
-- description: Hosted Model Context Protocol server exposing the parcelLab order tracking and returns registration workflow to MCP-compatible agents, authenticated via OAuth 2.1 bearer tokens with scopes such as `tr
+- description: Hosted Model Context Protocol servers for parcelLab. The shopper endpoint covers order status, return registration, and shipment claims; a separate admin endpoint covers account configuration. Sign-in
   name: parcelLab MCP Server
   slug: parcellab-mcp
 - baseURL: https://api.parcellab.com
   baseurl_source: declared
-  description: Send custom shop or warehouse events into the tracking timeline.
+  description: Send shop or warehouse events, such as picking and packing milestones, into the tracking timeline of an order or shipment.
   name: parcelLab Events API
   phrasing_intents:
   - id: track_events_create
@@ -75,7 +78,7 @@ apis:
   slug: parcellab-events-api
 - baseURL: https://api.parcellab.com
   baseurl_source: declared
-  description: Look up nearby pickup and drop-off (PUDO) locations.
+  description: Look up nearby pickup and drop-off (PUDO) locations, and add, update, read, or remove the place records of an account.
   name: parcelLab Place Info API
   phrasing_intents:
   - id: track_place_info_list
@@ -97,7 +100,7 @@ apis:
   slug: parcellab-place-info-api
 - baseURL: https://api.parcellab.com
   baseurl_source: declared
-  description: Pre-checkout delivery date predictions.
+  description: Predict delivery dates before checkout from the destination country, postal code, or IP address, for display on product and checkout pages.
   name: parcelLab Promise API
   phrasing_intents:
   - id: promise_prediction_predict_retrieve
@@ -105,9 +108,9 @@ apis:
     question: What delivery promise dates can I predict for a shopper's IP address?
   phrasing_ops: 1
   slug: parcellab-promise-api
-- baseURL: https://agents.parcellab.com/mcp/
+- baseURL: https://api.parcellab.com
   baseurl_source: declared
-  description: The Agents API from parcelLab — 3 operation(s) for agents.
+  description: Start a configured parcelLab agent asynchronously, poll its thread for status and messages, and add messages to continue the conversation. Accepts a parcelLab API token or an OAuth bearer token.
   name: parcelLab Agents API
   phrasing_intents:
   - id: agents_execute_create
@@ -121,9 +124,9 @@ apis:
     question: Can I add a follow-up question to an agent thread that already exists?
   phrasing_ops: 3
   slug: parcellab-agents-api
-- baseURL: https://agents.parcellab.com/mcp/
+- baseURL: https://api.parcellab.com
   baseurl_source: declared
-  description: The Apps API from parcelLab — 2 operation(s) for apps.
+  description: Render Order Status Page plugins for a verified tracking and invoke the ingress webhook of an app deployed on parcelLab.
   name: parcelLab Apps API
   phrasing_intents:
   - id: apps_deployments_render_create
@@ -134,9 +137,9 @@ apis:
     question: How do I trigger an ingress app's Lambda and get its response?
   phrasing_ops: 2
   slug: parcellab-apps-api
-- baseURL: https://agents.parcellab.com/mcp/
+- baseURL: https://api.parcellab.com
   baseurl_source: declared
-  description: The Campaign API from parcelLab — 2 operation(s) for campaign.
+  description: Evaluate which marketing campaigns match a shopper or placement, and record campaign analytics through the redirect service.
   name: parcelLab Campaign API
   phrasing_intents:
   - id: campaign_evaluate_retrieve
@@ -147,9 +150,9 @@ apis:
     question: How do I record that a customer opened an email?
   phrasing_ops: 2
   slug: parcellab-campaign-api
-- baseURL: https://agents.parcellab.com/mcp/
+- baseURL: https://api.parcellab.com
   baseurl_source: declared
-  description: The Customer Portals API from parcelLab — 1 operation(s) for customer portals.
+  description: Retrieve the customer portal details of a parcelLab account.
   name: parcelLab Customer Portals API
   phrasing_intents:
   - id: customer_portals_retrieve
@@ -157,9 +160,9 @@ apis:
     question: What is the status of a customer portal?
   phrasing_ops: 1
   slug: parcellab-customer-portals-api
-- baseURL: https://agents.parcellab.com/mcp/
+- baseURL: https://api.parcellab.com
   baseurl_source: declared
-  description: The Order API from parcelLab — 4 operation(s) for order.
+  description: Create, update, list, and look up orders and their trackings, read shipment status and checkpoints, render the order status widget, and apply shopper tracking updates. Accepts a parcelLab API token or
   name: parcelLab Order API
   phrasing_intents:
   - id: track_orders_list
@@ -180,11 +183,14 @@ apis:
   - id: track_orders_info_widget_retrieve
     intent: Get an order status widget image
     question: Can I get an image of the order status widget for a customer?
-  phrasing_ops: 6
+  - id: track_orders_tracking_updates_create
+    intent: Apply a shopper tracking update
+    question: Can a shopper tell FedEx where to leave a parcel?
+  phrasing_ops: 7
   slug: parcellab-order-api
-- baseURL: https://agents.parcellab.com/mcp/
+- baseURL: https://api.parcellab.com
   baseurl_source: declared
-  description: The Order Status Page Theme API from parcelLab — 6 operation(s) for order status page theme.
+  description: Create, edit, and publish themes for the Order Status Page, including their assets and custom assets.
   name: parcelLab Order Status Page Theme API
   phrasing_intents:
   - id: track_order_status_page_themes_list
@@ -213,9 +219,9 @@ apis:
     question: How do I add a custom CSS file to an order status page theme?
   phrasing_ops: 11
   slug: parcellab-order-status-page-theme-api
-- baseURL: https://agents.parcellab.com/mcp/
+- baseURL: https://api.parcellab.com
   baseurl_source: declared
-  description: The Return Configuration Set API from parcelLab — 5 operation(s) for return configuration set.
+  description: Read return configurations and document templates, and read or edit Returns Portal translations.
   name: parcelLab Return Configuration Set API
   phrasing_intents:
   - id: returns_document_templates_list
@@ -235,9 +241,9 @@ apis:
     question: How do I change just one text string on a returns portal without replacing the whole translation?
   phrasing_ops: 5
   slug: parcellab-return-configuration-set-api
-- baseURL: https://agents.parcellab.com/mcp/
+- baseURL: https://api.parcellab.com
   baseurl_source: declared
-  description: The Return Registration API from parcelLab — 14 operation(s) for return registration.
+  description: Register customer returns from an order or directly, choose return options, submit, add labels, record receipt, and cancel or close returns through mutations.
   name: parcelLab Return Registration API
   phrasing_intents:
   - id: returns_return_registrations_list
@@ -266,9 +272,9 @@ apis:
     question: How do I list the items a customer wants to return?
   phrasing_ops: 19
   slug: parcellab-return-registration-api
-- baseURL: https://agents.parcellab.com/mcp/
+- baseURL: https://api.parcellab.com
   baseurl_source: declared
-  description: The Size Recommender API from parcelLab — 3 operation(s) for size recommender.
+  description: Get size recommendations and fit information for articles, for display on product detail pages.
   name: parcelLab Size Recommender API
   phrasing_intents:
   - id: size_recommender_articles_retrieve
@@ -282,9 +288,9 @@ apis:
     question: What size does the AI recommend for a single article?
   phrasing_ops: 3
   slug: parcellab-size-recommender-api
-- baseURL: https://agents.parcellab.com/mcp/
+- baseURL: https://api.parcellab.com
   baseurl_source: declared
-  description: The Survey API from parcelLab — 3 operation(s) for survey.
+  description: Retrieve survey definitions and themes, and read or submit survey answers.
   name: parcelLab Survey API
   phrasing_intents:
   - id: survey_survey_retrieve
@@ -301,9 +307,9 @@ apis:
     question: What common themes are available for surveys?
   phrasing_ops: 4
   slug: parcellab-survey-api
-- baseURL: https://agents.parcellab.com/mcp/
+- baseURL: https://api.parcellab.com
   baseurl_source: declared
-  description: The Theme API from parcelLab — 6 operation(s) for theme.
+  description: Create, edit, and publish Returns Portal themes, including their assets and custom assets.
   name: parcelLab Theme API
   phrasing_intents:
   - id: returns_themes_list
@@ -332,9 +338,9 @@ apis:
     question: How do I upload a new file into a return theme?
   phrasing_ops: 11
   slug: parcellab-theme-api
-- baseURL: https://agents.parcellab.com/mcp/
+- baseURL: https://api.parcellab.com
   baseurl_source: declared
-  description: The Translation API from parcelLab — 2 operation(s) for translation.
+  description: Read a Returns Portal translation and set individual translation strings by key.
   name: parcelLab Translation API
   phrasing_intents:
   - id: returns_translations_retrieve
@@ -345,9 +351,9 @@ apis:
     question: How do I change just one custom string on a Returns Portal translation?
   phrasing_ops: 2
   slug: parcellab-translation-api
-- baseURL: https://agents.parcellab.com/mcp/
+- baseURL: https://api.parcellab.com
   baseurl_source: declared
-  description: The Voucher API from parcelLab — 1 operation(s) for voucher.
+  description: Check whether an unused voucher is available, without returning or reserving a code.
   name: parcelLab Voucher API
   phrasing_intents:
   - id: vouchers_availability_retrieve
@@ -401,7 +407,7 @@ arazzos:
 - description: Create or update an order, then retrieve its latest tracking and checkpoints.
   name: parcelLab Create Order and Track
   slug: parcellab-upsert-order-and-track-workflow
-artifact_total: 103
+artifact_total: 161
 asyncapis:
 - description: ''
   name: Parcellab Webhooks
@@ -435,6 +441,45 @@ collections:
   name: parcelLab API
   slug: open-parcellab
 common:
+- group: design
+  href: https://artifacts.apis.io/parcellab/json-ld/parcellab-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/parcellab-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/parcellab/conventions/parcellab-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/parcellab-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/parcellab/conventions/parcellab-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/parcellab-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://docs.parcellab.com/docs/platform/security-compliance/certifications
+- group: auth
+  href: https://artifacts.apis.io/parcellab/security/parcellab-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/parcellab-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/parcellab/scopes/parcellab-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/parcellab-scopes.yml
+- group: design
+  href: https://artifacts.apis.io/parcellab/lifecycle/parcellab-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/parcellab-lifecycle.yml
+- group: build
+  href: https://artifacts.apis.io/parcellab/mcp/parcellab-tool-crosswalk.yml
+  title: ''
+  type: X-ToolCrosswalk
+  url: mcp/parcellab-tool-crosswalk.yml
 - group: design
   href: https://artifacts.apis.io/parcellab/asyncapi/parcellab-webhooks.yml
   title: ''
@@ -512,17 +557,17 @@ common:
 - group: other
   href: https://artifacts.apis.io/parcellab/hosts/parcellab-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/parcellab-hosts.yml
 - group: build
   href: https://artifacts.apis.io/parcellab/integrations/parcellab-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/parcellab-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/parcellab/vendors/parcellab-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/parcellab-vendors.yml
 - group: build
   href: https://artifacts.apis.io/parcellab/packages/parcellab-packages.yml
@@ -544,7 +589,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/parcellab/capabilities/parcellab-capability-edges.yml
   title: parcelLab Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/parcellab-capability-edges.yml
 - group: operate
   title: ''
@@ -731,10 +776,6 @@ common:
   url: https://github.com/parcelLab/parcellab-embedded-ui-snippets
 - group: build
   title: ''
-  type: SDKs
-  url: https://github.com/parcelLab/charts
-- group: build
-  title: ''
   type: AgentSDK
   url: https://github.com/parcelLab/parcellab-mcp-server
 - group: commercial
@@ -799,18 +840,32 @@ common:
   title: Agent Skills Index
   type: AgentSkills
   url: https://product-api.parcellab.com/.well-known/agent-skills/index.json
-coverage:
-  checked: '2026-12-15'
-  detail: API documentation lists endpoints but provides no OpenAPI/AsyncAPI/GraphQL spec and all spec URL probes returned 404.
-  evidence:
-  - status: 404
-    url: https://api.parcellab.com/openapi.json
-  - status: 404
-    url: https://api.parcellab.com/openapi.yaml
-  reason: no-machine-readable-spec
-  state: unreadable
+- group: design
+  title: Webhook reference
+  type: Webhooks
+  url: https://docs.parcellab.com/docs/developers/v2/data-elements/get-status-updates/webhooks
+- group: other
+  title: ''
+  type: Subprocessors
+  url: https://parcellab.com/sub-processors/
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://parcellab.com/privacy-policy/
+- group: commercial
+  title: ''
+  type: DataProcessingAgreement
+  url: https://parcellab.com/dpa/
+- group: agent
+  title: Documentation index
+  type: LLMsTxt
+  url: https://docs.parcellab.com/docs/llms.txt
+- group: agent
+  title: parcelLab v4 integration skill
+  type: AgentSkills
+  url: https://docs.parcellab.com/docs/developers/getting-started/integration-skill
 created: '2026-05-25'
-description: parcelLab is a Munich-headquartered post-purchase experience platform (parcelLab GmbH) used by retailers including IKEA, Hugo Boss, Dyson, Puma, and John Lewis to turn delivery and returns into a branded, revenue-generating part of the customer journey. The platform spans four modules — Convert (pre-checkout delivery promise), Engage (multichannel post-purchase communications), Retain (Returns Portal and returns experience), and Insights (analytics, benchmarking, control tower) — layered with AI agents (WISMO/R, Insights, Fraud & Abuse) and exposed via the parcelLab API v4 Enhanced. Global, EU, and US regional endpoints are available; the same data backs a Model Context Protocol server at agents.parcellab.com/mcp/ for agentic clients.
+description: parcelLab is a Munich-headquartered post-purchase experience platform (parcelLab GmbH) used by retailers including IKEA, Hugo Boss, Dyson, Puma, and John Lewis to turn delivery and returns into a branded, revenue-generating part of the customer journey. The platform spans four modules — Convert (pre-checkout delivery promise), Engage (multichannel post-purchase communications), Retain (Returns Portal and returns experience), and Insights (analytics, benchmarking, control tower) — layered with AI agents (WISMO/R, Insights, Fraud & Abuse) and exposed through the v4 REST API at https://api.parcellab.com, with EU and US regional hosts. The API accepts parcelLab API tokens or OAuth bearer tokens, and its Agents API runs agents asynchronously in threads that can be continued. Two hosted MCP servers, one for shopper workflows and one for account configuration, use OAuth 2.1. Tracking events are delivered by webhook, with a CloudEvents option.
 examples:
 - key_count: 2
   name: parcelLab Create Return Registration Example
@@ -819,14 +874,23 @@ examples:
   name: parcelLab Get Order Info Example
   slug: parcellab-get-order-info-example
 - key_count: 2
+  name: parcelLab Order Mutation Response Example
+  slug: parcellab-order-mutation-response-example
+- key_count: 2
   name: parcelLab Predict Delivery Example
   slug: parcellab-predict-delivery-example
 - key_count: 2
   name: parcelLab Pudo Lookup Example
   slug: parcellab-pudo-lookup-example
-- key_count: 2
+- key_count: 1
   name: parcelLab Upsert Order Example
   slug: parcellab-upsert-order-example
+- key_count: 7
+  name: parcelLab Webhook Cloudevent Example
+  slug: parcellab-webhook-cloudevent-example
+- key_count: 6
+  name: parcelLab Webhook Event Example
+  slug: parcellab-webhook-event-example
 features:
 - description: Pre-checkout delivery date prediction (Promise API) to drive cart conversion.
   name: Delivery Promise
@@ -886,21 +950,171 @@ json_schemas:
 - name: parcelLab Address
   property_count: 9
   slug: parcellab-address
+- name: ContentBlocksResponse
+  property_count: 10
+  slug: parcellab-content-blocks-response
+- name: CustomerPortalRead
+  property_count: 6
+  slug: parcellab-customer-portal-read
+- name: EventSchemaRootModel
+  property_count: 0
+  slug: parcellab-event-schema-root-model-request
+- name: IngressInput
+  property_count: 3
+  slug: parcellab-ingress-input-request
+- name: IngressOutput
+  property_count: 0
+  slug: parcellab-ingress-output
 - name: parcelLab Line Item
   property_count: 7
   slug: parcellab-line-item
-- name: parcelLab Order
-  property_count: 11
+- name: OrderDetails
+  property_count: 37
+  slug: parcellab-order-details
+- name: OrderInfo
+  property_count: 8
+  slug: parcellab-order-info
+- name: OrderRequest
+  property_count: 35
+  slug: parcellab-order-request
+- name: Order
+  property_count: 36
   slug: parcellab-order
+- name: OrderStatusPageThemePublicRequest
+  property_count: 5
+  slug: parcellab-order-status-page-theme-public-request
+- name: OrderStatusPageThemePublic
+  property_count: 10
+  slug: parcellab-order-status-page-theme-public
+- name: OSPPluginOutput
+  property_count: 2
+  slug: parcellab-ospplugin-output
+- name: PaginatedOrderList
+  property_count: 3
+  slug: parcellab-paginated-order-list
+- name: PaginatedOrderStatusPageThemePublicList
+  property_count: 4
+  slug: parcellab-paginated-order-status-page-theme-public-list
+- name: PaginatedPlaceInfoList
+  property_count: 3
+  slug: parcellab-paginated-place-info-list
+- name: PaginatedReturnConfigurationList
+  property_count: 4
+  slug: parcellab-paginated-return-configuration-list
+- name: PaginatedReturnDocumentTemplateList
+  property_count: 4
+  slug: parcellab-paginated-return-document-template-list
+- name: PaginatedReturnThemeList
+  property_count: 4
+  slug: parcellab-paginated-return-theme-list
+- name: PatchedOrderRequest
+  property_count: 35
+  slug: parcellab-patched-order-request
+- name: PatchedOrderStatusPageThemePublicRequest
+  property_count: 5
+  slug: parcellab-patched-order-status-page-theme-public-request
+- name: PatchedReturnRegistrationRequest
+  property_count: 36
+  slug: parcellab-patched-return-registration-request
+- name: PatchedReturnThemeRequest
+  property_count: 6
+  slug: parcellab-patched-return-theme-request
+- name: PatchedTranslationStringsUpdateRequest
+  property_count: 1
+  slug: parcellab-patched-translation-strings-update-request
+- name: PlaceInfoLookupRequest
+  property_count: 6
+  slug: parcellab-place-info-lookup-request-request
+- name: PlaceInfoLookupResponseItem
+  property_count: 19
+  slug: parcellab-place-info-lookup-response-item
+- name: PlaceInfo
+  property_count: 19
+  slug: parcellab-place-info
+- name: PredictionResponse
+  property_count: 4
+  slug: parcellab-prediction-response
 - name: parcelLab Promise Prediction
   property_count: 3
   slug: parcellab-promise-prediction
-- name: parcelLab Return Registration
-  property_count: 22
+- name: PublicAgentExecuteRequest
+  property_count: 3
+  slug: parcellab-public-agent-execute-request
+- name: PublicAgentThreadResponse
+  property_count: 3
+  slug: parcellab-public-agent-thread-response
+- name: Place Info Insert
+  property_count: 14
+  slug: parcellab-public-place-info-insert-request-request
+- name: PublicSimpleAgentThreadDetail
+  property_count: 19
+  slug: parcellab-public-simple-agent-thread-detail
+- name: PublicSurvey
+  property_count: 9
+  slug: parcellab-public-survey
+- name: ReceiveStatus
+  property_count: 7
+  slug: parcellab-receive-status
+- name: ReturnConfiguration
+  property_count: 8
+  slug: parcellab-return-configuration
+- name: ReturnRegistrationRequest
+  property_count: 36
+  slug: parcellab-return-registration-request
+- name: ReturnRegistrationReturnability
+  property_count: 7
+  slug: parcellab-return-registration-returnability
+- name: ReturnRegistration
+  property_count: 49
   slug: parcellab-return-registration
+- name: ReturnStatusSummary
+  property_count: 6
+  slug: parcellab-return-status-summary
+- name: ReturnThemeRequest
+  property_count: 6
+  slug: parcellab-return-theme-request
+- name: ReturnTheme
+  property_count: 11
+  slug: parcellab-return-theme
+- name: ReturnThemeWriteResponse
+  property_count: 12
+  slug: parcellab-return-theme-write-response
+- name: ReturnTranslation
+  property_count: 6
+  slug: parcellab-return-translation
+- name: SizeRecommenderArticleSummaryList
+  property_count: 0
+  slug: parcellab-size-recommender-article-summary-list
+- name: SizeRecommenderRecommendation
+  property_count: 14
+  slug: parcellab-size-recommender-recommendation
+- name: SurveyResponseRequest
+  property_count: 4
+  slug: parcellab-survey-response-request
+- name: SurveyResponseResponse
+  property_count: 2
+  slug: parcellab-survey-response-response
+- name: SurveyThemeResponse
+  property_count: 1
+  slug: parcellab-survey-theme-response
+- name: ThemeAssetContent
+  property_count: 2
+  slug: parcellab-theme-asset-content
+- name: ThemeAssetListItem
+  property_count: 4
+  slug: parcellab-theme-asset-list-item
 - name: parcelLab Tracking
   property_count: 6
   slug: parcellab-tracking
+- name: TranslationStringsUpdate
+  property_count: 1
+  slug: parcellab-translation-strings-update
+- name: VoucherAvailability
+  property_count: 1
+  slug: parcellab-voucher-availability
+- name: parcelLab webhook JSON schema
+  property_count: 6
+  slug: parcellab-webhook-payload
 json_structures:
 - name: parcelLab Order Structure
   property_count: 10
@@ -909,9 +1123,9 @@ json_structures:
   property_count: 12
   slug: parcellab-return-registration-structure
 jsonld:
-- class_count: 25
+- class_count: 120
   name: Parcellab Context
-  property_count: 0
+  property_count: 379
   slug: parcellab-context
 layout: provider
 mcp_servers:
@@ -921,7 +1135,7 @@ mcp_servers:
 - description: Hosted account-configuration MCP server (OAuth)
   name: parcelLab MCP Server
   slug: https-agents-parcellab-com-admin-mcp
-modified: '2026-05-25'
+modified: '2026-12-24'
 name: parcelLab
 nav: Providers
 network: true
@@ -931,14 +1145,14 @@ overview: 'parcelLab publishes 2 API contracts, indexed on the [APIs.io](https:/
   The parcelLab catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  parcelLab''s developer surface includes changelog, authentication, documentation, getting-started guide, API reference, signup flow, developer console, and 73 more developer resources.'
+  parcelLab''s developer surface includes changelog, authentication, documentation, getting-started guide, API reference, signup flow, developer console, and 86 more developer resources.'
 plans:
 - name: parcelLab Plans Pricing
   plan_count: 4
   slug: parcellab-plans-pricing
 random_paper: 14
 rate_limits:
-- limit_count: 1
+- limit_count: 4
   name: parcelLab Rate Limits
   slug: parcellab-rate-limits
 rules:
@@ -953,28 +1167,33 @@ rules:
     info: 1
     warn: 4
   slug: parcellab-jsonschema-spectral-rules
-- authorship: unmarked
-  effective_rule_count: 48
+- authorship: generated
+  effective_rule_count: 100
   extends:
   - spectral:oas
   name: parcelLab API Rules
-  rule_count: 7
+  rule_count: 59
   severity_counts:
-    error: 2
+    error: 42
     hint: 0
-    info: 0
-    warn: 5
+    info: 6
+    warn: 11
   slug: parcellab-rules
+scopes:
+- name: parcelLab Scopes
+  scope_count: 16
+  slug: parcellab-scopes
+  summary_line: 16 scopes
 score:
   band: exemplar
-  composite: 69.7
+  composite: 79.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.53
+      contribution: 5.73
       facet: regulatory
       mean: 15.1
-      score: 32.0
+      score: 53.3
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -982,24 +1201,24 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 61.73
+    base: 67.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.67
+    uncapped: 78.99
   coverage:
-    artifact_dirs: 43
-    catalog_earned: 74.0
-    catalog_earned_first_party: 8.0
-    catalog_gap: 41.0
+    artifact_dirs: 47
+    catalog_earned: 77.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.3
+  delta: 9.3
   facets:
-    access_clarity: 34.0
-    contract_governance: 31.8
-    contract_quality: 70.3
-    developer_ergonomics: 79.5
+    access_clarity: 46.8
+    contract_governance: 35.6
+    contract_quality: 77.2
+    developer_ergonomics: 80.2
     discoverability: 86.7
-    operational_transparency: 69.0
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1008,26 +1227,30 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 67.4
+  previous_composite: 69.7
   provenance:
     agentic_access: derived
-    conformance: derived
+    conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 16
     mcp: first-party
-    skills: unknown
+    skills: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 53.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 61.1
@@ -1036,7 +1259,7 @@ security:
 - kind: authentication
   name: parcelLab Authentication
   slug: parcellab-authentication
-  summary_line: apiKey · 1 scheme
+  summary_line: apiKey/http/oauth2 · 3 schemes
 - kind: domain-security
   name: parcelLab Domain Security
   slug: parcellab-domain-security
@@ -1045,14 +1268,30 @@ security:
   name: parcelLab Vulnerability Disclosure
   slug: parcellab-vulnerability-disclosure
   summary_line: security.txt · contact published
-skill_count: 3
+- kind: trust-center
+  name: parcelLab Trust Center
+  slug: parcellab-trust-center
+  summary_line: SOC 2 Type II, HIPAA, ePrivacy Seal
+skill_count: 6
 skills:
 - name: parcellab-order-create-and-track
   slug: parcellab-order-create-and-track
+  url: https://artifacts.apis.io/parcellab/skills/parcellab-order-create-and-track.md
 - name: parcellab-return-registration-submit
   slug: parcellab-return-registration-submit
+  url: https://artifacts.apis.io/parcellab/skills/parcellab-return-registration-submit.md
 - name: parcellab-start-agent-execution
   slug: parcellab-start-agent-execution
+  url: https://artifacts.apis.io/parcellab/skills/parcellab-start-agent-execution.md
+- name: parcellab-v4-integration
+  slug: parcellab-v4-integration
+  url: https://artifacts.apis.io/parcellab/skills/parcellab-v4-integration.md
+- name: returns-theme-customization
+  slug: returns-theme-customization
+  url: https://artifacts.apis.io/parcellab/skills/returns-theme-customization.md
+- name: track-order-status-page-theme-customization
+  slug: track-order-status-page-theme-customization
+  url: https://artifacts.apis.io/parcellab/skills/track-order-status-page-theme-customization.md
 slug: parcellab
 solutions:
 - description: Pre-checkout delivery promise module.

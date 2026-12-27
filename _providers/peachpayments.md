@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -529,10 +531,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.73
+      contribution: 3.81
       facet: regulatory
       mean: 19.5
-      score: 44.4
+      score: 44.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -542,7 +544,7 @@ score:
       weight: 0.1
     base: 68.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.75
+    uncapped: 71.83
   coverage:
     artifact_dirs: 44
     catalog_earned: 79.8
@@ -579,9 +581,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 44.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 44.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -608,10 +610,13 @@ skill_count: 3
 skills:
 - name: authenticate-and-create-a-checkout
   slug: peachpayments-authenticate-and-checkout
+  url: https://artifacts.apis.io/peachpayments/skills/peachpayments-authenticate-and-checkout.md
 - name: verify-a-bank-account-and-pay-out
   slug: peachpayments-payout-with-verification
+  url: https://artifacts.apis.io/peachpayments/skills/peachpayments-payout-with-verification.md
 - name: take-a-server-to-server-payment-and-refund-it
   slug: peachpayments-server-to-server-payment
+  url: https://artifacts.apis.io/peachpayments/skills/peachpayments-server-to-server-payment.md
 slug: peachpayments
 tags:
 - Payments

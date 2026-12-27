@@ -46,16 +46,18 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: full
     pagination_ratio: false
+    per_operation_cost_declared: full
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.2
-  scored_at: '2026-12-20'
+  score: 56.8
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Hosted, remote, streamable-HTTP MCP server exposing seven Brandfetch tools — brand_search, get_brand, get_brand_context, enrich_transaction, build_logo_urls, get_asset_base64 and send_feedback — to an
@@ -482,7 +484,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 87.2
     contract_governance: 31.8
@@ -490,7 +492,7 @@ score:
     developer_ergonomics: 69.8
     discoverability: 75.0
     operational_transparency: 66.7
-  previous_composite: 68.9
+  previous_composite: 69.2
   provenance:
     conformance: first-party
     contracts:
@@ -506,8 +508,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 28.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -530,6 +532,7 @@ skill_count: 1
 skills:
 - name: Brandfetch
   slug: brand-api-brandfetch
+  url: https://artifacts.apis.io/brand-api/skills/brand-api-brandfetch.md
 slug: brand-api
 tags:
 - Brands

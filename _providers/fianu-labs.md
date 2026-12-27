@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -19,7 +19,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: bearer
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: true
@@ -27,7 +27,7 @@ agent_readiness:
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
@@ -38,16 +38,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 26.7
-  scored_at: '2026-12-20'
+  score: 30.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 208
   human_in_the_loop: 20
@@ -417,22 +419,64 @@ apis:
   description: The wif-providers API from Fianu Labs, for wif-providers.
   name: Fianu Labs Wif Providers API
   slug: fianu-labs-wif-providers-api
-artifact_total: 81
+artifact_total: 199
 common:
+- group: agent
+  href: https://artifacts.apis.io/fianu-labs/llms/fianu-labs-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/fianu-labs-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/fianu-labs/well-known/fianu-labs-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/fianu-labs-well-known.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.fianu.io/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.fianu.io/terms-of-service
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.fianu.io/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.fianu.io/security/vulnerability-management
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.fianu.io/security/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.fianu.io/pricing
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.fianu.io/blog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.fianu.io/asset_inventory/properties/quick_start
 - group: other
   href: https://artifacts.apis.io/fianu-labs/capabilities/fianu-labs-capability-edges.yml
   title: Fianu Labs Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/fianu-labs-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/fianu-labs/hosts/fianu-labs-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/fianu-labs-hosts.yml
 - group: other
   href: https://artifacts.apis.io/fianu-labs/vendors/fianu-labs-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/fianu-labs-vendors.yml
 - group: agent
   href: https://artifacts.apis.io/fianu-labs/agentic-access/fianu-labs-agentic-access.yml
@@ -477,7 +521,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.nasdaqprivatemarket.com/
+  url: https://fianu.io
 - group: auth
   href: https://artifacts.apis.io/fianu-labs/security/fianu-labs-domain-security.yml
   title: ''
@@ -488,8 +532,388 @@ common:
   title: ''
   type: Authentication
   url: authentication/fianu-labs-authentication.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.fianu.io
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.fianu.io/api
 created: '2026-12-01'
 description: Fianu Labs is a technology company focused on providing innovative solutions in the financial services sector. It offers a suite of APIs that enable developers to integrate advanced data analytics, risk assessment, and transaction processing capabilities into their applications. The platform emphasizes security, scalability, and ease of integration, targeting fintech startups, banks, and enterprise software providers seeking to enhance their product offerings with robust financial data services.
+image: https://www.fianu.io/images/og/fianu-share.jpg
+json_schemas:
+- name: abstractAssetPropertiesIn
+  property_count: 7
+  slug: fianu-labs-abstract-asset-properties-in
+- name: abstractAsset
+  property_count: 14
+  slug: fianu-labs-abstract-asset
+- name: abstractAssetsIn
+  property_count: 11
+  slug: fianu-labs-abstract-assets-in
+- name: abstractAssetsUp
+  property_count: 7
+  slug: fianu-labs-abstract-assets-up
+- name: AnalysisResult is the response body for ticket analysis.
+  property_count: 9
+  slug: fianu-labs-analysis-result
+- name: annotationV100
+  property_count: 7
+  slug: fianu-labs-annotation-v100
+- name: AppendixDownloadURL represents a pre-signed download URL for a note appendix file.
+  property_count: 6
+  slug: fianu-labs-appendix-download-url
+- name: AppendixVerificationResult represents the ledger verification result for an appendix file.
+  property_count: 2
+  slug: fianu-labs-appendix-verification-result
+- name: applicationView100
+  property_count: 17
+  slug: fianu-labs-application-view100
+- name: applicationWithAssetMetricsV200
+  property_count: 19
+  slug: fianu-labs-application-with-asset-metrics-v200
+- name: approvalRequestTicketV010
+  property_count: 0
+  slug: fianu-labs-approval-request-ticket-v010
+- name: AssetChangelogEntry represents a single changelog entry for an asset.
+  property_count: 9
+  slug: fianu-labs-asset-changelog-entry
+- name: assetEdge
+  property_count: 8
+  slug: fianu-labs-asset-edge
+- name: AssetSunburstMetric represents a single node in the asset sunburst metric.
+  property_count: 4
+  slug: fianu-labs-asset-sunburst-metric
+- name: assetV200
+  property_count: 23
+  slug: fianu-labs-asset-v200
+- name: assetsUnderDomain
+  property_count: 0
+  slug: fianu-labs-assets-under-domain
+- name: 'BatchPodItem is one pod write inside a batch request. The scope
+
+    (tenant/entity/asset) comes from the endpoint path; each item carries only
+
+    the pod_type, its key (defaults to "config" when omitted — the notification
+
+    convention), and the value to store.'
+  property_count: 4
+  slug: fianu-labs-batch-pod-item
+- name: batchPodResponse
+  property_count: 1
+  slug: fianu-labs-batch-pod-response
+- name: BatchSnapshotRequest is the POST body for batch asset snapshot.
+  property_count: 5
+  slug: fianu-labs-batch-snapshot-request
+- name: BlockDef describes an HTML block available in the V6 block registry.
+  property_count: 8
+  slug: fianu-labs-block-def
+- name: classV010
+  property_count: 17
+  slug: fianu-labs-class-v010
+- name: classesV010
+  property_count: 0
+  slug: fianu-labs-classes-v010
+- name: Collection is a StandardEntity wrapping CollectionDetail.
+  property_count: 15
+  slug: fianu-labs-collection-entity
+- name: ConfirmActionResponse is the response body for confirming a pending agent action.
+  property_count: 3
+  slug: fianu-labs-confirm-action-response
+- name: controlEntityRuleV100
+  property_count: 3
+  slug: fianu-labs-control-entity-rule-v100
+- name: controlEntity
+  property_count: 15
+  slug: fianu-labs-control-entity
+- name: ControlGroupAPIResponse
+  property_count: 4
+  slug: fianu-labs-control-group-apiresponse
+- name: ControlHeatBarMetric
+  property_count: 0
+  slug: fianu-labs-control-heat-bar-metric
+- name: ControlPolicyHistoryListResponse is the paginated response for control policy history.
+  property_count: 2
+  slug: fianu-labs-control-policy-history-list-response
+- name: controlsUnderPolicyGroupV001
+  property_count: 13
+  slug: fianu-labs-controls-under-policy-group-v001
+- name: createAnnotationV100
+  property_count: 4
+  slug: fianu-labs-create-annotation-v100
+- name: CreateControlGroupRequest
+  property_count: 0
+  slug: fianu-labs-create-control-group-request
+- name: createModuleV010
+  property_count: 2
+  slug: fianu-labs-create-module-v010
+- name: DeployEntityFileResponse
+  property_count: 5
+  slug: fianu-labs-deploy-entity-file-response
+- name: Response is the API response for a single deployment event.
+  property_count: 10
+  slug: fianu-labs-deployment-event-response
+- name: domainV010
+  property_count: 16
+  slug: fianu-labs-domain-v010
+- name: entityCatalogIOEntry
+  property_count: 12
+  slug: fianu-labs-entity-catalog-ioentry
+- name: EntityCompareResult is the response for the entity comparison endpoint.
+  property_count: 7
+  slug: fianu-labs-entity-compare-result
+- name: EntityPodItem extends PodItem with entity binding.
+  property_count: 28
+  slug: fianu-labs-entity-pod
+- name: environmentV300
+  property_count: 15
+  slug: fianu-labs-environment-v300
+- name: fianuEntityWorkflowV010
+  property_count: 5
+  slug: fianu-labs-fianu-entity-workflow-v010
+- name: FindingsResponse is the API response envelope.
+  property_count: 2
+  slug: fianu-labs-findings-response
+- name: formEntity
+  property_count: 15
+  slug: fianu-labs-form-entity
+- name: FunctionDef describes a template function available in V6 block templates.
+  property_count: 6
+  slug: fianu-labs-function-def
+- name: FunctionsCatalogResponse is the response for GET /reporting/catalog/v1/functions.
+  property_count: 2
+  slug: fianu-labs-functions-catalog-response
+- name: gateAttestationSummaryV001
+  property_count: 19
+  slug: fianu-labs-gate-attestation-summary-v001
+- name: gateAttestationV001
+  property_count: 19
+  slug: fianu-labs-gate-attestation-v001
+- name: gateCheckRecord
+  property_count: 4
+  slug: fianu-labs-gate-check-record
+- name: gateCheckRecords
+  property_count: 0
+  slug: fianu-labs-gate-check-records
+- name: gateControlsV100
+  property_count: 0
+  slug: fianu-labs-gate-controls-v100
+- name: groupV010
+  property_count: 19
+  slug: fianu-labs-group-v010
+- name: groupsV010
+  property_count: 0
+  slug: fianu-labs-groups-v010
+- name: ImportFrameworkRequest is the request body for framework import.
+  property_count: 4
+  slug: fianu-labs-import-framework-request
+- name: IndexMemberDetail is the API-facing DTO for an index_members row.
+  property_count: 10
+  slug: fianu-labs-index-member-detail
+- name: indexWithComputeState
+  property_count: 16
+  slug: fianu-labs-index-with-compute-state
+- name: instanceDomainsV100
+  property_count: 0
+  slug: fianu-labs-instance-domains-v100
+- name: instanceV100
+  property_count: 17
+  slug: fianu-labs-instance-v100
+- name: instanceWithPlatformAndDomains
+  property_count: 13
+  slug: fianu-labs-instance-with-platform-and-domains
+- name: instancesV100
+  property_count: 0
+  slug: fianu-labs-instances-v100
+- name: integrationInstanceCredentialIn
+  property_count: 6
+  slug: fianu-labs-integration-instance-credential-in
+- name: integrationInstanceCredential
+  property_count: 9
+  slug: fianu-labs-integration-instance-credential
+- name: IntegrationRequestLogsResponse is returned by /entities/:entity_key/requests/logs.
+  property_count: 5
+  slug: fianu-labs-integration-request-logs-response
+- name: labelIn
+  property_count: 5
+  slug: fianu-labs-label-in
+- name: label
+  property_count: 6
+  slug: fianu-labs-label
+- name: landscapeCapabilityRow
+  property_count: 2
+  slug: fianu-labs-landscape-capability-row
+- name: landscapePlatformCard
+  property_count: 4
+  slug: fianu-labs-landscape-platform-card
+- name: license
+  property_count: 8
+  slug: fianu-labs-license
+- name: listControlsUnderPolicyGroupV001
+  property_count: 0
+  slug: fianu-labs-list-controls-under-policy-group-v001
+- name: ListResponse is a list of deployment event responses.
+  property_count: 0
+  slug: fianu-labs-list-deployment-event-response
+- name: listPlatformWithInstance
+  property_count: 0
+  slug: fianu-labs-list-platform-with-instance
+- name: listReleaseFixedAssetJiraIssueView
+  property_count: 0
+  slug: fianu-labs-list-release-fixed-asset-jira-issue-view
+- name: listReportCollectionV010
+  property_count: 0
+  slug: fianu-labs-list-report-collection-v010
+- name: listReportEvidenceNoteSnapshotByAssetV001
+  property_count: 0
+  slug: fianu-labs-list-report-evidence-note-snapshot-by-asset-v001
+- name: logWrapper
+  property_count: 19
+  slug: fianu-labs-log-wrapper
+- name: MappingReport is the response body for framework import.
+  property_count: 4
+  slug: fianu-labs-mapping-report
+- name: MetaCatalogResponse is the response for GET /reporting/catalog/v1/meta.
+  property_count: 2
+  slug: fianu-labs-meta-catalog-response
+- name: monthlyAveragesResponse
+  property_count: 9
+  slug: fianu-labs-monthly-averages-response
+- name: noteV170
+  property_count: 8
+  slug: fianu-labs-note-v170
+- name: notificationCatalog
+  property_count: 7
+  slug: fianu-labs-notification-catalog
+- name: notificationChannelHealth
+  property_count: 6
+  slug: fianu-labs-notification-channel-health
+- name: 'EffectiveConfig is the merged config plus the ceiling the scope is allowed to
+
+    author within.'
+  property_count: 12
+  slug: fianu-labs-notification-effective-config
+- name: 'InboxListItemDTO is the bell API''s display representation of an inbox entry:'
+  property_count: 7
+  slug: fianu-labs-notification-inbox-item
+- name: notificationIntegration
+  property_count: 5
+  slug: fianu-labs-notification-integration
+- name: notificationMembershipNode
+  property_count: 8
+  slug: fianu-labs-notification-membership-node
+- name: platformTypesV100
+  property_count: 0
+  slug: fianu-labs-platform-types-v100
+- name: platformV100
+  property_count: 18
+  slug: fianu-labs-platform-v100
+- name: pluginWithStatusV100
+  property_count: 17
+  slug: fianu-labs-plugin-with-status-v100
+- name: pluginsV100
+  property_count: 0
+  slug: fianu-labs-plugins-v100
+- name: Pod is the primary DTO for insert and upsert operations on a tenant pod.
+  property_count: 21
+  slug: fianu-labs-pod
+- name: policyEntity
+  property_count: 23
+  slug: fianu-labs-policy-entity
+- name: policy
+  property_count: 11
+  slug: fianu-labs-policy
+- name: postLoginEventV100
+  property_count: 13
+  slug: fianu-labs-post-login-event-v100
+- name: previewRequest
+  property_count: 6
+  slug: fianu-labs-preview-request
+- name: 'PreviewResponse is the unified preview envelope: matched members for the
+
+    requested page, plus pagination metadata with the true total count of
+
+    matches (computed from the in-memory match set, no extra COUNT query).'
+  property_count: 2
+  slug: fianu-labs-preview-response
+- name: 'PreviewTemplateRequest renders a block-based template with sample data for live preview.
+
+    When sampleData is omitted the handler auto-generates it from the control''s
+
+    plugin relations via schema discovery.'
+  property_count: 4
+  slug: fianu-labs-preview-template-request
+- name: releaseDetails
+  property_count: 10
+  slug: fianu-labs-release-details
+- name: ReplayRequest
+  property_count: 5
+  slug: fianu-labs-replay-request
+- name: ReplayResponse
+  property_count: 7
+  slug: fianu-labs-replay-response
+- name: reportCollectionV010
+  property_count: 17
+  slug: fianu-labs-report-collection-v010
+- name: reportEvidenceNoteSnapshot
+  property_count: 10
+  slug: fianu-labs-report-evidence-note-snapshot
+- name: reportInvoiceRequest
+  property_count: 2
+  slug: fianu-labs-report-invoice-request
+- name: reportInvoiceResponse
+  property_count: 2
+  slug: fianu-labs-report-invoice-response
+- name: reportModuleV010
+  property_count: 4
+  slug: fianu-labs-report-module-v010
+- name: reportTargetEnvironmentV010
+  property_count: 16
+  slug: fianu-labs-report-target-environment-v010
+- name: runTransformInV010
+  property_count: 2
+  slug: fianu-labs-run-transform-in-v010
+- name: successResponseV010
+  property_count: 3
+  slug: fianu-labs-success-response-v010
+- name: SummaryResponse is the response body for evidence summarization endpoints.
+  property_count: 2
+  slug: fianu-labs-summary-response
+- name: TestEntityFileResponse
+  property_count: 5
+  slug: fianu-labs-test-entity-file-response
+- name: ToolLandscapeResponse
+  property_count: 0
+  slug: fianu-labs-tool-landscape-response
+- name: TopOrBottomPerformingAssetsForControlMetric
+  property_count: 2
+  slug: fianu-labs-top-or-bottom-performing-assets-for-control-metric
+- name: TopOrBottomPerformingAssetsMetric
+  property_count: 0
+  slug: fianu-labs-top-or-bottom-performing-assets-metric
+- name: UpcomingRelease is the API DTO for an upcoming release row.
+  property_count: 9
+  slug: fianu-labs-upcoming-release
+- name: UpdateControlGroupRequest
+  property_count: 0
+  slug: fianu-labs-update-control-group-request
+- name: updateModuleV010
+  property_count: 3
+  slug: fianu-labs-update-module-v010
+- name: usage
+  property_count: 23
+  slug: fianu-labs-usage
+- name: userV010
+  property_count: 10
+  slug: fianu-labs-user-v010
+- name: usersV010
+  property_count: 0
+  slug: fianu-labs-users-v010
+- name: ytdSummaryResponse
+  property_count: 6
+  slug: fianu-labs-ytd-summary-response
 jsonld:
 - class_count: 120
   name: Fianu Labs Context
@@ -500,37 +924,37 @@ modified: '2026-12-01'
 name: Fianu Labs
 nav: Providers
 network: true
-overview: 'Fianu Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 72 APIs, including Abstract Assets API, Access Tokens API, Accounts API, and 69 more. Tagged areas include Company.
+overview: 'Fianu Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 72 APIs, including Abstract Assets API, Access Tokens API, Accounts API, and 69 more. Tagged areas include Software Governance, Fintech, API Platform, Security, and Compliance.
 
 
   The Fianu Labs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Fianu Labs'' developer surface includes authentication and 13 more developer resources.'
+  Fianu Labs'' developer surface includes pricing, engineering blog, getting-started guide, authentication, documentation, API reference, and 20 more developer resources.'
 random_paper: 34
 rules:
 - authorship: generated
-  effective_rule_count: 107
+  effective_rule_count: 106
   extends:
   - spectral:oas
   name: Fianu Labs API Rules
-  rule_count: 66
+  rule_count: 65
   severity_counts:
-    error: 36
+    error: 40
     hint: 0
-    info: 6
-    warn: 24
+    info: 5
+    warn: 20
   slug: fianu-labs-rules
 score:
-  band: thin
-  composite: 28.0
+  band: developing
+  composite: 50.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.24
+      contribution: 2.24
       facet: regulatory
       mean: 15.1
-      score: 13.5
+      score: 30.0
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -538,33 +962,31 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 25.58
+    base: 45.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.96
+    uncapped: 50.67
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 41.8
+    artifact_dirs: 22
+    catalog_earned: 57.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.3
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 22.7
   facets:
-    access_clarity: 0.0
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 63.2
-    developer_ergonomics: 13.4
-    discoverability: 44.6
-    operational_transparency: 0.0
+    contract_quality: 69.9
+    developer_ergonomics: 43.6
+    discoverability: 75.0
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 27.5
+  previous_composite: 28.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -580,10 +1002,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 30.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 33.3
@@ -600,14 +1022,22 @@ skill_count: 4
 skills:
 - name: fianu-labs-billing-fetch-invoice
   slug: fianu-labs-billing-fetch-invoice
+  url: https://artifacts.apis.io/fianu-labs/skills/fianu-labs-billing-fetch-invoice.md
 - name: fianu-labs-entity-retrieval
   slug: fianu-labs-entity-retrieval
+  url: https://artifacts.apis.io/fianu-labs/skills/fianu-labs-entity-retrieval.md
 - name: fianu-labs-notification-read
   slug: fianu-labs-notification-read
+  url: https://artifacts.apis.io/fianu-labs/skills/fianu-labs-notification-read.md
 - name: fianu-labs-register-and-fetch-users
   slug: fianu-labs-register-and-fetch-users
+  url: https://artifacts.apis.io/fianu-labs/skills/fianu-labs-register-and-fetch-users.md
 slug: fianu-labs
 tags:
-- Company
-website: https://www.nasdaqprivatemarket.com/
+- Software Governance
+- Fintech
+- API Platform
+- Security
+- Compliance
+website: https://fianu.io
 ---

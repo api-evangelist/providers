@@ -11,25 +11,25 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    cli: quarter
+    auth_clarity: served
+    cli: false
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
-    idempotency: false
+    idempotency: verified
     markdown_negotiation: na
     mcp_registry_listing: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
@@ -38,21 +38,35 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    usage_api: na
-    well_known_catalog: false
+    usage_api: true
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-12-20'
-api_count: 2
+  score: 57.9
+  scored_at: '2026-12-26'
+agentic_access:
+- acting_count: 213
+  human_in_the_loop: 14
+  name: AutoGPT Agentic Access
+  operation_count: 440
+  slug: autogpt-agentic-access
+  summary_line: 440 operations · 213 acting · 14 human-in-the-loop
+api_count: 3
 apis:
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co/api/v2
   baseurl_source: declared
-  description: The analytics API from AutoGPT — 2 operation(s) for analytics.
+  description: The current public API of the AutoGPT Platform. Run agents from a library and read their outputs, create and version agent graphs, schedule runs, set webhook triggers, answer human-in-the-loop reviews
+  name: AutoGPT Platform API v2
+  slug: autogpt-platform-v2-api
+- baseURL: https://backend.agpt.co
+  baseurl_source: declared
+  description: Analytics operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Analytics API
   phrasing_intents:
   - id: postAnalyticsLogRawAnalytics
@@ -63,9 +77,9 @@ apis:
     question: How do I record a raw metric value with a name and a string?
   phrasing_ops: 2
   slug: autogpt-analytics-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The auth-email API from AutoGPT — 1 operation(s) for auth-email.
+  description: Auth Email operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Auth Email API
   phrasing_intents:
   - id: sendAuthTransactionalEmail
@@ -75,7 +89,7 @@ apis:
   slug: autogpt-auth-email-api
 - baseURL: https://backend.agpt.co/external-api
   baseurl_source: declared
-  description: The blocks API from AutoGPT — 2 operation(s) for blocks.
+  description: 'Blocks operations from two older AutoGPT contracts: the deprecated API v1, which stops working on 2027-02-01, and the backend that AutoGPT''s own web app calls. Integrations should use API v2.'
   name: AutoGPT Blocks API
   phrasing_intents:
   - id: getV1ListAvailableBlocks
@@ -92,9 +106,9 @@ apis:
     question: How do I execute a graph block using the v1 path?
   phrasing_ops: 4
   slug: autogpt-blocks-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The briefings API from AutoGPT — 1 operation(s) for briefings.
+  description: Briefings operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Briefings API
   phrasing_intents:
   - id: getBriefingsGetLatestBriefing
@@ -102,9 +116,9 @@ apis:
     question: What briefing is waiting for me right now?
   phrasing_ops: 1
   slug: autogpt-briefings-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The Copilot Webhooks API from AutoGPT — 6 operation(s) for copilot webhooks.
+  description: Copilot Webhooks operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Copilot Webhooks API
   phrasing_intents:
   - id: _handle_command_request
@@ -129,7 +143,7 @@ apis:
   slug: autogpt-copilot-webhooks-api
 - baseURL: https://backend.agpt.co/external-api
   baseurl_source: declared
-  description: The graphs API from AutoGPT — 3 operation(s) for graphs.
+  description: 'Graphs operations from two older AutoGPT contracts: the deprecated API v1, which stops working on 2027-02-01, and the backend that AutoGPT''s own web app calls. Integrations should use API v2.'
   name: AutoGPT Graphs API
   phrasing_intents:
   - id: deleteV1DisableExecutionSharing
@@ -158,9 +172,9 @@ apis:
     question: How do I permanently delete an agent graph?
   phrasing_ops: 22
   slug: autogpt-graphs-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The health API from AutoGPT — 1 operation(s) for health.
+  description: Health operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Health API
   phrasing_intents:
   - id: getHealthHealth
@@ -168,9 +182,9 @@ apis:
     question: Is the AutoGPT agent server up and responding?
   phrasing_ops: 1
   slug: autogpt-health-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The home API from AutoGPT — 1 operation(s) for home.
+  description: Home operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Home API
   phrasing_intents:
   - id: get_home_dashboard
@@ -180,7 +194,7 @@ apis:
   slug: autogpt-home-api
 - baseURL: https://backend.agpt.co/external-api
   baseurl_source: declared
-  description: The integrations API from AutoGPT — 6 operation(s) for integrations.
+  description: 'Integrations operations from two older AutoGPT contracts: the deprecated API v1, which stops working on 2027-02-01, and the backend that AutoGPT''s own web app calls. Integrations should use API v2.'
   name: AutoGPT Integrations API
   phrasing_intents:
   - id: getV1GetAyrshareSsoUrl
@@ -211,7 +225,7 @@ apis:
   slug: autogpt-integrations-api
 - baseURL: https://backend.agpt.co/external-api
   baseurl_source: declared
-  description: The meta API from AutoGPT — 1 operation(s) for meta.
+  description: Meta operations of the deprecated AutoGPT Platform API v1. v1 stops working on 2027-02-01; use API v2.
   name: AutoGPT Meta API
   phrasing_intents:
   - id: get_user_info_v1_me_get
@@ -221,7 +235,7 @@ apis:
   slug: autogpt-meta-api
 - baseURL: https://backend.agpt.co/external-api
   baseurl_source: declared
-  description: The monitoring API from AutoGPT — 1 operation(s) for monitoring.
+  description: Monitoring operations of the deprecated AutoGPT Platform API v1. v1 stops working on 2027-02-01; use API v2.
   name: AutoGPT Monitoring API
   phrasing_intents:
   - id: metrics_metrics_get
@@ -229,9 +243,9 @@ apis:
     question: How do I expose Prometheus metrics for my AutoGPT agent?
   phrasing_ops: 1
   slug: autogpt-monitoring-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The platform-linking API from AutoGPT — 8 operation(s) for platform-linking.
+  description: Platform Linking operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Platform Linking API
   phrasing_intents:
   - id: getPlatform-linkingListAllPlatformServersLinkedToTheAuthenticatedUser
@@ -260,9 +274,9 @@ apis:
     question: How can I confirm a user link token after receiving it?
   phrasing_ops: 8
   slug: autogpt-platform-linking-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The push API from AutoGPT — 3 operation(s) for push.
+  description: Push operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Push API
   phrasing_intents:
   - id: postPushRegisterAPushSubscriptionForTheCurrentUser
@@ -276,9 +290,9 @@ apis:
     question: Where do I get the VAPID public key for push subscriptions?
   phrasing_ops: 3
   slug: autogpt-push-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The search API from AutoGPT — 1 operation(s) for search.
+  description: Search operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Search API
   phrasing_intents:
   - id: getSearchGlobalSearch
@@ -288,7 +302,7 @@ apis:
   slug: autogpt-search-api
 - baseURL: https://backend.agpt.co/external-api
   baseurl_source: declared
-  description: The store API from AutoGPT — 4 operation(s) for store.
+  description: 'Store operations from two older AutoGPT contracts: the deprecated API v1, which stops working on 2027-02-01, and the backend that AutoGPT''s own web app calls. Integrations should use API v2.'
   name: AutoGPT Store API
   phrasing_intents:
   - id: getV2BuilderSearch
@@ -319,7 +333,7 @@ apis:
   slug: autogpt-store-api
 - baseURL: https://backend.agpt.co/external-api
   baseurl_source: declared
-  description: The tools API from AutoGPT — 2 operation(s) for tools.
+  description: Tools operations of the deprecated AutoGPT Platform API v1. v1 stops working on 2027-02-01; use API v2.
   name: AutoGPT Tools API
   phrasing_intents:
   - id: find_agent_v1_tools_find_agent_post
@@ -332,7 +346,7 @@ apis:
   slug: autogpt-tools-api
 - baseURL: https://backend.agpt.co/external-api
   baseurl_source: declared
-  description: The user API from AutoGPT — 1 operation(s) for user.
+  description: User operations of the deprecated AutoGPT Platform API v1. v1 stops working on 2027-02-01; use API v2.
   name: AutoGPT User API
   phrasing_intents:
   - id: get_user_info_v1_me_get
@@ -340,9 +354,9 @@ apis:
     question: What user info does the v1 me endpoint return?
   phrasing_ops: 1
   slug: autogpt-user-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The workspace API from AutoGPT — 9 operation(s) for workspace.
+  description: Workspace operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Workspace API
   phrasing_intents:
   - id: listWorkspaceFiles
@@ -371,9 +385,9 @@ apis:
     question: How do I move many files into one folder?
   phrasing_ops: 11
   slug: autogpt-workspace-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The oauth API from AutoGPT — 9 operation(s) for oauth.
+  description: OAUTH operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT OAUTH API
   phrasing_intents:
   - id: getOauthGetOauthAppInfo
@@ -402,9 +416,9 @@ apis:
     question: How do I invalidate an access token so it can't be used anymore?
   phrasing_ops: 9
   slug: autogpt-oauth-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The admin API from AutoGPT — 64 operation(s) for admin.
+  description: Admin operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Admin API
   phrasing_intents:
   - id: getV2ExportBlockCostEstimates
@@ -433,9 +447,9 @@ apis:
     question: Are any agents currently running or queued?
   phrasing_ops: 65
   slug: autogpt-admin-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The api-keys API from AutoGPT — 4 operation(s) for api-keys.
+  description: API Keys operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT API Keys API
   phrasing_intents:
   - id: getV1ListUserApiKeys
@@ -458,9 +472,9 @@ apis:
     question: Can I temporarily pause an API key without revoking it?
   phrasing_ops: 6
   slug: autogpt-api-keys-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The auth API from AutoGPT — 5 operation(s) for auth.
+  description: Auth operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Auth API
   phrasing_intents:
   - id: postV1GetOrCreateUser
@@ -486,9 +500,9 @@ apis:
     question: How do I change the timezone on my account?
   phrasing_ops: 7
   slug: autogpt-auth-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The Builder API from AutoGPT — 6 operation(s) for builder.
+  description: Builder operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Builder API
   phrasing_intents:
   - id: getV2GetBuilderBlocks
@@ -511,9 +525,9 @@ apis:
     question: What suggestions does the blocks menu show?
   phrasing_ops: 6
   slug: autogpt-builder-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The chat API from AutoGPT — 20 operation(s) for chat.
+  description: Chat operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Chat API
   phrasing_intents:
   - id: getV2GetTtlConfig
@@ -542,9 +556,9 @@ apis:
     question: How do I claim an anonymous session as my own?
   phrasing_ops: 26
   slug: autogpt-chat-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The credits API from AutoGPT — 9 operation(s) for credits.
+  description: Credits operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Credits API
   phrasing_intents:
   - id: getV1GetUserCredits
@@ -573,9 +587,9 @@ apis:
     question: Have I submitted any refund requests for my credit transactions?
   phrasing_ops: 13
   slug: autogpt-credits-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The email API from AutoGPT — 2 operation(s) for email.
+  description: Email operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Email API
   phrasing_intents:
   - id: postV1HandlePostmarkEmailWebhooks
@@ -586,9 +600,9 @@ apis:
     question: How do I unsubscribe from an email using the one-click token?
   phrasing_ops: 2
   slug: autogpt-email-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The executions API from AutoGPT — 3 operation(s) for executions.
+  description: Executions operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Executions API
   phrasing_intents:
   - id: postV2ProcessReviewAction
@@ -602,9 +616,9 @@ apis:
     question: What review decisions am I still waiting on?
   phrasing_ops: 3
   slug: autogpt-executions-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The experts API from AutoGPT — 12 operation(s) for experts.
+  description: Experts operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Experts API
   phrasing_intents:
   - id: list_experts
@@ -633,9 +647,9 @@ apis:
     question: How do I archive an expert?
   phrasing_ops: 15
   slug: autogpt-experts-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The files API from AutoGPT — 1 operation(s) for files.
+  description: Files operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Files API
   phrasing_intents:
   - id: postV1UploadFileToCloudStorage
@@ -643,9 +657,9 @@ apis:
     question: How do I upload a file so an agent can read it?
   phrasing_ops: 1
   slug: autogpt-files-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The invitations API from AutoGPT — 3 operation(s) for invitations.
+  description: Invitations operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Invitations API
   phrasing_intents:
   - id: getV2ListPendingInvitationsForCurrentUser
@@ -659,9 +673,9 @@ apis:
     question: Can I turn down an invitation without joining?
   phrasing_ops: 3
   slug: autogpt-invitations-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The library API from AutoGPT — 12 operation(s) for library.
+  description: Library operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Library API
   phrasing_intents:
   - id: getV2ListLibraryAgents
@@ -690,9 +704,9 @@ apis:
     question: How do I rename a library agent or change its settings?
   phrasing_ops: 18
   slug: autogpt-library-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The mcp API from AutoGPT — 4 operation(s) for mcp.
+  description: MCP operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT MCP API
   phrasing_intents:
   - id: postV2DiscoverAvailableToolsOnAnMcpServer
@@ -709,9 +723,9 @@ apis:
     question: How do I save an MCP API key manually?
   phrasing_ops: 4
   slug: autogpt-mcp-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The memory API from AutoGPT — 8 operation(s) for memory.
+  description: Memory operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Memory API
   phrasing_intents:
   - id: erase_my_memory
@@ -740,9 +754,9 @@ apis:
     question: How many facts does my account remember?
   phrasing_ops: 8
   slug: autogpt-memory-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The onboarding API from AutoGPT — 14 operation(s) for onboarding.
+  description: Onboarding operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Onboarding API
   phrasing_intents:
   - id: getV1OnboardingState
@@ -771,9 +785,9 @@ apis:
     question: How do I upload one part of a brain dump recording?
   phrasing_ops: 15
   slug: autogpt-onboarding-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The orgs API from AutoGPT — 15 operation(s) for orgs.
+  description: Orgs operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Orgs API
   phrasing_intents:
   - id: getV2ListUserOrganizations
@@ -802,9 +816,9 @@ apis:
     question: How do I turn my personal organization into a team organization?
   phrasing_ops: 27
   slug: autogpt-orgs-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The otto API from AutoGPT — 1 operation(s) for otto.
+  description: Otto operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Otto API
   phrasing_intents:
   - id: postV2ProxyOttoChatRequest
@@ -812,9 +826,9 @@ apis:
     question: How do I send a question to Otto and get a reply?
   phrasing_ops: 1
   slug: autogpt-otto-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The presets API from AutoGPT — 4 operation(s) for presets.
+  description: Presets operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Presets API
   phrasing_intents:
   - id: getV2ListPresets
@@ -840,9 +854,9 @@ apis:
     question: How do I execute a preset with my own inputs?
   phrasing_ops: 7
   slug: autogpt-presets-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The Public API from AutoGPT — 1 operation(s) for public.
+  description: Public operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Public API
   phrasing_intents:
   - id: getV1GetSharedExecution
@@ -850,9 +864,9 @@ apis:
     question: Can I fetch a shared graph execution by its share token?
   phrasing_ops: 1
   slug: autogpt-public-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The schedules API from AutoGPT — 4 operation(s) for schedules.
+  description: Schedules operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Schedules API
   phrasing_intents:
   - id: getV1ListExecutionSchedulesForAGraph
@@ -872,9 +886,9 @@ apis:
     question: How do I stop a cron schedule from running?
   phrasing_ops: 5
   slug: autogpt-schedules-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The skills API from AutoGPT — 2 operation(s) for skills.
+  description: Skills operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Skills API
   phrasing_intents:
   - id: listCopilotSkills
@@ -891,9 +905,9 @@ apis:
     question: What triggers and body does a saved copilot skill have?
   phrasing_ops: 4
   slug: autogpt-skills-api
-- baseURL: https://backend.agpt.co/external-api
+- baseURL: https://backend.agpt.co
   baseurl_source: declared
-  description: The transfers API from AutoGPT — 4 operation(s) for transfers.
+  description: Transfers operations of the backend that AutoGPT's own web app calls. AutoGPT serves this contract openly but does not document it for integrations; API v2 is the supported public API.
   name: AutoGPT Transfers API
   phrasing_intents:
   - id: getV2ListTransfersForActiveOrganization
@@ -913,16 +927,71 @@ apis:
     question: How do I decline a transfer request?
   phrasing_ops: 5
   slug: autogpt-transfers-api
-artifact_total: 54
+artifact_total: 197
 asyncapis:
 - description: ''
   name: Autogpt Webhooks
   slug: autogpt-webhooks
 common:
+- group: auth
+  href: https://artifacts.apis.io/autogpt/well-known/autogpt-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/autogpt-security.txt
+- group: agent
+  href: https://artifacts.apis.io/autogpt/well-known/autogpt-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/autogpt-well-known.yml
+- group: agent
+  href: https://artifacts.apis.io/autogpt/agentic-access/autogpt-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/autogpt-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/autogpt/rules/autogpt-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/autogpt-rules.yml
+- group: design
+  href: https://artifacts.apis.io/autogpt/json-ld/autogpt-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/autogpt-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/autogpt/vocabulary/autogpt-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/autogpt-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/autogpt/conventions/autogpt-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/autogpt-conventions.yml
+- group: other
+  href: https://artifacts.apis.io/autogpt/hosts/autogpt-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/autogpt-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/autogpt/integrations/autogpt-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/autogpt-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/autogpt/vendors/autogpt-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/autogpt-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/autogpt/packages/autogpt-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/autogpt-packages.yml
 - group: other
   href: https://artifacts.apis.io/autogpt/capabilities/autogpt-capability-edges.yml
   title: AutoGPT Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/autogpt-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/autogpt/overlays/autogpt-external-api-overlay.yaml
@@ -944,7 +1013,7 @@ common:
 - group: docs
   title: ''
   type: APIReference
-  url: https://backend.agpt.co/external-api/docs
+  url: https://agpt.co/docs/platform/api-and-integrations/api-reference
 - group: start
   title: ''
   type: GettingStarted
@@ -972,7 +1041,7 @@ common:
 - group: start
   title: ''
   type: SignUp
-  url: https://platform.agpt.co/login
+  url: https://platform.agpt.co/signup
 - group: commercial
   title: ''
   type: TermsOfService
@@ -1086,9 +1155,41 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/autogpt-eligibility.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://agpt.co/docs/platform/api-and-integrations/api-guide
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://agpt.co/docs/platform/changelog/changelog
+- group: other
+  title: ''
+  type: Subprocessors
+  url: https://agpt.co/legal/subprocessors/
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://agpt.co/legal/platform-privacy-policy/
+- group: start
+  title: ''
+  type: Login
+  url: https://platform.agpt.co/login
+- group: build
+  title: ''
+  type: Integrations
+  url: https://agpt.co/integrations/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://agpt.co/docs/platform/api-and-integrations/api-guide/migrate-from-v1
+- group: other
+  href: https://artifacts.apis.io/autogpt/overlays/autogpt-platform-v2-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/autogpt-platform-v2-overlay.yaml
 created: '2026-03-27'
-description: 'AutoGPT, from Significant Gravitas, is an open-source platform for building, deploying and running autonomous AI agents that automate digital work — research, outreach, content, support — without writing code. Agents are composed as graphs of reusable blocks in a visual builder, or described in plain language to AutoPilot, then run continuously on schedules and triggers across 45+ connected services. The platform is free to self-host from GitHub and also sold as a managed cloud at agpt.co, where work is metered in automation credits. Developers reach it through the AutoGPT External API at backend.agpt.co/external-api, a 20-operation REST surface authenticated with an X-API-Key header or an OAuth 2.0 token, which can find and run agents, execute individual blocks, create agent graphs, read execution results and manage the third-party credentials agents act on. AutoGPT is also a fluent MCP client: its MCP Tool block connects an agent to any Model Context Protocol server over
-  Streamable HTTP with OAuth and PKCE.'
+description: AutoGPT, from Significant Gravitas, is an open-source platform for building, deploying and running AI agents that automate digital work such as research, outreach, content and support, without writing code. Agents are graphs of reusable blocks, built in a visual editor or described in plain language, and they run on demand, on schedules or from webhooks. The platform is free to self-host from GitHub and sold as a managed cloud at agpt.co. Developers use AutoGPT Platform API v2 at backend.agpt.co/api/v2, with an API key or an OAuth 2.0 token, to run library agents, read results, build and version agent graphs, set schedules, answer human-in-the-loop reviews, and manage files and third-party credentials. API v1 is deprecated and stops working on 2027-02-01. AutoGPT also runs a hosted MCP server at mcp.agpt.co/mcp, so an AI assistant can find, build and run agents directly, and its MCP Tool block connects agents to other MCP servers.
 finops:
 - has_sources: true
   method: derived
@@ -1098,18 +1199,442 @@ finops:
   slug: autogpt-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/autogpt.png
+json_schemas:
+- name: AgentGraphRunDetails
+  property_count: 19
+  slug: autogpt-agent-graph-run-details
+- name: AgentGraphRun
+  property_count: 17
+  slug: autogpt-agent-graph-run
+- name: AgentOutputResponse
+  property_count: 10
+  slug: autogpt-agent-output-response
+- name: ApiResponse
+  property_count: 3
+  slug: autogpt-api-response
+- name: APIKeyInfo
+  property_count: 16
+  slug: autogpt-apikey-info
+- name: AuthEmailRequest
+  property_count: 3
+  slug: autogpt-auth-email-request
+- name: AuthorizeRequest
+  property_count: 7
+  slug: autogpt-authorize-request
+- name: AutoTopUpConfig
+  property_count: 2
+  slug: autogpt-auto-top-up-config
+- name: UploadFileResponse
+  property_count: 5
+  slug: autogpt-backend-api-features-workspace-routes-upload-file-response
+- name: UploadFileResponse
+  property_count: 5
+  slug: autogpt-backend-api-model-upload-file-response
+- name: BlockCategoryResponse
+  property_count: 3
+  slug: autogpt-block-category-response
+- name: BlockInfo
+  property_count: 10
+  slug: autogpt-block-info
+- name: BlockResponse
+  property_count: 2
+  slug: autogpt-block-response
+- name: Body_postAnalyticsLogRawAnalytics
+  property_count: 3
+  slug: autogpt-body-post-analytics-log-raw-analytics
+- name: Body_postOauthIntrospect
+  property_count: 4
+  slug: autogpt-body-post-oauth-introspect
+- name: Body_postV1Upload file to cloud storage
+  property_count: 1
+  slug: autogpt-body-post-v1-upload-file-to-cloud-storage
+- name: BotPlatformInfo
+  property_count: 8
+  slug: autogpt-bot-platform-info
+- name: BriefingResponse
+  property_count: 5
+  slug: autogpt-briefing-response
+- name: BulkMoveFilesRequest
+  property_count: 2
+  slug: autogpt-bulk-move-files-request
+- name: ChatRequest
+  property_count: 5
+  slug: autogpt-chat-request
+- name: ChatShareStateResponse
+  property_count: 6
+  slug: autogpt-chat-share-state-response
+- name: CodexRateLimitsSnapshot
+  property_count: 9
+  slug: autogpt-codex-rate-limits-snapshot
+- name: ConfirmLinkRequest
+  property_count: 1
+  slug: autogpt-confirm-link-request
+- name: ConfirmLinkResponse
+  property_count: 6
+  slug: autogpt-confirm-link-response
+- name: ConfirmUserLinkResponse
+  property_count: 5
+  slug: autogpt-confirm-user-link-response
+- name: CopilotSkillDetail
+  property_count: 7
+  slug: autogpt-copilot-skill-detail
+- name: CopilotSkillInfo
+  property_count: 3
+  slug: autogpt-copilot-skill-info
+- name: CopilotTurnJobInfo
+  property_count: 17
+  slug: autogpt-copilot-turn-job-info
+- name: CountResponse
+  property_count: 7
+  slug: autogpt-count-response
+- name: CreateAPIKeyRequest
+  property_count: 3
+  slug: autogpt-create-apikey-request
+- name: CreateRaisedExpertRequest
+  property_count: 8
+  slug: autogpt-create-raised-expert-request
+- name: CreateSessionRequest
+  property_count: 6
+  slug: autogpt-create-session-request
+- name: CreateTransferRequest
+  property_count: 4
+  slug: autogpt-create-transfer-request
+- name: CreatorDetails
+  property_count: 10
+  slug: autogpt-creator-details
+- name: CredentialsMetaResponse
+  property_count: 8
+  slug: autogpt-credentials-meta-response
+- name: DiscoverToolsRequest
+  property_count: 2
+  slug: autogpt-discover-tools-request
+- name: DiscoverToolsResponse
+  property_count: 3
+  slug: autogpt-discover-tools-response
+- name: EraseMemoryResponse
+  property_count: 3
+  slug: autogpt-erase-memory-response
+- name: ExecutionAnalyticsRequest
+  property_count: 9
+  slug: autogpt-execution-analytics-request
+- name: ExecutionDiagnosticsResponse
+  property_count: 20
+  slug: autogpt-execution-diagnostics-response
+- name: ExecutionStartedResponse
+  property_count: 10
+  slug: autogpt-execution-started-response
+- name: ExpertRun
+  property_count: 11
+  slug: autogpt-expert-run
+- name: Expert
+  property_count: 23
+  slug: autogpt-expert
+- name: ExpertSoulUpdate
+  property_count: 4
+  slug: autogpt-expert-soul-update
+- name: ExpertWorkflowRef
+  property_count: 8
+  slug: autogpt-expert-workflow-ref
+- name: FindAgentRequest
+  property_count: 1
+  slug: autogpt-find-agent-request
+- name: FolderCreateRequest
+  property_count: 4
+  slug: autogpt-folder-create-request
+- name: FolderUpdateRequest
+  property_count: 3
+  slug: autogpt-folder-update-request
+- name: ForgetFactResponse
+  property_count: 2
+  slug: autogpt-forget-fact-response
+- name: GlobalSearchResponse
+  property_count: 3
+  slug: autogpt-global-search-response
+- name: GraphExecutionJobInfo
+  property_count: 16
+  slug: autogpt-graph-execution-job-info
+- name: GraphExecutionMeta
+  property_count: 18
+  slug: autogpt-graph-execution-meta
+- name: GraphExecution
+  property_count: 19
+  slug: autogpt-graph-execution
+- name: GraphExecutionWithNodes
+  property_count: 20
+  slug: autogpt-graph-execution-with-nodes
+- name: GraphMeta
+  property_count: 13
+  slug: autogpt-graph-meta
+- name: GraphModel
+  property_count: 23
+  slug: autogpt-graph-model
+- name: GraphModelWithoutNodes
+  property_count: 20
+  slug: autogpt-graph-model-without-nodes
+- name: Graph
+  property_count: 17
+  slug: autogpt-graph
+- name: HomeDashboardResponse
+  property_count: 9
+  slug: autogpt-home-dashboard-response
+- name: HostScopedCredentials
+  property_count: 8
+  slug: autogpt-host-scoped-credentials
+- name: IntroCardResponse
+  property_count: 6
+  slug: autogpt-intro-card-response
+- name: InvitationCreateResponse
+  property_count: 8
+  slug: autogpt-invitation-create-response
+- name: InvitationResponse
+  property_count: 7
+  slug: autogpt-invitation-response
+- name: InvoiceListItem
+  property_count: 10
+  slug: autogpt-invoice-list-item
+- name: LibraryAgentPresetCreatableFromGraphExecution
+  property_count: 4
+  slug: autogpt-library-agent-preset-creatable-from-graph-execution
+- name: LibraryAgentPresetCreatable
+  property_count: 7
+  slug: autogpt-library-agent-preset-creatable
+- name: LibraryAgentPreset
+  property_count: 16
+  slug: autogpt-library-agent-preset
+- name: LibraryAgentPresetUpdatable
+  property_count: 5
+  slug: autogpt-library-agent-preset-updatable
+- name: LibraryAgentResponse
+  property_count: 2
+  slug: autogpt-library-agent-response
+- name: LibraryAgent
+  property_count: 20
+  slug: autogpt-library-agent
+- name: LibraryAgentUpdateRequest
+  property_count: 7
+  slug: autogpt-library-agent-update-request
+- name: LibraryFolder
+  property_count: 10
+  slug: autogpt-library-folder
+- name: ListFilesResponse
+  property_count: 3
+  slug: autogpt-list-files-response
+- name: LogRawMetricRequest
+  property_count: 3
+  slug: autogpt-log-raw-metric-request
+- name: MarketplaceAgentDetails
+  property_count: 20
+  slug: autogpt-marketplace-agent-details
+- name: MarketplaceAgentSubmission
+  property_count: 22
+  slug: autogpt-marketplace-agent-submission
+- name: MCPOAuthCallbackRequest
+  property_count: 2
+  slug: autogpt-mcpoauth-callback-request
+- name: MCPOAuthLoginResponse
+  property_count: 2
+  slug: autogpt-mcpoauth-login-response
+- name: MCPStoreTokenRequest
+  property_count: 2
+  slug: autogpt-mcpstore-token-request
+- name: MemoryFactListResponse
+  property_count: 2
+  slug: autogpt-memory-fact-list-response
+- name: MemoryScopeOverview
+  property_count: 4
+  slug: autogpt-memory-scope-overview
+- name: NotificationPreferenceDTO
+  property_count: 5
+  slug: autogpt-notification-preference-dto
+- name: NotificationPreference
+  property_count: 6
+  slug: autogpt-notification-preference
+- name: OAuthApplicationInfo
+  property_count: 12
+  slug: autogpt-oauth-application-info
+- name: OAuthCompleteResponse
+  property_count: 7
+  slug: autogpt-oauth-complete-response
+- name: OAuth2Credentials
+  property_count: 15
+  slug: autogpt-oauth2-credentials
+- name: OrgMemberResponse
+  property_count: 8
+  slug: autogpt-org-member-response
+- name: OrgResponse
+  property_count: 8
+  slug: autogpt-org-response
+- name: PendingHumanReviewModel
+  property_count: 22
+  slug: autogpt-pending-human-review-model
+- name: PlatformCostDashboard
+  property_count: 15
+  slug: autogpt-platform-cost-dashboard
+- name: PlatformLinkInfo
+  property_count: 6
+  slug: autogpt-platform-link-info
+- name: PlatformUserLinkInfo
+  property_count: 5
+  slug: autogpt-platform-user-link-info
+- name: PostmarkBounceWebhook
+  property_count: 20
+  slug: autogpt-postmark-bounce-webhook
+- name: PostmarkClickWebhook
+  property_count: 14
+  slug: autogpt-postmark-click-webhook
+- name: PostmarkDeliveryWebhook
+  property_count: 9
+  slug: autogpt-postmark-delivery-webhook
+- name: PostmarkOpenWebhook
+  property_count: 14
+  slug: autogpt-postmark-open-webhook
+- name: PostmarkSpamComplaintWebhook
+  property_count: 20
+  slug: autogpt-postmark-spam-complaint-webhook
+- name: PostmarkSubscriptionChangeWebhook
+  property_count: 11
+  slug: autogpt-postmark-subscription-change-webhook
+- name: ProviderMetadata
+  property_count: 3
+  slug: autogpt-provider-metadata
+- name: ProviderResponse
+  property_count: 2
+  slug: autogpt-provider-response
+- name: PushSubscribeRequest
+  property_count: 3
+  slug: autogpt-push-subscribe-request
+- name: PushUnsubscribeRequest
+  property_count: 1
+  slug: autogpt-push-unsubscribe-request
+- name: RaiseResult
+  property_count: 2
+  slug: autogpt-raise-result
+- name: RefundRequest
+  property_count: 9
+  slug: autogpt-refund-request
+- name: ReviewRequest
+  property_count: 1
+  slug: autogpt-review-request
+- name: ReviewResponse
+  property_count: 4
+  slug: autogpt-review-response
+- name: RunAgentRequest
+  property_count: 6
+  slug: autogpt-run-agent-request
+- name: ScheduleCreationRequest
+  property_count: 7
+  slug: autogpt-schedule-creation-request
+- name: SessionDetailResponse
+  property_count: 13
+  slug: autogpt-session-detail-response
+- name: SharedExecutionResponse
+  property_count: 6
+  slug: autogpt-shared-execution-response
+- name: StorageUsageResponse
+  property_count: 4
+  slug: autogpt-storage-usage-response
+- name: StoreAgentDetails
+  property_count: 23
+  slug: autogpt-store-agent-details
+- name: StoreSubmissionAdminView
+  property_count: 25
+  slug: autogpt-store-submission-admin-view
+- name: StoreSubmissionEditRequest
+  property_count: 10
+  slug: autogpt-store-submission-edit-request
+- name: StoreSubmissionRequest
+  property_count: 13
+  slug: autogpt-store-submission-request
+- name: StoreSubmission
+  property_count: 24
+  slug: autogpt-store-submission
+- name: StreamChatRequest
+  property_count: 8
+  slug: autogpt-stream-chat-request
+- name: SubscriptionStatusResponse
+  property_count: 13
+  slug: autogpt-subscription-status-response
+- name: SubscriptionTierRequest
+  property_count: 4
+  slug: autogpt-subscription-tier-request
+- name: SuggestionsResponse
+  property_count: 3
+  slug: autogpt-suggestions-response
+- name: TeamMemberResponse
+  property_count: 7
+  slug: autogpt-team-member-response
+- name: TeamResponse
+  property_count: 9
+  slug: autogpt-team-response
+- name: TimezoneResponse
+  property_count: 1
+  slug: autogpt-timezone-response
+- name: TokenIntrospectionResult
+  property_count: 6
+  slug: autogpt-token-introspection-result
+- name: TokenRequestByCode
+  property_count: 6
+  slug: autogpt-token-request-by-code
+- name: TokenResponse
+  property_count: 6
+  slug: autogpt-token-response
+- name: TransactionHistory
+  property_count: 2
+  slug: autogpt-transaction-history
+- name: TransferResponse
+  property_count: 12
+  slug: autogpt-transfer-response
+- name: TriggeredPresetSetupRequest
+  property_count: 6
+  slug: autogpt-triggered-preset-setup-request
+- name: UpdateTimezoneRequest
+  property_count: 1
+  slug: autogpt-update-timezone-request
+- name: UploadCopilotSkillRequest
+  property_count: 1
+  slug: autogpt-upload-copilot-skill-request
+- name: UserExecutionCostSummary
+  property_count: 13
+  slug: autogpt-user-execution-cost-summary
+- name: UserInfoResponse
+  property_count: 4
+  slug: autogpt-user-info-response
+- name: UserOnboarding
+  property_count: 14
+  slug: autogpt-user-onboarding
+- name: UserOnboardingUpdate
+  property_count: 8
+  slug: autogpt-user-onboarding-update
+- name: VapidPublicKeyResponse
+  property_count: 1
+  slug: autogpt-vapid-public-key-response
+- name: WorkspaceFile
+  property_count: 14
+  slug: autogpt-workspace-file
+- name: WorkspaceFolder
+  property_count: 7
+  slug: autogpt-workspace-folder
+jsonld:
+- class_count: 120
+  name: Autogpt Context
+  property_count: 412
+  slug: autogpt-context
 layout: provider
-modified: '2026-08-29'
+mcp_servers:
+- description: AutoGPT runs its own hosted MCP server at https://mcp.agpt.co/mcp. It lets an AI assistant search the marketplace and the caller's library, build and edit agents, run them, read their results and mana
+  name: AutoGPT MCP Server
+  slug: co-agpt-autogpt
+modified: '2026-12-25'
 name: AutoGPT
 nav: Providers
 network: true
-overview: 'AutoGPT publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Analytics API, Auth Email API, Blocks API, and 38 more. Tagged areas include AI Agents, AI Automation, Agent Platform, Workflow Automation, and MCP.
+overview: 'AutoGPT publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Platform API v2, Analytics API, Auth Email API, and 39 more. Tagged areas include AI Agents, AI Automation, Agent Platform, Workflow Automation, and MCP.
 
 
-  The AutoGPT catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The AutoGPT catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  AutoGPT''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 29 more developer resources.'
+  AutoGPT''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 48 more developer resources.'
 plans:
 - name: AutoGPT Plans Pricing
   plan_count: 4
@@ -1119,37 +1644,37 @@ plans:
   slug: autogpt-price-estimates
 random_paper: 12
 rate_limits:
-- limit_count: 0
+- limit_count: 11
   name: AutoGPT Rate Limits
   slug: autogpt-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 98
+  effective_rule_count: 100
   extends:
   - spectral:oas
   name: AutoGPT API Rules
-  rule_count: 57
+  rule_count: 59
   severity_counts:
-    error: 35
+    error: 33
     hint: 0
-    info: 5
-    warn: 17
+    info: 6
+    warn: 20
   slug: autogpt-rules
 scopes:
 - name: AutoGPT Scopes
-  scope_count: 10
+  scope_count: 26
   slug: autogpt-scopes
-  summary_line: 10 scopes · authorization_code
+  summary_line: 26 scopes · authorization_code
 score:
-  band: strong
-  composite: 61.8
+  band: exemplar
+  composite: 75.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 4.88
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 47.6
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1157,43 +1682,44 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 57.66
+    base: 70.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.83
+    uncapped: 75.41
   coverage:
-    artifact_dirs: 40
-    catalog_earned: 56.5
-    catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    artifact_dirs: 47
+    catalog_earned: 92.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 13.6
   facets:
     access_clarity: 78.7
-    contract_governance: 18.2
-    contract_quality: 55.1
-    developer_ergonomics: 66.9
-    discoverability: 73.2
-    operational_transparency: 40.5
+    contract_governance: 35.6
+    contract_quality: 69.0
+    developer_ergonomics: 69.8
+    discoverability: 90.0
+    operational_transparency: 76.2
   previous_composite: 61.8
   provenance:
-    conformance: derived
+    agentic_access: derived
+    conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 2.4
       derived: 0
-      marker_coverage: 9.8
-      total: 41
-    mcp: derived
-    skills: derived
+      marker_coverage: 11.9
+      total: 42
+    mcp: first-party
+    skills: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 47.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 11.1
@@ -1202,7 +1728,7 @@ security:
 - kind: authentication
   name: AutoGPT Authentication
   slug: autogpt-authentication
-  summary_line: apiKey/http/oauth2 · 4 schemes
+  summary_line: apiKey/http/oauth2 · 3 schemes
 - kind: domain-security
   name: AutoGPT Domain Security
   slug: autogpt-domain-security
@@ -1210,15 +1736,21 @@ security:
 - kind: vulnerability-disclosure
   name: AutoGPT Vulnerability Disclosure
   slug: autogpt-vulnerability-disclosure
-  summary_line: no policy recorded
-skill_count: 3
+  summary_line: contact published
+skill_count: 4
 skills:
+- name: autogpt-api
+  slug: autogpt-api
+  url: https://artifacts.apis.io/autogpt/skills/autogpt-api.md
 - name: autogpt-build-and-publish-an-agent
   slug: autogpt-build-and-publish-an-agent
+  url: https://artifacts.apis.io/autogpt/skills/autogpt-build-and-publish-an-agent.md
 - name: autogpt-manage-integration-credentials
   slug: autogpt-manage-integration-credentials
+  url: https://artifacts.apis.io/autogpt/skills/autogpt-manage-integration-credentials.md
 - name: autogpt-run-an-agent
   slug: autogpt-run-an-agent
+  url: https://artifacts.apis.io/autogpt/skills/autogpt-run-an-agent.md
 slug: autogpt
 tags:
 - AI Agents

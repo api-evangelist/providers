@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,48 +54,91 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.stdcmpt.com/v1
   baseurl_source: declared
   description: The Completions API from Standard Compute — 1 operation(s) for completions.
   name: Standard Compute Completions API
+  phrasing_intents:
+  - id: completions_v1_completions_post
+    intent: Send a legacy completions request
+    question: How do I send a text completion request through the older /v1/completions endpoint?
+  phrasing_ops: 1
   slug: standard-compute-completions-api
 - baseURL: https://api.stdcmpt.com/v1
   baseurl_source: declared
   description: The Healthz API from Standard Compute — 1 operation(s) for healthz.
   name: Standard Compute Healthz API
+  phrasing_intents:
+  - id: healthz_healthz_get
+    intent: Check the service health
+    question: Is the service up right now?
+  phrasing_ops: 1
   slug: standard-compute-healthz-api
 - baseURL: https://api.stdcmpt.com/v1
   baseurl_source: declared
   description: The Install.ps1 API from Standard Compute — 1 operation(s) for install.ps1.
   name: Standard Compute Install.ps1 API
+  phrasing_intents:
+  - id: install_ps1_install_ps1_get
+    intent: Download the install.ps1 script
+    question: Where do I download the install.ps1 script from?
+  phrasing_ops: 1
   slug: standard-compute-install-ps1-api
 - baseURL: https://api.stdcmpt.com/v1
   baseurl_source: declared
   description: The Install.sh API from Standard Compute — 1 operation(s) for install.sh.
   name: Standard Compute Install.sh API
+  phrasing_intents:
+  - id: install_sh_install_sh_get
+    intent: Download the install.sh script
+    question: Where do I download the install.sh script from?
+  phrasing_ops: 1
   slug: standard-compute-install-sh-api
 - baseURL: https://api.stdcmpt.com/v1
   baseurl_source: declared
   description: The Messages API from Standard Compute — 2 operation(s) for messages.
   name: Standard Compute Messages API
+  phrasing_intents:
+  - id: anthropic_messages_v1_messages_post
+    intent: Send a message to the model
+    question: How do I send a prompt to the model and get a reply?
+  - id: anthropic_count_tokens_v1_messages_count_tokens_post
+    intent: Count tokens in a message
+    question: How many tokens does a prompt contain?
+  phrasing_ops: 2
   slug: standard-compute-messages-api
 - baseURL: https://api.stdcmpt.com/v1
   baseurl_source: declared
   description: The Models API from Standard Compute — 1 operation(s) for models.
   name: Standard Compute Models API
+  phrasing_intents:
+  - id: list_models_v1_models_get
+    intent: List available models
+    question: Which models are available for inference?
+  phrasing_ops: 1
   slug: standard-compute-models-api
 - baseURL: https://api.stdcmpt.com/v1
   baseurl_source: declared
   description: The Responses API from Standard Compute — 1 operation(s) for responses.
   name: Standard Compute Responses API
+  phrasing_intents:
+  - id: responses_v1_responses_post
+    intent: Send a chat completion request
+    question: How do I send a prompt to the OpenAI-compatible responses endpoint?
+  phrasing_ops: 1
   slug: standard-compute-responses-api
 - baseURL: https://api.stdcmpt.com/v1
   baseurl_source: declared
   description: The Chat Completions API from Standard Compute — 1 operation(s) for chat completions.
   name: Standard Compute Chat Completions API
+  phrasing_intents:
+  - id: chat_completions_v1_chat_completions_post
+    intent: Send a chat completion request
+    question: How do I send a chat message and get a model reply?
+  phrasing_ops: 1
   slug: standard-compute-chat-completions-api
 artifact_total: 18
 common:
@@ -315,7 +360,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
@@ -323,7 +368,7 @@ score:
     developer_ergonomics: 41.3
     discoverability: 73.2
     operational_transparency: 42.9
-  previous_composite: 51.8
+  previous_composite: 51.7
   provenance:
     conformance: derived
     contracts:
@@ -339,8 +384,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -363,8 +408,10 @@ skill_count: 2
 skills:
 - name: standard-compute-estimate-before-spending
   slug: standard-compute-estimate-before-spending
+  url: https://artifacts.apis.io/standard-compute/skills/standard-compute-estimate-before-spending.md
 - name: standard-compute-switch-agent-provider
   slug: standard-compute-switch-agent-provider
+  url: https://artifacts.apis.io/standard-compute/skills/standard-compute-switch-agent-provider.md
 slug: standard-compute
 tags:
 - LLM API

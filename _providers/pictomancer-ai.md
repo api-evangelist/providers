@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Official hosted Model Context Protocol server at https://api.pictomancer.ai/mcp (Streamable HTTP, protocol revision 2025-06-18, no authentication required, 120 requests/minute). Anonymous tools/list r
@@ -421,8 +423,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -441,10 +443,13 @@ skill_count: 3
 skills:
 - name: Ship an AI-generated image web-ready
   slug: pictomancer-ai-optimize-generated-image
+  url: https://artifacts.apis.io/pictomancer-ai/skills/pictomancer-ai-optimize-generated-image.md
 - name: Run a multi-step pipeline under a cost cap
   slug: pictomancer-ai-pipeline-with-cost-cap
+  url: https://artifacts.apis.io/pictomancer-ai/skills/pictomancer-ai-pipeline-with-cost-cap.md
 - name: Resize and deliver straight to your bucket
   slug: pictomancer-ai-resize-and-deliver-to-bucket
+  url: https://artifacts.apis.io/pictomancer-ai/skills/pictomancer-ai-resize-and-deliver-to-bucket.md
 slug: pictomancer-ai
 tags:
 - Company

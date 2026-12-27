@@ -215,6 +215,7 @@ skill_count: 1
 skills:
 - name: dataset-columns
   slug: consentvia-com-dataset-columns
+  url: https://artifacts.apis.io/consentvia-com/skills/consentvia-com-dataset-columns.md
 slug: consentvia-com
 tags:
 - Company

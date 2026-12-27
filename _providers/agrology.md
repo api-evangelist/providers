@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.agrology.ag/v2
@@ -302,8 +304,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -322,12 +324,16 @@ skill_count: 4
 skills:
 - name: agrology-frost-and-heat-watch
   slug: agrology-frost-and-heat-watch
+  url: https://artifacts.apis.io/agrology/skills/agrology-frost-and-heat-watch.md
 - name: agrology-manage-experiments
   slug: agrology-manage-experiments
+  url: https://artifacts.apis.io/agrology/skills/agrology-manage-experiments.md
 - name: agrology-map-fields-geojson
   slug: agrology-map-fields-geojson
+  url: https://artifacts.apis.io/agrology/skills/agrology-map-fields-geojson.md
 - name: agrology-pull-field-telemetry
   slug: agrology-pull-field-telemetry
+  url: https://artifacts.apis.io/agrology/skills/agrology-pull-field-telemetry.md
 slug: agrology
 tags:
 - Company

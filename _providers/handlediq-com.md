@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 48.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -320,7 +322,7 @@ score:
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
@@ -334,7 +336,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 39.2
+  previous_composite: 39.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -351,8 +353,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 23.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -367,20 +369,28 @@ skill_count: 8
 skills:
 - name: booking-status
   slug: handlediq-com-booking_status
+  url: https://artifacts.apis.io/handlediq-com/skills/handlediq-com-booking_status.md
 - name: cancel-booking
   slug: handlediq-com-cancel_booking
+  url: https://artifacts.apis.io/handlediq-com/skills/handlediq-com-cancel_booking.md
 - name: find-help
   slug: handlediq-com-find_help
+  url: https://artifacts.apis.io/handlediq-com/skills/handlediq-com-find_help.md
 - name: get-quote
   slug: handlediq-com-get_quote
+  url: https://artifacts.apis.io/handlediq-com/skills/handlediq-com-get_quote.md
 - name: hold-time
   slug: handlediq-com-hold_time
+  url: https://artifacts.apis.io/handlediq-com/skills/handlediq-com-hold_time.md
 - name: move-booking
   slug: handlediq-com-move_booking
+  url: https://artifacts.apis.io/handlediq-com/skills/handlediq-com-move_booking.md
 - name: request-service
   slug: handlediq-com-request_service
+  url: https://artifacts.apis.io/handlediq-com/skills/handlediq-com-request_service.md
 - name: verify-record
   slug: handlediq-com-verify_record
+  url: https://artifacts.apis.io/handlediq-com/skills/handlediq-com-verify_record.md
 slug: handlediq-com
 tags:
 - Field Service Management

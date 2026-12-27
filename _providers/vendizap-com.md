@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -335,8 +337,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -354,14 +356,19 @@ skill_count: 5
 skills:
 - name: vendizap-com-create-and-get-variation
   slug: vendizap-com-create-and-get-variation
+  url: https://artifacts.apis.io/vendizap-com/skills/vendizap-com-create-and-get-variation.md
 - name: vendizap-com-create-and-retrieve-product
   slug: vendizap-com-create-and-retrieve-product
+  url: https://artifacts.apis.io/vendizap-com/skills/vendizap-com-create-and-retrieve-product.md
 - name: vendizap-com-manage-categories
   slug: vendizap-com-manage-categories
+  url: https://artifacts.apis.io/vendizap-com/skills/vendizap-com-manage-categories.md
 - name: vendizap-com-manage-product-combinations
   slug: vendizap-com-manage-product-combinations
+  url: https://artifacts.apis.io/vendizap-com/skills/vendizap-com-manage-product-combinations.md
 - name: vendizap-com-product-variation-crud
   slug: vendizap-com-product-variation-crud
+  url: https://artifacts.apis.io/vendizap-com/skills/vendizap-com-product-variation-crud.md
 slug: vendizap-com
 tags:
 - E-Commerce

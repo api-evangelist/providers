@@ -39,16 +39,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 48.8
-  scored_at: '2026-12-20'
+  score: 49.4
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -474,7 +476,7 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 57.4
     contract_governance: 22.0
@@ -482,7 +484,7 @@ score:
     developer_ergonomics: 66.9
     discoverability: 83.9
     operational_transparency: 57.1
-  previous_composite: 63.3
+  previous_composite: 63.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -499,8 +501,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 31.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -523,8 +525,10 @@ skill_count: 2
 skills:
 - name: mobilevalidate-com-bulk-job-workflow
   slug: mobilevalidate-com-bulk-job-workflow
+  url: https://artifacts.apis.io/mobilevalidate-com/skills/mobilevalidate-com-bulk-job-workflow.md
 - name: mobilevalidate-com-manage-webhook-endpoints
   slug: mobilevalidate-com-manage-webhook-endpoints
+  url: https://artifacts.apis.io/mobilevalidate-com/skills/mobilevalidate-com-manage-webhook-endpoints.md
 slug: mobilevalidate-com
 tags:
 - Fraud Prevention

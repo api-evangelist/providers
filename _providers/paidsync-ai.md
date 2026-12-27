@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 54.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -66,26 +68,51 @@ apis:
   baseurl_source: declared
   description: The Billing API from paidsync-ai — 1 operation(s) for billing.
   name: paidsync-ai Billing API
+  phrasing_intents:
+  - id: getBilling
+    intent: Open the billing portal
+    question: Where do I manage my PaidSync billing?
+  phrasing_ops: 1
   slug: paidsync-ai-billing-api
 - baseURL: https://paidsync.ai
   baseurl_source: declared
   description: The Mcp API from paidsync-ai — 1 operation(s) for mcp.
   name: paidsync-ai MCP API
+  phrasing_intents:
+  - id: getMcp
+    intent: Connect to the PaidSync MCP endpoint
+    question: How do I connect my agent to PaidSync with the Model Context Protocol?
+  phrasing_ops: 1
   slug: paidsync-ai-mcp-api
 - baseURL: https://paidsync.ai
   baseurl_source: declared
   description: The PaidSync API API from paidsync-ai — 1 operation(s) for paidsync api.
   name: paidsync-ai PaidSync API
+  phrasing_intents:
+  - id: getApiV1
+    intent: Check payment requirements for an agent
+    question: How does an agent discover the payment requirements before sending requests?
+  phrasing_ops: 1
   slug: paidsync-ai-paidsync-api-api
 - baseURL: https://paidsync.ai
   baseurl_source: declared
   description: The Payment API from paidsync-ai — 1 operation(s) for payment.
   name: paidsync-ai Payment API
+  phrasing_intents:
+  - id: getPayment
+    intent: Discover pricing and checkout for PaidSync
+    question: What is the pricing model for PaidSync?
+  phrasing_ops: 1
   slug: paidsync-ai-payment-api
 - baseURL: https://paidsync.ai
   baseurl_source: declared
   description: The Subscribe API from paidsync-ai — 1 operation(s) for subscribe.
   name: paidsync-ai Subscribe API
+  phrasing_intents:
+  - id: postApiSubscribe
+    intent: Subscribe to a PaidSync plan
+    question: How do I sign up for a PaidSync plan?
+  phrasing_ops: 1
   slug: paidsync-ai-subscribe-api
 artifact_total: 13
 common:
@@ -342,13 +369,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 57.1
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 91.5
     contract_governance: 18.2
@@ -362,7 +389,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.9
+  previous_composite: 57.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -378,8 +405,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 42.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

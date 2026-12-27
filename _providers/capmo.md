@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 52
   human_in_the_loop: 2
@@ -62,116 +64,429 @@ apis:
   baseurl_source: declared
   description: The Organisation Companies API from Capmo — 2 operation(s) for organisation companies.
   name: Capmo Organisation Companies API
+  phrasing_intents:
+  - id: getOrganisationCompanies
+    intent: List companies in the organisation contact book
+    question: Which companies are in our organisation contact book?
+  - id: createOrganisationCompany
+    intent: Add a company to the organisation contact book
+    question: How do I add a new company to our organisation contact book?
+  - id: getOrganisationCompany
+    intent: Get one organisation company
+    question: What address and phone number does a specific organisation company have?
+  - id: updateOrganisationCompany
+    intent: Update an organisation company
+    question: Can I change the phone number of an existing organisation company?
+  - id: deleteOrganisationCompany
+    intent: Delete an organisation company
+    question: How do I remove a company from our organisation contact book?
+  phrasing_ops: 5
   slug: capmo-organisation-companies-api
 - baseURL: https://api.capmo.de/api/v1
   baseurl_source: declared
   description: The Organisation Memberships API from Capmo — 2 operation(s) for organisation memberships.
   name: Capmo Organisation Memberships API
+  phrasing_intents:
+  - id: getOrganisationMemberships
+    intent: List organisation memberships
+    question: Who are the members of my organisation?
+  - id: inviteOrganisationPerson
+    intent: Invite a person to the organisation
+    question: How do I add a contact book person to my organisation?
+  - id: getOrganisationMembership
+    intent: Get an organisation membership
+    question: What role does a specific member have in the organisation?
+  - id: updateOrganisationMembership
+    intent: Change a member's role in the organisation
+    question: Can I change a member's role after they join?
+  - id: revokeOrganisationMembership
+    intent: Revoke an organisation membership
+    question: How do I remove someone from the organisation?
+  phrasing_ops: 5
   slug: capmo-organisation-memberships-api
 - baseURL: https://api.capmo.de/api/v1
   baseurl_source: declared
   description: The Organisation People API from Capmo — 2 operation(s) for organisation people.
   name: Capmo Organisation People API
+  phrasing_intents:
+  - id: getOrganisationPeople
+    intent: List organisation contact book people
+    question: Who are the people in our organisation's contact book?
+  - id: createOrganisationPerson
+    intent: Add a person to the organisation contact book
+    question: How do I add a new person to our organisation contact book?
+  - id: getOrganisationPerson
+    intent: Get one organisation contact book person
+    question: What details are stored for a specific contact book person?
+  - id: updateOrganisationPerson
+    intent: Update an organisation contact book person
+    question: Can I change a contact book person's phone number or position?
+  - id: deleteOrganisationPerson
+    intent: Delete an organisation contact book person
+    question: How do I remove someone from our organisation contact book?
+  phrasing_ops: 5
   slug: capmo-organisation-people-api
 - baseURL: https://api.capmo.de/api/v1
   baseurl_source: declared
   description: The Organisation Projects API from Capmo — 2 operation(s) for organisation projects.
   name: Capmo Organisation Projects API
+  phrasing_intents:
+  - id: getOrganisationProjects
+    intent: List projects owned by my organisation
+    question: Which projects does my organisation own?
+  - id: joinOwnOrganisationProject
+    intent: Join a project I own
+    question: How do I join a project my organisation owns?
+  - id: leaveOwnOrganisationProject
+    intent: Leave a project I own
+    question: How do I leave a project my organisation owns?
+  phrasing_ops: 3
   slug: capmo-organisation-projects-api
 - baseURL: https://api.capmo.de/api/v1
   baseurl_source: declared
   description: The Other API from Capmo — 1 operation(s) for other.
   name: Capmo Other API
+  phrasing_intents:
+  - id: validate
+    intent: Check that an API key is valid
+    question: How do I test that my API key actually works?
+  phrasing_ops: 1
   slug: capmo-other-api
 - baseURL: https://api.capmo.de/api/v1
   baseurl_source: declared
   description: The Project Change Orders API from Capmo — 3 operation(s) for project change orders.
   name: Capmo Project Change Orders API
+  phrasing_intents:
+  - id: getChangeOrdersPaginated
+    intent: List a project's change orders
+    question: Which change orders have been raised on a construction project?
+  - id: createChangeOrder
+    intent: Create a change order
+    question: How do I raise a change order on a project?
+  - id: getChangeOrderSteps
+    intent: List change order workflow steps
+    question: What workflow steps exist for change orders on a project?
+  - id: getChangeOrder
+    intent: Get a change order
+    question: What cost, assignee and probability does a specific change order have?
+  - id: updateChangeOrder
+    intent: Update a change order
+    question: Can I change the cost or assignee on an existing change order?
+  - id: deleteChangeOrder
+    intent: Delete a change order
+    question: How do I remove a change order from a project?
+  phrasing_ops: 6
   slug: capmo-project-change-orders-api
 - baseURL: https://api.capmo.de/api/v1
   baseurl_source: declared
   description: The Project Companies API from Capmo — 3 operation(s) for project companies.
   name: Capmo Project Companies API
+  phrasing_intents:
+  - id: getProjectCompanies
+    intent: List a project's contact book companies
+    question: Which companies are in my project's contact book?
+  - id: createProjectCompany
+    intent: Add a company to a project
+    question: How do I add a new company to a project?
+  - id: getProjectCompany
+    intent: Get a project company
+    question: What address and phone number does a project company have?
+  - id: updateProjectCompany
+    intent: Update a project company
+    question: Can I change a company's phone number in a project?
+  - id: deleteCompany
+    intent: Remove a company from a project
+    question: How do I remove a company from a project?
+  - id: createProjectCompanyFromOrganisation
+    intent: Add an organisation company to a project
+    question: How do I add an organisation's contact book company to a project?
+  phrasing_ops: 6
   slug: capmo-project-companies-api
 - baseURL: https://api.capmo.de/api/v1
   baseurl_source: declared
   description: The Project Documents API from Capmo — 4 operation(s) for project documents.
   name: Capmo Project Documents API
+  phrasing_intents:
+  - id: createProjectDocument
+    intent: Upload a file to a project
+    question: How do I upload a file to a project?
+  - id: getProjectDocumentsPaginated
+    intent: List a project's document files
+    question: How do I list all the files in a project?
+  - id: getProjectDocument
+    intent: Get a project document file
+    question: How do I fetch one file from a project?
+  - id: renameDocument
+    intent: Rename a project document file
+    question: How do I rename a file in a project?
+  - id: deleteProjectDocument
+    intent: Delete a project document file
+    question: How do I delete a file from a project?
+  - id: getProjectDocumentFolders
+    intent: List a project's document folders
+    question: How do I list the folders in a project?
+  - id: createProjectDocumentFolder
+    intent: Create a folder in a project
+    question: How do I create a folder inside a project?
+  - id: getProjectDocumentFolder
+    intent: Get a project document folder
+    question: How do I fetch one folder from a project?
+  phrasing_ops: 10
   slug: capmo-project-documents-api
 - baseURL: https://api.capmo.de/api/v1
   baseurl_source: declared
   description: The Project Memberships API from Capmo — 2 operation(s) for project memberships.
   name: Capmo Project Memberships API
+  phrasing_intents:
+  - id: getProjectMemberships
+    intent: List members of a project
+    question: Who are the members of a project?
+  - id: inviteProjectPerson
+    intent: Invite a person to a project
+    question: How do I add a contact book person to a project?
+  - id: getProjectMembership
+    intent: Get one project membership
+    question: What role and permission set does a specific project member have?
+  - id: revokeProjectMembership
+    intent: Revoke a project membership
+    question: How do I remove someone from a project?
+  phrasing_ops: 4
   slug: capmo-project-memberships-api
 - baseURL: https://api.capmo.de/api/v1
   baseurl_source: declared
   description: The Project People API from Capmo — 3 operation(s) for project people.
   name: Capmo Project People API
+  phrasing_intents:
+  - id: getProjectPeople
+    intent: List people in a project contact book
+    question: Who are the people listed in my project contact book?
+  - id: createProjectPerson
+    intent: Add a person to a project contact book
+    question: How do I add a new contact to my project's contact book?
+  - id: getProjectPerson
+    intent: Get one project contact book person
+    question: What position and phone number does a specific project contact have?
+  - id: updateProjectPerson
+    intent: Update a project contact book person
+    question: Can I change the phone number of a person already in my project contact book?
+  - id: deleteProjectPerson
+    intent: Delete a project contact book person
+    question: How do I remove someone from my project contact book?
+  - id: createProjectPersonFromOrganisation
+    intent: Add an organisation contact to a project
+    question: How do I add a person from my organisation contact book to a project?
+  phrasing_ops: 6
   slug: capmo-project-people-api
 - baseURL: https://api.capmo.de/api/v1
   baseurl_source: declared
   description: The Project Permission Sets API from Capmo — 1 operation(s) for project permission sets.
   name: Capmo Project Permission Sets API
+  phrasing_intents:
+  - id: getProjectPermissionSets
+    intent: List permission sets in a project
+    question: Which permission sets are available in my project?
+  phrasing_ops: 1
   slug: capmo-project-permission-sets-api
 - baseURL: https://api.capmo.de/api/v1
   baseurl_source: declared
   description: The Project Plans API from Capmo — 4 operation(s) for project plans.
   name: Capmo Project Plans API
+  phrasing_intents:
+  - id: getPlanFolders
+    intent: List plan folders in a project
+    question: What folders contain the plans in a project?
+  - id: createPlanFolder
+    intent: Create a plan folder
+    question: How do I create a folder to organize plans?
+  - id: updatePlanFolder
+    intent: Rename a plan folder
+    question: Can I rename an existing plan folder?
+  - id: deletePlanFolder
+    intent: Delete a plan folder
+    question: How do I delete a folder that contains plans?
+  - id: createProjectPlan
+    intent: Create a project plan from a file
+    question: How do I add a new plan to a project?
+  - id: getProjectPlansList
+    intent: List plans in a project
+    question: Which plans are in a project?
+  - id: getProjectPlan
+    intent: Get one project plan
+    question: What are the details of a single plan?
+  - id: deletePlan
+    intent: Delete a project plan
+    question: How do I delete a plan from a project?
+  phrasing_ops: 9
   slug: capmo-project-plans-api
 - baseURL: https://api.capmo.de/api/v1
   baseurl_source: declared
   description: The Project Room Listings API from Capmo — 1 operation(s) for project room listings.
   name: Capmo Project Room Listings API
+  phrasing_intents:
+  - id: getProjectRoomListings
+    intent: List room listings in a project
+    question: What room listings are in a project?
+  phrasing_ops: 1
   slug: capmo-project-room-listings-api
 - baseURL: https://api.capmo.de/api/v1
   baseurl_source: declared
   description: The Project Site Journals API from Capmo — 2 operation(s) for project site journals.
   name: Capmo Project Site Journals API
+  phrasing_intents:
+  - id: getSiteJournalsPaginated
+    intent: List site journals for a project
+    question: How do I list site journals for a construction site project?
+  - id: createSiteJournal
+    intent: Record a site journal
+    question: How do I record a site visit log for a project?
+  - id: getSiteJournal
+    intent: Get a site journal
+    question: What did a specific site journal record?
+  - id: updateSiteJournal
+    intent: Update a site journal
+    question: How do I correct the weather in a site journal?
+  - id: deleteSiteJournal
+    intent: Delete a site journal
+    question: How do I delete a site journal and its entries?
+  phrasing_ops: 5
   slug: capmo-project-site-journals-api
 - baseURL: https://api.capmo.de/api/v1
   baseurl_source: declared
   description: The Project Templates API from Capmo — 2 operation(s) for project templates.
   name: Capmo Project Templates API
+  phrasing_intents:
+  - id: getProjectTemplates
+    intent: List project templates
+    question: What project templates are available to start new projects?
+  - id: getProjectTemplate
+    intent: Get a project template
+    question: How do I view the details of one project template?
+  phrasing_ops: 2
   slug: capmo-project-templates-api
 - baseURL: https://api.capmo.de/api/v1
   baseurl_source: declared
   description: The Project Ticket Attachments API from Capmo — 2 operation(s) for project ticket attachments.
   name: Capmo Project Ticket Attachments API
+  phrasing_intents:
+  - id: getProjectTicketAttachments
+    intent: List attachments on a project ticket
+    question: Which files have been attached to a project ticket?
+  - id: createProjectTicketAttachment
+    intent: Attach a file to a project ticket
+    question: How do I attach a file to a ticket in a project?
+  - id: getProjectTicketAttachment
+    intent: Get one project ticket attachment
+    question: What are the details of a single file attached to a ticket?
+  - id: deleteProjectTicketAttachment
+    intent: Delete a project ticket attachment
+    question: How do I remove a file from a project ticket?
+  phrasing_ops: 4
   slug: capmo-project-ticket-attachments-api
 - baseURL: https://api.capmo.de/api/v1
   baseurl_source: declared
   description: The Project Ticket Categories API from Capmo — 1 operation(s) for project ticket categories.
   name: Capmo Project Ticket Categories API
+  phrasing_intents:
+  - id: getProjectTicketCategories
+    intent: List a project's ticket categories
+    question: What ticket categories exist for a project?
+  phrasing_ops: 1
   slug: capmo-project-ticket-categories-api
 - baseURL: https://api.capmo.de/api/v1
   baseurl_source: declared
   description: The Project Ticket Comments API from Capmo — 1 operation(s) for project ticket comments.
   name: Capmo Project Ticket Comments API
+  phrasing_intents:
+  - id: getProjectTicketCommentsPaginated
+    intent: List comments on a project ticket
+    question: How do I read the comments on a ticket in a project?
+  phrasing_ops: 1
   slug: capmo-project-ticket-comments-api
 - baseURL: https://api.capmo.de/api/v1
   baseurl_source: declared
   description: The Project Ticket Tags API from Capmo — 1 operation(s) for project ticket tags.
   name: Capmo Project Ticket Tags API
+  phrasing_intents:
+  - id: getProjectTicketTags
+    intent: List a project's ticket tags
+    question: What ticket tags are set on a project?
+  phrasing_ops: 1
   slug: capmo-project-ticket-tags-api
 - baseURL: https://api.capmo.de/api/v1
   baseurl_source: declared
   description: The Project Ticket Types API from Capmo — 1 operation(s) for project ticket types.
   name: Capmo Project Ticket Types API
+  phrasing_intents:
+  - id: getProjectTicketTypes
+    intent: List a project's ticket types
+    question: What ticket types are available for a project?
+  phrasing_ops: 1
   slug: capmo-project-ticket-types-api
 - baseURL: https://api.capmo.de/api/v1
   baseurl_source: declared
   description: The Project Tickets API from Capmo — 2 operation(s) for project tickets.
   name: Capmo Project Tickets API
+  phrasing_intents:
+  - id: getProjectTicketsPaginated
+    intent: List tickets in a project
+    question: How do I list all tickets in a project?
+  - id: createProjectTicket
+    intent: Create a project ticket
+    question: How do I log a new ticket for a project?
+  - id: getProjectTicket
+    intent: Get one project ticket
+    question: What status and responsible people does a specific ticket have?
+  - id: updateProjectTicket
+    intent: Update a project ticket
+    question: How do I change the status or responsible people on a ticket?
+  - id: deleteProjectTicket
+    intent: Delete a project ticket
+    question: How do I remove a ticket from a project?
+  phrasing_ops: 5
   slug: capmo-project-tickets-api
 - baseURL: https://api.capmo.de/api/v1
   baseurl_source: declared
   description: The Projects API from Capmo — 3 operation(s) for projects.
   name: Capmo Projects API
+  phrasing_intents:
+  - id: getProjects
+    intent: List construction projects
+    question: Which construction projects do we have in Capmo?
+  - id: createProject
+    intent: Create a construction project
+    question: How do I create a new construction project?
+  - id: getProject
+    intent: Get a construction project
+    question: What are the details of one construction project?
+  - id: updateProject
+    intent: Update a construction project
+    question: How do I change the status or volume of a project?
+  - id: deleteProject
+    intent: Delete a construction project
+    question: How do I permanently delete a construction project?
+  - id: archiveProject
+    intent: Archive a construction project
+    question: How do I archive a construction project?
+  - id: unarchiveProject
+    intent: Unarchive a project
+    question: How do I bring a archived Capmo project back?
+  phrasing_ops: 7
   slug: capmo-projects-api
 - baseURL: https://api.capmo.de/api/v1
   baseurl_source: declared
   description: The Uploads API from Capmo — 3 operation(s) for uploads.
   name: Capmo Uploads API
+  phrasing_intents:
+  - id: getDocumentUploadUrl
+    intent: Get an upload URL for a project document
+    question: How do I upload a new document to a project?
+  - id: getPlanUploadUrl
+    intent: Get an upload URL for a plan file
+    question: How do I upload a new plan file?
+  - id: getTicketAttachmentUploadUrl
+    intent: Get an upload URL for a ticket attachment
+    question: How do I attach a file to a ticket?
+  phrasing_ops: 3
   slug: capmo-uploads-api
 artifact_total: 56
 collections:
@@ -477,7 +792,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 66.0
     contract_governance: 18.2
@@ -493,7 +808,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 51.5
+  previous_composite: 51.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -510,8 +825,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -530,10 +845,13 @@ skill_count: 3
 skills:
 - name: Create a project and invite a member
   slug: capmo-create-project-and-invite
+  url: https://artifacts.apis.io/capmo/skills/capmo-create-project-and-invite.md
 - name: File a defect ticket with a photo attachment
   slug: capmo-file-ticket-with-attachment
+  url: https://artifacts.apis.io/capmo/skills/capmo-file-ticket-with-attachment.md
 - name: Record a daily site journal
   slug: capmo-record-site-journal
+  url: https://artifacts.apis.io/capmo/skills/capmo-record-site-journal.md
 slug: capmo
 tags:
 - Company

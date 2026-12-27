@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://api.loudcrowd.com
@@ -413,7 +415,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
@@ -421,7 +423,7 @@ score:
     developer_ergonomics: 55.2
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 57.0
+  previous_composite: 57.1
   provenance:
     conformance: first-party
     contracts:
@@ -441,8 +443,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -461,14 +463,19 @@ skill_count: 5
 skills:
 - name: loudcrowd-process-returns
   slug: loudcrowd-process-returns
+  url: https://artifacts.apis.io/loudcrowd/skills/loudcrowd-process-returns.md
 - name: loudcrowd-pull-attributed-orders
   slug: loudcrowd-pull-attributed-orders
+  url: https://artifacts.apis.io/loudcrowd/skills/loudcrowd-pull-attributed-orders.md
 - name: loudcrowd-render-creator-storefront
   slug: loudcrowd-render-creator-storefront
+  url: https://artifacts.apis.io/loudcrowd/skills/loudcrowd-render-creator-storefront.md
 - name: loudcrowd-submit-order-events
   slug: loudcrowd-submit-order-events
+  url: https://artifacts.apis.io/loudcrowd/skills/loudcrowd-submit-order-events.md
 - name: loudcrowd-sync-product-catalog
   slug: loudcrowd-sync-product-catalog
+  url: https://artifacts.apis.io/loudcrowd/skills/loudcrowd-sync-product-catalog.md
 slug: loudcrowd
 tags:
 - Creator Marketing

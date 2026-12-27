@@ -46,8 +46,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -55,7 +57,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1985
   human_in_the_loop: 18
@@ -3587,7 +3589,7 @@ score:
     catalog_gap: 23.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
     access_clarity: 93.6
     contract_governance: 47.0
@@ -3602,7 +3604,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 83.8
+  previous_composite: 85.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -3623,8 +3625,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 48.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -3651,46 +3653,67 @@ skill_count: 21
 skills:
 - name: shopify-admin
   slug: shopify-admin
+  url: https://artifacts.apis.io/shopify/skills/shopify-admin.md
 - name: shopify-app-store-review
   slug: shopify-app-store-review
+  url: https://artifacts.apis.io/shopify/skills/shopify-app-store-review.md
 - name: shopify-custom-data
   slug: shopify-custom-data
+  url: https://artifacts.apis.io/shopify/skills/shopify-custom-data.md
 - name: shopify-customer
   slug: shopify-customer
+  url: https://artifacts.apis.io/shopify/skills/shopify-customer.md
 - name: shopify-dev
   slug: shopify-dev
+  url: https://artifacts.apis.io/shopify/skills/shopify-dev.md
 - name: shopify-functions
   slug: shopify-functions
+  url: https://artifacts.apis.io/shopify/skills/shopify-functions.md
 - name: shopify-hydrogen
   slug: shopify-hydrogen
+  url: https://artifacts.apis.io/shopify/skills/shopify-hydrogen.md
 - name: shopify-liquid
   slug: shopify-liquid
+  url: https://artifacts.apis.io/shopify/skills/shopify-liquid.md
 - name: shopify-onboarding-dev
   slug: shopify-onboarding-dev
+  url: https://artifacts.apis.io/shopify/skills/shopify-onboarding-dev.md
 - name: shopify-onboarding-merchant
   slug: shopify-onboarding-merchant
+  url: https://artifacts.apis.io/shopify/skills/shopify-onboarding-merchant.md
 - name: shopify-partner
   slug: shopify-partner
+  url: https://artifacts.apis.io/shopify/skills/shopify-partner.md
 - name: shopify-payments-apps
   slug: shopify-payments-apps
+  url: https://artifacts.apis.io/shopify/skills/shopify-payments-apps.md
 - name: shopify-polaris-admin-extensions
   slug: shopify-polaris-admin-extensions
+  url: https://artifacts.apis.io/shopify/skills/shopify-polaris-admin-extensions.md
 - name: shopify-polaris-app-home
   slug: shopify-polaris-app-home
+  url: https://artifacts.apis.io/shopify/skills/shopify-polaris-app-home.md
 - name: shopify-polaris-checkout-extensions
   slug: shopify-polaris-checkout-extensions
+  url: https://artifacts.apis.io/shopify/skills/shopify-polaris-checkout-extensions.md
 - name: shopify-polaris-customer-account-extensions
   slug: shopify-polaris-customer-account-extensions
+  url: https://artifacts.apis.io/shopify/skills/shopify-polaris-customer-account-extensions.md
 - name: shopify-pos-ui
   slug: shopify-pos-ui
+  url: https://artifacts.apis.io/shopify/skills/shopify-pos-ui.md
 - name: shopify-shopifyql
   slug: shopify-shopifyql
+  url: https://artifacts.apis.io/shopify/skills/shopify-shopifyql.md
 - name: shopify-storefront-graphql
   slug: shopify-storefront-graphql
+  url: https://artifacts.apis.io/shopify/skills/shopify-storefront-graphql.md
 - name: shopify-use-shopify-cli
   slug: shopify-use-shopify-cli
+  url: https://artifacts.apis.io/shopify/skills/shopify-use-shopify-cli.md
 - name: ucp
   slug: ucp
+  url: https://artifacts.apis.io/shopify/skills/ucp.md
 slug: shopify
 tags:
 - Commerce

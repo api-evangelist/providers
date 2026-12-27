@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 62.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://app.daloopa.com/api/v3
@@ -608,7 +610,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 53.2
     contract_governance: 18.2
@@ -616,7 +618,7 @@ score:
     developer_ergonomics: 55.8
     discoverability: 75.0
     operational_transparency: 64.3
-  previous_composite: 56.9
+  previous_composite: 57.0
   provenance:
     conformance: derived
     contracts:
@@ -632,8 +634,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 28.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -656,46 +658,67 @@ skill_count: 21
 skills:
 - name: build-model
   slug: daloopa-build-model
+  url: https://artifacts.apis.io/daloopa/skills/daloopa-build-model.md
 - name: bull-bear
   slug: daloopa-bull-bear
+  url: https://artifacts.apis.io/daloopa/skills/daloopa-bull-bear.md
 - name: capital-allocation
   slug: daloopa-capital-allocation
+  url: https://artifacts.apis.io/daloopa/skills/daloopa-capital-allocation.md
 - name: comp-sheet
   slug: daloopa-comp-sheet
+  url: https://artifacts.apis.io/daloopa/skills/daloopa-comp-sheet.md
 - name: comps
   slug: daloopa-comps
+  url: https://artifacts.apis.io/daloopa/skills/daloopa-comps.md
 - name: dcf
   slug: daloopa-dcf
+  url: https://artifacts.apis.io/daloopa/skills/daloopa-dcf.md
 - name: earnings-flash
   slug: daloopa-earnings-flash
+  url: https://artifacts.apis.io/daloopa/skills/daloopa-earnings-flash.md
 - name: earnings-prep
   slug: daloopa-earnings-prep
+  url: https://artifacts.apis.io/daloopa/skills/daloopa-earnings-prep.md
 - name: earnings-review
   slug: daloopa-earnings-review
+  url: https://artifacts.apis.io/daloopa/skills/daloopa-earnings-review.md
 - name: guidance-tracker
   slug: daloopa-guidance-tracker
+  url: https://artifacts.apis.io/daloopa/skills/daloopa-guidance-tracker.md
 - name: ib-deck
   slug: daloopa-ib-deck
+  url: https://artifacts.apis.io/daloopa/skills/daloopa-ib-deck.md
 - name: industry
   slug: daloopa-industry
+  url: https://artifacts.apis.io/daloopa/skills/daloopa-industry.md
 - name: inflection
   slug: daloopa-inflection
+  url: https://artifacts.apis.io/daloopa/skills/daloopa-inflection.md
 - name: initiate
   slug: daloopa-initiate
+  url: https://artifacts.apis.io/daloopa/skills/daloopa-initiate.md
 - name: precedent-transactions
   slug: daloopa-precedent-transactions
+  url: https://artifacts.apis.io/daloopa/skills/daloopa-precedent-transactions.md
 - name: research-note
   slug: daloopa-research-note
+  url: https://artifacts.apis.io/daloopa/skills/daloopa-research-note.md
 - name: setup
   slug: daloopa-setup
+  url: https://artifacts.apis.io/daloopa/skills/daloopa-setup.md
 - name: supply-chain
   slug: daloopa-supply-chain
+  url: https://artifacts.apis.io/daloopa/skills/daloopa-supply-chain.md
 - name: tearsheet
   slug: daloopa-tearsheet
+  url: https://artifacts.apis.io/daloopa/skills/daloopa-tearsheet.md
 - name: unit-economics
   slug: daloopa-unit-economics
+  url: https://artifacts.apis.io/daloopa/skills/daloopa-unit-economics.md
 - name: working-capital
   slug: daloopa-working-capital
+  url: https://artifacts.apis.io/daloopa/skills/daloopa-working-capital.md
 slug: daloopa
 tags:
 - Financial Data

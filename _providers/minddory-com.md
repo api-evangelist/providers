@@ -1,14 +1,14 @@
 ---
 access_model:
   confidence: low
-  label: Freemium
+  label: Freemium (free trial)
   onboarding: unknown
   pricing: freemium
   public: false
   source:
   - plans
   - security
-  trial: false
+  trial: true
   try_now: false
 agent_readiness:
   band: agent-aware
@@ -29,7 +29,7 @@ agent_readiness:
     idempotency: false
     markdown_negotiation: na
     mcp_registry_listing: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
@@ -38,23 +38,35 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 21.1
-  scored_at: '2026-12-20'
+  score: 24.5
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: MindDory provides language learning features accessible via its web and app platforms. Documentation is available on the pricing page.
   name: MindDory API
   slug: minddory-api
-artifact_total: 3
+artifact_total: 4
 common:
+- group: agent
+  href: https://artifacts.apis.io/minddory-com/mcp/minddory-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/minddory-com-mcp.yml
+- group: build
+  href: https://artifacts.apis.io/minddory-com/integrations/minddory-com-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/minddory-com-integration-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/minddory-com/plans/minddory-com-plans-pricing.yml
   title: ''
@@ -73,12 +85,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/minddory-com/hosts/minddory-com-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/minddory-com-hosts.yml
 - group: other
   href: https://artifacts.apis.io/minddory-com/vendors/minddory-com-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/minddory-com-vendors.yml
 - group: commercial
   title: ''
@@ -113,18 +125,36 @@ common:
   title: ''
   type: Website
   url: https://minddory.com/
+- group: agent
+  title: ''
+  type: WellKnown
+  url: https://api.minddory.com/.well-known/oauth-protected-resource
+- group: agent
+  title: ''
+  type: WellKnown
+  url: https://api.minddory.com/.well-known/oauth-authorization-server
+- group: agent
+  title: ''
+  type: WellKnown
+  url: https://minddory.com/.well-known/ai-catalog.json
 coverage:
-  checked: '2026-11-18'
+  checked: '2026-12-21'
   detail: No OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract was found on any discovered host.
   evidence:
   - status: 200
-    url: https://minddory.com/pricing
+    url: https://minddory.com/connect
+  - status: 405
+    url: https://api.minddory.com/v1/brain/mcp
   reason: no-machine-readable-spec
   state: unreadable
 created: '2026-11-18'
 description: MindDory is a smart flashcard and vocabulary‑building app that integrates with your keyboard, Chrome, and mobile devices. It uses spaced‑repetition, AI‑assisted translation, and customizable word cards to help learners of all levels retain new vocabulary. The platform offers features like word‑maps, grammar keyboards, story mode, and video‑based learning, targeting language learners, students, and professionals seeking to improve language proficiency.
 image: https://minddory.com/og-image.png
 layout: provider
+mcp_servers:
+- description: Remote MCP server at api.minddory.com requiring OAuth.
+  name: MindDory MCP Server
+  slug: minddory-com-mcp-yml
 modified: '2026-11-18'
 name: MindDory
 nav: Providers
@@ -132,15 +162,15 @@ network: true
 overview: 'MindDory is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Education, Language Learning, Mobile App, Vocabulary, and Artificial Intelligence.
 
 
-  MindDory''s developer surface includes support, signup flow, pricing, engineering blog, and 9 more developer resources.'
+  MindDory''s developer surface includes support, signup flow, pricing, engineering blog, and 14 more developer resources.'
 plans:
 - name: MindDory Plans Pricing
-  plan_count: 1
+  plan_count: 2
   slug: minddory-com-plans-pricing
 random_paper: 34
 score:
   band: emerging
-  composite: 15.6
+  composite: 16.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -149,23 +179,23 @@ score:
       mean: 18.4
       score: 13.1
       weight: 0.15
-    base: 16.35
+    base: 17.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.56
+    uncapped: 16.8
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 1.2
   facets:
     access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.0
-    discoverability: 64.3
+    discoverability: 76.7
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -173,16 +203,17 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 15.5
-  provenance: null
+  previous_composite: 15.6
+  provenance:
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 13.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

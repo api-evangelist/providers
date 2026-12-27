@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 543
   human_in_the_loop: 7
@@ -1224,8 +1226,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1244,14 +1246,19 @@ skill_count: 5
 skills:
 - name: Authorize a DataGol MCP connector and execute a tool
   slug: eventscom-connect-mcp-connector
+  url: https://artifacts.apis.io/eventscom/skills/eventscom-connect-mcp-connector.md
 - name: Configure and test a DataGol table webhook
   slug: eventscom-manage-table-webhooks
+  url: https://artifacts.apis.io/eventscom/skills/eventscom-manage-table-webhooks.md
 - name: Query a DataGol workbook table
   slug: eventscom-query-workbook-table
+  url: https://artifacts.apis.io/eventscom/skills/eventscom-query-workbook-table.md
 - name: Run a streaming DataGol AI conversation
   slug: eventscom-run-ai-conversation
+  url: https://artifacts.apis.io/eventscom/skills/eventscom-run-ai-conversation.md
 - name: Train and predict with a DataGol dashboard ML model
   slug: eventscom-train-and-predict-model
+  url: https://artifacts.apis.io/eventscom/skills/eventscom-train-and-predict-model.md
 slug: eventscom
 tags:
 - Event Management

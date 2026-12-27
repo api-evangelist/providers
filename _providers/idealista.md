@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Idealista real-estate listings API (documentation requires access request)
@@ -54,20 +56,34 @@ apis:
   slug: idealista-api
 artifact_total: 2
 common:
+- group: build
+  href: https://artifacts.apis.io/idealista/packages/idealista-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/idealista-packages.yml
+- group: build
+  href: https://artifacts.apis.io/idealista/packages/idealista-packages.yml
+  title: ''
+  type: Packages
+  url: packages/idealista-packages.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/idealista
 - group: other
   href: https://artifacts.apis.io/idealista/vendors/idealista-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/idealista-vendors.yml
 - group: other
   href: https://artifacts.apis.io/idealista/hosts/idealista-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/idealista-hosts.yml
 - group: company
   title: ''
   type: Website
-  url: https://www.nasdaqprivatemarket.com/
+  url: https://www.idealista.com
 - group: auth
   href: https://artifacts.apis.io/idealista/security/idealista-domain-security.yml
   title: ''
@@ -82,61 +98,60 @@ coverage:
   reason: auth-required
   state: gated
 created: '2026-12-03'
-description: 'Idealista is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Idealista is a leading online real‑estate marketplace in Spain, Portugal, Italy and France, offering property listings for sale, rent and mortgage services. The company operates a consumer‑focused portal and provides data‑rich APIs for developers to access property information, market statistics and transactional services. Idealista’s headquarters are in Madrid with offices across Europe, and it is backed by Cinven funds.
 layout: provider
 modified: '2026-12-03'
 name: Idealista
 nav: Providers
 network: true
-overview: Idealista is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: Idealista is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Real Estate, Marketplace, and Europe.
 random_paper: 24
 score:
   band: minimal
-  composite: 1.8
+  composite: 4.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.77
+      contribution: -1.93
       facet: regulatory
       mean: 15.1
-      score: 3.3
+      score: 2.2
       weight: 0.15
-    base: 3.57
+    base: 6.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 1.8
+    uncapped: 4.55
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 20.0
+    artifact_dirs: 9
+    catalog_earned: 25.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 95.0
+    catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 2.7
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 35.7
-    operational_transparency: 0.0
+    developer_ergonomics: 7.0
+    discoverability: 44.6
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 1.3
-  provenance: null
+  previous_composite: 1.8
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 3.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 2.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -151,5 +166,8 @@ security:
 slug: idealista
 tags:
 - Company
-website: https://www.nasdaqprivatemarket.com/
+- Real Estate
+- Marketplace
+- Europe
+website: https://www.idealista.com
 ---

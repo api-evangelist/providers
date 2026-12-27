@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 11.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Audioknihy.cz provides a price-comparison API for Czech audiobooks.
@@ -171,7 +173,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -185,7 +187,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 7.6
+  previous_composite: 7.9
   provenance:
     mcp: first-party
     skills: unknown
@@ -195,8 +197,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 2.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -212,30 +214,43 @@ skill_count: 13
 skills:
 - name: browse-genres
   slug: audioknihy-cz-browse-genres
+  url: https://artifacts.apis.io/audioknihy-cz/skills/audioknihy-cz-browse-genres.md
 - name: compare-all-offers
   slug: audioknihy-cz-compare-all-offers
+  url: https://artifacts.apis.io/audioknihy-cz/skills/audioknihy-cz-compare-all-offers.md
 - name: find-cheapest-offer
   slug: audioknihy-cz-find-cheapest-offer
+  url: https://artifacts.apis.io/audioknihy-cz/skills/audioknihy-cz-find-cheapest-offer.md
 - name: get-audiobook-rankings
   slug: audioknihy-cz-get-audiobook-rankings
+  url: https://artifacts.apis.io/audioknihy-cz/skills/audioknihy-cz-get-audiobook-rankings.md
 - name: get-audiobook
   slug: audioknihy-cz-get-audiobook
+  url: https://artifacts.apis.io/audioknihy-cz/skills/audioknihy-cz-get-audiobook.md
 - name: get-author
   slug: audioknihy-cz-get-author
+  url: https://artifacts.apis.io/audioknihy-cz/skills/audioknihy-cz-get-author.md
 - name: get-narrator
   slug: audioknihy-cz-get-narrator
+  url: https://artifacts.apis.io/audioknihy-cz/skills/audioknihy-cz-get-narrator.md
 - name: get-price-index
   slug: audioknihy-cz-get-price-index
+  url: https://artifacts.apis.io/audioknihy-cz/skills/audioknihy-cz-get-price-index.md
 - name: get-price-trend
   slug: audioknihy-cz-get-price-trend
+  url: https://artifacts.apis.io/audioknihy-cz/skills/audioknihy-cz-get-price-trend.md
 - name: get-publisher
   slug: audioknihy-cz-get-publisher
+  url: https://artifacts.apis.io/audioknihy-cz/skills/audioknihy-cz-get-publisher.md
 - name: list-partners
   slug: audioknihy-cz-list-partners
+  url: https://artifacts.apis.io/audioknihy-cz/skills/audioknihy-cz-list-partners.md
 - name: search-audiobooks
   slug: audioknihy-cz-search-audiobooks
+  url: https://artifacts.apis.io/audioknihy-cz/skills/audioknihy-cz-search-audiobooks.md
 - name: search-by-filters
   slug: audioknihy-cz-search-by-filters
+  url: https://artifacts.apis.io/audioknihy-cz/skills/audioknihy-cz-search-by-filters.md
 slug: audioknihy-cz
 tags:
 - Audio

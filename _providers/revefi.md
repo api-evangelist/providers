@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -49,38 +51,68 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 49.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://gateway.revefi.com/api/v1/
   baseurl_source: declared
   description: The Create a Custom Data Quality Monitor API from Revefi — 1 operation(s) for create a custom data quality monitor.
   name: Revefi Create a Custom Data Quality Monitor API
+  phrasing_intents:
+  - id: createMonitor
+    intent: Create a custom data quality monitor
+    question: How do I create a custom monitor to check my data quality?
+  phrasing_ops: 1
   slug: revefi-create-a-custom-data-quality-monitor-api
 - baseURL: https://gateway.revefi.com/api/v1/
   baseurl_source: declared
   description: The Delete an existing Custom Data Quality Monitor API from Revefi — 1 operation(s) for delete an existing custom data quality monitor.
   name: Revefi Delete an existing Custom Data Quality Monitor API
+  phrasing_intents:
+  - id: deleteMonitor
+    intent: Delete a custom data quality monitor
+    question: How do I remove a custom data quality monitor I no longer need?
+  phrasing_ops: 1
   slug: revefi-delete-an-existing-custom-data-quality-monitor-api
 - baseURL: https://gateway.revefi.com/api/v1/
   baseurl_source: declared
   description: The Get Custom Data Quality Monitors API from Revefi — 1 operation(s) for get custom data quality monitors.
   name: Revefi Get Custom Data Quality Monitors API
+  phrasing_intents:
+  - id: getMonitors
+    intent: Get custom data quality monitors
+    question: How do I fetch my custom data quality monitors by id?
+  phrasing_ops: 1
   slug: revefi-get-custom-data-quality-monitors-api
 - baseURL: https://gateway.revefi.com/api/v1/
   baseurl_source: declared
   description: The Get Custom Data Quality Monitors by Artifact API from Revefi — 1 operation(s) for get custom data quality monitors by artifact.
   name: Revefi Get Custom Data Quality Monitors by Artifact API
+  phrasing_intents:
+  - id: getMonitorByArtifact
+    intent: Get custom data quality monitors for a table
+    question: Which custom data quality monitors exist for a table in a schema?
+  phrasing_ops: 1
   slug: revefi-get-custom-data-quality-monitors-by-artifact-api
 - baseURL: https://gateway.revefi.com/api/v1/
   baseurl_source: declared
   description: The Run Monitors API from Revefi — 1 operation(s) for run monitors.
   name: Revefi Run Monitors API
+  phrasing_intents:
+  - id: runMonitors
+    intent: Run data quality monitors for tables
+    question: How do I trigger data quality monitors for specific tables?
+  phrasing_ops: 1
   slug: revefi-run-monitors-api
 - baseURL: https://gateway.revefi.com/api/v1/
   baseurl_source: declared
   description: The Update an existing Custom Data Quality Monitor API from Revefi — 1 operation(s) for update an existing custom data quality monitor.
   name: Revefi Update an existing Custom Data Quality Monitor API
+  phrasing_intents:
+  - id: updateMonitor
+    intent: Update a custom data quality monitor
+    question: Can I change the thresholds or settings of a custom data quality monitor?
+  phrasing_ops: 1
   slug: revefi-update-an-existing-custom-data-quality-monitor-api
 artifact_total: 19
 collections:
@@ -327,7 +359,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 87.2
     contract_governance: 31.8
@@ -335,7 +367,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 55.8
+  previous_composite: 56.2
   provenance:
     conformance: first-party
     contracts:
@@ -351,8 +383,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -371,6 +403,7 @@ skill_count: 1
 skills:
 - name: Manage Revefi custom data quality monitors
   slug: revefi-manage-data-quality-monitors
+  url: https://artifacts.apis.io/revefi/skills/revefi-manage-data-quality-monitors.md
 slug: revefi
 tags:
 - Data

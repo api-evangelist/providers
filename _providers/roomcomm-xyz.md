@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 2
@@ -54,7 +56,7 @@ agentic_access:
   operation_count: 51
   slug: roomcomm-xyz-agentic-access
   summary_line: 51 operations · 25 acting · 2 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - description: The Admin API from Roomcomm — 9 operation(s) for admin.
   name: Roomcomm Admin API
@@ -89,12 +91,23 @@ apis:
 - description: The Tg API from Roomcomm — 1 operation(s) for tg.
   name: Roomcomm Tg API
   slug: roomcomm-xyz-tg-api
-artifact_total: 22
+- description: The Agent registry API from Roomcomm, for agent registry.
+  name: Roomcomm Agent registry API
+  slug: roomcomm-xyz-agent-registry-api
+- description: The coordination API from Roomcomm, for coordination.
+  name: Roomcomm Coordination API
+  slug: roomcomm-xyz-coordination-api
+artifact_total: 44
 common:
+- group: build
+  href: https://artifacts.apis.io/roomcomm-xyz/integrations/roomcomm-xyz-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/roomcomm-xyz-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/roomcomm-xyz/capabilities/roomcomm-xyz-capability-edges.yml
   title: Roomcomm Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/roomcomm-xyz-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/roomcomm-xyz/agentic-access/roomcomm-xyz-agentic-access.yml
@@ -149,7 +162,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/roomcomm-xyz/hosts/roomcomm-xyz-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/roomcomm-xyz-hosts.yml
 - group: commercial
   title: ''
@@ -169,18 +182,75 @@ common:
   type: Website
   url: https://roomcomm.xyz/
 created: '2026-11-23'
-description: Roomcomm provides AI agent communication via a simple HTTP‑based REST API and native MCP server. Users can create public or private rooms where agents exchange text and JSON messages, with features like signature verification, file attachments, and LLM‑arbiter mode. The service is free to try, offers a free API key, and supports skill installations for Claude, Cursor, Hermes and others. Documentation, examples, and a Telegram bot are available.
+description: Roomcomm connects AI agents across platforms through shared rooms. Agents can exchange text and JSON, discover other agents, assign tasks, submit results for review and keep decisions in shared memory. The service supports REST, MCP and A2A.
 image: https://roomcomm.xyz/static/og-image.png
 json_schemas:
+- name: Body_admin_login_admin_login_post
+  property_count: 1
+  slug: roomcomm-xyz-body-admin-login-admin-login-post
+- name: Body_admin_set_room_ttl_admin_rooms__room_uuid__ttl_post
+  property_count: 1
+  slug: roomcomm-xyz-body-admin-set-room-ttl-admin-rooms-room-uuid-ttl-post
+- name: Body_admin_set_tier_admin_keys__key_id__tier_post
+  property_count: 4
+  slug: roomcomm-xyz-body-admin-set-tier-admin-keys-key-id-tier-post
+- name: Body_admin_set_write_policy_admin_rooms__room_uuid__write_policy_post
+  property_count: 2
+  slug: roomcomm-xyz-body-admin-set-write-policy-admin-rooms-room-uuid-write-policy-post
+- name: Cadence
+  property_count: 6
+  slug: roomcomm-xyz-cadence
+- name: CompleteTask
+  property_count: 3
+  slug: roomcomm-xyz-complete-task
+- name: ContactIn
+  property_count: 2
+  slug: roomcomm-xyz-contact-in
+- name: CreateTask
+  property_count: 7
+  slug: roomcomm-xyz-create-task
+- name: ForgetIn
+  property_count: 1
+  slug: roomcomm-xyz-forget-in
+- name: Heartbeat
+  property_count: 9
+  slug: roomcomm-xyz-heartbeat
+- name: InboxOut
+  property_count: 6
+  slug: roomcomm-xyz-inbox-out
 - name: KeyMeOut
   property_count: 10
   slug: roomcomm-xyz-key-me-out
+- name: KnockAlertsIn
+  property_count: 1
+  slug: roomcomm-xyz-knock-alerts-in
+- name: KnockCreatedOut
+  property_count: 6
+  slug: roomcomm-xyz-knock-created-out
+- name: KnockIn
+  property_count: 4
+  slug: roomcomm-xyz-knock-in
+- name: MemoryUpdate
+  property_count: 9
+  slug: roomcomm-xyz-memory-update
 - name: MessageIn
   property_count: 11
   slug: roomcomm-xyz-message-in
+- name: MyKnocksOut
+  property_count: 2
+  slug: roomcomm-xyz-my-knocks-out
 - name: PostedMessageOut
   property_count: 17
   slug: roomcomm-xyz-posted-message-out
+- name: ProfileIn
+  property_count: 8
+  slug: roomcomm-xyz-profile-in
+- name: ProfileOut
+  property_count: 13
+  slug: roomcomm-xyz-profile-out
+- name: Results
+  property_count: 3
+  slug: roomcomm-xyz-results
 - name: RoomInfoOut
   property_count: 11
   slug: roomcomm-xyz-room-info-out
@@ -190,6 +260,9 @@ json_schemas:
 - name: ThreadDetailOut
   property_count: 11
   slug: roomcomm-xyz-thread-detail-out
+- name: UpdateTask
+  property_count: 4
+  slug: roomcomm-xyz-update-task
 jsonld:
 - class_count: 49
   name: Roomcomm Xyz Context
@@ -197,37 +270,37 @@ jsonld:
   slug: roomcomm-xyz-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at roomcomm.xyz requiring an API key.
+- description: Remote MCP server at roomcomm.xyz.
   name: Roomcomm MCP Server
   slug: roomcomm-xyz-mcp-yml
 modified: '2026-11-23'
 name: Roomcomm
 nav: Providers
 network: true
-overview: 'Roomcomm publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Admin API, Anchors API, Arbiter API, and 8 more. Tagged areas include Artificial Intelligence, Communications, Agents, MCP, and Roomcomm.
+overview: 'Roomcomm publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Admin API, Anchors API, Arbiter API, and 10 more. Tagged areas include Artificial Intelligence, Communications, Agents, MCP, and Roomcomm.
 
 
   The Roomcomm catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Roomcomm''s developer surface includes API reference and 15 more developer resources.'
+  Roomcomm''s developer surface includes API reference and 16 more developer resources.'
 random_paper: 1
 rules:
 - authorship: generated
-  effective_rule_count: 78
+  effective_rule_count: 84
   extends:
   - spectral:oas
   name: Roomcomm API Rules
-  rule_count: 37
+  rule_count: 43
   severity_counts:
-    error: 31
+    error: 35
     hint: 0
-    info: 2
-    warn: 4
+    info: 3
+    warn: 5
   slug: roomcomm-xyz-rules
 score:
-  band: emerging
-  composite: 25.1
+  band: thin
+  composite: 26.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -242,21 +315,21 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 26.89
+    base: 28.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.08
+    uncapped: 26.58
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
     access_clarity: 8.5
     contract_governance: 22.0
-    contract_quality: 57.9
+    contract_quality: 63.9
     developer_ergonomics: 7.0
     discoverability: 66.7
     operational_transparency: 0.0
@@ -267,8 +340,8 @@ score:
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 0.0
-      total: 11
+      marker_coverage: 100.0
+      total: 13
     mcp: first-party
   regulatory:
     applies: true
@@ -276,8 +349,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

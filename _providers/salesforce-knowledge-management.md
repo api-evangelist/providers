@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -68,21 +70,65 @@ apis:
   baseurl_source: declared
   description: Knowledge article management operations
   name: Salesforce Knowledge Management Articles API
+  phrasing_intents:
+  - id: listKnowledgeArticles
+    intent: List knowledge articles in the org
+    question: Which knowledge articles exist in our org?
+  - id: getKnowledgeArticle
+    intent: Get a knowledge article's metadata
+    question: What is the publication status and version of a knowledge article?
+  - id: searchKnowledgeArticles
+    intent: Search knowledge articles by channel or category
+    question: Which help articles are visible on the public site or community channel?
+  - id: getKnowledgeArticleDetail
+    intent: Get a knowledge article's full content
+    question: Where do I read the full body of a knowledge article?
+  - id: createKnowledgeArticle
+    intent: Create a knowledge article draft
+    question: How do I create a new knowledge article draft?
+  - id: updateKnowledgeArticle
+    intent: Update a knowledge article version
+    question: Can I edit a published knowledge article?
+  - id: deleteKnowledgeArticle
+    intent: Delete a knowledge article version
+    question: Can I delete a published knowledge article?
+  - id: publishKnowledgeArticles
+    intent: Publish knowledge articles
+    question: How do I make knowledge articles visible to customers?
+  phrasing_ops: 8
   slug: salesforce-knowledge-management-articles-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0/support
   baseurl_source: declared
   description: Data category management for knowledge articles
   name: Salesforce Knowledge Management Categories API
+  phrasing_intents:
+  - id: listDataCategoryGroups
+    intent: List data category groups
+    question: Which data category groups are available for categorizing knowledge articles?
+  - id: listDataCategories
+    intent: List categories in a data category group
+    question: What categories are in a data category group?
+  phrasing_ops: 2
   slug: salesforce-knowledge-management-categories-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0/support
   baseurl_source: declared
   description: Knowledge article search operations
   name: Salesforce Knowledge Management Search API
+  phrasing_intents:
+  - id: searchKnowledgeArticles
+    intent: Search knowledge articles
+    question: How do I search knowledge articles for my support community?
+  phrasing_ops: 1
   slug: salesforce-knowledge-management-search-api
 - baseURL: https://yourInstance.salesforce.com/services/data/v59.0/support
   baseurl_source: declared
   description: Article suggestion operations for cases and communities
   name: Salesforce Knowledge Management Suggestions API
+  phrasing_intents:
+  - id: getSuggestedArticles
+    intent: Suggest knowledge articles for a case
+    question: Can I get suggested knowledge articles for a case subject?
+  phrasing_ops: 1
   slug: salesforce-knowledge-management-suggestions-api
 artifact_total: 30
 collections:
@@ -329,13 +375,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 49.18
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 70.8
     catalog_earned_first_party: 12.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 53.2
     contract_governance: 23.5
@@ -343,7 +389,7 @@ score:
     developer_ergonomics: 43.0
     discoverability: 73.2
     operational_transparency: 19.0
-  previous_composite: 48.9
+  previous_composite: 49.2
   provenance:
     agentic_access: derived
     contracts:
@@ -357,8 +403,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

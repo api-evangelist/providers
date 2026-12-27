@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: partial
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.7
-  scored_at: '2026-12-20'
+  score: 44.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
@@ -809,7 +811,7 @@ score:
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
     access_clarity: 46.8
     contract_governance: 35.6
@@ -825,7 +827,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 55.8
+  previous_composite: 55.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -846,8 +848,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 35.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -874,14 +876,19 @@ skill_count: 5
 skills:
 - name: create-and-send-customer-invoice
   slug: pennylane-create-and-send-customer-invoice
+  url: https://artifacts.apis.io/pennylane/skills/pennylane-create-and-send-customer-invoice.md
 - name: export-french-accounting
   slug: pennylane-export-french-accounting
+  url: https://artifacts.apis.io/pennylane/skills/pennylane-export-french-accounting.md
 - name: import-and-validate-supplier-invoice
   slug: pennylane-import-and-validate-supplier-invoice
+  url: https://artifacts.apis.io/pennylane/skills/pennylane-import-and-validate-supplier-invoice.md
 - name: reconcile-bank-transactions
   slug: pennylane-reconcile-bank-transactions
+  url: https://artifacts.apis.io/pennylane/skills/pennylane-reconcile-bank-transactions.md
 - name: sync-changes
   slug: pennylane-sync-changes
+  url: https://artifacts.apis.io/pennylane/skills/pennylane-sync-changes.md
 slug: pennylane
 tags:
 - Accounting

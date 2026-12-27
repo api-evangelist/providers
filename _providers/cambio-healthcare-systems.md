@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 38
 apis:
 - description: HL7 FHIR R4 (4.0.1) server exposing Cambio COSMIC clinical data through 24 FHIR resource types — Patient, Practitioner, Organization, Encounter, Condition, Observation, MedicationRequest, MedicationDi
@@ -61,27 +63,64 @@ apis:
   baseurl_source: declared
   description: The Booked Appointments API from Cambio Healthcare Systems — 1 operation(s) for booked appointments.
   name: Cambio Healthcare Systems Booked Appointments API
+  phrasing_intents:
+  - id: get-bookings
+    intent: List a patient's booked appointments
+    question: Which appointments has a patient booked with the practice?
+  - id: update-appointment
+    intent: Mark a booked appointment as arrived
+    question: How do I record that a patient has arrived for an appointment?
+  phrasing_ops: 2
   slug: cambio-healthcare-systems-booked-appointments-api
 - baseURL: https://api.openservices.cambio.se/api/open/attentionsignals
   baseurl_source: declared
   description: The * API from Cambio Healthcare Systems — 1 operation(s) for *.
   name: Cambio Healthcare Systems * API
+  phrasing_intents:
+  - id: fhir-get
+    intent: Read FHIR resources
+    question: How do I read a FHIR resource like a Questionnaire or Observation?
+  - id: fhir-post
+    intent: Create a FHIR resource
+    question: How do I create a new FHIR resource?
+  - id: fhir-put
+    intent: Update a FHIR resource
+    question: How do I update an existing FHIR resource?
+  phrasing_ops: 3
   slug: cambio-healthcare-systems-default-api
 - baseURL: https://api.openservices.cambio.se/api/open/attentionsignals
   baseurl_source: declared
   description: The Payment Notice API from Cambio Healthcare Systems — 1 operation(s) for payment notice.
   name: Cambio Healthcare Systems Payment Notice API
+  phrasing_intents:
+  - id: register-payment
+    intent: Record a payment for an appointment
+    question: How do I mark an appointment as paid for a patient?
+  phrasing_ops: 1
   slug: cambio-healthcare-systems-payment-notice-api
 - baseURL: https://api.openservices.cambio.se/api/open/attentionsignals
   baseurl_source: declared
   description: The Protocol API from Cambio Healthcare Systems — 2 operation(s) for protocol.
   name: Cambio Healthcare Systems Protocol API
+  phrasing_intents:
+  - id: get-open-id-connect
+    intent: Fetch OpenID Connect discovery
+    question: Where is the OpenID Connect discovery document for the authorizer?
+  - id: token-endpoint
+    intent: Exchange a code for an access token
+    question: How do I exchange an authorization code for an access token?
+  phrasing_ops: 2
   slug: cambio-healthcare-systems-protocol-api
 - baseURL: https://api.openservices.cambio.se/api/open/attentionsignals
   baseurl_source: declared
   conformant_ops: 0
   description: The .well Known API from Cambio Healthcare Systems — 1 operation(s) for .well known.
   name: Cambio Healthcare Systems .well Known API
+  phrasing_intents:
+  - id: openid-configuration
+    intent: Get the OpenID Connect configuration
+    question: Where is the OpenID Connect discovery document for my client?
+  phrasing_ops: 1
   slug: cambio-healthcare-systems-well-known-api
 artifact_total: 16
 common:
@@ -440,7 +479,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 34.0
     contract_governance: 31.8
@@ -456,7 +495,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 52.1
+  previous_composite: 52.3
   provenance:
     conformance: first-party
     contracts:
@@ -472,8 +511,8 @@ score:
     regime: Health
     regime_id: health
     score: 38.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -492,10 +531,13 @@ skill_count: 3
 skills:
 - name: cambio-appointments-and-referrals
   slug: cambio-healthcare-systems-appointments-and-referrals
+  url: https://artifacts.apis.io/cambio-healthcare-systems/skills/cambio-healthcare-systems-appointments-and-referrals.md
 - name: cambio-fhir-r4-access
   slug: cambio-healthcare-systems-fhir-r4-access
+  url: https://artifacts.apis.io/cambio-healthcare-systems/skills/cambio-healthcare-systems-fhir-r4-access.md
 - name: cambio-patient-clinical-summary
   slug: cambio-healthcare-systems-patient-clinical-summary
+  url: https://artifacts.apis.io/cambio-healthcare-systems/skills/cambio-healthcare-systems-patient-clinical-summary.md
 slug: cambio-healthcare-systems
 tags:
 - Healthcare

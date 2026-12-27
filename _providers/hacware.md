@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 3
@@ -65,56 +67,291 @@ apis:
   baseurl_source: declared
   description: The Admin API from Hacware — 3 operation(s) for admin.
   name: Hacware Admin API
+  phrasing_intents:
+  - id: PostAPIAuth
+    intent: Get API access tokens for a developer app
+    question: How do I get access and refresh tokens for my developer application?
+  - id: PostAPIStatus
+    intent: Check the API health status
+    question: Is the API currently up and responding?
+  - id: PostTieredAPIAuth
+    intent: Get API access tokens for a partner tier app
+    question: How do I sign in to the partner tier API with my secret key?
+  phrasing_ops: 3
   slug: hacware-admin-api
 - baseURL: https://app.hacware.com
   baseurl_source: declared
   description: The Compliance API from Hacware — 7 operation(s) for compliance.
   name: Hacware Compliance API
+  phrasing_intents:
+  - id: Authentication_Information
+    intent: Describe the evidence provider's auth type
+    question: What kind of authentication does the evidence provider use?
+  - id: ComplianceAuthentication
+    intent: Log in and get an access token
+    question: How do I authenticate to the compliance API and get an access token?
+  - id: EvidenceData
+    intent: Get one piece of evidence
+    question: How do I read the details of a single piece of evidence?
+  - id: EvidenceDataDownload
+    intent: Download a piece of evidence as a document
+    question: How do I download an evidence piece as a document?
+  - id: Evidences
+    intent: List the evidence the instance provides
+    question: Which evidence does this compliance instance provide?
+  - id: Settings
+    intent: Get the compliance settings
+    question: What settings are configured for compliance?
+  - id: SettingsUpdate
+    intent: Update the compliance settings
+    question: How do I change the compliance settings?
+  - id: TokenRefresh
+    intent: Refresh the access token
+    question: How do I refresh my access token with a refresh token?
+  phrasing_ops: 8
   slug: hacware-compliance-api
 - baseURL: https://app.hacware.com
   baseurl_source: declared
   description: The Compliance-Tenant API from Hacware — 5 operation(s) for compliance-tenant.
   name: Hacware Compliance-Tenant API
+  phrasing_intents:
+  - id: AuthenticationInformation
+    intent: Get fields needed to authenticate
+    question: What credentials does the compliance API need for authentication?
+  - id: ComplianceRoot
+    intent: Get public compliance information
+    question: What public information does this compliance implementation expose?
+  - id: EvidenceData
+    intent: Retrieve evidence data
+    question: How do I retrieve the evidence data for a compliance check?
+  - id: Get_Settings
+    intent: Download compliance settings
+    question: Where can I download the compliance settings?
+  - id: Evidences
+    intent: List possible compliance evidences
+    question: Which evidences can I collect for compliance checks?
+  phrasing_ops: 5
   slug: hacware-compliance-tenant-api
 - baseURL: https://app.hacware.com
   baseurl_source: declared
   description: The Customer API from Hacware — 6 operation(s) for customer.
   name: Hacware Customer API
+  phrasing_intents:
+  - id: GetCompanyDNS
+    intent: Get company DNS information
+    question: What DNS records does my company use for HacWare?
+  - id: PostBrandUpload
+    intent: Upload a company logo and name
+    question: How do I upload my company logo and change the application name?
+  - id: PostBrandUploadReporter
+    intent: Upload a logo for the reporter app
+    question: Can I upload a company logo for the reporter interface?
+  - id: PostCustomDomain
+    intent: Set a custom domain
+    question: How do I change my tenant's default domain to my own custom domain?
+  - id: PostUpdateCompanyInformation
+    intent: Update company information
+    question: How do I change the CEO, security officer and phishing report email?
+  - id: ResetCustomDomain
+    intent: Reset the custom domain
+    question: How do I remove my custom domain and go back to the default?
+  phrasing_ops: 6
   slug: hacware-customer-api
 - baseURL: https://app.hacware.com
   baseurl_source: declared
   description: The Email-Tenant API from Hacware — 1 operation(s) for email-tenant.
   name: Hacware Email-Tenant API
+  phrasing_intents:
+  - id: EnableWelcomeEmail
+    intent: Turn the welcome email on or off
+    question: How do I stop new users getting a welcome email?
+  phrasing_ops: 1
   slug: hacware-email-tenant-api
 - baseURL: https://app.hacware.com
   baseurl_source: declared
   description: The Group API from Hacware — 12 operation(s) for group.
   name: Hacware Group API
+  phrasing_intents:
+  - id: DelMicrosoftSecurityGroups
+    intent: Delete a synced Microsoft Security Group
+    question: How do I unlink a Microsoft Security Group from HacWare licenses?
+  - id: GetGroupList
+    intent: List groups in the account
+    question: Which groups exist in my HacWare account?
+  - id: GetMicrosoftSecurityGroupMembers
+    intent: List members of a synced MS group
+    question: Who are the users synced to a Microsoft Security Group?
+  - id: GetMicrosoftSecurityGroups
+    intent: List Microsoft Security Groups
+    question: What Microsoft Security Groups are connected to Outlook?
+  - id: GetMicrosoftSecurityGroupsSyncList
+    intent: Get the current synced MS group
+    question: Which Microsoft Security Group is currently synced to my licenses?
+  - id: PostAddGroup
+    intent: Create a group
+    question: How do I create a new group for my users?
+  - id: PostAddGroupMember
+    intent: Add a user to a group
+    question: How do I put a user into a group?
+  - id: PostDeleteGroup
+    intent: Delete a group
+    question: How do I delete a group I no longer use?
+  phrasing_ops: 12
   slug: hacware-group-api
 - baseURL: https://app.hacware.com
   baseurl_source: declared
   description: The Multi-Tenant API from Hacware — 5 operation(s) for multi-tenant.
   name: Hacware Multi-Tenant API
+  phrasing_intents:
+  - id: AddCustomer
+    intent: Create a customer account and invite the admin
+    question: How do I create a new customer account and invite the security officer to finish setup?
+  - id: CustomerList
+    intent: List customers under a partner
+    question: Which customers does a partner have and how much do they use each month?
+  - id: CancelCustomerSubscription
+    intent: Cancel a customer's subscription
+    question: How do I cancel a customer's subscription and remove them?
+  - id: UpdateCustomerSubscription
+    intent: Update a customer's subscription
+    question: How do I change a customer's subscription product and billing cycle?
+  - id: GetPartner
+    intent: Get a partner's account and subscription status
+    question: What is the subscription status of a partner account?
+  - id: UpdatePartner
+    intent: Update a partner's account and subscription
+    question: How do I change a partner's contract type or disable their account?
+  - id: PartnerList
+    intent: List all partners under a tenant
+    question: Which partner accounts exist under my tiered tenant account?
+  - id: PostInvitePartner
+    intent: Create a partner account and invite the admin
+    question: How do I create a new partner account and invite the super admin?
+  phrasing_ops: 8
   slug: hacware-multi-tenant-api
 - baseURL: https://app.hacware.com
   baseurl_source: declared
   description: The Phishing API from Hacware — 17 operation(s) for phishing.
   name: Hacware Phishing API
+  phrasing_intents:
+  - id: DeleteRemoveCustomSimulation
+    intent: Remove a custom phishing simulation
+    question: How do I stop a custom phishing simulation from being sent in future campaigns?
+  - id: GetCustomPhishSimulationsList
+    intent: List custom phishing simulations
+    question: Which custom phishing simulations are available for my organization?
+  - id: GetPhishCampaign
+    intent: List phishing campaigns
+    question: What phishing campaigns have been run?
+  - id: GetPhishResponses
+    intent: List phishing simulation responses
+    question: Who passed or failed each phishing simulation?
+  - id: GetPhishResponsesReport
+    intent: Get phishing responses with metrics
+    question: What are the phishing campaign metrics along with the responses?
+  - id: GetPhishSimulationTemplate
+    intent: Get a phishing simulation template
+    question: How do I retrieve a phishing simulation template by its name?
+  - id: GetPhishSimulationsList
+    intent: List phishing simulations
+    question: What phishing and smishing simulations are available?
+  - id: GetPhishUsers
+    intent: Search phishing test users
+    question: Which users have failed phishing tests?
+  phrasing_ops: 17
   slug: hacware-phishing-api
 - baseURL: https://app.hacware.com
   baseurl_source: declared
   description: The Report API from Hacware — 16 operation(s) for report.
   name: Hacware Report API
+  phrasing_intents:
+  - id: GetAverageDaysTraining
+    intent: Average days to complete training
+    question: How long does it take, on average, for users to finish security training?
+  - id: GetCompanyReport
+    intent: Get the company phishing risk report
+    question: What is my company's overall risk of a phishing breach?
+  - id: GetDarkBreachReport
+    intent: List dark web breached accounts
+    question: Which of our employees' accounts have been found on the dark web?
+  - id: GetDarkWebBreachCount
+    intent: Count dark web breaches per user
+    question: How many dark web breaches are recorded for each user?
+  - id: GetExportAllPhishingHistory
+    intent: Export all phishing simulation failures
+    question: Can I export every phishing simulation failure as a CSV?
+  - id: GetFailedSimulationsCount
+    intent: Count failed phishing simulations
+    question: How many phishing simulations have failed across the company?
+  - id: GetFailedSimulationsReport
+    intent: Report failed phishing simulations by date range
+    question: What does the failed phishing simulation report look like for the last week?
+  - id: GetMultipleFailureCount
+    intent: Count users with multiple phishing failures
+    question: How many users have failed phishing simulations more than once?
+  phrasing_ops: 16
   slug: hacware-report-api
 - baseURL: https://app.hacware.com
   baseurl_source: declared
   description: The Training API from Hacware — 28 operation(s) for training.
   name: Hacware Training API
+  phrasing_intents:
+  - id: AddCourseMember
+    intent: Enroll a user in a course
+    question: How do I enroll a new employee in a security awareness course?
+  - id: GetCourseList
+    intent: List courses in the account
+    question: What courses are available in my account?
+  - id: GetCourseQuiz
+    intent: Get a course or the courses a user is in
+    question: Which course is a particular user enrolled in?
+  - id: GetCourseQuizList
+    intent: List course and quiz recommendations
+    question: What course and quiz recommendations exist for a given topic?
+  - id: GetCourseRecList
+    intent: List course recommendations
+    question: Which course recommendations are available for a given course type?
+  - id: getApiV1TrainCourseListRec
+    intent: List course recommendations and templates
+    question: What course templates are available for a given course type?
+  - id: GetLessonPlanList
+    intent: List lesson plans
+    question: What lesson plans exist in my account?
+  - id: GetQuizRecList
+    intent: List quiz recommendations
+    question: What quiz recommendations exist for a given topic?
+  phrasing_ops: 28
   slug: hacware-training-api
 - baseURL: https://app.hacware.com
   baseurl_source: declared
   description: The User API from Hacware — 9 operation(s) for user.
   name: Hacware User API
+  phrasing_intents:
+  - id: GetUserDeptManagment
+    intent: List departments a user can manage
+    question: Which departments is a given user allowed to manage?
+  - id: GetUserList
+    intent: List all users
+    question: Who are all the users in the security awareness system?
+  - id: GetUserReports
+    intent: Search users by filters
+    question: How do I find users who failed their most recent phishing simulation?
+  - id: GetUserSMSStatus
+    intent: Check a user's SMS status for smishing
+    question: Can I enroll a user in a smishing simulation?
+  - id: GetUserVulnerability
+    intent: Find users by vulnerability score
+    question: Which users have the highest vulnerability scores?
+  - id: GetUserWithEmail
+    intent: Look up a user by email
+    question: What information is stored for a specific user?
+  - id: PostAddUsers
+    intent: Add new users to the system
+    question: How do I bulk add new users to the security awareness platform?
+  - id: PostUserDeptManagment
+    intent: Grant or remove department management
+    question: How do I let a user manage a department?
+  phrasing_ops: 9
   slug: hacware-user-api
 artifact_total: 32
 collections:
@@ -322,7 +559,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
@@ -330,7 +567,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 51.6
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -347,8 +584,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -367,10 +604,13 @@ skill_count: 3
 skills:
 - name: Enroll a user in security training
   slug: hacware-enroll-user-training
+  url: https://artifacts.apis.io/hacware/skills/hacware-enroll-user-training.md
 - name: Onboard a partner and create a customer (multi-tenant)
   slug: hacware-onboard-partner-customer
+  url: https://artifacts.apis.io/hacware/skills/hacware-onboard-partner-customer.md
 - name: Run an AI phishing simulation campaign
   slug: hacware-run-phishing-simulation
+  url: https://artifacts.apis.io/hacware/skills/hacware-run-phishing-simulation.md
 slug: hacware
 tags:
 - Company

@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -297,8 +299,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -317,14 +319,19 @@ skill_count: 5
 skills:
 - name: intentlink-io-block-advertiser
   slug: intentlink-io-block-advertiser
+  url: https://artifacts.apis.io/intentlink-io/skills/intentlink-io-block-advertiser.md
 - name: intentlink-io-manage-user-agents
   slug: intentlink-io-manage-user-agents
+  url: https://artifacts.apis.io/intentlink-io/skills/intentlink-io-manage-user-agents.md
 - name: intentlink-io-shopping-search
   slug: intentlink-io-shopping-search
+  url: https://artifacts.apis.io/intentlink-io/skills/intentlink-io-shopping-search.md
 - name: intentlink-io-sync-and-list-advertisers
   slug: intentlink-io-sync-and-list-advertisers
+  url: https://artifacts.apis.io/intentlink-io/skills/intentlink-io-sync-and-list-advertisers.md
 - name: intentlink-io-withdraw-funds
   slug: intentlink-io-withdraw-funds
+  url: https://artifacts.apis.io/intentlink-io/skills/intentlink-io-withdraw-funds.md
 slug: intentlink-io
 tags:
 - AI Monetization

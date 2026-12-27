@@ -17,7 +17,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: documented
+    agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -41,16 +41,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-12-20'
+  score: 26.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -74,21 +76,6 @@ collections:
   name: API Collection
   slug: open-wahi-wp-json-discovery
 common:
-- group: other
-  href: https://artifacts.apis.io/wahi/overlays/wahi-listing-search-overlay.yaml
-  title: ''
-  type: Overlay
-  url: overlays/wahi-listing-search-overlay.yaml
-- group: agent
-  href: https://artifacts.apis.io/wahi/skills/wahi-search-listings.md
-  title: ''
-  type: AgentSkill
-  url: skills/wahi-search-listings.md
-- group: agent
-  href: https://artifacts.apis.io/wahi/mcp/wahi-mcp.yml
-  title: ''
-  type: MCPServer
-  url: mcp/wahi-mcp.yml
 - group: auth
   href: https://artifacts.apis.io/wahi/security/wahi-domain-security.yml
   title: ''
@@ -139,11 +126,6 @@ common:
   title: ''
   type: Packages
   url: packages/wahi-packages.yml
-- group: agent
-  href: https://artifacts.apis.io/wahi/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
 - group: build
   title: ''
   type: GitHubOrganization
@@ -201,16 +183,29 @@ common:
   title: ''
   type: DataLicense
   url: data-license/wahi-data-license.yml
+coverage:
+  checked: '2026-12-22'
+  detail: 'Marked dead 2026-12-22: Wahi''s consumer platform shut down in November 2026; every wahi.com page now redirects to Johnston & Daniel (redirect_source=wahi).'
+  evidence:
+  - status: 200
+    url: https://wahi.com/
+  reason: defunct
+  state: none
 created: '2026-07-26'
 description: 'Wahi is a Toronto-headquartered Canadian digital real estate platform and licensed brokerage — Wahi Inc., trading as Wahi Realty Inc., Brokerage — founded in 2021 by Benjy Katchen. It runs a consumer home search, an instant home valuation estimate, market data products (Market Pulse, House Price Index), a Wahi Select REALTOR matching service and a cashback program across Ontario, British Columbia, Alberta, Nova Scotia, Saskatchewan and New Brunswick. Wahi sits in the challenger layer of the Canadian listings value chain and does not own the data it surfaces: Canadian residential listings run through CREA, the single national cooperative that operates REALTOR.ca and the Data Distribution Facility (DDF), and Wahi reaches that data as a member brokerage and through a commercial MLS connectivity vendor (Repliers) rather than by operating a feed of its own. Wahi runs no developer programme: there is no developer portal, no api./developer./developers./docs. subdomain (all fail DNS
   resolution), no API key or OAuth credential path, and no RESO Web API certification, RESO Data Dictionary certification, OData service or $metadata document anywhere on its hosts — Wahi appears in neither the RESO certificates directory nor RESO''s Canadian membership roster. The Terms of Use expressly forbid automated access, crawling and scraping, and forbid collecting, copying, storing or redistributing MLS data. It does, however, publish two agent-facing artifacts that a portal-shaped search misses: a 421KB llms.txt at https://wahi.com/llms.txt (Last-Updated 2025-07-20) and an OpenAI-style AI plugin manifest at /.well-known/ai-plugin.json that points to a genuine OpenAPI 3.0.1 "Listing Search API" at https://wahi.com/gpt/openapi.yaml — one anonymous searchListings operation with 30 typed filters over Canadian listings. The spec is still served; the server it names, api.prod.wahi.com/gpt, returns 404, so the contract is published but unserved. A live Apollo GraphQL endpoint exists at
   api.prod.wahi.com/graphql with introspection disabled and robots.txt disallowing it, and the stock WordPress REST API of the marketing CMS remains anonymously callable. Wahi is overwhelmingly an API consumer rather than a producer, but not a zero.'
 image: https://wahi.com/wp-content/uploads/2022/10/wahi-logo.svg
+json_schemas:
+- name: ListingsResponse
+  property_count: 1
+  slug: wahi-listings-response
+jsonld:
+- class_count: 4
+  name: Wahi Context
+  property_count: 38
+  slug: wahi-context
 layout: provider
-mcp_servers:
-- description: ''
-  name: Wahi MCP Server
-  slug: wahi-mcp-yml
 modified: '2026-07-26'
 name: Wahi
 nav: Providers
@@ -218,10 +213,10 @@ network: true
 overview: 'Wahi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Search API, and 1 more. Tagged areas include Real Estate, Canada, Property Listings, MLS, and Valuation.
 
 
-  The Wahi catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Wahi catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Wahi''s developer surface includes authentication, support, engineering blog, and 24 more developer resources.'
+  Wahi''s developer surface includes authentication, support, engineering blog, and 20 more developer resources.'
 random_paper: 25
 rules:
 - authorship: generated
@@ -238,7 +233,7 @@ rules:
   slug: wahi-rules
 score:
   band: thin
-  composite: 28.7
+  composite: 29.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -247,22 +242,22 @@ score:
       mean: 20.6
       score: 17.0
       weight: 0.15
-    base: 29.28
+    base: 30.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.74
+    uncapped: 29.9
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 36.5
+    artifact_dirs: 36
+    catalog_earned: 44.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 63.5
+    catalog_gap: 55.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 1.2
   facets:
     access_clarity: 30.4
     contract_governance: 18.2
-    contract_quality: 43.3
-    developer_ergonomics: 15.7
+    contract_quality: 49.3
+    developer_ergonomics: 14.0
     discoverability: 64.3
     operational_transparency: 4.8
   jurisdiction:
@@ -272,7 +267,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 28.5
+  previous_composite: 28.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -281,16 +276,14 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 1
-    mcp: derived
-    skills: derived
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 17.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -306,10 +299,6 @@ security:
   name: Wahi Domain Security
   slug: wahi-domain-security
   summary_line: TLSv1.3 · DMARC
-skill_count: 1
-skills:
-- name: Search Canadian property listings on Wahi
-  slug: wahi-search-listings
 slug: wahi
 tags:
 - Real Estate

@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -80,7 +82,7 @@ apis:
   description: National Vessel Documentation Center vessel records
   name: United States Coast Guard Vessel Documentation API
   slug: united-states-coast-guard-vessel-documentation-api
-artifact_total: 24
+artifact_total: 25
 collections:
 - collection_type: open
   name: CGMIX Maritime Information Exchange API
@@ -98,6 +100,41 @@ collections:
   name: CGMIX Maritime Information Exchange Equipment Vessel Documentation API
   slug: open-united-states-coast-guard-vessel-documentation-api
 common:
+- group: design
+  href: https://artifacts.apis.io/united-states-coast-guard/rules/united-states-coast-guard-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/united-states-coast-guard-rules.yml
+- group: design
+  href: https://artifacts.apis.io/united-states-coast-guard/rules/united-states-coast-guard-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/united-states-coast-guard-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/united-states-coast-guard/rules/cgmix-maritime-information-exchange-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cgmix-maritime-information-exchange-rules.yml
+- group: design
+  href: https://artifacts.apis.io/united-states-coast-guard/json-ld/united-states-coast-guard-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/united-states-coast-guard-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/united-states-coast-guard/vocabulary/united-states-coast-guard-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/united-states-coast-guard-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/united-states-coast-guard/conformance/united-states-coast-guard-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/united-states-coast-guard-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/united-states-coast-guard/hosts/united-states-coast-guard-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/united-states-coast-guard-hosts.yml
 - group: commercial
   href: https://artifacts.apis.io/united-states-coast-guard/plans/united-states-coast-guard-plans-pricing.yml
   title: ''
@@ -127,6 +164,18 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/uscoastguard
+- group: company
+  title: ''
+  type: Website
+  url: https://navcen.uscg.gov
+coverage:
+  checked: '2026-12-21'
+  detail: The provider's documentation pages return HTML error pages for attempted OpenAPI URLs, with no machine‑readable spec found.
+  evidence:
+  - status: 200
+    url: https://cgmix.uscg.mil/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2024-12-03'
 description: The United States Coast Guard is a branch of the military responsible for enforcing maritime laws, protecting the nation's waterways and coastlines, and ensuring the safety and security of seafarers. They conduct search and rescue operations, respond to environmental disasters, combat illegal drug trafficking and immigration, and conduct security patrols to thwart terrorism threats. The USCG provides public APIs and data services through the CGMIX Maritime Information Exchange, the Navigation Center (NAVCEN), and the National Vessel Documentation Center (NVDC).
 examples:
@@ -172,7 +221,7 @@ network: true
 overview: 'United States Coast Guard publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Equipment API, Incident Reports API, Port State Information API, and 2 more. Tagged areas include Federal Government, Maritime Safety, Vessel Documentation, Emergency Response, and Law Enforcement.
 
 
-  The United States Coast Guard catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.'
+  The United States Coast Guard catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.'
 plans:
 - name: United States Coast Guard Plans Pricing
   plan_count: 3
@@ -205,9 +254,21 @@ rules:
     info: 2
     warn: 3
   slug: united-states-coast-guard-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 91
+  extends:
+  - spectral:oas
+  name: United States Coast Guard API Rules
+  rule_count: 50
+  severity_counts:
+    error: 48
+    hint: 0
+    info: 1
+    warn: 1
+  slug: united-states-coast-guard-rules
 score:
-  band: emerging
-  composite: 25.6
+  band: thin
+  composite: 27.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -216,20 +277,20 @@ score:
       mean: 13.3
       score: 8.0
       weight: 0.15
-    base: 26.37
+    base: 27.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.58
+    uncapped: 27.04
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 57.3
+    artifact_dirs: 23
+    catalog_earned: 59.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.8
+    catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 1.4
   facets:
     access_clarity: 6.4
-    contract_governance: 9.8
+    contract_governance: 22.0
     contract_quality: 58.1
     developer_ergonomics: 9.3
     discoverability: 66.1
@@ -239,22 +300,24 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 25.1
+  previous_composite: 25.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
     score: 8.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -273,4 +336,5 @@ tags:
 - Vessel Documentation
 - Emergency Response
 - Law Enforcement
+website: https://navcen.uscg.gov
 ---

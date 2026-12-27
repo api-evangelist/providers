@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -64,21 +66,116 @@ apis:
   baseurl_source: declared
   description: Batch APIs enable a user to create, update, delete listings in bulk. Batch APIs are asynchronous in nature and we provide mechanisms to poll the API so that you can keep track of the batch completion.
   name: StockX Batch API
+  phrasing_intents:
+  - id: CreateListings
+    intent: Create a batch of listings
+    question: How do I list many items at once?
+  - id: GetListingCreateBatch
+    intent: Check a listing creation batch
+    question: Has my batch of new listings finished processing?
+  - id: GetListingCreateBatchItems
+    intent: See results of a listing creation batch
+    question: Which items in my listing batch succeeded or failed?
+  - id: DeleteListings
+    intent: Delete a batch of listings
+    question: How do I remove many listings in one call?
+  - id: GetListingDeleteBatch
+    intent: Check a listing deletion batch
+    question: Has my batch of deleted listings finished?
+  - id: GetListingDeleteBatchItems
+    intent: Get a batch of listing deletions
+    question: Which items in a listing deletion batch succeeded?
+  - id: UpdateListings
+    intent: Update a batch of listings
+    question: How do I update many listings in one call?
+  - id: GetListingUpdateBatch
+    intent: Check a listing update batch
+    question: Has my batch of updated listings finished?
+  phrasing_ops: 9
   slug: stockx-batch-api
 - baseURL: https://api.stockx.com/v2
   baseurl_source: declared
   description: The StockX Catalog API provides a means for partners to search for catalog data, and request products to be added. Partners can search our Catalog to get StockX product and variant IDs for various pur
   name: StockX Catalog API
+  phrasing_intents:
+  - id: Ingestion
+    intent: Create a catalog ingestion job
+    question: How do I push my product catalog into StockX?
+  - id: IngestionItems
+    intent: Check a catalog ingestion job
+    question: Has my catalog ingestion job finished?
+  - id: GetProduct
+    intent: Get a product's details
+    question: What are the details of a product in the catalog?
+  - id: GetVariant
+    intent: Get a product variant's details
+    question: What are the details of a specific variant of a product?
+  - id: GetVariants
+    intent: List a product's variants
+    question: What variants exist for a product?
+  - id: GetVariantMarketData
+    intent: Get market data for a variant
+    question: What is the highest bid and lowest ask for a variant?
+  - id: GetProductMarketData
+    intent: Get market data for all variants of a product
+    question: What is the best sell price across all variants of a product?
+  - id: GetVariantsByGtin
+    intent: Find a variant by GTIN
+    question: Can I find a product variant by its GTIN?
+  phrasing_ops: 9
   slug: stockx-catalog-api
 - baseURL: https://api.stockx.com/v2
   baseurl_source: declared
   description: Listings APIs enable a seller to programmatically sell on StockX. The APIs enable a user to create, update and delete listings on the marketplace, as well as view and fetch live market data for any li
   name: StockX Listings API
+  phrasing_intents:
+  - id: Create
+    intent: List a product for sale
+    question: How do I list a sneaker for sale?
+  - id: GetAllListings
+    intent: List my seller listings
+    question: Which of my listings are still active?
+  - id: ActivateListing
+    intent: Activate a listing
+    question: How do I turn an inactive listing back on?
+  - id: DeactivateListing
+    intent: Deactivate a listing
+    question: How do I take a listing off the marketplace?
+  - id: Update
+    intent: Change a listing's price or expiry
+    question: Can I lower the price on an existing listing?
+  - id: DeleteListing
+    intent: Delete a listing
+    question: How do I permanently remove a listing?
+  - id: FindById
+    intent: Get one listing
+    question: What is the current ask on a specific listing?
+  - id: FindOperationById
+    intent: Get one listing operation
+    question: What did a specific action on a listing do?
+  phrasing_ops: 9
   slug: stockx-listings-api
 - baseURL: https://api.stockx.com/v2
   baseurl_source: declared
   description: Order APIs enable a user to view all their active orders / sales as well as details for a single order.
   name: StockX Order API
+  phrasing_intents:
+  - id: GetOrders
+    intent: List active selling orders
+    question: Which of my active selling orders are still waiting on a shipment?
+  - id: GetHistoricalOrders
+    intent: List past selling orders
+    question: What selling orders have I completed or canceled in the past?
+  - id: GetOrder
+    intent: Get a selling order
+    question: What are the shipping and payout details for one selling order?
+  - id: GetOrderShipment
+    intent: Download a shipping document
+    question: Can I download the shipping document for an order?
+  - id: GetOrderShipmentDocuments
+    intent: List shipping documents for an order
+    question: Which shipping documents exist for an order?
+  phrasing_ops: 5
   slug: stockx-order-api
 artifact_total: 18
 collections:
@@ -294,7 +391,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 27.7
     contract_governance: 31.8
@@ -302,7 +399,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 38.1
-  previous_composite: 52.6
+  previous_composite: 52.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -319,8 +416,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -339,12 +436,16 @@ skill_count: 4
 skills:
 - name: Bulk-list inventory on StockX with batch operations
   slug: stockx-batch-list-inventory
+  url: https://artifacts.apis.io/stockx/skills/stockx-batch-list-inventory.md
 - name: Create and manage a StockX seller listing
   slug: stockx-create-and-manage-listing
+  url: https://artifacts.apis.io/stockx/skills/stockx-create-and-manage-listing.md
 - name: Search the StockX catalog and read market data
   slug: stockx-search-and-price
+  url: https://artifacts.apis.io/stockx/skills/stockx-search-and-price.md
 - name: Track StockX sales orders and shipping documents
   slug: stockx-track-orders
+  url: https://artifacts.apis.io/stockx/skills/stockx-track-orders.md
 slug: stockx
 tags:
 - Company

@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,29 +48,37 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: agent
+  href: https://artifacts.apis.io/maverick-helicopter/llms/maverick-helicopter-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/maverick-helicopter-llms.txt
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.maverickhelicopter.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.maverickhelicopter.com/privacy-policy
+- group: company
+  title: ''
+  type: Website
+  url: https://maverickhelicopter.com
 - group: other
   href: https://artifacts.apis.io/maverick-helicopter/hosts/maverick-helicopter-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/maverick-helicopter-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/maverick-helicopter/vendors/maverick-helicopter-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/maverick-helicopter-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/maverick-helicopter/security/maverick-helicopter-domain-security.yml
   title: ''
   type: DomainSecurity
   url: security/maverick-helicopter-domain-security.yml
-- group: company
-  title: ''
-  type: Website
-  url: https://maverickhelicopter.com
 coverage:
   checked: '2026-12-19'
   detail: The provider's domain maverick-helicopter.com does not resolve, showing no public API documentation or contracts.
@@ -81,40 +91,42 @@ coverage:
   state: none
 created: '2026-12-15'
 description: Maverick Helicopter is listed in secondary-market harvests but public information about its API offerings is currently unavailable. The company appears in trading venue listings without a dedicated corporate website that confirms its identity or provides developer resources. No official documentation, API specifications, or developer portal could be located, and attempts to verify a candidate domain (www.maverickhelicopter.com) returned a tourism site unrelated to the presumed business. Consequently, details about available APIs, authentication methods, or service endpoints remain unknown at this time.
+image: https://www.maverickhelicopter.com/images/home/las-vegas-tours.jpg
 layout: provider
 modified: '2026-12-15'
 name: Maverick Helicopter
 nav: Providers
 network: true
-overview: Maverick Helicopter is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: Maverick Helicopter is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Aviation, Helicopter, Tourism, Travel, and Services.
 random_paper: 6
 score:
   band: minimal
-  composite: 1.9
+  composite: 8.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.63
+      contribution: -0.99
       facet: regulatory
       mean: 15.1
-      score: 4.2
+      score: 8.5
       weight: 0.15
-    base: 3.57
+    base: 8.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 1.94
+    uncapped: 7.95
   coverage:
-    artifact_dirs: 7
-    catalog_earned: 20.0
+    artifact_dirs: 9
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 95.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 5.8
   facets:
-    access_clarity: 0.0
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 35.7
+    discoverability: 55.4
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -122,16 +134,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 2.2
   provenance:
-    mcp: derived
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 8.5
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -140,9 +154,13 @@ security:
 - kind: domain-security
   name: Maverick Helicopter Domain Security
   slug: maverick-helicopter-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3
 slug: maverick-helicopter
 tags:
-- Company
+- Aviation
+- Helicopter
+- Tourism
+- Travel
+- Services
 website: https://maverickhelicopter.com
 ---

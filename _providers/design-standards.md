@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Rules, capabilities, vocabulary, and linked-data description for an organizational design standards program covering products, interfaces, and APIs.
@@ -54,6 +56,16 @@ apis:
   slug: program
 artifact_total: 6
 common:
+- group: design
+  href: https://artifacts.apis.io/design-standards/rules/design-standards-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/design-standards-rules.yml
+- group: other
+  href: https://artifacts.apis.io/design-standards/hosts/design-standards-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/design-standards-hosts.yml
 - group: commercial
   href: https://artifacts.apis.io/design-standards/plans/design-standards-plans-pricing.yml
   title: ''
@@ -81,6 +93,14 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/api-evangelist
+coverage:
+  checked: '2026-12-21'
+  detail: 'Marked dead 2026-12-21: not a company: the record describes design frameworks and guidelines in general, with no organisation or website behind it.'
+  evidence:
+  - status: topic, not a provider
+    url: https://apis.io/providers/design-standards/
+  reason: defunct
+  state: none
 created: '2025-01-01'
 description: Design Standards encompasses the frameworks, guidelines, and best practices used in product, interface, and system design to ensure consistency, usability, and accessibility. Includes API design guidelines, naming and format conventions, accessibility conformance, deprecation policy, and governance practices.
 finops:
@@ -142,7 +162,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 11.12
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
@@ -163,15 +183,16 @@ score:
     - owner: catalog
       reason: no_resolvable_host
   previous_composite: 11.1
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

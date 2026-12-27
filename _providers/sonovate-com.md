@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Sonovate offers a funding and payments platform with APIs for recruitment agencies, staffing platforms and consultancies.
@@ -110,6 +112,10 @@ common:
   title: ''
   type: Website
   url: https://sonovate.com
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.sonovate.com/products/api
 coverage:
   checked: '2026-12-14'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL spec found on Sonovate's documented API page.
@@ -129,11 +135,11 @@ network: true
 overview: 'Sonovate is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Funding, Payments, Recruiting, Staffing Platforms, and Consultancies.
 
 
-  Sonovate''s developer surface includes engineering blog, getting-started guide, documentation, and 10 more developer resources.'
+  Sonovate''s developer surface includes engineering blog, getting-started guide, documentation, API reference, and 10 more developer resources.'
 random_paper: 3
 score:
   band: emerging
-  composite: 15.9
+  composite: 17.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -142,9 +148,9 @@ score:
       mean: 19.5
       score: 9.3
       weight: 0.15
-    base: 17.43
+    base: 18.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.9
+    uncapped: 17.28
   coverage:
     artifact_dirs: 9
     catalog_earned: 32.0
@@ -152,11 +158,12 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.4
   facets:
     access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 23.3
+    developer_ergonomics: 30.2
     discoverability: 66.1
     operational_transparency: 4.8
   needs_work:
@@ -165,6 +172,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 15.9
   provenance:
     mcp: unknown
   regulatory:
@@ -173,8 +181,9 @@ score:
     regime: Payments
     regime_id: payments
     score: 9.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -192,5 +201,7 @@ tags:
 - Staffing Platforms
 - Consultancies
 - Back Office Automation
+- Fintech
+- Workforce
 website: https://sonovate.com
 ---

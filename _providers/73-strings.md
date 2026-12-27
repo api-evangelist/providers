@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -63,31 +65,112 @@ apis:
   baseurl_source: declared
   description: The **Asset Info APIs**, a RESTful service on 73 Strings, provides detailed company insights, enabling efficient portfolio management, investment analysis, and seamless data retrieval across an organi
   name: 73 Strings Asset Info API
+  phrasing_intents:
+  - id: getAttributeIDs
+    intent: List an org's attribute IDs for data elements
+    question: Which attribute IDs, names and categorical tags are defined for the entity attributes in my org?
+  - id: getEntityBusinessUnits
+    intent: List business units of a company
+    question: Which business units belong to a company?
+  - id: getEntityList
+    intent: List funds and companies a user can access
+    question: Which funds and companies does a user have access to?
+  - id: getEntitySecuritiesList
+    intent: List securities of a company
+    question: What securities does a company hold?
+  - id: getVersionList
+    intent: List funds and companies a user can access
+    question: Which funds and companies does this user have access to?
+  phrasing_ops: 5
   slug: 73-strings-asset-info-api
 - baseURL: https://api-accord-eut-73strings.azure-api.net/documents
   baseurl_source: contract
   description: The **Documents APIs**, a RESTful service on 73 Strings, provides a comprehensive information of the uploaded documents affiliated with the company in the funds across an organization in the 73 String
   name: 73 Strings Documents API
+  phrasing_intents:
+  - id: getDocumentDetailsByDocumentIDAndCompanyID
+    intent: Download a document uploaded to an entity
+    question: How do I download the content of a document uploaded to a company?
+  - id: getDocumentIdForCompanyID
+    intent: List documents uploaded to an entity
+    question: Which documents have been uploaded to a company?
+  phrasing_ops: 2
   slug: 73-strings-documents-api
 - baseURL: https://api-accord-eut-73strings.azure-api.net/financial-data
   baseurl_source: contract
   description: 'The **Financial Data APIs**, a RESTful service on 73 Strings, allows to retrieve comprehensive information of attributes and their values on various cash flow dates in several tags of the Financials, '
   name: 73 Strings Financial Data API
+  phrasing_intents:
+  - id: getAllFinancialTexts
+    intent: Get textual financial data across dates
+    question: How do I pull text values of financial attributes like KPIs over a date range?
+  - id: entityBuFinancialData
+    intent: Get business unit financial data
+    question: How do I get the financial data for a business unit within a company?
+  - id: entityFinancialData
+    intent: Get aggregated financial data for entities
+    question: How do I get the aggregated financial data for several companies?
+  - id: streamEntityFinancialData
+    intent: Stream financial data for entities
+    question: Can financial data be streamed in real time for many entities?
+  - id: entitySecurityFinancialData
+    intent: Get financial data for a company's securities
+    question: How do I get the financial data for a specific security of a company?
+  - id: companyFinancialData
+    intent: Save financial data for a company
+    question: How do I save financial statement metrics for a company?
+  phrasing_ops: 6
   slug: 73-strings-financial-data-api
 - baseURL: https://api-accord-eut-73strings.azure-api.net/qualitative-data
   baseurl_source: contract
   description: The **Qualitative Data APIs**, a RESTful service on the 73 Strings platform, provide structured access to narrative-driven company insights, enabling retrieval of qualitative analysis data such as str
   name: 73 Strings Qualitative Data API
+  phrasing_intents:
+  - id: getCustomAttributeDetails
+    intent: Get custom attributes for entities
+    question: How do I pull custom attribute values for several companies at once?
+  - id: getGeneralDetails
+    intent: Get general details for companies
+    question: What is the name, industry and HQ of a company in my funds?
+  - id: getQualitativeAnalysisData
+    intent: Get qualitative commentary on a company
+    question: What qualitative commentary has been added about a company in a fund?
+  phrasing_ops: 3
   slug: 73-strings-qualitative-data-api
 - baseURL: https://api-accord-eut-73strings.azure-api.net/transactions
   baseurl_source: contract
   description: The <b>Transaction APIs</b> enable external enterprise customers to <b>ingest and retrieve transaction ledger records</b> within the <b>73 Strings platform</b>.<br><br>These APIs are intended for <b>c
   name: 73 Strings Transaction API
+  phrasing_intents:
+  - id: unifiedTransaction-v2
+    intent: Create or update transactions in bulk (V2)
+    question: How do I bulk load transaction records into the 73 Strings platform with the v2 endpoint?
+  - id: unifiedTransaction
+    intent: Create or update transactions in bulk
+    question: Can I upload several investment, realization and valuation transactions in one request?
+  - id: getTransactionData
+    intent: Get transaction ledger data
+    question: How do I pull transaction ledger records for a reporting date?
+  - id: getTransactionTypes
+    intent: List transaction types
+    question: What transaction types are configured for my organization?
+  - id: getTransactionVersions
+    intent: List transaction versions
+    question: Which reporting versions exist for my organization?
+  - id: GTN_FUND_TRANSACTION
+    intent: Process fund-level GTN transactions
+    question: How do I upload fund-level transactions for Gross to Net reporting?
+  phrasing_ops: 6
   slug: 73-strings-transaction-api-api
 - baseURL: https://api-accord-eut-73strings.azure-api.net/captable
   baseurl_source: contract
   description: The **Captable APIs**, a RESTful service on 73 Strings, provides comprehensive capital table data including securities, equity, cash positions, and key financial metrics for entities within an organiz
   name: 73 Strings cap table API
+  phrasing_intents:
+  - id: getCaptableData
+    intent: Get a capital structure snapshot for an entity
+    question: What does the cap table look like for a company entity on a given date?
+  phrasing_ops: 1
   slug: 73-strings-cap-table-api
 artifact_total: 22
 collections:
@@ -351,7 +434,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 74.5
     contract_governance: 18.2
@@ -373,7 +456,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.6
+  previous_composite: 56.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -390,8 +473,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -410,10 +493,13 @@ skill_count: 3
 skills:
 - name: Assemble a cap table and diligence pack for a portfolio company
   slug: 73-strings-captable-and-diligence-pack
+  url: https://artifacts.apis.io/73-strings/skills/73-strings-captable-and-diligence-pack.md
 - name: Ingest a transaction ledger in bulk
   slug: 73-strings-ingest-transaction-ledger
+  url: https://artifacts.apis.io/73-strings/skills/73-strings-ingest-transaction-ledger.md
 - name: Pull financials for a portfolio company
   slug: 73-strings-pull-portfolio-financials
+  url: https://artifacts.apis.io/73-strings/skills/73-strings-pull-portfolio-financials.md
 slug: 73-strings
 tags:
 - Private Markets

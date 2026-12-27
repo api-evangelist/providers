@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -51,23 +53,38 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://search.devbox.sh/v2
   baseurl_source: declared
   description: The Pkg API from Jetify — 1 operation(s) for pkg.
   name: Jetify Pkg API
+  phrasing_intents:
+  - id: getPackage
+    intent: Get information about a Nix package
+    question: What releases, platforms and outputs does a Nix package have?
+  phrasing_ops: 1
   slug: jetify-pkg-api
 - baseURL: https://search.devbox.sh/v2
   baseurl_source: declared
   description: The Resolve API from Jetify — 1 operation(s) for resolve.
   name: Jetify Resolve API
+  phrasing_intents:
+  - id: resolvePackageVersion
+    intent: Resolve a package version to flake installables
+    question: Which flake installable does a Nix package version resolve to?
+  phrasing_ops: 1
   slug: jetify-resolve-api
 - baseURL: https://search.devbox.sh/v2
   baseurl_source: declared
   description: The Search API from Jetify — 1 operation(s) for search.
   name: Jetify Search API
+  phrasing_intents:
+  - id: searchPackages
+    intent: Search the Nixpkgs package repository
+    question: How do I find a Nix package by name or description?
+  phrasing_ops: 1
   slug: jetify-search-api
 artifact_total: 13
 collections:
@@ -306,7 +323,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
@@ -314,7 +331,7 @@ score:
     developer_ergonomics: 41.3
     discoverability: 73.2
     operational_transparency: 11.9
-  previous_composite: 49.1
+  previous_composite: 49.5
   provenance:
     conformance: derived
     contracts:
@@ -330,8 +347,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -351,6 +368,7 @@ skill_count: 1
 skills:
 - name: jetify-resolve-nix-package
   slug: jetify-resolve-package
+  url: https://artifacts.apis.io/jetify/skills/jetify-resolve-package.md
 slug: jetify
 tags:
 - Company

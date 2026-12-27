@@ -187,6 +187,7 @@ skill_count: 1
 skills:
 - name: exittaxestimator-com-mcp-guide
   slug: exittaxestimator-com-mcp-guide
+  url: https://artifacts.apis.io/exittaxestimator-com/skills/exittaxestimator-com-mcp-guide.md
 slug: exittaxestimator-com
 tags:
 - Company

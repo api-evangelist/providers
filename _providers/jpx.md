@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 9
 apis:
 - description: Listed issue master, daily and morning-session OHLCV, minute bars and tick trades (add-on), earnings calendar, and weekly trading by investor type for Tokyo Stock Exchange equities, under /v2/equities
@@ -432,8 +434,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 29.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -453,6 +455,7 @@ skill_count: 1
 skills:
 - name: jquants-cli-usage
   slug: jpx-jquants-cli-usage
+  url: https://artifacts.apis.io/jpx/skills/jpx-jquants-cli-usage.md
 slug: jpx
 tags:
 - Finance

@@ -11,16 +11,16 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
@@ -38,17 +38,19 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.1
-  scored_at: '2026-12-20'
-api_count: 5
+  score: 14.7
+  scored_at: '2026-12-26'
+api_count: 4
 apis:
 - description: The Zurich Open Repository and Archive (ZORA) is UZH's institutional repository for the peer-reviewed research output of the university. Its OAI-PMH 2.0 interface serves metadata for harvesting with n
   name: ZORA Repository OAI-PMH
@@ -59,9 +61,6 @@ apis:
 - description: KlickerUZH is the university's open-source audience-response and interactive-learning platform, developed and hosted by the UZH Department of Banking and Finance. Its backend is a single Apollo GraphQ
   name: KlickerUZH GraphQL API
   slug: klicker-graphql
-- description: UZH self-hosts GitLab for research and teaching code. The GitLab v4 REST API is reachable without credentials for public resources — /api/v4/projects returns project metadata anonymously — while /api/
-  name: UZH GitLab REST API
-  slug: gitlab-api
 - description: UZH's SAML 2.0 identity provider is delivered by SWITCH edu-ID as a hosted, UZH-scoped IdP and registered in the SWITCHaai federation with mdui:DisplayName "University of Zurich". The federation metad
   name: University of Zurich Identity Provider (SWITCH edu-ID, tenant)
   slug: eduid-idp
@@ -187,7 +186,7 @@ modified: '2026-08-30'
 name: University of Zurich
 nav: Providers
 network: true
-overview: 'University of Zurich is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Education, Higher Education, University, Public Research University, and Switzerland.
+overview: 'University of Zurich is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Education, Higher Education, University, Public Research University, and Switzerland.
 
 
   University of Zurich''s developer surface includes engineering blog, support, GitHub presence, authentication, and 20 more developer resources.'
@@ -202,7 +201,7 @@ rate_limits:
   slug: university-of-zurich-rate-limits
 score:
   band: emerging
-  composite: 21.5
+  composite: 23.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -211,24 +210,24 @@ score:
       mean: 18.4
       score: 20.9
       weight: 0.15
-    base: 21.08
+    base: 23.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.45
+    uncapped: 23.76
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 18
     catalog_earned: 44.0
     catalog_earned_first_party: 0.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 2.3
   facets:
     access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 5.2
     developer_ergonomics: 27.9
-    discoverability: 78.6
-    operational_transparency: 9.5
+    discoverability: 89.3
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -237,7 +236,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 21.1
+  previous_composite: 21.5
   provenance:
     conformance: first-party
   regulatory:
@@ -246,8 +245,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 20.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -259,6 +258,10 @@ security:
   name: University of Zurich Domain Security
   slug: university-of-zurich-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: University of Zurich Vulnerability Disclosure
+  slug: university-of-zurich-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: university-of-zurich
 tags:
 - Education

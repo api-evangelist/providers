@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: ViX is the world's largest Spanish-language streaming service offering over 65,000 hours of content across free (ad-supported) and premium subscription tiers. ViX provides programmatic advertising acc
@@ -61,6 +63,45 @@ apis:
   slug: uforia-audio
 artifact_total: 8
 common:
+- group: design
+  href: https://artifacts.apis.io/univision-communications/json-ld/univision-communications-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/univision-communications-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/univision-communications/vocabulary/univision-communications-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/univision-communications-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/univision-communications/hosts/univision-communications-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/univision-communications-hosts.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://corporate.televisaunivision.com/terms-of-use/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://corporate.televisaunivision.com/press/2017/07/11/registering-year-year-audience-gains-unimas-attracted-total-viewers-2-adults-18-49-adults-18-34/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://corporate.televisaunivision.com/privacy-notice/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://corporate.televisaunivision.com/newsroom/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://corporate.televisaunivision.com/our-company/leadership/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://help.televisaunivision.com/
 - group: commercial
   href: https://artifacts.apis.io/univision-communications/plans/univision-communications-plans-pricing.yml
   title: ''
@@ -144,7 +185,7 @@ overview: 'TelevisaUnivision (Univision Communications) is listed with 3 APIs on
   The TelevisaUnivision (Univision Communications) catalog on APIs.io includes 1 JSON-LD context.
 
 
-  TelevisaUnivision (Univision Communications)''s developer surface includes engineering blog, GitHub presence, and 9 more developer resources.'
+  TelevisaUnivision (Univision Communications)''s developer surface includes signup flow, documentation, engineering blog, GitHub presence, and 16 more developer resources.'
 plans:
 - name: TelevisaUnivision (Univision Communications) Plans Pricing
   plan_count: 1
@@ -172,44 +213,45 @@ rate_limits:
   slug: univision-communications-rate-limits
 score:
   band: emerging
-  composite: 15.4
+  composite: 22.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.23
+      contribution: -0.12
       facet: regulatory
       mean: 15.1
-      score: 6.9
+      score: 14.3
       weight: 0.15
-    base: 16.67
+    base: 22.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.44
+    uncapped: 22.43
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 18
     catalog_earned: 54.5
     catalog_earned_first_party: 0.0
     catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 7.0
   facets:
-    access_clarity: 4.3
+    access_clarity: 31.9
     contract_governance: 13.6
     contract_quality: 17.5
     developer_ergonomics: 11.6
-    discoverability: 62.5
+    discoverability: 66.1
     operational_transparency: 9.5
-  previous_composite: 15.1
-  provenance: null
+  previous_composite: 15.4
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 6.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 14.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -178,6 +178,7 @@ skill_count: 1
 skills:
 - name: gallbladdersurgerycost-co-uk-enquiry
   slug: gallbladdersurgerycost-co-uk-enquiry
+  url: https://artifacts.apis.io/gallbladdersurgerycost-co-uk/skills/gallbladdersurgerycost-co-uk-enquiry.md
 slug: gallbladdersurgerycost-co-uk
 tags:
 - Healthcare

@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -330,14 +332,14 @@ rules:
   slug: arkose-labs-rules
 score:
   band: developing
-  composite: 43.5
+  composite: 43.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.08
+      contribution: 3.15
       facet: regulatory
       mean: 15.1
-      score: 35.6
+      score: 36.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -347,7 +349,7 @@ score:
       weight: 0.1
     base: 41.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.53
+    uncapped: 43.61
   coverage:
     artifact_dirs: 34
     catalog_earned: 56.8
@@ -363,7 +365,7 @@ score:
     developer_ergonomics: 55.8
     discoverability: 76.8
     operational_transparency: 35.7
-  previous_composite: 43.4
+  previous_composite: 43.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -378,9 +380,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 36.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

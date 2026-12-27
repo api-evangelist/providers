@@ -18,7 +18,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: false
     cli: na
-    consent_identity: signal
+    consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
@@ -37,16 +37,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.1
-  scored_at: '2026-12-20'
+  score: 0.0
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Nintendo Amiibo Information
@@ -54,6 +56,16 @@ apis:
   slug: amiiboapi
 artifact_total: 2
 common:
+- group: other
+  href: https://artifacts.apis.io/amiiboapi/vendors/amiiboapi-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/amiiboapi-vendors.yml
+- group: other
+  href: https://artifacts.apis.io/amiiboapi/hosts/amiiboapi-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/amiiboapi-hosts.yml
 - group: auth
   href: https://artifacts.apis.io/amiiboapi/security/amiiboapi-domain-security.yml
   title: ''
@@ -92,7 +104,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 3.53
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 9
     catalog_earned: 22.0
     catalog_earned_first_party: 0.0
     catalog_gap: 93.0
@@ -107,15 +119,16 @@ score:
     discoverability: 39.3
     operational_transparency: 0.0
   previous_composite: 3.5
-  provenance: null
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

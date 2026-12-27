@@ -36,8 +36,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -45,9 +47,17 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 0
+coverage:
+  checked: '2026-12-23'
+  detail: 'Marked dead 2026-12-23: Bumped no longer operates (its own record describes it in the past tense); getbumped.com is now listed for sale.'
+  evidence:
+  - status: 'parked: domain for sale'
+    url: https://getbumped.com
+  reason: defunct
+  state: none
 created: '2026-07-17'
 description: Bumped was a Portland, Oregon-based fintech that rewarded consumers with fractional shares of publicly traded stock in the brands and companies they shop with, turning everyday spending and loyalty into equity ownership. Backed by Canaan Partners, the company operated a consumer investing and rewards application before winding down its consumer product. It was surfaced through the Canaan Partners portfolio and added to the API Evangelist network. During enrichment no live public developer surface, API, documentation, package, or well-known discovery endpoint could be located -- the primary domain (bumped.com) no longer resolves and related domains are parked -- so this remains an identity-only profile with no active API artifacts.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bumped.png
@@ -73,7 +83,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 2.56
   coverage:
-    artifact_dirs: 0
+    artifact_dirs: 5
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -100,18 +110,17 @@ score:
     reasons:
     - owner: catalog
       reason: no_resolvable_host
-    - owner: catalog
-      reason: never_enriched
   previous_composite: 2.6
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

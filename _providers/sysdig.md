@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -62,66 +64,221 @@ apis:
   baseurl_source: declared
   description: Audit trail of user and system activities
   name: Sysdig Activity Audit API
+  phrasing_intents:
+  - id: listSecureEvents
+    intent: List runtime security policy violations
+    question: Which runtime policy violations triggered security events in my cluster?
+  - id: listActivityAudit
+    intent: List user and system activity audit events
+    question: Who changed policies or deleted resources in my account recently?
+  phrasing_ops: 2
   slug: sysdig-activity-audit-api
 - baseURL: https://api.us1.sysdig.com
   baseurl_source: declared
   description: Manage monitoring alerts and alert notifications
   name: Sysdig Alerts API
+  phrasing_intents:
+  - id: listAlerts
+    intent: List monitoring alerts
+    question: Which monitoring alerts are configured for my team?
+  - id: createAlert
+    intent: Create a monitoring alert
+    question: How do I create a new alert to watch for high CPU usage?
+  - id: getAlert
+    intent: Get a monitoring alert
+    question: What conditions does a specific alert monitor?
+  - id: updateAlert
+    intent: Update a monitoring alert
+    question: How do I change the conditions of an existing alert?
+  - id: deleteAlert
+    intent: Delete a monitoring alert
+    question: How do I remove an alert I no longer need?
+  phrasing_ops: 5
   slug: sysdig-alerts-api
 - baseURL: https://api.us1.sysdig.com
   baseurl_source: declared
   description: Compliance checks and reporting
   name: Sysdig Compliance API
+  phrasing_intents:
+  - id: listComplianceTasks
+    intent: List compliance evaluation tasks
+    question: Which compliance evaluation tasks have been run on my account?
+  - id: getComplianceResults
+    intent: Get results of a compliance task
+    question: What did a specific compliance task find when it ran?
+  phrasing_ops: 2
   slug: sysdig-compliance-api
 - baseURL: https://api.us1.sysdig.com
   baseurl_source: declared
   description: Create and manage monitoring dashboards
   name: Sysdig Dashboards API
+  phrasing_intents:
+  - id: listDashboards
+    intent: List monitoring dashboards
+    question: Which dashboards exist in my Sysdig team?
+  - id: createDashboard
+    intent: Create a monitoring dashboard
+    question: How do I create a new dashboard for my team?
+  - id: getDashboard
+    intent: Get a monitoring dashboard
+    question: What does a specific dashboard contain?
+  - id: updateDashboard
+    intent: Update a monitoring dashboard
+    question: How do I change an existing dashboard?
+  - id: deleteDashboard
+    intent: Delete a monitoring dashboard
+    question: How do I remove a dashboard?
+  phrasing_ops: 5
   slug: sysdig-dashboards-api
 - baseURL: https://api.us1.sysdig.com
   baseurl_source: declared
   description: Retrieve and create custom events
   name: Sysdig Events API
+  phrasing_intents:
+  - id: listEvents
+    intent: List monitoring events
+    question: What custom events and alerts have been recorded in Sysdig Monitor?
+  - id: createEvent
+    intent: Create a custom event
+    question: How do I record a custom event in Sysdig Monitor?
+  phrasing_ops: 2
   slug: sysdig-events-api
 - baseURL: https://api.us1.sysdig.com
   baseurl_source: declared
   description: Scan container images for vulnerabilities
   name: Sysdig Image Scanning API
+  phrasing_intents:
+  - id: scanImage
+    intent: Scan a container image for vulnerabilities
+    question: How do I trigger a vulnerability scan for a container image?
+  - id: listScannedImages
+    intent: List scanned container images
+    question: Which container images have been scanned?
+  phrasing_ops: 2
   slug: sysdig-image-scanning-api
 - baseURL: https://api.us1.sysdig.com
   baseurl_source: declared
   description: Query and retrieve metrics data
   name: Sysdig Metrics API
+  phrasing_intents:
+  - id: findMetrics
+    intent: Search available metrics by name
+    question: Which metrics are available to alert on?
+  - id: getMetricDescriptors
+    intent: Get descriptors for specified metrics
+    question: What units and type are defined for a metric?
+  phrasing_ops: 2
   slug: sysdig-metrics-api
 - baseURL: https://api.us1.sysdig.com
   baseurl_source: declared
   description: Configure notification channels for alerts
   name: Sysdig Notification Channels API
+  phrasing_intents:
+  - id: listNotificationChannels
+    intent: List alert notification channels
+    question: Which notification channels are set up for alert routing?
+  - id: createNotificationChannel
+    intent: Create a notification channel
+    question: How do I add a new channel for alert notifications?
+  - id: getNotificationChannel
+    intent: Get a notification channel
+    question: What are the settings of one notification channel?
+  - id: updateNotificationChannel
+    intent: Update a notification channel
+    question: How do I change the settings of an existing notification channel?
+  - id: deleteNotificationChannel
+    intent: Delete a notification channel
+    question: How do I remove a notification channel I no longer use?
+  phrasing_ops: 5
   slug: sysdig-notification-channels-api
 - baseURL: https://api.us1.sysdig.com
   baseurl_source: declared
   description: Manage runtime security policies
   name: Sysdig Policies API
+  phrasing_intents:
+  - id: listPolicies
+    intent: List runtime security policies
+    question: What runtime security policies are configured in Sysdig Secure?
+  - id: createPolicy
+    intent: Create a runtime security policy
+    question: How do I create a new runtime security policy?
+  - id: getPolicy
+    intent: Get a runtime security policy
+    question: How do I view one runtime security policy?
+  - id: updatePolicy
+    intent: Update a runtime security policy
+    question: How do I change an existing runtime security policy?
+  - id: deletePolicy
+    intent: Delete a runtime security policy
+    question: How do I delete a runtime security policy?
+  phrasing_ops: 5
   slug: sysdig-policies-api
 - baseURL: https://api.us1.sysdig.com
   baseurl_source: declared
   description: Manage Falco security rules
   name: Sysdig Rules API
+  phrasing_intents:
+  - id: listFalcoRules
+    intent: List Falco security rules
+    question: What custom Falco rules are defined in my Sysdig Secure account?
+  - id: createFalcoRule
+    intent: Create a custom Falco rule
+    question: How do I add a new custom Falco rule to detect a specific runtime threat?
+  - id: getFalcoRule
+    intent: Get a Falco rule
+    question: What does one specific Falco rule contain?
+  - id: updateFalcoRule
+    intent: Update a Falco rule
+    question: How do I change an existing custom Falco rule?
+  - id: deleteFalcoRule
+    intent: Delete a Falco rule
+    question: How do I remove a custom Falco rule?
+  phrasing_ops: 5
   slug: sysdig-rules-api
 - baseURL: https://api.us1.sysdig.com
   baseurl_source: declared
   description: Software Bill of Materials management
   name: Sysdig SBOM API
+  phrasing_intents:
+  - id: getImageSBOM
+    intent: Get an image's SBOM
+    question: What does the SBOM for a container image look like?
+  phrasing_ops: 1
   slug: sysdig-sbom-api
 - baseURL: https://api.us1.sysdig.com
   baseurl_source: declared
   description: Manage teams and team memberships
   name: Sysdig Teams API
+  phrasing_intents:
+  - id: listTeams
+    intent: List teams in the organization
+    question: Which teams exist in my Sysdig organization?
+  - id: createTeam
+    intent: Create a new team
+    question: How do I create a new team for a group of users?
+  - id: getTeam
+    intent: Get a team's details
+    question: What are the details of a specific team?
+  - id: updateTeam
+    intent: Update an existing team
+    question: How do I rename or change an existing team?
+  - id: deleteTeam
+    intent: Delete a team
+    question: How do I delete a team we no longer use?
+  phrasing_ops: 5
   slug: sysdig-teams-api
 - baseURL: https://api.us1.sysdig.com
   baseurl_source: declared
   description: Manage vulnerability findings and scanning results
   name: Sysdig Vulnerabilities API
+  phrasing_intents:
+  - id: listVulnerabilityResults
+    intent: List container image and host vulnerabilities
+    question: Which container images and hosts have vulnerabilities?
+  - id: getImageVulnerabilities
+    intent: Get vulnerabilities for one container image
+    question: What vulnerabilities does a specific container image have?
+  phrasing_ops: 2
   slug: sysdig-vulnerabilities-api
 arazzos:
 - description: Create a custom Falco rule, then create a policy that references it.
@@ -538,13 +695,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 44.52
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 60.5
     catalog_earned_first_party: 8.0
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 27.7
     contract_governance: 13.6
@@ -552,7 +709,7 @@ score:
     developer_ergonomics: 54.7
     discoverability: 71.7
     operational_transparency: 33.3
-  previous_composite: 44.1
+  previous_composite: 44.5
   provenance:
     agentic_access: derived
     contracts:
@@ -566,8 +723,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

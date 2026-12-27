@@ -22,7 +22,7 @@ agent_readiness:
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
-    dry_run_mode: false
+    dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: verified
@@ -34,20 +34,22 @@ agent_readiness:
     model_metadata: partial
     onboarding_descriptor: false
     openapi_examples: partial
-    operation_distinctiveness: distinct
+    operation_distinctiveness: false
     oss_agent_tooling: true
     oss_license_coverage: full
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.7
-  scored_at: '2026-12-20'
+  score: 48.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 54
   human_in_the_loop: 0
@@ -55,23 +57,8 @@ agentic_access:
   operation_count: 108
   slug: eigenpal-agentic-access
   summary_line: 108 operations · 54 acting
-api_count: 1
+api_count: 2
 apis:
-- baseURL: https://studio.eigenpal.com
-  baseurl_source: declared
-  description: Inspect runnable workflow and agent automations, their versions, triggers, and source sync state.
-  name: Eigenpal Automations API
-  slug: eigenpal-automations-api
-- baseURL: https://studio.eigenpal.com
-  baseurl_source: declared
-  description: Manage datasets, examples, evaluators, experiment batches, evaluator scores, and run promotion workflows.
-  name: Eigenpal Evaluation API
-  slug: eigenpal-evaluation-api
-- baseURL: https://studio.eigenpal.com
-  baseurl_source: declared
-  description: Upload reusable files for later run or dataset use.
-  name: Eigenpal Files API
-  slug: eigenpal-files-api
 - baseURL: https://studio.eigenpal.com
   baseurl_source: declared
   description: Authenticate and inspect the current API context.
@@ -112,7 +99,42 @@ apis:
   description: Upload, inspect, version, download, and delete tenant-scoped DOCX and XLSX templates.
   name: Eigenpal Templates API
   slug: eigenpal-templates-api
-artifact_total: 24
+- baseURL: https://api.eigenpal.com
+  baseurl_source: declared
+  description: 'Replace personal data in documents with realistic fake values, in batches: upload, review each proposed change, download the copies. A batch is private to the person who created it and is deleted auto'
+  name: Eigenpal Anonymizer API
+  slug: eigenpal-anonymizer-api
+- baseURL: https://api.eigenpal.com
+  baseurl_source: declared
+  description: Inspect runnable workflow and agent automations, their versions, triggers, and source sync state. Move YAML workflows between folders and delete automations.
+  name: Eigenpal Automations API
+  slug: eigenpal-automations-api
+- baseURL: https://api.eigenpal.com
+  baseurl_source: declared
+  description: Manage datasets, examples, evaluators, experiment batches, evaluator scores, and run promotion workflows.
+  name: Eigenpal Evaluation API
+  slug: eigenpal-evaluation-api
+- baseURL: https://api.eigenpal.com
+  baseurl_source: declared
+  description: Upload reusable files for later run or dataset use.
+  name: Eigenpal Files API
+  slug: eigenpal-files-api
+- baseURL: https://api.eigenpal.com
+  baseurl_source: declared
+  description: Release a project, roll it back, and see where it runs. A release is one Git tag (`v1.4.0`, or `<folder>/v1.4.0` for a project in a folder) on a build that went live; its number identifies all automat
+  name: Eigenpal Projects API
+  slug: eigenpal-projects-api
+- baseURL: https://api.eigenpal.com
+  baseurl_source: declared
+  description: Routes say, for each environment, which repository, branch and folder its projects live in; owners and admins add them, with the Git tokens they need. Tokens are encrypted at rest and never returned.
+  name: Eigenpal Promotion API
+  slug: eigenpal-promotion-api
+- baseURL: https://api.eigenpal.com
+  baseurl_source: declared
+  description: 'Set, list and delete organization-wide and project variables by name. Secret values are write-only: they are stored encrypted and never returned.'
+  name: Eigenpal Variables API
+  slug: eigenpal-variables-api
+artifact_total: 71
 asyncapis:
 - description: ''
   name: Eigenpal Webhooks
@@ -134,6 +156,53 @@ collections:
   name: Eigenpal Automations Runs API
   slug: open-eigenpal-runs-api
 common:
+- group: design
+  href: https://artifacts.apis.io/eigenpal/rules/eigenpal-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/eigenpal-rules.yml
+- group: design
+  href: https://artifacts.apis.io/eigenpal/json-ld/eigenpal-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/eigenpal-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/eigenpal/vocabulary/eigenpal-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/eigenpal-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/eigenpal/a2a/eigenpal-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/eigenpal-a2a.yml
+- group: other
+  href: https://artifacts.apis.io/eigenpal/hosts/eigenpal-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/eigenpal-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/eigenpal/integrations/eigenpal-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/eigenpal-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/eigenpal/vendors/eigenpal-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/eigenpal-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.eigenpal.com
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.eigenpal.com/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.eigenpal.com/privacy-policy
 - group: company
   title: ''
   type: Blog
@@ -141,7 +210,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/eigenpal/capabilities/eigenpal-capability-edges.yml
   title: Eigenpal Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/eigenpal-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/eigenpal/agentic-access/eigenpal-agentic-access.yml
@@ -292,76 +361,208 @@ common:
 created: '2026-07-17'
 description: EigenPal is an AI document-automation platform that replaces manual document reading and data entry for enterprises. Teams build directed graphs of typed steps (workflows) or Git-backed agents that parse, extract, classify, transform, and route data from messy scans, handwritten forms, invoices, KYC documents, claims, shipping forms, contracts, and receipts. Workflows are authored as plain files, evaluated against datasets with automated scoring before going live, and deployed on-prem or in the cloud. A public REST API, TypeScript and Python SDKs, and a CLI let developers start and monitor runs, manage files and datasets, collect human reviews, run evaluation experiments, and receive signed run-lifecycle webhooks.
 image: https://www.eigenpal.com/og-image.png
+json_schemas:
+- name: AuthCheckResponse
+  property_count: 10
+  slug: eigenpal-auth-check-response
+- name: CreateEmailServerRequest
+  property_count: 0
+  slug: eigenpal-create-email-server-request
+- name: CreateFolderRequest
+  property_count: 3
+  slug: eigenpal-create-folder-request
+- name: CreatedTemplate
+  property_count: 14
+  slug: eigenpal-created-template
+- name: DeleteFolderResponse
+  property_count: 2
+  slug: eigenpal-delete-folder-response
+- name: EmailServer
+  property_count: 0
+  slug: eigenpal-email-server
+- name: ExperimentDetail
+  property_count: 18
+  slug: eigenpal-experiment-detail
+- name: ExtractorCalibration
+  property_count: 11
+  slug: eigenpal-extractor-calibration
+- name: Folder
+  property_count: 8
+  slug: eigenpal-folder
+- name: HumanReviewApproveResponse
+  property_count: 1
+  slug: eigenpal-human-review-approve-response
+- name: HumanReviewFieldResponse
+  property_count: 1
+  slug: eigenpal-human-review-field-response
+- name: HumanReviewListResponse
+  property_count: 2
+  slug: eigenpal-human-review-list-response
+- name: HumanReviewRejectResponse
+  property_count: 1
+  slug: eigenpal-human-review-reject-response
+- name: HumanReviewTaskDetail
+  property_count: 38
+  slug: eigenpal-human-review-task-detail
+- name: HumanReviewTaskResponse
+  property_count: 1
+  slug: eigenpal-human-review-task-response
+- name: ListEmailServersResponse
+  property_count: 4
+  slug: eigenpal-list-email-servers-response
+- name: ListFoldersResponse
+  property_count: 0
+  slug: eigenpal-list-folders-response
+- name: ListModelsResponse
+  property_count: 2
+  slug: eigenpal-list-models-response
+- name: ListTemplatesResponse
+  property_count: 2
+  slug: eigenpal-list-templates-response
+- name: ParsingReadiness
+  property_count: 6
+  slug: eigenpal-parsing-readiness
+- name: ProjectStatus
+  property_count: 13
+  slug: eigenpal-project-status
+- name: PromoteRunRequest
+  property_count: 1
+  slug: eigenpal-promote-run-request
+- name: PromoteRunResponse
+  property_count: 4
+  slug: eigenpal-promote-run-response
+- name: RunAccepted
+  property_count: 4
+  slug: eigenpal-run-accepted
+- name: RunCancelResponse
+  property_count: 5
+  slug: eigenpal-run-cancel-response
+- name: RunReviewExpectedArtifacts
+  property_count: 1
+  slug: eigenpal-run-review-expected-artifacts
+- name: RunReviewExpectedFileCopyRequest
+  property_count: 2
+  slug: eigenpal-run-review-expected-file-copy-request
+- name: RunReviewHealthResponse
+  property_count: 5
+  slug: eigenpal-run-review-health-response
+- name: RunReviewRequest
+  property_count: 5
+  slug: eigenpal-run-review-request
+- name: Run
+  property_count: 34
+  slug: eigenpal-run
+- name: RunStartBody
+  property_count: 6
+  slug: eigenpal-run-start-body
+- name: RunStartMultipartRequest
+  property_count: 5
+  slug: eigenpal-run-start-multipart-request
+- name: RunTraceResponse
+  property_count: 1
+  slug: eigenpal-run-trace-response
+- name: TemplateFileReferenceRequest
+  property_count: 4
+  slug: eigenpal-template-file-reference-request
+- name: TemplateReplaceRequest
+  property_count: 1
+  slug: eigenpal-template-replace-request
+- name: Template
+  property_count: 13
+  slug: eigenpal-template
+- name: TemplateStagingRequest
+  property_count: 2
+  slug: eigenpal-template-staging-request
+- name: TestEmailServerRequest
+  property_count: 1
+  slug: eigenpal-test-email-server-request
+- name: TestEmailServerResponse
+  property_count: 0
+  slug: eigenpal-test-email-server-response
+- name: UpdateEmailServerRequest
+  property_count: 0
+  slug: eigenpal-update-email-server-request
+- name: UpdateFolderRequest
+  property_count: 2
+  slug: eigenpal-update-folder-request
+- name: VerificationSubmit
+  property_count: 9
+  slug: eigenpal-verification-submit
+jsonld:
+- class_count: 120
+  name: Eigenpal Context
+  property_count: 244
+  slug: eigenpal-context
 layout: provider
 modified: '2026-10-06'
 name: Eigenpal
 nav: Providers
 network: true
-overview: 'Eigenpal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Automations API, Evaluation API, Files API, and 8 more. Tagged areas include Company, Document Processing, Artificial Intelligence, Workflow Automation, and Machine Learning.
+overview: 'Eigenpal publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Metadata API, Reviews API, Runs API, and 12 more. Tagged areas include Company, Document Processing, Artificial Intelligence, Workflow Automation, and Machine Learning.
 
 
-  The Eigenpal catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Eigenpal catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Eigenpal''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, CLI, changelog, and 27 more developer resources.'
+  Eigenpal''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, CLI, changelog, and 37 more developer resources.'
 random_paper: 37
 rules:
 - authorship: generated
-  effective_rule_count: 112
+  effective_rule_count: 113
   extends:
   - spectral:oas
   name: Eigenpal API Rules
-  rule_count: 71
+  rule_count: 72
   severity_counts:
-    error: 56
+    error: 54
     hint: 0
-    info: 2
-    warn: 13
+    info: 3
+    warn: 15
   slug: eigenpal-rules
 score:
-  band: developing
-  composite: 45.0
+  band: strong
+  composite: 60.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.53
+      contribution: 1.16
       facet: regulatory
       mean: 15.1
-      score: 11.6
+      score: 22.8
       weight: 0.15
     - against: peer mean
-      contribution: -0.71
+      contribution: 5.4
       facet: upsert
       mean: 7.06
-      score: 0.0
+      score: 61.1
       weight: 0.1
-    base: 46.22
+    base: 53.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.99
+    uncapped: 60.39
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 41.5
+    artifact_dirs: 40
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 15.4
   facets:
-    access_clarity: 0.0
-    contract_governance: 18.2
-    contract_quality: 71.7
+    access_clarity: 23.4
+    contract_governance: 22.0
+    contract_quality: 81.6
     developer_ergonomics: 69.2
     discoverability: 73.2
     operational_transparency: 38.1
-  previous_composite: 44.8
+  previous_composite: 45.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 11
+      marker_coverage: 40.0
+      total: 15
     mcp: derived
     skills: derived
   regulatory:
@@ -369,13 +570,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 22.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
-    score: 0.0
+    score: 61.1
 screenshot: https://apis.io/screenshots/eigenpal/eigenpal-2026-07-25T213002.png
 security:
 - kind: authentication
@@ -388,12 +589,15 @@ security:
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
-- name: Evaluate an EigenPal automation (eval-first)
+- name: evaluate-an-eigenpal-automation-eval-first
   slug: eigenpal-evaluate-an-automation
-- name: Review production runs and feed fixes back
+  url: https://artifacts.apis.io/eigenpal/skills/eigenpal-evaluate-an-automation.md
+- name: review-production-runs-and-feed-fixes-back
   slug: eigenpal-review-and-improve-runs
-- name: Run an EigenPal workflow on a document
+  url: https://artifacts.apis.io/eigenpal/skills/eigenpal-review-and-improve-runs.md
+- name: run-an-eigenpal-workflow-on-a-document
   slug: eigenpal-run-a-workflow
+  url: https://artifacts.apis.io/eigenpal/skills/eigenpal-run-a-workflow.md
 slug: eigenpal
 tags:
 - Company

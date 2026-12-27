@@ -1,36 +1,32 @@
 ---
 access_model:
-  confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
-  pricing: freemium
+  confidence: high
+  label: Free to use · Sandbox self-serve, production approval required
+  onboarding: unknown
+  pricing: free
   public: false
   source:
-  - plans
-  - authentication
-  - security
+  - https://www.tremendous.com/pricing/
+  - https://developers.tremendous.com/docs/production-api-access
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: documented
     markdown_negotiation: na
     mcp_registry_listing: na
     mcp_server: false
@@ -42,16 +38,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-12-20'
+  score: 30.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -61,9 +59,9 @@ agentic_access:
   summary_line: 22 operations · 8 acting
 api_count: 1
 apis:
-- baseURL: https://testflight.tremendous.com/api/v2
+- baseURL: https://api.tremendous.com/api/v2
   baseurl_source: declared
-  description: Manage reward presentation and product catalogs
+  description: 'Part of the single Tremendous REST API (one published OpenAPI spec, split here by resource): reusable campaign templates that control reward presentation and product catalogs. Production base https://'
   name: Tremendous Campaigns API
   phrasing_intents:
   - id: listCampaigns
@@ -74,9 +72,9 @@ apis:
     question: What are the details of one specific campaign?
   phrasing_ops: 2
   slug: tremendous-campaigns-api
-- baseURL: https://testflight.tremendous.com/api/v2
+- baseURL: https://api.tremendous.com/api/v2
   baseurl_source: declared
-  description: Manage funding sources for sending rewards
+  description: 'Part of the single Tremendous REST API (one published OpenAPI spec, split here by resource): the funding sources used to pay for rewards. Production base https://api.tremendous.com/api/v2; free Sandbo'
   name: Tremendous Funding Sources API
   phrasing_intents:
   - id: listFundingSources
@@ -84,9 +82,9 @@ apis:
     question: Which funding sources can I pay out to?
   phrasing_ops: 1
   slug: tremendous-funding-sources-api
-- baseURL: https://testflight.tremendous.com/api/v2
+- baseURL: https://api.tremendous.com/api/v2
   baseurl_source: declared
-  description: View and manage invoices
+  description: 'Part of the single Tremendous REST API (one published OpenAPI spec, split here by resource): invoices used to fund the account balance. Production base https://api.tremendous.com/api/v2; free Sandbox '
   name: Tremendous Invoices API
   phrasing_intents:
   - id: listInvoices
@@ -97,9 +95,9 @@ apis:
     question: What are the details of one invoice?
   phrasing_ops: 2
   slug: tremendous-invoices-api
-- baseURL: https://testflight.tremendous.com/api/v2
+- baseURL: https://api.tremendous.com/api/v2
   baseurl_source: declared
-  description: Manage organization members
+  description: 'Part of the single Tremendous REST API (one published OpenAPI spec, split here by resource): team members of an organization. Production base https://api.tremendous.com/api/v2; free Sandbox at https:/'
   name: Tremendous Members API
   phrasing_intents:
   - id: listMembers
@@ -110,9 +108,9 @@ apis:
     question: How do I invite a new person to our organization?
   phrasing_ops: 2
   slug: tremendous-members-api
-- baseURL: https://testflight.tremendous.com/api/v2
+- baseURL: https://api.tremendous.com/api/v2
   baseurl_source: declared
-  description: Create and manage reward orders
+  description: 'Part of the single Tremendous REST API (one published OpenAPI spec, split here by resource): reward orders, the core send flow (idempotent via external_id). Production base https://api.tremendous.com/'
   name: Tremendous Orders API
   phrasing_intents:
   - id: listOrders
@@ -129,9 +127,9 @@ apis:
     question: How do I approve an order that is waiting for manual approval?
   phrasing_ops: 4
   slug: tremendous-orders-api
-- baseURL: https://testflight.tremendous.com/api/v2
+- baseURL: https://api.tremendous.com/api/v2
   baseurl_source: declared
-  description: Manage organizations (team accounts)
+  description: 'Part of the single Tremendous REST API (one published OpenAPI spec, split here by resource): organizations (separate parts of a business within one account). Production base https://api.tremendous.com'
   name: Tremendous Organizations API
   phrasing_intents:
   - id: listOrganizations
@@ -145,9 +143,9 @@ apis:
     question: What are the details of one organization?
   phrasing_ops: 3
   slug: tremendous-organizations-api
-- baseURL: https://testflight.tremendous.com/api/v2
+- baseURL: https://api.tremendous.com/api/v2
   baseurl_source: declared
-  description: Browse available payout products and gift cards
+  description: 'Part of the single Tremendous REST API (one published OpenAPI spec, split here by resource): the catalog of payout products and gift cards. Production base https://api.tremendous.com/api/v2; free Sand'
   name: Tremendous Products API
   phrasing_intents:
   - id: listProducts
@@ -155,9 +153,9 @@ apis:
     question: What gift cards and prepaid cards can I send to a recipient?
   phrasing_ops: 1
   slug: tremendous-products-api
-- baseURL: https://testflight.tremendous.com/api/v2
+- baseURL: https://api.tremendous.com/api/v2
   baseurl_source: declared
-  description: Manage individual rewards within orders
+  description: 'Part of the single Tremendous REST API (one published OpenAPI spec, split here by resource): individual rewards within orders. Production base https://api.tremendous.com/api/v2; free Sandbox at https:'
   name: Tremendous Rewards API
   phrasing_intents:
   - id: getReward
@@ -168,9 +166,9 @@ apis:
     question: Can I resend the email or text that delivered a reward?
   phrasing_ops: 2
   slug: tremendous-rewards-api
-- baseURL: https://testflight.tremendous.com/api/v2
+- baseURL: https://api.tremendous.com/api/v2
   baseurl_source: declared
-  description: Configure webhook notifications
+  description: 'Part of the single Tremendous REST API (one published OpenAPI spec, split here by resource): webhook notifications for reward and order events. Production base https://api.tremendous.com/api/v2; free '
   name: Tremendous Webhooks API
   phrasing_intents:
   - id: listWebhooks
@@ -190,7 +188,7 @@ apis:
     question: How do I check that my endpoint receives webhook events?
   phrasing_ops: 5
   slug: tremendous-webhooks-api
-artifact_total: 35
+artifact_total: 45
 collections:
 - collection_type: open
   name: Tremendous API
@@ -223,6 +221,111 @@ collections:
   name: Tremendous Campaigns Webhooks API
   slug: open-tremendous-webhooks-api
 common:
+- group: design
+  href: https://artifacts.apis.io/tremendous/rules/tremendous-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tremendous-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tremendous/rules/tremendous-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tremendous-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tremendous/rules/tremendous-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tremendous-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tremendous/data-model/tremendous-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/tremendous-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/tremendous/conventions/tremendous-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/tremendous-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/tremendous/conventions/tremendous-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/tremendous-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/tremendous/sandbox/tremendous-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/tremendous-sandbox.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.tremendous.com/products/security/
+- group: auth
+  href: https://artifacts.apis.io/tremendous/security/tremendous-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/tremendous-trust-center.yml
+- group: design
+  href: https://artifacts.apis.io/tremendous/errors/tremendous-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/tremendous-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/tremendous/conformance/tremendous-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tremendous-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/tremendous/overlays/tremendous-campaigns-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/tremendous-campaigns-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/tremendous/llms/tremendous-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/tremendous-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/tremendous/well-known/tremendous-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/tremendous-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/tremendous/hosts/tremendous-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/tremendous-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/tremendous/integrations/tremendous-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/tremendous-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/tremendous/vendors/tremendous-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/tremendous-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/tremendous/packages/tremendous-packages.yml
+  title: ''
+  type: Packages
+  url: packages/tremendous-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.tremendous.com/terms
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.tremendous.com/newsroom/
+- group: start
+  title: ''
+  type: Login
+  url: https://app.tremendous.com/auth/login
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.tremendous.com/reference
 - group: commercial
   href: https://artifacts.apis.io/tremendous/plans/tremendous-plans-pricing.yml
   title: ''
@@ -241,7 +344,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/tremendous/capabilities/tremendous-capability-edges.yml
   title: Tremendous Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/tremendous-capability-edges.yml
 - group: operate
   title: ''
@@ -342,8 +445,24 @@ common:
   title: ''
   type: Blog
   url: https://www.tremendous.com/blog
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.tremendous.com/pricing/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.tremendous.com/products/security/
+- group: operate
+  title: ''
+  type: Support
+  url: mailto:developers@tremendous.com
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.tremendous.com/privacy/
 created: '2025-02-08'
-description: Tremendous allows businesses to send rewards, incentives, and payouts worldwide using their simple API and dashboard. Access 2000+ payout methods including US and global bank transfers, Amazon.com gift cards, Visa and Mastercard prepaid cards, PayPal, Venmo, and charity donations. Supports multi-product rewards (recipient choice) and single-product rewards.
+description: Tremendous is the global payouts platform for businesses sending gift cards and money at scale. Its API automates reward delivery across 200+ countries and regions, with 2,300+ payout options for recipients to choose from, including gift cards, prepaid Visa cards, bank transfers, and more. The API includes webhooks, reusable campaign templates, and a free sandbox, and the platform handles currency conversion, language translation, reporting, and fraud controls. No subscription, platform costs, or hidden fees. $3B delivered worldwide and trusted by 25,000+ organizations.
 examples:
 - key_count: 2
   name: Tremendous Create Order Example
@@ -358,12 +477,36 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/tremendous.png
 json_schemas:
+- name: Campaign
+  property_count: 5
+  slug: tremendous-campaign
+- name: CreateOrderRequest
+  property_count: 3
+  slug: tremendous-create-order-request
+- name: FundingSource
+  property_count: 4
+  slug: tremendous-funding-source
+- name: Invoice
+  property_count: 7
+  slug: tremendous-invoice
+- name: Member
+  property_count: 5
+  slug: tremendous-member
 - name: Tremendous Order
   property_count: 6
   slug: tremendous-order
+- name: Organization
+  property_count: 5
+  slug: tremendous-organization
 - name: Tremendous Product
   property_count: 7
   slug: tremendous-product
+- name: Reward
+  property_count: 8
+  slug: tremendous-reward
+- name: Webhook
+  property_count: 4
+  slug: tremendous-webhook
 json_structures:
 - name: Tremendous Order Structure
   property_count: 0
@@ -374,27 +517,27 @@ jsonld:
   property_count: 16
   slug: tremendous-context
 layout: provider
-modified: '2026-05-19'
+modified: '2026-12-21'
 name: Tremendous
 nav: Providers
 network: true
 overview: 'Tremendous publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Campaigns API, Funding Sources API, Invoices API, and 6 more. Tagged areas include Employee Incentives, Global Payouts, Incentives, Market Research, and Payouts.
 
 
-  The Tremendous catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Tremendous catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Tremendous'' developer surface includes authentication, documentation, signup flow, sandbox, changelog, engineering blog, and 20 more developer resources.'
+  Tremendous'' developer surface includes sandbox, API reference, authentication, documentation, signup flow, changelog, engineering blog, and 45 more developer resources.'
 plans:
 - name: Tremendous Plans Pricing
-  plan_count: 6
+  plan_count: 1
   slug: tremendous-plans-pricing
 - name: Tremendous Price Estimates
   plan_count: 0
   slug: tremendous-price-estimates
 random_paper: 14
 rate_limits:
-- limit_count: 5
+- limit_count: 1
   name: Tremendous Rate Limits
   slug: tremendous-rate-limits
 rules:
@@ -409,6 +552,18 @@ rules:
     info: 1
     warn: 4
   slug: tremendous-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 114
+  extends:
+  - spectral:oas
+  name: Tremendous API Rules
+  rule_count: 73
+  severity_counts:
+    error: 68
+    hint: 0
+    info: 3
+    warn: 2
+  slug: tremendous-rules
 - authorship: generated
   effective_rule_count: 61
   extends:
@@ -427,15 +582,15 @@ scopes:
   slug: tremendous-scopes
   summary_line: 3 scopes · authorizationCode
 score:
-  band: developing
-  composite: 51.1
+  band: strong
+  composite: 62.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.65
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 32.8
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -443,41 +598,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.2
+    base: 58.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.15
+    uncapped: 62.71
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 75.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 40.0
+    artifact_dirs: 39
+    catalog_earned: 81.8
+    catalog_earned_first_party: 16.0
+    catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.8
+  delta: 11.6
   facets:
-    access_clarity: 42.6
-    contract_governance: 27.3
-    contract_quality: 66.4
-    developer_ergonomics: 44.2
-    discoverability: 73.2
-    operational_transparency: 35.7
-  previous_composite: 53.9
+    access_clarity: 72.3
+    contract_governance: 22.0
+    contract_quality: 73.0
+    developer_ergonomics: 48.8
+    discoverability: 75.0
+    operational_transparency: 47.6
+  previous_composite: 51.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 9
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 45.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -494,7 +651,11 @@ security:
 - kind: vulnerability-disclosure
   name: Tremendous Vulnerability Disclosure
   slug: tremendous-vulnerability-disclosure
-  summary_line: no policy recorded
+  summary_line: Intigriti
+- kind: trust-center
+  name: Tremendous Trust Center
+  slug: tremendous-trust-center
+  summary_line: SOC 2 Type II, HIPAA, GDPR
 slug: tremendous
 tags:
 - Employee Incentives

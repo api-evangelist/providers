@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: The OTX DirectConnect API provides programmatic access to the LevelBlue Open Threat Exchange, an open community threat-intelligence platform. It exposes indicators (IPs, domains, hostnames, file hashe
@@ -57,16 +59,46 @@ apis:
   baseurl_source: declared
   description: Endpoints for managing and searching alarm messages.
   name: LevelBlue Alarms API
+  phrasing_intents:
+  - id: getAlarms
+    intent: List security alarms
+    question: What security alarms are showing up in my USM Anywhere account?
+  - id: getAlarmsByAlarmId
+    intent: Get one alarm's details
+    question: What triggered a specific alarm?
+  - id: getAlarmsByAlarmIdLabels
+    intent: List labels on an alarm
+    question: Which labels are attached to a particular alarm?
+  - id: putAlarmsByAlarmIdLabelsByLabelId
+    intent: Tag an alarm with a label
+    question: How do I tag an alarm so it's easier to find later?
+  - id: deleteAlarmsByAlarmIdLabelsByLabelId
+    intent: Remove a label from an alarm
+    question: Can I untag an alarm by removing its label?
+  phrasing_ops: 5
   slug: levelblue-alarms-api
 - baseURL: https://your-subdomain.alienvault.cloud/api/2.0
   baseurl_source: declared
   description: Endpoints for managing and searching events.
   name: LevelBlue Events API
+  phrasing_intents:
+  - id: getEvents
+    intent: List events from USM Anywhere
+    question: How do I pull events from a particular sensor or plugin?
+  - id: getEventsByEventId
+    intent: Get one event by UUID
+    question: How do I see the full details of a single event?
+  phrasing_ops: 2
   slug: levelblue-events-api
 - baseURL: https://otx.alienvault.com/api/v1
   baseurl_source: declared
   description: Endpoint for OAuth 2.0 functionality.
   name: LevelBlue O Auth API
+  phrasing_intents:
+  - id: postOauthToken
+    intent: Get an OAuth bearer token
+    question: How do I get a bearer token to call the USM Anywhere API?
+  phrasing_ops: 1
   slug: levelblue-oauth-api
 artifact_total: 17
 asyncapis:
@@ -337,7 +369,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 36.2
     contract_governance: 18.2
@@ -345,7 +377,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 33.3
-  previous_composite: 50.9
+  previous_composite: 51.0
   provenance:
     conformance: derived
     contracts:
@@ -365,8 +397,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -389,8 +421,10 @@ skill_count: 2
 skills:
 - name: Search and export USM Anywhere events
   slug: levelblue-search-events
+  url: https://artifacts.apis.io/levelblue/skills/levelblue-search-events.md
 - name: Triage USM Anywhere alarms
   slug: levelblue-triage-alarms
+  url: https://artifacts.apis.io/levelblue/skills/levelblue-triage-alarms.md
 slug: levelblue
 tags:
 - Company

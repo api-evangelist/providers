@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 17
 apis:
 - description: API7 Enterprise Developer Portal APIs allow creation and management of developer portal resources.
@@ -59,81 +61,200 @@ apis:
   baseurl_source: declared
   description: The A2A API from API7.ai — 2 operation(s) for a2a.
   name: API7.ai A2A API
+  phrasing_intents:
+  - id: post_a2a_agent
+    intent: Call an agent over A2A JSON-RPC
+    question: How do I call an agent over A2A JSON-RPC?
+  - id: get_a2a_agent_well_known_agent_card_json
+    intent: Get an agent's agent card
+    question: Where is an agent's agent card published?
+  phrasing_ops: 2
   slug: api7-a2a-api
 - baseURL: http://test1.com
   baseurl_source: declared
   description: The Anything API from API7.ai — 4 operation(s) for anything.
   name: API7.ai Anything API
+  phrasing_intents:
+  - id: get_anything
+    intent: Echo back anything sent to the server
+    question: How do I send a request body and get it echoed back?
+  - id: get_anything_body_match
+    intent: Match a request body and echo it back
+    question: Can I send a body and have it returned only if it matches a pattern?
+  - id: post_anything_body_match
+    intent: Send a body and get it echoed back
+    question: How do I send a JSON body and get it echoed back?
+  - id: get_anything_johndoe_hello
+    intent: Say hello to a named user
+    question: How do I say hello to a specific person through the API?
+  - id: get_anything_user_userid_profile
+    intent: Get a user's profile
+    question: How do I fetch a user's profile by ID?
+  phrasing_ops: 5
   slug: api7-anything-api
 - baseURL: http://test1.com
   baseurl_source: declared
   description: The API7.ai API API from API7.ai — 1 operation(s) for api7.ai api.
   name: API7.ai API7.ai API
+  phrasing_intents:
+  - id: get_v1_v1id
+    intent: List model aliases my key can access
+    question: Which model aliases can my API key use?
+  - id: post_v1_v1id
+    intent: Run batch, file and fine-tuning jobs
+    question: How do I run batch processing on a v1 model?
+  phrasing_ops: 2
   slug: api7-api7-ai-api-api
 - baseURL: http://test1.com
   baseurl_source: declared
   description: The Apisix API from API7.ai — 7 operation(s) for apisix.
   name: API7.ai Apisix API
+  phrasing_intents:
+  - id: put_apisix_admin_plugin_metadata_http_logger
+    intent: Update the HTTP logger plugin metadata
+    question: How do I change the HTTP logger plugin's metadata?
+  - id: get_apisix_admin_plugins_pluginName
+    intent: Get a plugin's JSON Schema definition
+    question: What does the JSON Schema look like for a given plugin?
+  - id: put_apisix_admin_routes_body_match
+    intent: Update the body match route
+    question: How do I change the body match route configuration?
+  - id: get_apisix_admin_schema_resource
+    intent: Get the JSON Schema for an admin resource
+    question: What JSON Schema does the admin API use to validate a resource?
+  - id: get_apisix_admin_secrets
+    intent: List configured secret manager integrations
+    question: Which secret managers are configured in APISIX?
+  - id: patch_apisix_admin_services_srv_custom_var
+    intent: Patch a custom variable on a service
+    question: How do I change a custom variable on a service?
+  - id: put_apisix_admin_adminid
+    intent: Update an admin user
+    question: How do I change an admin user's details?
+  phrasing_ops: 7
   slug: api7-apisix-api
 - baseURL: http://test1.com
   baseurl_source: declared
   description: The Audio API from API7.ai — 1 operation(s) for audio.
   name: API7.ai Audio API
+  phrasing_intents:
+  - id: post_v1_audio_audioid
+    intent: Send text to be spoken
+    question: How do I turn text into speech with a custom audio ID?
+  phrasing_ops: 1
   slug: api7-audio-api
 - baseURL: http://test1.com
   baseurl_source: declared
   description: The Debug API from API7.ai — 1 operation(s) for debug.
   name: API7.ai Debug API
+  phrasing_intents:
+  - id: get_debug_pprof_heap
+    intent: Download the heap profile for debugging
+    question: How do I get a heap profile for debugging memory issues?
+  phrasing_ops: 1
   slug: api7-debug-api
 - baseURL: http://test1.com
   baseurl_source: declared
   description: The Fine Tuning API from API7.ai — 1 operation(s) for fine tuning.
   name: API7.ai Fine Tuning API
+  phrasing_intents:
+  - id: post_v1_fine_tuning_jobs
+    intent: Start a fine-tuning job
+    question: How do I fine-tune a model with my own training data?
+  phrasing_ops: 1
   slug: api7-fine-tuning-api
 - baseURL: http://test1.com
   baseurl_source: declared
   description: The Get API from API7.ai — 1 operation(s) for get.
   name: API7.ai Get API
+  phrasing_intents:
+  - id: get_get
+    intent: Send a GET request to the API7 endpoint
+    question: How do I call the simple GET endpoint on API7?
+  phrasing_ops: 1
   slug: api7-get-api
 - baseURL: http://test1.com
   baseurl_source: declared
   description: The Images API from API7.ai — 1 operation(s) for images.
   name: API7.ai Images API
+  phrasing_intents:
+  - id: post_v1_images_imageid
+    intent: Edit an image with a prompt
+    question: How do I edit a generated image by describing changes?
+  phrasing_ops: 1
   slug: api7-images-api
 - baseURL: http://test1.com
   baseurl_source: declared
   description: The Livez API from API7.ai — 1 operation(s) for livez.
   name: API7.ai Livez API
+  phrasing_intents:
+  - id: get_livez
+    intent: Check whether the proxy listener is alive
+    question: Is the API7 proxy listener up and running?
+  phrasing_ops: 1
   slug: api7-livez-api
 - baseURL: http://test1.com
   baseurl_source: declared
   description: The Messages API from API7.ai — 1 operation(s) for messages.
   name: API7.ai Messages API
+  phrasing_intents:
+  - id: post_v1_messages_count_tokens
+    intent: Count tokens in a messages request
+    question: How many tokens would a prompt take up before sending it to an Anthropic-backed model?
+  phrasing_ops: 1
   slug: api7-messages-api
 - baseURL: http://test1.com
   baseurl_source: declared
   description: The Metrics API from API7.ai — 1 operation(s) for metrics.
   name: API7.ai Metrics API
+  phrasing_intents:
+  - id: get_metrics
+    intent: List metrics
+    question: What metrics are available for my API?
+  phrasing_ops: 1
   slug: api7-metrics-api
 - baseURL: http://test1.com
   baseurl_source: declared
   description: The Readyz API from API7.ai — 1 operation(s) for readyz.
   name: API7.ai Readyz API
+  phrasing_intents:
+  - id: get_readyz
+    intent: Check whether the instance should receive traffic
+    question: Is my instance ready to receive traffic right now?
+  phrasing_ops: 1
   slug: api7-readyz-api
 - baseURL: http://test1.com
   baseurl_source: declared
   description: The Status API from API7.ai — 1 operation(s) for status.
   name: API7.ai Status API
+  phrasing_intents:
+  - id: get_status_config
+    intent: Inspect the active or rejected configuration
+    question: What is the current active configuration?
+  phrasing_ops: 1
   slug: api7-status-api
 - baseURL: http://test1.com
   baseurl_source: declared
   description: The Videos API from API7.ai — 2 operation(s) for videos.
   name: API7.ai Videos API
+  phrasing_intents:
+  - id: get_v1_videos_videoId
+    intent: Get a text-to-video task
+    question: Has my text-to-video generation finished?
+  - id: get_v1_videos_videoId_content
+    intent: Download a generated video
+    question: How do I download the video once it's ready?
+  phrasing_ops: 2
   slug: api7-videos-api
 - baseURL: http://test1.com
   baseurl_source: declared
   description: The Chat Completions API from API7.ai — 1 operation(s) for chat completions.
   name: API7.ai Chat Completions API
+  phrasing_intents:
+  - id: post_v1_chat_completions
+    intent: Send a chat request with audio input and output
+    question: Can I send a chat request with audio input and get audio output back?
+  phrasing_ops: 1
   slug: api7-chat-completions-api
 artifact_total: 34
 asyncapis:
@@ -386,7 +507,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 50.05
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 81.8
     catalog_earned_first_party: 16.0
     catalog_gap: 33.3
@@ -419,8 +540,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

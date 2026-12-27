@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: full
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -62,41 +64,96 @@ apis:
   baseurl_source: declared
   description: The Leagues API from SportsGameOdds — 1 operation(s) for leagues.
   name: SportsGameOdds Leagues API
+  phrasing_intents:
+  - id: listLeagues
+    intent: List supported sports leagues
+    question: Which leagues are supported for betting odds?
+  phrasing_ops: 1
   slug: sportsgameodds-leagues-api
 - baseURL: https://api.sportsgameodds.com/v1
   baseurl_source: declared
   description: The Markets API from SportsGameOdds — 1 operation(s) for markets.
   name: SportsGameOdds Markets API
+  phrasing_intents:
+  - id: listMarkets
+    intent: List supported betting markets
+    question: What market types does the sports betting odds API support?
+  phrasing_ops: 1
   slug: sportsgameodds-markets-api
 - baseURL: https://api.sportsgameodds.com/v1
   baseurl_source: declared
   description: The Players API from SportsGameOdds — 2 operation(s) for players.
   name: SportsGameOdds Players API
+  phrasing_intents:
+  - id: listPlayers
+    intent: List players
+    question: Which players are on a given team?
+  - id: getPlayer
+    intent: Get a player's stats and props odds
+    question: What are a player's stats and props odds?
+  phrasing_ops: 2
   slug: sportsgameodds-players-api
 - baseURL: https://api.sportsgameodds.com/v1
   baseurl_source: declared
   description: The Sports API from SportsGameOdds — 1 operation(s) for sports.
   name: SportsGameOdds Sports API
+  phrasing_intents:
+  - id: listSports
+    intent: List sports and their leagues
+    question: Which sports and leagues does the sports odds API support?
+  phrasing_ops: 1
   slug: sportsgameodds-sports-api
 - baseURL: https://api.sportsgameodds.com/v1
   baseurl_source: declared
   description: The Stats API from SportsGameOdds — 1 operation(s) for stats.
   name: SportsGameOdds Stats API
+  phrasing_intents:
+  - id: listStats
+    intent: Get statistical data for events
+    question: What stats are available for a particular game?
+  phrasing_ops: 1
   slug: sportsgameodds-stats-api
 - baseURL: https://api.sportsgameodds.com/v1
   baseurl_source: declared
   description: The Teams API from SportsGameOdds — 2 operation(s) for teams.
   name: SportsGameOdds Teams API
+  phrasing_intents:
+  - id: listTeams
+    intent: List teams in a sport or league
+    question: Which teams play in the NBA?
+  - id: getTeam
+    intent: Get a team by ID
+    question: What are the details of a specific team?
+  phrasing_ops: 2
   slug: sportsgameodds-teams-api
 - baseURL: https://api.sportsgameodds.com/v1
   baseurl_source: declared
   description: The Account API from SportsGameOdds, for account.
   name: SportsGameOdds Account API
+  phrasing_intents:
+  - id: getAccountUsage
+    intent: Get current API usage metrics
+    question: How many API requests have I used so far?
+  - id: getUsageData
+    intent: Get rate-limits and usage for my API key
+    question: What rate limits apply to my API key?
+  phrasing_ops: 2
   slug: sportsgameodds-account-api
 - baseURL: https://api.sportsgameodds.com/v1
   baseurl_source: declared
   description: Get info about Events (includes odds, results, teams, and other metadata)
   name: SportsGameOdds Events API
+  phrasing_intents:
+  - id: listEvents
+    intent: List sporting events
+    question: Which football games are scheduled for this weekend?
+  - id: getEvent
+    intent: Get a sporting event and its odds
+    question: What are the live odds and scores for a specific game?
+  - id: streamEvents
+    intent: Stream live sporting events over WebSocket
+    question: How do I get live updates on a single event?
+  phrasing_ops: 3
   slug: sportsgameodds-events-api
 artifact_total: 38
 collections:
@@ -411,13 +468,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 57.43
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 77.4
     catalog_earned_first_party: 12.0
     catalog_gap: 37.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 0.0
   facets:
     access_clarity: 57.4
     contract_governance: 31.8
@@ -425,7 +482,7 @@ score:
     developer_ergonomics: 78.4
     discoverability: 73.2
     operational_transparency: 11.9
-  previous_composite: 54.7
+  previous_composite: 57.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -442,8 +499,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

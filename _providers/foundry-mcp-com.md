@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 52.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 267
   human_in_the_loop: 3
@@ -291,7 +293,7 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 25.5
     contract_governance: 22.0
@@ -299,7 +301,7 @@ score:
     developer_ergonomics: 34.2
     discoverability: 68.3
     operational_transparency: 0.0
-  previous_composite: 39.2
+  previous_composite: 39.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -316,8 +318,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -336,16 +338,22 @@ skill_count: 6
 skills:
 - name: actors
   slug: foundry-mcp-com-actors
+  url: https://artifacts.apis.io/foundry-mcp-com/skills/foundry-mcp-com-actors.md
 - name: chat
   slug: foundry-mcp-com-chat
+  url: https://artifacts.apis.io/foundry-mcp-com/skills/foundry-mcp-com-chat.md
 - name: combat
   slug: foundry-mcp-com-combat
+  url: https://artifacts.apis.io/foundry-mcp-com/skills/foundry-mcp-com-combat.md
 - name: foundry-mcp-com-create-actor
   slug: foundry-mcp-com-create-actor
+  url: https://artifacts.apis.io/foundry-mcp-com/skills/foundry-mcp-com-create-actor.md
 - name: foundry-mcp-com-create-and-broadcast-journal
   slug: foundry-mcp-com-create-and-broadcast-journal
+  url: https://artifacts.apis.io/foundry-mcp-com/skills/foundry-mcp-com-create-and-broadcast-journal.md
 - name: foundry-mcp-com-run-combat
   slug: foundry-mcp-com-run-combat
+  url: https://artifacts.apis.io/foundry-mcp-com/skills/foundry-mcp-com-run-combat.md
 slug: foundry-mcp-com
 tags:
 - FoundryVTT

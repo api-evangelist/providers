@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -65,16 +67,46 @@ apis:
   baseurl_source: spec
   description: The Batch API from Kit For AI — 1 operation(s) for batch.
   name: Kit For AI Batch API
+  phrasing_intents:
+  - id: convertBatch
+    intent: Convert files or URLs in bulk
+    question: How do I convert a batch of documents and URLs in one request?
+  phrasing_ops: 1
   slug: kitforai-batch-api
 - baseURL: https://kitforai.com
   baseurl_source: spec
   description: The Convert API from Kit For AI — 1 operation(s) for convert.
   name: Kit For AI Convert API
+  phrasing_intents:
+  - id: convertDocument
+    intent: Convert a document or URL to Markdown or JSON
+    question: How do I turn a PDF or Word document into Markdown?
+  phrasing_ops: 1
   slug: kitforai-convert-api
 - baseURL: https://kitforai.com
   baseurl_source: spec
   description: The Knowledge Bases API from Kit For AI — 4 operation(s) for knowledge bases.
   name: Kit For AI Knowledge Bases API
+  phrasing_intents:
+  - id: getApiV1KnowledgeBases
+    intent: List my knowledge bases
+    question: Which knowledge bases do I have in Kit for AI?
+  - id: postApiV1KnowledgeBases
+    intent: Create a knowledge base
+    question: How do I create a new knowledge base for my docs?
+  - id: getApiV1KnowledgeBasesById
+    intent: Read a knowledge base as one Markdown document
+    question: What documents are in a knowledge base, joined into one Markdown file?
+  - id: deleteApiV1KnowledgeBasesById
+    intent: Delete a knowledge base
+    question: How do I delete a knowledge base I no longer need?
+  - id: postApiV1KnowledgeBasesByIdDocuments
+    intent: Attach a converted document to a knowledge base
+    question: How do I add a converted document to a knowledge base?
+  - id: searchKnowledgeBase
+    intent: Search a knowledge base for passages
+    question: How do I find the most relevant passages in a knowledge base?
+  phrasing_ops: 6
   slug: kitforai-knowledge-bases-api
 artifact_total: 11
 common:
@@ -293,13 +325,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 52.8
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 52.8
     catalog_earned_first_party: 12.0
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 78.7
     contract_governance: 35.6
@@ -307,7 +339,7 @@ score:
     developer_ergonomics: 41.9
     discoverability: 55.4
     operational_transparency: 23.8
-  previous_composite: 52.7
+  previous_composite: 52.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -327,8 +359,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

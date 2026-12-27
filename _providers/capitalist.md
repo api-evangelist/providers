@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -65,26 +67,57 @@ apis:
   baseurl_source: declared
   description: 'The first generation of the Capitalist API: a single HTTP POST endpoint at https://api.capitalist.net where an `operation` form field selects the call (get_accounts, import_batch_advanced, process_bat'
   name: Capitalist Payments API (v1, deprecated)
+  phrasing_intents:
+  - id: postRoot
+    intent: Send a Capitalist API request
+    question: How do I call any Capitalist API operation through the single entrypoint?
+  phrasing_ops: 1
   slug: capitalist-capitalist-payments-api-api
 - baseURL: https://api2.capitalist.net
   baseurl_source: declared
   description: The account API from Capitalist — 1 operation(s) for account.
   name: Capitalist Account API
+  phrasing_intents:
+  - id: getV1AccountList
+    intent: List my accounts
+    question: Which accounts do I have in Capitalist?
+  phrasing_ops: 1
   slug: capitalist-account-api
 - baseURL: https://api2.capitalist.net
   baseurl_source: declared
   description: The exchange API from Capitalist — 1 operation(s) for exchange.
   name: Capitalist Exchange API
+  phrasing_intents:
+  - id: postV1Exchange
+    intent: Exchange funds between accounts
+    question: How do I move funds from one account to another?
+  phrasing_ops: 1
   slug: capitalist-exchange-api
 - baseURL: https://api2.capitalist.net
   baseurl_source: declared
   description: The payment API from Capitalist — 3 operation(s) for payment.
   name: Capitalist Payment API
+  phrasing_intents:
+  - id: postV1Payment
+    intent: Pay a user request
+    question: How do I pay a user request through the payment API?
+  - id: getV1PaymentDocumentByDocumentId
+    intent: Get a payment document
+    question: Can I fetch a payment document by its document ID?
+  - id: getV1PaymentByUserRequestId
+    intent: Get a payment by user request ID
+    question: How do I look up a payment by the user request ID?
+  phrasing_ops: 3
   slug: capitalist-payment-api
 - baseURL: https://api2.capitalist.net
   baseurl_source: declared
   description: The rate API from Capitalist — 1 operation(s) for rate.
   name: Capitalist Rate API
+  phrasing_intents:
+  - id: getV1Rate
+    intent: Get a currency conversion rate
+    question: What is the exchange rate from USD to EUR?
+  phrasing_ops: 1
   slug: capitalist-rate-api
 artifact_total: 18
 asyncapis:
@@ -343,7 +376,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 31.8
@@ -351,7 +384,7 @@ score:
     developer_ergonomics: 52.9
     discoverability: 66.1
     operational_transparency: 31.0
-  previous_composite: 49.1
+  previous_composite: 49.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -368,8 +401,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 24.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -388,10 +421,13 @@ skill_count: 3
 skills:
 - name: capitalist-create-payout
   slug: capitalist-create-payout
+  url: https://artifacts.apis.io/capitalist/skills/capitalist-create-payout.md
 - name: capitalist-reconcile-payouts
   slug: capitalist-reconcile-payouts
+  url: https://artifacts.apis.io/capitalist/skills/capitalist-reconcile-payouts.md
 - name: capitalist-treasury-exchange
   slug: capitalist-treasury-exchange
+  url: https://artifacts.apis.io/capitalist/skills/capitalist-treasury-exchange.md
 slug: capitalist
 tags:
 - Bulk Payouts

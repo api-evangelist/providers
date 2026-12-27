@@ -18,7 +18,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 19.1
-  scored_at: '2026-12-20'
+  score: 22.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -96,7 +98,7 @@ apis:
   description: Create and manage webhooks
   name: Smartlook Webhooks API
   slug: smartlook-webhooks-api
-artifact_total: 22
+artifact_total: 25
 collections:
 - collection_type: open
   name: Smartlook REST Events API
@@ -120,10 +122,74 @@ collections:
   name: Smartlook REST Events Webhooks API
   slug: open-smartlook-webhooks-api
 common:
+- group: design
+  href: https://artifacts.apis.io/smartlook/rules/smartlook-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/smartlook-rules.yml
+- group: design
+  href: https://artifacts.apis.io/smartlook/json-ld/smartlook-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/smartlook-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/smartlook/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/smartlook/data-model/smartlook-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/smartlook-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/smartlook/conformance/smartlook-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/smartlook-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/smartlook/llms/smartlook-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/smartlook-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/smartlook/well-known/smartlook-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/smartlook-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/smartlook/hosts/smartlook-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/smartlook-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/smartlook/integrations/smartlook-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/smartlook-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/smartlook/vendors/smartlook-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/smartlook-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/smartlook/packages/smartlook-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/smartlook-packages.yml
+- group: build
+  href: https://artifacts.apis.io/smartlook/packages/smartlook-packages.yml
+  title: ''
+  type: Packages
+  url: packages/smartlook-packages.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.smartlook.com/docs/getting-started
 - group: other
   href: https://artifacts.apis.io/smartlook/capabilities/smartlook-capability-edges.yml
   title: Smartlook Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/smartlook-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/smartlook/agentic-access/smartlook-agentic-access.yml
@@ -202,6 +268,14 @@ common:
   title: ''
   type: BlogPosts
   url: blogs/blogs.json
+coverage:
+  checked: '2026-12-23'
+  detail: Provider documentation is publicly available but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL spec could be retrieved from any discovered host.
+  evidence:
+  - status: 404
+    url: https://api.eu.smartlook.cloud/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-06-13'
 description: Smartlook is a product analytics and session recording platform that helps businesses understand how users interact with their web and mobile applications. The platform offers a REST API for programmatically accessing session replays, heatmaps, funnel analysis, event analytics, and visitor behavior insights. Developers can retrieve data across four primary resources—Visitors, Events, Funnels, and Sessions—using bearer token authentication against regional API endpoints. Smartlook supports multiple data regions and provides SDK integrations for web, iOS, Android, and cross-platform frameworks including Cordova and React Native.
 finops:
@@ -213,6 +287,13 @@ finops:
   slug: smartlook-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/smartlook.png
+json_schemas:
+- name: AnyValue
+  property_count: 0
+  slug: smartlook-any-value
+- name: Session
+  property_count: 15
+  slug: smartlook-session
 jsonld:
 - class_count: 14
   name: Smartlook Context
@@ -229,14 +310,14 @@ overview: 'Smartlook publishes 1 API contract, indexed on the [APIs.io](https://
   The Smartlook catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Smartlook''s developer surface includes authentication, documentation, engineering blog, pricing, and 14 more developer resources.'
+  Smartlook''s developer surface includes getting-started guide, authentication, documentation, engineering blog, pricing, and 26 more developer resources.'
 plans:
 - name: Smartlook Plans Pricing
   plan_count: 4
   slug: smartlook-plans-pricing
 random_paper: 28
 rate_limits:
-- limit_count: 0
+- limit_count: 3
   name: Smartlook Rate Limits
   slug: smartlook-rate-limits
 rules:
@@ -253,8 +334,8 @@ rules:
     warn: 2
   slug: smartlook-rules
 score:
-  band: thin
-  composite: 31.8
+  band: developing
+  composite: 42.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -269,41 +350,50 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.79
+    base: 43.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.84
+    uncapped: 42.48
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 60.0
+    artifact_dirs: 31
+    catalog_earned: 72.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.0
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 10.7
   facets:
     access_clarity: 6.4
-    contract_governance: 27.3
-    contract_quality: 59.9
-    developer_ergonomics: 20.9
-    discoverability: 66.1
-    operational_transparency: 19.0
-  previous_composite: 31.4
+    contract_governance: 45.5
+    contract_quality: 66.5
+    developer_ergonomics: 41.3
+    discoverability: 83.9
+    operational_transparency: 26.2
+  previous_composite: 31.8
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -317,6 +407,11 @@ security:
   name: Smartlook Domain Security
   slug: smartlook-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: smartlook-search-visitor-info
+  slug: smartlook-search-visitor-info
+  url: https://artifacts.apis.io/smartlook/skills/smartlook-search-visitor-info.md
 slug: smartlook
 tags:
 - Product Analytics

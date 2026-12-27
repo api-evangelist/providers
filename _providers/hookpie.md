@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 53.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -344,7 +346,7 @@ scopes:
   summary_line: 3 scopes
 score:
   band: strong
-  composite: 57.2
+  composite: 57.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -359,9 +361,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.14
+    base: 54.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.2
+    uncapped: 57.87
   coverage:
     artifact_dirs: 27
     catalog_earned: 61.5
@@ -369,13 +371,13 @@ score:
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 31.8
     contract_quality: 67.4
     developer_ergonomics: 43.6
-    discoverability: 85.0
+    discoverability: 91.7
     operational_transparency: 59.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -383,7 +385,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.3
+  previous_composite: 57.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -400,8 +402,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -424,10 +426,13 @@ skill_count: 3
 skills:
 - name: hookpie-account-and-billing
   slug: hookpie-account-and-billing
+  url: https://artifacts.apis.io/hookpie/skills/hookpie-account-and-billing.md
 - name: hookpie-receive-webhooks
   slug: hookpie-receive-webhooks
+  url: https://artifacts.apis.io/hookpie/skills/hookpie-receive-webhooks.md
 - name: hookpie-relay-webhooks
   slug: hookpie-relay-webhooks
+  url: https://artifacts.apis.io/hookpie/skills/hookpie-relay-webhooks.md
 slug: hookpie
 tags:
 - Company

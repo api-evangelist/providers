@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Create attractive blogs easily, to share
@@ -54,6 +56,16 @@ apis:
   slug: telegraph
 artifact_total: 2
 common:
+- group: other
+  href: https://artifacts.apis.io/telegraph/hosts/telegraph-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/telegraph-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/telegraph/integrations/telegraph-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/telegraph-integration-edges.yml
 - group: auth
   href: https://artifacts.apis.io/telegraph/security/telegraph-domain-security.yml
   title: ''
@@ -62,7 +74,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://telegra.ph/api
+  url: https://telegra.ph/
 - group: other
   title: ''
   type: PublicAPIsListing
@@ -75,11 +87,11 @@ modified: '2026-05-28'
 name: Telegraph
 nav: Providers
 network: true
-overview: Telegraph is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Social and Public APIs.
+overview: Telegraph is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Social, Public APIs, Publishing, API, and Bot.
 random_paper: 36
 score:
   band: minimal
-  composite: 4.0
+  composite: 4.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -88,34 +100,35 @@ score:
       mean: 15.1
       score: 3.3
       weight: 0.15
-    base: 5.79
+    base: 6.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 4.02
+    uncapped: 4.91
   coverage:
-    artifact_dirs: 4
-    catalog_earned: 22.0
+    artifact_dirs: 9
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 93.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.9
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 9.3
-    discoverability: 39.3
+    discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 3.5
-  provenance: null
+  previous_composite: 4.0
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 3.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -131,5 +144,9 @@ slug: telegraph
 tags:
 - Social
 - Public APIs
-website: https://telegra.ph/api
+- Publishing
+- API
+- Bot
+- Instant View - Social - Public APIs
+website: https://telegra.ph/
 ---

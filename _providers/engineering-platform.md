@@ -21,7 +21,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     cli: na
-    consent_identity: signal
+    consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: true
@@ -40,16 +40,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.5
-  scored_at: '2026-12-20'
+  score: 56.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1446
   human_in_the_loop: 33
@@ -22172,7 +22174,7 @@ rules:
   slug: engineering-platform-rules
 score:
   band: exemplar
-  composite: 66.6
+  composite: 67.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -22187,9 +22189,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 60.93
+    base: 61.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.63
+    uncapped: 67.34
   coverage:
     artifact_dirs: 34
     catalog_earned: 68.0
@@ -22197,15 +22199,15 @@ score:
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.8
+  delta: 0.0
   facets:
     access_clarity: 53.2
     contract_governance: 45.5
     contract_quality: 70.8
     developer_ergonomics: 64.5
-    discoverability: 80.4
+    discoverability: 87.5
     operational_transparency: 47.6
-  previous_composite: 69.4
+  previous_composite: 67.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -22222,8 +22224,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -22250,12 +22252,16 @@ skill_count: 4
 skills:
 - name: engineering-platform-api-versions-crud
   slug: engineering-platform-api-versions-crud
+  url: https://artifacts.apis.io/engineering-platform/skills/engineering-platform-api-versions-crud.md
 - name: engineering-platform-create-api-and-check-status
   slug: engineering-platform-create-api-and-check-status
+  url: https://artifacts.apis.io/engineering-platform/skills/engineering-platform-create-api-and-check-status.md
 - name: engineering-platform-create-response-with-comment
   slug: engineering-platform-create-response-with-comment
+  url: https://artifacts.apis.io/engineering-platform/skills/engineering-platform-create-response-with-comment.md
 - name: engineering-platform-create-update-delete-collection-request
   slug: engineering-platform-create-update-delete-collection-request
+  url: https://artifacts.apis.io/engineering-platform/skills/engineering-platform-create-update-delete-collection-request.md
 slug: engineering-platform
 tags:
 - APIs.io

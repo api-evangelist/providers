@@ -15,17 +15,17 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -39,16 +39,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-12-20'
+  score: 27.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -93,7 +95,7 @@ apis:
   description: The Review API from BigOven — 6 operation(s) for review.
   name: BigOven Review API
   slug: bigoven-review-api
-artifact_total: 143
+artifact_total: 177
 collections:
 - collection_type: open
   name: 1,000,000+ Recipe and Grocery List API (v2) Collection API
@@ -114,6 +116,66 @@ collections:
   name: 1,000,000+ and Grocery List API (v2) Collection Recipe API
   slug: open-bigoven-recipe-api
 common:
+- group: design
+  href: https://artifacts.apis.io/bigoven/rules/bigoven-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bigoven-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bigoven/rules/bigoven-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bigoven-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bigoven/json-ld/bigoven-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/bigoven-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/bigoven/vocabulary/bigoven-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/bigoven-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/bigoven/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/bigoven/data-model/bigoven-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/bigoven-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/bigoven/errors/bigoven-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/bigoven-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/bigoven/conformance/bigoven-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/bigoven-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/bigoven/well-known/bigoven-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bigoven-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bigoven/hosts/bigoven-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/bigoven-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/bigoven/integrations/bigoven-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/bigoven-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/bigoven/vendors/bigoven-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/bigoven-vendors.yml
 - group: agent
   href: https://artifacts.apis.io/bigoven/agentic-access/bigoven-agentic-access.yml
   title: ''
@@ -172,6 +234,14 @@ common:
   title: ''
   type: FinOps
   url: finops/bigoven-finops.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.bigoven.com/site/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.bigoven.com/site/terms
 created: '2026-06-13'
 description: BigOven is a recipe and meal planning platform providing access to over 1,000,000 recipes via a REST API. Developers can search recipes, retrieve nutritional information, manage cloud-based grocery lists, and build diet and meal planning features. The API is offered by Aisle Ahead, Inc. and supports commercial food, nutrition, diet, and grocery applications.
 examples:
@@ -461,6 +531,90 @@ json_schemas:
 - name: API2.Result
   property_count: 3
   slug: api2.result
+- name: API2.Controllers.WebAPI.GroceryListController.PostGroceryListRecipeRequest
+  property_count: 3
+  slug: bigoven-api2-controllers-web-api-grocery-list-controller-post-grocery-list-recipe-request
+- name: API2.Controllers.WebAPI.GroceryListController.PostGroceryListSyncRequest
+  property_count: 2
+  slug: bigoven-api2-controllers-web-api-grocery-list-controller-post-grocery-list-sync-request
+- name: API2.Controllers.WebAPI.GroceryListController.PostToGroceryListRecipeRequest
+  property_count: 5
+  slug: bigoven-api2-controllers-web-api-grocery-list-controller-post-to-grocery-list-recipe-request
+- name: API2.Controllers.WebAPI.GroceryListController.UpdateItemByGuidRequest
+  property_count: 7
+  slug: bigoven-api2-controllers-web-api-grocery-list-controller-update-item-by-guid-request
+- name: API2.Controllers.WebAPI.ImagesController.RecipePhotosResponse
+  property_count: 2
+  slug: bigoven-api2-controllers-web-api-images-controller-recipe-photos-response
+- name: API2.Controllers.WebAPI.MeController.PreferenceOptions
+  property_count: 1
+  slug: bigoven-api2-controllers-web-api-me-controller-preference-options
+- name: API2.Controllers.WebAPI.NoteController.NoteRequest
+  property_count: 10
+  slug: bigoven-api2-controllers-web-api-note-controller-note-request
+- name: API2.Controllers.WebAPI.ReviewController.ReviewRequestLegacy
+  property_count: 7
+  slug: bigoven-api2-controllers-web-api-review-controller-review-request-legacy
+- name: API2.Models.BigOvenUser
+  property_count: 6
+  slug: bigoven-api2-models-big-oven-user
+- name: API2.Models.Personal
+  property_count: 2
+  slug: bigoven-api2-models-personal
+- name: API2.Models.Preference
+  property_count: 1
+  slug: bigoven-api2-models-preference
+- name: API2.Models.Profile
+  property_count: 10
+  slug: bigoven-api2-models-profile
+- name: API2.Models.Recipes.RecipeResponse
+  property_count: 47
+  slug: bigoven-api2-models-recipes-recipe-response
+- name: BigOven.Model.API.Image
+  property_count: 14
+  slug: bigoven-big-oven-model-api-image
+- name: BigOven.Model.API.RecipeNoteList
+  property_count: 2
+  slug: bigoven-big-oven-model-api-recipe-note-list
+- name: BigOven.Model.API.RecipeNote
+  property_count: 10
+  slug: bigoven-big-oven-model-api-recipe-note
+- name: BigOven.Model.API.Recipe
+  property_count: 45
+  slug: bigoven-big-oven-model-api-recipe
+- name: BigOven.Model.API.Reply
+  property_count: 6
+  slug: bigoven-big-oven-model-api-reply
+- name: BigOven.Model.API.Review
+  property_count: 14
+  slug: bigoven-big-oven-model-api-review
+- name: BigOven.Model.API2.CollectionInfo
+  property_count: 11
+  slug: bigoven-big-oven-model-api2-collection-info
+- name: BigOven.Model.API2.GroceryList
+  property_count: 4
+  slug: bigoven-big-oven-model-api2-grocery-list
+- name: BigOven.Model.API2.RecipeNote
+  property_count: 10
+  slug: bigoven-big-oven-model-api2-recipe-note
+- name: BigOven.Model.API2.Recipe
+  property_count: 46
+  slug: bigoven-big-oven-model-api2-recipe
+- name: BigOven.Model.API2.RecipeSearchResult
+  property_count: 3
+  slug: bigoven-big-oven-model-api2-recipe-search-result
+- name: BigOven.Model.RecipeCategory
+  property_count: 7
+  slug: bigoven-big-oven-model-recipe-category
+- name: BigOven.Model.RecipeInfoTiny
+  property_count: 5
+  slug: bigoven-big-oven-model-recipe-info-tiny
+- name: BigOven.Model.ShoppingListLine
+  property_count: 19
+  slug: bigoven-big-oven-model-shopping-list-line
+- name: System.Object
+  property_count: 0
+  slug: bigoven-system-object
 - name: BigOven.Model.API.Grocery.GroceryList
   property_count: 4
   slug: bigoven.model.api.grocery.grocerylist
@@ -552,6 +706,10 @@ json_schemas:
   property_count: 0
   slug: system.object
 jsonld:
+- class_count: 55
+  name: Bigoven Context
+  property_count: 219
+  slug: bigoven-context
 - class_count: 0
   name: Bigoven Context
   property_count: 0
@@ -564,17 +722,17 @@ network: true
 overview: 'BigOven publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Collection API, GroceryList API, Images API, and 4 more. Tagged areas include Recipes, Meal Planning, Grocery Lists, Nutrition, and Food.
 
 
-  The BigOven catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The BigOven catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  BigOven''s developer surface includes authentication, documentation, engineering blog, pricing, and 9 more developer resources.'
+  BigOven''s developer surface includes authentication, documentation, engineering blog, pricing, and 23 more developer resources.'
 plans:
 - name: BigOven Plans Pricing
   plan_count: 5
   slug: bigoven-plans-pricing
 random_paper: 26
 rate_limits:
-- limit_count: 0
+- limit_count: 5
   name: BigOven Rate Limits
   slug: bigoven-rate-limits
 rules:
@@ -589,16 +747,28 @@ rules:
     info: 1
     warn: 4
   slug: bigoven-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 86
+  extends:
+  - spectral:oas
+  name: BigOven API Rules
+  rule_count: 45
+  severity_counts:
+    error: 40
+    hint: 0
+    info: 2
+    warn: 3
+  slug: bigoven-rules
 score:
-  band: emerging
-  composite: 26.1
+  band: thin
+  composite: 36.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.4
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 12.4
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -606,41 +776,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 27.26
+    base: 36.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.15
+    uncapped: 36.18
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 48.3
+    artifact_dirs: 29
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 66.8
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 10.1
   facets:
-    access_clarity: 14.9
-    contract_governance: 9.8
-    contract_quality: 54.2
-    developer_ergonomics: 11.6
+    access_clarity: 31.9
+    contract_governance: 22.0
+    contract_quality: 65.3
+    developer_ergonomics: 13.4
     discoverability: 66.1
-    operational_transparency: 4.8
-  previous_composite: 25.9
+    operational_transparency: 11.9
+  previous_composite: 26.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 7
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 19.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -654,6 +827,20 @@ security:
   name: BigOven Domain Security
   slug: bigoven-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 4
+skills:
+- name: bigoven-grocerylist-build
+  slug: bigoven-grocerylist-build
+  url: https://artifacts.apis.io/bigoven/skills/bigoven-grocerylist-build.md
+- name: bigoven-note-create-and-retrieve
+  slug: bigoven-note-create-and-retrieve
+  url: https://artifacts.apis.io/bigoven/skills/bigoven-note-create-and-retrieve.md
+- name: bigoven-recipe-search-and-fetch-steps
+  slug: bigoven-recipe-search-and-fetch-steps
+  url: https://artifacts.apis.io/bigoven/skills/bigoven-recipe-search-and-fetch-steps.md
+- name: bigoven-upload-recipe-image
+  slug: bigoven-upload-recipe-image
+  url: https://artifacts.apis.io/bigoven/skills/bigoven-upload-recipe-image.md
 slug: bigoven
 tags:
 - Recipes

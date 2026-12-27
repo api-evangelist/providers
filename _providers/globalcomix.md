@@ -1,11 +1,12 @@
 ---
 access_model:
   confidence: low
-  label: Unknown
+  label: Freemium
   onboarding: unknown
-  pricing: unknown
+  pricing: freemium
   public: false
   source:
+  - plans
   - security
   trial: false
   try_now: false
@@ -37,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,19 +49,53 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
-artifact_total: 1
+artifact_total: 2
 common:
+- group: commercial
+  href: https://artifacts.apis.io/globalcomix/plans/globalcomix-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/globalcomix-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/globalcomix/llms/globalcomix-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/globalcomix-llms.txt
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://globalcomix.com/terms-of-use
+- group: operate
+  title: ''
+  type: Support
+  url: https://globalcomix.com/support/faq
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://globalcomix.com/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://globalcomix.com/pricing
+- group: start
+  title: ''
+  type: Login
+  url: https://globalcomix.com/login
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Globalcomix
 - group: other
   href: https://artifacts.apis.io/globalcomix/hosts/globalcomix-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/globalcomix-hosts.yml
 - group: other
   href: https://artifacts.apis.io/globalcomix/vendors/globalcomix-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/globalcomix-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/globalcomix/security/globalcomix-domain-security.yml
@@ -68,9 +105,9 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.nasdaqprivatemarket.com/
+  url: https://globalcomix.com
 coverage:
-  checked: '2026-12-02'
+  checked: '2026-12-22'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract was found on the API host (api.globalcomix.com) after probing standard locations.
   evidence:
   - status: 404
@@ -78,63 +115,69 @@ coverage:
   reason: no-machine-readable-spec
   state: unreadable
 created: '2026-12-02'
-description: 'GlobalComix is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: GlobalComix provides a platform to read over 100,000 comics and manga online for free, with optional Gold subscription for unlimited access. The service offers daily updates, world‑class publishing and translation for creators, and supports both web and mobile apps. Users can browse, search, and enjoy a vast library of titles across genres, with features like personalized recommendations and offline reading.
+image: https://og.globalcomix.com/globalcomix.com/home?v=1797286014
 layout: provider
 modified: '2026-12-02'
 name: GlobalComix
 nav: Providers
 network: true
-overview: GlobalComix is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: 'GlobalComix is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Comics, Manga, Reading, and Entertainment.
+
+
+  GlobalComix''s developer surface includes support, pricing, and 10 more developer resources.'
+plans:
+- name: GlobalComix Plans Pricing
+  plan_count: 2
+  slug: globalcomix-plans-pricing
 random_paper: 9
 score:
-  band: minimal
-  composite: 0.9
+  band: emerging
+  composite: 17.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.77
+      contribution: -0.66
       facet: regulatory
       mean: 15.1
-      score: 3.3
+      score: 10.7
       weight: 0.15
-    base: 2.68
+    base: 17.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.91
+    uncapped: 17.08
   coverage:
-    artifact_dirs: 8
-    catalog_earned: 15.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    artifact_dirs: 11
+    catalog_earned: 35.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 16.2
   facets:
-    access_clarity: 0.0
+    access_clarity: 53.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 26.8
-    operational_transparency: 0.0
+    developer_ergonomics: 4.7
+    discoverability: 55.4
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 0.4
+  previous_composite: 0.9
   provenance:
-    mcp: unknown
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 3.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 10.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -144,9 +187,13 @@ security:
 - kind: domain-security
   name: GlobalComix Domain Security
   slug: globalcomix-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: globalcomix
 tags:
 - Company
-website: https://www.nasdaqprivatemarket.com/
+- Comics
+- Manga
+- Reading
+- Entertainment
+website: https://globalcomix.com
 ---

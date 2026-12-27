@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,19 +48,44 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: agent
+  href: https://artifacts.apis.io/enviria/llms/enviria-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/enviria-llms.txt
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://enviria.energy/en/terms-and-conditions
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://enviria.energy/datenschutz
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://enviria.energy/en/press
+- group: start
+  title: ''
+  type: Login
+  url: https://enviria.energy/de/portal/login
+- group: company
+  title: ''
+  type: Blog
+  url: https://enviria.energy/blog
 - group: other
   href: https://artifacts.apis.io/enviria/hosts/enviria-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/enviria-hosts.yml
 - group: other
   href: https://artifacts.apis.io/enviria/vendors/enviria-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/enviria-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/enviria/security/enviria-domain-security.yml
@@ -68,7 +95,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/enviria
+  url: https://enviria.energy/
 coverage:
   checked: '2026-12-01'
   detail: The company provides consulting services and has no public API.
@@ -78,42 +105,46 @@ coverage:
   reason: not-a-software-company
   state: none
 created: '2026-12-01'
-description: 'Enviria is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Enviria is a consulting and technology firm focused on delivering innovative energy transition solutions. Based in Europe, they provide strategic advisory, project management, and digital tools to accelerate the shift towards sustainable energy systems for utilities, municipalities, and private enterprises. Their services encompass renewable integration, grid modernization, and data-driven optimization, aiming to enable a radical yet practical energy transition for a low‑carbon future.
+image: https://a.storyblok.com/f/233186/4000x3000/cd7effe8e5/hcp_sittensen_dachflache.webp
 layout: provider
 modified: '2026-12-01'
 name: Enviria
 nav: Providers
 network: true
-overview: Enviria is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: 'Enviria is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Energy, Consulting, Renewables, Sustainability, and Europe.
+
+
+  Enviria''s developer surface includes engineering blog and 9 more developer resources.'
 random_paper: 30
 score:
   band: minimal
-  composite: 0.7
+  composite: 11.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.93
+      contribution: -0.61
       facet: regulatory
-      mean: 15.1
-      score: 2.2
+      mean: 13.2
+      score: 9.1
       weight: 0.15
-    base: 2.68
+    base: 11.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.75
+    uncapped: 11.1
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 15.0
+    artifact_dirs: 8
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 10.4
   facets:
-    access_clarity: 0.0
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 26.8
+    developer_ergonomics: 2.3
+    discoverability: 57.1
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -121,20 +152,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 0.4
+  previous_composite: 0.7
   provenance:
     mcp: unknown
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 2.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    matched_via: tags
+    regime: Energy & Utilities
+    regime_id: energy_utilities
+    score: 9.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -143,9 +172,14 @@ security:
 - kind: domain-security
   name: Enviria Domain Security
   slug: enviria-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: enviria
 tags:
+- Energy
+- Consulting
+- Renewables
+- Sustainability
+- Europe
 - Company
-website: https://equityzen.com/company/enviria
+website: https://enviria.energy/
 ---

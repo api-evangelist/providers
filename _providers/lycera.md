@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,20 +48,25 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
-artifact_total: 1
+artifact_total: 2
 common:
+- group: auth
+  href: https://artifacts.apis.io/lycera/security/lycera-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/lycera-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/lycera/security/lycera-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/lycera-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/lycera/hosts/lycera-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/lycera-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/lycera/vendors/lycera-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/lycera-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/lycera/security/lycera-domain-security.yml
   title: ''
@@ -88,49 +95,50 @@ overview: Lycera is profiled on the [APIs.io](https://apis.io/) network. Tagged 
 random_paper: 0
 score:
   band: minimal
-  composite: 0.6
+  composite: 3.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.1
+      contribution: -0.44
       facet: regulatory
       mean: 15.1
-      score: 1.1
+      score: 12.2
       weight: 0.15
-    base: 2.68
+    base: 3.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.58
+    uncapped: 3.48
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 7
     catalog_earned: 15.0
     catalog_earned_first_party: 0.0
     catalog_gap: 100.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 2.9
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 26.8
-    operational_transparency: 0.0
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 0.4
-  provenance: null
+  previous_composite: 0.6
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 1.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 12.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -141,6 +149,10 @@ security:
   name: Lycera Domain Security
   slug: lycera-domain-security
   summary_line: TLSv1.3 · DMARC
+- kind: vulnerability-disclosure
+  name: Lycera Vulnerability Disclosure
+  slug: lycera-vulnerability-disclosure
+  summary_line: no policy recorded
 slug: lycera
 tags:
 - Company

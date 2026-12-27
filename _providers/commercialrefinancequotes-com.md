@@ -237,8 +237,10 @@ skill_count: 2
 skills:
 - name: lender-ltv-lookup
   slug: commercialrefinancequotes-com-lender-ltv-lookup
+  url: https://artifacts.apis.io/commercialrefinancequotes-com/skills/commercialrefinancequotes-com-lender-ltv-lookup.md
 - name: submit-enquiry
   slug: commercialrefinancequotes-com-submit-enquiry
+  url: https://artifacts.apis.io/commercialrefinancequotes-com/skills/commercialrefinancequotes-com-submit-enquiry.md
 slug: commercialrefinancequotes-com
 tags:
 - Company

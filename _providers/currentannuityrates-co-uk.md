@@ -229,8 +229,10 @@ skill_count: 2
 skills:
 - name: estimate-annuity-income
   slug: currentannuityrates-co-uk-estimate-annuity-income
+  url: https://artifacts.apis.io/currentannuityrates-co-uk/skills/currentannuityrates-co-uk-estimate-annuity-income.md
 - name: submit-annuity-enquiry
   slug: currentannuityrates-co-uk-submit-annuity-enquiry
+  url: https://artifacts.apis.io/currentannuityrates-co-uk/skills/currentannuityrates-co-uk-submit-annuity-enquiry.md
 slug: currentannuityrates-co-uk
 tags:
 - Company

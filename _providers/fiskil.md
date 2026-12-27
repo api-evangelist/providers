@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Consumer-permissioned banking, lending and energy data for Australia and New Zealand, through one API.
@@ -60,42 +62,151 @@ apis:
   baseurl_source: declared
   description: Consent authorisation sessions.
   name: FISKIL Auth API
+  phrasing_intents:
+  - id: create-auth-session
+    intent: Start an authentication session
+    question: How do I start an authentication session for a user before they consent?
+  phrasing_ops: 1
   slug: fiskil-auth-api
 - baseURL: https://api.fiskil.com
   baseurl_source: declared
   description: Accounts, balances, transactions, income, payees, scheduled payments, direct debits and products.
   name: FISKIL Banking API
+  phrasing_intents:
+  - id: getDirectDebits
+    intent: List a user's direct debits
+    question: Which direct debits are set up on a user's bank accounts?
+  - id: getBankingAccountsV2
+    intent: List a user's connected bank accounts
+    question: What bank accounts has a user connected to their profile?
+  - id: getBankingBalances
+    intent: Get a user's bank balances
+    question: What are the current balances in a user's connected bank accounts?
+  - id: getBankingIncome
+    intent: Summarise a user's income
+    question: How much income does a user have across all connected accounts?
+  - id: getBankingPayees
+    intent: List a user's payees
+    question: Who has a user paid from their bank accounts?
+  - id: getScheduledPayments
+    intent: List a user's scheduled payments
+    question: Which payments are scheduled to go out from a user's account?
+  - id: listBankingProducts
+    intent: List products offered by an institution
+    question: What bank accounts and cards does a financial institution offer?
+  - id: getBankingProductDetailV2
+    intent: Get details of a banking product
+    question: What features does a specific bank account or card product have?
+  phrasing_ops: 12
   slug: fiskil-banking-api
 - baseURL: https://api.fiskil.com
   baseurl_source: declared
   description: Identity and data-freshness endpoints shared across sectors.
   name: FISKIL Common API
+  phrasing_intents:
+  - id: getCustomerIdentity
+    intent: Get a consumer's identity details
+    question: How do I get the most recent identity details for a consumer?
+  - id: getDataFreshness
+    intent: Check how fresh a dataset's data is
+    question: When was the last time the banking transactions data was updated?
+  phrasing_ops: 2
   slug: fiskil-common-api
 - baseURL: https://api.fiskil.com
   baseurl_source: declared
   conformant_ops: 1
   description: Consent arrangements and permissions.
   name: FISKIL Consent API
+  phrasing_intents:
+  - id: revoke-consent
+    intent: Revoke a data consent
+    question: How do I revoke a customer's consent to share their data?
+  - id: list-permissions
+    intent: List Fiskil permissions
+    question: What permissions does my client have in Fiskil?
+  - id: list-consents
+    intent: List a client's data consents
+    question: Which data consents does a client hold?
+  phrasing_ops: 3
   slug: fiskil-consent-api
 - baseURL: https://api.fiskil.com
   baseurl_source: declared
   description: The people whose data is shared.
   name: FISKIL End users API
+  phrasing_intents:
+  - id: create-end-user
+    intent: Create an end user
+    question: How do I add a new end user for a client?
+  - id: list-end-users
+    intent: List end users
+    question: Which end users belong to my client?
+  - id: update-end-user
+    intent: Update an end user
+    question: How do I change an end user's phone number?
+  - id: delete-end-user
+    intent: Delete an end user
+    question: Can I remove an end user from a client?
+  - id: get-end-user-by-id
+    intent: Get an end user
+    question: What details are stored for one end user?
+  phrasing_ops: 5
   slug: fiskil-end-users-api
 - baseURL: https://api.fiskil.com
   baseurl_source: declared
   description: Energy accounts, smart-meter usage, billing, invoices, plans, service points, concessions and DER.
   name: FISKIL Energy API
+  phrasing_intents:
+  - id: getEnergyAccounts
+    intent: List energy accounts
+    question: Which energy accounts does a customer have?
+  - id: getEnergyBalances
+    intent: List energy account balances
+    question: What is the current balance on each of a customer's energy accounts?
+  - id: getEnergyBilling
+    intent: List energy billing transactions
+    question: What energy bills has a customer been charged?
+  - id: getEnergyConcessions
+    intent: List energy concessions
+    question: What discounts or concessions apply to a customer's energy accounts?
+  - id: getEnergyDer
+    intent: List distributed energy resources
+    question: Which solar panels or batteries does a customer have?
+  - id: getEnergyInvoices
+    intent: List energy invoices
+    question: What energy invoices has a customer received?
+  - id: getEnergyPaymentSchedules
+    intent: List energy payment schedules
+    question: What payment schedules are agreed for a customer's energy accounts?
+  - id: getEnergyPlans
+    intent: List energy plans
+    question: What energy plans are available to a retailer?
+  phrasing_ops: 11
   slug: fiskil-energy-api
 - baseURL: https://api.fiskil.com
   baseurl_source: declared
   description: Banks, lenders and energy providers available to connect to.
   name: FISKIL Institutions API
+  phrasing_intents:
+  - id: list-institutions-by-client
+    intent: List institutions a client subscribes to
+    question: Which banks and energy providers does my client have access to?
+  - id: get-institution-by-id
+    intent: Get an institution
+    question: What details are available for one institution?
+  phrasing_ops: 2
   slug: fiskil-institutions-api
 - baseURL: https://api.fiskil.com
   baseurl_source: declared
   description: The Transactions API from FISKIL — 2 operation(s) for transactions.
   name: FISKIL Transactions API
+  phrasing_intents:
+  - id: refreshBankingTransactions
+    intent: Refresh all connected bank transactions
+    question: How do I pull the latest transactions from every bank account a user has connected?
+  - id: getBankingTransactionRefresh
+    intent: Check a bank transaction refresh job
+    question: Has my bank transaction refresh finished?
+  phrasing_ops: 2
   slug: fiskil-transactions-api
 artifact_total: 19
 asyncapis:
@@ -327,7 +438,7 @@ score:
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 57.4
     contract_governance: 22.0
@@ -340,7 +451,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 54.0
+  previous_composite: 54.2
   provenance:
     conformance: derived
     contracts:
@@ -356,8 +467,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 28.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -384,10 +495,13 @@ skill_count: 3
 skills:
 - name: fiskil-get-account-overview
   slug: fiskil-get-account-overview
+  url: https://artifacts.apis.io/fiskil/skills/fiskil-get-account-overview.md
 - name: fiskil-manage-end-users
   slug: fiskil-manage-end-users
+  url: https://artifacts.apis.io/fiskil/skills/fiskil-manage-end-users.md
 - name: fiskil-refresh-banking-transactions
   slug: fiskil-refresh-banking-transactions
+  url: https://artifacts.apis.io/fiskil/skills/fiskil-refresh-banking-transactions.md
 slug: fiskil
 tags:
 - Open Banking

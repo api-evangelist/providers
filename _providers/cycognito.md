@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -62,61 +64,211 @@ apis:
   baseurl_source: declared
   description: The Assets API from CyCognito — 6 operation(s) for assets.
   name: CyCognito Assets API
+  phrasing_intents:
+  - id: postV1Assets
+    intent: Search all asset types at once
+    question: Can I search IPs, domains and certificates in one unified call?
+  - id: deleteV1Assets
+    intent: Remove many assets at once
+    question: How do I remove several assets from my attack surface in one request?
+  - id: postV1AssetsByAssetType
+    intent: Search one asset type
+    question: Can I search only domains or only IPs?
+  - id: getV1AssetsByAssetTypeByAssetId
+    intent: Get one asset's details
+    question: What details are stored for a single domain or IP?
+  - id: deleteV1AssetsByAssetTypeByAssetId
+    intent: Remove one asset
+    question: How do I remove a single domain from my attack surface?
+  - id: putV1AssetsByAssetTypeByAssetIdInvestigationStatus
+    intent: Mark an asset as investigated
+    question: How do I mark a domain as investigated?
+  - id: putV1AssetsActionsAddComment
+    intent: Comment on several assets
+    question: Can I add the same comment to many assets at once?
+  - id: putV1AssetsActionsByActionTags
+    intent: Add or remove tags on assets
+    question: How do I tag several assets with custom keywords?
+  phrasing_ops: 8
   slug: cycognito-assets-api
 - baseURL: https://api.platform.cycognito.com
   baseurl_source: declared
   description: The Audit Logs API from CyCognito — 1 operation(s) for audit logs.
   name: CyCognito Audit Logs API
+  phrasing_intents:
+  - id: postV1AuditLog
+    intent: Retrieve audit log events
+    question: Can I pull audit log events within a specific time range?
+  phrasing_ops: 1
   slug: cycognito-audit-logs-api
 - baseURL: https://api.platform.cycognito.com
   baseurl_source: declared
   description: The Cloud Connectors API from CyCognito — 4 operation(s) for cloud connectors.
   name: CyCognito Cloud Connectors API
+  phrasing_intents:
+  - id: getV1CloudEnvironments
+    intent: List cloud environments
+    question: Which cloud environments are connected?
+  - id: postV1CloudEnvironments
+    intent: Add an AWS connector
+    question: How do I connect my AWS account?
+  - id: postV1CloudEnvironmentsScript
+    intent: Get the YAML script for an AWS connector
+    question: Where do I get the YAML script to create an AWS connector?
+  - id: getV1CloudEnvironmentsByCloudEnvId
+    intent: Get a cloud environment
+    question: What are the details of one cloud connector?
+  - id: putV1CloudEnvironmentsByCloudEnvIdTestConnector
+    intent: Test a cloud connector
+    question: Is my cloud connector configured correctly?
+  phrasing_ops: 5
   slug: cycognito-cloud-connectors-api
 - baseURL: https://api.platform.cycognito.com
   baseurl_source: declared
   description: The Export Data API from CyCognito — 6 operation(s) for export data.
   name: CyCognito Export Data API
+  phrasing_intents:
+  - id: postV1ExportRequestByType
+    intent: Export asset data as CSV
+    question: How do I export all assets of a given type as CSV?
+  - id: getV1ExportGetByReportId
+    intent: Get a CSV export download link
+    question: Where do I download the CSV file after an asset export?
+  - id: postV1ExportIssueToPdfRequest
+    intent: Export an issue as a PDF
+    question: How do I generate a PDF report for a single issue?
+  - id: getV1ExportIssueToPdfGetByReportId
+    intent: Get an issue PDF export download link
+    question: Where do I download the PDF of an issue export?
+  - id: postV1ExportAssetsToPdfRequest
+    intent: Export assets as a PDF
+    question: How do I generate a PDF report for several assets?
+  - id: getV1ExportAssetsToPdfGetByReportId
+    intent: Get an asset PDF export download link
+    question: Where do I download the PDF of an asset export?
+  phrasing_ops: 6
   slug: cycognito-export-data-api
 - baseURL: https://api.platform.cycognito.com
   baseurl_source: declared
   description: The Issues API from CyCognito — 9 operation(s) for issues.
   name: CyCognito Issues API
+  phrasing_intents:
+  - id: postV1Issues
+    intent: Search issues
+    question: How do I find issues matching a keyword?
+  - id: getV1IssuesIssueByIssueInstanceId
+    intent: Get an issue's details
+    question: What details are stored for one issue?
+  - id: putV1IssuesIssueByIssueInstanceIdInvestigationStatus
+    intent: Set an issue's investigation status
+    question: How do I mark an issue as investigated?
+  - id: putV1IssuesActionsAddComment
+    intent: Comment on issues
+    question: How do I add a comment to several issues at once?
+  - id: putV1IssuesActionsByActionTags
+    intent: Add or remove custom tags on issues
+    question: How do I tag a list of issues with custom tags?
+  - id: putV1IssuesActionsArchive
+    intent: Archive issues
+    question: How do I archive issues as false positives?
+  - id: putV1IssuesActionsSnooze
+    intent: Snooze issues
+    question: How do I hide issues for a number of days?
+  - id: postV1ArchivedIssues
+    intent: Search archived issues
+    question: How do I find issues that were archived?
+  phrasing_ops: 9
   slug: cycognito-issues-api
 - baseURL: https://api.platform.cycognito.com
   baseurl_source: declared
   description: The Organizations API from CyCognito — 2 operation(s) for organizations.
   name: CyCognito Organizations API
+  phrasing_intents:
+  - id: postV1Orgs
+    intent: Search organizations
+    question: How do I find organizations by name or ID?
+  - id: postV1OrgsOrgMgmt
+    intent: Attribute assets to organizations
+    question: How do I attribute assets to an organization?
+  phrasing_ops: 2
   slug: cycognito-organizations-api
 - baseURL: https://api.platform.cycognito.com
   baseurl_source: declared
   description: The Realm API from CyCognito — 2 operation(s) for realm.
   name: CyCognito Realm API
+  phrasing_intents:
+  - id: getV1Realm
+    intent: Check when the realm data was last updated
+    question: When was the realm data last updated?
+  - id: getV1RealmAssetSummary
+    intent: Summarize assets and rescans in the realm
+    question: How many active assets and performed rescans does my realm have?
+  phrasing_ops: 2
   slug: cycognito-realm-api
 - baseURL: https://api.platform.cycognito.com
   baseurl_source: declared
   description: The Reports API from CyCognito — 2 operation(s) for reports.
   name: CyCognito Reports API
+  phrasing_intents:
+  - id: postV1ReportsExecutiveReportRequest
+    intent: Request an executive report
+    question: How do I generate an executive summary report for a date range?
+  - id: getV1ReportsExecutiveReportGetByReportId
+    intent: Get an executive report download link
+    question: Where do I download my executive report once it's ready?
+  phrasing_ops: 2
   slug: cycognito-reports-api
 - baseURL: https://api.platform.cycognito.com
   baseurl_source: declared
   description: The Revalidation API from CyCognito — 1 operation(s) for revalidation.
   name: CyCognito Revalidation API
+  phrasing_intents:
+  - id: postV1Revalidate
+    intent: Revalidate assets or issues
+    question: How do I trigger a revalidation on a set of assets?
+  phrasing_ops: 1
   slug: cycognito-revalidation-api
 - baseURL: https://api.platform.cycognito.com
   baseurl_source: declared
   description: The Scope Management API from CyCognito — 1 operation(s) for scope management.
   name: CyCognito Scope Management API
+  phrasing_intents:
+  - id: postV1IncludeAssets
+    intent: Add new assets to the attack surface
+    question: How do I add new assets to my attack surface?
+  phrasing_ops: 1
   slug: cycognito-scope-management-api
 - baseURL: https://api.platform.cycognito.com
   baseurl_source: declared
   description: The Users API from CyCognito — 2 operation(s) for users.
   name: CyCognito Users API
+  phrasing_intents:
+  - id: getV1Users
+    intent: List all users in my account
+    question: Who are all the users registered in my CyCognito account?
+  - id: postV1Users
+    intent: Create a new user
+    question: How do I add a new user to my account?
+  - id: getV1UsersByEmail
+    intent: Get one user's data
+    question: What roles does a specific user have?
+  - id: putV1UsersByEmail
+    intent: Change a user's roles
+    question: How do I change which teams a user belongs to?
+  - id: deleteV1UsersByEmail
+    intent: Remove a user from my team
+    question: How do I remove a user from the team my API key belongs to?
+  phrasing_ops: 5
   slug: cycognito-users-api
 - baseURL: https://api.platform.cycognito.com
   baseurl_source: declared
   description: The Verify IPs API from CyCognito — 1 operation(s) for verify ips.
   name: CyCognito Verify IPs API
+  phrasing_intents:
+  - id: postV1IsScannerIps
+    intent: Check whether IPs are scanner IPs
+    question: Is a given IP address associated with CyCognito?
+  phrasing_ops: 1
   slug: cycognito-verify-ips-api
 artifact_total: 34
 collections:
@@ -407,7 +559,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 76.6
     contract_governance: 31.8
@@ -415,7 +567,7 @@ score:
     developer_ergonomics: 43.6
     discoverability: 73.2
     operational_transparency: 21.4
-  previous_composite: 52.1
+  previous_composite: 52.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -436,8 +588,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -464,8 +616,10 @@ skill_count: 2
 skills:
 - name: Inventory and scope the CyCognito attack surface
   slug: cycognito-inventory-attack-surface
+  url: https://artifacts.apis.io/cycognito/skills/cycognito-inventory-attack-surface.md
 - name: Triage validated exposures with CyCognito
   slug: cycognito-triage-exposures
+  url: https://artifacts.apis.io/cycognito/skills/cycognito-triage-exposures.md
 slug: cycognito
 tags:
 - Company

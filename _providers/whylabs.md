@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: whylogs is an open-source data logging library that creates approximate statistical profiles of datasets, enabling drift detection, data quality monitoring, and bias analysis for ML pipelines. Support
@@ -61,6 +63,26 @@ apis:
   slug: whylabs-observability
 artifact_total: 23
 common:
+- group: other
+  href: https://artifacts.apis.io/whylabs/hosts/whylabs-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/whylabs-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/whylabs/integrations/whylabs-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/whylabs-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/whylabs/vendors/whylabs-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/whylabs-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/whylabs/packages/whylabs-packages.yml
+  title: ''
+  type: Packages
+  url: packages/whylabs-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/whylabs/plans/whylabs-plans-pricing.yml
   title: ''
@@ -125,10 +147,6 @@ common:
   title: ''
   type: WhylogsDocumentation
   url: https://whylogs.readthedocs.io/
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/whylabs/
 - group: operate
   title: ''
   type: CompanyStatus
@@ -183,7 +201,7 @@ network: true
 overview: 'WhyLabs is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include AI Observability, ML Monitoring, LLM Monitoring, Open Source, and whylogs.
 
 
-  WhyLabs'' developer surface includes engineering blog and 17 more developer resources.'
+  WhyLabs'' developer surface includes engineering blog and 20 more developer resources.'
 plans:
 - name: WhyLabs Plans Pricing
   plan_count: 1
@@ -197,7 +215,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 16
     catalog_earned: 39.0
     catalog_earned_first_party: 0.0
     catalog_gap: 76.0
@@ -216,15 +234,16 @@ score:
     applies: true
     score: 0.0
   previous_composite: 0.0
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 2.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

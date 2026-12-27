@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://xentral.xentral.biz
@@ -2266,8 +2268,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2286,20 +2288,28 @@ skill_count: 8
 skills:
 - name: xentral-agents
   slug: xentral-agents
+  url: https://artifacts.apis.io/xentral/skills/xentral-agents.md
 - name: xentral-business-model
   slug: xentral-business-model
+  url: https://artifacts.apis.io/xentral/skills/xentral-business-model.md
 - name: xentral-dashboards
   slug: xentral-dashboards
+  url: https://artifacts.apis.io/xentral/skills/xentral-dashboards.md
 - name: xentral-kpi
   slug: xentral-kpi
+  url: https://artifacts.apis.io/xentral/skills/xentral-kpi.md
 - name: xentral-onboarding-coach
   slug: xentral-onboarding-coach
+  url: https://artifacts.apis.io/xentral/skills/xentral-onboarding-coach.md
 - name: xentral-pdf-templates
   slug: xentral-pdf-templates
+  url: https://artifacts.apis.io/xentral/skills/xentral-pdf-templates.md
 - name: xentral-studio
   slug: xentral-studio
+  url: https://artifacts.apis.io/xentral/skills/xentral-studio.md
 - name: xentral-workflows
   slug: xentral-workflows
+  url: https://artifacts.apis.io/xentral/skills/xentral-workflows.md
 slug: xentral
 tags:
 - Company

@@ -40,22 +40,24 @@ agent_readiness:
     mcp_server: verified
     mcp_tool_quality: na
     model_metadata: na
-    onboarding_descriptor: false
+    onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.4
-  scored_at: '2026-12-20'
+  score: 57.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 674
   human_in_the_loop: 7
@@ -263,7 +265,7 @@ apis:
   slug: hubspot-assets-api
 - baseURL: https://api.hubapi.com
   baseurl_source: declared
-  conformant_ops: 29
+  conformant_ops: 43
   description: The Basic API from HubSpot — 271 operation(s) for basic.
   name: HubSpot Basic API
   phrasing_intents:
@@ -1227,9 +1229,6 @@ arazzos:
 - description: Create a HubDB table, add a row to its draft, then publish the table.
   name: HubSpot Manage a HubDB Table
   slug: hubspot-manage-hubdb-table-workflow
-- description: Retrieve a commerce subscription, then update its properties or archive it.
-  name: HubSpot Manage a Commerce Subscription
-  slug: hubspot-manage-subscription-workflow
 - description: Exchange an authorization code for tokens, refresh the access token, then read its metadata.
   name: HubSpot OAuth Token Lifecycle
   slug: hubspot-oauth-token-lifecycle-workflow
@@ -1251,7 +1250,7 @@ arazzos:
 - description: Find a contact by email and update it if it exists, otherwise create it.
   name: HubSpot Upsert a Contact
   slug: hubspot-upsert-contact-workflow
-artifact_total: 2538
+artifact_total: 2540
 asyncapis:
 - description: 'The HubSpot Webhooks API enables real-time event notifications for changes to CRM objects and conversations in a HubSpot portal. When subscribed events occur, HubSpot delivers HTTP POST requests to a '
   name: HubSpot Webhooks API
@@ -1579,6 +1578,30 @@ collections:
   name: HubSpot Analytics Events Access Tokens Workflow Callbacks API
   slug: open-hubspot-workflow-callbacks-api
 common:
+- group: start
+  href: https://artifacts.apis.io/hubspot/well-known/hubspot-api-onboarding.json
+  title: API Onboarding Descriptor (derived from a recorded agent onboarding, 2026-12-23)
+  type: APIOnboarding
+  url: well-known/hubspot-api-onboarding.json
+- group: auth
+  title: Operation Certification (live-call conformance, 51 operations, 2026-12-23)
+  type: Certification
+  url: https://artifacts.apis.io/hubspot/certification/status.yml
+- group: design
+  href: https://artifacts.apis.io/hubspot/json-ld/hubspot-agent-onboarding-howto.jsonld
+  title: 'HowTo: add a contact and log a note in HubSpot as an AI agent'
+  type: JSONLD
+  url: json-ld/hubspot-agent-onboarding-howto.jsonld
+- group: design
+  href: https://artifacts.apis.io/hubspot/json-ld/hubspot-agent-onboarding-faq.jsonld
+  title: 'FAQ: agent onboarding with HubSpot'
+  type: JSONLD
+  url: json-ld/hubspot-agent-onboarding-faq.jsonld
+- group: agent
+  href: https://artifacts.apis.io/hubspot/skills/hubspot-add-contact-and-note.md
+  title: 'Skill: add a contact and log a note in HubSpot'
+  type: AgentSkill
+  url: skills/hubspot-add-contact-and-note.md
 - group: design
   href: https://artifacts.apis.io/hubspot/conventions/hubspot-conventions.yml
   title: ''
@@ -9129,6 +9152,14 @@ json_structures:
   property_count: 3
   slug: source-code-api-validation-warning-structure
 jsonld:
+- class_count: 0
+  name: Hubspot Agent Onboarding Faq Context
+  property_count: 0
+  slug: hubspot-agent-onboarding-faq
+- class_count: 0
+  name: Hubspot Agent Onboarding Howto Context
+  property_count: 0
+  slug: hubspot-agent-onboarding-howto
 - class_count: 6
   name: Hubspot Analytics Events Api Context
   property_count: 14
@@ -9385,10 +9416,10 @@ network: true
 overview: 'HubSpot publishes 107 API contracts, indexed on the [APIs.io](https://apis.io/) network as 81 APIs, including Webhooks API, A/B tests API, Actors API, and 78 more. Tagged areas include Analytics, Commerce, Content, CRM, and Customer Service.
 
 
-  The HubSpot catalog on APIs.io includes 1 event-driven AsyncAPI specification, 61 JSON-LD contexts, and 4 Spectral governance rulesets.
+  The HubSpot catalog on APIs.io includes 1 event-driven AsyncAPI specification, 63 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  HubSpot''s developer surface includes authentication, API reference, developer portal, documentation, changelog, support, engineering blog, and 186 more developer resources.'
+  HubSpot''s developer surface includes authentication, API reference, developer portal, documentation, changelog, support, engineering blog, and 191 more developer resources.'
 plans:
 - name: HubSpot Plans Pricing
   plan_count: 4
@@ -9481,7 +9512,7 @@ score:
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 45.5
@@ -9494,7 +9525,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 94.0
+  previous_composite: 94.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -9511,8 +9542,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 47.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -9535,18 +9566,26 @@ security:
   name: HubSpot Trust Center
   slug: hubspot-trust-center
   summary_line: SOC 2, HIPAA, GDPR
-skill_count: 5
+skill_count: 6
 skills:
+- name: hubspot-add-contact-and-note
+  slug: hubspot-add-contact-and-note
+  url: https://artifacts.apis.io/hubspot/skills/hubspot-add-contact-and-note.md
 - name: hubspot-advance-a-deal
   slug: hubspot-advance-a-deal
+  url: https://artifacts.apis.io/hubspot/skills/hubspot-advance-a-deal.md
 - name: hubspot-create-contact-with-company
   slug: hubspot-create-contact-with-company
+  url: https://artifacts.apis.io/hubspot/skills/hubspot-create-contact-with-company.md
 - name: hubspot-handle-webhook-events
   slug: hubspot-handle-webhook-events
+  url: https://artifacts.apis.io/hubspot/skills/hubspot-handle-webhook-events.md
 - name: hubspot-oauth-token-lifecycle
   slug: hubspot-oauth-token-lifecycle
+  url: https://artifacts.apis.io/hubspot/skills/hubspot-oauth-token-lifecycle.md
 - name: hubspot-upsert-contacts-in-bulk
   slug: hubspot-upsert-contacts-in-bulk
+  url: https://artifacts.apis.io/hubspot/skills/hubspot-upsert-contacts-in-bulk.md
 slug: hubspot
 tags:
 - Analytics

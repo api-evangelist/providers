@@ -45,16 +45,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 78.3
-  scored_at: '2026-12-20'
+  score: 78.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 1
@@ -566,7 +568,7 @@ scopes:
   summary_line: 5 scopes · authorizationCode (PKCE S256)
 score:
   band: exemplar
-  composite: 79.0
+  composite: 79.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -581,9 +583,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 75.74
+    base: 76.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 79.03
+    uncapped: 79.7
   coverage:
     artifact_dirs: 34
     catalog_earned: 104.3
@@ -591,13 +593,13 @@ score:
     catalog_gap: 10.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 18.7
+  delta: 0.0
   facets:
     access_clarity: 57.4
     contract_governance: 88.6
     contract_quality: 86.2
     developer_ergonomics: 62.2
-    discoverability: 85.0
+    discoverability: 91.7
     operational_transparency: 85.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -605,7 +607,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 60.3
+  previous_composite: 79.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -622,9 +624,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -650,12 +652,16 @@ skill_count: 4
 skills:
 - name: manage-account
   slug: knackjay-manage-account
+  url: https://artifacts.apis.io/knackjay/skills/knackjay-manage-account.md
 - name: post-a-skill
   slug: knackjay-post-a-skill
+  url: https://artifacts.apis.io/knackjay/skills/knackjay-post-a-skill.md
 - name: post-skill
   slug: knackjay-post-skill
+  url: https://artifacts.apis.io/knackjay/skills/knackjay-post-skill.md
 - name: search-skills
   slug: knackjay-search-skills
+  url: https://artifacts.apis.io/knackjay/skills/knackjay-search-skills.md
 slug: knackjay
 tags:
 - Artificial Intelligence

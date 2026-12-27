@@ -40,16 +40,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.4
-  scored_at: '2026-12-20'
+  score: 58.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -895,8 +897,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -919,12 +921,16 @@ skill_count: 4
 skills:
 - name: konbiniapi-creator-profile-lookup
   slug: konbiniapi-creator-profile-lookup
+  url: https://artifacts.apis.io/konbiniapi/skills/konbiniapi-creator-profile-lookup.md
 - name: Konbini Api
   slug: konbiniapi-konbini-api
+  url: https://artifacts.apis.io/konbiniapi/skills/konbiniapi-konbini-api.md
 - name: konbiniapi-reddit-community-listening
   slug: konbiniapi-reddit-community-listening
+  url: https://artifacts.apis.io/konbiniapi/skills/konbiniapi-reddit-community-listening.md
 - name: konbiniapi-tiktok-video-transcript
   slug: konbiniapi-tiktok-video-transcript
+  url: https://artifacts.apis.io/konbiniapi/skills/konbiniapi-tiktok-video-transcript.md
 slug: konbiniapi
 tags:
 - Social Media

@@ -16,24 +16,25 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
     mcp_registry_listing: listed
-    mcp_server: documented
+    mcp_server: false
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
@@ -42,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.2
-  scored_at: '2026-12-20'
+  score: 49.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -196,7 +199,7 @@ apis:
     question: Which version of Helix Swarm is my server running?
   phrasing_ops: 1
   slug: perforce-version-api
-artifact_total: 96
+artifact_total: 98
 collections:
 - collection_type: postman
   name: Perforce Helix Swarm Activity API
@@ -235,6 +238,93 @@ collections:
   name: Perforce Helix Swarm Activity Version API
   slug: open-perforce-version-api
 common:
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.perforce.com/
+- group: design
+  href: https://artifacts.apis.io/perforce/rules/perforce-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/perforce-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/perforce/rules/perforce-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/perforce-rules.yml
+- group: design
+  href: https://artifacts.apis.io/perforce/rules/perforce-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/perforce-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/perforce/json-ld/perforce-helix-swarm-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/perforce-helix-swarm-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/perforce/vocabulary/perforce-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/perforce-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/perforce/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/perforce/data-model/perforce-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/perforce-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/perforce/errors/perforce-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/perforce-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/perforce/conformance/perforce-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/perforce-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/perforce/overlays/perforce-activity-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/perforce-activity-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/perforce/llms/perforce-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/perforce-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/perforce/well-known/perforce-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/perforce-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/perforce/hosts/perforce-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/perforce-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/perforce/integrations/perforce-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/perforce-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/perforce/vendors/perforce-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/perforce-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.perforce.com/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.perforce.com/press
 - group: commercial
   href: https://artifacts.apis.io/perforce/plans/perforce-plans-pricing.yml
   title: ''
@@ -253,7 +343,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/perforce/capabilities/perforce-capability-edges.yml
   title: Perforce Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/perforce-capability-edges.yml
 - group: company
   title: ''
@@ -298,10 +388,6 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/perforce
-- group: start
-  title: ''
-  type: Portal
-  url: https://www.perforce.com/support/developers
 - group: start
   title: ''
   type: GettingStarted
@@ -356,7 +442,7 @@ common:
   type: AgentSkills
   url: https://github.com/perforce/p4plan-mcp
 created: '2024-01-01'
-description: Perforce Software provides enterprise-scale development tools, including version control, application lifecycle management, agile planning, and static analysis solutions for development teams.
+description: Perforce Software provides enterprise DevOps tools that enable organizations to manage code, digital assets, testing, data, and infrastructure at scale. Its product portfolio includes the P4 version control platform, IP lifecycle management, autonomous testing, data automation, and infrastructure automation solutions for global development and design teams.
 examples:
 - key_count: 6
   name: Perforce Addchangetoreview Example
@@ -548,10 +634,10 @@ network: true
 overview: 'Perforce publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Activity API, Changes API, Comments API, and 11 more. Tagged areas include Version Control, Project Management, Automation, DevOps, and REST API.
 
 
-  The Perforce catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Perforce catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Perforce''s developer surface includes authentication, developer portal, getting-started guide, documentation, engineering blog, support, and 22 more developer resources.'
+  Perforce''s developer surface includes authentication, getting-started guide, documentation, engineering blog, support, and 40 more developer resources.'
 plans:
 - name: Perforce Plans Pricing
   plan_count: 5
@@ -574,6 +660,18 @@ rules:
     warn: 4
   slug: perforce-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 114
+  extends:
+  - spectral:oas
+  name: Perforce API Rules
+  rule_count: 73
+  severity_counts:
+    error: 65
+    hint: 0
+    info: 1
+    warn: 7
+  slug: perforce-rules
+- authorship: generated
   effective_rule_count: 55
   extends:
   - spectral:oas
@@ -587,19 +685,19 @@ rules:
   slug: perforce-spectral-rules
 score:
   band: developing
-  composite: 48.8
+  composite: 53.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.04
+      contribution: 1.74
       facet: regulatory
       mean: 15.1
-      score: 22.0
+      score: 26.7
       weight: 0.15
     - against: base
-      contribution: 0.03
+      contribution: -0.3
       facet: open_source
-      score: 48.8
+      score: 49.8
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -607,43 +705,46 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.46
+    base: 52.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.82
+    uncapped: 53.56
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 51.9
+    artifact_dirs: 40
+    catalog_earned: 61.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 63.1
+    catalog_gap: 53.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 4.8
   facets:
-    access_clarity: 27.7
-    contract_governance: 13.6
+    access_clarity: 34.0
+    contract_governance: 31.8
     contract_quality: 66.5
-    developer_ergonomics: 70.2
-    discoverability: 56.7
+    developer_ergonomics: 65.7
+    discoverability: 75.0
     operational_transparency: 38.1
   open_source:
     applies: true
-    score: 48.8
-  previous_composite: 47.4
+    score: 49.8
+  previous_composite: 48.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 26.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -658,6 +759,11 @@ security:
   name: Perforce Domain Security
   slug: perforce-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: perforce-activity-management
+  slug: perforce-activity-management
+  url: https://artifacts.apis.io/perforce/skills/perforce-activity-management.md
 slug: perforce
 tags:
 - Version Control

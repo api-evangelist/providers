@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -77,16 +79,31 @@ apis:
   baseurl_source: declared
   description: Query timeseries and aggregate metric data.
   name: APIToolkit (Monoscope) Metrics API
+  phrasing_intents:
+  - id: queryMetrics
+    intent: Query project metrics
+    question: How do I see how many requests my API has handled over the last day?
+  phrasing_ops: 1
   slug: apitoolkit-metrics-api
 - baseURL: https://api.monoscope.tech/api/v1
   baseurl_source: declared
   description: List monitors and their evaluation status.
   name: APIToolkit (Monoscope) Monitors API
+  phrasing_intents:
+  - id: listMonitors
+    intent: List monitors and their status
+    question: Which monitors are failing in my Monoscope project?
+  phrasing_ops: 1
   slug: apitoolkit-monitors-api
 - baseURL: https://api.monoscope.tech/api/v1
   baseurl_source: declared
   description: Retrieve telemetry field schema for a project.
   name: APIToolkit (Monoscope) Schema API
+  phrasing_intents:
+  - id: getTelemetrySchema
+    intent: Get the telemetry field schema
+    question: What telemetry fields are available for my project?
+  phrasing_ops: 1
   slug: apitoolkit-schema-api
 artifact_total: 96
 collections:
@@ -557,7 +574,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 56.43
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 72.4
     catalog_earned_first_party: 12.0
     catalog_gap: 42.6
@@ -588,8 +605,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

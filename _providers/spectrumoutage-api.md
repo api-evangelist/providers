@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,28 +54,60 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://spectrumoutage.us/api/v1
   baseurl_source: declared
   description: City, state, and ZIP lookup
   name: SpectrumOutage API Locations API
+  phrasing_intents:
+  - id: getCity
+    intent: Get outage data for a city
+    question: How many Spectrum outages are reported in Los Angeles right now?
+  - id: listStates
+    intent: List state outage report counts
+    question: Which US states have the most Spectrum outage reports this month?
+  - id: getState
+    intent: Get outage data for a state
+    question: How much of a state is down right now?
+  - id: getZipStatus
+    intent: Check outage status for a ZIP code
+    question: Is there a Spectrum outage in my ZIP code?
+  phrasing_ops: 4
   slug: spectrumoutage-api-locations-api
 - baseURL: https://spectrumoutage.us/api/v1
   baseurl_source: declared
   description: Map pin and cluster data
   name: SpectrumOutage API Map API
+  phrasing_intents:
+  - id: getMapData
+    intent: Get outage map pins and clusters
+    question: How do I show Spectrum outages on a map?
+  phrasing_ops: 1
   slug: spectrumoutage-api-map-api
 - baseURL: https://spectrumoutage.us/api/v1
   baseurl_source: declared
   description: Outage report listing and submission
   name: SpectrumOutage API Reports API
+  phrasing_intents:
+  - id: listReports
+    intent: List community outage reports
+    question: What internet outages are being reported in my ZIP code?
+  - id: createReport
+    intent: Report an outage
+    question: How do I report an internet outage to the community?
+  phrasing_ops: 2
   slug: spectrumoutage-api-reports-api
 - baseURL: https://spectrumoutage.us/api/v1
   baseurl_source: declared
   description: Dashboard and aggregate statistics
   name: SpectrumOutage API Stats API
+  phrasing_intents:
+  - id: getStats
+    intent: Get Spectrum outage dashboard stats
+    question: How many Spectrum outages were reported in the last 30 minutes?
+  phrasing_ops: 1
   slug: spectrumoutage-api-stats-api
 artifact_total: 14
 collections:
@@ -293,7 +327,7 @@ score:
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.0
   facets:
     access_clarity: 59.6
     contract_governance: 18.2
@@ -301,7 +335,7 @@ score:
     developer_ergonomics: 56.4
     discoverability: 73.2
     operational_transparency: 38.1
-  previous_composite: 53.2
+  previous_composite: 52.8
   provenance:
     conformance: derived
     contracts:
@@ -317,8 +351,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 17.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -337,10 +371,13 @@ skill_count: 3
 skills:
 - name: Check Spectrum outage status for a location
   slug: spectrumoutage-api-check-outage-status
+  url: https://artifacts.apis.io/spectrumoutage-api/skills/spectrumoutage-api-check-outage-status.md
 - name: Map and trend Spectrum outage activity
   slug: spectrumoutage-api-map-outage-activity
+  url: https://artifacts.apis.io/spectrumoutage-api/skills/spectrumoutage-api-map-outage-activity.md
 - name: Submit a Spectrum outage report
   slug: spectrumoutage-api-submit-outage-report
+  url: https://artifacts.apis.io/spectrumoutage-api/skills/spectrumoutage-api-submit-outage-report.md
 slug: spectrumoutage-api
 tags:
 - Spectrum

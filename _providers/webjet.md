@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -67,91 +69,253 @@ apis:
   baseurl_source: declared
   description: The Book API from Webjet — 5 operation(s) for book.
   name: Webjet Book API
+  phrasing_intents:
+  - id: ListBooking
+    intent: List booking history for an agency or agent
+    question: As a travel agent, how do I see all the bookings made under my agency?
+  - id: BookingDetail
+    intent: Get a booking's details
+    question: Where can I find the full details of a single booking?
+  - id: CreateBooking
+    intent: Book a trip and add it to the ticketing queue
+    question: How do I create the Universal Record and PNRs for a trip with flights and hotels?
+  - id: CancelBooking
+    intent: Cancel a booking
+    question: How do I cancel a booking?
+  - id: postBookFlightByEndpoint
+    intent: Book a flight
+    question: How do I book a flight?
+  phrasing_ops: 5
   slug: webjet-book-api
 - baseURL: https://sandbox.tripninja.io
   baseurl_source: declared
   description: The Booking API from Webjet — 1 operation(s) for booking.
   name: Webjet Booking API
+  phrasing_intents:
+  - id: BookingReport
+    intent: Report a completed booking
+    question: How do I tell Trip Ninja a booking was made from a generated trip?
+  phrasing_ops: 1
   slug: webjet-booking-api
 - baseURL: https://sandbox.tripninja.io
   baseurl_source: declared
   description: The Cancel API from Webjet — 1 operation(s) for cancel.
   name: Webjet Cancel API
+  phrasing_intents:
+  - id: CancelBookingReport
+    intent: Report a booking for cancellation
+    question: How do I report a booking for cancellation?
+  phrasing_ops: 1
   slug: webjet-cancel-api
 - baseURL: https://sandbox.tripninja.io
   baseurl_source: declared
   description: The Details API from Webjet — 1 operation(s) for details.
   name: Webjet Details API
+  phrasing_intents:
+  - id: Details
+    intent: Get room details for a hotel
+    question: How do I get room availability details for a hotel returned in my search?
+  phrasing_ops: 1
   slug: webjet-details-api
 - baseURL: https://sandbox.tripninja.io
   baseurl_source: declared
   description: The Generate Solutions API from Webjet — 3 operation(s) for generate solutions.
   name: Webjet Generate Solutions API
+  phrasing_intents:
+  - id: postV2GenerateSolutions
+    intent: Generate itinerary solutions (v2)
+    question: How do I generate itinerary solutions from pricing responses in v2?
+  - id: postV3GenerateSolutions
+    intent: Generate itinerary solutions (v3)
+    question: How do I generate itinerary solutions from pricing responses in v3?
+  - id: GenerateSolutionsRequest
+    intent: Generate itinerary solutions (legacy)
+    question: How do I generate itinerary solutions with the legacy generate-solutions endpoint?
+  phrasing_ops: 3
   slug: webjet-generate-solutions-api
 - baseURL: https://sandbox.tripninja.io
   baseurl_source: declared
   description: The Get Searches API from Webjet — 3 operation(s) for get searches.
   name: Webjet Get Searches API
+  phrasing_intents:
+  - id: postV2GetSearches
+    intent: Get flight searches (v2)
+    question: How do I get the best flight searches for a trip with v2?
+  - id: postV3GetSearches
+    intent: Get fare results for a search
+    question: How do I get fares for a flight itinerary?
+  - id: GetSearchesRequest
+    intent: Get flight searches (FareStructure)
+    question: How do I get the searches FareStructure would run for a trip?
+  phrasing_ops: 3
   slug: webjet-get-searches-api
 - baseURL: https://sandbox.tripninja.io
   baseurl_source: declared
   description: The Msdp API from Webjet — 8 operation(s) for msdp.
   name: Webjet Msdp API
+  phrasing_intents:
+  - id: MSDPSearch
+    intent: Search flights and hotels together
+    question: How do I search for flights and hotels in one trip?
+  - id: MSDPGetFlightResults
+    intent: Get flight results for a trip
+    question: What flights were returned for my trip?
+  - id: MSDPRemoveHotelResult
+    intent: Remove a hotel from a search
+    question: Can I take a hotel out of a search without removing the whole trip?
+  - id: MSDPGetHotelDetails
+    intent: Get available hotel rooms
+    question: Which hotel rooms are available at a hotel?
+  - id: MSDPPriceConfirmationReport
+    intent: Report a package price confirmation
+    question: How do I tell Trip Ninja a package was price confirmed after a customer arrives from metasearch?
+  - id: MSDPBookingReport
+    intent: Report a completed booking
+    question: How do I report a booking made from a Trip Ninja package?
+  - id: MSDPTicketingReport
+    intent: Report tickets issued for a trip
+    question: How do I confirm tickets were issued for a trip?
+  - id: MSDPCancelBookingReport
+    intent: Report a booking cancellation
+    question: How do I cancel a booking I previously reported to Trip Ninja?
+  phrasing_ops: 8
   slug: webjet-msdp-api
 - baseURL: https://sandbox.tripninja.io
   baseurl_source: declared
   description: The Pre Booking API from Webjet — 1 operation(s) for pre booking.
   name: Webjet Pre Booking API
+  phrasing_intents:
+  - id: PriceConfirmationReport
+    intent: Confirm prices for a trip before booking
+    question: How do I send a price confirmation request for a trip?
+  phrasing_ops: 1
   slug: webjet-pre-booking-api
 - baseURL: https://sandbox.tripninja.io
   baseurl_source: declared
   description: The Price API from Webjet — 3 operation(s) for price.
   name: Webjet Price API
+  phrasing_intents:
+  - id: PriceConfirm
+    intent: Confirm a hotel room's price and availability
+    question: Can I check that a hotel room is still available and see its price in my currency?
+  - id: deletePriceHotelsByEndpoint
+    intent: Remove a hotel from a super trip
+    question: How do I take a hotel off a super trip?
+  - id: postPriceByEndpoint
+    intent: Confirm flight prices and availability
+    question: How do I confirm the price of selected flights before booking?
+  - id: postPriceFlightByEndpoint
+    intent: Confirm flight prices for a super trip
+    question: How do I confirm flight prices for a super trip I'm building?
+  phrasing_ops: 4
   slug: webjet-price-api
 - baseURL: https://sandbox.tripninja.io
   baseurl_source: declared
   description: The Queue API from Webjet — 1 operation(s) for queue.
   name: Webjet Queue API
+  phrasing_intents:
+  - id: AddBookingToTicketingQueue
+    intent: Add a booked trip to an agency ticketing queue
+    question: How do I get a trip that's booked but not yet ticketed into an agency's ticketing queue?
+  phrasing_ops: 1
   slug: webjet-queue-api
 - baseURL: https://sandbox.tripninja.io
   baseurl_source: declared
   description: The Report API from Webjet — 4 operation(s) for report.
   name: Webjet Report API
+  phrasing_intents:
+  - id: postV2ReportBook
+    intent: Report a booking to v2
+    question: How do I report a booking made through the v2 API?
+  - id: postV2ReportCancel
+    intent: Report a booking cancellation to v2
+    question: How do I report a booking cancellation through the v2 API?
+  - id: postV3ReportBook
+    intent: Report a booking to v3
+    question: How do I report a booking made through the v3 API?
+  - id: postV3ReportCancel
+    intent: Report a booking cancellation to v3
+    question: How do I report a booking cancellation through the v3 API?
+  phrasing_ops: 4
   slug: webjet-report-api
 - baseURL: https://sandbox.tripninja.io
   baseurl_source: declared
   description: The Results API from Webjet — 1 operation(s) for results.
   name: Webjet Results API
+  phrasing_intents:
+  - id: MSDPGetHotelResults
+    intent: Get hotel results from an MSDP search
+    question: How do I get the results of a hotel search I ran earlier?
+  phrasing_ops: 1
   slug: webjet-results-api
 - baseURL: https://sandbox.tripninja.io
   baseurl_source: declared
   description: The Rules API from Webjet — 1 operation(s) for rules.
   name: Webjet Rules API
+  phrasing_intents:
+  - id: Rules
+    intent: Get a hotel's booking rules
+    question: What are the booking rules for a hotel rate before I make a reservation?
+  phrasing_ops: 1
   slug: webjet-rules-api
 - baseURL: https://sandbox.tripninja.io
   baseurl_source: declared
   description: The Search API from Webjet — 3 operation(s) for search.
   name: Webjet Search API
+  phrasing_intents:
+  - id: FlightSearch
+    intent: Search flights across the Webjet data source
+    question: How do I search flights through the Webjet endpoint?
+  - id: Search
+    intent: Search hotels through the Webjet endpoint
+    question: How do I search hotels through the Webjet endpoint?
+  - id: postSearchFlightByEndpointFlight
+    intent: Search flights by endpoint
+    question: How do I search flights by endpoint?
+  phrasing_ops: 3
   slug: webjet-search-api
 - baseURL: https://sandbox.tripninja.io
   baseurl_source: declared
   description: The Super Trip API from Webjet — 2 operation(s) for super trip.
   name: Webjet Super Trip API
+  phrasing_intents:
+  - id: SuperTrip
+    intent: Add a nickname to a super trip
+    question: How do I give a super trip a nickname?
+  - id: SuperTripPartDeletion
+    intent: Remove a flight, hotel or car from a super trip
+    question: How do I remove a hotel booking from a super trip?
+  phrasing_ops: 2
   slug: webjet-super-trip-api
 - baseURL: https://sandbox.tripninja.io
   baseurl_source: declared
   description: The Ticket API from Webjet — 1 operation(s) for ticket.
   name: Webjet Ticket API
+  phrasing_intents:
+  - id: Ticket
+    intent: Ticket a trip that is queued but not yet ticketed
+    question: How do I ticket a trip that is still queued?
+  phrasing_ops: 1
   slug: webjet-ticket-api
 - baseURL: https://sandbox.tripninja.io
   baseurl_source: declared
   description: The Ticketing API from Webjet — 1 operation(s) for ticketing.
   name: Webjet Ticketing API
+  phrasing_intents:
+  - id: TicketingReport
+    intent: Issue tickets for a trip
+    question: How do I issue tickets for a trip after booking?
+  phrasing_ops: 1
   slug: webjet-ticketing-api
 - baseURL: https://sandbox.tripninja.io
   baseurl_source: declared
   description: The Admin panel API from Webjet — 1 operation(s) for admin panel.
   name: Webjet Admin panel API
+  phrasing_intents:
+  - id: postAdminpanelRefreshToken
+    intent: Refresh an admin panel access token
+    question: How do I get a new admin panel access token when the old one expired?
+  phrasing_ops: 1
   slug: webjet-admin-panel-api
 arazzos:
 - description: The Trip Ninja reporting loop. These operations do not book or cancel anything with an airline — they report to Trip Ninja what your platform already did, which is what drives billing and the machine-
@@ -586,7 +750,7 @@ score:
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 18.2
@@ -608,7 +772,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 41.2
+  previous_composite: 41.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -625,8 +789,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -645,12 +809,16 @@ skill_count: 4
 skills:
 - name: Trip Ninja — price, book, queue and ticket (GitHub-published surface)
   slug: webjet-tripninja-price-book-and-ticket
+  url: https://artifacts.apis.io/webjet/skills/webjet-tripninja-price-book-and-ticket.md
 - name: Trip Ninja SmartFlights — report a booking and a cancellation
   slug: webjet-tripninja-report-booking-and-cancellation
+  url: https://artifacts.apis.io/webjet/skills/webjet-tripninja-report-booking-and-cancellation.md
 - name: Trip Ninja — rotate the 90-day access token
   slug: webjet-tripninja-rotate-access-token
+  url: https://artifacts.apis.io/webjet/skills/webjet-tripninja-rotate-access-token.md
 - name: Trip Ninja SmartFlights — search and construct itineraries
   slug: webjet-tripninja-search-and-construct
+  url: https://artifacts.apis.io/webjet/skills/webjet-tripninja-search-and-construct.md
 slug: webjet
 tags:
 - Travel

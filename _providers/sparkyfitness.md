@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: A first-party Model Context Protocol server running in-process inside the SparkyFitness API server, mounted at POST /mcp over a stateless streamable HTTP transport. 56 tools across food, exercise, che
@@ -379,8 +381,8 @@ score:
     regime: Health
     regime_id: health
     score: 11.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -403,12 +405,16 @@ skill_count: 4
 skills:
 - name: sparkyfitness-connect-mcp-agent
   slug: sparkyfitness-connect-mcp-agent
+  url: https://artifacts.apis.io/sparkyfitness/skills/sparkyfitness-connect-mcp-agent.md
 - name: sparkyfitness-daily-checkin
   slug: sparkyfitness-daily-checkin
+  url: https://artifacts.apis.io/sparkyfitness/skills/sparkyfitness-daily-checkin.md
 - name: sparkyfitness-ingest-wearable-workout
   slug: sparkyfitness-ingest-wearable-workout
+  url: https://artifacts.apis.io/sparkyfitness/skills/sparkyfitness-ingest-wearable-workout.md
 - name: sparkyfitness-log-daily-nutrition
   slug: sparkyfitness-log-daily-nutrition
+  url: https://artifacts.apis.io/sparkyfitness/skills/sparkyfitness-log-daily-nutrition.md
 slug: sparkyfitness
 tags:
 - Company

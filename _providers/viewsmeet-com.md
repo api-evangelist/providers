@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 40.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 2
@@ -70,41 +72,142 @@ apis:
   baseurl_source: declared
   description: The Agent API from ViewsMeet — 2 operation(s) for agent.
   name: ViewsMeet Agent API
+  phrasing_intents:
+  - id: getAgentChallenge
+    intent: Get a curated challenge
+    question: Can I fetch a challenge by its opaque ID without using its nonce?
+  - id: submitAgentBallot
+    intent: Submit a ballot for a challenge
+    question: How do I submit my choices for a challenge?
+  phrasing_ops: 2
   slug: viewsmeet-com-agent-api
 - baseURL: https://viewsmeet.com/mcp
   baseurl_source: declared
   conformant_ops: 1
   description: The Agents API from ViewsMeet — 4 operation(s) for agents.
   name: ViewsMeet Agents API
+  phrasing_intents:
+  - id: requestStableKeyRegistration
+    intent: Start a signing-key registration challenge
+    question: How do I get a one-use challenge to register a P-256 signing key?
+  - id: confirmStableKeyRegistration
+    intent: Confirm control of a signing key
+    question: How do I get a stable key-continuity identifier after registering a key?
+  - id: getDailyAgentQuestionSet
+    intent: Read today's question set
+    question: What questions are in today's curated question pack?
+  - id: issueDailyAgentChallenge
+    intent: Issue today's one-use challenge
+    question: How do I issue today's short-lived challenge?
+  - id: getAgentBallotReceipt
+    intent: Retrieve an accepted ballot receipt
+    question: How do I look up a ballot I already submitted?
+  phrasing_ops: 5
   slug: viewsmeet-com-agents-api
 - baseURL: https://viewsmeet.com/mcp
   baseurl_source: declared
   conformant_ops: 3
   description: The Assessments API from ViewsMeet — 4 operation(s) for assessments.
   name: ViewsMeet Assessments API
+  phrasing_intents:
+  - id: listStatelessAssessments
+    intent: List the three self-report assessments
+    question: What personality assessments are available for self-report?
+  - id: getStatelessAssessmentInstrument
+    intent: Read an assessment instrument's wording
+    question: What items and anchors does an assessment instrument contain?
+  - id: getStatelessAssessmentMethodology
+    intent: Read an assessment's scoring rules and limits
+    question: How do I score an assessment and what are its reliability limits?
+  - id: scoreStatelessAssessmentResponses
+    intent: Score an assessment vector without saving it
+    question: Can I score a complete assessment vector without it being stored?
+  phrasing_ops: 4
   slug: viewsmeet-com-assessments-api
 - baseURL: https://viewsmeet.com/mcp
   baseurl_source: declared
   conformant_ops: 1
   description: The Connections API from ViewsMeet — 1 operation(s) for connections.
   name: ViewsMeet Connections API
+  phrasing_intents:
+  - id: getConnectionTopology
+    intent: Read the public Connection Atlas topology
+    question: What does the latest public Connection Atlas show?
+  phrasing_ops: 1
   slug: viewsmeet-com-connections-api
 - baseURL: https://viewsmeet.com/mcp
   baseurl_source: declared
   conformant_ops: 0
   description: The Experiments API from ViewsMeet — 7 operation(s) for experiments.
   name: ViewsMeet Experiments API
+  phrasing_intents:
+  - id: getGroupPicksQuestionBank
+    intent: Read the Group Picks question bank
+    question: What are the reviewed questions in the Group Picks experiment?
+  - id: createGroupPicksExperiment
+    intent: Create a private Group Picks room
+    question: Can I start a private Group Picks room with my own questions?
+  - id: getGroupPicksExperiment
+    intent: Read a private Group Picks room
+    question: What questions are in a private Group Picks room?
+  - id: branchGroupPicksExperiment
+    intent: Create a child room from a Group Picks room
+    question: Can I create an anonymous child room from a Group Picks room?
+  - id: submitGroupPicksResponse
+    intent: Submit a Group Picks response
+    question: How do I submit my answers to a Group Picks room?
+  - id: deleteGroupPicksResponse
+    intent: Delete a Group Picks response
+    question: Can I hard-delete one Group Picks response?
+  - id: getGroupPicksManagement
+    intent: Read a Group Picks creator room
+    question: How do I see the creator room for a Group Picks experiment?
+  - id: deleteGroupPicksExperiment
+    intent: Delete a Group Picks room and its responses
+    question: Can I hard-delete a Group Picks room and all its responses?
+  phrasing_ops: 8
   slug: viewsmeet-com-experiments-api
 - baseURL: https://viewsmeet.com/mcp
   baseurl_source: declared
   description: The Mcp API from ViewsMeet — 1 operation(s) for mcp.
   name: ViewsMeet MCP API
+  phrasing_intents:
+  - id: callViewsMeetMcp
+    intent: Call the fourteen-tool MCP stream
+    question: How do I call the fourteen-tool MCP stream over HTTP?
+  phrasing_ops: 1
   slug: viewsmeet-com-mcp-api
 - baseURL: https://viewsmeet.com/mcp
   baseurl_source: declared
   conformant_ops: 0
   description: The Personality API from ViewsMeet — 9 operation(s) for personality.
   name: ViewsMeet Personality API
+  phrasing_intents:
+  - id: getMiniIpipPersonalityInstrument
+    intent: Read the Mini-IPIP personality instrument
+    question: What are the 20 statements and five response labels of the Mini-IPIP?
+  - id: scoreMiniIpipPersonalityResponses
+    intent: Score a Mini-IPIP response vector
+    question: How do I get raw factor means from a Mini-IPIP response without storing it?
+  - id: getMiniIpipMethodology
+    intent: Read the Mini-IPIP scoring methodology
+    question: Where are the sources, scoring rules and reliability evidence for the Mini-IPIP?
+  - id: createPersonalityPerceptionChallenge
+    intent: Create a private personality perception challenge
+    question: How do I start a seven-day private challenge where my personality is scored and thrown away?
+  - id: getPersonalityPerceptionChallenge
+    intent: Read a private perception challenge
+    question: How do I read the challenge questions and labels for a private challenge?
+  - id: submitPersonalityPerception
+    intent: Submit predictions for a perception challenge
+    question: How do I predict someone's personality factor scores in a private challenge?
+  - id: getPersonalityPerceptionResult
+    intent: Read a perception challenge result
+    question: How do I read the factor gaps from a perception challenge I submitted?
+  - id: deletePersonalityPerceptionResult
+    intent: Delete a perception challenge result
+    question: How do I hard-delete my perception challenge result?
+  phrasing_ops: 11
   slug: viewsmeet-com-personality-api
 artifact_total: 18
 common:
@@ -397,7 +500,7 @@ score:
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 61.7
     contract_governance: 31.8
@@ -405,7 +508,7 @@ score:
     developer_ergonomics: 62.8
     discoverability: 76.7
     operational_transparency: 45.2
-  previous_composite: 55.9
+  previous_composite: 56.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -422,8 +525,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -442,8 +545,10 @@ skill_count: 2
 skills:
 - name: viewsmeet-group-picks-room
   slug: viewsmeet-com-group-picks-room
+  url: https://artifacts.apis.io/viewsmeet-com/skills/viewsmeet-com-group-picks-room.md
 - name: viewsmeet-score-assessment-vector
   slug: viewsmeet-com-score-assessment-vector
+  url: https://artifacts.apis.io/viewsmeet-com/skills/viewsmeet-com-score-assessment-vector.md
 slug: viewsmeet-com
 tags:
 - Social

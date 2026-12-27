@@ -11,12 +11,14 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   - sandbox
   trial: true
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -30,7 +32,7 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_registry_listing: na
@@ -43,16 +45,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-12-20'
+  score: 39.9
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -64,16 +68,30 @@ api_count: 2
 apis:
 - baseURL: https://xecdapi.xe.com
   baseurl_source: declared
-  description: The Xe Currency Data API (XECD) delivers live and historical mid-market exchange rates, currency conversion, central bank rates and alternative-source rates, with account usage information, for embedd
-  name: Xe Currency Data API
+  description: The Xe Rates API (formerly the Xe Currency Data API, XECD) delivers live and historical mid-market exchange rates, currency conversion, central bank rates and alternative-source rates, with account us
+  name: Xe Rates API
   slug: currency-data-api
-- baseURL: https://pay-api-sandbox.xe.com
+- baseURL: https://pay-api.xe.com
   baseurl_source: declared
-  description: 'The Xe Pay API (Xe Payments API) lets software partners and finance teams embed cross-border payments: request FX quotes, book contracts from quotes, attach and manage payments and recipients, validat'
-  name: Xe Pay API
+  description: 'The Xe Payments API (formerly listed as the Xe Pay API) lets software partners and finance teams embed cross-border payments: request FX quotes, book contracts from quotes, attach and manage payments '
+  name: Xe Payments API
   slug: payments-api
-artifact_total: 33
+artifact_total: 35
+asyncapis:
+- description: ''
+  name: Xe Webhooks
+  slug: xe-webhooks
 common:
+- group: operate
+  href: https://artifacts.apis.io/xe/rate-limits/xe-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/xe-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/xe/asyncapi/xe-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/xe-webhooks.yml
 - group: design
   href: https://artifacts.apis.io/xe/conventions/xe-conventions.yml
   title: ''
@@ -147,17 +165,29 @@ common:
 - group: other
   href: https://artifacts.apis.io/xe/hosts/xe-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/xe-hosts.yml
 - group: other
   href: https://artifacts.apis.io/xe/vendors/xe-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/xe-vendors.yml
 - group: commercial
   title: ''
   type: TermsOfService
   url: https://www.xe.com/terms/
+- group: commercial
+  title: Legal
+  type: TermsOfService
+  url: https://www.xe.com/legal/
+- group: commercial
+  title: Terms and conditions (Help Centre)
+  type: TermsOfService
+  url: https://help.xe.com/hc/en-gb/p/terms-and-conditions
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://help.xe.com/hc/en-gb/articles/19592734245009-Global-Privacy-Notice
 - group: operate
   title: ''
   type: Support
@@ -286,22 +316,26 @@ jsonld:
   property_count: 28
   slug: xe-context
 layout: provider
-modified: '2026-12-06'
+modified: '2026-12-23'
 name: Xe
 nav: Providers
 network: true
-overview: 'Xe publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Currency Data API and Pay API. Tagged areas include Payments, Currency, Fintech, and Embedded.
+overview: 'Xe publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Rates API and Payments API. Tagged areas include Payments, Currency, Fintech, and Embedded.
 
 
-  The Xe catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Xe catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Xe''s developer surface includes changelog, sandbox, authentication, support, engineering blog, getting-started guide, documentation, and 21 more developer resources.'
+  Xe''s developer surface includes changelog, sandbox, authentication, support, engineering blog, getting-started guide, documentation, and 26 more developer resources.'
 plans:
 - name: Xe Plans Pricing
   plan_count: 5
   slug: xe-plans-pricing
 random_paper: 21
+rate_limits:
+- limit_count: 9
+  name: Xe Rate Limits
+  slug: xe-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -316,15 +350,15 @@ rules:
     warn: 8
   slug: xe-rules
 score:
-  band: developing
-  composite: 48.1
+  band: strong
+  composite: 57.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.81
+      contribution: 1.32
       facet: regulatory
       mean: 19.5
-      score: 24.9
+      score: 28.3
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -332,25 +366,25 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 45.23
+    base: 54.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.12
+    uncapped: 57.59
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 69.8
-    catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    artifact_dirs: 28
+    catalog_earned: 81.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 9.5
   facets:
-    access_clarity: 34.0
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 47.4
+    contract_quality: 51.0
     developer_ergonomics: 62.8
     discoverability: 64.3
-    operational_transparency: 38.1
-  previous_composite: 48.0
+    operational_transparency: 73.8
+  previous_composite: 48.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -365,10 +399,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 28.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 27.8

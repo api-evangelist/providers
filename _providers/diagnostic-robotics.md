@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,68 +53,182 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - baseURL: https://sandbox.precision-population-health.diagnosticrobotics.com
   baseurl_source: declared
   description: The API Auth API from Diagnostic Robotics — 1 operation(s) for api auth.
   name: Diagnostic Robotics API Auth API
+  phrasing_intents:
+  - id: login_for_access_token_api_oauth_token_post
+    intent: Get an OAuth access token
+    question: How do I get an access token for the Diagnostic Robotics API?
+  phrasing_ops: 1
   slug: diagnostic-robotics-api-auth-api
 - baseURL: https://sandbox.precision-population-health.diagnosticrobotics.com
   baseurl_source: declared
   description: The Dataset Upload API API from Diagnostic Robotics — 1 operation(s) for dataset upload api.
   name: Diagnostic Robotics Dataset Upload API
+  phrasing_intents:
+  - id: upload_api_v1_dataset__dataset_type__upload_post
+    intent: Upload a dataset file
+    question: How do I upload a dataset file for a given dataset type?
+  phrasing_ops: 1
   slug: diagnostic-robotics-dataset-upload-api-api
 - baseURL: https://env-name.diagnosticrobotics.com/api/search
   baseurl_source: contract
   description: Global
   name: Diagnostic Robotics Default API
+  phrasing_intents:
+  - id: get_symptom_search_autocomplete_resource
+    intent: Autocomplete a symptom search term
+    question: How do I suggest symptoms as a patient types a search term?
+  phrasing_ops: 1
   slug: diagnostic-robotics-default-api
 - baseURL: https://sandbox.precision-population-health.diagnosticrobotics.com
   baseurl_source: declared
   description: The Patient Profile API from Diagnostic Robotics — 1 operation(s) for patient profile.
   name: Diagnostic Robotics Patient Profile API
+  phrasing_intents:
+  - id: get_patient_profile_api_v2_PatientProfile__patientId__get
+    intent: Get a patient profile
+    question: What does a patient's profile contain?
+  phrasing_ops: 1
   slug: diagnostic-robotics-patient-profile-api
 - baseURL: https://env-name.diagnosticrobotics.com/api/pq
   baseurl_source: contract
   description: Patients resource
   name: Diagnostic Robotics Patients v2 API
+  phrasing_intents:
+  - id: post_patient_list_resource
+    intent: Create a patient
+    question: How do I add a new patient to the system with their age and sex?
+  - id: get_get_patient_resource
+    intent: Get a patient's demographic data
+    question: What age and sex does the system hold for a patient?
+  - id: post_create_visit_to_patient_resource
+    intent: Start a new visit for a patient
+    question: How do I start a new visit for a patient?
+  - id: get_create_visit_to_patient_resource
+    intent: List a patient's active visits
+    question: Which visits are still open for a patient?
+  phrasing_ops: 4
   slug: diagnostic-robotics-patients-v2-api
 - baseURL: https://env-name.diagnosticrobotics.com/api/pq
   baseurl_source: contract
   description: Questions resource
   name: Diagnostic Robotics Questions v2 API
+  phrasing_intents:
+  - id: get_questions_first_unanswered_resource
+    intent: Get the next unanswered question for a visit
+    question: What is the next question a patient should answer in a visit?
+  - id: get_question_by_seed_resource
+    intent: Get a question by its seed
+    question: How do I fetch a question's details when I know its seed?
+  - id: post_question_response_resource
+    intent: Answer a question in a visit
+    question: How do I record a patient's answer to a question in a visit?
+  phrasing_ops: 3
   slug: diagnostic-robotics-questions-v2-api
 - baseURL: https://sandbox.precision-population-health.diagnosticrobotics.com
   baseurl_source: declared
   description: The Risk Adjustment Profile API from Diagnostic Robotics — 2 operation(s) for risk adjustment profile.
   name: Diagnostic Robotics Risk Adjustment Profile API
+  phrasing_intents:
+  - id: update_diagnoses_api_v2_RiskAdjustmentProfile__patientId__diagnoses_patch
+    intent: Update a patient's diagnoses
+    question: How do I add or change a patient's ICD-10 diagnoses?
+  - id: get_patient_raf_gaps_data_by_patient_id_api_v2_RiskAdjustmentProfile__patientId__get
+    intent: Get a patient's RAF risk adjustment profile
+    question: What risk adjustment gaps does a patient have?
+  phrasing_ops: 2
   slug: diagnostic-robotics-risk-adjustment-profile-api
 - baseURL: https://sandbox.precision-population-health.diagnosticrobotics.com
   baseurl_source: declared
   description: The Risk List API API from Diagnostic Robotics — 3 operation(s) for risk list api.
   name: Diagnostic Robotics Risk List API
+  phrasing_intents:
+  - id: search_risk_lists_api_v2_RiskList_get
+    intent: Search risk lists
+    question: Which risk lists are available for a product or population?
+  - id: get_risk_list_api_v2_RiskList__id__get
+    intent: Get a risk list
+    question: What does a particular risk list contain?
+  - id: export_risk_list_api_v2_RiskList__id___export_get
+    intent: Export a risk list
+    question: Can I download a risk list as a file?
+  phrasing_ops: 3
   slug: diagnostic-robotics-risk-list-api-api
 - baseURL: https://sandbox.precision-population-health.diagnosticrobotics.com
   baseurl_source: declared
   description: The Risk Profile API from Diagnostic Robotics — 3 operation(s) for risk profile.
   name: Diagnostic Robotics Risk Profile API
+  phrasing_intents:
+  - id: get_risk_profile_api_v2_RiskProfile__patientId__get
+    intent: Get a patient's risk profile
+    question: What risk profile does a patient have?
+  - id: update_next_step_api_v2_RiskProfile__patientId__NextStep__nextStepId___update_post
+    intent: Update a patient's next step
+    question: How do I mark a patient's next step as done?
+  - id: ignore_next_step_api_v2_RiskProfile__patientId__NextStep__nextStepId___ignore_post
+    intent: Ignore a patient's next step
+    question: Can I skip a patient's next step for a number of days?
+  phrasing_ops: 3
   slug: diagnostic-robotics-risk-profile-api
 - baseURL: https://env-name.diagnosticrobotics.com/api/search
   baseurl_source: contract
   description: The Visits API from Diagnostic Robotics — 1 operation(s) for visits.
   name: Diagnostic Robotics Visits API
+  phrasing_intents:
+  - id: get_symptom_search_resource
+    intent: Search symptoms for a visit
+    question: How do I find symptoms that match a patient's complaint?
+  phrasing_ops: 1
   slug: diagnostic-robotics-visits-api
 - baseURL: https://env-name.diagnosticrobotics.com/api/pq
   baseurl_source: contract
   description: Patient visits resource
   name: Diagnostic Robotics Visits v2 API
+  phrasing_intents:
+  - id: get_get_visit_by_id_resource
+    intent: Get a patient visit
+    question: What questions has a patient answered so far in a visit?
+  - id: patch_get_visit_by_id_resource
+    intent: Update a patient visit
+    question: Can I update a visit's status or notes?
+  - id: post_finished_resource
+    intent: Finalize a patient visit
+    question: How do I mark a patient visit as finished?
+  - id: get_medical_summary_resource
+    intent: Get a visit's medical summary
+    question: What is the medical summary for a visit?
+  - id: get_visit_outcomes_resource
+    intent: Get predicted outcomes of a visit
+    question: What does the questionnaire predict for a patient's condition?
+  - id: post_symptoms_resource
+    intent: Add a symptom to a visit
+    question: Can I add a symptom to a patient's visit?
+  phrasing_ops: 6
   slug: diagnostic-robotics-visits-v2-api
 - baseURL: https://sandbox.precision-population-health.diagnosticrobotics.com
   baseurl_source: declared
   description: The Widgets API API from Diagnostic Robotics — 4 operation(s) for widgets api.
   name: Diagnostic Robotics Widgets API
+  phrasing_intents:
+  - id: get_risk_list_widget_api_v2_RiskList__id___widget_get
+    intent: Get a risk list widget
+    question: How do I get the widget for a risk list?
+  - id: get_risk_profile_widget_api_v2_RiskProfile__patientId___widget_get
+    intent: Get a patient's risk profile widget
+    question: How do I get the risk profile widget for a patient?
+  - id: get_patient_profile_widget_api_v2_PatientProfile__patientId___widget_get
+    intent: Get a patient profile widget
+    question: How do I get the patient profile widget?
+  - id: get_patient_risk_adjustment_profile_widget_api_v2_RiskAdjustmentProfile__patientId___widget_get
+    intent: Get a patient risk adjustment widget
+    question: How do I get the risk adjustment profile widget for a patient?
+  phrasing_ops: 4
   slug: diagnostic-robotics-widgets-api-api
 artifact_total: 29
 collections:
@@ -374,7 +490,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.8
+  delta: 0.0
   facets:
     access_clarity: 44.7
     contract_governance: 31.8
@@ -388,7 +504,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.3
+  previous_composite: 48.5
   provenance:
     conformance: first-party
     contracts:
@@ -408,8 +524,8 @@ score:
     regime: Health
     regime_id: health
     score: 26.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -432,16 +548,22 @@ skill_count: 6
 skills:
 - name: Authenticate against the Diagnostic Robotics Precision Population Health API
   slug: diagnostic-robotics-authenticate
+  url: https://artifacts.apis.io/diagnostic-robotics/skills/diagnostic-robotics-authenticate.md
 - name: Close HCC / RAF risk-adjustment gaps with Diagnostic Robotics
   slug: diagnostic-robotics-close-risk-adjustment-gaps
+  url: https://artifacts.apis.io/diagnostic-robotics/skills/diagnostic-robotics-close-risk-adjustment-gaps.md
 - name: Embed a Diagnostic Robotics population-health widget
   slug: diagnostic-robotics-embed-a-widget
+  url: https://artifacts.apis.io/diagnostic-robotics/skills/diagnostic-robotics-embed-a-widget.md
 - name: Run a Diagnostic Robotics patient triage questionnaire
   slug: diagnostic-robotics-run-a-triage-questionnaire
+  url: https://artifacts.apis.io/diagnostic-robotics/skills/diagnostic-robotics-run-a-triage-questionnaire.md
 - name: Upload a claims or EHR dataset to Diagnostic Robotics
   slug: diagnostic-robotics-upload-claims-dataset
+  url: https://artifacts.apis.io/diagnostic-robotics/skills/diagnostic-robotics-upload-claims-dataset.md
 - name: Work a Diagnostic Robotics actionable risk list
   slug: diagnostic-robotics-work-the-risk-list
+  url: https://artifacts.apis.io/diagnostic-robotics/skills/diagnostic-robotics-work-the-risk-list.md
 slug: diagnostic-robotics
 tags:
 - Health

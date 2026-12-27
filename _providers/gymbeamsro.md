@@ -10,17 +10,17 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
-    agent_card: false
+    agent_card: flavored
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
-    dns_aid_index: na
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
@@ -28,7 +28,7 @@ agent_readiness:
     idempotency: false
     markdown_negotiation: na
     mcp_registry_listing: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
@@ -37,28 +37,54 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-12-20'
-api_count: 0
-artifact_total: 1
+  score: 17.2
+  scored_at: '2026-12-26'
+api_count: 1
+apis:
+- description: GraphQL endpoint providing query capabilities for GymBeam data.
+  name: GymBeam GraphQL API
+  slug: gymbeam-graphql-api
+artifact_total: 3
 common:
+- group: agent
+  href: https://artifacts.apis.io/gymbeamsro/llms/gymbeamsro-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/gymbeamsro-llms.txt
+- group: other
+  href: https://artifacts.apis.io/gymbeamsro/a2a/gymbeamsro-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/gymbeamsro-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/gymbeamsro/mcp/gymbeamsro-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/gymbeamsro-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/gymbeamsro/well-known/gymbeamsro-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/gymbeamsro-well-known.yml
 - group: other
   href: https://artifacts.apis.io/gymbeamsro/hosts/gymbeamsro-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/gymbeamsro-hosts.yml
 - group: other
   href: https://artifacts.apis.io/gymbeamsro/vendors/gymbeamsro-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/gymbeamsro-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/gymbeamsro/security/gymbeamsro-domain-security.yml
@@ -68,7 +94,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/gymbeamsro
+  url: https://gymbeam.com
 coverage:
   checked: '2026-12-03'
   detail: Gymbeamsro appears only as a listing on equityzen.com with no own website or API documentation.
@@ -78,42 +104,46 @@ coverage:
   reason: not-a-software-company
   state: none
 created: '2026-12-02'
-description: Gymbeamsro is a startup that appears to operate in the fitness technology sector, offering services or products related to gym equipment or workout management. The company is currently listed only as a stub in the API Evangelist harvest backlog, with limited publicly available information. Further investigation is required to determine its exact offerings, target market, and API capabilities. This placeholder description will be updated as more concrete details become available.
+description: GymBeam is an online retailer specializing in sports nutrition, supplements, and fitness-related products. The site offers a wide range of items including protein powders, creatine, pre‑workout formulas, omega‑3 fatty acids, and other health‑focused nutrition supplements. In addition to nutritional products, GymBeam provides sportswear, accessories, and various fitness food items. The company operates an e‑commerce platform with gift cards, a customer account system, and a checkout process, targeting health‑conscious consumers seeking performance‑enhancing supplements and related gear.
 layout: provider
+mcp_servers:
+- description: Remote MCP server at gymbeam.com.
+  name: Gymbeamsro MCP Server
+  slug: gymbeamsro-mcp-yml
 modified: '2026-12-02'
 name: Gymbeamsro
 nav: Providers
 network: true
-overview: Gymbeamsro is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: Gymbeamsro is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fitness, Supplements, E-Commerce, and Health.
 random_paper: 38
 score:
   band: minimal
-  composite: 1.6
+  composite: 7.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.93
+      contribution: -0.87
       facet: regulatory
-      mean: 15.1
-      score: 2.2
+      mean: 12.1
+      score: 6.3
       weight: 0.15
-    base: 3.57
+    base: 8.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 1.64
+    uncapped: 7.3
   coverage:
-    artifact_dirs: 5
-    catalog_earned: 20.0
+    artifact_dirs: 11
+    catalog_earned: 35.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 95.0
+    catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 5.7
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 35.7
+    discoverability: 81.7
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -121,19 +151,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 1.3
-  provenance: null
+  previous_composite: 1.6
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 2.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 6.3
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -143,9 +172,13 @@ security:
 - kind: domain-security
   name: Gymbeamsro Domain Security
   slug: gymbeamsro-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: gymbeamsro
 tags:
 - Company
-website: https://equityzen.com/company/gymbeamsro
+- Fitness
+- Supplements
+- E-Commerce
+- Health
+website: https://gymbeam.com
 ---

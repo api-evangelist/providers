@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 47.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 39
   human_in_the_loop: 0
@@ -1003,8 +1005,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 44.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1031,14 +1033,19 @@ skill_count: 5
 skills:
 - name: authorize-and-capture-a-card-payment
   slug: finix-authorize-and-capture
+  url: https://artifacts.apis.io/finix/skills/finix-authorize-and-capture.md
 - name: onboard-a-merchant-with-finix
   slug: finix-onboard-merchant
+  url: https://artifacts.apis.io/finix/skills/finix-onboard-merchant.md
 - name: payments
   slug: finix-payments
+  url: https://artifacts.apis.io/finix/skills/finix-payments.md
 - name: refund-a-transfer
   slug: finix-refund-transfer
+  url: https://artifacts.apis.io/finix/skills/finix-refund-transfer.md
 - name: tokenize-and-charge-a-buyer
   slug: finix-tokenize-and-charge
+  url: https://artifacts.apis.io/finix/skills/finix-tokenize-and-charge.md
 slug: finix
 tags:
 - Company

@@ -1,10 +1,13 @@
 ---
 access_model:
   confidence: low
-  label: Paid
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Paid · Open access
+  onboarding: open
   pricing: paid
-  public: false
+  public: true
   source:
   - plans
   - security
@@ -29,7 +32,7 @@ agent_readiness:
     idempotency: false
     markdown_negotiation: na
     mcp_registry_listing: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     model_metadata: na
     onboarding_descriptor: false
@@ -38,18 +41,24 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 21.1
-  scored_at: '2026-12-20'
-api_count: 0
-artifact_total: 2
+  score: 24.5
+  scored_at: '2026-12-26'
+api_count: 1
+apis:
+- description: Remote Model Context Protocol server over Streamable HTTP that lets an AI assistant inspect Base64 images for free and run the paid AI extras (alt text, background removal, upscale, batch jobs) agains
+  name: Base64 Img MCP Server
+  slug: base64-img-mcp-server
+artifact_total: 4
 common:
 - group: commercial
   href: https://artifacts.apis.io/base64img-com/plans/base64img-com-plans-pricing.yml
@@ -69,12 +78,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/base64img-com/hosts/base64img-com-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/base64img-com-hosts.yml
 - group: other
   href: https://artifacts.apis.io/base64img-com/vendors/base64img-com-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/base64img-com-vendors.yml
 - group: commercial
   title: ''
@@ -109,59 +118,55 @@ common:
   title: ''
   type: Pricing
   url: https://base64img.com/pricing
-coverage:
-  detail: the company serves an API surface but requires credentials before any description of it can be read
-  evidence:
-  - status: 401
-    url: https://base64img.com/mcp
-  - status: 200
-    url: https://base64img.com
-  reason: partner-login
-  state: gated
 created: '2026-12-13'
-description: Base64img.com provides a free, client‑side image to Base64 conversion tool that runs entirely in the browser. Users can drop PNG, JPG, SVG or WebP files and instantly obtain data‑URI, HTML or CSS snippets without any upload, ensuring privacy. The service also offers an MCP (Managed Conversion Platform) API at https://base64img.com/mcp for programmatic access, secured via OAuth 2.1 and API keys. Documentation for the MCP is available at /mcp-server, and pricing details are listed on the site.
+description: Base64 Img (base64img.com) converts images to Base64 and back in the browser, with no upload and no account, producing raw Base64, data URIs, HTML img tags, CSS backgrounds, JSON, Markdown and favicon links. Paid AI extras (alt text, background removal, upscaling) run on a credit system. The company publishes a remote MCP server at https://base64img.com/mcp (Streamable HTTP, OAuth 2.1 with PKCE) exposing Base64 inspection and the AI extras to MCP clients; no REST API is documented.
 image: https://base64img.com/og.jpg
 layout: provider
-modified: '2026-12-13'
-name: base64img.com
+mcp_servers:
+- description: Remote MCP server at base64img.com over streamable HTTP requiring OAuth; 8 tools listed.
+  name: Base64 Img MCP Server
+  slug: base64-img-mcp-server
+modified: '2026-12-21'
+name: Base64 Img
 nav: Providers
 network: true
-overview: 'base64img.com is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Image Conversion, Base64, and Client-Side.
+overview: 'Base64 Img is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Image Conversion, Base64, Client-Side, Artificial Intelligence, and Developer Tools.
 
 
-  base64img.com''s developer surface includes support, signup flow, documentation, pricing, and 9 more developer resources.'
+  Base64 Img''s developer surface includes support, signup flow, documentation, pricing, and 9 more developer resources.'
 plans:
-- name: base64img.com Plans Pricing
+- name: Base64 Img Plans Pricing
   plan_count: 6
   slug: base64img-com-plans-pricing
 random_paper: 38
 score:
   band: emerging
-  composite: 19.9
+  composite: 22.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.09
+      contribution: -0.15
       facet: regulatory
       mean: 15.1
-      score: 15.7
+      score: 14.1
       weight: 0.15
-    base: 19.78
+    base: 22.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.87
+    uncapped: 22.49
   coverage:
     artifact_dirs: 10
-    catalog_earned: 34.0
+    catalog_earned: 49.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 81.0
+    catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 2.6
   facets:
     access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 14.0
-    discoverability: 46.4
+    discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -169,23 +174,25 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 19.9
   provenance:
-    mcp: unknown
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 14.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: base64img.com Domain Security
+  name: Base64 Img Domain Security
   slug: base64img-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: base64img-com
@@ -193,5 +200,9 @@ tags:
 - Image Conversion
 - Base64
 - Client-Side
+- Artificial Intelligence
+- Developer Tools
+- Image
+- MCP
 website: https://base64img.com
 ---

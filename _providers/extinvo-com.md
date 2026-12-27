@@ -208,6 +208,7 @@ skill_count: 1
 skills:
 - name: dataset-search
   slug: extinvo-com-dataset_search
+  url: https://artifacts.apis.io/extinvo-com/skills/extinvo-com-dataset_search.md
 slug: extinvo-com
 tags:
 - Company

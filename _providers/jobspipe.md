@@ -18,7 +18,7 @@ agent_readiness:
   dimensions:
     agent_card: conformant
     agent_skills: verified
-    agentic_access: derived
+    agentic_access: unknown
     agentic_commerce: self
     auth_clarity: served
     cli: quarter
@@ -41,23 +41,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 78.7
-  scored_at: '2026-12-20'
-agentic_access:
-- acting_count: 11
-  human_in_the_loop: 0
-  name: JobsPipe Agentic Access
-  operation_count: 33
-  slug: jobspipe-agentic-access
-  summary_line: 33 operations · 11 acting
+  score: 82.7
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.jobspipe.dev
@@ -244,7 +239,7 @@ apis:
     question: How do I get the latest postings from a company's careers page right now?
   phrasing_ops: 2
   slug: jobspipe-live-api
-artifact_total: 46
+artifact_total: 45
 asyncapis:
 - description: ''
   name: Jobspipe Webhooks
@@ -899,7 +894,6 @@ score:
     operational_transparency: 90.5
   previous_composite: 100.0
   provenance:
-    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
@@ -918,8 +912,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 86.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -946,8 +940,10 @@ skill_count: 2
 skills:
 - name: jobspipe-companies-tech-stack
   slug: jobspipe-companies-tech-stack
+  url: https://artifacts.apis.io/jobspipe/skills/jobspipe-companies-tech-stack.md
 - name: jobspipe-labour-market-insights
   slug: jobspipe-labour-market-insights
+  url: https://artifacts.apis.io/jobspipe/skills/jobspipe-labour-market-insights.md
 slug: jobspipe
 tags:
 - Company

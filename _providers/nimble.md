@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 57.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 70
   human_in_the_loop: 0
@@ -62,61 +64,271 @@ apis:
   baseurl_source: declared
   description: Account activity stream — list activities across contacts and deals, walked with a next_tstamp timestamp cursor. 1 operation(s).
   name: Nimble Activities API
+  phrasing_intents:
+  - id: list-activities
+    intent: List activities
+    question: What meetings and calls are scheduled for me today?
+  phrasing_ops: 1
   slug: nimble-activities-api
 - baseURL: https://app.nimble.com
   baseurl_source: declared
   description: Contact records — the Nimble platform root object. Create, read, update and delete person and company contacts, search them with keyword or the advanced JSON query syntax, manage notes and tags. Conta
   name: Nimble Contacts API
+  phrasing_intents:
+  - id: delete-contacts-list-2
+    intent: Delete contacts matching a search query
+    question: How do I bulk delete contacts that match an advanced search query?
+  - id: list-contacts
+    intent: List contacts matching a keyword or query
+    question: How do I find contacts whose name or email contains a keyword?
+  - id: list-contacts-ids
+    intent: List only contact IDs
+    question: How do I get just the IDs of contacts matching a keyword, faster than a full list?
+  - id: list-contacts-for-identifiers
+    intent: Look up contacts by ID
+    question: How do I fetch several contacts by their IDs?
+  - id: post-contact
+    intent: Create a contact
+    question: How do I create a new company contact, and what is required for a company record?
+  - id: delete-contact
+    intent: Delete a contact
+    question: How do I delete a single contact by its ID?
+  - id: get-contact
+    intent: Get a contact's details
+    question: How do I read the full details of one contact by its ID?
+  - id: put-contact
+    intent: Update a contact
+    question: How do I update the fields of an existing contact?
+  phrasing_ops: 19
   slug: nimble-contacts-api
 - baseURL: https://app.nimble.com
   baseurl_source: declared
   description: User-definable contact field schema — fields, choice option lists, field groups and tabs, plus primary-value marks on multi-valued fields. The field set differs per account and must be read before wri
   name: Nimble Contacts Fields API
+  phrasing_intents:
+  - id: list-company-contacts-fields
+    intent: List company contact fields
+    question: What custom fields are defined for company contacts?
+  - id: post-contact-field
+    intent: Create a custom field on company contacts
+    question: How do I add a custom field to company contact records?
+  - id: delete-contact-field
+    intent: Delete a contact field
+    question: How do I delete a custom field from the contacts list?
+  - id: put-contact-field
+    intent: Update a company contact field
+    question: How do I rename an existing company contact field?
+  - id: create-contacts-fields-group
+    intent: Create a group for company contact fields
+    question: How do I group company contact fields together?
+  - id: delete-contacts-fields-group
+    intent: Delete a company contact fields group
+    question: How do I delete a company contact fields group?
+  - id: put-contacts-fields-group
+    intent: Update a company contact fields group
+    question: How do I rename a company contact fields group?
+  - id: post-contacts-fields-tab
+    intent: Create a tab for company contact fields
+    question: How do I add a new tab to company contact fields?
+  phrasing_ops: 15
   slug: nimble-contacts-fields-api
 - baseURL: https://app.nimble.com
   baseurl_source: declared
   description: Contact pipelines — the lead-progression surface for contacts, distinct from deal pipelines. 8 operation(s).
   name: Nimble Contacts Pipelines API
+  phrasing_intents:
+  - id: list-available-contacts-pipelines
+    intent: List contact pipelines
+    question: Which pipelines can I view for contacts?
+  - id: mark-lead-exited-successful
+    intent: Exit a lead to won
+    question: How do I mark a lead as won in a pipeline?
+  - id: put-lead-exit-successful
+    intent: Update a won exit transition
+    question: How do I record notes on a lead that exited to won?
+  - id: mark-lead-exited-unsuccessfully
+    intent: Exit a lead to lost
+    question: How do I mark a lead as lost in a pipeline?
+  - id: put-lead-exit-unsuccessful
+    intent: Update a lost exit transition
+    question: How do I record why a lead was lost?
+  - id: move-lead
+    intent: Move a lead to a pipeline stage
+    question: How do I move a lead into a pipeline stage?
+  - id: undo-lead-transition
+    intent: Undo a won or lost transition
+    question: Can I undo a lead that was marked won or lost?
+  - id: delete-lead-transitions
+    intent: Clear a lead's transitions in a pipeline run
+    question: How do I clear all transitions a lead made in one pipeline run?
+  phrasing_ops: 8
   slug: nimble-contacts-pipelines-api
 - baseURL: https://app.nimble.com
   baseurl_source: declared
   description: Deals on the /api/v2 surface — create, update and delete deals, attach notes and files, manage deal tags, list overdue activity and read the won-last-month rollup. 18 operation(s).
   name: Nimble Deals API
+  phrasing_intents:
+  - id: list-user-deals
+    intent: List my deals
+    question: What deals do I have open in Nimble?
+  - id: create-new-deal
+    intent: Create a deal
+    question: How do I create a new deal in a pipeline and stage?
+  - id: list-deals-tags
+    intent: List deal tags
+    question: Which tags are used on deals?
+  - id: post-deals-tags
+    intent: Tag deals
+    question: How do I tag several deals at once?
+  - id: put-deals-tag
+    intent: Rename a deal tag
+    question: Can I rename an existing deal tag?
+  - id: delete-deals-tag
+    intent: Delete a deal tag
+    question: How do I delete a deal tag?
+  - id: get-won-last-month-deals-sum
+    intent: Sum deals won last month
+    question: How much deal value did I close last month?
+  - id: get-deal
+    intent: Get a deal
+    question: What are the details of one deal?
+  phrasing_ops: 18
   slug: nimble-deals-api
 - baseURL: https://app.nimble.com
   baseurl_source: declared
   description: Deal field surface — the user deal field list and the column catalogue backing Nimble's deal listing views. 2 operation(s).
   name: Nimble Deals Fields API
+  phrasing_intents:
+  - id: list-column-catalogue
+    intent: List deal column groups and columns
+    question: What column groups and columns are available for deals?
+  - id: list-all-user-deals-fields
+    intent: List deal standard and pipeline fields
+    question: What standard deal fields and pipeline fields does my user have?
+  phrasing_ops: 2
   slug: nimble-deals-fields-api
 - baseURL: https://app.nimble.com
   baseurl_source: declared
   description: Deal pipelines and stages — create and reshape pipelines, add and archive stages, set lost reasons, and read the deal book grouped by stage or by owner. 13 operation(s).
   name: Nimble Deals Pipelines API
+  phrasing_intents:
+  - id: list-deals-pipelines
+    intent: List deal pipelines
+    question: Which deal pipelines exist in my account?
+  - id: post-deals-pipelines
+    intent: Create a deal pipeline
+    question: How do I create a new sales pipeline with stages and a color?
+  - id: get-deals-pipeline
+    intent: Get a deal pipeline
+    question: What stages and lost reasons does a particular pipeline have?
+  - id: put-deals-pipeline
+    intent: Rename or recolor a deal pipeline
+    question: Can I rename a deal pipeline or change its color?
+  - id: delete-deals-pipeline
+    intent: Delete a deal pipeline
+    question: What happens to deals when I delete a pipeline?
+  - id: list-pipeline-deals-by-stages
+    intent: List deals in a pipeline by stage
+    question: How do I see all deals in each stage of a pipeline?
+  - id: list-pipeline-deals-by-owner
+    intent: List a pipeline's deals grouped by owner
+    question: Which deals in a pipeline belong to which owner?
+  - id: mark-deals-pipeline-archived
+    intent: Archive a deal pipeline
+    question: How do I archive a sales pipeline?
+  phrasing_ops: 13
   slug: nimble-deals-pipelines-api
 - baseURL: https://app.nimble.com
   baseurl_source: declared
   description: Per-pipeline deal custom fields — fields, choice lists and field groups scoped to a single deal pipeline. 9 operation(s).
   name: Nimble Deals Pipelines Fields API
+  phrasing_intents:
+  - id: post-deals-pipeline-field
+    intent: Add a custom field to a deals pipeline
+    question: How do I add a custom field to a deals pipeline?
+  - id: put-deals-pipeline-field
+    intent: Update a custom field in a deals pipeline
+    question: Can I rename or reposition an existing custom field in a deals pipeline?
+  - id: delete-deals-pipeline-field
+    intent: Delete a custom field from a deals pipeline
+    question: How do I remove a custom field from a deals pipeline?
+  - id: post-deals-pipeline-field-choice
+    intent: Add a choice to a deals pipeline field
+    question: How do I add a new option to a deals pipeline field?
+  - id: put-deals-pipeline-field-choice
+    intent: Update a choice in a deals pipeline field
+    question: Can I rename an existing choice in a deals pipeline field?
+  - id: delete-deals-pipeline-field-choice
+    intent: Delete a choice from a deals pipeline field
+    question: How do I remove an option from a deals pipeline field?
+  - id: post-deals-pipeline-group
+    intent: Create a group in a deals pipeline
+    question: How do I group fields together in a deals pipeline?
+  - id: put-deals-pipeline-fields-group
+    intent: Rename or reorder a deals pipeline group
+    question: Can I rename an existing group in a deals pipeline?
+  phrasing_ops: 9
   slug: nimble-deals-pipelines-fields-api
 - baseURL: https://app.nimble.com
   baseurl_source: declared
   description: Lead transitions through contact pipelines — move a lead between stages, mark it exited successfully or unsuccessfully, and undo a transition. 7 operation(s).
   name: Nimble Leads API
+  phrasing_intents:
+  - id: mark-lead-exited-successful
+    intent: Mark a lead as won in a pipeline (POST)
+    question: How do I record a lead as won in a pipeline with a POST request?
+  - id: put-lead-exit-successful
+    intent: Mark a lead's successful exit transition (PUT)
+    question: Can I update the notes on a lead's successful exit transition with a PUT request?
+  - id: mark-lead-exited-unsuccessfully
+    intent: Mark a lead as lost from a pipeline
+    question: How do I record that a lead fell out of a pipeline?
+  - id: put-lead-exit-unsuccessful
+    intent: Update a lead's unsuccessful exit transition (PUT)
+    question: Can I edit the notes on a lead's unsuccessful exit transition with a PUT request?
+  - id: move-lead
+    intent: Move a lead to a pipeline stage
+    question: How do I move a lead to a different stage in a pipeline?
+  - id: undo-lead-transition
+    intent: Undo a lead's won or lost transition
+    question: Can I undo a lead's transition to won or lost?
+  - id: delete-lead-transitions
+    intent: Clear a lead's transitions in a pipeline run
+    question: How do I clear all transitions a lead made in one pipeline run?
+  phrasing_ops: 7
   slug: nimble-leads-api
 - baseURL: https://app.nimble.com
   baseurl_source: declared
   description: Message drafts — list and create draft messages. 2 operation(s).
   name: Nimble Messages API
+  phrasing_intents:
+  - id: list-messages-drafts
+    intent: List my draft messages
+    question: Which draft messages have I saved but not sent?
+  - id: post-message-draft
+    intent: Save a draft email to send later
+    question: Can I save an email as a draft before sending it?
+  phrasing_ops: 2
   slug: nimble-messages-api
 - baseURL: https://app.nimble.com
   baseurl_source: declared
   description: Task creation against contacts. 1 operation(s).
   name: Nimble Tasks API
+  phrasing_intents:
+  - id: post-task
+    intent: Create a task
+    question: How do I create a follow-up task for a contact?
+  phrasing_ops: 1
   slug: nimble-tasks-api
 - baseURL: https://app.nimble.com
   baseurl_source: declared
   description: The authenticated user record — the credential-verification endpoint. 1 operation(s).
   name: Nimble Users API
+  phrasing_intents:
+  - id: get-myself
+    intent: Get my own user profile
+    question: Which user am I authenticated as?
+  phrasing_ops: 1
   slug: nimble-users-api
 artifact_total: 35
 collections:
@@ -399,7 +611,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 68.1
     contract_governance: 18.2
@@ -414,7 +626,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 52.5
+  previous_composite: 53.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -431,8 +643,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -451,16 +663,22 @@ skill_count: 6
 skills:
 - name: Authenticate against the Nimble CRM API and verify access
   slug: nimble-authenticate-and-verify
+  url: https://artifacts.apis.io/nimble/skills/nimble-authenticate-and-verify.md
 - name: Create and enrich a Nimble contact
   slug: nimble-create-and-enrich-contact
+  url: https://artifacts.apis.io/nimble/skills/nimble-create-and-enrich-contact.md
 - name: Manage Nimble custom contact fields
   slug: nimble-manage-custom-fields
+  url: https://artifacts.apis.io/nimble/skills/nimble-manage-custom-fields.md
 - name: Move a deal through a Nimble pipeline
   slug: nimble-manage-deal-pipeline
+  url: https://artifacts.apis.io/nimble/skills/nimble-manage-deal-pipeline.md
 - name: Progress a lead through a Nimble contact pipeline
   slug: nimble-progress-leads
+  url: https://artifacts.apis.io/nimble/skills/nimble-progress-leads.md
 - name: Search Nimble contacts with the advanced query syntax
   slug: nimble-search-contacts
+  url: https://artifacts.apis.io/nimble/skills/nimble-search-contacts.md
 slug: nimble
 tags:
 - CRM

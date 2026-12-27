@@ -233,6 +233,7 @@ skill_count: 1
 skills:
 - name: request-training-quote
   slug: confinedspacetrainingcost-co-uk-request-training-quote
+  url: https://artifacts.apis.io/confinedspacetrainingcost-co-uk/skills/confinedspacetrainingcost-co-uk-request-training-quote.md
 slug: confinedspacetrainingcost-co-uk
 tags:
 - Company

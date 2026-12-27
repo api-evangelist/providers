@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: partial
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.2
-  scored_at: '2026-12-20'
+  score: 47.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -379,8 +381,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -403,8 +405,10 @@ skill_count: 2
 skills:
 - name: beancount-io-graphql-query
   slug: beancount-io-graphql-query
+  url: https://artifacts.apis.io/beancount-io/skills/beancount-io-graphql-query.md
 - name: beancount-io-mcp-invoke
   slug: beancount-io-mcp-invoke
+  url: https://artifacts.apis.io/beancount-io/skills/beancount-io-mcp-invoke.md
 slug: beancount-io
 tags:
 - Accounting

@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -653,14 +655,14 @@ scopes:
   summary_line: 4 scopes · clientCredentials
 score:
   band: developing
-  composite: 51.1
+  composite: 51.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.93
+      contribution: 4.05
       facet: regulatory
       mean: 15.1
-      score: 41.3
+      score: 42.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -670,7 +672,7 @@ score:
       weight: 0.1
     base: 47.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.14
+    uncapped: 51.26
   coverage:
     artifact_dirs: 37
     catalog_earned: 61.0
@@ -691,7 +693,7 @@ score:
     countries:
     - denmark
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 50.9
+  previous_composite: 51.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -707,9 +709,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 42.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -732,10 +734,13 @@ skill_count: 3
 skills:
 - name: maersk-line-air-bookings-create-and-retrieve
   slug: maersk-line-air-bookings-create-and-retrieve
+  url: https://artifacts.apis.io/maersk-line/skills/maersk-line-air-bookings-create-and-retrieve.md
 - name: maersk-line-create-booking
   slug: maersk-line-create-booking
+  url: https://artifacts.apis.io/maersk-line/skills/maersk-line-create-booking.md
 - name: maersk-line-vgm-submit-and-retrieve
   slug: maersk-line-vgm-submit-and-retrieve
+  url: https://artifacts.apis.io/maersk-line/skills/maersk-line-vgm-submit-and-retrieve.md
 slug: maersk-line
 solutions:
 - description: Container shipping across Maersk's global vessel network.

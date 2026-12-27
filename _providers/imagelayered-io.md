@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -47,9 +49,13 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 24.5
-  scored_at: '2026-12-20'
-api_count: 0
-artifact_total: 3
+  scored_at: '2026-12-26'
+api_count: 1
+apis:
+- description: Remote Model Context Protocol server (Streamable HTTP) at https://imagelayered.io/mcp for listing models and uploads, making layered designs from a photo, prompt or flat art, fetching designs and chec
+  name: ImageLayered.io MCP Server
+  slug: mcp
+artifact_total: 4
 common:
 - group: commercial
   href: https://artifacts.apis.io/imagelayered-io/plans/imagelayered-io-plans-pricing.yml
@@ -74,12 +80,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/imagelayered-io/hosts/imagelayered-io-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/imagelayered-io-hosts.yml
 - group: other
   href: https://artifacts.apis.io/imagelayered-io/vendors/imagelayered-io-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/imagelayered-io-vendors.yml
 - group: commercial
   title: ''
@@ -118,30 +124,26 @@ common:
   title: ''
   type: Documentation
   url: https://imagelayered.io/mcp-server
-coverage:
-  checked: '2026-12-13'
-  detail: The provider's documentation page https://imagelayered.io/mcp-server returns HTML but no OpenAPI, GraphQL, AsyncAPI, gRPC, or WSDL contracts.
-  evidence:
-  - status: 200
-    url: https://imagelayered.io/mcp-server
-  reason: no-machine-readable-spec
-  state: unreadable
+- group: agent
+  title: ''
+  type: LLMsTxt
+  url: https://imagelayered.io/llms.txt
 created: '2026-12-13'
-description: ImageLayered.io provides a web‑based tool that converts photos or text prompts into multi‑layered paper‑cut designs. Users can generate 2–8 tonal layers with automatic island checks and bridges, then download SVG, DXF, high‑resolution PNG or screen‑print separations. The service offers a free quick‑layer mode in the browser and an MCP JSON‑RPC endpoint for programmatic access.
+description: ImageLayered.io is a layered image maker that turns a photo, a text prompt or your own flat art into 2-8 paper-cut tone layers, checks islands and adds bridges, previews the stack in 3D, and exports SVG, DXF, 300 dpi PNG and PDF cut files for paper art, shadow boxes and screen-print separations. It publishes a remote MCP server (Streamable HTTP, OAuth 2.1 or API-key bearer) so assistants can make and fetch layered designs on a user's account.
 image: https://imagelayered.io/og.jpg
 layout: provider
 mcp_servers:
-- description: Remote MCP server at imagelayered.io requiring an API key.
-  name: ImageLayered.io MCP Server
-  slug: imagelayered-io-mcp-yml
-modified: '2026-12-13'
+- description: Remote MCP server at imagelayered.io over streamable HTTP requiring OAuth; 6 tools listed.
+  name: ImageLayered.io MCP server
+  slug: imagelayered-io-mcp-server
+modified: '2026-12-21'
 name: ImageLayered.io
 nav: Providers
 network: true
-overview: 'ImageLayered.io is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Image Generation, Paper Cut, SVG, and DXF.
+overview: 'ImageLayered.io is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Image Generation, Paper Cut, SVG, DXF, and MCP.
 
 
-  ImageLayered.io''s developer surface includes support, signup flow, pricing, engineering blog, documentation, and 10 more developer resources.'
+  ImageLayered.io''s developer surface includes support, signup flow, pricing, engineering blog, documentation, and 11 more developer resources.'
 plans:
 - name: ImageLayered.io Plans Pricing
   plan_count: 4
@@ -149,31 +151,32 @@ plans:
 random_paper: 38
 score:
   band: emerging
-  composite: 20.3
+  composite: 22.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.33
+      contribution: -0.4
       facet: regulatory
       mean: 17.9
-      score: 15.7
+      score: 15.2
       weight: 0.15
-    base: 20.6
+    base: 23.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.27
+    uncapped: 22.7
   coverage:
     artifact_dirs: 9
-    catalog_earned: 34.0
+    catalog_earned: 49.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 81.0
+    catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 2.4
   facets:
     access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.3
-    discoverability: 50.0
+    discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -181,6 +184,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 20.3
   provenance:
     mcp: first-party
   regulatory:
@@ -188,9 +192,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 15.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 15.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -206,5 +211,7 @@ tags:
 - Paper Cut
 - SVG
 - DXF
+- MCP
+- Screen Printing
 website: https://imagelayered.io
 ---

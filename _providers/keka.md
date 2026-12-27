@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 52.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -664,14 +666,14 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: developing
-  composite: 48.9
+  composite: 49.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.41
+      contribution: 3.57
       facet: regulatory
       mean: 18.8
-      score: 41.5
+      score: 42.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -681,7 +683,7 @@ score:
       weight: 0.1
     base: 46.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.88
+    uncapped: 49.05
   coverage:
     artifact_dirs: 34
     catalog_earned: 47.8
@@ -689,7 +691,7 @@ score:
     catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.1
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
@@ -704,7 +706,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 48.5
+  previous_composite: 48.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -720,9 +722,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 41.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 42.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -741,14 +743,19 @@ skill_count: 5
 skills:
 - name: keka-create-and-retrieve-employee
   slug: keka-create-and-retrieve-employee
+  url: https://artifacts.apis.io/keka/skills/keka-create-and-retrieve-employee.md
 - name: keka-create-praise
   slug: keka-create-praise
+  url: https://artifacts.apis.io/keka/skills/keka-create-praise.md
 - name: keka-hire-candidate-onboarding
   slug: keka-hire-candidate-onboarding
+  url: https://artifacts.apis.io/keka/skills/keka-hire-candidate-onboarding.md
 - name: keka-leave-submit-request
   slug: keka-leave-submit-request
+  url: https://artifacts.apis.io/keka/skills/keka-leave-submit-request.md
 - name: keka-sync-attendance
   slug: keka-sync-attendance
+  url: https://artifacts.apis.io/keka/skills/keka-sync-attendance.md
 slug: keka
 tags:
 - Human Resources

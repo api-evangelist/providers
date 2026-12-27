@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 62.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 86
   human_in_the_loop: 6
@@ -500,8 +502,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -524,14 +526,19 @@ skill_count: 5
 skills:
 - name: unbrowse-ai-connect-and-call
   slug: unbrowse-ai-connect-and-call
+  url: https://artifacts.apis.io/unbrowse-ai/skills/unbrowse-ai-connect-and-call.md
 - name: unbrowse-ai-manage-cookies
   slug: unbrowse-ai-manage-cookies
+  url: https://artifacts.apis.io/unbrowse-ai/skills/unbrowse-ai-manage-cookies.md
 - name: unbrowse-ai-manage-scopes
   slug: unbrowse-ai-manage-scopes
+  url: https://artifacts.apis.io/unbrowse-ai/skills/unbrowse-ai-manage-scopes.md
 - name: unbrowse-ai-run-task
   slug: unbrowse-ai-run-task
+  url: https://artifacts.apis.io/unbrowse-ai/skills/unbrowse-ai-run-task.md
 - name: unbrowse-ai-save-and-list-logins
   slug: unbrowse-ai-save-and-list-logins
+  url: https://artifacts.apis.io/unbrowse-ai/skills/unbrowse-ai-save-and-list-logins.md
 slug: unbrowse-ai
 tags:
 - AI Agents

@@ -40,16 +40,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.5
-  scored_at: '2026-12-20'
+  score: 54.1
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -63,27 +65,67 @@ apis:
   baseurl_source: declared
   description: The artifacts API from makespdf-com — 1 operation(s) for artifacts.
   name: makespdf-com Artifacts API
+  phrasing_intents:
+  - id: listArtifacts
+    intent: List my rendered PDF artifacts
+    question: Which PDF renders have I kept?
+  phrasing_ops: 1
   slug: makespdf-com-artifacts-api
 - baseURL: https://makespdf.com
   baseurl_source: declared
   conformant_ops: 1
   description: The public API from makespdf-com — 2 operation(s) for public.
   name: makespdf-com Public API
+  phrasing_intents:
+  - id: listTemplates
+    intent: List PDF templates
+    question: Which PDF templates are available to build documents from?
+  - id: getTemplate
+    intent: Get a PDF template's DSL
+    question: What does a specific template's DSL look like?
+  phrasing_ops: 2
   slug: makespdf-com-public-api
 - baseURL: https://makespdf.com
   baseurl_source: declared
   description: The render API from makespdf-com — 3 operation(s) for render.
   name: makespdf-com Render API
+  phrasing_intents:
+  - id: mdToPdf
+    intent: Render Markdown to PDF
+    question: How do I turn a GitHub-flavoured Markdown document into a tagged PDF?
+  - id: canvasToPdf
+    intent: Render an Obsidian canvas board to PDF
+    question: Can I export an Obsidian canvas board with its images and notes as a PDF?
+  - id: previewPdf
+    intent: Preview a PDF template draft
+    question: Can I render a PDF template draft with my own data while authoring it?
+  phrasing_ops: 3
   slug: makespdf-com-render-api
 - baseURL: https://makespdf.com
   baseurl_source: declared
   description: The validate API from makespdf-com — 2 operation(s) for validate.
   name: makespdf-com Validate API
+  phrasing_intents:
+  - id: validateMarkdown
+    intent: Check a markdown document for accessibility issues
+    question: Does my markdown have a valid heading hierarchy?
+  - id: validateTemplate
+    intent: Check a DSL template for catalog issues
+    question: Is my DSL template's nesting and tagging valid?
+  phrasing_ops: 2
   slug: makespdf-com-validate-api
 - baseURL: https://makespdf.com
   baseurl_source: declared
   description: The x402 API from makespdf-com — 2 operation(s) for x402.
   name: makespdf-com X402 API
+  phrasing_intents:
+  - id: markdownToPdf
+    intent: Convert Markdown to PDF
+    question: How do I turn a Markdown document into a PDF?
+  - id: renderPdf
+    intent: Render a template to PDF
+    question: How do I render a saved template into a PDF?
+  phrasing_ops: 2
   slug: makespdf-com-x402-api
 artifact_total: 19
 common:
@@ -334,13 +376,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 54.97
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 69.0
     catalog_earned_first_party: 12.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 66.0
     contract_governance: 19.7
@@ -348,7 +390,7 @@ score:
     developer_ergonomics: 50.6
     discoverability: 75.0
     operational_transparency: 14.3
-  previous_composite: 54.7
+  previous_composite: 55.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -365,8 +407,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -389,6 +431,7 @@ skill_count: 1
 skills:
 - name: makespdf-com-render-pdf
   slug: makespdf-com-render-pdf
+  url: https://artifacts.apis.io/makespdf-com/skills/makespdf-com-render-pdf.md
 slug: makespdf-com
 tags:
 - Company

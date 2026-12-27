@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 56.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -402,8 +404,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 30.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -426,16 +428,22 @@ skill_count: 6
 skills:
 - name: pioneer-api
   slug: fastino-labs-pioneer-api
+  url: https://artifacts.apis.io/fastino-labs/skills/fastino-labs-pioneer-api.md
 - name: pioneer-datasets
   slug: fastino-labs-pioneer-datasets
+  url: https://artifacts.apis.io/fastino-labs/skills/fastino-labs-pioneer-datasets.md
 - name: pioneer-evaluate
   slug: fastino-labs-pioneer-evaluate
+  url: https://artifacts.apis.io/fastino-labs/skills/fastino-labs-pioneer-evaluate.md
 - name: pioneer-fine-tune
   slug: fastino-labs-pioneer-fine-tune
+  url: https://artifacts.apis.io/fastino-labs/skills/fastino-labs-pioneer-fine-tune.md
 - name: pioneer-inference
   slug: fastino-labs-pioneer-inference
+  url: https://artifacts.apis.io/fastino-labs/skills/fastino-labs-pioneer-inference.md
 - name: pioneer-synthetic-data
   slug: fastino-labs-pioneer-synthetic-data
+  url: https://artifacts.apis.io/fastino-labs/skills/fastino-labs-pioneer-synthetic-data.md
 slug: fastino-labs
 tags:
 - Company

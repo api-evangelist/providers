@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Use /.well-known/x402-listing for the complete endpoint catalog, including each resource's schema, example, use cases, freshness, and accepted payment options. This OpenAPI document describes the prim
@@ -260,8 +262,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -280,12 +282,16 @@ skill_count: 4
 skills:
 - name: saylorinnovations-com-agents
   slug: AGENTS
+  url: https://artifacts.apis.io/saylorinnovations-com/skills/AGENTS.md
 - name: saylorinnovations-com-bazaar
   slug: saylorinnovations-com-bazaar-skill
+  url: https://artifacts.apis.io/saylorinnovations-com/skills/saylorinnovations-com-bazaar-skill.md
 - name: saylorinnovations-com-main
   slug: saylorinnovations-com-main-skill
+  url: https://artifacts.apis.io/saylorinnovations-com/skills/saylorinnovations-com-main-skill.md
 - name: saylorinnovations-com-x402
   slug: saylorinnovations-com-x402-skill
+  url: https://artifacts.apis.io/saylorinnovations-com/skills/saylorinnovations-com-x402-skill.md
 slug: saylorinnovations-com
 tags:
 - Web Development

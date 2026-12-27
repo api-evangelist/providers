@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 54.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 2
@@ -74,26 +76,66 @@ apis:
   baseurl_source: declared
   description: Return records for user activity that occurred in your tenant.
   name: Amperity Audit Events API
+  phrasing_intents:
+  - id: list-events
+    intent: List audit events
+    question: Who changed what in my Amperity tenant?
+  phrasing_ops: 1
   slug: amperity-audit-events-api
 - baseURL: https://app.amperity.com/api
   baseurl_source: declared
   description: Return information about campaigns and campaign drafts.
   name: Amperity Campaigns API
+  phrasing_intents:
+  - id: list-campaign-draft
+    intent: List draft campaigns
+    question: Which campaigns are still in draft?
+  - id: list-campaign
+    intent: List published campaigns
+    question: What campaigns have been sent out?
+  phrasing_ops: 2
   slug: amperity-campaigns-api
 - baseURL: https://app.amperity.com/api
   baseurl_source: declared
   description: Return details about ingest jobs.
   name: Amperity Ingest API
+  phrasing_intents:
+  - id: list-ingest-jobs
+    intent: List recent data ingest jobs
+    question: Which data ingest jobs ran in my tenant over the last 7 days?
+  - id: get-ingest-job
+    intent: Get an ingest job's details
+    question: How many records, files and feeds did a specific ingest job process?
+  phrasing_ops: 2
   slug: amperity-ingest-api
 - baseURL: https://app.amperity.com/api
   baseurl_source: declared
   description: Return a list of segments available in your tenant.
   name: Amperity Segments API
+  phrasing_intents:
+  - id: list-segment
+    intent: List segments in the tenant
+    question: Which segments exist in my Amperity tenant?
+  phrasing_ops: 1
   slug: amperity-segments-api
 - baseURL: https://app.amperity.com/api
   baseurl_source: declared
   description: List, run, and stop workflows.
   name: Amperity Workflow API
+  phrasing_intents:
+  - id: list-workflows
+    intent: List workflow runs
+    question: Which workflows ran between two dates?
+  - id: run-workflow
+    intent: Run a workflow
+    question: How do I start a courier group or campaign?
+  - id: get-workflow
+    intent: Get a workflow run
+    question: What state is a workflow in?
+  - id: stop-workflow
+    intent: Stop a running workflow
+    question: How do I stop a workflow that's still running?
+  phrasing_ops: 4
   slug: amperity-workflow-api
 artifact_total: 23
 asyncapis:
@@ -350,7 +392,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 12.8
     contract_governance: 31.8
@@ -365,7 +407,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 53.3
+  previous_composite: 53.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -382,8 +424,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -406,10 +448,13 @@ skill_count: 3
 skills:
 - name: Operate Amperity safely over MCP
   slug: amperity-mcp-safe-operation
+  url: https://artifacts.apis.io/amperity/skills/amperity-mcp-safe-operation.md
 - name: Paginate any Amperity list endpoint
   slug: amperity-paginate-list-endpoints
+  url: https://artifacts.apis.io/amperity/skills/amperity-paginate-list-endpoints.md
 - name: Run and monitor an Amperity workflow
   slug: amperity-run-and-monitor-workflow
+  url: https://artifacts.apis.io/amperity/skills/amperity-run-and-monitor-workflow.md
 slug: amperity
 tags:
 - Company

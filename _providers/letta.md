@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 164
   human_in_the_loop: 3
@@ -70,147 +72,655 @@ apis:
   baseurl_source: declared
   description: Administrative operations (org / billing / policy).
   name: Letta Admin API
+  phrasing_intents:
+  - id: list_tags
+    intent: List tags on agents and blocks
+    question: Which tags have been created on my agents and memory blocks?
+  phrasing_ops: 1
   slug: letta-admin-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Create, list, modify, export, and delete stateful agents with memory and tools.
   name: Letta Agents API
+  phrasing_intents:
+  - id: list_agents
+    intent: List agents
+    question: Which agents do I have set up?
+  - id: create_agent
+    intent: Create an agent
+    question: How do I create a new agent with a system prompt?
+  - id: count_agents
+    intent: Count agents
+    question: How many agents exist in my account?
+  - id: export_agent
+    intent: Export an agent as JSON
+    question: How do I export an agent's full state as JSON?
+  - id: export_agent_with_skills
+    intent: Export an agent with skills
+    question: How do I export an agent along with its skills?
+  - id: import_agent
+    intent: Import an agent from a file
+    question: How do I import an agent from a serialized file?
+  - id: retrieve_agent_context_window
+    intent: Get an agent's context window
+    question: What is in an agent's current context window?
+  - id: modify_agent
+    intent: Update an existing agent
+    question: How do I rename an existing agent?
+  phrasing_ops: 56
   slug: letta-agents-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Manage archival memory archives and passages (RAG-style long-term store).
   name: Letta Archives API
+  phrasing_intents:
+  - id: create_archive
+    intent: Create an archive
+    question: How do I create a new archive to store passages?
+  - id: list_archives
+    intent: List archives
+    question: Which archives exist in my organization?
+  - id: retrieve_archive
+    intent: Get an archive
+    question: What are the details of one archive?
+  - id: modify_archive
+    intent: Rename or redescribe an archive
+    question: Can I rename an existing archive?
+  - id: delete_archive
+    intent: Delete an archive
+    question: How do I delete an archive?
+  - id: list_agents_for_archive
+    intent: List agents with access to an archive
+    question: Which agents have access to a given archive?
+  - id: create_passage_in_archive
+    intent: Add a passage to an archive
+    question: How do I add a single passage to an archive?
+  - id: create_passages_in_archive
+    intent: Add many passages to an archive
+    question: Can I bulk add passages to an archive?
+  phrasing_ops: 9
   slug: letta-archives-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Manage in-context memory blocks (core memory) shared across agents.
   name: Letta Blocks API
+  phrasing_intents:
+  - id: list_blocks
+    intent: List memory blocks
+    question: Which memory blocks are attached to my agents?
+  - id: create_block
+    intent: Create a memory block
+    question: How do I save a persona or human prompt as a reusable block?
+  - id: count_blocks
+    intent: Count memory blocks
+    question: How many memory blocks exist in my project?
+  - id: modify_block
+    intent: Update a memory block
+    question: Can I change the value of an existing block?
+  - id: delete_block
+    intent: Delete a memory block
+    question: How do I remove a block I no longer need?
+  - id: retrieve_block
+    intent: Get a memory block
+    question: What value is stored in a particular block?
+  - id: list_agents_for_block
+    intent: List agents using a block
+    question: Which agents are using a particular block?
+  - id: attach_identity_to_block
+    intent: Attach an identity to a block
+    question: How do I give an identity access to a block?
+  phrasing_ops: 9
   slug: letta-blocks-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Mint short-lived client-side access tokens for browser/mobile use.
   name: Letta Client-Side Access Tokens API
+  phrasing_intents:
+  - id: clientSideAccessTokens.createClientSideAccessToken
+    intent: Create a client-side access token
+    question: How do I issue a short-lived token for a client app?
+  - id: clientSideAccessTokens.listClientSideAccessTokens
+    intent: List client-side access tokens
+    question: Which client-side access tokens exist for my account?
+  - id: clientSideAccessTokens.deleteClientSideAccessToken
+    intent: Revoke a client-side access token
+    question: How do I revoke a leaked client-side access token?
+  phrasing_ops: 3
   slug: letta-client-side-access-tokens-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Conversational session threads anchored to an agent.
   name: Letta Conversations API
+  phrasing_intents:
+  - id: create_conversation
+    intent: Start a new conversation for an agent
+    question: How do I start a fresh conversation with an agent?
+  - id: list_conversations
+    intent: List an agent's conversations
+    question: Which conversations does an agent have?
+  - id: retrieve_conversation
+    intent: Get a conversation's details
+    question: What model and summary does a conversation use?
+  - id: update_conversation
+    intent: Update a conversation's summary or model
+    question: Can I change the model used by one conversation?
+  - id: delete_conversation
+    intent: Delete a conversation
+    question: Can I delete a conversation so it stops showing up in lists?
+  - id: fork_conversation
+    intent: Fork a conversation
+    question: How do I copy an existing conversation into a new one?
+  - id: list_conversation_messages
+    intent: List the messages in a conversation
+    question: What messages have been sent in a conversation?
+  - id: send_conversation_message
+    intent: Send a message to a conversation
+    question: How do I ask an agent a question in a conversation?
+  phrasing_ops: 13
   slug: letta-conversations-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Per-device storage for the Letta Code SDK and ADE.
   name: Letta Device Storage API
+  phrasing_intents:
+  - id: deviceStorage.getDeviceStorageKey
+    intent: Get the device storage encryption key
+    question: How do I get the AES-256-GCM key for my device's local IndexedDB cache?
+  phrasing_ops: 1
   slug: letta-device-storage-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: List configured embedding models.
   name: Letta Embeddings API
+  phrasing_intents:
+  - id: get_total_storage_size
+    intent: Get total embeddings storage size
+    question: How much total storage are my embeddings using?
+  phrasing_ops: 1
   slug: letta-embeddings-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Environment variables and configuration scoped to agents/tools.
   name: Letta Environments API
+  phrasing_intents:
+  - id: environments.register
+    intent: Register a listener connection
+    question: How do I connect a listener device to Letta?
+  - id: environments.getConnection
+    intent: Get a listener connection
+    question: What are the details of one environment connection?
+  - id: environments.listConnections
+    intent: List listener connections
+    question: Which listener connections are active?
+  - id: environments.sendMessage
+    intent: Send a message to a listener connection
+    question: How do I send a message to a listener connection?
+  - id: environments.deleteEnvironment
+    intent: Delete a listener connection
+    question: How do I remove a listener connection?
+  phrasing_ops: 5
   slug: letta-environments-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Subscribed feeds that drive agents.
   name: Letta Feeds API
+  phrasing_intents:
+  - id: feeds.createFeed
+    intent: Create a feed
+    question: How do I create a new feed to collect data?
+  - id: feeds.listFeeds
+    intent: List feeds in a project
+    question: Which feeds exist in my Letta project?
+  - id: feeds.getFeed
+    intent: Get a feed
+    question: What are the details of a feed?
+  - id: feeds.deleteFeed
+    intent: Delete a feed
+    question: How do I delete a feed and clean up its sequence?
+  - id: feeds.publishMessages
+    intent: Publish messages into a feed
+    question: How do I batch insert messages into a feed?
+  - id: feeds.listMessages
+    intent: List messages in a feed
+    question: What messages are in a feed?
+  - id: feeds.getMessage
+    intent: Get a message from a feed
+    question: Can I read the full content of one message in a feed?
+  - id: feeds.subscribeAgent
+    intent: Subscribe an agent to a feed
+    question: How do I have an agent poll a feed on a schedule?
+  phrasing_ops: 16
   slug: letta-feeds-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Organize agents and resources into folders.
   name: Letta Folders API
+  phrasing_intents:
+  - id: count_folders
+    intent: Count my data folders
+    question: How many data folders have I created?
+  - id: retrieve_folder
+    intent: Get a data folder
+    question: How do I look up one data folder by its ID?
+  - id: modify_folder
+    intent: Rename or update a data folder
+    question: How do I rename a data folder?
+  - id: delete_folder
+    intent: Delete a data folder
+    question: How do I delete a data folder?
+  - id: get_folder_by_name
+    intent: Get a folder by name (deprecated)
+    question: Is there still a way to look up a folder by its name?
+  - id: retrieve_metadata
+    intent: Get aggregated folder metadata
+    question: What is the total number of folders and files across my organization?
+  - id: list_folders
+    intent: List my data folders
+    question: Which data folders have I created?
+  - id: create_folder
+    intent: Create a data folder
+    question: How do I create a new data folder?
+  phrasing_ops: 14
   slug: letta-folders-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Coordinate multi-agent groups (supervisor/worker, round-robin, sleep-time).
   name: Letta Groups API
+  phrasing_intents:
+  - id: list_groups
+    intent: List multi-agent groups
+    question: Which multi-agent groups exist in my project?
+  - id: create_group
+    intent: Create a multi-agent group
+    question: How do I create a group of agents that share memory blocks?
+  - id: count_groups
+    intent: Count my agent groups
+    question: How many agent groups do I have?
+  - id: retrieve_group
+    intent: Get a multi-agent group
+    question: What agents and manager does a specific group have?
+  - id: modify_group
+    intent: Change a multi-agent group's configuration
+    question: Can I change the agents in a group after creating it?
+  - id: delete_group
+    intent: Delete a multi-agent group
+    question: How do I remove a multi-agent group?
+  - id: modify_group_message
+    intent: Edit a message in a group's history
+    question: Can I correct a message sent by an agent in a group?
+  - id: list_group_messages
+    intent: List a group's message history
+    question: What has been said in a multi-agent group?
+  phrasing_ops: 11
   slug: letta-groups-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   conformant_ops: 0
   description: Service health/readiness endpoint.
   name: Letta Health API
+  phrasing_intents:
+  - id: check_health
+    intent: Check that the server is responsive
+    question: Is the Letta server up and responding?
+  - id: check_readiness
+    intent: Check that the server is ready to serve requests
+    question: Is the server ready to accept requests, or is it still initializing?
+  phrasing_ops: 2
   slug: letta-health-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Map external user identities to agents and memory contexts.
   name: Letta Identities API
+  phrasing_intents:
+  - id: list_identities
+    intent: List identities
+    question: Which identities are stored in my Letta database?
+  - id: create_identity
+    intent: Create an identity
+    question: How do I create a new agent identity in Letta?
+  - id: upsert_identity
+    intent: Create or update an identity
+    question: How do I create a new identity with an identifier key?
+  - id: count_identities
+    intent: Count identities
+    question: How many identities do I have?
+  - id: retrieve_identity
+    intent: Get an identity
+    question: How do I look up one identity by its ID?
+  - id: update_identity
+    intent: Update an identity
+    question: How do I rename an existing identity?
+  - id: delete_identity
+    intent: Delete an identity
+    question: How do I delete an identity?
+  - id: upsert_properties_for_identity
+    intent: Set properties on an identity
+    question: How do I attach properties to an identity?
+  phrasing_ops: 10
   slug: letta-identities-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Internal Agents operations.
   name: Letta Internal Agents API
+  phrasing_intents:
+  - id: count_internal_agents
+    intent: Count my agents
+    question: How many agents do I have?
+  - id: modify_internal_core_memory_block
+    intent: Edit a core memory block
+    question: How do I change the value of a core memory block?
+  phrasing_ops: 2
   slug: letta-internal-agents-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Internal Blocks operations.
   name: Letta Internal Blocks API
+  phrasing_intents:
+  - id: list_internal_blocks
+    intent: List internal blocks
+    question: Which internal blocks are stored in Letta?
+  - id: create_internal_block
+    intent: Create an internal block
+    question: How do I create a new internal block for an agent?
+  - id: delete_internal_block
+    intent: Delete an internal block
+    question: How do I delete an internal block?
+  - id: list_agents_for_internal_block
+    intent: List agents using a block
+    question: Which agents are connected to a given internal block?
+  phrasing_ops: 4
   slug: letta-internal-blocks-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Internal Runs operations.
   name: Letta Internal Runs API
+  phrasing_intents:
+  - id: list_internal_runs
+    intent: List internal runs
+    question: Which internal runs did my agents run?
+  phrasing_ops: 1
   slug: letta-internal-runs-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Internal Templates operations.
   name: Letta Internal Templates API
+  phrasing_intents:
+  - id: create_internal_template_group
+    intent: Create a multi-agent group template
+    question: How do I group several agent templates under one manager template?
+  - id: create_internal_template_agent
+    intent: Create an agent from a template
+    question: How do I create an agent from a base template?
+  - id: create_internal_template_block
+    intent: Create a block from a template
+    question: How do I create a block from a base template?
+  - id: create_internal_template_blocks_batch
+    intent: Create blocks with template fields in bulk
+    question: Can I create several blocks that each carry their own template-related fields in one call?
+  - id: list_deployment_entities
+    intent: List entities in a deployment
+    question: What agents, blocks and groups exist in a deployment?
+  - id: delete_deployment
+    intent: Delete a deployment and its entities
+    question: How do I delete a deployment and everything in it?
+  phrasing_ops: 6
   slug: letta-internal-templates-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Manage long-running background jobs (e.g., file ingestion).
   name: Letta Jobs API
+  phrasing_intents:
+  - id: list_jobs
+    intent: List all jobs
+    question: Which jobs have been submitted to Letta?
+  - id: list_active_jobs
+    intent: List active jobs
+    question: What jobs are currently running?
+  - id: retrieve_job
+    intent: Get a job's status
+    question: Is my job still running?
+  - id: delete_job
+    intent: Delete a job
+    question: Can I delete a finished job?
+  - id: cancel_job
+    intent: Cancel a running job
+    question: How do I stop a job that is still running?
+  phrasing_ops: 5
   slug: letta-jobs-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Register external Model Context Protocol servers and expose their tools to agents.
   name: Letta MCP Servers API
+  phrasing_intents:
+  - id: mcp_create_mcp_server
+    intent: Add an MCP server
+    question: How do I add a new MCP server to Letta?
+  - id: mcp_list_mcp_servers
+    intent: List MCP servers
+    question: Which MCP servers are configured in my Letta instance?
+  - id: mcp_retrieve_mcp_server
+    intent: Get an MCP server
+    question: How do I view the configuration of one MCP server?
+  - id: mcp_delete_mcp_server
+    intent: Delete an MCP server
+    question: How do I remove an MCP server I no longer use?
+  - id: mcp_update_mcp_server
+    intent: Update an MCP server's config
+    question: How do I change the configuration of an existing MCP server?
+  - id: mcp_list_tools_for_mcp_server
+    intent: List tools on an MCP server
+    question: What tools are available on a given MCP server?
+  - id: mcp_retrieve_mcp_tool
+    intent: Get an MCP tool
+    question: How do I view one tool's details on an MCP server?
+  - id: mcp_run_tool
+    intent: Run an MCP tool
+    question: How do I execute a tool on an MCP server?
+  phrasing_ops: 10
   slug: letta-mcp-servers-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Memory-mapped file resources attached to agents.
   name: Letta Memory Files API
+  phrasing_intents:
+  - id: memoryFiles.listDirectory
+    intent: List files in an agent's memory directory
+    question: What files are in a directory of my agent's memory?
+  - id: memoryFiles.getFileHistory
+    intent: Get commit history of a memory file
+    question: Who changed a specific memory file and when?
+  - id: memoryFiles.readFileContent
+    intent: Read a memory file's content
+    question: What does a particular memory file contain?
+  phrasing_ops: 3
   slug: letta-memory-files-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Send messages, list message history, search, and batch operations.
   name: Letta Messages API
+  phrasing_intents:
+  - id: list_all_messages
+    intent: List all messages across agents
+    question: How do I see every message from every agent in my account?
+  - id: search_all_messages
+    intent: Search messages across the organization
+    question: How do I search messages across all agents in my organization?
+  - id: create_batch
+    intent: Submit a batch of agent runs
+    question: How do I fan out a batch of messages to many agents at once?
+  - id: list_batches
+    intent: List message batch jobs
+    question: What message batch jobs have I submitted?
+  - id: retrieve_batch
+    intent: Check a message batch job's status
+    question: Has my message batch job finished yet?
+  - id: list_messages_for_batch
+    intent: List responses from a message batch
+    question: Which agents responded to my message batch?
+  - id: cancel_batch
+    intent: Cancel a message batch job
+    question: How do I stop a message batch that's still running?
+  - id: retrieve_message
+    intent: Get a single message
+    question: How do I fetch one message by its ID?
+  phrasing_ops: 8
   slug: letta-messages-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Service/runtime metadata.
   name: Letta Metadata API
+  phrasing_intents:
+  - id: metadata.retrieveCurrentBalances
+    intent: Check my organization's usage balance
+    question: How many tokens and runs does my organization have left?
+  - id: metadata.sendFeedback
+    intent: Send feedback about a feature
+    question: Can I send feedback about a feature I used?
+  - id: metadata.sendTelemetry
+    intent: Send telemetry events
+    question: Can I send telemetry events for usage tracking?
+  - id: metadata.getStatus
+    intent: Check Letta Cloud status
+    question: Is Letta Cloud up and running?
+  - id: metadata.getUser
+    intent: Get my user and organization info
+    question: What email, name and organization does my account have?
+  phrasing_ops: 5
   slug: letta-metadata-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: List available chat and embedding models exposed by configured providers.
   name: Letta Models API
+  phrasing_intents:
+  - id: list_models
+    intent: List LLM models
+    question: Which LLM models can I use for agents?
+  - id: list_embedding_models
+    intent: List embedding models
+    question: Which embedding models are available to me?
+  - id: models.listEmbeddingModels
+    intent: List embedding models (legacy endpoint)
+    question: Is there an older endpoint that returns embedding models?
+  phrasing_ops: 3
   slug: letta-models-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Individual archival memory passages (chunked context).
   name: Letta Passages API
+  phrasing_intents:
+  - id: search_passages
+    intent: Search archival passages
+    question: How do I find archival passages that mention a given topic?
+  phrasing_ops: 1
   slug: letta-passages-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Composable agent pipelines.
   name: Letta Pipelines API
+  phrasing_intents:
+  - id: pipelines.createPipeline
+    intent: Create a pipeline
+    question: How do I connect a Slack channel to an agent with a pipeline?
+  - id: pipelines.listPipelines
+    intent: List pipelines
+    question: Which agents have a pipeline set up?
+  - id: pipelines.countPipelines
+    intent: Count pipelines
+    question: How many pipelines does my organization have?
+  - id: pipelines.getPipeline
+    intent: Get a pipeline
+    question: What producer and subscribers does a pipeline have?
+  - id: pipelines.updatePipeline
+    intent: Rename or disable a pipeline
+    question: Can I temporarily disable a pipeline without deleting it?
+  - id: pipelines.deletePipeline
+    intent: Delete a pipeline
+    question: How do I remove a pipeline and its feed?
+  - id: pipelines.updatePipelineProducerConfig
+    intent: Change a pipeline's producer config
+    question: How do I point an existing pipeline at a different Slack channel?
+  - id: pipelines.previewPipeline
+    intent: Preview what a pipeline would see
+    question: What would my agents see from a Slack channel before I create a pipeline?
+  phrasing_ops: 10
   slug: letta-pipelines-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Project-level scoping for agents and resources.
   name: Letta Projects API
+  phrasing_intents:
+  - id: projects.listProjects
+    intent: List projects
+    question: Which projects do I have in Letta Cloud?
+  - id: projects.createProject
+    intent: Create a project
+    question: How do I create a new project?
+  - id: projects.deleteProject
+    intent: Delete a project
+    question: How do I delete a project?
+  phrasing_ops: 3
   slug: letta-projects-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Configure LLM provider credentials (OpenAI, Anthropic, Azure, Ollama, etc.).
   name: Letta Providers API
+  phrasing_intents:
+  - id: list_providers
+    intent: List custom providers
+    question: Which custom providers are configured for my agents?
+  - id: create_provider
+    intent: Create a custom provider
+    question: How do I add a new custom provider with an API key?
+  - id: retrieve_provider
+    intent: Get a custom provider
+    question: What API key and region are stored on a custom provider?
+  - id: modify_provider
+    intent: Update a custom provider
+    question: How do I rotate the API key on an existing provider?
+  - id: delete_provider
+    intent: Delete a custom provider
+    question: How do I remove a custom provider I no longer use?
+  - id: check_provider
+    intent: Verify a new provider's credentials
+    question: Can I test a new provider's API key before saving it?
+  - id: check_existing_provider
+    intent: Verify an existing provider's credentials
+    question: How do I confirm the API key on a provider I already created still works?
+  - id: refresh_provider_models
+    intent: Refresh models on a BYOK provider
+    question: How do I sync the models available on a BYOK provider with its API?
+  phrasing_ops: 8
   slug: letta-providers-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Inspect and manage agent runs (executions of an agent in response to a message).
   name: Letta Runs API
+  phrasing_intents:
+  - id: list_runs
+    intent: List all agent runs
+    question: Which agent runs have I started?
+  - id: list_active_runs
+    intent: List currently active agent runs
+    question: What agent runs are still in progress?
+  - id: retrieve_run
+    intent: Get the status of an agent run
+    question: Has my agent run finished yet?
+  - id: delete_run
+    intent: Delete an agent run
+    question: How do I delete an agent run I no longer need?
+  - id: list_messages_for_run
+    intent: List messages from an agent run
+    question: What did my agent say in a particular run?
+  - id: retrieve_usage_for_run
+    intent: Get token usage for an agent run
+    question: How many tokens did my agent run use?
+  - id: retrieve_metrics_for_run
+    intent: Get metrics for an agent run
+    question: What metrics were recorded for my agent run?
+  - id: list_steps_for_run
+    intent: List reasoning steps of an agent run
+    question: What reasoning steps did my agent take in a run?
+  phrasing_ops: 10
   slug: letta-runs-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
@@ -221,51 +731,191 @@ apis:
   baseurl_source: declared
   description: Schedule one-time or recurring messages to drive agents over time.
   name: Letta Scheduled Messages API
+  phrasing_intents:
+  - id: scheduledMessages.scheduleAgentMessage
+    intent: Schedule a message for an agent
+    question: How do I get my agent to send a message at a set time?
+  - id: scheduledMessages.listScheduledMessages
+    intent: List an agent's scheduled messages
+    question: What messages has my agent scheduled to send?
+  - id: scheduledMessages.deleteScheduledMessage
+    intent: Delete a scheduled message
+    question: How do I cancel a scheduled message?
+  - id: scheduledMessages.retrieveScheduledMessage
+    intent: Get a scheduled message
+    question: What does a specific scheduled message say?
+  phrasing_ops: 4
   slug: letta-scheduled-messages-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Manage data sources (files, URLs) used to populate agent archival memory.
   name: Letta Sources API
+  phrasing_intents:
+  - id: count_sources
+    intent: Count my data sources
+    question: How many data sources have I created?
+  - id: retrieve_source
+    intent: Get a data source
+    question: What are the details of one data source?
+  - id: modify_source
+    intent: Rename or edit a data source
+    question: Can I rename a data source or change its instructions?
+  - id: delete_source
+    intent: Delete a data source
+    question: How do I remove a data source I no longer use?
+  - id: get_source_id_by_name
+    intent: Find a data source's ID by name
+    question: How do I find the ID of a source when I only know its name?
+  - id: get_sources_metadata
+    intent: Get aggregated metadata for all sources
+    question: What is the total number of files across all my sources?
+  - id: list_sources
+    intent: List all data sources
+    question: Which data sources do I have?
+  - id: create_source
+    intent: Create a data source
+    question: How do I create a new data source?
+  phrasing_ops: 14
   slug: letta-sources-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Per-step traces of an agent run.
   name: Letta Steps API
+  phrasing_intents:
+  - id: list_steps
+    intent: List steps in a trace
+    question: Which steps did an agent take in a trace?
+  - id: retrieve_step
+    intent: Get one step
+    question: What exactly happened in a single step?
+  - id: retrieve_metrics_for_step
+    intent: Get metrics for a step
+    question: How long did a step take and how much memory did it use?
+  - id: retrieve_trace_for_step
+    intent: Get the trace of a step
+    question: What trace did a step belong to?
+  - id: modify_feedback_for_step
+    intent: Add or change feedback on a step
+    question: Can I mark a step as good or bad feedback?
+  - id: list_messages_for_step
+    intent: List messages in a step
+    question: What messages were sent during a step?
+  phrasing_ops: 6
   slug: letta-steps-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Tag-based filtering metadata.
   name: Letta Tag API
+  phrasing_intents:
+  - id: list_tags
+    intent: List tags on agents and blocks
+    question: Which tags have been created on my agents and memory blocks?
+  phrasing_ops: 1
   slug: letta-tag-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Run-step traces and observability data.
   name: Letta Telemetry API
+  phrasing_intents:
+  - id: retrieve_provider_trace
+    intent: Get the provider trace for a step
+    question: How do I see the provider trace for a step in Letta?
+  phrasing_ops: 1
   slug: letta-telemetry-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Reusable agent templates for instantiation.
   name: Letta Templates API
+  phrasing_intents:
+  - id: templates.createAgentsFromTemplate
+    intent: Create agents from a template in a project
+    question: How do I spin up several agents from a template in a project?
+  - id: templates.createAgentsFromTemplateNoProject
+    intent: Create agents from a template without a project
+    question: Can I create agents from a template without naming a project?
+  - id: templates.listTemplates
+    intent: List templates in a project
+    question: Which agent templates exist in my project?
+  - id: templates.createTemplateNoProject
+    intent: Create a template from an agent file without a project
+    question: How do I create a template from an agent file without a project?
+  - id: templates.saveTemplateVersionNoProject
+    intent: Save a new version of a shared template
+    question: How do I create a new version of a template without a project?
+  - id: templates.saveTemplateVersion
+    intent: Save a template version in a project
+    question: How do I save a new version of a template in a project?
+  - id: templates.deleteTemplate
+    intent: Delete a template and all its versions
+    question: How do I delete a template and every version of it?
+  - id: templates.getTemplateSnapshot
+    intent: Get a snapshot of a template version
+    question: Can I see what a template version looked like at a past point?
+  phrasing_ops: 21
   slug: letta-templates-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Register and execute custom tools (sandboxed Python, client-side, MCP).
   name: Letta Tools API
+  phrasing_intents:
+  - id: delete_tool
+    intent: Delete a custom tool
+    question: How do I remove a custom tool I no longer use?
+  - id: retrieve_tool
+    intent: Get a custom tool by ID
+    question: How do I look up the source code of a custom tool?
+  - id: modify_tool
+    intent: Update a custom tool
+    question: How do I change the source code of an existing custom tool?
+  - id: count_tools
+    intent: Count custom tools
+    question: How many custom tools do I have?
+  - id: list_tools
+    intent: List custom tools
+    question: What custom tools are available to my agents?
+  - id: create_tool
+    intent: Create a new custom tool
+    question: How do I register a new custom tool from its source code?
+  - id: upsert_tool
+    intent: Create or update a custom tool
+    question: How do I add a new Python function as a custom tool?
+  - id: search_tools
+    intent: Find tools by semantic search
+    question: Which tools match a natural language query?
+  phrasing_ops: 21
   slug: letta-tools-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Voice (low-latency) chat completions endpoint for agents.
   name: Letta Voice API
+  phrasing_intents:
+  - id: create_voice_chat_completions
+    intent: 'DEPRECATED: Use the standard chat endpoint for voice'
+    question: Is the voice-beta chat endpoint still supported?
+  phrasing_ops: 1
   slug: letta-voice-api
 - baseURL: https://chat.letta.com
   baseurl_source: declared
   description: List available LLM models and configurations.
   name: Letta LL Ms API
+  phrasing_intents:
+  - id: list_models
+    intent: List LLM models
+    question: Which large language models can I use with Letta?
+  - id: list_embedding_models
+    intent: List embedding models
+    question: Which embedding models can I pass to a new agent?
+  phrasing_ops: 2
   slug: letta-llms-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
   description: Chat operations.
   name: Letta Chat Completions API
+  phrasing_intents:
+  - id: create_chat_completion
+    intent: Chat with a Letta agent
+    question: How do I send a chat message to a Letta agent and get a streamed response?
+  phrasing_ops: 1
   slug: letta-chat-completions-api
 artifact_total: 507
 asyncapis:
@@ -1939,13 +2589,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 58.37
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
@@ -1953,7 +2603,7 @@ score:
     developer_ergonomics: 48.3
     discoverability: 73.2
     operational_transparency: 19.0
-  previous_composite: 58.1
+  previous_composite: 58.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1970,8 +2620,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1990,10 +2640,13 @@ skill_count: 3
 skills:
 - name: letta-create-agent-and-attach-tool
   slug: letta-create-agent-and-attach-tool
+  url: https://artifacts.apis.io/letta/skills/letta-create-agent-and-attach-tool.md
 - name: letta-create-and-monitor-batch
   slug: letta-create-and-monitor-batch
+  url: https://artifacts.apis.io/letta/skills/letta-create-and-monitor-batch.md
 - name: letta-create-and-retrieve-identity
   slug: letta-create-and-retrieve-identity
+  url: https://artifacts.apis.io/letta/skills/letta-create-and-retrieve-identity.md
 slug: letta
 tags:
 - Artificial Intelligence

@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
@@ -67,6 +69,32 @@ apis:
   baseurl_source: declared
   description: 'Poptin public REST API (v1) for automating a Poptin account: list and manage poptins (popups and embedded forms), contacts, conversions, email campaigns and background jobs. Authenticated with account'
   name: Poptin REST API v1
+  phrasing_intents:
+  - id: showBulkJob
+    intent: Poll a background bulk job
+    question: How do I check whether a bulk contact import finished?
+  - id: listCampaigns
+    intent: List email campaigns
+    question: Which email campaigns are still sending or paused?
+  - id: campaignAnalytics
+    intent: Get overall campaign performance
+    question: How many emails did my campaigns send, open and click in a date range?
+  - id: deleteCampaign
+    intent: Permanently delete a campaign
+    question: Can I delete a campaign I no longer need?
+  - id: showCampaign
+    intent: Get one email campaign's stats
+    question: How many sends, opens and clicks did a specific campaign get?
+  - id: endCampaign
+    intent: Mark a paused campaign as completed
+    question: How do I stop a paused campaign from continuing?
+  - id: pauseCampaign
+    intent: Pause a sending or queued campaign
+    question: How do I temporarily stop a campaign that is still sending?
+  - id: resumeCampaign
+    intent: Resume a paused campaign
+    question: How do I restart a campaign I paused?
+  phrasing_ops: 43
   slug: poptin-rest-api
 - description: 'Hosted remote MCP server (Streamable HTTP) that lets AI assistants explore and act on a Poptin account after an OAuth sign-in: popups and embedded forms, email campaigns, segments, contact properties '
   name: Poptin MCP
@@ -407,13 +435,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 70.17
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 85.8
     catalog_earned_first_party: 20.0
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 80.9
     contract_governance: 35.6
@@ -421,7 +449,7 @@ score:
     developer_ergonomics: 55.1
     discoverability: 75.0
     operational_transparency: 45.2
-  previous_composite: 70.0
+  previous_composite: 70.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -441,8 +469,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

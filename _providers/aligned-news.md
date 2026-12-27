@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -99,7 +101,7 @@ apis:
   description: AI news stories curated and synthesized from monitored accounts.
   name: Aligned News Stories API
   slug: aligned-news-stories-api
-artifact_total: 60
+artifact_total: 71
 collections:
 - collection_type: open
   name: Aligned News REST Bundles API
@@ -126,10 +128,60 @@ collections:
   name: Aligned News REST API
   slug: open-aligned-news
 common:
+- group: design
+  href: https://artifacts.apis.io/aligned-news/rules/aligned-news-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aligned-news-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aligned-news/rules/aligned-news-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aligned-news-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aligned-news/json-ld/aligned-news-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aligned-news-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aligned-news/vocabulary/aligned-news-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/aligned-news-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/aligned-news/data-model/aligned-news-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/aligned-news-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/aligned-news/errors/aligned-news-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/aligned-news-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/aligned-news/conformance/aligned-news-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/aligned-news-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/aligned-news/llms/aligned-news-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/aligned-news-llms.txt
+- group: other
+  href: https://artifacts.apis.io/aligned-news/hosts/aligned-news-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/aligned-news-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/aligned-news/vendors/aligned-news-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/aligned-news-vendors.yml
 - group: other
   href: https://artifacts.apis.io/aligned-news/capabilities/aligned-news-capability-edges.yml
   title: Aligned News Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/aligned-news-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/aligned-news/plans/aligned-news-plans-pricing.yml
@@ -286,18 +338,51 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/aligned-news.png
 json_schemas:
+- name: BundleListResponse
+  property_count: 1
+  slug: aligned-news-bundle-list-response
+- name: BundleResponse
+  property_count: 1
+  slug: aligned-news-bundle-response
 - name: Bundle
   property_count: 5
   slug: aligned-news-bundle
+- name: NewsFeedResponse
+  property_count: 1
+  slug: aligned-news-news-feed-response
+- name: ReportListResponse
+  property_count: 1
+  slug: aligned-news-report-list-response
+- name: ReportResponse
+  property_count: 1
+  slug: aligned-news-report-response
 - name: Report
   property_count: 6
   slug: aligned-news-report
+- name: SearchResponse
+  property_count: 1
+  slug: aligned-news-search-response
+- name: SectionListResponse
+  property_count: 1
+  slug: aligned-news-section-list-response
 - name: Section
   property_count: 3
   slug: aligned-news-section
+- name: SignalListResponse
+  property_count: 1
+  slug: aligned-news-signal-list-response
+- name: SignalResponse
+  property_count: 1
+  slug: aligned-news-signal-response
 - name: Signal
   property_count: 8
   slug: aligned-news-signal
+- name: StoryListResponse
+  property_count: 1
+  slug: aligned-news-story-list-response
+- name: StoryResponse
+  property_count: 1
+  slug: aligned-news-story-response
 - name: Story
   property_count: 9
   slug: aligned-news-story
@@ -327,13 +412,13 @@ modified: '2026-09-16'
 name: Aligned News
 nav: Providers
 network: true
-overview: 'Aligned News publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Bundles API, Feed API, Reports API, and 5 more. Tagged areas include Artificial Intelligence, News, MCP, and Signals.
+overview: 'Aligned News publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Bundles API, Feed API, Reports API, and 5 more. Tagged areas include Artificial Intelligence, News, MCP, Signals, and Newsletters.
 
 
   The Aligned News catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Aligned News'' developer surface includes authentication, getting-started guide, pricing, signup flow, engineering blog, and 18 more developer resources.'
+  Aligned News'' developer surface includes authentication, getting-started guide, pricing, signup flow, engineering blog, and 28 more developer resources.'
 plans:
 - name: Aligned News Plans Pricing
   plan_count: 3
@@ -360,7 +445,7 @@ rules:
   slug: aligned-news-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 42.0
+  composite: 47.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -369,41 +454,43 @@ score:
       mean: 15.1
       score: 11.6
       weight: 0.15
-    base: 42.48
+    base: 47.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.96
+    uncapped: 47.43
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 61.3
+    artifact_dirs: 36
+    catalog_earned: 79.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 53.8
+    catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 5.4
   facets:
     access_clarity: 51.1
-    contract_governance: 9.8
-    contract_quality: 67.4
+    contract_governance: 28.0
+    contract_quality: 74.1
     developer_ergonomics: 34.9
-    discoverability: 57.1
+    discoverability: 73.2
     operational_transparency: 11.9
-  previous_composite: 41.1
+  previous_composite: 42.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -424,5 +511,7 @@ tags:
 - News
 - MCP
 - Signals
+- Newsletters
+- Media
 website: https://alignednews.com/
 ---

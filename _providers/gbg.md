@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 1
@@ -64,51 +66,170 @@ apis:
   baseurl_source: contract
   description: The As API from GBG — 1 operation(s) for as.
   name: GBG As API
+  phrasing_intents:
+  - id: postAsTokenOauth2
+    intent: Get an access token for API authentication
+    question: How do I get an access token to call the GO API?
+  phrasing_ops: 1
   slug: gbg-as-api
 - baseURL: https://eu.platform.go.gbgplc.com/v2/captain
   baseurl_source: declared
   description: The Authentication API from GBG — 1 operation(s) for authentication.
   name: GBG Authentication API
+  phrasing_intents:
+  - id: postAsTokenOauth2
+    intent: Get an access token for API authentication
+    question: How do I get an access token to call the GBG API?
+  phrasing_ops: 1
   slug: gbg-authentication-api
 - baseURL: https://eu.platform.go.gbgplc.com/v2/captain
   baseurl_source: declared
   description: The Customer APIs API from GBG — 6 operation(s) for customer apis.
   name: GBG Customer APIs API
+  phrasing_intents:
+  - id: startJourney
+    intent: Start a journey
+    question: How do I kick off a new customer journey?
+  - id: addDevice
+    intent: Start a device connection
+    question: How do I connect a device to a journey instance?
+  - id: getJourneyState
+    intent: Get a journey's state
+    question: What state is a journey instance in right now?
+  - id: getTaskSchema
+    intent: Get a task's schema
+    question: What does a single task in a journey ask for?
+  - id: getTasksSchema
+    intent: Get the schema for all journey tasks
+    question: What tasks are assigned to an end user in a journey?
+  - id: deleteInstance
+    intent: Delete a journey instance
+    question: How do I delete a journey instance?
+  phrasing_ops: 6
   slug: gbg-customer-apis-api
 - baseURL: https://eu.platform.go.gbgplc.com/v2/captain
   baseurl_source: declared
   description: The Device API from GBG — 4 operation(s) for device.
   name: GBG Device API
+  phrasing_intents:
+  - id: postJourneyDeviceStart
+    intent: Generate a device onboarding connect token
+    question: How does a device get a one-time token to start onboarding?
+  - id: postJourneyDeviceConnect
+    intent: Complete the device-onboarding handshake
+    question: How does a new device finish the onboarding handshake with Journey?
+  - id: postJourneyDeviceRefresh
+    intent: Renew a device session
+    question: Can I extend the session of a device that is already onboarded?
+  - id: postJourneyDeviceValidate
+    intent: Validate an end-user JWT for a device
+    question: How do I validate an end-user session JWT on a device?
+  phrasing_ops: 4
   slug: gbg-device-api
 - baseURL: https://eu.platform.go.gbgplc.com/v2/captain
   baseurl_source: declared
   description: The End User APIs API from GBG — 3 operation(s) for end user apis.
   name: GBG End User APIs API
+  phrasing_intents:
+  - id: deviceConnect
+    intent: Connect or refresh an end user's device
+    question: How does an end user connect their device to a journey?
+  - id: getTasks
+    intent: List tasks assigned to an end user
+    question: What tasks does the end user need to complete in their journey?
+  - id: updateTask
+    intent: Submit end user data for a task
+    question: How does an end user submit data for a task in a journey?
+  phrasing_ops: 3
   slug: gbg-end-user-apis-api
 - baseURL: https://eu.platform.go.gbgplc.com/v2/captain
   baseurl_source: declared
   description: The Health API from GBG — 1 operation(s) for health.
   name: GBG Health API
+  phrasing_intents:
+  - id: health
+    intent: Check the flow captain health status
+    question: Is the flow captain up and responding?
+  phrasing_ops: 1
   slug: gbg-health-api
 - baseURL: https://eu.platform.go.gbgplc.com/v2/captain
   baseurl_source: declared
   description: The Interaction API from GBG — 6 operation(s) for interaction.
   name: GBG Interaction API
+  phrasing_intents:
+  - id: postJourneyInteractionFetch
+    intent: Get the current interaction state of a journey
+    question: What is the participant's current interaction state in a journey?
+  - id: postJourneyInteractionSubmit
+    intent: Submit participant data for a journey interaction
+    question: How do I submit the participant's answers to a journey interaction?
+  - id: postJourneyInteractionAssetUpload
+    intent: Stream an asset to storage for a journey interaction
+    question: How do I upload an encrypted selfie or document image for a journey?
+  - id: postJourneyInstanceByInstanceIdHandoffToken
+    intent: Mint a handoff token for a journey instance
+    question: How can a second device join a journey that already started?
+  - id: postJourneyLoqateSearch
+    intent: Search addresses for a journey
+    question: How do I suggest addresses for a journey participant's home address?
+  - id: postJourneyLoqateRetrieve
+    intent: Retrieve full address details for a journey
+    question: How do I get the full address details from a Loqate address ID in a journey?
+  phrasing_ops: 6
   slug: gbg-interaction-api
 - baseURL: https://eu.platform.go.gbgplc.com/v2/captain
   baseurl_source: declared
   description: The Interaction Service API from GBG — 2 operation(s) for interaction service.
   name: GBG Interaction Service API
+  phrasing_intents:
+  - id: submitInteraction
+    intent: Submit an interaction in a journey
+    question: How do I record a participant's interaction with a journey?
+  - id: fetchInteraction
+    intent: Start a GO Next Gen Flow journey
+    question: How do I start a GO Next Gen Flow journey and get its interaction details?
+  phrasing_ops: 2
   slug: gbg-interaction-service-api
 - baseURL: https://eu.platform.go.gbgplc.com/v2/captain
   baseurl_source: declared
   description: The Journey API from GBG — 9 operation(s) for journey.
   name: GBG Journey API
+  phrasing_intents:
+  - id: postJourneyStart
+    intent: Start a journey from a delivery
+    question: How do I start a customer journey from a delivery definition?
+  - id: postJourneyStateFetch
+    intent: Get a journey instance's state
+    question: How do I check which step a journey instance is at?
+  - id: postJourneySchemaFetch
+    intent: Get JSON schemas for a journey's interactions
+    question: What fields does a journey expect a user to fill in?
+  - id: postJourneyTaskSchema
+    intent: Get the active task schema (V1 shim)
+    question: What does the active interaction of a journey task expect?
+  - id: postJourneyTerminate
+    intent: End an active journey
+    question: How do I end a customer's journey early?
+  - id: postJourneyStateDelete
+    intent: Permanently delete a completed journey
+    question: How do I permanently remove a completed journey's state?
+  - id: postJourneyTaskList
+    intent: List a customer's journey tasks
+    question: Which tasks are assigned to a customer in their journey?
+  - id: postJourneyTaskListSchema
+    intent: List journey tasks with their schemas
+    question: What tasks are active in a journey and what do they expect?
+  phrasing_ops: 9
   slug: gbg-journey-api
 - baseURL: https://eu.platform.go.gbgplc.com/v2/captain
   baseurl_source: declared
   description: The Journey execution API from GBG — 1 operation(s) for journey execution.
   name: GBG Journey execution API
+  phrasing_intents:
+  - id: postAsTokenOauth2
+    intent: Get an access token for the API
+    question: How do I authenticate API requests with my client ID and secret?
+  phrasing_ops: 1
   slug: gbg-journey-execution-api
 - baseURL: https://eu.platform.go.gbgplc.com/v2/captain
   baseurl_source: declared
@@ -399,7 +520,7 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 21.3
     contract_governance: 22.0
@@ -413,7 +534,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.4
+  previous_composite: 49.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -430,8 +551,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

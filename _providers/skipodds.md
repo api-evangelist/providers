@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: Hosted Model Context Protocol server exposing the SkipOdds Index to AI assistants — stateless streamable-http at https://skipodds.com/mcp, protocol version 2025-06-18, five read-only tools (list_fixtu
@@ -64,21 +66,62 @@ apis:
   baseurl_source: spec
   description: The Alerts API from SkipOdds — 1 operation(s) for alerts.
   name: SkipOdds Alerts API
+  phrasing_intents:
+  - id: listAlertWebhooks
+    intent: List movement-alert webhooks
+    question: Which webhooks have I registered for movement alerts?
+  - id: createAlertWebhook
+    intent: Register a movement-alert webhook
+    question: How do I get a webhook fired when the Index crosses a threshold?
+  phrasing_ops: 2
   slug: skipodds-alerts-api
 - baseURL: https://skipodds.com
   baseurl_source: spec
   description: The Fixtures API from SkipOdds — 6 operation(s) for fixtures.
   name: SkipOdds Fixtures API
+  phrasing_intents:
+  - id: listFixtures
+    intent: List soccer fixtures with the SkipOdds Index
+    question: What are the latest soccer fixtures with the SkipOdds Index?
+  - id: getFixture
+    intent: Get one soccer fixture
+    question: What does the SkipOdds Index say about a specific soccer match?
+  - id: getFixtureMovement
+    intent: Track how a soccer fixture's Index moved
+    question: How has the SkipOdds Index for a soccer match changed over time?
+  - id: listSportFixtures
+    intent: List fixtures for a non-soccer sport
+    question: What are the fixtures for a sport like tennis or cricket?
+  - id: getSportFixture
+    intent: Get one non-soccer fixture by sport and id
+    question: Which endpoint returns the fair win probabilities for one basketball or tennis game?
+  - id: getSportFixtureMovement
+    intent: See index movement for a non-soccer fixture
+    question: Has the index for a non-soccer fixture moved over the last few hours?
+  phrasing_ops: 6
   slug: skipodds-fixtures-api
 - baseURL: https://skipodds.com
   baseurl_source: spec
   description: The Golf API from SkipOdds — 2 operation(s) for golf.
   name: SkipOdds Golf API
+  phrasing_intents:
+  - id: listGolfTournaments
+    intent: List golf tournaments with de-vigged winner probabilities
+    question: Which golf tournaments have de-vigged outright-winner probabilities?
+  - id: getGolfTournament
+    intent: Get a golf tournament with its full priced field
+    question: What does a single golf tournament's full priced field include?
+  phrasing_ops: 2
   slug: skipodds-golf-api
 - baseURL: https://skipodds.com
   baseurl_source: spec
   description: The Outrights API from SkipOdds — 1 operation(s) for outrights.
   name: SkipOdds Outrights API
+  phrasing_intents:
+  - id: listOutrights
+    intent: Get tournament-winner probabilities
+    question: What are the fair win probabilities for a tournament before any team has been eliminated?
+  phrasing_ops: 1
   slug: skipodds-outrights-api
 artifact_total: 17
 asyncapis:
@@ -336,8 +379,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -356,10 +399,13 @@ skill_count: 3
 skills:
 - name: skipodds-read-fair-probabilities
   slug: skipodds-read-fair-probabilities
+  url: https://artifacts.apis.io/skipodds/skills/skipodds-read-fair-probabilities.md
 - name: skipodds-tournament-outrights
   slug: skipodds-tournament-outrights
+  url: https://artifacts.apis.io/skipodds/skills/skipodds-tournament-outrights.md
 - name: skipodds-track-line-movement
   slug: skipodds-track-line-movement
+  url: https://artifacts.apis.io/skipodds/skills/skipodds-track-line-movement.md
 slug: skipodds
 tags:
 - Sports

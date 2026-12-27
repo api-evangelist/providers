@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -65,92 +67,333 @@ apis:
   baseurl_source: declared
   description: The auth API from TVmaze — 3 operation(s) for auth.
   name: TVmaze Auth API
+  phrasing_intents:
+  - id: postAuthPoll
+    intent: Poll for a user's auth confirmation
+    question: How do I get the user's API key after they confirm the auth request?
+  - id: postAuthStart
+    intent: Start a user authentication request
+    question: How do I get an API key for a user without their password?
+  - id: getAuthValidate
+    intent: Check whether my credentials are valid
+    question: Are my basic auth credentials valid for the TVmaze API?
+  phrasing_ops: 3
   slug: tvmaze-auth-api
 - baseURL: https://api.tvmaze.com
   baseurl_source: declared
   conformant_ops: 2
   description: Individual episode details including guest cast and crew.
   name: TVmaze Episodes API
+  phrasing_intents:
+  - id: getEpisode
+    intent: Get a single episode
+    question: What are the details of one episode of a TV show?
+  - id: getEpisodeGuestCast
+    intent: Get the guest cast of an episode
+    question: Who are the guest actors on a particular episode?
+  - id: getEpisodeGuestCrew
+    intent: Get the guest crew of an episode
+    question: Which guest crew members worked on a specific episode?
+  phrasing_ops: 3
   slug: tvmaze-episodes-api
 - baseURL: https://api.tvmaze.com
   baseurl_source: declared
   description: The followed networks API from TVmaze — 2 operation(s) for followed networks.
   name: TVmaze followed networks API
+  phrasing_intents:
+  - id: getUserFollowsNetworks
+    intent: List followed TV networks
+    question: Which TV networks am I currently following?
+  - id: deleteUserFollowsNetworksByNetworkId
+    intent: Unfollow a TV network
+    question: How do I stop following a TV network?
+  - id: getUserFollowsNetworksByNetworkId
+    intent: Check whether I follow a network
+    question: Am I following a particular TV network?
+  - id: putUserFollowsNetworksByNetworkId
+    intent: Follow a TV network
+    question: How do I start following a TV network?
+  phrasing_ops: 4
   slug: tvmaze-followed-networks-api
 - baseURL: https://api.tvmaze.com
   baseurl_source: declared
   description: The followed people API from TVmaze — 2 operation(s) for followed people.
   name: TVmaze followed people API
+  phrasing_intents:
+  - id: getUserFollowsPeople
+    intent: List people I follow
+    question: Which TV people am I currently following?
+  - id: deleteUserFollowsPeopleByPersonId
+    intent: Unfollow a person
+    question: How do I stop following a TV personality?
+  - id: getUserFollowsPeopleByPersonId
+    intent: Check whether I follow a person
+    question: Am I following a particular actor or celebrity?
+  - id: putUserFollowsPeopleByPersonId
+    intent: Follow a person
+    question: How do I start following a celebrity on TVmaze?
+  phrasing_ops: 4
   slug: tvmaze-followed-people-api
 - baseURL: https://api.tvmaze.com
   baseurl_source: declared
   description: The followed shows API from TVmaze — 2 operation(s) for followed shows.
   name: TVmaze followed shows API
+  phrasing_intents:
+  - id: getUserFollowsShows
+    intent: List shows I follow
+    question: Which TV shows am I currently following?
+  - id: deleteUserFollowsShowsByShowId
+    intent: Unfollow a show
+    question: How do I stop following a show?
+  - id: getUserFollowsShowsByShowId
+    intent: Check whether I follow a show
+    question: Am I following a particular show?
+  - id: putUserFollowsShowsByShowId
+    intent: Follow a show
+    question: How do I start following a TV show?
+  phrasing_ops: 4
   slug: tvmaze-followed-shows-api
 - baseURL: https://api.tvmaze.com
   baseurl_source: declared
   description: The followed webchannels API from TVmaze — 2 operation(s) for followed webchannels.
   name: TVmaze followed webchannels API
+  phrasing_intents:
+  - id: getUserFollowsWebchannels
+    intent: List web channels I follow
+    question: Which TV streaming services am I currently following?
+  - id: deleteUserFollowsWebchannelsByWebchannelId
+    intent: Unfollow a web channel
+    question: How do I stop following a streaming service?
+  - id: getUserFollowsWebchannelsByWebchannelId
+    intent: Check whether I follow a web channel
+    question: Is a particular streaming service on my follow list?
+  - id: putUserFollowsWebchannelsByWebchannelId
+    intent: Follow a web channel
+    question: How do I start following a streaming service?
+  phrasing_ops: 4
   slug: tvmaze-followed-webchannels-api
 - baseURL: https://api.tvmaze.com
   baseurl_source: declared
   description: The marked episodes API from TVmaze — 2 operation(s) for marked episodes.
   name: TVmaze marked episodes API
+  phrasing_intents:
+  - id: getUserEpisodes
+    intent: List my marked episodes
+    question: Which episodes have I marked as watched?
+  - id: deleteUserEpisodesByEpisodeId
+    intent: Unmark an episode
+    question: How do I unmark an episode I marked by mistake?
+  - id: getUserEpisodesByEpisodeId
+    intent: Check whether an episode is marked
+    question: Have I already marked this episode?
+  - id: putUserEpisodesByEpisodeId
+    intent: Mark an episode
+    question: How do I mark an episode as watched?
+  phrasing_ops: 4
   slug: tvmaze-marked-episodes-api
 - baseURL: https://api.tvmaze.com
   baseurl_source: declared
   conformant_ops: 1
   description: Person profiles, cast credits, and crew credits.
   name: TVmaze People API
+  phrasing_intents:
+  - id: listPeople
+    intent: List people in the TVmaze database
+    question: Who are the people in the TVmaze database?
+  - id: getPerson
+    intent: Get a person's profile
+    question: What is the profile of a person on TVmaze?
+  - id: getPersonCastCredits
+    intent: List a person's cast credits
+    question: Which shows has a person acted in?
+  - id: getPersonCrewCredits
+    intent: List a person's crew credits
+    question: Which shows has a person worked on behind the scenes?
+  - id: getPersonGuestCastCredits
+    intent: List a person's guest cast credits
+    question: Which episodes did a person guest-star in?
+  phrasing_ops: 5
   slug: tvmaze-people-api
 - baseURL: https://api.tvmaze.com
   baseurl_source: declared
   conformant_ops: 0
   description: Daily and rolling TV and web/streaming schedules.
   name: TVmaze Schedule API
+  phrasing_intents:
+  - id: getSchedule
+    intent: Get the TV schedule for a country
+    question: What shows air in the US today?
+  - id: getWebSchedule
+    intent: Get the streaming schedule for a country
+    question: Which shows are streaming online in the US today?
+  - id: getFullSchedule
+    intent: Get all future scheduled episodes
+    question: What episodes are scheduled to air in the future?
+  phrasing_ops: 3
   slug: tvmaze-schedule-api
 - baseURL: https://api.tvmaze.com
   baseurl_source: declared
   description: The scrobbling API from TVmaze — 4 operation(s) for scrobbling.
   name: TVmaze Scrobbling API
+  phrasing_intents:
+  - id: postScrobbleEpisodes
+    intent: Mark episodes as watched by ID
+    question: How do I note that I've watched specific episodes?
+  - id: putScrobbleEpisodesByEpisodeId
+    intent: Mark one episode as watched, acquired or skipped
+    question: How do I mark a single episode as watched by its ID?
+  - id: postScrobbleShows
+    intent: Mark episodes of a show as watched by attributes
+    question: How do I mark every episode of a show as watched by its attributes?
+  - id: getScrobbleShowsByShowId
+    intent: List watched and acquired episodes for a show
+    question: Which episodes of a show have I watched or acquired?
+  phrasing_ops: 4
   slug: tvmaze-scrobbling-api
 - baseURL: https://api.tvmaze.com
   baseurl_source: declared
   description: Free-text search and lookup endpoints for shows and people.
   name: TVmaze Search API
+  phrasing_intents:
+  - id: searchShows
+    intent: Search TV shows by keyword
+    question: How do I find TV shows about a particular topic?
+  - id: singleSearchShows
+    intent: Find the best match for a show
+    question: Which single show best matches a search term?
+  - id: lookupShows
+    intent: Look up a show by external ID
+    question: How do I find a show using its IMDb ID?
+  - id: searchPeople
+    intent: Search TV cast and crew people
+    question: How do I find an actor or crew member by name?
+  phrasing_ops: 4
   slug: tvmaze-search-api
 - baseURL: https://api.tvmaze.com
   baseurl_source: declared
   conformant_ops: 1
   description: Season-level metadata and episode listings.
   name: TVmaze Seasons API
+  phrasing_intents:
+  - id: getSeason
+    intent: Get a TV season
+    question: What are the details of a particular TV season?
+  - id: getSeasonEpisodes
+    intent: List the episodes of a season
+    question: Which episodes belong to a given season?
+  phrasing_ops: 2
   slug: tvmaze-seasons-api
 - baseURL: https://api.tvmaze.com
   baseurl_source: declared
   conformant_ops: 3
   description: Show metadata, episodes, seasons, cast, crew, images, and aliases.
   name: TVmaze Shows API
+  phrasing_intents:
+  - id: listShows
+    intent: List TV shows
+    question: Which TV shows are on TVmaze?
+  - id: getShow
+    intent: Get a TV show
+    question: What are the details of a TV show?
+  - id: getShowEpisodes
+    intent: List a show's episodes
+    question: What episodes has a TV show had?
+  - id: getShowEpisodeByNumber
+    intent: Get an episode by season and episode number
+    question: Which episode aired in a given season and episode number?
+  - id: getShowEpisodesByDate
+    intent: Get episodes that aired on a date
+    question: Which episodes aired on a specific date?
+  - id: getShowSeasons
+    intent: List a show's seasons
+    question: What seasons does a TV show have?
+  - id: getShowCast
+    intent: Get a show's main cast
+    question: Who are the main actors in a TV show?
+  - id: getShowCrew
+    intent: Get a show's crew
+    question: Who worked on a TV show behind the scenes?
+  phrasing_ops: 11
   slug: tvmaze-shows-api
 - baseURL: https://api.tvmaze.com
   baseurl_source: declared
   description: The tagged shows API from TVmaze — 4 operation(s) for tagged shows.
   name: TVmaze tagged shows API
+  phrasing_intents:
+  - id: getUserTags
+    intent: List my user tags
+    question: What tags have I created on TVmaze?
+  - id: postUserTags
+    intent: Create a user tag
+    question: How do I create a new tag for my shows?
+  - id: deleteUserTagsByTagId
+    intent: Delete a user tag
+    question: How do I delete a tag I no longer use?
+  - id: patchUserTagsByTagId
+    intent: Rename or update a user tag
+    question: Can I rename a tag I already created?
+  - id: getUserTagsByTagIdShows
+    intent: List shows under a tag
+    question: Which shows are in a particular tag?
+  - id: deleteUserTagsByTagIdShowsByShowId
+    intent: Untag a show
+    question: How do I remove a tag from a show?
+  - id: putUserTagsByTagIdShowsByShowId
+    intent: Tag a show with a tag
+    question: How do I tag a show so I can find it later?
+  phrasing_ops: 7
   slug: tvmaze-tagged-shows-api
 - baseURL: https://api.tvmaze.com
   baseurl_source: declared
   conformant_ops: 0
   description: Bulk timestamps useful for incremental sync of shows and people.
   name: TVmaze Updates API
+  phrasing_intents:
+  - id: getShowUpdates
+    intent: Get show IDs updated since a timestamp
+    question: Which TV shows have been updated since a given time?
+  - id: getPersonUpdates
+    intent: Get people IDs updated since a timestamp
+    question: Which cast and crew people have been updated since a timestamp?
+  phrasing_ops: 2
   slug: tvmaze-updates-api
 - baseURL: https://api.tvmaze.com
   baseurl_source: declared
   description: The voted episodes API from TVmaze — 2 operation(s) for voted episodes.
   name: TVmaze voted episodes API
+  phrasing_intents:
+  - id: getUserVotesEpisodes
+    intent: List episodes I've voted for
+    question: Which episodes have I voted on?
+  - id: deleteUserVotesEpisodesByEpisodeId
+    intent: Remove my vote for an episode
+    question: Can I take back a vote I cast on an episode?
+  - id: getUserVotesEpisodesByEpisodeId
+    intent: Check whether I voted on an episode
+    question: Have I voted for a particular episode?
+  - id: putUserVotesEpisodesByEpisodeId
+    intent: Vote for an episode
+    question: How do I vote for an episode?
+  phrasing_ops: 4
   slug: tvmaze-voted-episodes-api
 - baseURL: https://api.tvmaze.com
   baseurl_source: declared
   description: The voted shows API from TVmaze — 2 operation(s) for voted shows.
   name: TVmaze voted shows API
+  phrasing_intents:
+  - id: getUserVotesShows
+    intent: List shows I've voted for
+    question: Which TV shows have I voted for on TVmaze?
+  - id: deleteUserVotesShowsByShowId
+    intent: Remove a show vote
+    question: How do I take back a vote I cast for a show?
+  - id: getUserVotesShowsByShowId
+    intent: Check whether I voted for a show
+    question: Have I voted for a particular show?
+  - id: putUserVotesShowsByShowId
+    intent: Vote for a show
+    question: How do I vote for a show on TVmaze?
+  phrasing_ops: 4
   slug: tvmaze-voted-shows-api
 artifact_total: 170
 collections:
@@ -825,13 +1068,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 54.96
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 71.0
     catalog_earned_first_party: 0.0
     catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.0
+  delta: 0.0
   facets:
     access_clarity: 53.2
     contract_governance: 31.8
@@ -839,7 +1082,7 @@ score:
     developer_ergonomics: 51.7
     discoverability: 66.1
     operational_transparency: 38.1
-  previous_composite: 52.0
+  previous_composite: 55.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -856,8 +1099,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -876,6 +1119,7 @@ skill_count: 1
 skills:
 - name: tvmaze-scrobble-mark-watched
   slug: tvmaze-scrobble-mark-watched
+  url: https://artifacts.apis.io/tvmaze/skills/tvmaze-scrobble-mark-watched.md
 slug: tvmaze
 solutions:
 - description: Anonymous public API for hobby projects, dashboards, and personal calendars.

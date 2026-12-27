@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,19 +48,27 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.eyconis.com/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.eyconis.com/news/eyconis-to-participate-in-upcoming-investor-conferences
 - group: other
   href: https://artifacts.apis.io/eyconis/hosts/eyconis-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/eyconis-hosts.yml
 - group: other
   href: https://artifacts.apis.io/eyconis/vendors/eyconis-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/eyconis-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/eyconis/security/eyconis-domain-security.yml
@@ -68,7 +78,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://forgeglobal.com/eyconis_stock/
+  url: https://www.eyconis.com/
 coverage:
   checked: '2026-12-01'
   detail: The Eyconis website provides only static HTML with no machine‑readable API specifications.
@@ -78,42 +88,42 @@ coverage:
   reason: no-machine-readable-spec
   state: unreadable
 created: '2026-12-01'
-description: 'Eyconis is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Eyconis Inc. is a biotechnology company focused on developing novel ophthalmic therapies to treat eye diseases. Based in Redwood City, California, the firm advances durable treatments such as EYC-0305 for age‑related macular degeneration. It operates under the Ascendis Pharma group, with significant external investment and a pipeline of clinical trials. The website provides corporate information, news releases, and a privacy policy, but no machine‑readable API specifications.
 layout: provider
 modified: '2026-12-01'
 name: Eyconis
 nav: Providers
 network: true
-overview: Eyconis is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: Eyconis is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Ophthalmology, Clinical Trials, and Redwood City.
 random_paper: 2
 score:
   band: minimal
-  composite: 0.6
+  composite: 5.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.1
+      contribution: -0.96
       facet: regulatory
-      mean: 15.1
-      score: 1.1
+      mean: 12.1
+      score: 5.7
       weight: 0.15
-    base: 2.68
+    base: 6.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.58
+    uncapped: 5.38
   coverage:
-    artifact_dirs: 5
-    catalog_earned: 15.0
+    artifact_dirs: 7
+    catalog_earned: 25.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 4.8
   facets:
-    access_clarity: 0.0
+    access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
+    discoverability: 46.4
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -121,19 +131,17 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 0.4
+  previous_composite: 0.6
   provenance:
-    mcp: unknown
+    mcp: derived
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 1.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 5.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -143,9 +151,13 @@ security:
 - kind: domain-security
   name: Eyconis Domain Security
   slug: eyconis-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: eyconis
 tags:
 - Company
-website: https://forgeglobal.com/eyconis_stock/
+- Biotechnology
+- Ophthalmology
+- Clinical Trials
+- Redwood City
+website: https://www.eyconis.com/
 ---

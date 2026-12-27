@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,19 +48,35 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.miaxglobal.com/terms-conditions
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.miaxglobal.com/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.miaxglobal.com/news
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.miaxglobal.com/company/about/leadership
 - group: other
   href: https://artifacts.apis.io/miax/hosts/miax-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/miax-hosts.yml
 - group: other
   href: https://artifacts.apis.io/miax/vendors/miax-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/miax-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/miax/security/miax-domain-security.yml
@@ -80,41 +98,43 @@ coverage:
   reason: no-developer-program
   state: none
 created: '2026-12-15'
-description: 'Miax is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: MIAX operates four U.S. options exchanges, a U.S. equities exchange, a futures exchange, and offshore exchanges in Bermuda and Guernsey. It provides trading platforms, market‑data products, and clearing services to member firms and other market participants. The company also offers commodity and financial data products and supports international asset‑class listings.
+image: https://www.miaxglobal.com/sites/default/files/2022-05/MIAX_Metatag_Social_Image_R1.0.jpg
 layout: provider
 modified: '2026-12-15'
 name: Miax
 nav: Providers
 network: true
-overview: Miax is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: Miax is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Options Exchange, Equities Exchange, Market Data, Commodities, and International Exchange.
 random_paper: 31
 score:
   band: minimal
-  composite: 0.8
+  composite: 7.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.85
+      contribution: -1.41
       facet: regulatory
-      mean: 15.1
-      score: 2.8
+      mean: 20.6
+      score: 11.2
       weight: 0.15
-    base: 2.68
+    base: 8.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.84
+    uncapped: 7.17
   coverage:
-    artifact_dirs: 4
-    catalog_earned: 15.0
+    artifact_dirs: 8
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 6.1
   facets:
-    access_clarity: 0.0
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
+    discoverability: 51.8
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -122,15 +142,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  provenance: null
+  previous_composite: 1.1
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 2.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    matched_via: tags
+    regime: Securities & Market Data
+    regime_id: securities_market_data
+    score: 11.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -139,9 +162,14 @@ security:
 - kind: domain-security
   name: Miax Domain Security
   slug: miax-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: miax
 tags:
-- Company
+- Options Exchange
+- Equities Exchange
+- Market Data
+- Commodities
+- International Exchange
+- Data Services
 website: https://www.miaxglobal.com
 ---

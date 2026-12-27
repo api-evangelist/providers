@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 16.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'Artillery Cloud is the hosted platform behind the open source Artillery CLI: it runs distributed load and Playwright E2E tests at scale across AWS Lambda, AWS Fargate and Azure ACI, stores and retains'
@@ -321,13 +323,13 @@ score:
       score: 35.6
       weight: 0.15
     - against: base
-      contribution: 4.78
+      contribution: 4.81
       facet: open_source
-      score: 96.6
+      score: 96.9
       weight: 0.1
     base: 48.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.61
+    uncapped: 56.64
   coverage:
     artifact_dirs: 27
     catalog_earned: 64.0
@@ -345,7 +347,7 @@ score:
     operational_transparency: 69.0
   open_source:
     applies: true
-    score: 96.6
+    score: 96.9
   previous_composite: 56.6
   provenance:
     conformance: first-party
@@ -357,8 +359,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -386,10 +388,13 @@ skill_count: 3
 skills:
 - name: convert-artillery-yaml-to-ts
   slug: artillery-convert-artillery-yaml-to-ts
+  url: https://artifacts.apis.io/artillery/skills/artillery-convert-artillery-yaml-to-ts.md
 - name: setup-artillery-cli-for-load-testing
   slug: artillery-setup-artillery-cli-for-load-testing
+  url: https://artifacts.apis.io/artillery/skills/artillery-setup-artillery-cli-for-load-testing.md
 - name: setup-artillery-playwright-reporter
   slug: artillery-setup-artillery-playwright-reporter
+  url: https://artifacts.apis.io/artillery/skills/artillery-setup-artillery-playwright-reporter.md
 slug: artillery
 tags:
 - Load Testing

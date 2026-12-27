@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 49.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 0
@@ -648,8 +650,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 39.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -672,14 +674,19 @@ skill_count: 5
 skills:
 - name: bolt-api-verify
   slug: bolt-financial-bolt-api-verify
+  url: https://artifacts.apis.io/bolt-financial/skills/bolt-financial-bolt-api-verify.md
 - name: bolt-gaming-docs
   slug: bolt-financial-bolt-gaming-docs
+  url: https://artifacts.apis.io/bolt-financial/skills/bolt-financial-bolt-gaming-docs.md
 - name: bolt-financial-charge-and-settle
   slug: bolt-financial-charge-and-settle
+  url: https://artifacts.apis.io/bolt-financial/skills/bolt-financial-charge-and-settle.md
 - name: bolt-financial-shopper-account-oauth
   slug: bolt-financial-shopper-account-oauth
+  url: https://artifacts.apis.io/bolt-financial/skills/bolt-financial-shopper-account-oauth.md
 - name: bolt-financial-webhooks-and-tokenizer
   slug: bolt-financial-webhooks-and-tokenizer
+  url: https://artifacts.apis.io/bolt-financial/skills/bolt-financial-webhooks-and-tokenizer.md
 slug: bolt-financial
 tags:
 - Company

@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 59.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 1
@@ -452,8 +454,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -475,16 +477,22 @@ skill_count: 6
 skills:
 - name: contrie-web-extract
   slug: contrie-com-contrie-web-extract
+  url: https://artifacts.apis.io/contrie-com/skills/contrie-com-contrie-web-extract.md
 - name: extract-structured-data-from-a-page
   slug: contrie-com-extract-structured-data-from-a-page
+  url: https://artifacts.apis.io/contrie-com/skills/contrie-com-extract-structured-data-from-a-page.md
 - name: monitor-a-page-for-changes
   slug: contrie-com-monitor-a-page-for-changes
+  url: https://artifacts.apis.io/contrie-com/skills/contrie-com-monitor-a-page-for-changes.md
 - name: read-a-page-as-markdown
   slug: contrie-com-read-a-page-as-markdown
+  url: https://artifacts.apis.io/contrie-com/skills/contrie-com-read-a-page-as-markdown.md
 - name: search-the-curated-index
   slug: contrie-com-search-the-curated-index
+  url: https://artifacts.apis.io/contrie-com/skills/contrie-com-search-the-curated-index.md
 - name: verify-an-evidence-packet
   slug: contrie-com-verify-an-evidence-packet
+  url: https://artifacts.apis.io/contrie-com/skills/contrie-com-verify-an-evidence-packet.md
 slug: contrie-com
 tags:
 - Company

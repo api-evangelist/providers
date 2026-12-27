@@ -212,6 +212,7 @@ skill_count: 1
 skills:
 - name: enquiry
   slug: brokervsadvisor-com-enquiry-skill
+  url: https://artifacts.apis.io/brokervsadvisor-com/skills/brokervsadvisor-com-enquiry-skill.md
 slug: brokervsadvisor-com
 tags:
 - Business

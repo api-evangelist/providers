@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -66,16 +68,43 @@ apis:
   baseurl_source: declared
   description: The Cards API from acornonaut-app — 1 operation(s) for cards.
   name: acornonaut-app Cards API
+  phrasing_intents:
+  - id: getPlaylistCards
+    intent: List cards in a playlist
+    question: What flashcards are in a YouTube playlist?
+  phrasing_ops: 1
   slug: acornonaut-app-cards-api
 - baseURL: https://acornonaut.app/api/v1
   baseurl_source: declared
   description: The Export API from acornonaut-app — 1 operation(s) for export.
   name: acornonaut-app Export API
+  phrasing_intents:
+  - id: exportPlaylist
+    intent: Export a playlist as flashcards
+    question: How do I turn a YouTube playlist into Anki flashcards?
+  phrasing_ops: 1
   slug: acornonaut-app-export-api
 - baseURL: https://acornonaut.app/api/v1
   baseurl_source: declared
   description: The Playlists API from acornonaut-app — 3 operation(s) for playlists.
   name: acornonaut-app Playlists API
+  phrasing_intents:
+  - id: listPlaylists
+    intent: List my playlists
+    question: Which playlists have I saved?
+  - id: createPlaylist
+    intent: Create a playlist from a YouTube URL
+    question: How do I turn a YouTube playlist into flashcards?
+  - id: getPlaylist
+    intent: Get a playlist
+    question: What's the status of one of my playlists?
+  - id: deletePlaylist
+    intent: Delete a playlist
+    question: How do I remove a playlist I no longer need?
+  - id: processPlaylist
+    intent: Process a playlist for flashcards
+    question: How do I start turning a playlist's videos into flashcards?
+  phrasing_ops: 5
   slug: acornonaut-app-playlists-api
 artifact_total: 13
 common:
@@ -287,13 +316,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 48.0
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 63.8
     catalog_earned_first_party: 12.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 70.2
     contract_governance: 22.0
@@ -307,7 +336,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.5
+  previous_composite: 48.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -324,8 +353,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 20.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -344,6 +373,7 @@ skill_count: 1
 skills:
 - name: playlist-management
   slug: acornonaut-app-playlist-management
+  url: https://artifacts.apis.io/acornonaut-app/skills/acornonaut-app-playlist-management.md
 slug: acornonaut-app
 tags:
 - Company

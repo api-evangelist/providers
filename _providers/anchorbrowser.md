@@ -37,22 +37,24 @@ agent_readiness:
     mcp_server: verified
     mcp_tool_quality: na
     model_metadata: na
-    onboarding_descriptor: false
+    onboarding_descriptor: true
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.6
-  scored_at: '2026-12-20'
+  score: 62.0
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 72
   human_in_the_loop: 13
@@ -78,31 +80,37 @@ apis:
   slug: anchorbrowser-agentic-capabilities-api
 - baseURL: https://api.anchorbrowser.io
   baseurl_source: spec
+  conformant_ops: 1
   description: The AI Tools API from Anchor Browser — 2 operation(s) for ai tools.
   name: Anchor Browser AI Tools API
   slug: anchorbrowser-ai-tools-api
 - baseURL: https://api.anchorbrowser.io
   baseurl_source: spec
+  conformant_ops: 4
   description: The Applications API from Anchor Browser — 6 operation(s) for applications.
   name: Anchor Browser Applications API
   slug: anchorbrowser-applications-api
 - baseURL: https://api.anchorbrowser.io
   baseurl_source: spec
+  conformant_ops: 1
   description: The Batch Sessions API from Anchor Browser — 3 operation(s) for batch sessions.
   name: Anchor Browser Batch Sessions API
   slug: anchorbrowser-batch-sessions-api
 - baseURL: https://api.anchorbrowser.io
   baseurl_source: spec
+  conformant_ops: 1
   description: The Billing API from Anchor Browser — 1 operation(s) for billing.
   name: Anchor Browser Billing API
   slug: anchorbrowser-billing-api
 - baseURL: https://api.anchorbrowser.io
   baseurl_source: spec
+  conformant_ops: 3
   description: The Browser Sessions API from Anchor Browser — 10 operation(s) for browser sessions.
   name: Anchor Browser Sessions API
   slug: anchorbrowser-browser-sessions-api
 - baseURL: https://api.anchorbrowser.io
   baseurl_source: spec
+  conformant_ops: 0
   description: The Certificates API from Anchor Browser — 2 operation(s) for certificates.
   name: Anchor Browser Certificates API
   slug: anchorbrowser-certificates-api
@@ -113,6 +121,7 @@ apis:
   slug: anchorbrowser-event-coordination-api
 - baseURL: https://api.anchorbrowser.io
   baseurl_source: spec
+  conformant_ops: 0
   description: The Extensions API from Anchor Browser — 2 operation(s) for extensions.
   name: Anchor Browser Extensions API
   slug: anchorbrowser-extensions-api
@@ -123,6 +132,7 @@ apis:
   slug: anchorbrowser-identities-api
 - baseURL: https://api.anchorbrowser.io
   baseurl_source: spec
+  conformant_ops: 1
   description: The Integrations API from Anchor Browser — 2 operation(s) for integrations.
   name: Anchor Browser Integrations API
   slug: anchorbrowser-integrations-api
@@ -133,6 +143,7 @@ apis:
   slug: anchorbrowser-os-level-control-api
 - baseURL: https://api.anchorbrowser.io
   baseurl_source: spec
+  conformant_ops: 1
   description: The Profiles API from Anchor Browser — 2 operation(s) for profiles.
   name: Anchor Browser Profiles API
   slug: anchorbrowser-profiles-api
@@ -148,6 +159,7 @@ apis:
   slug: anchorbrowser-tasks-api
 - baseURL: https://api.anchorbrowser.io
   baseurl_source: spec
+  conformant_ops: 5
   description: The Tasks (Legacy) API from Anchor Browser — 11 operation(s) for tasks (legacy).
   name: Anchor Browser Tasks (Legacy) API
   slug: anchorbrowser-tasks-legacy-api
@@ -168,15 +180,17 @@ apis:
   slug: anchorbrowser-volume-files-api
 - baseURL: https://api.anchorbrowser.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Volumes API from Anchor Browser — 3 operation(s) for volumes.
   name: Anchor Browser Volumes API
   slug: anchorbrowser-volumes-api
 - baseURL: https://api.anchorbrowser.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Webhooks API from Anchor Browser — 5 operation(s) for webhooks.
   name: Anchor Browser Webhooks API
   slug: anchorbrowser-webhooks-api
-artifact_total: 71
+artifact_total: 74
 collections:
 - collection_type: open
   name: AnchorBrowser Agentic capabilities API
@@ -233,6 +247,30 @@ collections:
   name: AnchorBrowser API
   slug: open-anchorbrowser
 common:
+- group: start
+  href: https://artifacts.apis.io/anchorbrowser/well-known/anchorbrowser-api-onboarding.json
+  title: API Onboarding Descriptor (derived from a recorded agent onboarding, 2026-12-25)
+  type: APIOnboarding
+  url: well-known/anchorbrowser-api-onboarding.json
+- group: auth
+  title: Operation Certification (live-call conformance, 18 operations, 2026-12-25)
+  type: Certification
+  url: https://artifacts.apis.io/anchorbrowser/certification/status.yml
+- group: design
+  href: https://artifacts.apis.io/anchorbrowser/json-ld/anchorbrowser-agent-onboarding-howto.jsonld
+  title: 'HowTo: read a web page with Anchor Browser as an AI agent, with one human approval'
+  type: JSONLD
+  url: json-ld/anchorbrowser-agent-onboarding-howto.jsonld
+- group: design
+  href: https://artifacts.apis.io/anchorbrowser/json-ld/anchorbrowser-agent-onboarding-faq.jsonld
+  title: 'FAQ: agent onboarding with Anchor Browser'
+  type: JSONLD
+  url: json-ld/anchorbrowser-agent-onboarding-faq.jsonld
+- group: agent
+  href: https://artifacts.apis.io/anchorbrowser/skills/anchorbrowser-agent-web-task-over-mcp.md
+  title: 'Skill: run a web task over Anchor''s MCP server with a device-flow token'
+  type: AgentSkill
+  url: skills/anchorbrowser-agent-web-task-over-mcp.md
 - group: other
   href: https://artifacts.apis.io/anchorbrowser/capabilities/anchorbrowser-capability-edges.yml
   title: Anchor Browser Business Capability Map
@@ -398,6 +436,15 @@ integrations:
   name: Cloudflare Web Bot Auth
 - description: Available for procurement via AWS Marketplace.
   name: AWS Marketplace
+jsonld:
+- class_count: 0
+  name: Anchorbrowser Agent Onboarding Faq Context
+  property_count: 0
+  slug: anchorbrowser-agent-onboarding-faq
+- class_count: 0
+  name: Anchorbrowser Agent Onboarding Howto Context
+  property_count: 0
+  slug: anchorbrowser-agent-onboarding-howto
 layout: provider
 mcp_servers:
 - description: ''
@@ -413,10 +460,10 @@ network: true
 overview: 'Anchor Browser publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Agentic capabilities API, AI Tools API, Applications API, and 21 more. Tagged areas include Browser Infrastructure, AI Agents, Cloud Browser, Browser Automation, and Sandbox.
 
 
-  The Anchor Browser catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Anchor Browser catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  Anchor Browser''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, developer console, engineering blog, and 21 more developer resources.'
+  Anchor Browser''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, developer console, engineering blog, and 26 more developer resources.'
 plans:
 - name: Anchor Browser Plans Pricing
   plan_count: 1
@@ -441,17 +488,17 @@ rules:
   slug: anchorbrowser-rules
 score:
   band: developing
-  composite: 44.5
+  composite: 44.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.24
+      contribution: 0.45
       facet: regulatory
       mean: 15.1
-      score: 13.5
+      score: 18.1
       weight: 0.15
     - against: base
-      contribution: -4.67
+      contribution: -4.64
       facet: open_source
       score: 0.0
       weight: 0.1
@@ -461,21 +508,21 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 46.74
+    base: 46.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.45
+    uncapped: 44.8
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 40.5
+    artifact_dirs: 28
+    catalog_earned: 45.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 74.5
+    catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.3
   facets:
     access_clarity: 27.7
     contract_governance: 13.6
-    contract_quality: 65.2
+    contract_quality: 63.7
     developer_ergonomics: 64.4
     discoverability: 66.7
     operational_transparency: 28.6
@@ -488,23 +535,24 @@ score:
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 44.0
+  previous_composite: 44.5
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 81.0
+      marker_coverage: 0.0
       total: 21
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 18.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -523,6 +571,11 @@ security:
   name: Anchor Browser Trust Center
   slug: anchorbrowser-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
+skill_count: 1
+skills:
+- name: anchorbrowser-agent-web-task-over-mcp
+  slug: anchorbrowser-agent-web-task-over-mcp
+  url: https://artifacts.apis.io/anchorbrowser/skills/anchorbrowser-agent-web-task-over-mcp.md
 slug: anchorbrowser
 tags:
 - Browser Infrastructure

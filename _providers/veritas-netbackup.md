@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -107,26 +109,105 @@ apis:
   baseurl_source: declared
   description: Manage NetBackup clients including listing registered clients, retrieving client configuration details, and managing client-server trust relationships.
   name: Veritas NetBackup Clients API
+  phrasing_intents:
+  - id: listClients
+    intent: List NetBackup clients
+    question: Which hosts are registered with my NetBackup primary server?
+  - id: getClient
+    intent: Get a NetBackup client's details
+    question: What operating system and hardware platform does a particular client use?
+  phrasing_ops: 2
   slug: veritas-netbackup-clients-api
 - baseURL: https://netbackup-primary-server:1556/netbackup
   baseurl_source: declared
   description: Query the NetBackup image catalog to retrieve backup image metadata, search for images by policy or client, and manage image lifecycle operations such as expiration and duplication.
   name: Veritas NetBackup Images API
+  phrasing_intents:
+  - id: listImages
+    intent: List backup images in the catalog
+    question: Which backup images exist in the NetBackup catalog?
+  - id: getImage
+    intent: Get details of one backup image
+    question: When did a particular backup image run and how much data did it hold?
+  - id: expireImage
+    intent: Expire a backup image
+    question: How do I remove an old backup image from the catalog?
+  - id: getImageContents
+    intent: List the files inside a backup image
+    question: What files were actually backed up in a given image?
+  phrasing_ops: 4
   slug: veritas-netbackup-images-api
 - baseURL: https://netbackup-primary-server:1556/netbackup
   baseurl_source: declared
   description: Manage and monitor backup, restore, and administrative jobs. Retrieve job details, list jobs by filter criteria, cancel, restart, suspend, and resume jobs, and access job file lists and try logs.
   name: Veritas NetBackup Jobs API
+  phrasing_intents:
+  - id: listJobs
+    intent: List backup and restore jobs
+    question: Which backup jobs ran on a particular client last week?
+  - id: getJob
+    intent: Get details of one backup job
+    question: How do I see the start time, end time and kilobytes transferred for a job?
+  - id: deleteJob
+    intent: Delete a completed or failed job
+    question: Can I remove a finished job from the activity monitor?
+  - id: cancelJob
+    intent: Cancel a running backup job
+    question: How do I stop a backup job that is still running?
+  - id: suspendJob
+    intent: Suspend a running backup job
+    question: Can I pause a backup job without deleting it?
+  - id: resumeJob
+    intent: Resume a suspended backup job
+    question: How do I continue a backup job I paused earlier?
+  - id: restartJob
+    intent: Retry a failed backup job
+    question: Can I retry a backup job that failed?
+  - id: getJobFileList
+    intent: List files processed by a job
+    question: Which files did a backup job actually include?
+  phrasing_ops: 9
   slug: veritas-netbackup-jobs-api
 - baseURL: https://netbackup-primary-server:1556/netbackup
   baseurl_source: declared
   description: Authenticate to the NetBackup REST API and obtain a JSON Web Token for subsequent API requests.
   name: Veritas NetBackup Login API
+  phrasing_intents:
+  - id: login
+    intent: Log in to NetBackup and get a JWT
+    question: How do I authenticate against the NetBackup primary server and get a bearer token?
+  phrasing_ops: 1
   slug: veritas-netbackup-login-api
 - baseURL: https://netbackup-primary-server:1556/netbackup
   baseurl_source: declared
   description: Create, retrieve, update, and delete backup policies. Manage policy schedules, client lists, and backup selections that define what data gets backed up, when, and how.
   name: Veritas NetBackup Policies API
+  phrasing_intents:
+  - id: listPolicies
+    intent: List backup policies
+    question: Which backup policies are configured in my NetBackup domain?
+  - id: createPolicy
+    intent: Create a backup policy
+    question: How do I create a new backup policy for my clients?
+  - id: getPolicy
+    intent: Get a backup policy
+    question: What clients, schedules and selections does a given policy include?
+  - id: updatePolicy
+    intent: Replace a backup policy's configuration
+    question: How do I change the attributes, schedules or clients of an existing policy?
+  - id: deletePolicy
+    intent: Delete a backup policy
+    question: What happens to scheduled backups when I delete a policy?
+  - id: listPolicyClients
+    intent: List clients in a policy
+    question: Which clients are included in a particular backup policy?
+  - id: updatePolicyClients
+    intent: Replace the clients in a policy
+    question: How do I change which clients a policy backs up?
+  - id: listPolicySchedules
+    intent: List schedules in a policy
+    question: What schedules are configured for a given backup policy?
+  phrasing_ops: 11
   slug: veritas-netbackup-policies-api
 artifact_total: 197
 collections:
@@ -842,13 +923,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 52.22
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 48.9
     catalog_earned_first_party: 0.0
     catalog_gap: 66.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 29.8
     contract_governance: 13.6
@@ -856,7 +937,7 @@ score:
     developer_ergonomics: 58.1
     discoverability: 53.6
     operational_transparency: 33.3
-  previous_composite: 52.1
+  previous_composite: 52.2
   provenance:
     agentic_access: derived
     contracts:
@@ -870,8 +951,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

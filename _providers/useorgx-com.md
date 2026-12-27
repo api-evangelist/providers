@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 56.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 2
@@ -447,8 +449,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -474,14 +476,19 @@ skill_count: 5
 skills:
 - name: useorgx-com-controller-reconcile
   slug: useorgx-com-controller-reconcile
+  url: https://artifacts.apis.io/useorgx-com/skills/useorgx-com-controller-reconcile.md
 - name: useorgx-com-create-artifact
   slug: useorgx-com-create-artifact
+  url: https://artifacts.apis.io/useorgx-com/skills/useorgx-com-create-artifact.md
 - name: useorgx-com-fetch-projections
   slug: useorgx-com-fetch-projections
+  url: https://artifacts.apis.io/useorgx-com/skills/useorgx-com-fetch-projections.md
 - name: useorgx-com-operating-process-workflow
   slug: useorgx-com-operating-process-workflow
+  url: https://artifacts.apis.io/useorgx-com/skills/useorgx-com-operating-process-workflow.md
 - name: useorgx-com-workflow
   slug: useorgx-com-workflow
+  url: https://artifacts.apis.io/useorgx-com/skills/useorgx-com-workflow.md
 slug: useorgx-com
 tags:
 - Artificial Intelligence

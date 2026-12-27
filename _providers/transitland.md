@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 32.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -69,46 +71,151 @@ apis:
   baseurl_source: declared
   description: The Agencies API from TransitLand — 2 operation(s) for agencies.
   name: TransitLand Agencies API
+  phrasing_intents:
+  - id: getAgencies
+    intent: Search transit agencies
+    question: Which transit agencies operate in a given city?
+  - id: getAgenciesByAgencyKey
+    intent: Get one transit agency
+    question: How do I look up a single transit agency by its key?
+  phrasing_ops: 2
   slug: transitland-agencies-api
 - baseURL: https://transit.land/api/v2/rest
   baseurl_source: declared
   description: The Feed Versions API from TransitLand — 4 operation(s) for feed versions.
   name: TransitLand Feed Versions API
+  phrasing_intents:
+  - id: getFeedVersions
+    intent: Search GTFS feed versions
+    question: Which GTFS feed versions have a given SHA1 hash?
+  - id: postFeedVersionsExport
+    intent: Export feed versions as GTFS
+    question: Can I export several feed versions as a GTFS zip with transformations?
+  - id: getFeedVersionsByFeedVersionKey
+    intent: Get a feed version
+    question: What are the details of one feed version?
+  - id: getFeedVersionsByFeedVersionKeyDownload
+    intent: Download a feed version GTFS
+    question: Can I download the GTFS zip for a feed version?
+  phrasing_ops: 4
   slug: transitland-feed-versions-api
 - baseURL: https://transit.land/api/v2/rest
   baseurl_source: declared
   description: The Feeds API from TransitLand — 4 operation(s) for feeds.
   name: TransitLand Feeds API
+  phrasing_intents:
+  - id: getFeeds
+    intent: Search transit feeds
+    question: Which GTFS feeds are available for a city or region?
+  - id: getFeedsByFeedKey
+    intent: Get a feed's details
+    question: What is the latest version of a GTFS feed?
+  - id: getFeedsByFeedKeyDownloadLatestFeedVersion
+    intent: Download a feed's latest GTFS zip
+    question: How do I download the newest GTFS zip for a feed?
+  - id: getFeedsByFeedKeyDownloadLatestRtByRtType}{format
+    intent: Download a feed's latest GTFS Realtime data
+    question: Can I download the latest vehicle positions feed for a feed?
+  phrasing_ops: 4
   slug: transitland-feeds-api
 - baseURL: https://transit.land/api/v2/rest
   baseurl_source: declared
   description: The Onestop Id API from TransitLand — 1 operation(s) for onestop id.
   name: TransitLand Onestop Id API
+  phrasing_intents:
+  - id: getOnestopIdByOnestopId
+    intent: Look up an Onestop ID entity
+    question: What does a given Onestop ID point to?
+  phrasing_ops: 1
   slug: transitland-onestop-id-api
 - baseURL: https://transit.land/api/v2/rest
   baseurl_source: declared
   description: The Operators API from TransitLand — 2 operation(s) for operators.
   name: TransitLand Operators API
+  phrasing_intents:
+  - id: getOperators
+    intent: Search transit operators
+    question: Which transit agencies operate in a given city?
+  - id: getOperatorsByOperatorKey
+    intent: Get one transit operator
+    question: Can I look up a single transit agency by its Onestop ID?
+  phrasing_ops: 2
   slug: transitland-operators-api
 - baseURL: https://transit.land/api/v2/rest
   baseurl_source: declared
   description: The Routes API from TransitLand — 4 operation(s) for routes.
   name: TransitLand Routes API
+  phrasing_intents:
+  - id: getRoutes
+    intent: Search GTFS routes
+    question: How do I find a bus route by its GTFS route ID?
+  - id: getRoutesByRouteKey
+    intent: Get a route by key
+    question: How do I look up a single route by its route key?
+  - id: getRoutesByRouteKeyTrips
+    intent: List trips on a route
+    question: What trips run on a given route?
+  - id: getRoutesByRouteKeyTripsById
+    intent: Get one trip on a route
+    question: How do I fetch a single trip on a route?
+  phrasing_ops: 4
   slug: transitland-routes-api
 - baseURL: https://transit.land/api/v2/rest
   baseurl_source: declared
   description: The Stops API from TransitLand — 3 operation(s) for stops.
   name: TransitLand Stops API
+  phrasing_intents:
+  - id: getStops
+    intent: Search stops
+    question: How do I find a stop by its GTFS stop ID?
+  - id: getStopsByStopKey
+    intent: Get a stop by key
+    question: How do I look up a stop by its Onestop ID?
+  - id: getStopsByStopKeyDepartures
+    intent: Get departures from a stop
+    question: What departures are leaving from a stop today?
+  phrasing_ops: 3
   slug: transitland-stops-api
 - baseURL: https://transit.land/api/v2/routing
   baseurl_source: contract
   description: Auto, pedestrian, and bicycle routing from Valhalla over OpenStreetMap.
   name: TransitLand Street routing API
+  phrasing_intents:
+  - id: valhallaCentroidGet
+    intent: Find the convergence point of several locations
+    question: How do I find the point where routes from several locations converge?
+  - id: valhallaCentroidPost
+    intent: Find the convergence point of several locations
+    question: Where do routes from my locations converge with the least total cost?
+  - id: valhallaExpansionGet
+    intent: Trace the routing graph expansion
+    question: Which edges did the routing search explore to answer a request?
+  - id: valhallaExpansionPost
+    intent: Trace the routing graph expansion
+    question: Which edges did the routing search explore for a journey?
+  - id: valhallaIsochroneGet
+    intent: Calculate reachable areas within a time or distance limit
+    question: How far can I drive from a location in a given time?
+  - id: valhallaIsochronePost
+    intent: Calculate reachable areas from a location
+    question: How far can I reach from a place within a set time?
+  - id: valhallaLocateGet
+    intent: Snap coordinates to the nearest road
+    question: How do I find the closest road to a set of coordinates?
+  - id: valhallaLocatePost
+    intent: Snap coordinates to the nearest road
+    question: How close to the nearest road is a set of coordinates?
+  phrasing_ops: 16
   slug: transitland-street-routing-api
 - baseURL: https://transit.land/api/v2/routing
   baseurl_source: contract
   description: Transit and walking itineraries from the Transitland Routing API.
   name: TransitLand Transit routing API
+  phrasing_intents:
+  - id: otpPlan
+    intent: Plan a transit itinerary between two points
+    question: How do I get from one place to another by public transit?
+  phrasing_ops: 1
   slug: transitland-transit-routing-api
 artifact_total: 25
 common:
@@ -351,7 +458,7 @@ score:
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
     access_clarity: 59.6
     contract_governance: 22.0
@@ -365,7 +472,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.2
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -381,8 +488,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 16.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

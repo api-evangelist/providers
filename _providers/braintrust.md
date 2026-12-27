@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: full
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 53.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 101
   human_in_the_loop: 0
@@ -1407,7 +1409,7 @@ rules:
   slug: braintrust-rules
 score:
   band: exemplar
-  composite: 67.6
+  composite: 67.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1417,9 +1419,9 @@ score:
       score: 19.5
       weight: 0.15
     - against: base
-      contribution: -2.23
+      contribution: -1.9
       facet: open_source
-      score: 44.6
+      score: 47.9
       weight: 0.1
     - against: peer mean
       contribution: 2.62
@@ -1429,7 +1431,7 @@ score:
       weight: 0.1
     base: 66.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.57
+    uncapped: 67.9
   coverage:
     artifact_dirs: 42
     catalog_earned: 79.8
@@ -1437,7 +1439,7 @@ score:
     catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.3
+  delta: 0.3
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
@@ -1453,8 +1455,8 @@ score:
       reason: not_a_repo
   open_source:
     applies: true
-    score: 44.6
-  previous_composite: 65.3
+    score: 47.9
+  previous_composite: 67.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1471,8 +1473,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 19.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1491,14 +1493,19 @@ skill_count: 5
 skills:
 - name: braintrust-create-and-invoke-function
   slug: braintrust-create-and-invoke-function
+  url: https://artifacts.apis.io/braintrust/skills/braintrust-create-and-invoke-function.md
 - name: braintrust-create-project
   slug: braintrust-create-project
+  url: https://artifacts.apis.io/braintrust/skills/braintrust-create-project.md
 - name: braintrust-dataset-create-and-populate
   slug: braintrust-dataset-create-and-populate
+  url: https://artifacts.apis.io/braintrust/skills/braintrust-dataset-create-and-populate.md
 - name: braintrust-insert-and-fetch-logs
   slug: braintrust-insert-and-fetch-logs
+  url: https://artifacts.apis.io/braintrust/skills/braintrust-insert-and-fetch-logs.md
 - name: braintrust-service-token-management
   slug: braintrust-service-token-management
+  url: https://artifacts.apis.io/braintrust/skills/braintrust-service-token-management.md
 slug: braintrust
 tags:
 - Artificial Intelligence

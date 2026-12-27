@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: ModRetro's agent-facing commerce API. A remote Model Context Protocol server implementing the Universal Commerce Protocol shopping service (versions 2026-04-08 and 2026-01-23), exposing 13 tools acros
@@ -261,7 +263,7 @@ score:
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 18.2
@@ -269,7 +271,7 @@ score:
     developer_ergonomics: 29.7
     discoverability: 75.0
     operational_transparency: 38.1
-  previous_composite: 32.4
+  previous_composite: 32.8
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -280,8 +282,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -301,10 +303,13 @@ skill_count: 3
 skills:
 - name: Buy a ModRetro console on a buyer's behalf
   slug: modretro-buy-a-console
+  url: https://artifacts.apis.io/modretro/skills/modretro-buy-a-console.md
 - name: Look up ModRetro products, prices and availability
   slug: modretro-catalog-lookup
+  url: https://artifacts.apis.io/modretro/skills/modretro-catalog-lookup.md
 - name: Check a ModRetro order and explain what can still be changed
   slug: modretro-order-status
+  url: https://artifacts.apis.io/modretro/skills/modretro-order-status.md
 slug: modretro
 tags:
 - Company

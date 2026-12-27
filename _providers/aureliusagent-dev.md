@@ -40,16 +40,18 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-12-20'
+  score: 44.6
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Agent-to-Agent (A2A 0.3.0) JSON-RPC surface for Aurelius Agent, WunderCorp's strategic planning and orchestration agent for BuilderStudio. Three published skills (strategic-planning, implementation-co
@@ -345,8 +347,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 16.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -365,10 +367,13 @@ skill_count: 3
 skills:
 - name: Buy a Wundership app plan through an MPP 402 challenge
   slug: aureliusagent-dev-buy-an-app-plan
+  url: https://artifacts.apis.io/aureliusagent-dev/skills/aureliusagent-dev-buy-an-app-plan.md
 - name: Call the OpenModel MPP inference gateway
   slug: aureliusagent-dev-call-the-inference-gateway
+  url: https://artifacts.apis.io/aureliusagent-dev/skills/aureliusagent-dev-call-the-inference-gateway.md
 - name: Quote, pay for and hand off a capacity session
   slug: aureliusagent-dev-reserve-capacity
+  url: https://artifacts.apis.io/aureliusagent-dev/skills/aureliusagent-dev-reserve-capacity.md
 slug: aureliusagent-dev
 tags:
 - Company

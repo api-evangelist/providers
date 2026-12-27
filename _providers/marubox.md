@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -418,8 +420,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 17.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -438,8 +440,10 @@ skill_count: 2
 skills:
 - name: marubox-bookings-create-and-manage
   slug: marubox-bookings-create-and-manage
+  url: https://artifacts.apis.io/marubox/skills/marubox-bookings-create-and-manage.md
 - name: marubox-manage-webhook-subscription
   slug: marubox-manage-webhook-subscription
+  url: https://artifacts.apis.io/marubox/skills/marubox-manage-webhook-subscription.md
 slug: marubox
 tags:
 - Company

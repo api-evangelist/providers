@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 1
@@ -62,16 +64,46 @@ apis:
   baseurl_source: declared
   description: The match estimates API from FRAYT — 2 operation(s) for match estimates.
   name: FRAYT match estimates API
+  phrasing_intents:
+  - id: FraytElixirWeb.API.V2x2.MatchEstimateController.create
+    intent: Get a price quote for a match
+    question: How do I get a price quote for a freight pickup and delivery before creating the match?
+  - id: FraytElixirWeb.API.V2x2.MatchEstimateController.update
+    intent: Update or authorize a match estimate
+    question: Can I change the stops on a quote before authorizing it?
+  phrasing_ops: 2
   slug: frayt-match-estimates-api
 - baseURL: https://api.frayt.com/api/v2.2/
   baseurl_source: declared
   description: The matches API from FRAYT — 3 operation(s) for matches.
   name: FRAYT Matches API
+  phrasing_intents:
+  - id: FraytElixirWeb.API.V2x2.MatchController.create
+    intent: Create a freight match
+    question: How do I book a same-day or dash delivery for a shipment?
+  - id: FraytElixirWeb.API.V2x2.MatchController.delete
+    intent: Cancel a freight match
+    question: How do I cancel a freight match I no longer need?
+  - id: FraytElixirWeb.API.V2x2.MatchController.show
+    intent: Get a freight match
+    question: What stops and pickup time are on a freight match?
+  - id: FraytElixirWeb.API.V2x2.MatchController.update
+    intent: Update a freight match
+    question: Can I change the pickup time on an existing freight match?
+  - id: FraytElixirWeb.API.V2x2.MatchStopController.update
+    intent: Set a driver tip on a stop
+    question: How do I add a tip for the driver on a freight stop?
+  phrasing_ops: 5
   slug: frayt-matches-api
 - baseURL: https://api.frayt.com/api/v2.2/
   baseurl_source: declared
   description: The oauth API from FRAYT — 1 operation(s) for oauth.
   name: FRAYT OAUTH API
+  phrasing_intents:
+  - id: FraytElixirWeb.API.OauthController.authenticate
+    intent: Get an OAuth bearer token
+    question: How do I get a bearer token to call the protected FRAYT API?
+  phrasing_ops: 1
   slug: frayt-oauth-api
 artifact_total: 24
 asyncapis:
@@ -322,7 +354,7 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
@@ -330,7 +362,7 @@ score:
     developer_ergonomics: 71.5
     discoverability: 82.1
     operational_transparency: 11.9
-  previous_composite: 48.2
+  previous_composite: 48.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -347,8 +379,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -367,10 +399,13 @@ skill_count: 3
 skills:
 - name: frayt-amend-or-cancel-delivery
   slug: frayt-amend-or-cancel-delivery
+  url: https://artifacts.apis.io/frayt/skills/frayt-amend-or-cancel-delivery.md
 - name: frayt-quote-and-book-delivery
   slug: frayt-quote-and-book-delivery
+  url: https://artifacts.apis.io/frayt/skills/frayt-quote-and-book-delivery.md
 - name: frayt-track-delivery-lifecycle
   slug: frayt-track-delivery-lifecycle
+  url: https://artifacts.apis.io/frayt/skills/frayt-track-delivery-lifecycle.md
 slug: frayt
 tags:
 - Company

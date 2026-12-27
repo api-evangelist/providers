@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 172
   human_in_the_loop: 1
@@ -1323,7 +1325,7 @@ score:
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 23.4
     contract_governance: 22.0
@@ -1337,7 +1339,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.9
+  previous_composite: 50.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1354,8 +1356,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 17.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1374,12 +1376,16 @@ skill_count: 4
 skills:
 - name: column-create-and-settle-ach-transfer
   slug: column-create-and-settle-ach-transfer
+  url: https://artifacts.apis.io/column/skills/column-create-and-settle-ach-transfer.md
 - name: column-create-international-wire-transfer
   slug: column-create-international-wire-transfer
+  url: https://artifacts.apis.io/column/skills/column-create-international-wire-transfer.md
 - name: column-create-verify-webhook-endpoint
   slug: column-create-verify-webhook-endpoint
+  url: https://artifacts.apis.io/column/skills/column-create-verify-webhook-endpoint.md
 - name: column-transfer-wire-create-and-settle
   slug: column-transfer-wire-create-and-settle
+  url: https://artifacts.apis.io/column/skills/column-transfer-wire-create-and-settle.md
 slug: column
 tags:
 - Fintech

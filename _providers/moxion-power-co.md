@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 6
 apis:
 - baseURL: http://api.moxionpower.com/developer/v1
@@ -286,8 +288,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 9.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -307,6 +309,7 @@ skill_count: 1
 skills:
 - name: Monitor Moxion Mobile Power Unit fleet telemetry
   slug: moxion-power-co-monitor-fleet-telemetry
+  url: https://artifacts.apis.io/moxion-power-co/skills/moxion-power-co-monitor-fleet-telemetry.md
 slug: moxion-power-co
 tags:
 - Company

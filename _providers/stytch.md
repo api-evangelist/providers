@@ -1,16 +1,20 @@
 ---
 access_model:
-  confidence: medium
-  label: Paid
-  onboarding: unknown
-  pricing: paid
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
   dimensions:
@@ -39,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: most
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 179
   human_in_the_loop: 18
@@ -1105,7 +1111,7 @@ arazzos:
 - description: Send a WhatsApp one-time passcode and authenticate the code the user enters.
   name: Stytch WhatsApp One-Time Passcode Login
   slug: stytch-whatsapp-otp-login-workflow
-artifact_total: 1372
+artifact_total: 1374
 asyncapis:
 - description: ''
   name: Stytch Webhooks
@@ -1549,7 +1555,17 @@ common:
   type: ConnectedApps
   url: https://stytch.com/docs/guides/connected-apps/overview
 - group: agent
-  title: ''
+  href: https://artifacts.apis.io/stytch/mcp/stytch-workspace-mcp.yml
+  title: Stytch MCP Server
+  type: MCPServer
+  url: mcp/stytch-workspace-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/stytch/mcp/stytch-mcp.yml
+  title: Stytch Docs MCP Server
+  type: MCPServer
+  url: mcp/stytch-mcp.yml
+- group: agent
+  title: Example consumer MCP server (open source)
   type: MCPServer
   url: https://github.com/stytchauth/mcp-stytch-consumer-todo-list
 - group: other
@@ -5502,9 +5518,15 @@ jsonld:
   slug: stytch-context
 layout: provider
 mcp_servers:
-- description: ''
+- description: Stytch-hosted MCP server for managing Stytch projects, API keys, project settings and project data from an AI assistant. Distinct from the documentation MCP server at stytch.com/docs/mcp (mcp/stytch-m
   name: Stytch MCP Server
-  slug: mcp-stytch-consumer-todo-list
+  slug: stytch-mcp-server
+- description: Remote MCP server at stytch.com requiring OAuth.
+  name: Stytch Docs MCP Server
+  slug: stytch-docs-mcp-server
+- description: ''
+  name: Example consumer MCP server (open source)
+  slug: example-consumer-mcp-server-open-source
 modified: '2026-09-16'
 name: Stytch
 nav: Providers
@@ -5515,7 +5537,7 @@ overview: 'Stytch publishes 3 API contracts, indexed on the [APIs.io](https://ap
   The Stytch catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Stytch''s developer surface includes changelog, sandbox, getting-started guide, authentication, documentation, API reference, signup flow, and 108 more developer resources.'
+  Stytch''s developer surface includes changelog, sandbox, getting-started guide, authentication, documentation, API reference, signup flow, and 110 more developer resources.'
 plans:
 - name: Stytch Plans Pricing
   plan_count: 3
@@ -5570,13 +5592,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 69.9
   coverage:
-    artifact_dirs: 47
+    artifact_dirs: 49
     catalog_earned: 87.0
     catalog_earned_first_party: 12.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 45.5
@@ -5590,7 +5612,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 70.3
+  previous_composite: 69.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -5607,8 +5629,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -5627,10 +5649,13 @@ skill_count: 3
 skills:
 - name: stytch-organizations-create-update-get-member
   slug: stytch-organizations-create-update-get-member
+  url: https://artifacts.apis.io/stytch/skills/stytch-organizations-create-update-get-member.md
 - name: stytch-session-authenticate-and-get
   slug: stytch-session-authenticate-and-get
+  url: https://artifacts.apis.io/stytch/skills/stytch-session-authenticate-and-get.md
 - name: stytch-user-create-and-retrieve
   slug: stytch-user-create-and-retrieve
+  url: https://artifacts.apis.io/stytch/skills/stytch-user-create-and-retrieve.md
 slug: stytch
 tags:
 - Authentication

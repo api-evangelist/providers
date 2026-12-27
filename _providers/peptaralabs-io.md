@@ -1,0 +1,245 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: listed
+    mcp_server: documented
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    per_operation_cost_declared: na
+    protected_resource_metadata: false
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 6.5
+  scored_at: '2026-12-26'
+api_count: 1
+apis:
+- description: A Model Context Protocol server from Peptara Labs, run locally over stdio with npx, offering pure lab-math tools for reconstitution concentration, unit conversion, C1V1 dilution, molarity, percent wei
+  name: Reconstitution Calculator MCP Server
+  slug: reconstitution-calculator-mcp
+artifact_total: 6
+common:
+- group: design
+  href: https://artifacts.apis.io/peptaralabs-io/conventions/peptaralabs-io-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/peptaralabs-io-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/peptaralabs-io/security/peptaralabs-io-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/peptaralabs-io-vulnerability-disclosure.yml
+- group: agent
+  href: https://artifacts.apis.io/peptaralabs-io/llms/peptaralabs-io-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/peptaralabs-io-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/peptaralabs-io/mcp/peptaralabs-io-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/peptaralabs-io-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/peptaralabs-io/well-known/peptaralabs-io-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/peptaralabs-io-security.txt
+- group: auth
+  href: https://artifacts.apis.io/peptaralabs-io/well-known/peptaralabs-io-peptaralabs-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/peptaralabs-io-peptaralabs-security.txt
+- group: agent
+  href: https://artifacts.apis.io/peptaralabs-io/well-known/peptaralabs-io-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/peptaralabs-io-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/peptaralabs-io/hosts/peptaralabs-io-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/peptaralabs-io-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/peptaralabs-io/vendors/peptaralabs-io-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/peptaralabs-io-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/peptaralabs-io/packages/peptaralabs-io-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/peptaralabs-io-packages.yml
+- group: build
+  href: https://artifacts.apis.io/peptaralabs-io/packages/peptaralabs-io-packages.yml
+  title: ''
+  type: Packages
+  url: packages/peptaralabs-io-packages.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://www.peptaralabs.io/trust
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.peptaralabs.io/guides
+- group: auth
+  href: https://artifacts.apis.io/peptaralabs-io/security/peptaralabs-io-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/peptaralabs-io-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/peptaralabs-io/security/peptaralabs-io-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/peptaralabs-io-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.peptaralabs.io/
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.peptaralabs.io/blog
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/PeptaraLabs
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.peptaralabs.io/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.peptaralabs.io/terms
+- group: company
+  title: ''
+  type: LinkedIn
+  url: https://www.linkedin.com/company/peptara-labs
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://www.peptaralabs.io/privacy
+created: '2026-12-25'
+description: Peptara Labs (Peptara Labs LLC, registered in Wyoming) is a research peptide supplier serving Vietnam and worldwide customers from Ho Chi Minh City, publishing third-party certificates of analysis for its batches. Its developer surface is the Reconstitution Calculator, an open-source (MIT) Model Context Protocol server published to npm and the official MCP Registry that gives agents local lab-math tools for peptide reconstitution concentration, unit conversion, C1V1 dilution, molarity, percent w/v solutions and serial dilution.
+image: https://www.peptaralabs.io/images/share/peptara-labs-vials.jpg
+layout: provider
+mcp_servers:
+- description: 'Lab math: reconstitution, unit conversion, C1V1, molarity, percent w/v, serial dilution.'
+  name: Reconstitution Calculator MCP Server
+  slug: io-peptaralabs-reconstitution-calculator
+modified: '2026-12-25'
+name: Peptara Labs
+nav: Providers
+network: true
+overview: 'Peptara Labs is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, MCP, Calculators, Laboratory, and Peptides.
+
+
+  Peptara Labs'' developer surface includes documentation, engineering blog, and 20 more developer resources.'
+plans:
+- name: Peptara Labs Plans Pricing
+  plan_count: 0
+  slug: peptaralabs-io-plans-pricing
+random_paper: 28
+rate_limits:
+- limit_count: 0
+  name: Peptara Labs Rate Limits
+  slug: peptaralabs-io-rate-limits
+score:
+  band: emerging
+  composite: 19.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    base: 17.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.69
+  coverage:
+    artifact_dirs: 12
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 23.4
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 18.6
+    discoverability: 73.3
+    operational_transparency: 14.3
+  provenance:
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 29.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Peptara Labs Domain Security
+  slug: peptaralabs-io-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Peptara Labs Vulnerability Disclosure
+  slug: peptaralabs-io-vulnerability-disclosure
+  summary_line: security.txt · contact published
+slug: peptaralabs-io
+tags:
+- Company
+- MCP
+- Calculators
+- Laboratory
+- Peptides
+- Vietnam
+website: https://www.peptaralabs.io/
+---

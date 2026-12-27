@@ -182,8 +182,10 @@ skill_count: 2
 skills:
 - name: equipmentrentalcompare-com-enquiry-process
   slug: equipmentrentalcompare-com-enquiry-process
+  url: https://artifacts.apis.io/equipmentrentalcompare-com/skills/equipmentrentalcompare-com-enquiry-process.md
 - name: equipmentrentalcompare-com-find-top-rows
   slug: equipmentrentalcompare-com-find-top-rows
+  url: https://artifacts.apis.io/equipmentrentalcompare-com/skills/equipmentrentalcompare-com-find-top-rows.md
 slug: equipmentrentalcompare-com
 tags:
 - Company

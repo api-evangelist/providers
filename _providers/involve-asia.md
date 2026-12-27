@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -62,31 +64,70 @@ apis:
   baseurl_source: declared
   description: The Auth API from Involve Asia — 1 operation(s) for auth.
   name: Involve Asia Auth API
+  phrasing_intents:
+  - id: authenticate
+    intent: Get a bearer token for the publisher API
+    question: How do I get a bearer token to call the publisher API?
+  phrasing_ops: 1
   slug: involve-asia-auth-api
 - baseURL: https://api.involve.asia/api
   baseurl_source: declared
   description: The Campaigns API from Involve Asia — 1 operation(s) for campaigns.
   name: Involve Asia Campaigns API
+  phrasing_intents:
+  - id: campaignsAll
+    intent: List campaigns I can promote
+    question: Which seasonal vouchers and landing pages can I promote?
+  phrasing_ops: 1
   slug: involve-asia-campaigns-api
 - baseURL: https://api.involve.asia/api
   baseurl_source: declared
   description: The Conversions API from Involve Asia — 3 operation(s) for conversions.
   name: Involve Asia Conversions API
+  phrasing_intents:
+  - id: conversionsAll
+    intent: Dump all conversions
+    question: How do I pull every conversion attributed to my account for a cold sync?
+  - id: conversionsRange
+    intent: Pull conversions by date range
+    question: How do I get all conversions that happened between two dates?
+  - id: conversionsDataRange
+    intent: List conversions in a datetime range
+    question: How do I pull conversions between two exact timestamps?
+  phrasing_ops: 3
   slug: involve-asia-conversions-api
 - baseURL: https://api.involve.asia/api
   baseurl_source: declared
   description: The Deeplink API from Involve Asia — 1 operation(s) for deeplink.
   name: Involve Asia Deeplink API
+  phrasing_intents:
+  - id: deeplink
+    intent: Generate a trackable affiliate link
+    question: How do I turn a destination URL into a link I can track for an offer?
+  phrasing_ops: 1
   slug: involve-asia-deeplink-api
 - baseURL: https://api.involve.asia/api
   baseurl_source: declared
   description: The Offers API from Involve Asia — 2 operation(s) for offers.
   name: Involve Asia Offers API
+  phrasing_intents:
+  - id: offersAll
+    intent: List offers I can access
+    question: Which offers can I promote as a publisher?
+  - id: offersLastUpdatedRange
+    intent: List offers updated in a date range
+    question: How do I sync only offers that changed recently?
+  phrasing_ops: 2
   slug: involve-asia-offers-api
 - baseURL: https://api.involve.asia/api
   baseurl_source: declared
   description: The Shopee API from Involve Asia — 1 operation(s) for shopee.
   name: Involve Asia Shopee API
+  phrasing_intents:
+  - id: shopeeXtra
+    intent: List Shopee Commission Xtra brands
+    question: Which brands get boosted payouts through Shopee Commission Xtra?
+  phrasing_ops: 1
   slug: involve-asia-shopee-api
 arazzos:
 - description: Authenticate, resolve an offer, and mint a trackable affiliate deeplink.
@@ -378,7 +419,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 18.2
@@ -391,7 +432,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 51.7
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -408,8 +449,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -428,10 +469,13 @@ skill_count: 3
 skills:
 - name: involve-asia-generate-deeplinks
   slug: involve-asia-generate-deeplinks
+  url: https://artifacts.apis.io/involve-asia/skills/involve-asia-generate-deeplinks.md
 - name: involve-asia-publisher-api
   slug: involve-asia-publisher-api
+  url: https://artifacts.apis.io/involve-asia/skills/involve-asia-publisher-api.md
 - name: involve-asia-sync-conversions
   slug: involve-asia-sync-conversions
+  url: https://artifacts.apis.io/involve-asia/skills/involve-asia-sync-conversions.md
 slug: involve-asia
 tags:
 - Affiliate Marketing

@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 1
@@ -61,11 +63,57 @@ apis:
   baseurl_source: declared
   description: The Ops API from Expanso — 6 operation(s) for ops.
   name: Expanso Ops API
+  phrasing_intents:
+  - id: agent/alive
+    intent: Check whether the Bacalhau agent is alive
+    question: Is my Bacalhau node up and responding?
+  - id: agent/authconfig
+    intent: Get the agent's OAuth2 configuration
+    question: What OAuth2 settings does the agent use for authentication?
+  - id: agent/config
+    intent: Get the agent's current configuration
+    question: What configuration is the agent running with?
+  - id: agent/debug
+    intent: Get debug information about the agent
+    question: What is the agent currently doing right now?
+  - id: agent/node
+    intent: Get information about the agent node
+    question: What information is available about the agent node?
+  - id: agent/version
+    intent: Get the agent's build version
+    question: Which Bacalhau version is the agent running?
+  phrasing_ops: 6
   slug: expanso-ops-api
 - baseURL: https://cloud.expanso.io
   baseurl_source: declared
   description: The Orchestrator API from Expanso — 11 operation(s) for orchestrator.
   name: Expanso Orchestrator API
+  phrasing_intents:
+  - id: orchestrator/listJobs
+    intent: List jobs in the orchestrator
+    question: Which jobs are running in my orchestrator namespace?
+  - id: orchestrator/putJob
+    intent: Submit a job to the orchestrator
+    question: How do I submit a new job to the orchestrator?
+  - id: orchestrator/diffJob
+    intent: Compare a job spec with an existing job
+    question: What would change if I submitted this job spec under a name that already exists?
+  - id: orchestrator/getJob
+    intent: Get a job's details
+    question: What is the current state of a particular job?
+  - id: orchestrator/stopJob
+    intent: Stop a running job
+    question: How do I stop a job that is running in the orchestrator?
+  - id: orchestrator/jobExecutions
+    intent: List a job's executions
+    question: Which execution runs has a job gone through?
+  - id: orchestrator/listHistory
+    intent: Get a job's history events
+    question: What has happened to a job over time, like state changes and errors?
+  - id: orchestrator/logs
+    intent: Stream a job's logs over WebSocket
+    question: How do I watch the output of a job as it runs?
+  phrasing_ops: 14
   slug: expanso-orchestrator-api
 artifact_total: 11
 collections:
@@ -284,7 +332,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 70.2
     contract_governance: 18.2
@@ -292,7 +340,7 @@ score:
     developer_ergonomics: 55.2
     discoverability: 73.2
     operational_transparency: 33.3
-  previous_composite: 47.0
+  previous_composite: 47.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -309,8 +357,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -325,8 +373,10 @@ skill_count: 2
 skills:
 - name: Inspect and manage orchestrator nodes
   slug: expanso-manage-orchestrator-nodes
+  url: https://artifacts.apis.io/expanso/skills/expanso-manage-orchestrator-nodes.md
 - name: Submit and monitor a distributed compute job
   slug: expanso-submit-and-monitor-job
+  url: https://artifacts.apis.io/expanso/skills/expanso-submit-and-monitor-job.md
 slug: expanso
 tags:
 - Company

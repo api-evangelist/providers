@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 40.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 4
 apis:
 - description: Hosted, keyless Model Context Protocol server at https://dynamicfeed.ai/mcp (Streamable HTTP with legacy HTTP+SSE auto-detected; explicit SSE at /sse) exposing all 94 read-only live-data tools with re
@@ -1184,7 +1186,7 @@ score:
     catalog_gap: 42.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 25.5
     contract_governance: 31.8
@@ -1199,7 +1201,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 46.6
+  previous_composite: 46.5
   provenance:
     conformance: first-party
     contracts:
@@ -1215,8 +1217,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1243,12 +1245,16 @@ skill_count: 4
 skills:
 - name: dynamicfeed-ai-robot-awareness
   slug: dynamicfeed-ai-robot-awareness
+  url: https://artifacts.apis.io/dynamicfeed-ai/skills/dynamicfeed-ai-robot-awareness.md
 - name: dynamicfeed-ai-signed-receipts
   slug: dynamicfeed-ai-signed-receipts
+  url: https://artifacts.apis.io/dynamicfeed-ai/skills/dynamicfeed-ai-signed-receipts.md
 - name: dynamicfeed-ai-verify-before-answer
   slug: dynamicfeed-ai-verify-before-answer
+  url: https://artifacts.apis.io/dynamicfeed-ai/skills/dynamicfeed-ai-verify-before-answer.md
 - name: dynamicfeed-ai-watch-and-notify
   slug: dynamicfeed-ai-watch-and-notify
+  url: https://artifacts.apis.io/dynamicfeed-ai/skills/dynamicfeed-ai-watch-and-notify.md
 slug: dynamicfeed-ai
 tags:
 - Live Data

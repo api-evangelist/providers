@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: served
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 68.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 134
   human_in_the_loop: 15
@@ -531,7 +533,7 @@ score:
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 14.5
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 35.6
@@ -539,7 +541,7 @@ score:
     developer_ergonomics: 62.2
     discoverability: 58.3
     operational_transparency: 47.6
-  previous_composite: 33.4
+  previous_composite: 47.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -556,9 +558,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -580,14 +582,19 @@ skill_count: 5
 skills:
 - name: ai-arena-billing-view-organization
   slug: ai-arena-billing-view-organization
+  url: https://artifacts.apis.io/ai-arena/skills/ai-arena-billing-view-organization.md
 - name: ai-arena-create-and-set-default-project
   slug: ai-arena-create-and-set-default-project
+  url: https://artifacts.apis.io/ai-arena/skills/ai-arena-create-and-set-default-project.md
 - name: ai-arena-manage-webhook-subscriptions
   slug: ai-arena-manage-webhook-subscriptions
+  url: https://artifacts.apis.io/ai-arena/skills/ai-arena-manage-webhook-subscriptions.md
 - name: ai-arena-probe-repo
   slug: ai-arena-probe-repo
+  url: https://artifacts.apis.io/ai-arena/skills/ai-arena-probe-repo.md
 - name: ai-arena-provision-and-configure-organization
   slug: ai-arena-provision-and-configure-organization
+  url: https://artifacts.apis.io/ai-arena/skills/ai-arena-provision-and-configure-organization.md
 slug: ai-arena
 tags:
 - Company

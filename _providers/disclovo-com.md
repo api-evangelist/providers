@@ -207,6 +207,7 @@ skill_count: 1
 skills:
 - name: disclovo-com-dataset-search-and-top
   slug: disclovo-com-dataset-search-and-top
+  url: https://artifacts.apis.io/disclovo-com/skills/disclovo-com-dataset-search-and-top.md
 slug: disclovo-com
 tags:
 - Company

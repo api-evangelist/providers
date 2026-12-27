@@ -45,8 +45,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -54,7 +56,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 58.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -499,7 +501,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 70.2
     contract_governance: 18.2
@@ -513,7 +515,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 67.0
+  previous_composite: 67.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -530,8 +532,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 39.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -558,48 +560,70 @@ skill_count: 22
 skills:
 - name: audiences
   slug: clay-com-audiences
+  url: https://artifacts.apis.io/clay-com/skills/clay-com-audiences.md
 - name: clay-feedback
   slug: clay-com-clay-feedback
+  url: https://artifacts.apis.io/clay-com/skills/clay-com-clay-feedback.md
 - name: clay
   slug: clay-com-clay
+  url: https://artifacts.apis.io/clay-com/skills/clay-com-clay.md
 - name: Claydevelopers
   slug: clay-com-claydevelopers
+  url: https://artifacts.apis.io/clay-com/skills/clay-com-claydevelopers.md
 - name: cli
   slug: clay-com-cli
+  url: https://artifacts.apis.io/clay-com/skills/clay-com-cli.md
 - name: public-api
   slug: clay-com-public-api
+  url: https://artifacts.apis.io/clay-com/skills/clay-com-public-api.md
 - name: routines
   slug: clay-com-routines
+  url: https://artifacts.apis.io/clay-com/skills/clay-com-routines.md
 - name: search
   slug: clay-com-search
+  url: https://artifacts.apis.io/clay-com/skills/clay-com-search.md
 - name: setup
   slug: clay-com-setup
+  url: https://artifacts.apis.io/clay-com/skills/clay-com-setup.md
 - name: tables-analyze
   slug: clay-com-tables-analyze
+  url: https://artifacts.apis.io/clay-com/skills/clay-com-tables-analyze.md
 - name: tables-capacity
   slug: clay-com-tables-capacity
+  url: https://artifacts.apis.io/clay-com/skills/clay-com-tables-capacity.md
 - name: tables-error-sweep
   slug: clay-com-tables-error-sweep
+  url: https://artifacts.apis.io/clay-com/skills/clay-com-tables-error-sweep.md
 - name: tables-trace
   slug: clay-com-tables-trace
+  url: https://artifacts.apis.io/clay-com/skills/clay-com-tables-trace.md
 - name: tables-value-trace
   slug: clay-com-tables-value-trace
+  url: https://artifacts.apis.io/clay-com/skills/clay-com-tables-value-trace.md
 - name: tables
   slug: clay-com-tables
+  url: https://artifacts.apis.io/clay-com/skills/clay-com-tables.md
 - name: update
   slug: clay-com-update
+  url: https://artifacts.apis.io/clay-com/skills/clay-com-update.md
 - name: workflows-discover-actions
   slug: clay-com-workflows-discover-actions
+  url: https://artifacts.apis.io/clay-com/skills/clay-com-workflows-discover-actions.md
 - name: workflows-optimize-credits
   slug: clay-com-workflows-optimize-credits
+  url: https://artifacts.apis.io/clay-com/skills/clay-com-workflows-optimize-credits.md
 - name: workflows-simplify
   slug: clay-com-workflows-simplify
+  url: https://artifacts.apis.io/clay-com/skills/clay-com-workflows-simplify.md
 - name: workflows-snapshots
   slug: clay-com-workflows-snapshots
+  url: https://artifacts.apis.io/clay-com/skills/clay-com-workflows-snapshots.md
 - name: workflows-vs-tables
   slug: clay-com-workflows-vs-tables
+  url: https://artifacts.apis.io/clay-com/skills/clay-com-workflows-vs-tables.md
 - name: workflows
   slug: clay-com-workflows
+  url: https://artifacts.apis.io/clay-com/skills/clay-com-workflows.md
 slug: clay-com
 tags:
 - Prospecting

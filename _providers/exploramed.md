@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: API for ExploraMed medical device incubator services (no public machine-readable contract discovered)
@@ -54,15 +56,23 @@ apis:
   slug: exploramed-api
 artifact_total: 2
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.exploramed.com/tos
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.exploramed.com/privacy
 - group: other
   href: https://artifacts.apis.io/exploramed/hosts/exploramed-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/exploramed-hosts.yml
 - group: other
   href: https://artifacts.apis.io/exploramed/vendors/exploramed-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/exploramed-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/exploramed/security/exploramed-domain-security.yml
@@ -72,9 +82,9 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.nasdaqprivatemarket.com/
+  url: https://exploramed.com/
 coverage:
-  checked: '2026-12-01'
+  checked: '2026-12-21'
   detail: No OpenAPI or other machine-readable contract found on the company website or discovered hosts.
   evidence:
   - status: 404
@@ -83,41 +93,42 @@ coverage:
   state: unreadable
 created: '2026-12-01'
 description: 'ExploraMed is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+image: http://static1.squarespace.com/static/5a385726fe54efe146acab76/t/5a38633353450a165128b47f/1513644854988/ExploraMed-logo-greyscale.png?format=1500w
 layout: provider
 modified: '2026-12-01'
 name: ExploraMed
 nav: Providers
 network: true
-overview: ExploraMed is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: ExploraMed is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Medical Devices, Incubator, and Patient‑Driven Solutions.
 random_paper: 33
 score:
   band: minimal
-  composite: 1.8
+  composite: 6.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.77
+      contribution: -0.64
       facet: regulatory
-      mean: 15.1
-      score: 3.3
+      mean: 12.1
+      score: 7.8
       weight: 0.15
-    base: 3.57
+    base: 7.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 1.8
+    uncapped: 6.69
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 20.0
+    artifact_dirs: 7
+    catalog_earned: 22.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 95.0
+    catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 4.9
   facets:
-    access_clarity: 0.0
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 35.7
+    discoverability: 39.3
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -125,19 +136,17 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 1.3
+  previous_composite: 1.8
   provenance:
-    mcp: unknown
+    mcp: derived
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 3.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 7.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -147,9 +156,11 @@ security:
 - kind: domain-security
   name: ExploraMed Domain Security
   slug: exploramed-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS
 slug: exploramed
 tags:
-- Company
-website: https://www.nasdaqprivatemarket.com/
+- Medical Devices
+- Incubator
+- Patient‑Driven Solutions
+website: https://exploramed.com/
 ---

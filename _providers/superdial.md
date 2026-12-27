@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,23 +52,50 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://robodialer-service-api-9nc4t1p9.uc.gateway.dev
   baseurl_source: declared
   description: 'SuperDial employs Bearer Authentication. Fetch a bearer token using your API Key and API Secret, then pass it as `Authorization: Bearer <token>` on subsequent calls.'
   name: SuperDial Authentication API
+  phrasing_intents:
+  - id: getV1Auth
+    intent: Get a bearer token for API calls
+    question: How do I get a short-lived bearer token to call the SuperDial API?
+  phrasing_ops: 1
   slug: superdial-authentication-api
 - baseURL: https://robodialer-service-api-9nc4t1p9.uc.gateway.dev
   baseurl_source: declared
   description: Endpoints for creating and reading requests (structured data extraction jobs). All non-2xx responses use the uniform `{error, message, [details]}` envelope (see the `ApiError` schema).
   name: SuperDial Requests API
+  phrasing_intents:
+  - id: postV1Requests
+    intent: Submit a request or batch of requests
+    question: How do I submit a single request to dial a phone number?
+  - id: getV1Requests
+    intent: List requests by date or batch
+    question: Which requests did my account submit between two dates?
+  - id: getV1RequestsByRequestId
+    intent: Retrieve a request by ID
+    question: What are the details of a specific request?
+  phrasing_ops: 3
   slug: superdial-requests-api
 - baseURL: https://robodialer-service-api-9nc4t1p9.uc.gateway.dev
   baseurl_source: declared
   description: Discover the schemas provisioned for your account and the required input keys for each. All non-2xx responses use the uniform `{error, message, [details]}` envelope (see the `ApiError` schema).
   name: SuperDial Schemas API
+  phrasing_intents:
+  - id: getV1Schemas
+    intent: List the extraction schemas available to me
+    question: Which request types can I extract from my account?
+  - id: getV1SchemasBySchemaIdRequiredInputs
+    intent: See the required inputs for a schema
+    question: What input keys does a given schema need?
+  - id: postV1SchemasBySchemaIdRequiredPayerInputs
+    intent: Resolve payer-specific inputs for a schema
+    question: Which payer-specific fields does a schema need for a particular payer?
+  phrasing_ops: 3
   slug: superdial-schemas-api
 artifact_total: 13
 asyncapis:
@@ -315,7 +344,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 40.4
     contract_governance: 31.8
@@ -323,7 +352,7 @@ score:
     developer_ergonomics: 65.1
     discoverability: 75.0
     operational_transparency: 7.1
-  previous_composite: 47.2
+  previous_composite: 47.5
   provenance:
     conformance: first-party
     contracts:
@@ -339,8 +368,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 17.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -363,6 +392,7 @@ skill_count: 1
 skills:
 - name: Super Dial
   slug: superdial-super-dial
+  url: https://artifacts.apis.io/superdial/skills/superdial-super-dial.md
 slug: superdial
 tags:
 - Company

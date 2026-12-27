@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
@@ -146,6 +148,10 @@ common:
   title: Agent Skills
   type: AgentSkills
   url: https://github.com/tencent/KsanaDiT
+- group: company
+  title: ''
+  type: Blog
+  url: https://security.tencent.com/index.php/blog
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -160,14 +166,14 @@ modified: '2026-10-21'
 name: Tencent
 nav: Providers
 network: true
-overview: 'Tencent is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: 'Tencent is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Technology, Cloud, Gaming, and Social Media.
 
 
-  Tencent''s developer surface includes documentation and 22 more developer resources.'
+  Tencent''s developer surface includes documentation, engineering blog, and 22 more developer resources.'
 random_paper: 37
 score:
   band: minimal
-  composite: 6.0
+  composite: 7.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -176,23 +182,23 @@ score:
       mean: 15.1
       score: 2.8
       weight: 0.15
-    base: 7.82
+    base: 9.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 5.98
+    uncapped: 7.33
   coverage:
     artifact_dirs: 9
-    catalog_earned: 15.0
+    catalog_earned: 20.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 95.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 1.3
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 22.6
-    discoverability: 26.8
+    developer_ergonomics: 24.9
+    discoverability: 35.7
     operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -205,7 +211,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 5.6
+  previous_composite: 6.0
   provenance:
     conformance: unknown
   regulatory:
@@ -214,8 +220,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 2.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -230,5 +236,9 @@ security:
 slug: tencent-com
 tags:
 - Company
+- Technology
+- Cloud
+- Gaming
+- Social Media
 website: https://tencent.com/
 ---

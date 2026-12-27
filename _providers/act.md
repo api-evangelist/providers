@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 11
 apis:
 - description: 'JSON-based REST API for the Act! CRM database exposing contacts, companies, groups, opportunities, tasks, activity series, calendar, notes, history, documents, attachments, users, teams, preferences, '
@@ -647,7 +649,7 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.0
   facets:
     access_clarity: 95.7
     contract_governance: 31.8
@@ -655,7 +657,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 71.4
     operational_transparency: 61.9
-  previous_composite: 73.8
+  previous_composite: 71.3
   provenance:
     conformance: first-party
     contracts:
@@ -671,8 +673,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -699,14 +701,19 @@ skill_count: 5
 skills:
 - name: act-connect-and-discover
   slug: act-connect-and-discover
+  url: https://artifacts.apis.io/act/skills/act-connect-and-discover.md
 - name: act-log-interactions
   slug: act-log-interactions
+  url: https://artifacts.apis.io/act/skills/act-log-interactions.md
 - name: act-manage-opportunity-pipeline
   slug: act-manage-opportunity-pipeline
+  url: https://artifacts.apis.io/act/skills/act-manage-opportunity-pipeline.md
 - name: act-register-webhooks
   slug: act-register-webhooks
+  url: https://artifacts.apis.io/act/skills/act-register-webhooks.md
 - name: act-sync-contacts
   slug: act-sync-contacts
+  url: https://artifacts.apis.io/act/skills/act-sync-contacts.md
 slug: act
 tags:
 - CRM

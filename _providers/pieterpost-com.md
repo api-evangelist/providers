@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 50.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: 'pieterpost-com API as documented publicly: 6 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
@@ -318,8 +320,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -343,14 +345,19 @@ skill_count: 5
 skills:
 - name: pieterpost-com-checkout-links
   slug: pieterpost-com-checkout-links
+  url: https://artifacts.apis.io/pieterpost-com/skills/pieterpost-com-checkout-links.md
 - name: pieterpost-com-credits
   slug: pieterpost-com-credits
+  url: https://artifacts.apis.io/pieterpost-com/skills/pieterpost-com-credits.md
 - name: pieterpost-com-orders
   slug: pieterpost-com-orders
+  url: https://artifacts.apis.io/pieterpost-com/skills/pieterpost-com-orders.md
 - name: pieterpost-com-uploads
   slug: pieterpost-com-uploads
+  url: https://artifacts.apis.io/pieterpost-com/skills/pieterpost-com-uploads.md
 - name: pieterpost-com-wallet
   slug: pieterpost-com-wallet
+  url: https://artifacts.apis.io/pieterpost-com/skills/pieterpost-com-wallet.md
 slug: pieterpost-com
 tags:
 - Mail

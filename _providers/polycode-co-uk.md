@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -71,86 +73,246 @@ apis:
   baseurl_source: declared
   description: The Budget API from Polycode — 1 operation(s) for budget.
   name: Polycode Budget API
+  phrasing_intents:
+  - id: getBudget
+    intent: Compare today's spend against budget caps
+    question: How much have I spent so far this month compared with my budget?
+  phrasing_ops: 1
   slug: polycode-co-uk-budget-api
 - baseURL: https://marginalia.polycode.co.uk/api
   baseurl_source: declared
   description: The Chat API from Polycode — 3 operation(s) for chat.
   name: Polycode Chat API
+  phrasing_intents:
+  - id: postChat
+    intent: Ask a question and get a reply back
+    question: How do I ask a question and get a reply back asynchronously?
+  - id: postMechanicalCompletion
+    intent: Get a mechanical completion like OpenAI
+    question: Can I send a chat completion request that looks like the OpenAI API?
+  - id: getChatResult
+    intent: Poll an async chat task
+    question: How do I check whether my async chat task has finished?
+  phrasing_ops: 3
   slug: polycode-co-uk-chat-api
 - baseURL: https://marginalia.polycode.co.uk/api
   baseurl_source: declared
   description: The Diverts API from Polycode — 1 operation(s) for diverts.
   name: Polycode Diverts API
+  phrasing_intents:
+  - id: getDiverts
+    intent: List mechanical auto-diverts and today's avoided-turn ROI
+    question: What mechanical auto-diverts are set up on the Reflex graph?
+  phrasing_ops: 1
   slug: polycode-co-uk-diverts-api
 - baseURL: https://marginalia.polycode.co.uk/api
   baseurl_source: declared
   description: The Flag API from Polycode — 1 operation(s) for flag.
   name: Polycode Flag API
+  phrasing_intents:
+  - id: postFlag
+    intent: Flag a memory node for review
+    question: How do I report a memory node as inappropriate?
+  phrasing_ops: 1
   slug: polycode-co-uk-flag-api
 - baseURL: https://marginalia.polycode.co.uk/api
   baseurl_source: declared
   description: The Graph API from Polycode — 11 operation(s) for graph.
   name: Polycode Graph API
+  phrasing_intents:
+  - id: getActivity
+    intent: List recent synth turns for a graph
+    question: What has the AI synth been turning in my graph recently?
+  - id: getSessionHistory
+    intent: List a session's turn history
+    question: How do I see every turn a visitor had in a session?
+  - id: getSessionMeta
+    intent: Get a session's introduction and searchability
+    question: What introduction did a visitor give in a session?
+  - id: getInsights
+    intent: Get a graph's latest hourly insights
+    question: What are the latest hourly insights for my graph?
+  - id: getDailySummary
+    intent: Get a graph's daily typed-edge summary
+    question: Can I get a markdown prose summary of what my graph typed today?
+  - id: getEntities
+    intent: List extracted OWL types in a graph
+    question: Which OWL classes, object properties and individuals does my graph contain?
+  - id: refreshInsights
+    intent: Regenerate a graph's insights now
+    question: How do I force a graph to regenerate its insights immediately?
+  - id: getTurn
+    intent: Get one synthetic turn by id
+    question: Can I fetch a single turn by its id?
+  phrasing_ops: 11
   slug: polycode-co-uk-graph-api
 - baseURL: https://marginalia.polycode.co.uk/api
   baseurl_source: declared
   description: The Graphs API from Polycode — 8 operation(s) for graphs.
   name: Polycode Graphs API
+  phrasing_intents:
+  - id: getDefaultGraph
+    intent: Get the current default graph id
+    question: Which graph id is my default right now?
+  - id: listGraphs
+    intent: List my memory graphs
+    question: Which memory graphs do I have?
+  - id: createPrivateGraph
+    intent: Create a private graph
+    question: How do I create a private graph that is archived from birth?
+  - id: setRepo
+    intent: Bind a private graph to a source repo
+    question: How do I attach a private graph to a source repository?
+  - id: clearUserDefault
+    intent: Clear my per-user default graph
+    question: How do I stop my private graph being my default?
+  - id: deletePrivateGraph
+    intent: Delete a private graph
+    question: How do I delete a private graph I no longer need?
+  - id: renamePrivateGraph
+    intent: Rename a private graph
+    question: How do I rename a private graph?
+  - id: setUserDefault
+    intent: Set a private graph as my default
+    question: How do I make a private graph my login default?
+  phrasing_ops: 10
   slug: polycode-co-uk-graphs-api
 - baseURL: https://marginalia.polycode.co.uk/api
   baseurl_source: declared
   description: The Hooks API from Polycode — 3 operation(s) for hooks.
   name: Polycode Hooks API
+  phrasing_intents:
+  - id: postGitlabHook
+    intent: Receive GitLab webhooks for a graph
+    question: How does a GitLab push trigger a supervisor graph?
+  - id: postGithubHook
+    intent: Receive GitHub webhooks for a graph
+    question: How does a GitHub push trigger a supervisor graph?
+  - id: postHooksPush
+    intent: Collect batched webhook events
+    question: Can I send a batch of webhook messages to the generic collector?
+  phrasing_ops: 3
   slug: polycode-co-uk-hooks-api
 - baseURL: https://marginalia.polycode.co.uk/api
   baseurl_source: declared
   description: The Keys API from Polycode — 2 operation(s) for keys.
   name: Polycode Keys API
+  phrasing_intents:
+  - id: postKeys
+    intent: Provision a private graph and mint an API key
+    question: How do I get a new API key for a private graph?
+  - id: getKeys
+    intent: List my private graphs and their API keys
+    question: Which private graphs do I have and what metadata is stored against each?
+  - id: whoamiKey
+    intent: Look up which graph an API key belongs to
+    question: Which private graph does this API key resolve to?
+  phrasing_ops: 3
   slug: polycode-co-uk-keys-api
 - baseURL: https://marginalia.polycode.co.uk/api
   baseurl_source: declared
   description: The Me API from Polycode — 1 operation(s) for me.
   name: Polycode Me API
+  phrasing_intents:
+  - id: setMyDefaultGraph
+    intent: Set my default graph
+    question: How can I set my default graph in marginalia?
+  phrasing_ops: 1
   slug: polycode-co-uk-me-api
 - baseURL: https://marginalia.polycode.co.uk/api
   baseurl_source: declared
   description: The Openapi.json API from Polycode — 1 operation(s) for openapi.json.
   name: Polycode Openapi.json API
+  phrasing_intents:
+  - id: getOpenapi
+    intent: Get the OpenAPI document
+    question: Where is the OpenAPI document for the API?
+  phrasing_ops: 1
   slug: polycode-co-uk-openapi-json-api
 - baseURL: https://marginalia.polycode.co.uk/api
   baseurl_source: declared
   description: The Project API from Polycode — 1 operation(s) for project.
   name: Polycode Project API
+  phrasing_intents:
+  - id: postProjectOp
+    intent: Send an operation to a project
+    question: How do I send an operation to a shared project graph?
+  phrasing_ops: 1
   slug: polycode-co-uk-project-api
 - baseURL: https://marginalia.polycode.co.uk/api
   baseurl_source: declared
   description: The Projects API from Polycode — 3 operation(s) for projects.
   name: Polycode Projects API
+  phrasing_intents:
+  - id: getProjects
+    intent: List projects in a graph
+    question: Which projects are in my graph?
+  - id: getProjectDetail
+    intent: Get a project's file map, log and suggestions
+    question: What files does a project contain, and what suggestions exist for it?
+  - id: getProjectFile
+    intent: Read a file inside a project
+    question: How do I read a file inside a project?
+  phrasing_ops: 3
   slug: polycode-co-uk-projects-api
 - baseURL: https://marginalia.polycode.co.uk/api
   baseurl_source: declared
   description: The Sessions API from Polycode — 2 operation(s) for sessions.
   name: Polycode Sessions API
+  phrasing_intents:
+  - id: getSessionsSearch
+    intent: Search session introductions
+    question: How do I find sessions by keyword?
+  - id: getSessionsLog
+    intent: Read the session message log
+    question: Can I see the combined visitor and socials messages for a session?
+  phrasing_ops: 2
   slug: polycode-co-uk-sessions-api
 - baseURL: https://marginalia.polycode.co.uk/api
   baseurl_source: declared
   description: The Status API from Polycode — 1 operation(s) for status.
   name: Polycode Status API
+  phrasing_intents:
+  - id: getStatus
+    intent: Get deployment status
+    question: Is the service up right now?
+  phrasing_ops: 1
   slug: polycode-co-uk-status-api
 - baseURL: https://marginalia.polycode.co.uk/api
   baseurl_source: declared
   description: The Test API from Polycode — 1 operation(s) for test.
   name: Polycode Test API
+  phrasing_intents:
+  - id: postTestSeed
+    intent: Seed the sandbox with test fixtures
+    question: How do I load test data into the sandbox for behaviour testing?
+  phrasing_ops: 1
   slug: polycode-co-uk-test-api
 - baseURL: https://marginalia.polycode.co.uk/api
   baseurl_source: declared
   description: The Usage API from Polycode — 2 operation(s) for usage.
   name: Polycode Usage API
+  phrasing_intents:
+  - id: getUsage
+    intent: Drill down Bedrock usage by scope
+    question: How much has the Bedrock model been used by one user or scope?
+  - id: getUsageAll
+    intent: List every LLM call and web search
+    question: What LLM calls and web searches were made in a month?
+  phrasing_ops: 2
   slug: polycode-co-uk-usage-api
 - baseURL: https://marginalia.polycode.co.uk/api
   baseurl_source: declared
   description: The Visitor API from Polycode — 2 operation(s) for visitor.
   name: Polycode Visitor API
+  phrasing_intents:
+  - id: getVisitor
+    intent: Look up a visitor's pseudonym
+    question: What pseudonym was assigned to a visitor?
+  - id: postVisitorLabel
+    intent: Label a visitor as screened
+    question: How do I mark a visitor as screened?
+  phrasing_ops: 2
   slug: polycode-co-uk-visitor-api
 artifact_total: 30
 common:
@@ -416,7 +578,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 27.7
     contract_governance: 18.2
@@ -432,7 +594,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 47.9
+  previous_composite: 47.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -449,8 +611,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -473,10 +635,13 @@ skill_count: 3
 skills:
 - name: Chat with the marginalia memory graph
   slug: polycode-co-uk-chat-with-the-graph
+  url: https://artifacts.apis.io/polycode-co-uk/skills/polycode-co-uk-chat-with-the-graph.md
 - name: Recall marginalia's memory
   slug: polycode-co-uk-recall-memory
+  url: https://artifacts.apis.io/polycode-co-uk/skills/polycode-co-uk-recall-memory.md
 - name: Follow marginalia's research projects
   slug: polycode-co-uk-research-projects
+  url: https://artifacts.apis.io/polycode-co-uk/skills/polycode-co-uk-research-projects.md
 slug: polycode-co-uk
 tags:
 - Chat

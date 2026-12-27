@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 26.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -65,106 +67,415 @@ apis:
   baseurl_source: declared
   description: The Account API from The Movie Database — 11 operation(s) for account.
   name: The Movie Database Account API
+  phrasing_intents:
+  - id: account-details
+    intent: Get public details of a TMDB account
+    question: What public details are stored for a TMDB account?
+  - id: account-add-favorite
+    intent: Mark a movie or TV show as a favorite
+    question: How do I favorite a movie or TV show on my account?
+  - id: account-add-to-watchlist
+    intent: Add a movie or TV show to my watchlist
+    question: How do I add a movie to my watchlist?
+  - id: account-get-favorites
+    intent: List my favorite movies
+    question: Which movies have I marked as favorites?
+  - id: account-favorite-tv
+    intent: List my favorite TV shows
+    question: Which TV shows have I favorited?
+  - id: account-lists
+    intent: List my custom lists
+    question: What custom lists have I created?
+  - id: account-rated-movies
+    intent: List my rated movies
+    question: Which movies have I rated?
+  - id: account-rated-tv
+    intent: List my rated TV shows
+    question: Which TV shows have I rated?
+  phrasing_ops: 11
   slug: tmdb-account-api
 - baseURL: https://api.themoviedb.org
   baseurl_source: declared
   description: The Authentication API from The Movie Database — 7 operation(s) for authentication.
   name: The Movie Database Authentication API
+  phrasing_intents:
+  - id: authentication-validate-key
+    intent: Check that an API key is valid
+    question: Is my API key still valid?
+  - id: authentication-create-guest-session
+    intent: Create a guest session
+    question: Can I make API calls without logging in as a user?
+  - id: authentication-create-request-token
+    intent: Create a request token for login
+    question: How do I get a request token to log in a user?
+  - id: authentication-create-session
+    intent: Create a session from a request token
+    question: How do I turn a request token into a session?
+  - id: authentication-create-session-from-v4-token
+    intent: Create a session from a v4 token
+    question: Can I create a session from a v4 token?
+  - id: authentication-create-session-from-login
+    intent: Create a session by logging in with username and password
+    question: How do I log a user in and get a session in one step?
+  - id: authentication-delete-session
+    intent: Delete a session
+    question: How do I end a session?
+  phrasing_ops: 7
   slug: tmdb-authentication-api
 - baseURL: https://api.themoviedb.org
   baseurl_source: declared
   description: The Certification API from The Movie Database — 2 operation(s) for certification.
   name: The Movie Database Certification API
+  phrasing_intents:
+  - id: certification-movie-list
+    intent: List movie ratings certifications
+    question: What movie ratings certifications does TMDB support?
+  - id: certifications-tv-list
+    intent: List TV ratings certifications
+    question: What TV ratings certifications does TMDB support?
+  phrasing_ops: 2
   slug: tmdb-certification-api
 - baseURL: https://api.themoviedb.org
   baseurl_source: declared
   description: The Collection API from The Movie Database — 3 operation(s) for collection.
   name: The Movie Database Collection API
+  phrasing_intents:
+  - id: collection-details
+    intent: Get a movie collection
+    question: What movies are in a particular collection?
+  - id: collection-images
+    intent: Get images for a movie collection
+    question: Can I see the artwork for a movie collection?
+  - id: collection-translations
+    intent: Get translations for a movie collection
+    question: Can I get a movie collection's translations?
+  phrasing_ops: 3
   slug: tmdb-collection-api
 - baseURL: https://api.themoviedb.org
   baseurl_source: declared
   description: The Company API from The Movie Database — 3 operation(s) for company.
   name: The Movie Database Company API
+  phrasing_intents:
+  - id: company-details
+    intent: Get a company's details
+    question: What is the name and country of a production company?
+  - id: company-alternative-names
+    intent: Get a company's alternative names
+    question: What other names has a studio been known by?
+  - id: company-images
+    intent: Get a company's logos
+    question: Where can I get a production company's logo?
+  phrasing_ops: 3
   slug: tmdb-company-api
 - baseURL: https://api.themoviedb.org
   baseurl_source: declared
   description: The Configuration API from The Movie Database — 6 operation(s) for configuration.
   name: The Movie Database Configuration API
+  phrasing_intents:
+  - id: configuration-details
+    intent: Get the API configuration
+    question: What image sizes and base URLs does the API return?
+  - id: configuration-countries
+    intent: List countries used in TMDB
+    question: Which ISO 3166-1 country codes does TMDB use?
+  - id: configuration-jobs
+    intent: List jobs and departments
+    question: What job titles and departments are used on TMDB?
+  - id: configuration-languages
+    intent: List languages used in TMDB
+    question: Which ISO 639-1 language codes does TMDB support?
+  - id: configuration-primary-translations
+    intent: List officially supported translations
+    question: Which translations are officially supported on TMDB?
+  - id: configuration-timezones
+    intent: List timezones used in TMDB
+    question: Which timezones does TMDB use?
+  phrasing_ops: 6
   slug: tmdb-configuration-api
 - baseURL: https://api.themoviedb.org
   baseurl_source: declared
   description: The Credit API from The Movie Database — 1 operation(s) for credit.
   name: The Movie Database Credit API
+  phrasing_intents:
+  - id: credit-details
+    intent: Get a movie or TV credit
+    question: What are the details of a movie or TV credit?
+  phrasing_ops: 1
   slug: tmdb-credit-api
 - baseURL: https://api.themoviedb.org
   baseurl_source: declared
   description: The Discover API from The Movie Database — 2 operation(s) for discover.
   name: The Movie Database Discover API
+  phrasing_intents:
+  - id: discover-movie
+    intent: Find movies by genre, year and rating
+    question: Which movies were released in a given year and rated above a certain average?
+  - id: discover-tv
+    intent: Find TV shows by genre, year and rating
+    question: Which TV shows aired in a given year and have a rating above a certain average?
+  phrasing_ops: 2
   slug: tmdb-discover-api
 - baseURL: https://api.themoviedb.org
   baseurl_source: declared
   description: The Find API from The Movie Database — 1 operation(s) for find.
   name: The Movie Database Find API
+  phrasing_intents:
+  - id: find-by-id
+    intent: Find a movie or person by an external ID
+    question: How do I look up a movie on TMDB using an IMDb ID?
+  phrasing_ops: 1
   slug: tmdb-find-api
 - baseURL: https://api.themoviedb.org
   baseurl_source: declared
   description: The Genre API from The Movie Database — 2 operation(s) for genre.
   name: The Movie Database Genre API
+  phrasing_intents:
+  - id: genre-movie-list
+    intent: List movie genres
+    question: What are the official movie genres on TMDB?
+  - id: genre-tv-list
+    intent: List TV show genres
+    question: What are the official TV genres on TMDB?
+  phrasing_ops: 2
   slug: tmdb-genre-api
 - baseURL: https://api.themoviedb.org
   baseurl_source: declared
   description: The Guest Session API from The Movie Database — 3 operation(s) for guest session.
   name: The Movie Database Guest Session API
+  phrasing_intents:
+  - id: guest-session-rated-movies
+    intent: List movies a guest session rated
+    question: Which movies has a guest session rated?
+  - id: guest-session-rated-tv
+    intent: List TV shows a guest session rated
+    question: Which TV shows has a guest session rated?
+  - id: guest-session-rated-tv-episodes
+    intent: List TV episodes a guest session rated
+    question: Which TV episodes has a guest session rated?
+  phrasing_ops: 3
   slug: tmdb-guest-session-api
 - baseURL: https://api.themoviedb.org
   baseurl_source: declared
   description: The Keyword API from The Movie Database — 2 operation(s) for keyword.
   name: The Movie Database Keyword API
+  phrasing_intents:
+  - id: keyword-details
+    intent: Get a keyword's details
+    question: What does a particular keyword mean in the TMDB database?
+  - id: keyword-movies
+    intent: List movies tagged with a keyword
+    question: Which movies are tagged with a given keyword?
+  phrasing_ops: 2
   slug: tmdb-keyword-api
 - baseURL: https://api.themoviedb.org
   baseurl_source: declared
   description: The List API from The Movie Database — 6 operation(s) for list.
   name: The Movie Database List API
+  phrasing_intents:
+  - id: list-add-movie
+    intent: Add a movie to a list
+    question: How do I add a movie to a list I own?
+  - id: list-check-item-status
+    intent: Check whether a movie is in a list
+    question: Has a particular movie already been added to my list?
+  - id: list-clear
+    intent: Clear all items from a list
+    question: How do I empty a list of all its movies?
+  - id: list-create
+    intent: Create a list
+    question: How do I create a new list of movies?
+  - id: list-delete
+    intent: Delete a list
+    question: How do I delete a list I no longer need?
+  - id: list-details
+    intent: Get a list's details
+    question: What movies are in a list and who created it?
+  - id: list-remove-movie
+    intent: Remove a movie from a list
+    question: How do I take a movie off a list?
+  phrasing_ops: 7
   slug: tmdb-list-api
 - baseURL: https://api.themoviedb.org
   baseurl_source: declared
   description: The Movie API from The Movie Database — 23 operation(s) for movie.
   name: The Movie Database Movie API
+  phrasing_intents:
+  - id: changes-movie-list
+    intent: List movie IDs changed in the last 24 hours
+    question: Which movie IDs changed in the last 24 hours?
+  - id: movie-now-playing-list
+    intent: List movies currently in theatres
+    question: What's playing in theatres right now?
+  - id: movie-popular-list
+    intent: List the most popular movies
+    question: Which movies are most popular right now?
+  - id: movie-top-rated-list
+    intent: List the highest-rated movies
+    question: What are the highest-rated movies?
+  - id: movie-upcoming-list
+    intent: List movies coming out soon
+    question: Which movies are coming out soon?
+  - id: movie-details
+    intent: Get a movie's details
+    question: How do I get the top-level details of a movie?
+  - id: movie-account-states
+    intent: Check a movie's rating and watchlist status
+    question: Has my account rated a particular movie?
+  - id: movie-alternative-titles
+    intent: Get a movie's alternative titles
+    question: What are the alternative titles of a movie in a given country?
+  phrasing_ops: 24
   slug: tmdb-movie-api
 - baseURL: https://api.themoviedb.org
   baseurl_source: declared
   description: The Network API from The Movie Database — 3 operation(s) for network.
   name: The Movie Database Network API
+  phrasing_intents:
+  - id: network-details
+    intent: Get a TV network's details
+    question: What is the name and country of a TV network?
+  - id: details-copy
+    intent: List a network's alternative names
+    question: What other names has a TV network been known by?
+  - id: alternative-names-copy
+    intent: Get a network's logos
+    question: Where can I download a TV network's logo?
+  phrasing_ops: 3
   slug: tmdb-network-api
 - baseURL: https://api.themoviedb.org
   baseurl_source: declared
   description: The Person API from The Movie Database — 12 operation(s) for person.
   name: The Movie Database Person API
+  phrasing_intents:
+  - id: changes-people-list
+    intent: List people who changed recently
+    question: Which people were added or changed in a date range?
+  - id: person-popular-list
+    intent: List popular people
+    question: Who are the most popular people right now?
+  - id: person-details
+    intent: Get a person's profile
+    question: What is the profile of a celebrity?
+  - id: person-changes
+    intent: List recent changes to a person
+    question: What has changed about a celebrity recently?
+  - id: person-combined-credits
+    intent: Get a person's movie and TV credits
+    question: What movies and TV shows has a celebrity worked on?
+  - id: person-external-ids
+    intent: Get a person's external IDs
+    question: What other IDs does a celebrity have in other databases?
+  - id: person-images
+    intent: Get a person's profile images
+    question: Where can I get a celebrity's profile pictures?
+  - id: person-latest-id
+    intent: Get the newest created person
+    question: Who is the most recently added person?
+  phrasing_ops: 12
   slug: tmdb-person-api
 - baseURL: https://api.themoviedb.org
   baseurl_source: declared
   description: The Review API from The Movie Database — 1 operation(s) for review.
   name: The Movie Database Review API
+  phrasing_intents:
+  - id: review-details
+    intent: Get a movie or TV review
+    question: What does a particular movie or TV review say?
+  phrasing_ops: 1
   slug: tmdb-review-api
 - baseURL: https://api.themoviedb.org
   baseurl_source: declared
   description: The Search API from The Movie Database — 7 operation(s) for search.
   name: The Movie Database Search API
+  phrasing_intents:
+  - id: search-collection
+    intent: Search movie collections
+    question: How do I find a movie collection by name?
+  - id: search-company
+    intent: Search companies
+    question: Which companies have a name like Airbus?
+  - id: search-keyword
+    intent: Search keywords by name
+    question: How do I find a keyword like action or comedy by its name?
+  - id: search-movie
+    intent: Search movies by title
+    question: How do I find a movie by its original or translated title?
+  - id: search-multi
+    intent: Search movies, TV shows and people
+    question: How do I find a movie, TV show and person in one search?
+  - id: search-person
+    intent: Search people by name
+    question: How do I find an actor or director by name?
+  - id: search-tv
+    intent: Search TV shows by title
+    question: How do I find a TV show by its original or known-as name?
+  phrasing_ops: 7
   slug: tmdb-search-api
 - baseURL: https://api.themoviedb.org
   baseurl_source: declared
   description: The Trending API from The Movie Database — 4 operation(s) for trending.
   name: The Movie Database Trending API
+  phrasing_intents:
+  - id: trending-all
+    intent: Get trending movies, TV and people
+    question: What is trending across movies, TV and people right now?
+  - id: trending-movies
+    intent: Get trending movies
+    question: Which movies are trending this week?
+  - id: trending-people
+    intent: Get trending people
+    question: Who are the trending celebrities right now?
+  - id: trending-tv
+    intent: Get trending TV shows
+    question: Which TV shows are trending this week?
+  phrasing_ops: 4
   slug: tmdb-trending-api
 - baseURL: https://api.themoviedb.org
   baseurl_source: declared
   description: The Tv API from The Movie Database — 46 operation(s) for tv.
   name: The Movie Database Tv API
+  phrasing_intents:
+  - id: changes-tv-list
+    intent: List TV series changes over a date range
+    question: Which TV shows changed in a given date range?
+  - id: tv-series-airing-today-list
+    intent: List TV shows airing today
+    question: What TV shows are airing today?
+  - id: tv-series-on-the-air-list
+    intent: List TV shows airing in the next 7 days
+    question: Which TV shows air in the next week?
+  - id: tv-series-popular-list
+    intent: List popular TV shows
+    question: What TV shows are most popular right now?
+  - id: tv-series-top-rated-list
+    intent: List top-rated TV shows
+    question: Which TV shows have the highest ratings?
+  - id: tv-series-details
+    intent: Get details of a TV show
+    question: What are the details of a particular TV show?
+  - id: tv-series-account-states
+    intent: Check my rating, watchlist and favourite status for a show
+    question: Is a TV show on my watchlist or favourite list?
+  - id: tv-series-aggregate-credits
+    intent: Get the cast and crew aggregate for a TV show
+    question: Who are the main cast and crew of a TV series?
+  phrasing_ops: 48
   slug: tmdb-tv-api
 - baseURL: https://api.themoviedb.org
   baseurl_source: declared
   description: The Watch API from The Movie Database — 3 operation(s) for watch.
   name: The Movie Database Watch API
+  phrasing_intents:
+  - id: watch-providers-available-regions
+    intent: List regions with streaming provider data
+    question: Which countries have streaming provider data?
+  - id: watch-providers-movie-list
+    intent: List streaming providers for movies
+    question: Which streaming services carry a particular movie in a region?
+  - id: watch-provider-tv-list
+    intent: List streaming providers for TV shows
+    question: Which streaming services carry a particular TV show in a region?
+  phrasing_ops: 3
   slug: tmdb-watch-api
 artifact_total: 482
 common:
@@ -1842,13 +2153,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 55.52
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 65.0
     catalog_earned_first_party: 0.0
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.0
   facets:
     access_clarity: 46.8
     contract_governance: 31.8
@@ -1856,7 +2167,7 @@ score:
     developer_ergonomics: 56.4
     discoverability: 89.3
     operational_transparency: 40.5
-  previous_composite: 52.9
+  previous_composite: 55.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1873,8 +2184,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1893,14 +2204,19 @@ skill_count: 5
 skills:
 - name: tmdb-authentication-create-session-from-login
   slug: tmdb-authentication-create-session-from-login
+  url: https://artifacts.apis.io/tmdb/skills/tmdb-authentication-create-session-from-login.md
 - name: tmdb-list-create-and-add-movie
   slug: tmdb-list-create-and-add-movie
+  url: https://artifacts.apis.io/tmdb/skills/tmdb-list-create-and-add-movie.md
 - name: tmdb-manage-favorites
   slug: tmdb-manage-favorites
+  url: https://artifacts.apis.io/tmdb/skills/tmdb-manage-favorites.md
 - name: tmdb-movie-full-info
   slug: tmdb-movie-full-info
+  url: https://artifacts.apis.io/tmdb/skills/tmdb-movie-full-info.md
 - name: tmdb-tv-popular-details
   slug: tmdb-tv-popular-details
+  url: https://artifacts.apis.io/tmdb/skills/tmdb-tv-popular-details.md
 slug: tmdb
 tags:
 - Catalog

@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -69,61 +71,226 @@ apis:
   baseurl_source: declared
   description: To view and maintain Agent Definitions with the Agent System of Record.
   name: Workday Recruiting Agent Definition API
+  phrasing_intents:
+  - id: getAgentDefinition
+    intent: Get a recruiter agent definition
+    question: What Skills and Tools does a recruiter Agent Definition include?
+  - id: postAgentDefinition
+    intent: Create or update an agent definition
+    question: How do I register an agent with Workday?
+  phrasing_ops: 2
   slug: workday-recruiting-agentdefinition-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/recruiting/
   baseurl_source: declared
   description: Retrieve and manage pre-hire and applicant records, including high-volume applicant import operations.
   name: Workday Recruiting Applicants API
+  phrasing_intents:
+  - id: listApplicants
+    intent: List pre-hire applicants
+    question: Which applicants have gone through the recruiting pipeline?
+  - id: importApplicants
+    intent: Import applicants in bulk
+    question: How do I load many applicants from an external system at once?
+  phrasing_ops: 2
   slug: workday-recruiting-applicants-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/recruiting/
   baseurl_source: declared
   description: Submit and retrieve background check results and manage background check packages for candidate screening.
   name: Workday Recruiting Background Checks API
+  phrasing_intents:
+  - id: listBackgroundChecks
+    intent: List background check results for candidates
+    question: What background check results have been returned for a candidate?
+  - id: submitBackgroundCheck
+    intent: Submit a background check result
+    question: How do I load a background check result from an external provider into Workday?
+  - id: listBackgroundCheckPackages
+    intent: List background check packages
+    question: Which background check packages can I assign to a job requisition?
+  phrasing_ops: 3
   slug: workday-recruiting-background-checks-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/recruiting/
   baseurl_source: declared
   description: Create, retrieve, and update candidate profiles including personal information, attachments, photos, and assessment data.
   name: Workday Recruiting Candidates API
+  phrasing_intents:
+  - id: listCandidates
+    intent: List candidates
+    question: Who has applied for a job in Workday Recruiting?
+  - id: createCandidate
+    intent: Add a candidate
+    question: How do I add a new candidate to Workday Recruiting?
+  - id: getCandidate
+    intent: Get a candidate
+    question: What contact details and applications are on file for a candidate?
+  - id: updateCandidate
+    intent: Update a candidate
+    question: Can I correct a candidate's phone number or address?
+  - id: listCandidateAttachments
+    intent: List a candidate's attachments
+    question: What resume or cover letter has a candidate uploaded?
+  - id: addCandidateAttachment
+    intent: Upload a candidate attachment
+    question: How do I upload a candidate's resume?
+  - id: getCandidatePhoto
+    intent: Get a candidate's photo
+    question: Can I download the photo a candidate uploaded?
+  - id: updateCandidatePhoto
+    intent: Upload or replace a candidate photo
+    question: How do I replace a candidate's profile photo?
+  phrasing_ops: 10
   slug: workday-recruiting-candidates-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/recruiting/
   baseurl_source: declared
   description: Manage recruiting configuration settings including questionnaires, assessment categories, veteran statuses, site brands, and regions.
   name: Workday Recruiting Configuration API
+  phrasing_intents:
+  - id: listJobPostingSites
+    intent: List job posting sites
+    question: Which internal and external job boards are configured for posting jobs?
+  - id: listQuestionnaires
+    intent: List recruiting questionnaires
+    question: What screening questionnaires are set up for applicants?
+  - id: listVeteranStatuses
+    intent: List veteran status reference values
+    question: What veteran status values are used for EEO reporting?
+  phrasing_ops: 3
   slug: workday-recruiting-configuration-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/recruiting/
   baseurl_source: declared
   description: Manage evergreen requisitions used for ongoing hiring needs without a specific number of openings or close date.
   name: Workday Recruiting Evergreen Requisitions API
+  phrasing_intents:
+  - id: listEvergreenRequisitions
+    intent: List evergreen requisitions
+    question: Which requisitions are open for ongoing hiring without a set number of openings?
+  - id: createEvergreenRequisition
+    intent: Create an evergreen requisition
+    question: How do I open a requisition for a role I keep hiring for?
+  - id: getEvergreenRequisition
+    intent: Get an evergreen requisition
+    question: What job profile and hiring manager does an evergreen requisition have?
+  - id: closeEvergreenRequisition
+    intent: Close an evergreen requisition
+    question: How do I close an evergreen requisition that has no pending events?
+  phrasing_ops: 4
   slug: workday-recruiting-evergreen-requisitions-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/recruiting/
   baseurl_source: declared
   description: Schedule interviews, submit interview feedback, manage interview settings, and configure self-schedule calendars.
   name: Workday Recruiting Interviews API
+  phrasing_intents:
+  - id: listInterviews
+    intent: List scheduled interviews
+    question: Which interviews are scheduled for a particular job application?
+  - id: scheduleInterview
+    intent: Schedule an interview
+    question: How do I schedule an interview for a candidate?
+  - id: getInterview
+    intent: Get an interview
+    question: What are the details of a scheduled interview?
+  - id: listInterviewFeedback
+    intent: List feedback on an interview
+    question: What did interviewers write as feedback on an interview?
+  - id: submitInterviewFeedback
+    intent: Submit interview feedback
+    question: How do I rate a candidate after an interview?
+  phrasing_ops: 5
   slug: workday-recruiting-interviews-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/recruiting/
   baseurl_source: declared
   description: Manage the lifecycle of job applications from submission through disposition, including stage movement and offer initiation.
   name: Workday Recruiting Job Applications API
+  phrasing_intents:
+  - id: listJobApplications
+    intent: List job applications
+    question: Which candidates have applied to a particular job requisition?
+  - id: getJobApplication
+    intent: Get a job application
+    question: What stage is a specific candidate's application in?
+  - id: moveCandidateStage
+    intent: Move a candidate to another stage
+    question: How do I advance a candidate to the next recruiting stage?
+  - id: initiateOffer
+    intent: Initiate an offer for a candidate
+    question: How do I make an offer to a candidate who passed the interview?
+  phrasing_ops: 4
   slug: workday-recruiting-job-applications-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/recruiting/
   baseurl_source: declared
   description: Post, update, and unpost jobs to internal and external career sites, and manage job posting site configurations.
   name: Workday Recruiting Job Postings API
+  phrasing_intents:
+  - id: listJobPostings
+    intent: List job postings
+    question: Which jobs are posted on our career sites right now?
+  - id: getJobPosting
+    intent: Get a job posting
+    question: What qualifications and location does a particular job posting require?
+  - id: updateJobPosting
+    intent: Change a job posting's dates
+    question: How do I extend the end date of a job posting?
+  - id: postJob
+    intent: Post a job to career sites
+    question: How do I publish a job to our career sites?
+  - id: unpostJob
+    intent: Remove a job posting from career sites
+    question: How do I take a job off our career sites without deleting it?
+  phrasing_ops: 5
   slug: workday-recruiting-job-postings-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/recruiting/
   baseurl_source: declared
   description: Create, retrieve, edit, close, freeze, and manage job requisitions for open positions within Workday recruiting workflows.
   name: Workday Recruiting Job Requisitions API
+  phrasing_intents:
+  - id: listJobRequisitions
+    intent: List job requisitions
+    question: Which job requisitions are open for a given supervisory organization?
+  - id: createJobRequisition
+    intent: Create a job requisition
+    question: How do I open a new requisition for a job profile?
+  - id: getJobRequisition
+    intent: Get a job requisition
+    question: What are the hiring manager and recruiting status of a requisition?
+  - id: editJobRequisition
+    intent: Edit an open job requisition
+    question: Can I change the number of openings on a requisition that is still open?
+  - id: closeJobRequisition
+    intent: Close a job requisition
+    question: How do I close a requisition so no more applications come in?
+  - id: manageJobRequisitionFreeze
+    intent: Freeze or unfreeze a requisition
+    question: Can I pause recruiting on a requisition without closing it?
+  phrasing_ops: 6
   slug: workday-recruiting-job-requisitions-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/recruiting/
   baseurl_source: declared
   description: Create and manage positions and position restrictions within the position management staffing model.
   name: Workday Recruiting Positions API
+  phrasing_intents:
+  - id: listPositions
+    intent: List positions and job requisitions
+    question: Which positions are open and associated with job requisitions?
+  - id: createPosition
+    intent: Open a new position
+    question: How do I open a new position for recruiting?
+  phrasing_ops: 2
   slug: workday-recruiting-positions-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/recruiting/
   baseurl_source: declared
   description: Manage recruiting agency relationships, agency users, and agency candidate submissions.
   name: Workday Recruiting Agencies API
+  phrasing_intents:
+  - id: listRecruitingAgencies
+    intent: List recruiting agencies
+    question: Which recruiting agencies are set up for external sourcing?
+  - id: getRecruitingAgency
+    intent: Get a recruiting agency
+    question: What contact details and fee structure does a recruiting agency have?
+  - id: submitAgencyCandidate
+    intent: Submit a candidate from an agency
+    question: How do I submit a candidate from a recruiting agency for a requisition?
+  phrasing_ops: 3
   slug: workday-recruiting-recruiting-agencies-api
 arazzos:
 - description: Resolve a recruiting agency, submit one of its candidates to a requisition, and confirm the application.
@@ -848,14 +1015,14 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: developing
-  composite: 48.5
+  composite: 48.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.19
+      contribution: 4.26
       facet: regulatory
       mean: 18.8
-      score: 46.7
+      score: 47.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -865,7 +1032,7 @@ score:
       weight: 0.1
     base: 45.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.53
+    uncapped: 48.6
   coverage:
     artifact_dirs: 44
     catalog_earned: 72.0
@@ -873,7 +1040,7 @@ score:
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.5
+  delta: 0.1
   facets:
     access_clarity: 48.9
     contract_governance: 45.5
@@ -881,7 +1048,7 @@ score:
     developer_ergonomics: 47.1
     discoverability: 73.2
     operational_transparency: 35.7
-  previous_composite: 42.0
+  previous_composite: 48.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -897,10 +1064,10 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 46.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: rising
+    score: 47.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -922,14 +1089,19 @@ skill_count: 5
 skills:
 - name: workday-recruiting-create-assess-candidate
   slug: workday-recruiting-create-assess-candidate
+  url: https://artifacts.apis.io/workday-recruiting/skills/workday-recruiting-create-assess-candidate.md
 - name: workday-recruiting-create-job-requisition
   slug: workday-recruiting-create-job-requisition
+  url: https://artifacts.apis.io/workday-recruiting/skills/workday-recruiting-create-job-requisition.md
 - name: workday-recruiting-interview-scheduling-and-feedback
   slug: workday-recruiting-interview-scheduling-and-feedback
+  url: https://artifacts.apis.io/workday-recruiting/skills/workday-recruiting-interview-scheduling-and-feedback.md
 - name: workday-recruiting-post-job
   slug: workday-recruiting-post-job
+  url: https://artifacts.apis.io/workday-recruiting/skills/workday-recruiting-post-job.md
 - name: workday-recruiting-process-job-application
   slug: workday-recruiting-process-job-application
+  url: https://artifacts.apis.io/workday-recruiting/skills/workday-recruiting-process-job-application.md
 slug: workday-recruiting
 solutions:
 - description: End-to-end recruiting solution from sourcing through hire, unifying recruiting with the broader Workday HCM platform.

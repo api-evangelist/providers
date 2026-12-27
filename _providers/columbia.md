@@ -18,13 +18,13 @@ agent_readiness:
     agent_skills: false
     agentic_access: true
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: na
@@ -39,16 +39,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-12-20'
+  score: 61.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -56,7 +58,7 @@ agentic_access:
   operation_count: 0
   slug: columbia-agentic-access
   summary_line: 0 operations
-api_count: 1
+api_count: 10
 apis:
 - description: 'Columbia University Information Technology operates the university''s own identity infrastructure: a production Shibboleth Identity Provider publishing signed SAML 2.0 metadata anonymously under the In'
   name: Columbia Identity — Shibboleth IdP and CAS
@@ -94,6 +96,51 @@ apis:
   slug: columbia-locations-api
 artifact_total: 26
 common:
+- group: design
+  href: https://artifacts.apis.io/columbia/rules/columbia-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/columbia-rules.yml
+- group: design
+  href: https://artifacts.apis.io/columbia/data-model/columbia-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/columbia-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/columbia/errors/columbia-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/columbia-problem-types.yml
+- group: auth
+  href: https://artifacts.apis.io/columbia/well-known/columbia-columbia-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/columbia-columbia-security.txt
+- group: auth
+  href: https://artifacts.apis.io/columbia/well-known/columbia-api-redivis-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/columbia-api-redivis-com-security.txt
+- group: agent
+  href: https://artifacts.apis.io/columbia/well-known/columbia-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/columbia-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/columbia/hosts/columbia-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/columbia-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/columbia/integrations/columbia-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/columbia-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/columbia/vendors/columbia-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/columbia-vendors.yml
 - group: company
   title: ''
   type: Blog
@@ -147,10 +194,10 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/school/columbia-university/
 - group: docs
-  href: https://artifacts.apis.io/columbia/openapi/_original/columbia-library-hours-openapi.yml
+  href: https://artifacts.apis.io/columbia/openapi/_ae-authored/columbia-library-hours-openapi.yml
   title: ''
   type: OpenAPI
-  url: openapi/_original/columbia-library-hours-openapi.yml
+  url: openapi/_ae-authored/columbia-library-hours-openapi.yml
 - group: docs
   href: https://artifacts.apis.io/columbia/json-schema/columbia-library-hours-schema.json
   title: ''
@@ -181,11 +228,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/columbia-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/columbia/scopes/columbia-scopes.yml
-  title: ''
-  type: Scopes
-  url: scopes/columbia-scopes.yml
 - group: design
   href: https://artifacts.apis.io/columbia/errors/columbia-errors.yml
   title: ''
@@ -279,13 +321,13 @@ modified: '2026-10-06'
 name: Columbia University
 nav: Providers
 network: true
-overview: 'Columbia University publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Locations API. Tagged areas include University, Higher Education, Education, Ivy League, and Private Research University.
+overview: 'Columbia University is listed with 9 APIs on the [APIs.io](https://apis.io/) network, including Locations API, and 8 more. Tagged areas include University, Higher Education, Education, Ivy League, and Private Research University.
 
 
   The Columbia University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Columbia University''s developer surface includes engineering blog, authentication, code examples, and 27 more developer resources.'
+  Columbia University''s developer surface includes engineering blog, authentication, code examples, and 35 more developer resources.'
 plans:
 - name: Columbia University Plans Pricing
   plan_count: 2
@@ -308,34 +350,34 @@ rules:
     warn: 0
   slug: columbia-rules
 score:
-  band: thin
-  composite: 34.3
+  band: developing
+  composite: 40.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.06
+      contribution: -0.22
       facet: regulatory
       mean: 18.4
-      score: 11.3
+      score: 16.9
       weight: 0.15
-    base: 35.35
+    base: 40.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.29
+    uncapped: 39.99
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 46.8
+    artifact_dirs: 30
+    catalog_earned: 49.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.3
+    catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 5.7
   facets:
     access_clarity: 14.9
-    contract_governance: 3.8
-    contract_quality: 73.8
+    contract_governance: 22.0
+    contract_quality: 77.4
     developer_ergonomics: 32.6
-    discoverability: 57.1
-    operational_transparency: 9.5
+    discoverability: 62.5
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -343,7 +385,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 34.2
+  previous_composite: 34.3
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -351,16 +393,17 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
-      total: 1
+      total: 2
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 11.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 16.9
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

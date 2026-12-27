@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 3
 apis:
 - description: 'Live, anonymous, remote Model Context Protocol server at https://p0stman.com/api/mcp (JSON-RPC 2.0 over HTTPS POST, protocol 2024-11-05, tools primitive only). Five tools: get_services (services with '
@@ -291,8 +293,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 22.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -312,8 +314,10 @@ skill_count: 2
 skills:
 - name: Book a discovery call or send an enquiry
   slug: p0stman-com-book-discovery-call
+  url: https://artifacts.apis.io/p0stman-com/skills/p0stman-com-book-discovery-call.md
 - name: Research p0stman's services and portfolio
   slug: p0stman-com-research-services-and-portfolio
+  url: https://artifacts.apis.io/p0stman-com/skills/p0stman-com-research-services-and-portfolio.md
 slug: p0stman-com
 tags:
 - AI Agents

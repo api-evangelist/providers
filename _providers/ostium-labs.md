@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://builder.ostium.io
@@ -302,8 +304,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 38.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -331,10 +333,13 @@ skill_count: 3
 skills:
 - name: Manage and close an Ostium position
   slug: ostium-labs-manage-and-close-position
+  url: https://artifacts.apis.io/ostium-labs/skills/ostium-labs-manage-and-close-position.md
 - name: Open a leveraged trade on Ostium
   slug: ostium-labs-open-leveraged-trade
+  url: https://artifacts.apis.io/ostium-labs/skills/ostium-labs-open-leveraged-trade.md
 - name: Read and stream Ostium market data
   slug: ostium-labs-read-and-stream-market-data
+  url: https://artifacts.apis.io/ostium-labs/skills/ostium-labs-read-and-stream-market-data.md
 slug: ostium-labs
 tags:
 - Company

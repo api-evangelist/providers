@@ -14,6 +14,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -40,16 +41,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: documented
+    ratelimit_headers_declared: na
+    reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 34.6
-  scored_at: '2026-12-20'
+  score: 39.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 82
   human_in_the_loop: 0
@@ -81,7 +84,37 @@ apis:
     question: What metadata and properties does a blob have?
   phrasing_ops: 4
   slug: microsoft-azure-blob-storage-azure-storage-blob-service-api
-artifact_total: 55
+- baseURL: https://{accountName}.dfs.core.windows.net
+  baseurl_source: declared
+  description: Operations specific to append blobs including append block
+  name: Azure Blob Storage Append Blobs API
+  slug: microsoft-azure-blob-storage-append-blobs-api
+- baseURL: https://{accountName}.dfs.core.windows.net
+  baseurl_source: declared
+  description: The Azure Blob Storage REST API API from Azure Blob Storage, for azure blob storage rest api.
+  name: Azure Blob Storage Azure Blob Storage REST API
+  slug: microsoft-azure-blob-storage-azure-blob-storage-rest-api-api
+- baseURL: https://{accountName}.dfs.core.windows.net
+  baseurl_source: declared
+  description: Operations on blobs including get, put, delete, and metadata
+  name: Azure Blob Storage Blobs API
+  slug: microsoft-azure-blob-storage-blobs-api
+- baseURL: https://{accountName}.dfs.core.windows.net
+  baseurl_source: declared
+  description: Operations specific to block blobs including put block and put block list
+  name: Azure Blob Storage Block Blobs API
+  slug: microsoft-azure-blob-storage-block-blobs-api
+- baseURL: https://{accountName}.dfs.core.windows.net
+  baseurl_source: declared
+  description: Operations on blob containers
+  name: Azure Blob Storage Containers API
+  slug: microsoft-azure-blob-storage-containers-api
+- baseURL: https://{accountName}.dfs.core.windows.net
+  baseurl_source: declared
+  description: Operations specific to page blobs including put page and get page ranges
+  name: Azure Blob Storage Page Blobs API
+  slug: microsoft-azure-blob-storage-page-blobs-api
+artifact_total: 61
 asyncapis:
 - description: ''
   name: Microsoft Azure Blob Storage Events
@@ -157,6 +190,16 @@ collections:
   name: Azure Blob Storage REST Append Blobs ?restype=service&comp=userdelegationkey API
   slug: open-microsoft-azure-blob-storage-restype-service-comp-userdelegationkey-api
 common:
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-blob-storage/overlays/microsoft-azure-blob-storage-azure-storage-blob-service-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/microsoft-azure-blob-storage-azure-storage-blob-service-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/microsoft-azure-blob-storage/well-known/microsoft-azure-blob-storage-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/microsoft-azure-blob-storage-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/microsoft-azure-blob-storage/scopes/microsoft-azure-blob-storage-scopes.yml
   title: ''
@@ -244,7 +287,7 @@ common:
 - group: build
   href: https://artifacts.apis.io/microsoft-azure-blob-storage/mcp/microsoft-azure-blob-storage-tool-crosswalk.yml
   title: ''
-  type: ToolCrosswalk
+  type: X-ToolCrosswalk
   url: mcp/microsoft-azure-blob-storage-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/microsoft-azure-blob-storage/mcp/microsoft-azure-blob-storage-mcp.yml
@@ -254,23 +297,18 @@ common:
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-blob-storage/hosts/microsoft-azure-blob-storage-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/microsoft-azure-blob-storage-hosts.yml
 - group: build
   href: https://artifacts.apis.io/microsoft-azure-blob-storage/integrations/microsoft-azure-blob-storage-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/microsoft-azure-blob-storage-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-blob-storage/vendors/microsoft-azure-blob-storage-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/microsoft-azure-blob-storage-vendors.yml
-- group: build
-  href: https://artifacts.apis.io/microsoft-azure-blob-storage/packages/microsoft-azure-blob-storage-packages.yml
-  title: ''
-  type: Packages
-  url: packages/microsoft-azure-blob-storage-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/microsoft-azure-blob-storage/plans/microsoft-azure-blob-storage-plans-pricing.yml
   title: ''
@@ -284,7 +322,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-blob-storage/capabilities/microsoft-azure-blob-storage-capability-edges.yml
   title: Azure Blob Storage Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/microsoft-azure-blob-storage-capability-edges.yml
 - group: operate
   title: ''
@@ -489,13 +527,13 @@ modified: '2026-11-05'
 name: Azure Blob Storage
 nav: Providers
 network: true
-overview: 'Azure Blob Storage publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Azure Storage Blob Service API, and 1 more. Tagged areas include Microsoft Azure, Blobs, Cloud Storage, Microsoft, and Object Storage.
+overview: 'Azure Blob Storage publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Azure Storage Blob Service API, Append Blobs API, Azure Blob Storage REST API, and 5 more. Tagged areas include Microsoft Azure, Blobs, Cloud Storage, Microsoft, and Object Storage.
 
 
   The Azure Blob Storage catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Azure Blob Storage''s developer surface includes CLI, authentication, developer portal, support, engineering blog, getting-started guide, changelog, and 50 more developer resources.'
+  Azure Blob Storage''s developer surface includes CLI, authentication, developer portal, support, engineering blog, getting-started guide, changelog, and 51 more developer resources.'
 plans:
 - name: Azure Blob Storage Plans Pricing
   plan_count: 0
@@ -518,16 +556,16 @@ rules:
     warn: 3
   slug: microsoft-azure-blob-storage-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 84
+  effective_rule_count: 109
   extends:
   - spectral:oas
   name: Azure Blob Storage API Rules
-  rule_count: 43
+  rule_count: 68
   severity_counts:
-    error: 41
+    error: 51
     hint: 0
-    info: 1
-    warn: 1
+    info: 7
+    warn: 10
   slug: microsoft-azure-blob-storage-rules
 scopes:
 - name: Azure Blob Storage Scopes
@@ -536,7 +574,7 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: strong
-  composite: 65.0
+  composite: 66.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -546,7 +584,7 @@ score:
       score: 35.7
       weight: 0.15
     - against: base
-      contribution: 4.15
+      contribution: 4.05
       facet: open_source
       score: 100.0
       weight: 0.1
@@ -556,9 +594,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.48
+    base: 59.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.02
+    uncapped: 65.96
   coverage:
     artifact_dirs: 47
     catalog_earned: 65.8
@@ -566,26 +604,26 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.4
+  delta: 1.0
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 54.4
-    developer_ergonomics: 85.0
-    discoverability: 71.7
+    contract_quality: 57.0
+    developer_ergonomics: 82.0
+    discoverability: 81.7
     operational_transparency: 83.3
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 66.4
+  previous_composite: 65.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 85.7
       derived: 0
       marker_coverage: 0.0
-      total: 1
+      total: 7
     mcp: first-party
     skills: derived
   regulatory:
@@ -594,8 +632,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -614,8 +652,10 @@ skill_count: 2
 skills:
 - name: recover-deleted-blob
   slug: microsoft-azure-blob-storage-recover-deleted-blob
+  url: https://artifacts.apis.io/microsoft-azure-blob-storage/skills/microsoft-azure-blob-storage-recover-deleted-blob.md
 - name: upload-and-download-blob
   slug: microsoft-azure-blob-storage-upload-and-download-blob
+  url: https://artifacts.apis.io/microsoft-azure-blob-storage/skills/microsoft-azure-blob-storage-upload-and-download-blob.md
 slug: microsoft-azure-blob-storage
 tags:
 - Microsoft Azure

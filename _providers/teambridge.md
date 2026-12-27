@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://open-api.teambridge.com
@@ -323,8 +325,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 32.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -347,10 +349,13 @@ skill_count: 3
 skills:
 - name: Consume and verify Teambridge webhooks
   slug: teambridge-consume-webhooks
+  url: https://artifacts.apis.io/teambridge/skills/teambridge-consume-webhooks.md
 - name: Read Teambridge collection records
   slug: teambridge-read-collection-records
+  url: https://artifacts.apis.io/teambridge/skills/teambridge-read-collection-records.md
 - name: Create records and sync external mappings
   slug: teambridge-sync-external-mappings
+  url: https://artifacts.apis.io/teambridge/skills/teambridge-sync-external-mappings.md
 slug: teambridge
 tags:
 - Company

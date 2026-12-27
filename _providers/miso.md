@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 4
@@ -89,169 +91,594 @@ apis:
   conformant_ops: 1
   description: The Ace API from MISO — 1 operation(s) for ace.
   name: MISO Ace API
+  phrasing_intents:
+  - id: getAce
+    intent: Get Area Control Error data
+    question: What is the current Area Control Error in MISO?
+  phrasing_ops: 1
   slug: miso-ace-api
 - baseURL: https://cce.midwestiso.org/dart2
   baseurl_source: contract
   description: The Admin API from MISO — 6 operation(s) for admin.
   name: MISO Admin API
+  phrasing_intents:
+  - id: getParticipantMetadata
+    intent: Get MUI metadata for a participant
+    question: Which control areas does a participant administer for MUI?
+  - id: getMuiMetadata
+    intent: Get general MUI metadata
+    question: What reserve zones are in the MUI system?
+  - id: getParticipantPortfolios
+    intent: List a participant's portfolios
+    question: What portfolios does a participant have?
+  - id: postPortfolios
+    intent: Create, update or remove a participant portfolio
+    question: How do I create a new portfolio for a participant?
+  - id: getSwaggerSpecJson
+    intent: Get the MUI Swagger spec as JSON
+    question: Where can I download the MUI Swagger spec in JSON format?
+  - id: getSwaggerSpecYaml
+    intent: Get the MUI Swagger spec as YAML
+    question: Can I get the MUI API spec as YAML instead of JSON?
+  phrasing_ops: 6
   slug: miso-admin-api
 - baseURL: https://apim.misoenergy.org/pricing
   baseurl_source: contract
   description: The Aggregated Pnode API from MISO — 1 operation(s) for aggregated pnode.
   name: MISO Aggregated Pnode API
+  phrasing_intents:
+  - id: get-v1-aggregated-pnode
+    intent: List aggregated P-node prices
+    question: What were the aggregated P-node prices for a given day?
+  phrasing_ops: 1
   slug: miso-aggregated-pnode-api
 - baseURL: https://cce.midwestiso.org/dart2
   baseurl_source: contract
   description: The Bidding API from MISO — 2 operation(s) for bidding.
   name: MISO Bidding API
+  phrasing_intents:
+  - id: getDemandBid
+    intent: Get a participant's demand bids
+    question: What price-sensitive and fixed demand bids has a participant submitted for each pricing node?
+  - id: postDemandBids
+    intent: Submit or update demand bids
+    question: How do I submit fixed and price-sensitive demand bids for a participant?
+  - id: getVirtualBidsAndOffers
+    intent: Get a participant's virtual bids and offers
+    question: What virtual bids and offers has a participant submitted?
+  - id: postVirtualBidsAndOffers
+    intent: Submit virtual bids and offers
+    question: How do I submit virtual demand bids and generation offers?
+  phrasing_ops: 4
   slug: miso-bidding-api
 - baseURL: https://public-api.misoenergy.org
   baseurl_source: declared
   conformant_ops: 3
   description: The BindingConstraints API from MISO — 3 operation(s) for bindingconstraints.
   name: MISO Binding Constraints API
+  phrasing_intents:
+  - id: getBindingConstraintsRealTime
+    intent: Get real-time transmission binding constraints
+    question: What transmission binding constraints are in effect on the MISO grid right now?
+  - id: getBindingConstraintsReserve
+    intent: Get reserve product binding constraints
+    question: Which reserve products are binding on the MISO grid?
+  - id: getBindingConstraintsSubRegional
+    intent: Get sub-regional power balance binding constraints
+    question: Which sub-regional power balance constraints are binding?
+  phrasing_ops: 3
   slug: miso-bindingconstraints-api
 - baseURL: https://cce.midwestiso.org/dart2
   baseurl_source: contract
   description: The Contracts API from MISO — 4 operation(s) for contracts.
   name: MISO Contracts API
+  phrasing_intents:
+  - id: getBilateralContracts
+    intent: List bilateral contracts for a participant
+    question: Which bilateral contracts has a participant submitted?
+  - id: postBilateralContracts
+    intent: Submit bilateral contracts
+    question: How do I submit several bilateral contracts at once?
+  - id: getBilateralContractSchedules
+    intent: Query bilateral contract schedules
+    question: What bilateral schedules have been submitted for a participant on a given day?
+  - id: postBilateralContractSchedules
+    intent: Submit daily schedules for a bilateral contract
+    question: How do I submit a days-ahead schedule for a bilateral contract?
+  - id: postSingleBilateralContractSchedules
+    intent: Submit bilateral schedules for one day
+    question: Can I submit bilateral schedules for just one day?
+  - id: postBilateralContractsSchedulesApproval
+    intent: Confirm bilateral contracts and schedules
+    question: How do I confirm both bilateral contracts and schedules?
+  phrasing_ops: 6
   slug: miso-contracts-api
 - baseURL: https://public-api.misoenergy.org
   baseurl_source: declared
   conformant_ops: 1
   description: The CoordinatedTransactionScheduling API from MISO — 1 operation(s) for coordinatedtransactionscheduling.
   name: MISO Coordinated Transaction Scheduling API
+  phrasing_intents:
+  - id: getCoordinatedTransactionScheduling
+    intent: Get coordinated transaction scheduling data
+    question: What is the coordinated transaction scheduling display showing?
+  phrasing_ops: 1
   slug: miso-coordinatedtransactionscheduling-api
 - baseURL: https://public-api.misoenergy.org
   baseurl_source: declared
   conformant_ops: 1
   description: The CsatNextDayShortTermReserveRequirement API from MISO — 1 operation(s) for csatnextdayshorttermreserverequirement.
   name: MISO Csat Next Day Short Term Reserve Requirement API
+  phrasing_intents:
+  - id: getCsatNextDayShortTermReserveRequirement
+    intent: Get next-day short term reserve requirement
+    question: What is the CSAT next-day short term reserve requirement for MISO?
+  phrasing_ops: 1
   slug: miso-csatnextdayshorttermreserverequirement-api
 - baseURL: https://public-api.misoenergy.org
   baseurl_source: declared
   conformant_ops: 0
   description: The CsatSupplyDemand API from MISO — 1 operation(s) for csatsupplydemand.
   name: MISO Csat Supply Demand API
+  phrasing_intents:
+  - id: getCsatSupplyDemand
+    intent: Get CSAT supply and demand data
+    question: What is the current supply and demand balance on the CSAT?
+  phrasing_ops: 1
   slug: miso-csatsupplydemand-api
 - baseURL: https://public-api.misoenergy.org
   baseurl_source: declared
   conformant_ops: 3
   description: The FuelMix API from MISO — 3 operation(s) for fuelmix.
   name: MISO Fuel Mix API
+  phrasing_intents:
+  - id: getFuelMix
+    intent: Get the full fuel mix dataset
+    question: Where is the full fuel mix dataset behind the public display?
+  - id: getFuelMixToday
+    intent: Get today's fuel mix
+    question: What is the fuel mix for today?
+  - id: getFuelMixYesterday
+    intent: Get yesterday's fuel mix
+    question: What did the fuel mix look like yesterday?
+  phrasing_ops: 3
   slug: miso-fuelmix-api
 - baseURL: https://public-api.misoenergy.org
   baseurl_source: declared
   conformant_ops: 1
   description: The GenerationOutages API from MISO — 1 operation(s) for generationoutages.
   name: MISO Generation Outages API
+  phrasing_intents:
+  - id: getGenerationOutagesGetGenerationOutagesPlusMinusFiveDays
+    intent: Get generation outages for ±5 days
+    question: What generation outages are reported for the next five days?
+  phrasing_ops: 1
   slug: miso-generationoutages-api
 - baseURL: https://apim.misoenergy.org/lgi
   baseurl_source: contract
   description: The Historical API from MISO — 1 operation(s) for historical.
   name: MISO Historical API
+  phrasing_intents:
+  - id: get-v1-historical-date-interchange-net-scheduled
+    intent: Get net scheduled interchange by date
+    question: How much electricity did a balancing authority import or export on a given day?
+  phrasing_ops: 1
   slug: miso-historical-api
 - baseURL: https://cce.midwestiso.org/dart2
   baseurl_source: contract
   description: The IMM API from MISO — 1 operation(s) for imm.
   name: MISO IMM API
+  phrasing_intents:
+  - id: getParticipantImmOffer
+    intent: Get a participant's IMM resource assignment
+    question: What resource assignments did a participant offer to an Independent Market Monitor?
+  phrasing_ops: 1
   slug: miso-imm-api
 - baseURL: https://public-api.misoenergy.org
   baseurl_source: declared
   conformant_ops: 9
   description: The Interchange API from MISO — 9 operation(s) for interchange.
   name: MISO Interchange API
+  phrasing_intents:
+  - id: getInterchangeGetNai
+    intent: Get net actual interchange (NAI)
+    question: What is the net actual interchange between MISO and its neighbors right now?
+  - id: getInterchangeGetNaiFiveMinute
+    intent: Get five-minute net actual interchange
+    question: Is there a five-minute net actual interchange series?
+  - id: getInterchangeGetNaiImports
+    intent: Get net actual interchange imports
+    question: Which areas are importing net actual interchange into MISO?
+  - id: getInterchangeGetNsi
+    intent: Get net scheduled interchange
+    question: What is the net scheduled interchange between MISO and its neighbors?
+  - id: getInterchangeGetNsiFiveMinute
+    intent: Get five-minute net scheduled interchange
+    question: Is there a five-minute net scheduled interchange series?
+  - id: getInterchangeGetNsiMISO
+    intent: Get MISO's net scheduled interchange
+    question: What does MISO schedule for its own net interchange?
+  - id: getInterchangeGetNsiMISOFiveMinute
+    intent: Get MISO's five-minute net scheduled interchange
+    question: Where can I find the data behind MISO's Net Scheduled Interchange (MISO) display at five-minute resolution?
+  - id: getInterchangeGetNsiMISOOneMinute
+    intent: Get one-minute MISO net scheduled interchange
+    question: Is there a one-minute MISO net scheduled interchange series?
+  phrasing_ops: 9
   slug: miso-interchange-api
 - baseURL: https://public-api.misoenergy.org
   baseurl_source: declared
   conformant_ops: 4
   description: The MarketPricing API from MISO — 6 operation(s) for marketpricing.
   name: MISO Market Pricing API
+  phrasing_intents:
+  - id: getMarketPricingGetAncillaryServicesMcp
+    intent: Get ancillary services MCP
+    question: What is the marginal cost of ancillary services in MISO?
+  - id: getMarketPricingGetExAnteLmp
+    intent: Get pre-market LMP
+    question: What were the expected locational marginal prices before the market cleared?
+  - id: getMarketPricingGetLmpConsolidatedTable
+    intent: Get the LMP consolidated table
+    question: Where is the consolidated LMP table that combines energy, congestion and loss?
+  - id: getMarketPricingGetRealTimeFiveMinExPostCurrent
+    intent: Get current real-time five-minute ex-post intervals
+    question: What were the five-minute real-time prices for the most recent interval?
+  - id: getMarketPricingGetRealTimeFiveMinExPostPrevious
+    intent: Get the previous real-time five-minute ex-post intervals
+    question: What were the five-minute real-time prices for the interval just before the current one?
+  - id: getMarketPricingGetRealTimeFiveMinExPostRolling
+    intent: Get rolling real-time five-minute ex-post intervals
+    question: Can I get a rolling window of five-minute real-time ex-post intervals?
+  phrasing_ops: 6
   slug: miso-marketpricing-api
 - baseURL: https://cce.midwestiso.org/dart2
   baseurl_source: contract
   description: The Model API from MISO — 1 operation(s) for model.
   name: MISO Model API
+  phrasing_intents:
+  - id: getPnodes
+    intent: List price nodes
+    question: What price nodes are available for a given operating day?
+  phrasing_ops: 1
   slug: miso-model-api
 - baseURL: https://cce.midwestiso.org/dart2
   baseurl_source: contract
   description: The Notifications API from MISO — 6 operation(s) for notifications.
   name: MISO Notifications API
+  phrasing_intents:
+  - id: getResourceStartStopNotificationHistory
+    intent: List resource start/stop notifications
+    question: Which resource start and stop messages were sent to a participant on a given day?
+  - id: getDispatchInstructionNotificationHistory
+    intent: List dispatch instruction notifications
+    question: What dispatch instructions were sent to a participant on a given day?
+  - id: getReserveZoneStudyStatusNotificationHistory
+    intent: List reserve zone study status notifications
+    question: Which reserve zone study status notifications were sent to a participant?
+  - id: getEmergencyNotificationHistory
+    intent: List emergency notifications
+    question: What emergency messages were issued by the market operator?
+  - id: getCRDeploymentNotificationHistory
+    intent: List contingency reserve deployment notifications
+    question: Which contingency reserve deployment messages were sent to a participant?
+  - id: getFinancialContractScheduleConfirmationHistory
+    intent: List financial contract schedule confirmation notifications
+    question: Which financial contract schedule confirmation messages were sent to a participant?
+  phrasing_ops: 6
   slug: miso-notifications-api
 - baseURL: https://cce.midwestiso.org/dart2
   baseurl_source: contract
   description: The Notifications Format API from MISO — 7 operation(s) for notifications format.
   name: MISO Notifications Format API
+  phrasing_intents:
+  - id: postCaseEventNotificationFormat
+    intent: Send a case event notification
+    question: How do I publish a case event notification to participants?
+  - id: postContingencyReserveNotificationFormat
+    intent: Send a contingency reserve notification
+    question: How do I notify participants of a contingency reserve event?
+  - id: postEmergencyNotificationFormat
+    intent: Send an emergency notification
+    question: How do I alert participants about an emergency?
+  - id: postDispatchInstructionNotificationFormat
+    intent: Send a dispatch instruction notification
+    question: How do I publish a dispatch instruction to participants?
+  - id: postFinancialContractScheduleNotificationFormat
+    intent: Send a contract schedule confirmation notification
+    question: How do I confirm a financial contract's schedule to participants?
+  - id: postReserveZoneStudyStatusNotificationFormat
+    intent: Send a reserve zone study status notification
+    question: How do I notify participants of a reserve zone study status?
+  - id: postResourceStartStopNotificationFormat
+    intent: Send a resource start/stop notification
+    question: How do I notify participants when a resource starts or stops?
+  phrasing_ops: 7
   slug: miso-notifications-format-api
 - baseURL: https://cce.midwestiso.org/dart2
   baseurl_source: contract
   description: The Offer API from MISO — 7 operation(s) for offer.
   name: MISO Offer API
+  phrasing_intents:
+  - id: getOfferRampRateCurves
+    intent: Get real-time ramp rate curves for a participant
+    question: What are the hourly ramp rate curves for a real-time participant on a given day?
+  - id: postOfferRampRateCurves
+    intent: Submit real-time ramp rate curves for a participant
+    question: How do I submit hourly ramp rate curves for a real-time participant?
+  - id: getCombinedCycleResourceDay
+    intent: Get combined cycle status for a participant
+    question: What is the combined cycle status for a participant on a given day?
+  - id: postCombinedCycleResourceDay
+    intent: Submit combined cycle status for a participant
+    question: How do I report combined cycle status for a participant?
+  - id: getScheduleOfferOverrides
+    intent: Get regulation offer overrides for a participant
+    question: Which regulation offers have been overridden for a participant on a given day?
+  - id: getQualificationStatus
+    intent: Get qualification status flags for a participant
+    question: Are a participant's offers qualified for a given day?
+  - id: getScheduleOffer
+    intent: Get a participant's daily schedule offers
+    question: What daily schedule offers has a participant submitted?
+  - id: postScheduleOffer
+    intent: Submit a participant's daily schedule offers
+    question: How do I submit daily schedule offers for a participant?
+  phrasing_ops: 12
   slug: miso-offer-api
 - baseURL: https://public-api.misoenergy.org
   baseurl_source: declared
   conformant_ops: 1
   description: The RealTimeRSGCommitments API from MISO — 1 operation(s) for realtimersgcommitments.
   name: MISO Real Time RSG Commitments API
+  phrasing_intents:
+  - id: getRealTimeRSGCommitments
+    intent: Get real-time RSG commitment data
+    question: What are the real-time reliability must-run generator commitments?
+  phrasing_ops: 1
   slug: miso-realtimersgcommitments-api
 - baseURL: https://public-api.misoenergy.org
   baseurl_source: declared
   conformant_ops: 1
   description: The RealTimeTotalLoad API from MISO — 1 operation(s) for realtimetotalload.
   name: MISO Real Time Total Load API
+  phrasing_intents:
+  - id: getRealTimeTotalLoad
+    intent: Get the real-time total load
+    question: What is the total load on the grid right now?
+  phrasing_ops: 1
   slug: miso-realtimetotalload-api
 - baseURL: https://public-api.misoenergy.org
   baseurl_source: declared
   conformant_ops: 1
   description: The RegionalDirectionalTransfer API from MISO — 1 operation(s) for regionaldirectionaltransfer.
   name: MISO Regional Directional Transfer API
+  phrasing_intents:
+  - id: getRegionalDirectionalTransfer
+    intent: Get regional directional transfer data
+    question: What direction are power flows moving between regions?
+  phrasing_ops: 1
   slug: miso-regionaldirectionaltransfer-api
 - baseURL: https://cce.midwestiso.org/dart2
   baseurl_source: contract
   description: The Reports API from MISO — 14 operation(s) for reports.
   name: MISO Reports API
+  phrasing_intents:
+  - id: getDayAheadLmpExAnte
+    intent: Get Day-Ahead LMP Ex-Ante prices
+    question: What were the Day-Ahead LMP Ex-Ante prices for a pricing node on a given day?
+  - id: getDayAheadLmpExPost
+    intent: Get Day-Ahead LMP Ex-Post prices
+    question: What were the final Day-Ahead LMP Ex-Post prices for a node?
+  - id: getLFHourly
+    intent: Get hourly load forecast for a control area
+    question: What was the hourly load forecast for a control area on a given day?
+  - id: getRealTimeLmpExAnte
+    intent: Get Real-Time LMP Ex-Ante prices
+    question: What were the Real-Time LMP Ex-Ante prices for a node in a 5-minute interval?
+  - id: getRealTimeLmpExPost
+    intent: Get Real-Time LMP Ex-Post prices
+    question: What were the final Real-Time LMP Ex-Post prices for a node?
+  - id: getRealTimeIntgLmp
+    intent: Get integrated hourly Real-Time LMP
+    question: What is the time-weighted hourly total of Real-Time LMP for a node?
+  - id: getLocationalResult
+    intent: Get Day-Ahead locational results for a participant
+    question: What were the Day-Ahead locational results for a participant's offers and bids?
+  - id: getDistributionFactors
+    intent: Get state estimator distribution factors
+    question: How are bus node loads distributed to an aggregate node?
+  phrasing_ops: 14
   slug: miso-reports-api
 - baseURL: https://cce.midwestiso.org/dart2
   baseurl_source: contract
   description: The Reserves API from MISO — 6 operation(s) for reserves.
   name: MISO Reserves API
+  phrasing_intents:
+  - id: getMkWideDemandDay
+    intent: Get system-wide regulation and contingency reserve needs
+    question: What is the system-wide regulation and contingency reserve requirement for a given day?
+  - id: getZonalDemandCurveDay
+    intent: Get zonal demand curves
+    question: What zonal demand curves are available for a given day?
+  - id: getMkWideDemandCurveDay
+    intent: Get market-wide demand curves
+    question: What market-wide demand curves are published for a day?
+  - id: getZonalDemandRequirements
+    intent: Get zonal regulation and contingency reserve needs
+    question: What zonal regulation and contingency reserve requirements exist for a day?
+  - id: getDayAheadRampCapReq
+    intent: Get day-ahead ramp capability requirements
+    question: What hourly ramp capability requirements were used in the Day-Ahead market?
+  - id: getRealTimeRampCapReq
+    intent: Get real-time ramp capability requirements
+    question: What 5-minute interval ramp capability requirements exist in the Real-Time market?
+  phrasing_ops: 6
   slug: miso-reserves-api
 - baseURL: https://public-api.misoenergy.org
   baseurl_source: declared
   conformant_ops: 1
   description: The Snapshot API from MISO — 1 operation(s) for snapshot.
   name: MISO Snapshot API
+  phrasing_intents:
+  - id: getSnapshot
+    intent: Get the MISO snapshot
+    question: What does the MISO snapshot show?
+  phrasing_ops: 1
   slug: miso-snapshot-api
 - baseURL: https://cce.midwestiso.org/dart2
   baseurl_source: contract
   description: The Transactions API from MISO — 5 operation(s) for transactions.
   name: MISO Transactions API
+  phrasing_intents:
+  - id: getTransactionEvents
+    intent: List transaction events over a date range
+    question: Can I list all transaction events submitted by a participant between two dates?
+  - id: getTransactionEvent
+    intent: Get one transaction event by MRID
+    question: How do I look up a single transaction event by its MRID?
+  - id: getParticipantTransactionEvents
+    intent: List a participant's transaction events
+    question: Which transaction events did a participant submit?
+  - id: getTransactionEventPayloads
+    intent: List payloads for a transaction event
+    question: What payload documents were attached to a transaction event?
+  - id: getTransactionEventPayload
+    intent: Get one payload type from a transaction event
+    question: Can I fetch just the settlement or schedule payload of a transaction event?
+  phrasing_ops: 5
   slug: miso-transactions-api
 - baseURL: https://public-api.misoenergy.org
   baseurl_source: declared
   description: The Weather API from MISO — 1 operation(s) for weather.
   name: MISO Weather API
+  phrasing_intents:
+  - id: getV{version}Weather
+    intent: Get weather data for all stations
+    question: What is the current weather across all MISO stations?
+  phrasing_ops: 1
   slug: miso-weather-api
 - baseURL: https://public-api.misoenergy.org
   baseurl_source: declared
   conformant_ops: 4
   description: The WindSolar API from MISO — 7 operation(s) for windsolar.
   name: MISO Wind Solar API
+  phrasing_intents:
+  - id: getWindSolarGetCombined
+    intent: Get combined wind and solar generation
+    question: How much wind and solar generation is there combined right now?
+  - id: getWindSolarGetsolar
+    intent: Get solar generation data
+    question: How much solar energy is being generated across MISO right now?
+  - id: getWindSolarGetsolaractual
+    intent: Get actual solar generation
+    question: How much solar generation is actually happening right now?
+  - id: getWindSolarGetsolarforecast
+    intent: Get forecasted solar generation
+    question: What does solar generation look like in the forecast?
+  - id: getWindSolarGetwind
+    intent: Get wind generation data
+    question: How much wind energy is being generated across MISO right now?
+  - id: getWindSolarGetwindactual
+    intent: Get actual wind generation
+    question: How much wind generation is actually happening right now?
+  - id: getWindSolarGetwindforecast
+    intent: Get forecasted wind generation
+    question: What does wind generation look like in the forecast?
+  phrasing_ops: 7
   slug: miso-windsolar-api
 - baseURL: https://apim.misoenergy.org/lgi
   baseurl_source: declared
   description: The Day Ahead API from MISO, for day ahead.
   name: MISO Day Ahead API
+  phrasing_intents:
+  - id: get-v1-day-ahead-date-demand
+    intent: Get day-ahead cleared demand
+    question: What demand did MISO clear for each region in the day-ahead market?
+  - id: get-v1-day-ahead-date-generation-cleared-physical
+    intent: Get day-ahead physical generation cleared
+    question: How much physical generation was cleared in the day-ahead market?
+  - id: get-v1-day-ahead-date-generation-cleared-virtual
+    intent: Get day-ahead virtual generation cleared
+    question: What virtual generation was cleared in the day-ahead market?
+  - id: get-v1-day-ahead-date-generation-fuel-type
+    intent: Get day-ahead generation fuel mix
+    question: What fuel mix cleared in the day-ahead market?
+  - id: get-v1-day-ahead-date-generation-offered-ecomax
+    intent: Get day-ahead economic maximum offered generation
+    question: What was the economic maximum generators offered in the day-ahead?
+  - id: get-v1-day-ahead-date-generation-offered-ecomin
+    intent: Get generators' day-ahead economic min offers
+    question: How much economic minimum generation are generators offering for each region on a day-ahead basis?
+  - id: get-v1-day-ahead-date-interchange-net-scheduled
+    intent: Get day-ahead net scheduled interchange
+    question: What net scheduled interchange cleared in the day-ahead?
+  - id: get-v1-day-ahead-date-asm-exante
+    intent: Get day-ahead ancillary services ex-ante prices
+    question: What were the ex-ante ancillary services prices for the day-ahead?
+  phrasing_ops: 11
   slug: miso-day-ahead-api
 - baseURL: https://apim.misoenergy.org/lgi
   baseurl_source: declared
   description: The Forecast API from MISO, for forecast.
   name: MISO Forecast API
+  phrasing_intents:
+  - id: get-v1-forecast-date-load
+    intent: Get the medium-term load forecast
+    question: What is the medium-term load forecast for each region and zone?
+  - id: get-v1-forecast-date-outage
+    intent: Get the outage forecast
+    question: How much generation capacity is forecast to be out of service?
+  - id: getRenewableForecastDay
+    intent: Get wind and solar 5-minute forecasts
+    question: What are the wind and solar 5-minute forecasts for a participant?
+  - id: getRealTimeDemandDay
+    intent: Get hourly load forecasts for a participant
+    question: What hourly load forecast has a participant submitted?
+  - id: postRealTimeDemandDay
+    intent: Submit an hourly load forecast
+    question: How do I submit an hourly load forecast for a participant?
+  - id: getDirForecast
+    intent: Get 5-minute DIR generation forecasts
+    question: What is the 5-minute generation capability forecast for dispatchable intermittent resources?
+  - id: postDirForecast
+    intent: Submit a 5-minute DIR forecast
+    question: How do I submit a 5-minute generation capability forecast for DIR resources?
+  - id: getDrrForecast
+    intent: Get 5-minute DRR reserve deployment forecasts
+    question: What is the 5-minute contingency reserve deployment forecast for DRR resources?
+  phrasing_ops: 9
   slug: miso-forecast-api
 - baseURL: https://apim.misoenergy.org/lgi
   baseurl_source: declared
   description: The Realtime API from MISO, for realtime.
   name: MISO Realtime API
+  phrasing_intents:
+  - id: get-v1-real-time-date-binding-constraint
+    intent: Count binding constraints in real time
+    question: How many binding constraints were there in the real-time market on a given day?
+  - id: get-v1-real-time-date-demand-actual
+    intent: Get actual load by region
+    question: What was the actual load in a region during the real-time market?
+  - id: get-v1-real-time-date-demand-forecast
+    intent: Get real-time cleared demand
+    question: What demand was cleared in the real-time market?
+  - id: get-v1-real-time-date-demand-load-state-estimator
+    intent: Get state estimator load by zone
+    question: What preliminary load did the state estimator report for a zone?
+  - id: get-v1-real-time-date-generation-cleared-supply
+    intent: Get real-time cleared generation
+    question: What generation was cleared in the real-time market?
+  - id: get-v1-real-time-date-generation-committed-ecomax
+    intent: Get committed generation ECOMAX
+    question: What is the economic maximum of committed generation?
+  - id: get-v1-real-time-date-generation-fuel-on-the-margin
+    intent: Get generation fuel on the margin
+    question: Which fuel type was on the margin in the real-time market?
+  - id: get-v1-real-time-date-generation-fuel-type
+    intent: Get the real-time fuel mix for a date
+    question: What was the coal and gas share of generation across MISO regions each hour on a given day?
+  phrasing_ops: 17
   slug: miso-realtime-api
 artifact_total: 210
 collections:
@@ -1015,14 +1442,14 @@ rules:
   slug: miso-rules
 score:
   band: strong
-  composite: 57.1
+  composite: 57.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.6
       facet: regulatory
       mean: 13.2
-      score: 16.7
+      score: 17.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1032,7 +1459,7 @@ score:
       weight: 0.1
     base: 57.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.14
+    uncapped: 57.22
   coverage:
     artifact_dirs: 42
     catalog_earned: 84.8
@@ -1040,7 +1467,7 @@ score:
     catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.1
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
@@ -1061,7 +1488,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 58.0
+  previous_composite: 57.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1077,9 +1504,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 16.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 17.2
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1098,12 +1525,16 @@ skill_count: 4
 skills:
 - name: analyze-miso-load-generation-and-interchange
   slug: miso-analyze-load-and-generation
+  url: https://artifacts.apis.io/miso/skills/miso-analyze-load-and-generation.md
 - name: pull-historical-miso-market-prices
   slug: miso-pull-historical-market-prices
+  url: https://artifacts.apis.io/miso/skills/miso-pull-historical-market-prices.md
 - name: read-real-time-miso-grid-conditions
   slug: miso-read-realtime-grid-conditions
+  url: https://artifacts.apis.io/miso/skills/miso-read-realtime-grid-conditions.md
 - name: track-real-time-miso-prices-and-binding-constraints
   slug: miso-track-realtime-prices-and-constraints
+  url: https://artifacts.apis.io/miso/skills/miso-track-realtime-prices-and-constraints.md
 slug: miso
 tags:
 - Energy

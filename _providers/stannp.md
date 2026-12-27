@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -543,7 +545,7 @@ score:
     catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 74.5
     contract_governance: 41.7
@@ -551,7 +553,7 @@ score:
     developer_ergonomics: 72.7
     discoverability: 73.2
     operational_transparency: 64.3
-  previous_composite: 69.3
+  previous_composite: 69.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -568,8 +570,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 32.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -596,12 +598,16 @@ skill_count: 4
 skills:
 - name: Build, price and book a Stannp campaign
   slug: stannp-build-and-book-a-campaign
+  url: https://artifacts.apis.io/stannp/skills/stannp-build-and-book-a-campaign.md
 - name: Send a single Stannp postcard
   slug: stannp-send-a-single-postcard
+  url: https://artifacts.apis.io/stannp/skills/stannp-send-a-single-postcard.md
 - name: Send a transactional Stannp letter
   slug: stannp-send-a-transactional-letter
+  url: https://artifacts.apis.io/stannp/skills/stannp-send-a-transactional-letter.md
 - name: Sync recipients into Stannp and track engagement
   slug: stannp-sync-recipients-and-track-engagement
+  url: https://artifacts.apis.io/stannp/skills/stannp-sync-recipients-and-track-engagement.md
 slug: stannp
 tags:
 - Direct Mail

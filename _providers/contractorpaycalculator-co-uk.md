@@ -255,8 +255,10 @@ skill_count: 2
 skills:
 - name: calculate-take-home-pay
   slug: contractorpaycalculator-co-uk-calculate-take-home-pay
+  url: https://artifacts.apis.io/contractorpaycalculator-co-uk/skills/contractorpaycalculator-co-uk-calculate-take-home-pay.md
 - name: submit-an-enquiry
   slug: contractorpaycalculator-co-uk-submit-an-enquiry
+  url: https://artifacts.apis.io/contractorpaycalculator-co-uk/skills/contractorpaycalculator-co-uk-submit-an-enquiry.md
 slug: contractorpaycalculator-co-uk
 tags:
 - Company

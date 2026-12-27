@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,19 +48,24 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: agent
+  href: https://artifacts.apis.io/mobeus/llms/mobeus-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/mobeus-llms.txt
 - group: other
   href: https://artifacts.apis.io/mobeus/hosts/mobeus-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/mobeus-hosts.yml
 - group: other
   href: https://artifacts.apis.io/mobeus/vendors/mobeus-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/mobeus-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/mobeus/security/mobeus-domain-security.yml
@@ -68,43 +75,65 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.nasdaqprivatemarket.com/
+  url: https://mobeus.ai
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://mobeus.ai/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://mobeus.ai/privacy
+coverage:
+  checked: '2026-12-21'
+  detail: No OpenAPI or other machine-readable contract found on any discovered API host.
+  evidence:
+  - status: 404
+    url: https://bn-mcp-api.mobeus.com/openapi.json
+  - status: 404
+    url: https://mcp-api.mobeus.com/openapi.json
+  - status: 404
+    url: https://mobeus.ai/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-12-16'
-description: 'Mobeus is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Mobeus is a venture platform that aims to reshape the future of venture capital by removing capital as a barrier and focusing on adoption as the product. It supports founders with autonomous agents that build, launch, and grow businesses, starting with its first venture Livecast. The platform provides tools, resources, and a community to help startups succeed without traditional funding constraints.
+image: https://mobeus.ai/assets/og-image.png
 layout: provider
 modified: '2026-12-16'
 name: Mobeus
 nav: Providers
 network: true
-overview: Mobeus is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: Mobeus is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Venture, Platform, Startups, Artificial Intelligence, and Funding.
 random_paper: 11
 score:
   band: minimal
-  composite: 1.0
+  composite: 8.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.63
+      contribution: -0.76
       facet: regulatory
       mean: 15.1
-      score: 4.2
+      score: 10.0
       weight: 0.15
-    base: 2.68
+    base: 8.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 1.05
+    uncapped: 8.18
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 15.0
+    artifact_dirs: 8
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 7.2
   facets:
-    access_clarity: 0.0
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
+    discoverability: 55.4
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -112,18 +141,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
+  previous_composite: 1.0
   provenance:
-    mcp: derived
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 10.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -132,9 +161,14 @@ security:
 - kind: domain-security
   name: Mobeus Domain Security
   slug: mobeus-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: mobeus
 tags:
+- Venture
+- Platform
+- Startups
+- Artificial Intelligence
+- Funding
 - Company
-website: https://www.nasdaqprivatemarket.com/
+website: https://mobeus.ai
 ---

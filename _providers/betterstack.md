@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 57.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -568,8 +570,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 44.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -596,12 +598,16 @@ skill_count: 4
 skills:
 - name: betterstack-cover-a-cron-job-with-a-heartbeat
   slug: betterstack-cover-a-cron-job-with-a-heartbeat
+  url: https://artifacts.apis.io/betterstack/skills/betterstack-cover-a-cron-job-with-a-heartbeat.md
 - name: betterstack-provision-uptime-monitor
   slug: betterstack-provision-uptime-monitor
+  url: https://artifacts.apis.io/betterstack/skills/betterstack-provision-uptime-monitor.md
 - name: betterstack-report-service-availability
   slug: betterstack-report-service-availability
+  url: https://artifacts.apis.io/betterstack/skills/betterstack-report-service-availability.md
 - name: betterstack-triage-and-resolve-incident
   slug: betterstack-triage-and-resolve-incident
+  url: https://artifacts.apis.io/betterstack/skills/betterstack-triage-and-resolve-incident.md
 slug: betterstack
 tags:
 - Observability

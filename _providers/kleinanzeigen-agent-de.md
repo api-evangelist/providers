@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 68.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -61,31 +63,85 @@ apis:
   baseurl_source: declared
   description: The Ads API from kleinanzeigen-agent-de — 4 operation(s) for ads.
   name: kleinanzeigen-agent-de Ads API
+  phrasing_intents:
+  - id: getKleinanzeigenAd
+    intent: Get the details of a live ad
+    question: What does a live Kleinanzeigen ad contain?
+  - id: getKleinanzeigenAdStatus
+    intent: Check the status of a live ad
+    question: Is a live ad still active?
+  - id: getKleinanzeigenSimilarAds
+    intent: Find ads similar to one
+    question: Which other ads are similar to this one?
+  - id: getKleinanzeigenAdSellerAds
+    intent: List other ads from an ad's seller
+    question: What other ads has the same seller posted?
+  phrasing_ops: 4
   slug: kleinanzeigen-agent-de-ads-api
 - baseURL: https://api.kleinanzeigen-agent.de/api/v2/kleinanzeigen
   baseurl_source: declared
   description: The Categories API from kleinanzeigen-agent-de — 3 operation(s) for categories.
   name: kleinanzeigen-agent-de Categories API
+  phrasing_intents:
+  - id: listKleinanzeigenCategories
+    intent: List the Kleinanzeigen category tree
+    question: What categories and subcategories does Kleinanzeigen have?
+  - id: getKleinanzeigenCategoryMetadata
+    intent: Get metadata for a category
+    question: What does a Kleinanzeigen category contain, like its name and description?
+  - id: getKleinanzeigenCategorySearchMetadata
+    intent: Get searchable attributes of a category
+    question: Which attributes can I search listings in a category by?
+  phrasing_ops: 3
   slug: kleinanzeigen-agent-de-categories-api
 - baseURL: https://api.kleinanzeigen-agent.de/api/v2/kleinanzeigen
   baseurl_source: declared
   description: The History API from kleinanzeigen-agent-de — 1 operation(s) for history.
   name: kleinanzeigen-agent-de History API
+  phrasing_intents:
+  - id: searchKleinanzeigenHistory
+    intent: Search the recorded Kleinanzeigen listing archive
+    question: Can I search the archive of recorded Kleinanzeigen listings by title?
+  phrasing_ops: 1
   slug: kleinanzeigen-agent-de-history-api
 - baseURL: https://api.kleinanzeigen-agent.de/api/v2/kleinanzeigen
   baseurl_source: declared
   description: The Locations API from kleinanzeigen-agent-de — 2 operation(s) for locations.
   name: kleinanzeigen-agent-de Locations API
+  phrasing_intents:
+  - id: searchKleinanzeigenLocations
+    intent: Search Kleinanzeigen locations
+    question: How do I find Kleinanzeigen locations by name or coordinates?
+  - id: getKleinanzeigenLocation
+    intent: Get a Kleinanzeigen location
+    question: How do I look up one Kleinanzeigen location by its ID?
+  phrasing_ops: 2
   slug: kleinanzeigen-agent-de-locations-api
 - baseURL: https://api.kleinanzeigen-agent.de/api/v2/kleinanzeigen
   baseurl_source: declared
   description: The Search API from kleinanzeigen-agent-de — 2 operation(s) for search.
   name: kleinanzeigen-agent-de Search API
+  phrasing_intents:
+  - id: searchKleinanzeigen
+    intent: Search live Kleinanzeigen listings
+    question: How do I find a used car for sale on Kleinanzeigen near a location?
+  - id: getKleinanzeigenSearchCategoryCounts
+    intent: Count listings per category
+    question: How many listings are in each category for a search term?
+  phrasing_ops: 2
   slug: kleinanzeigen-agent-de-search-api
 - baseURL: https://api.kleinanzeigen-agent.de/api/v2/kleinanzeigen
   baseurl_source: declared
   description: The Sellers API from kleinanzeigen-agent-de — 2 operation(s) for sellers.
   name: kleinanzeigen-agent-de Sellers API
+  phrasing_intents:
+  - id: getKleinanzeigenSellerProfile
+    intent: Get a seller's public profile
+    question: What does a particular seller's public profile look like?
+  - id: getKleinanzeigenSellerAds
+    intent: List a seller's live ads
+    question: Which ads is a particular seller currently running?
+  phrasing_ops: 2
   slug: kleinanzeigen-agent-de-sellers-api
 artifact_total: 18
 common:
@@ -324,13 +380,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 45.53
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 53.2
     catalog_earned_first_party: 0.0
     catalog_gap: 61.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
@@ -352,7 +408,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.0
+  previous_composite: 45.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -369,8 +425,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -390,10 +446,13 @@ skill_count: 3
 skills:
 - name: get-ad-details
   slug: kleinanzeigen-agent-de-get-ad-details
+  url: https://artifacts.apis.io/kleinanzeigen-agent-de/skills/kleinanzeigen-agent-de-get-ad-details.md
 - name: get-seller-ads
   slug: kleinanzeigen-agent-de-get-seller-ads
+  url: https://artifacts.apis.io/kleinanzeigen-agent-de/skills/kleinanzeigen-agent-de-get-seller-ads.md
 - name: search-listings
   slug: kleinanzeigen-agent-de-search-listings
+  url: https://artifacts.apis.io/kleinanzeigen-agent-de/skills/kleinanzeigen-agent-de-search-listings.md
 slug: kleinanzeigen-agent-de
 tags:
 - Search

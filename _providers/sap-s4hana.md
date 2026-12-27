@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -63,31 +65,88 @@ apis:
   baseurl_source: spec
   description: Operations on header and item partner functions
   name: SAP S/4HANA Partners API
+  phrasing_intents:
+  - id: listSalesOrderPartners
+    intent: List partner functions on a sales order
+    question: Who are the sold-to, ship-to, bill-to and payer partners on a sales order?
+  phrasing_ops: 1
   slug: sap-s4hana-partners-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: spec
   description: Operations on header and item pricing elements
   name: SAP S/4HANA Pricing Elements API
+  phrasing_intents:
+  - id: listSalesOrderPricingElements
+    intent: List header pricing conditions for a sales order
+    question: What prices, discounts and freight charges are on a sales order header?
+  - id: listSalesOrderItemPricingElements
+    intent: List item pricing conditions for a sales order item
+    question: What price and discount does one item on a sales order carry?
+  phrasing_ops: 2
   slug: sap-s4hana-pricing-elements-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: spec
   description: Operations on sales order line items
   name: SAP S/4HANA Sales Order Items API
+  phrasing_intents:
+  - id: listSalesOrderItems
+    intent: List the items of a sales order
+    question: What line items are on a particular sales order?
+  - id: createSalesOrderItem
+    intent: Add a line item to a sales order
+    question: How do I add a new product line to an existing sales order?
+  - id: getSalesOrderItem
+    intent: Get one item on a sales order
+    question: What quantity and pricing does a specific order item have?
+  - id: updateSalesOrderItem
+    intent: Change an existing order item
+    question: How do I change the quantity on an order item?
+  - id: deleteSalesOrderItem
+    intent: Delete a line item from a sales order
+    question: How do I remove an item from a sales order?
+  phrasing_ops: 5
   slug: sap-s4hana-sales-order-items-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: spec
   description: Operations on sales order header records
   name: SAP S/4HANA Sales Orders API
+  phrasing_intents:
+  - id: listSalesOrders
+    intent: List sales orders
+    question: Which sales orders exist in S/4HANA?
+  - id: createSalesOrder
+    intent: Create a sales order
+    question: How do I create a new sales order in S/4HANA?
+  - id: getSalesOrder
+    intent: Get a sales order
+    question: How do I view one sales order?
+  - id: updateSalesOrder
+    intent: Update a sales order header
+    question: How do I change the delivery date on an existing sales order?
+  - id: deleteSalesOrder
+    intent: Delete a sales order
+    question: How do I delete a sales order?
+  phrasing_ops: 5
   slug: sap-s4hana-sales-orders-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: spec
   description: Operations on item schedule lines for delivery scheduling
   name: SAP S/4HANA Schedule Lines API
+  phrasing_intents:
+  - id: listSalesOrderItemScheduleLines
+    intent: List schedule lines for a sales order item
+    question: What quantities and delivery dates are confirmed for a sales order item?
+  phrasing_ops: 1
   slug: sap-s4hana-schedule-lines-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: spec
   description: Operations on header and item text records
   name: SAP S/4HANA Text API
+  phrasing_intents:
+  - id: listSalesOrderTexts
+    intent: Get the text records on a sales order
+    question: What notes and comments are on a sales order?
+  phrasing_ops: 1
   slug: sap-s4hana-text-api
 artifact_total: 97
 collections:
@@ -640,14 +699,14 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: developing
-  composite: 43.5
+  composite: 43.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.21
+      contribution: 3.29
       facet: regulatory
       mean: 18.8
-      score: 40.2
+      score: 40.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -657,15 +716,15 @@ score:
       weight: 0.1
     base: 41.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.51
+    uncapped: 43.59
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 53.0
     catalog_earned_first_party: 0.0
     catalog_gap: 62.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.1
   facets:
     access_clarity: 25.5
     contract_governance: 31.8
@@ -673,7 +732,7 @@ score:
     developer_ergonomics: 16.9
     discoverability: 53.6
     operational_transparency: 33.3
-  previous_composite: 43.2
+  previous_composite: 43.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -689,9 +748,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 40.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 40.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -714,6 +773,7 @@ skill_count: 1
 skills:
 - name: sap-s4hana-create-sales-order
   slug: sap-s4hana-create-sales-order
+  url: https://artifacts.apis.io/sap-s4hana/skills/sap-s4hana-create-sales-order.md
 slug: sap-s4hana
 tags:
 - Business Applications

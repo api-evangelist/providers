@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - baseURL: https://api.dimensionlabs.io
@@ -322,8 +324,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 21.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -343,10 +345,13 @@ skill_count: 3
 skills:
 - name: Discover the Dimension Labs Export API surface
   slug: dashbot-discover-export-endpoints
+  url: https://artifacts.apis.io/dashbot/skills/dashbot-discover-export-endpoints.md
 - name: Export Dimension Labs enrichment data
   slug: dashbot-export-enrichment-data
+  url: https://artifacts.apis.io/dashbot/skills/dashbot-export-enrichment-data.md
 - name: Ingest conversation data into Dimension Labs
   slug: dashbot-ingest-conversation-data
+  url: https://artifacts.apis.io/dashbot/skills/dashbot-ingest-conversation-data.md
 slug: dashbot
 tags:
 - Company

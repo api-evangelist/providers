@@ -254,8 +254,10 @@ skill_count: 2
 skills:
 - name: calculate-commercial-mortgage-repayments
   slug: commercialmortgagecalculator-uk-calculate-repayments
+  url: https://artifacts.apis.io/commercialmortgagecalculator-uk/skills/commercialmortgagecalculator-uk-calculate-repayments.md
 - name: submit-commercial-mortgage-enquiry
   slug: commercialmortgagecalculator-uk-submit-enquiry
+  url: https://artifacts.apis.io/commercialmortgagecalculator-uk/skills/commercialmortgagecalculator-uk-submit-enquiry.md
 slug: commercialmortgagecalculator-uk
 tags:
 - Company

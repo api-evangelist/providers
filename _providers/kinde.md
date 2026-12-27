@@ -40,22 +40,24 @@ agent_readiness:
     mcp_server: templated
     mcp_tool_quality: na
     model_metadata: na
-    onboarding_descriptor: false
+    onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 51.3
-  scored_at: '2026-12-20'
+  score: 54.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 111
   human_in_the_loop: 13
@@ -70,6 +72,7 @@ apis:
   slug: kinde-mcp-server
 - baseURL: https://{subdomain}.kinde.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The API Keys API from Kinde — 3 operation(s) for api keys.
   name: Kinde API Keys API
   phrasing_intents:
@@ -95,6 +98,7 @@ apis:
   slug: kinde-api-keys-api
 - baseURL: https://{subdomain}.kinde.com/api/v1
   baseurl_source: declared
+  conformant_ops: 6
   description: The Applications API from Kinde — 7 operation(s) for applications.
   name: Kinde Applications API
   phrasing_intents:
@@ -126,6 +130,7 @@ apis:
   slug: kinde-applications-api
 - baseURL: https://{subdomain}.kinde.com/api/v1
   baseurl_source: declared
+  conformant_ops: 3
   description: The Billing Agreements API from Kinde — 1 operation(s) for billing agreements.
   name: Kinde Billing Agreements API
   phrasing_intents:
@@ -172,6 +177,7 @@ apis:
   slug: kinde-billing-meter-usage-api
 - baseURL: https://{subdomain}.kinde.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Business API from Kinde — 1 operation(s) for business.
   name: Kinde Business API
   phrasing_intents:
@@ -185,6 +191,7 @@ apis:
   slug: kinde-business-api
 - baseURL: https://{subdomain}.kinde.com/api/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: The Callbacks API from Kinde — 2 operation(s) for callbacks.
   name: Kinde Callbacks API
   phrasing_intents:
@@ -232,6 +239,7 @@ apis:
   slug: kinde-connected-apps-api
 - baseURL: https://{subdomain}.kinde.com/api/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: The Connections API from Kinde — 2 operation(s) for connections.
   name: Kinde Connections API
   phrasing_intents:
@@ -257,6 +265,7 @@ apis:
   slug: kinde-connections-api
 - baseURL: https://{subdomain}.kinde.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Directories API from Kinde — 2 operation(s) for directories.
   name: Kinde Directories API
   phrasing_intents:
@@ -279,6 +288,7 @@ apis:
   slug: kinde-directories-api
 - baseURL: https://{subdomain}.kinde.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Environment variables API from Kinde — 2 operation(s) for environment variables.
   name: Kinde Environment variables API
   phrasing_intents:
@@ -301,6 +311,7 @@ apis:
   slug: kinde-environment-variables-api
 - baseURL: https://{subdomain}.kinde.com/api/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: The Environments API from Kinde — 5 operation(s) for environments.
   name: Kinde Environments API
   phrasing_intents:
@@ -351,6 +362,7 @@ apis:
   slug: kinde-feature-flags-api
 - baseURL: https://{subdomain}.kinde.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Identities API from Kinde — 1 operation(s) for identities.
   name: Kinde Identities API
   phrasing_intents:
@@ -367,6 +379,7 @@ apis:
   slug: kinde-identities-api
 - baseURL: https://{subdomain}.kinde.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Industries API from Kinde — 1 operation(s) for industries.
   name: Kinde Industries API
   phrasing_intents:
@@ -377,6 +390,7 @@ apis:
   slug: kinde-industries-api
 - baseURL: https://{subdomain}.kinde.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The MFA API from Kinde — 1 operation(s) for mfa.
   name: Kinde MFA API
   phrasing_intents:
@@ -387,6 +401,7 @@ apis:
   slug: kinde-mfa-api
 - baseURL: https://{subdomain}.kinde.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Organizations API from Kinde — 25 operation(s) for organizations.
   name: Kinde Organizations API
   phrasing_intents:
@@ -418,6 +433,7 @@ apis:
   slug: kinde-organizations-api
 - baseURL: https://{subdomain}.kinde.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Permissions API from Kinde — 3 operation(s) for permissions.
   name: Kinde Permissions API
   phrasing_intents:
@@ -440,6 +456,7 @@ apis:
   slug: kinde-permissions-api
 - baseURL: https://{subdomain}.kinde.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Properties API from Kinde — 3 operation(s) for properties.
   name: Kinde Properties API
   phrasing_intents:
@@ -462,6 +479,7 @@ apis:
   slug: kinde-properties-api
 - baseURL: https://{subdomain}.kinde.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Property Categories API from Kinde — 2 operation(s) for property categories.
   name: Kinde Property Categories API
   phrasing_intents:
@@ -478,6 +496,7 @@ apis:
   slug: kinde-property-categories-api
 - baseURL: https://{subdomain}.kinde.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Roles API from Kinde — 7 operation(s) for roles.
   name: Kinde Roles API
   phrasing_intents:
@@ -509,6 +528,7 @@ apis:
   slug: kinde-roles-api
 - baseURL: https://{subdomain}.kinde.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Search API from Kinde — 1 operation(s) for search.
   name: Kinde Search API
   phrasing_intents:
@@ -529,6 +549,7 @@ apis:
   slug: kinde-self-serve-portal-api
 - baseURL: https://{subdomain}.kinde.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Subscribers API from Kinde — 2 operation(s) for subscribers.
   name: Kinde Subscribers API
   phrasing_intents:
@@ -545,6 +566,7 @@ apis:
   slug: kinde-subscribers-api
 - baseURL: https://{subdomain}.kinde.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Timezones API from Kinde — 1 operation(s) for timezones.
   name: Kinde Timezones API
   phrasing_intents:
@@ -555,6 +577,7 @@ apis:
   slug: kinde-timezones-api
 - baseURL: https://{subdomain}.kinde.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Users API from Kinde — 11 operation(s) for users.
   name: Kinde Users API
   phrasing_intents:
@@ -586,6 +609,7 @@ apis:
   slug: kinde-users-api
 - baseURL: https://{subdomain}.kinde.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Webhooks API from Kinde — 4 operation(s) for webhooks.
   name: Kinde Webhooks API
   phrasing_intents:
@@ -611,6 +635,7 @@ apis:
   slug: kinde-webhooks-api
 - baseURL: https://{subdomain}.kinde.com/mcp
   baseurl_source: declared
+  conformant_ops: 3
   description: The APIs API from Kinde — 6 operation(s) for apis.
   name: Kinde APIs API
   phrasing_intents:
@@ -684,7 +709,7 @@ arazzos:
 - description: Create an org-overridable feature flag and set its value for one organization.
   name: Kinde Roll Out Feature Flag to Organization
   slug: kinde-rollout-feature-flag-workflow
-artifact_total: 111
+artifact_total: 114
 collections:
 - collection_type: postman
   name: Kinde Account API
@@ -789,6 +814,30 @@ collections:
   name: Kinde Account API Keys Webhooks API
   slug: open-kinde-webhooks-api
 common:
+- group: start
+  href: https://artifacts.apis.io/kinde/well-known/kinde-api-onboarding.json
+  title: API Onboarding Descriptor (derived from a recorded agent onboarding, 2026-12-26)
+  type: APIOnboarding
+  url: well-known/kinde-api-onboarding.json
+- group: auth
+  title: Operation Certification (live-call conformance, own business, 2026-12-26)
+  type: Certification
+  url: https://artifacts.apis.io/kinde/certification/status.yml
+- group: design
+  href: https://artifacts.apis.io/kinde/json-ld/kinde-agent-onboarding-howto.jsonld
+  title: 'HowTo: create and turn on a Kinde feature flag as an AI agent'
+  type: JSONLD
+  url: json-ld/kinde-agent-onboarding-howto.jsonld
+- group: design
+  href: https://artifacts.apis.io/kinde/json-ld/kinde-agent-onboarding-faq.jsonld
+  title: 'FAQ: agent onboarding with Kinde'
+  type: JSONLD
+  url: json-ld/kinde-agent-onboarding-faq.jsonld
+- group: agent
+  href: https://artifacts.apis.io/kinde/skills/kinde-agent-feature-flag-m2m.md
+  title: 'Skill: create and turn on a Kinde feature flag via M2M'
+  type: AgentSkill
+  url: skills/kinde-agent-feature-flag-m2m.md
 - group: other
   href: https://artifacts.apis.io/kinde/capabilities/kinde-capability-edges.yml
   title: Kinde Business Capability Map
@@ -1338,6 +1387,14 @@ json_structures:
   property_count: 0
   slug: kinde-user-structure
 jsonld:
+- class_count: 0
+  name: Kinde Agent Onboarding Faq Context
+  property_count: 0
+  slug: kinde-agent-onboarding-faq
+- class_count: 0
+  name: Kinde Agent Onboarding Howto Context
+  property_count: 0
+  slug: kinde-agent-onboarding-howto
 - class_count: 36
   name: Kinde Context
   property_count: 9
@@ -1354,10 +1411,10 @@ network: true
 overview: 'Kinde publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including API Keys API, Applications API, Billing Agreements API, and 28 more. Tagged areas include Authentication, Authorization, Customer Identity, Identity and Access Management, and OAuth.
 
 
-  The Kinde catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Kinde catalog on APIs.io includes 3 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Kinde''s developer surface includes authentication, developer portal, signup flow, pricing, engineering blog, changelog, GitHub presence, and 103 more developer resources.'
+  Kinde''s developer surface includes authentication, developer portal, signup flow, pricing, engineering blog, changelog, GitHub presence, and 108 more developer resources.'
 plans:
 - name: Kinde Plans Pricing
   plan_count: 6
@@ -1396,7 +1453,7 @@ rules:
   slug: kinde-rules
 score:
   band: exemplar
-  composite: 86.7
+  composite: 86.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1411,9 +1468,9 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 78.93
+    base: 78.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 86.73
+    uncapped: 86.76
   coverage:
     artifact_dirs: 51
     catalog_earned: 90.0
@@ -1421,15 +1478,15 @@ score:
     catalog_gap: 25.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 0.1
   facets:
     access_clarity: 100.0
     contract_governance: 45.5
-    contract_quality: 70.2
+    contract_quality: 70.3
     developer_ergonomics: 91.3
     discoverability: 68.3
     operational_transparency: 83.3
-  previous_composite: 89.3
+  previous_composite: 86.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1446,8 +1503,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1470,26 +1527,38 @@ security:
   name: Kinde Trust Center
   slug: kinde-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
-skill_count: 9
+skill_count: 10
 skills:
+- name: kinde-agent-feature-flag-m2m
+  slug: kinde-agent-feature-flag-m2m
+  url: https://artifacts.apis.io/kinde/skills/kinde-agent-feature-flag-m2m.md
 - name: kinde-assign-org-user-role
   slug: kinde-assign-org-user-role
+  url: https://artifacts.apis.io/kinde/skills/kinde-assign-org-user-role.md
 - name: kinde-create-organization-with-users
   slug: kinde-create-organization-with-users
+  url: https://artifacts.apis.io/kinde/skills/kinde-create-organization-with-users.md
 - name: kinde-create-role-with-permission
   slug: kinde-create-role-with-permission
+  url: https://artifacts.apis.io/kinde/skills/kinde-create-role-with-permission.md
 - name: kinde-end-user-self-serve-portal
   slug: kinde-end-user-self-serve-portal
+  url: https://artifacts.apis.io/kinde/skills/kinde-end-user-self-serve-portal.md
 - name: kinde-invite-user-to-organization
   slug: kinde-invite-user-to-organization
+  url: https://artifacts.apis.io/kinde/skills/kinde-invite-user-to-organization.md
 - name: kinde-migrate-user-with-password
   slug: kinde-migrate-user-with-password
+  url: https://artifacts.apis.io/kinde/skills/kinde-migrate-user-with-password.md
 - name: kinde-provision-user
   slug: kinde-provision-user
+  url: https://artifacts.apis.io/kinde/skills/kinde-provision-user.md
 - name: kinde-register-application-with-connection
   slug: kinde-register-application-with-connection
+  url: https://artifacts.apis.io/kinde/skills/kinde-register-application-with-connection.md
 - name: kinde-rollout-feature-flag
   slug: kinde-rollout-feature-flag
+  url: https://artifacts.apis.io/kinde/skills/kinde-rollout-feature-flag.md
 slug: kinde
 tags:
 - Authentication

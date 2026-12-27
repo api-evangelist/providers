@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.1
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -65,51 +67,158 @@ apis:
   baseurl_source: declared
   description: Retrieve details about enabled applications.
   name: Cobalt Applications API
+  phrasing_intents:
+  - id: listApplications
+    intent: List enabled applications
+    question: Which applications are enabled in Cobalt?
+  - id: getApplicationBySlug
+    intent: Get an application by slug
+    question: How do I look up an application's details from its slug?
+  phrasing_ops: 2
   slug: cobalt-applications-api
 - baseURL: https://api.gocobalt.io/api/v2
   baseurl_source: declared
   description: Generate hosted portal URLs for linked accounts.
   name: Cobalt Hosted API
+  phrasing_intents:
+  - id: createHostedPortalUrl
+    intent: Generate a hosted portal URL for a linked account
+    question: How do I give an end-customer a hosted portal to manage their integrations?
+  phrasing_ops: 1
   slug: cobalt-cobalt-hosted-api
 - baseURL: https://api.gocobalt.io/api/v2
   baseurl_source: declared
   description: Manage integration configurations for linked accounts.
   name: Cobalt Config API
+  phrasing_intents:
+  - id: upsertConfig
+    intent: Create or update a customer's integration config
+    question: How do I save a customer's custom settings for my embedded integration?
+  - id: getConfigById
+    intent: Get a configuration
+    question: How do I read a configuration by ID for a linked account?
+  - id: updateConfig
+    intent: Update a customer's integration config
+    question: Can I change the fields or workflows in a customer's config?
+  - id: deleteConfig
+    intent: Delete a configuration
+    question: How do I delete a configuration I no longer need?
+  - id: listInstalledConfigs
+    intent: List all configs for a linked account
+    question: Which configs are installed for a customer?
+  - id: getConfigFields
+    intent: List all fields of a configuration
+    question: What fields does a saved configuration contain?
+  - id: getFieldValueById
+    intent: Get one field value of a configuration
+    question: How do I read a single saved field value from a configuration?
+  - id: updateFieldValueById
+    intent: Update one field value of a configuration
+    question: How do I change the value of a field in a saved configuration?
+  phrasing_ops: 10
   slug: cobalt-config-api
 - baseURL: https://api.gocobalt.io/api/v2
   baseurl_source: declared
   description: Manage datastores and their records.
   name: Cobalt Datastores API
+  phrasing_intents:
+  - id: listConfigDatastores
+    intent: List datastores in a configuration
+    question: Which datastores are set up for a configuration?
+  - id: listDatastoreRecords
+    intent: List all records in a datastore
+    question: How do I fetch every record stored in a datastore?
+  - id: searchDatastoreRecords
+    intent: Search records in a datastore
+    question: How do I query a datastore for records matching a search?
+  phrasing_ops: 3
   slug: cobalt-datastores-api
 - baseURL: https://api.gocobalt.io/api/v2
   baseurl_source: declared
   description: Trigger events to initiate workflows.
   name: Cobalt Events API
+  phrasing_intents:
+  - id: triggerEvent
+    intent: Trigger a webhook event
+    question: How do I fire a webhook event from my app?
+  phrasing_ops: 1
   slug: cobalt-events-api
 - baseURL: https://api.gocobalt.io/api/v2
   baseurl_source: declared
   description: Retrieve details about workflow executions.
   name: Cobalt Executions API
+  phrasing_intents:
+  - id: getExecutionById
+    intent: Get a workflow execution
+    question: How do I see the details of one workflow execution?
+  - id: listExecutions
+    intent: List workflow executions
+    question: Which workflow executions have run for a linked account?
+  phrasing_ops: 2
   slug: cobalt-executions-api
 - baseURL: https://api.gocobalt.io/api/v2
   baseurl_source: declared
   description: Manage linked accounts representing your end-customers.
   name: Cobalt Linked Accounts API
+  phrasing_intents:
+  - id: listLinkedAccounts
+    intent: List linked accounts
+    question: Which linked accounts have been created for my app?
+  - id: createLinkedAccount
+    intent: Create a linked account
+    question: How do I create a linked account for a new end-customer?
+  - id: getLinkedAccount
+    intent: Get a linked account
+    question: What details are stored for one linked account?
+  - id: deleteLinkedAccount
+    intent: Delete a linked account
+    question: How do I remove a linked account I no longer need?
+  - id: upsertLinkedAccount
+    intent: Create or update a linked account
+    question: Can I create a linked account if it doesn't exist, or update it if it does?
+  - id: migrateToken
+    intent: Migrate a linked account's tokens
+    question: How do I rotate the authentication tokens for a linked account?
+  phrasing_ops: 6
   slug: cobalt-linked-accounts-api
 - baseURL: https://api.gocobalt.io/api/v2
   baseurl_source: declared
   description: Create and manage public workflows.
   name: Cobalt Public Workflows API
+  phrasing_intents:
+  - id: createPublicWorkflow
+    intent: Create a public workflow
+    question: How do I publish a new workflow so anyone can use it?
+  - id: executeWorkflow
+    intent: Run a public workflow
+    question: How do I trigger a public workflow for a linked account?
+  phrasing_ops: 2
   slug: cobalt-public-workflows-api
 - baseURL: https://api.gocobalt.io/api/v2
   baseurl_source: declared
   description: Generate session tokens for linked account authentication.
   name: Cobalt Session Token API
+  phrasing_intents:
+  - id: createSessionToken
+    intent: Generate a session token for a linked account
+    question: How do I get a session token for a user's linked account?
+  phrasing_ops: 1
   slug: cobalt-session-token-api
 - baseURL: https://api.gocobalt.io/api/v2
   baseurl_source: declared
   description: Subscribe to real-time notifications when events occur in Cobalt.
   name: Cobalt Webhooks API
+  phrasing_intents:
+  - id: createWebhook
+    intent: Subscribe a linked account to webhook events
+    question: How do I get real-time notifications when events happen in Cobalt?
+  - id: getWebhook
+    intent: Get a linked account's webhook subscription
+    question: Which events is a linked account currently subscribed to?
+  - id: unsubscribeWebhook
+    intent: Unsubscribe a linked account from webhook events
+    question: Can I stop receiving webhooks for certain events?
+  phrasing_ops: 3
   slug: cobalt-webhooks-api
 artifact_total: 1124
 collections:
@@ -1480,13 +1589,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 52.67
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 56.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 13.6
@@ -1494,7 +1603,7 @@ score:
     developer_ergonomics: 43.0
     discoverability: 57.1
     operational_transparency: 35.7
-  previous_composite: 52.6
+  previous_composite: 52.7
   provenance:
     agentic_access: derived
     contracts:
@@ -1508,8 +1617,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

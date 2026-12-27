@@ -238,6 +238,7 @@ skill_count: 1
 skills:
 - name: request-commercial-kitchen-fit-out-quotes
   slug: commercialkitchencost-co-uk-request-fit-out-quotes
+  url: https://artifacts.apis.io/commercialkitchencost-co-uk/skills/commercialkitchencost-co-uk-request-fit-out-quotes.md
 slug: commercialkitchencost-co-uk
 tags:
 - Company

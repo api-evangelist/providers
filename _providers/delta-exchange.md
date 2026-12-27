@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 30.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 1
@@ -67,46 +69,139 @@ apis:
   conformant_ops: 0
   description: Get Asset List
   name: Delta Exchange Assets API
+  phrasing_intents:
+  - id: getAssets
+    intent: List all tradable assets
+    question: Which assets can I trade on Delta Exchange?
+  phrasing_ops: 1
   slug: delta-exchange-assets-api
 - baseURL: https://api.india.delta.exchange/v2
   baseurl_source: declared
   description: The Heartbeat Management API from Delta Exchange — 2 operation(s) for heartbeat management.
   name: Delta Exchange Heartbeat Management API
+  phrasing_intents:
+  - id: createHeartbeat
+    intent: Create a deadman switch heartbeat
+    question: How do I set up a deadman switch that alerts on inactivity?
+  - id: sendHeartbeat
+    intent: Acknowledge a heartbeat
+    question: How do I keep a deadman switch heartbeat alive?
+  - id: getHeartbeats
+    intent: List active heartbeats
+    question: Which deadman switch heartbeats are active for my user?
+  phrasing_ops: 3
   slug: delta-exchange-heartbeat-management-api
 - baseURL: https://api.india.delta.exchange/v2
   baseurl_source: declared
   description: L2Orderbook
   name: Delta Exchange Orderbook API
+  phrasing_intents:
+  - id: getL2Orderbook
+    intent: Get a level-2 order book
+    question: Can I see the full book depth for a product?
+  phrasing_ops: 1
   slug: delta-exchange-orderbook-api
 - baseURL: https://api.india.delta.exchange/v2
   baseurl_source: declared
   description: Placing Orders, Cancelling Orders, Placing batch orders, Cancelling batch orders, Get Open orders, Change Orders Leverage. Rate limits have been introduced recently that allows only set number of oper
   name: Delta Exchange Orders API
+  phrasing_intents:
+  - id: placeOrder
+    intent: Place a new order
+    question: How do I buy or sell a coin at a limit price?
+  - id: cancelOrder
+    intent: Cancel one order
+    question: How do I cancel a single order I placed?
+  - id: getOrders
+    intent: List open and closed orders
+    question: What open orders do I have on Delta?
+  - id: editOrder
+    intent: Change an existing order
+    question: Can I change the price or size of an order I already placed?
+  - id: cancelAllOrders
+    intent: Cancel all open orders
+    question: How do I clear every open order at once?
+  - id: placeBracketOrder
+    intent: Place a bracket order (deprecated)
+    question: Can I still place a bracket order with a stop loss and take profit?
+  - id: batchCreate
+    intent: Place many orders at once
+    question: Can I submit a batch of new orders in one request?
+  - id: batchEdit
+    intent: Edit many orders at once
+    question: Can I change several orders in one request?
+  phrasing_ops: 11
   slug: delta-exchange-orders-api
 - baseURL: https://api.india.delta.exchange/v2
   baseurl_source: declared
   description: Get Open positions, Change Position Margin, Close Position, Close All Position
   name: Delta Exchange Positions API
+  phrasing_intents:
+  - id: getPositions
+    intent: List open positions
+    question: Which positions do I have open on Delta?
+  - id: changePositionMargin
+    intent: Add or remove margin on a position
+    question: How do I add margin to a position?
+  phrasing_ops: 2
   slug: delta-exchange-positions-api
 - baseURL: https://api.india.delta.exchange/v2
   baseurl_source: declared
   description: Get Product List
   name: Delta Exchange Products API
+  phrasing_intents:
+  - id: getProducts
+    intent: List live trading products
+    question: What products are currently live on Delta Exchange?
+  - id: get24hrTicker
+    intent: Get a product's 24-hour ticker
+    question: What was the 24-hour volume and change for a product?
+  phrasing_ops: 2
   slug: delta-exchange-products-api
 - baseURL: https://api.india.delta.exchange/v2
   baseurl_source: declared
   description: Get balances, Get transaction history
   name: Delta Exchange Wallet API
+  phrasing_intents:
+  - id: getWalletBalances
+    intent: Get my wallet balances
+    question: What are my current balances across all assets?
+  - id: getWalletTransactions
+    intent: List my wallet transactions
+    question: What deposits and withdrawals have I made to my wallet?
+  - id: downloadWalletTransactions
+    intent: Download my wallet transactions
+    question: Can I download my wallet transaction history as a file?
+  - id: raiseWithdrawalRequest
+    intent: Withdraw funds from my wallet
+    question: How do I withdraw funds from my wallet?
+  - id: cancelWithdrawalRequest
+    intent: Cancel a wallet withdrawal
+    question: Can I cancel a withdrawal I requested?
+  phrasing_ops: 5
   slug: delta-exchange-wallet-api
 - baseURL: https://api.india.delta.exchange/
   baseurl_source: declared
   description: The OHLC Candles API from Delta Exchange — 1 operation(s) for ohlc candles.
   name: Delta Exchange OHLC Candles API
+  phrasing_intents:
+  - id: getCandles
+    intent: Get OHLC candles for a symbol
+    question: Can I pull candlestick data for BTCUSD over a time range?
+  phrasing_ops: 1
   slug: delta-exchange-ohlc-candles-api
 - baseURL: https://api.india.delta.exchange/
   baseurl_source: declared
   description: Get Orders History, Get Fill History
   name: Delta Exchange Trade History API
+  phrasing_intents:
+  - id: getOrderHistory
+    intent: Get order history
+    question: Which of my orders have been filled or cancelled?
+  - id: getFills
+    intent: Get fill history
+    question: What fills have I received on my trades?
+  phrasing_ops: 2
   slug: delta-exchange-trade-history-api
 artifact_total: 19
 common:
@@ -379,13 +474,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 54.48
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
@@ -399,7 +494,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.3
+  previous_composite: 54.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -416,8 +511,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 35.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -440,8 +535,10 @@ skill_count: 2
 skills:
 - name: delta-exchange-place-and-manage-order
   slug: delta-exchange-place-and-manage-order
+  url: https://artifacts.apis.io/delta-exchange/skills/delta-exchange-place-and-manage-order.md
 - name: delta-exchange-portfolio-check
   slug: delta-exchange-portfolio-check
+  url: https://artifacts.apis.io/delta-exchange/skills/delta-exchange-portfolio-check.md
 slug: delta-exchange
 tags:
 - Company

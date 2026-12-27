@@ -1,4 +1,20 @@
 ---
+access_model:
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - authentication
+  - rate-limits
+  - security
+  trial: false
+  try_now: true
 agent_readiness:
   band: agent-native
   dimensions:
@@ -27,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -36,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 54.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 237
   human_in_the_loop: 0
@@ -136,7 +154,47 @@ apis:
   description: The Skatt, INK2 och årsredovisning API from Kvickd, for skatt, ink2 och årsredovisning.
   name: Kvickd Skatt, INK2 och årsredovisning API
   slug: kvickd-com-skatt-ink2-och-arsredovisning-api
-artifact_total: 32
+- baseURL: https://api.kvickd.com
+  baseurl_source: declared
+  description: The Anläggningstillgångar API from Kvickd, for anläggningstillgångar.
+  name: Kvickd Anläggningstillgångar API
+  slug: kvickd-com-anl-ggningstillg-ngar-api
+- baseURL: https://api.kvickd.com
+  baseurl_source: declared
+  description: The Avstämning API from Kvickd, for avstämning.
+  name: Kvickd Avstämning API
+  slug: kvickd-com-avst-mning-api
+- baseURL: https://api.kvickd.com
+  baseurl_source: declared
+  description: The Bokföring och huvudbok API from Kvickd, for bokföring och huvudbok.
+  name: Kvickd Bokföring och huvudbok API
+  slug: kvickd-com-bokf-ring-och-huvudbok-api
+- baseURL: https://api.kvickd.com
+  baseurl_source: declared
+  description: The Bokslut och räkenskapsår API from Kvickd, for bokslut och räkenskapsår.
+  name: Kvickd Bokslut och räkenskapsår API
+  slug: kvickd-com-bokslut-och-r-kenskaps-r-api
+- baseURL: https://api.kvickd.com
+  baseurl_source: declared
+  description: The Bolag och översikt API from Kvickd, for bolag och översikt.
+  name: Kvickd Bolag och översikt API
+  slug: kvickd-com-bolag-och-versikt-api
+- baseURL: https://api.kvickd.com
+  baseurl_source: declared
+  description: The Lön API from Kvickd, for lön.
+  name: Kvickd Lön API
+  slug: kvickd-com-l-n-api
+- baseURL: https://api.kvickd.com
+  baseurl_source: declared
+  description: The Leverantörsfakturor API from Kvickd, for leverantörsfakturor.
+  name: Kvickd Leverantörsfakturor API
+  slug: kvickd-com-leverant-rsfakturor-api
+- baseURL: https://api.kvickd.com
+  baseurl_source: declared
+  description: The Skatt, INK2 och årsredovisning API from Kvickd, for skatt, ink2 och årsredovisning.
+  name: Kvickd Skatt, INK2 och årsredovisning API
+  slug: kvickd-com-skatt-ink2-och-rsredovisning-api
+artifact_total: 40
 common:
 - group: operate
   href: https://artifacts.apis.io/kvickd-com/rate-limits/kvickd-com-rate-limits.yml
@@ -322,7 +380,7 @@ modified: '2026-12-06'
 name: Kvickd
 nav: Providers
 network: true
-overview: 'Kvickd publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Instruktioner och policyer API, Kopplingar (Shopify, Stripe m.fl.) API, Kundfakturor API, and 15 more. Tagged areas include Accounting, Artificial Intelligence, Bookkeeping, Software-as-a-Service, and Sweden.
+overview: 'Kvickd publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Instruktioner och policyer API, Kopplingar (Shopify, Stripe m.fl.) API, Kundfakturor API, and 23 more. Tagged areas include Accounting, Artificial Intelligence, Bookkeeping, Software-as-a-Service, and Sweden.
 
 
   The Kvickd catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -378,7 +436,7 @@ score:
     catalog_gap: 37.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -394,7 +452,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 50.6
+  previous_composite: 51.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -411,8 +469,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -431,14 +489,19 @@ skill_count: 5
 skills:
 - name: kvickd-com-create-and-approve-voucher
   slug: kvickd-com-create-and-approve-voucher
+  url: https://artifacts.apis.io/kvickd-com/skills/kvickd-com-create-and-approve-voucher.md
 - name: kvickd-com-create-and-list-kundportal
   slug: kvickd-com-create-and-list-kundportal
+  url: https://artifacts.apis.io/kvickd-com/skills/kvickd-com-create-and-list-kundportal.md
 - name: kvickd-com-create-and-send-customer-invoice
   slug: kvickd-com-create-and-send-customer-invoice
+  url: https://artifacts.apis.io/kvickd-com/skills/kvickd-com-create-and-send-customer-invoice.md
 - name: kvickd-com-register-and-book-supplier-invoice
   slug: kvickd-com-register-and-book-supplier-invoice
+  url: https://artifacts.apis.io/kvickd-com/skills/kvickd-com-register-and-book-supplier-invoice.md
 - name: kvickd-com-resolve-integration-records
   slug: kvickd-com-resolve-integration-records
+  url: https://artifacts.apis.io/kvickd-com/skills/kvickd-com-resolve-integration-records.md
 slug: kvickd-com
 tags:
 - Accounting

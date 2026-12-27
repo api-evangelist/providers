@@ -44,16 +44,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: full
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 48.6
-  scored_at: '2026-12-20'
+  score: 49.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -67,6 +69,20 @@ apis:
   baseurl_source: declared
   description: The Namewhere API from cybermaxtools-com — 2 operation(s) for namewhere.
   name: cybermaxtools-com Namewhere API
+  phrasing_intents:
+  - id: companyToDomainGet
+    intent: Find a company's official website
+    question: How do I find the official website of a company from its name?
+  - id: companyToDomainPost
+    intent: Find a company's website domain
+    question: What is the official website of a company?
+  - id: companyToDomainGetPayPerCall
+    intent: Pay-per-call lookup of a company's website
+    question: Can I pay per call to find a company's website without an API key?
+  - id: companyToDomainPostPayPerCall
+    intent: Look up a company domain with pay-per-call
+    question: Can I pay per company domain lookup without an API key?
+  phrasing_ops: 4
   slug: cybermaxtools-com-namewhere-api
 artifact_total: 12
 common:
@@ -320,13 +336,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 51.41
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 67.8
     catalog_earned_first_party: 20.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 57.4
     contract_governance: 22.0
@@ -340,7 +356,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.2
+  previous_composite: 51.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -357,8 +373,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -381,6 +397,7 @@ skill_count: 1
 skills:
 - name: company-to-domain
   slug: cybermaxtools-com-company_to_domain
+  url: https://artifacts.apis.io/cybermaxtools-com/skills/cybermaxtools-com-company_to_domain.md
 slug: cybermaxtools-com
 tags:
 - Games

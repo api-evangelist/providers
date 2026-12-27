@@ -234,6 +234,7 @@ skill_count: 1
 skills:
 - name: submit-conveyancing-enquiry
   slug: conveyancingfeesireland-com-submit-conveyancing-enquiry
+  url: https://artifacts.apis.io/conveyancingfeesireland-com/skills/conveyancingfeesireland-com-submit-conveyancing-enquiry.md
 slug: conveyancingfeesireland-com
 tags:
 - Company

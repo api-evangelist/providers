@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
@@ -72,11 +74,36 @@ apis:
   baseurl_source: declared
   description: Issue and manage Civic Passes
   name: Civic Pass API
+  phrasing_intents:
+  - id: listPass
+    intent: List issued Civic Passes
+    question: Which Civic Passes have I issued to users?
+  - id: issuePass
+    intent: Issue a Civic Pass to a wallet
+    question: How do I issue a Civic Pass to a user's wallet?
+  - id: getPass
+    intent: Get a Civic Pass's details
+    question: What are the details of a Civic Pass I issued?
+  - id: patchPass
+    intent: Update a Civic Pass's status or expiry
+    question: Can I change a Civic Pass's status or expire it early?
+  - id: deletePass
+    intent: Revoke a Civic Pass
+    question: How do I revoke a Civic Pass so it can't be used again?
+  phrasing_ops: 5
   slug: civic-pass-api
 - baseURL: https://app.civic.com/hub/mcp
   baseurl_source: declared
   description: Get user PII and approve / reject receipt of PII
   name: Civic Piirequest API
+  phrasing_intents:
+  - id: getPii
+    intent: Get a user's PII before issuing a pass
+    question: How do I retrieve the PII a user submitted before issuing their Civic Pass?
+  - id: updatePiiReceipt
+    intent: Approve or reject a user's Civic Pass
+    question: How do I approve a user's Civic Pass after reviewing their PII?
+  phrasing_ops: 2
   slug: civic-piirequest-api
 artifact_total: 24
 collections:
@@ -317,13 +344,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 54.99
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 65.3
     catalog_earned_first_party: 12.0
     catalog_gap: 49.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 57.4
     contract_governance: 9.8
@@ -331,7 +358,7 @@ score:
     developer_ergonomics: 67.9
     discoverability: 73.2
     operational_transparency: 33.3
-  previous_composite: 54.6
+  previous_composite: 55.0
   provenance:
     agentic_access: derived
     contracts:
@@ -345,8 +372,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 25.9
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

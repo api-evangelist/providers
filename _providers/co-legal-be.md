@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 25.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Agent2Agent 1.0 surface of Co-Legal's public legal/fiscal assistant. The agent card at https://agent.co-legal.be/.well-known/agent-card.json (version 1.27.9, JWS ES256-signed, verified against /.well-
@@ -351,8 +353,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 57.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -376,10 +378,13 @@ skill_count: 3
 skills:
 - name: co-legal-be-ask-legal-question
   slug: co-legal-be-ask-legal-question
+  url: https://artifacts.apis.io/co-legal-be/skills/co-legal-be-ask-legal-question.md
 - name: co-legal-be-resolve-legal-citation
   slug: co-legal-be-resolve-legal-citation
+  url: https://artifacts.apis.io/co-legal-be/skills/co-legal-be-resolve-legal-citation.md
 - name: co-legal-be-verify-belgian-company
   slug: co-legal-be-verify-belgian-company
+  url: https://artifacts.apis.io/co-legal-be/skills/co-legal-be-verify-belgian-company.md
 slug: co-legal-be
 tags:
 - Legal

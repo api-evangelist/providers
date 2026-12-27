@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 59.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 1
@@ -68,118 +70,276 @@ apis:
   conformant_ops: 0
   description: The Apis.json API from PageAudit — 1 operation(s) for apis.json.
   name: PageAudit Apis.json API
+  phrasing_intents:
+  - id: get_apis_json
+    intent: Get the APIs.json index
+    question: Where is the APIs.json index that APIs.io harvests?
+  phrasing_ops: 1
   slug: pageaudit-apis-json-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
   description: The Audit API from PageAudit — 1 operation(s) for audit.
   name: PageAudit Audit API
+  phrasing_intents:
+  - id: audit_url
+    intent: Audit a URL and get the full report
+    question: How do I audit a page and get its full report in one call?
+  phrasing_ops: 1
   slug: pageaudit-audit-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
   description: The Audits API from PageAudit — 3 operation(s) for audits.
   name: PageAudit Audits API
+  phrasing_intents:
+  - id: get_audit
+    intent: Read an audit report without re-auditing
+    question: Can I read an audit report again without re-scraping the page?
+  - id: get_patch
+    intent: Get the consolidated patch for an audit
+    question: Can I get the consolidated patch of an audit to paste into my site?
+  - id: post_api_audits_by_id_share
+    intent: Publish an audit under a share slug
+    question: How do I publish an audit so others can view it?
+  - id: delete_api_audits_by_id_share
+    intent: Revoke an audit's share slug
+    question: How do I stop sharing an audit?
+  phrasing_ops: 4
   slug: pageaudit-audits-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
   description: The Auth API from PageAudit — 4 operation(s) for auth.
   name: PageAudit Auth API
+  phrasing_intents:
+  - id: post_api_auth_start
+    intent: Send a sign-in code by email
+    question: How do I get a six-digit code to sign in to PageAudit?
+  - id: post_api_auth_verify
+    intent: Exchange a sign-in code for a session
+    question: How do I confirm the code I received by email to start a session?
+  - id: post_api_auth_claim
+    intent: Move a guest's audits to a signed-in account
+    question: Can I claim a guest's audits and tabs after signing in?
+  - id: post_api_auth_logout
+    intent: End the current session
+    question: How do I sign out of my PageAudit session?
+  phrasing_ops: 4
   slug: pageaudit-auth-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
   description: The Badge API from PageAudit — 2 operation(s) for badge.
   name: PageAudit Badge API
+  phrasing_intents:
+  - id: get_badge
+    intent: Get a score badge's markdown for a README
+    question: What score does the badge show for my project?
+  - id: get_badge_by_slug_svg
+    intent: Get the SVG score badge
+    question: How do I get the coloured badge image for my README?
+  phrasing_ops: 2
   slug: pageaudit-badge-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
   conformant_ops: 0
   description: The Billing API from PageAudit — 1 operation(s) for billing.
   name: PageAudit Billing API
+  phrasing_intents:
+  - id: billing
+    intent: Check billing, trial and pricing
+    question: How many tabs do I have left on my PageAudit trial?
+  phrasing_ops: 1
   slug: pageaudit-billing-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
   description: The Contact API from PageAudit — 1 operation(s) for contact.
   name: PageAudit Contact API
+  phrasing_intents:
+  - id: contact
+    intent: Contact support
+    question: How do I contact PageAudit support?
+  phrasing_ops: 1
   slug: pageaudit-contact-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
   description: The Credito API from PageAudit — 1 operation(s) for credito.
   name: PageAudit Credito API
+  phrasing_intents:
+  - id: post_api_credito
+    intent: Buy prepaid credit
+    question: How do I top up my prepaid credit balance?
+  - id: get_api_credito
+    intent: Check prepaid credit balance and statement
+    question: How much prepaid credit do I have left?
+  phrasing_ops: 2
   slug: pageaudit-credito-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
   conformant_ops: 0
   description: The Gate API from PageAudit — 1 operation(s) for gate.
   name: PageAudit Gate API
+  phrasing_intents:
+  - id: get_api_gate
+    intent: Check remaining free audits and Turnstile status
+    question: How many free audits are left for my IP address?
+  phrasing_ops: 1
   slug: pageaudit-gate-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
   description: The Guest API from PageAudit — 1 operation(s) for guest.
   name: PageAudit Guest API
+  phrasing_intents:
+  - id: create_guest
+    intent: Create a guest token for the tab workspace
+    question: How do I get a pa_… token to access the tab workspace?
+  phrasing_ops: 1
   slug: pageaudit-guest-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
   conformant_ops: 1
   description: The Health API from PageAudit — 1 operation(s) for health.
   name: PageAudit Health API
+  phrasing_intents:
+  - id: health
+    intent: Check the service liveness and deployed commit
+    question: Is the PageAudit service up right now?
+  phrasing_ops: 1
   slug: pageaudit-health-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
   description: The Mcp API from PageAudit — 1 operation(s) for mcp.
   name: PageAudit MCP API
+  phrasing_intents:
+  - id: post_mcp
+    intent: Connect to the MCP server over HTTP
+    question: How does an MCP client plug into the PageAudit tools server over HTTP?
+  phrasing_ops: 1
   slug: pageaudit-mcp-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
   description: The Me API from PageAudit — 1 operation(s) for me.
   name: PageAudit Me API
+  phrasing_intents:
+  - id: get_api_me
+    intent: Get my account, audits and trial
+    question: What is my PageAudit account and trial status?
+  phrasing_ops: 1
   slug: pageaudit-me-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
   conformant_ops: 1
   description: The Metrics API from PageAudit — 1 operation(s) for metrics.
   name: PageAudit Metrics API
+  phrasing_intents:
+  - id: get_api_metrics
+    intent: Get usage and audit metrics
+    question: How many audits has PageAudit run in the last 7 days?
+  phrasing_ops: 1
   slug: pageaudit-metrics-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
   description: The Okf API from PageAudit — 1 operation(s) for okf.
   name: PageAudit Okf API
+  phrasing_intents:
+  - id: get_okf_by_arquivo
+    intent: Read an OKF bundle
+    question: What does an Open Knowledge Format bundle contain?
+  phrasing_ops: 1
   slug: pageaudit-okf-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
   conformant_ops: 1
   description: The PageAudit API from PageAudit — 1 operation(s) for pageaudit.
   name: PageAudit Page Audit API
+  phrasing_intents:
+  - id: api_index
+    intent: Browse the Page Audit API surface
+    question: Which endpoints does Page Audit expose for technical SEO auditing?
+  phrasing_ops: 1
   slug: pageaudit-pageaudit-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
   description: The R API from PageAudit — 1 operation(s) for r.
   name: PageAudit R API
+  phrasing_intents:
+  - id: get_r_by_slug
+    intent: Read a shared report page
+    question: How do I read a shared report page that is not indexed?
+  phrasing_ops: 1
   slug: pageaudit-r-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
   description: The Shared API from PageAudit — 1 operation(s) for shared.
   name: PageAudit Shared API
+  phrasing_intents:
+  - id: get_api_shared_by_slug
+    intent: Get a shared SEO report by slug
+    question: Can I read a shared SEO report without logging in?
+  phrasing_ops: 1
   slug: pageaudit-shared-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
   conformant_ops: 0
   description: The Tabs API from PageAudit — 3 operation(s) for tabs.
   name: PageAudit Tabs API
+  phrasing_intents:
+  - id: list_tabs
+    intent: Open the whole workspace
+    question: What does my PageAudit workspace look like right now?
+  - id: create_tab
+    intent: Open a tab for a URL
+    question: How do I audit a new page?
+  - id: get_api_tabs_by_id
+    intent: Get one tab's full report
+    question: What issues did a tab find?
+  - id: patch_api_tabs_by_id
+    intent: Rename a tab or focus it
+    question: Can I rename a tab?
+  - id: delete_api_tabs_by_id
+    intent: Close a tab
+    question: How do I close a tab?
+  - id: run_tab
+    intent: Re-audit a tab's URL
+    question: How do I re-run an audit on a tab?
+  phrasing_ops: 6
   slug: pageaudit-tabs-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
   conformant_ops: 0
   description: The Tools API from PageAudit — 4 operation(s) for tools.
   name: PageAudit Tools API
+  phrasing_intents:
+  - id: list_tools
+    intent: List the SEO micro-tools
+    question: What SEO checks are available as micro-tools?
+  - id: get_tool
+    intent: Get one SEO micro-tool
+    question: What does a particular SEO check look for and how is it described?
+  - id: get_tools
+    intent: Open the SEO tools hub
+    question: Where is the index page of all SEO micro-tools?
+  - id: get_tools_by_slug
+    intent: Open one SEO tool's landing page
+    question: How do I open the landing page of a single SEO check?
+  phrasing_ops: 4
   slug: pageaudit-tools-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
   description: The Visit API from PageAudit — 1 operation(s) for visit.
   name: PageAudit Visit API
+  phrasing_intents:
+  - id: post_api_visit
+    intent: Record a visit to a page
+    question: How do I send a visit ping from my interface?
+  phrasing_ops: 1
   slug: pageaudit-visit-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
   description: The .well Known API from PageAudit — 1 operation(s) for .well known.
   name: PageAudit .well Known API
+  phrasing_intents:
+  - id: get_well_known_by_arquivo
+    intent: Discover the API catalog via .well-known
+    question: How does an agent find the API catalog before loading the home page?
+  phrasing_ops: 1
   slug: pageaudit-well-known-api
 artifact_total: 49
 common:
@@ -532,7 +692,7 @@ score:
     catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 72.3
     contract_governance: 35.6
@@ -540,7 +700,7 @@ score:
     developer_ergonomics: 29.7
     discoverability: 73.3
     operational_transparency: 47.6
-  previous_composite: 57.2
+  previous_composite: 57.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -557,8 +717,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -581,10 +741,13 @@ skill_count: 3
 skills:
 - name: audit-a-page-and-apply-the-ready-made-patch
   slug: pageaudit-audit-and-patch
+  url: https://artifacts.apis.io/pageaudit/skills/pageaudit-audit-and-patch.md
 - name: share-a-report-and-embed-its-score-badge
   slug: pageaudit-share-and-badge
+  url: https://artifacts.apis.io/pageaudit/skills/pageaudit-share-and-badge.md
 - name: track-pages-over-time-with-the-tab-workspace
   slug: pageaudit-tab-workspace
+  url: https://artifacts.apis.io/pageaudit/skills/pageaudit-tab-workspace.md
 slug: pageaudit
 tags:
 - Technical SEO

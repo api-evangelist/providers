@@ -18,7 +18,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-12-20'
+  score: 32.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -66,19 +68,19 @@ apis:
   description: Launch Wizard deployment management
   name: Amazon Launch Wizard Deployments API
   phrasing_intents:
-  - id: CreateDeployment
+  - id: postCreateDeployment
     intent: Create a Launch Wizard deployment
     question: How do I deploy a workload with Launch Wizard?
-  - id: GetDeployment
+  - id: postGetDeployment
     intent: Get a deployment
     question: What status is a Launch Wizard deployment in?
-  - id: DeleteDeployment
+  - id: postDeleteDeployment
     intent: Delete a deployment
     question: How do I remove a Launch Wizard deployment?
-  - id: ListDeployments
+  - id: postListDeployments
     intent: List Launch Wizard deployments
     question: Which Launch Wizard deployments have I created?
-  - id: ListWorkloads
+  - id: postListWorkloads
     intent: List Launch Wizard workloads
     question: What workload names can I deploy with Launch Wizard?
   phrasing_ops: 5
@@ -127,7 +129,7 @@ apis:
     question: How do I remove tags from a Launch Wizard resource?
   phrasing_ops: 3
   slug: amazon-launch-wizard-tags-api
-artifact_total: 45
+artifact_total: 47
 collections:
 - collection_type: postman
   name: Amazon Launch Wizard Deployments API
@@ -139,6 +141,16 @@ collections:
   name: Amazon Launch Wizard API
   slug: open-amazon-launch-wizard
 common:
+- group: agent
+  href: https://artifacts.apis.io/amazon-launch-wizard/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-launch-wizard/overlays/amazon-launch-wizard-deployments-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/amazon-launch-wizard-deployments-api-phrasing-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/amazon-launch-wizard/rules/amazon-launch-wizard-spectral-rules.yml
   title: ''
@@ -206,12 +218,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/amazon-launch-wizard/hosts/amazon-launch-wizard-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/amazon-launch-wizard-hosts.yml
 - group: other
   href: https://artifacts.apis.io/amazon-launch-wizard/vendors/amazon-launch-wizard-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/amazon-launch-wizard-vendors.yml
 - group: build
   href: https://artifacts.apis.io/amazon-launch-wizard/packages/amazon-launch-wizard-packages.yml
@@ -465,7 +477,7 @@ overview: 'Amazon Launch Wizard is listed with 3 APIs on the [APIs.io](https://a
   The Amazon Launch Wizard catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Launch Wizard''s developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, support, and 43 more developer resources.'
+  Amazon Launch Wizard''s developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, support, and 45 more developer resources.'
 plans:
 - name: Amazon Launch Wizard Plans Pricing
   plan_count: 3
@@ -488,13 +500,13 @@ rules:
     warn: 3
   slug: amazon-launch-wizard-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 98
+  effective_rule_count: 105
   extends:
   - spectral:oas
   name: Amazon Launch Wizard API Rules
-  rule_count: 57
+  rule_count: 64
   severity_counts:
-    error: 55
+    error: 62
     hint: 0
     info: 1
     warn: 1
@@ -513,7 +525,7 @@ rules:
   slug: amazon-launch-wizard-spectral-rules
 score:
   band: exemplar
-  composite: 69.4
+  composite: 69.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -528,42 +540,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 66.82
+    base: 67.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.36
+    uncapped: 69.65
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 46
     catalog_earned: 69.0
     catalog_earned_first_party: 0.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.2
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 79.9
-    developer_ergonomics: 73.3
+    contract_quality: 79.7
+    developer_ergonomics: 75.0
     discoverability: 91.1
     operational_transparency: 50.0
-  previous_composite: 69.1
+  previous_composite: 69.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 66.7
       total: 3
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -585,7 +598,15 @@ security:
 - kind: trust-center
   name: Amazon Launch Wizard Trust Center
   slug: amazon-launch-wizard-trust-center
-  summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+  summary_line: trust center published
+skill_count: 2
+skills:
+- name: amazon-launch-wizard-deploy-deployment
+  slug: amazon-launch-wizard-deploy-deployment
+  url: https://artifacts.apis.io/amazon-launch-wizard/skills/amazon-launch-wizard-deploy-deployment.md
+- name: amazon-launch-wizard-update-deployment
+  slug: amazon-launch-wizard-update-deployment
+  url: https://artifacts.apis.io/amazon-launch-wizard/skills/amazon-launch-wizard-update-deployment.md
 slug: amazon-launch-wizard
 tags:
 - Amazon Web Services

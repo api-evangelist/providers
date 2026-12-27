@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -64,9 +66,25 @@ api_count: 1
 apis:
 - description: The Keys API from indieml-app — 1 operation(s) for keys.
   name: indieml-app Keys API
+  phrasing_intents:
+  - id: generate_key_v1_keys_generate_post
+    intent: Generate a substance evaluation key
+    question: How do I get a key to evaluate text for substance and depth?
+  phrasing_ops: 1
   slug: indieml-app-keys-api
 - description: The Score API from indieml-app — 3 operation(s) for score.
   name: indieml-app Score API
+  phrasing_intents:
+  - id: score_text_v1_score_substance_post
+    intent: Score a single text for substance
+    question: How do I get a substance score for one piece of text?
+  - id: score_text_batch_v1_score_substance_batch_post
+    intent: Score text for substance and depth
+    question: Can I batch-score a list of text entries for substance?
+  - id: score_demo_v1_score_demo_post
+    intent: Score a demo text for substance
+    question: How do I score a demo text for substance?
+  phrasing_ops: 3
   slug: indieml-app-score-api
 artifact_total: 15
 common:
@@ -253,13 +271,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 38.67
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 64.8
     catalog_earned_first_party: 12.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 29.8
     contract_governance: 22.0
@@ -273,7 +291,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 38.6
+  previous_composite: 38.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -290,8 +308,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -310,6 +328,7 @@ skill_count: 1
 skills:
 - name: score-text
   slug: score-text
+  url: https://artifacts.apis.io/indieml-app/skills/score-text.md
 slug: indieml-app
 tags:
 - Artificial Intelligence

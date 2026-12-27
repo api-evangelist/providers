@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 44.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 2
@@ -366,7 +368,7 @@ apis:
   description: These methods allow you to manage your Neon user account.
   name: Neon Users API
   slug: neon-users-api
-artifact_total: 210
+artifact_total: 213
 asyncapis:
 - description: 'Neon Auth webhooks deliver HTTP POST requests when authentication events occur, including OTP delivery, magic link delivery, and user creation. Webhooks can be used to replace built-in email delivery '
   name: Neon Auth Webhook Events
@@ -1187,7 +1189,7 @@ score:
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 87.2
     contract_governance: 31.8
@@ -1195,7 +1197,7 @@ score:
     developer_ergonomics: 79.5
     discoverability: 80.4
     operational_transparency: 57.1
-  previous_composite: 72.0
+  previous_composite: 71.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1212,8 +1214,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1236,16 +1238,22 @@ security:
   name: Neon Trust Center
   slug: neon-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
-skill_count: 9
+skill_count: 12
 skills:
 - name: claimable-postgres
   slug: claimable-postgres
+- name: neon
+  slug: neon-2
 - name: neon-ai-gateway
   slug: neon-ai-gateway
 - name: neon-functions
   slug: neon-functions
 - name: neon-object-storage
   slug: neon-object-storage
+- name: neon-postgres
+  slug: neon-postgres-2
+- name: neon-postgres-branches
+  slug: neon-postgres-branches-2
 - name: neon-postgres-branches
   slug: neon-postgres-branches
 - name: neon-postgres-egress-optimizer

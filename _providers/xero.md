@@ -30,7 +30,7 @@ agent_readiness:
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
     idempotency: verified
@@ -39,22 +39,24 @@ agent_readiness:
     mcp_server: documented
     mcp_tool_quality: na
     model_metadata: na
-    onboarding_descriptor: false
+    onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
     oss_license_coverage: full
     pagination_ratio: partial
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.8
-  scored_at: '2026-12-20'
+  score: 67.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 219
   human_in_the_loop: 1
@@ -66,6 +68,7 @@ api_count: 15
 apis:
 - baseURL: https://api.xero.com/api.xro/2.0
   baseurl_source: declared
+  conformant_ops: 18
   description: The Accounting API from Xero — 140 operation(s) for accounting.
   name: Xero Accounting API
   phrasing_intents:
@@ -93,7 +96,7 @@ apis:
   - id: getAccountAttachmentByFileName
     intent: Download an account attachment by filename
     question: Can I fetch an attached file on an accounts tab by its filename?
-  phrasing_ops: 237
+  phrasing_ops: 233
   slug: xero-accounting-api
 - baseURL: https://api.xero.com/assets.xro/1.0
   baseurl_source: declared
@@ -361,8 +364,8 @@ apis:
   phrasing_ops: 5
   slug: xero-feedconnections-api
 - baseURL: https://api.xero.com/appstore/2.0
-  baseurl_source: contract
-  description: The App Store API from Xero — 4 operation(s) for app store.
+  baseurl_source: declared
+  description: The App Store API from Xero, for app store.
   name: Xero App Store API
   phrasing_intents:
   - id: getSubscription
@@ -380,8 +383,8 @@ apis:
   phrasing_ops: 4
   slug: xero-app-store-api
 - baseURL: https://api.xero.com/bankfeeds.xro/1.0
-  baseurl_source: contract
-  description: The Bank Feeds API from Xero — 5 operation(s) for bank feeds.
+  baseurl_source: declared
+  description: The Bank Feeds API from Xero, for bank feeds.
   name: Xero Bank Feeds API
   phrasing_intents:
   - id: getFeedConnections
@@ -407,11 +410,14 @@ apis:
     question: What does one bank statement contain?
   phrasing_ops: 7
   slug: xero-bank-feeds-api
-artifact_total: 839
+artifact_total: 842
 asyncapis:
 - description: AsyncAPI 2.6 description of Xero's outbound webhook surface for the INVOICE and CONTACT event categories. Xero delivers event notifications by issuing HTTP POST requests with a JSON body to a single s
   name: Xero Webhooks
   slug: xero-webhooks-asyncapi
+- description: ''
+  name: Xero Webhooks
+  slug: xero-webhooks
 collections:
 - collection_type: postman
   name: Xero Accounting API
@@ -504,16 +510,35 @@ collections:
   name: Xero Projects API
   slug: open-xero-projects
 common:
+- group: start
+  href: https://artifacts.apis.io/xero/well-known/xero-api-onboarding.json
+  title: API Onboarding Descriptor (derived from a recorded agent onboarding, 2026-12-23)
+  type: APIOnboarding
+  url: well-known/xero-api-onboarding.json
+- group: auth
+  title: Operation Certification (live-call conformance, 18 operations, 2026-12-23)
+  type: Certification
+  url: https://artifacts.apis.io/xero/certification/status.yml
+- group: design
+  href: https://artifacts.apis.io/xero/json-ld/xero-agent-onboarding-howto.jsonld
+  title: 'HowTo: create a draft invoice in Xero as an AI agent, on the Demo Company'
+  type: JSONLD
+  url: json-ld/xero-agent-onboarding-howto.jsonld
+- group: design
+  href: https://artifacts.apis.io/xero/json-ld/xero-agent-onboarding-faq.jsonld
+  title: 'FAQ: agent onboarding with Xero'
+  type: JSONLD
+  url: json-ld/xero-agent-onboarding-faq.jsonld
+- group: design
+  href: https://artifacts.apis.io/xero/asyncapi/xero-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/xero-webhooks.yml
 - group: design
   href: https://artifacts.apis.io/xero/rules/xero-xero-openapi-spectral-rules.yml
   title: ''
   type: Spectral
   url: rules/xero-xero-openapi-spectral-rules.yml
-- group: design
-  href: https://artifacts.apis.io/xero/rules/xero-rules.yml
-  title: ''
-  type: Spectral
-  url: rules/xero-rules.yml
 - group: design
   href: https://artifacts.apis.io/xero/rules/xero-jsonschema-spectral-rules.yml
   title: ''
@@ -606,7 +631,7 @@ common:
 - group: build
   href: https://artifacts.apis.io/xero/mcp/xero-tool-crosswalk.yml
   title: ''
-  type: ToolCrosswalk
+  type: X-ToolCrosswalk
   url: mcp/xero-tool-crosswalk.yml
 - group: auth
   href: https://artifacts.apis.io/xero/well-known/xero-status-security.txt
@@ -621,17 +646,17 @@ common:
 - group: other
   href: https://artifacts.apis.io/xero/hosts/xero-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/xero-hosts.yml
 - group: build
   href: https://artifacts.apis.io/xero/integrations/xero-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/xero-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/xero/vendors/xero-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/xero-vendors.yml
 - group: build
   href: https://artifacts.apis.io/xero/packages/xero-packages.yml
@@ -664,7 +689,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/xero/capabilities/xero-capability-edges.yml
   title: Xero Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/xero-capability-edges.yml
 - group: build
   title: ''
@@ -825,7 +850,7 @@ common:
   type: DataLicense
   url: data-license/xero-data-license.yml
 created: '2024-11-07'
-description: Xero is a cloud-based accounting software platform that helps small and medium-sized businesses manage their finances. Xero provides a comprehensive developer platform with OAuth 2.0 APIs for accounting, payroll, assets, projects, files, bank feeds, and identity management. The Xero API enables third-party integrations to build custom accounting apps, automations, and business tools. Xero supports SDKs for .NET, Java, Node.js, PHP, Ruby, Python, and provides an MCP server for AI-assisted accounting workflows.
+description: Xero is a cloud‑based accounting software platform that helps small and medium‑sized businesses manage their finances, invoicing, payroll, and banking. Its developer platform offers a comprehensive suite of OAuth 2.0 APIs covering accounting, payroll, assets, projects, files, bank feeds, and identity management, enabling third‑party integrations to build custom accounting applications, automations, and business tools. Xero provides SDKs for .NET, Java, Node.js, PHP, Ruby, Python, and hosts an MCP server for AI‑assisted accounting workflows, delivering a robust ecosystem for developers and enterprises alike.
 examples:
 - key_count: 6
   name: Xero Approveleaveapplication Example
@@ -3167,6 +3192,14 @@ json_structures:
   property_count: 0
   slug: xero-structure
 jsonld:
+- class_count: 0
+  name: Xero Agent Onboarding Faq Context
+  property_count: 0
+  slug: xero-agent-onboarding-faq
+- class_count: 0
+  name: Xero Agent Onboarding Howto Context
+  property_count: 0
+  slug: xero-agent-onboarding-howto
 - class_count: 120
   name: Xero Context
   property_count: 352
@@ -3183,10 +3216,10 @@ network: true
 overview: 'Xero publishes 15 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Accounting API, Asset API, Files API, and 11 more. Tagged areas include Accounting, Bank Feeds, Finance, Financial Services, and Invoicing.
 
 
-  The Xero catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
+  The Xero catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 3 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Xero''s developer surface includes CLI, changelog, sandbox, signup flow, authentication, developer portal, documentation, and 63 more developer resources.'
+  Xero''s developer surface includes CLI, changelog, sandbox, signup flow, authentication, developer portal, documentation, and 67 more developer resources.'
 plans:
 - name: Xero Plans Pricing
   plan_count: 5
@@ -3260,10 +3293,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.37
+      contribution: 3.48
       facet: regulatory
       mean: 18.8
-      score: 34.6
+      score: 42.0
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -3271,23 +3304,23 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 84.21
+    base: 83.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 88.1
+    uncapped: 88.11
   coverage:
-    artifact_dirs: 52
+    artifact_dirs: 53
     catalog_earned: 109.5
     catalog_earned_first_party: 42.0
     catalog_gap: 5.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 83.0
     contract_governance: 86.4
-    contract_quality: 79.0
+    contract_quality: 78.6
     developer_ergonomics: 82.0
-    discoverability: 93.3
+    discoverability: 83.3
     operational_transparency: 90.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -3300,14 +3333,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 88.1
+  previous_composite: 88.2
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 46.2
+      marker_coverage: 38.5
       total: 13
     mcp: first-party
     skills: derived
@@ -3316,9 +3349,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 34.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 42.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -3337,12 +3370,16 @@ skill_count: 4
 skills:
 - name: xero-invoice-a-customer-and-record-payment
   slug: xero-invoice-a-customer-and-record-payment
+  url: https://artifacts.apis.io/xero/skills/xero-invoice-a-customer-and-record-payment.md
 - name: xero-month-end-financial-reports
   slug: xero-month-end-financial-reports
+  url: https://artifacts.apis.io/xero/skills/xero-month-end-financial-reports.md
 - name: xero-nz-payroll-timesheet
   slug: xero-nz-payroll-timesheet
+  url: https://artifacts.apis.io/xero/skills/xero-nz-payroll-timesheet.md
 - name: xero-record-and-correct-bank-transactions
   slug: xero-record-and-correct-bank-transactions
+  url: https://artifacts.apis.io/xero/skills/xero-record-and-correct-bank-transactions.md
 slug: xero
 tags:
 - Accounting

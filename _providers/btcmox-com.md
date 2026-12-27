@@ -1,0 +1,280 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: documented
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: bearer
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: derived
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    per_operation_cost_declared: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    ratelimit_headers_declared: na
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 22.1
+  scored_at: '2026-12-26'
+agentic_access:
+- acting_count: 158
+  human_in_the_loop: 2
+  name: BTCMox Agentic Access
+  operation_count: 165
+  slug: btcmox-com-agentic-access
+  summary_line: 165 operations · 158 acting · 2 human-in-the-loop
+api_count: 1
+apis:
+- baseURL: https://www.btcmox.com/api/v1/research
+  baseurl_source: declared
+  description: The Bitcoin Fee API from BTCMox, for bitcoin fee.
+  name: BTCMox Bitcoin Fee API
+  slug: btcmox-com-bitcoin-fee-api
+- baseURL: https://www.btcmox.com/api/v1/research
+  baseurl_source: declared
+  description: The Catalog API from BTCMox, for catalog.
+  name: BTCMox Catalog API
+  slug: btcmox-com-catalog-api
+- baseURL: https://www.btcmox.com/api/v1/research
+  baseurl_source: declared
+  description: The Health API from BTCMox, for health.
+  name: BTCMox Health API
+  slug: btcmox-com-health-api
+- baseURL: https://www.btcmox.com/api/v1/research
+  baseurl_source: declared
+  description: The Page API from BTCMox, for page.
+  name: BTCMox Page API
+  slug: btcmox-com-page-api
+- baseURL: https://www.btcmox.com/api/v1/research
+  baseurl_source: declared
+  description: The Rates API from BTCMox, for rates.
+  name: BTCMox Rates API
+  slug: btcmox-com-rates-api
+- baseURL: https://www.btcmox.com/api/v1/research
+  baseurl_source: declared
+  description: The Tools API from BTCMox, for tools.
+  name: BTCMox Tools API
+  slug: btcmox-com-tools-api
+artifact_total: 11
+common:
+- group: agent
+  href: https://artifacts.apis.io/btcmox-com/agentic-access/btcmox-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/btcmox-com-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/btcmox-com/rules/btcmox-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/btcmox-com-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/btcmox-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/btcmox-com/conventions/btcmox-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/btcmox-com-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/btcmox-com/authentication/btcmox-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/btcmox-com-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/btcmox-com/errors/btcmox-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/btcmox-com-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/btcmox-com/conformance/btcmox-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/btcmox-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/btcmox-com/llms/btcmox-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/btcmox-com-llms.txt
+- group: other
+  href: https://artifacts.apis.io/btcmox-com/hosts/btcmox-com-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/btcmox-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/btcmox-com/vendors/btcmox-com-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/btcmox-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.btcmox.com/terms/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.btcmox.com/privacy/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.btcmox.com/developers/
+- group: auth
+  href: https://artifacts.apis.io/btcmox-com/security/btcmox-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/btcmox-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.btcmox.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.btcmox.com/api-documentation/#public-research-api
+created: '2026-12-21'
+description: BTCMox provides keyless cryptographic research tools and calculators for the crypto market, offering public APIs for market data, risk analysis, and financial modeling. Based in Romania, the service focuses on independent research, not exchange or trading services, and supplies developers with endpoints for public research data and calculation utilities.
+image: https://www.btcmox.com/assets/btcmox-social.png
+layout: provider
+modified: '2026-12-21'
+name: BTCMox
+nav: Providers
+network: true
+overview: 'BTCMox publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Bitcoin Fee API, Catalog API, Health API, and 3 more. Tagged areas include Company, Cryptocurrency, Research, and Tools.
+
+
+  The BTCMox catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  BTCMox''s developer surface includes authentication, API reference, documentation, and 13 more developer resources.'
+random_paper: 17
+rules:
+- authorship: generated
+  effective_rule_count: 75
+  extends:
+  - spectral:oas
+  name: BTCMox API Rules
+  rule_count: 34
+  severity_counts:
+    error: 27
+    hint: 0
+    info: 1
+    warn: 6
+  slug: btcmox-com-rules
+score:
+  band: thin
+  composite: 28.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.9
+  coverage:
+    artifact_dirs: 17
+    catalog_earned: 36.5
+    catalog_earned_first_party: 0.0
+    catalog_gap: 78.5
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 17.0
+    contract_governance: 18.2
+    contract_quality: 45.1
+    developer_ergonomics: 29.7
+    discoverability: 64.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 6
+    mcp: derived
+    skills: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 17.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: authentication
+  name: BTCMox Authentication
+  slug: btcmox-com-authentication
+  summary_line: 2 schemes
+- kind: domain-security
+  name: BTCMox Domain Security
+  slug: btcmox-com-domain-security
+  summary_line: TLSv1.3 · DMARC
+skill_count: 1
+skills:
+- name: btcmox-com-run-bitcoin-profit-calculator
+  slug: btcmox-com-run-bitcoin-profit-calculator
+  url: https://artifacts.apis.io/btcmox-com/skills/btcmox-com-run-bitcoin-profit-calculator.md
+slug: btcmox-com
+tags:
+- Company
+- Cryptocurrency
+- Research
+- Tools
+website: https://www.btcmox.com/
+---

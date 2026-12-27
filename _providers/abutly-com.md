@@ -215,6 +215,7 @@ skill_count: 1
 skills:
 - name: dataset
   slug: abutly-com-dataset
+  url: https://artifacts.apis.io/abutly-com/skills/abutly-com-dataset.md
 slug: abutly-com
 tags:
 - Company

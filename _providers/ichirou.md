@@ -37,8 +37,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -46,19 +48,23 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://ichirou.co.jp/news
 - group: other
   href: https://artifacts.apis.io/ichirou/hosts/ichirou-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/ichirou-hosts.yml
 - group: other
   href: https://artifacts.apis.io/ichirou/vendors/ichirou-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/ichirou-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/ichirou/security/ichirou-domain-security.yml
@@ -68,7 +74,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/ichirou
+  url: https://ichirou.co.jp
 coverage:
   checked: '2026-12-03'
   detail: The provider offers web design services and has no public API documentation.
@@ -78,17 +84,18 @@ coverage:
   reason: not-a-software-company
   state: none
 created: '2026-12-03'
-description: Ichirou is a technology company that provides API-driven services. The company focuses on delivering modern web solutions and integration platforms for developers, offering robust APIs for data access and management. Further details about its product offerings and target markets are currently limited, pending additional documentation and public information.
+description: Ichirou is a Japanese company offering home‑care services and visiting nursing support, as indicated by its corporate site ichirou.co.jp. It also runs a web‑design and WordPress development business in Osaka, shown on ichirou.org, which provides website creation, Elementor‑based design, and related digital services. No public API documentation or developer portals are evident, and the provider appears to focus on direct service delivery rather than API products.
+image: https://ichirou.co.jp/og_image.jpg
 layout: provider
 modified: '2026-12-03'
 name: Ichirou
 nav: Providers
 network: true
-overview: Ichirou is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Integration, Platform, and Technology.
+overview: Ichirou is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Integration, Platform, Technology, and Home Care.
 random_paper: 35
 score:
   band: minimal
-  composite: 1.6
+  composite: 3.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -97,23 +104,23 @@ score:
       mean: 15.1
       score: 2.2
       weight: 0.15
-    base: 3.57
+    base: 5.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 1.64
+    uncapped: 3.07
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 20.0
+    artifact_dirs: 7
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 95.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 1.5
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 35.7
+    discoverability: 50.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -121,9 +128,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 1.3
+  previous_composite: 1.6
   provenance: null
   regulatory:
     applies: true
@@ -131,8 +136,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 2.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -143,12 +148,14 @@ security:
 - kind: domain-security
   name: Ichirou Domain Security
   slug: ichirou-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: ichirou
 tags:
 - Company
 - Integration
 - Platform
 - Technology
-website: https://equityzen.com/company/ichirou
+- Home Care
+- Web Design
+website: https://ichirou.co.jp
 ---

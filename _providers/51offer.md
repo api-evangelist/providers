@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 26
 apis:
 - baseURL: https://m.51offer.com
@@ -380,8 +382,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 15.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -400,12 +402,16 @@ skill_count: 4
 skills:
 - name: 51offer-applicant-profile
   slug: 51offer-applicant-profile
+  url: https://artifacts.apis.io/51offer/skills/51offer-applicant-profile.md
 - name: 51offer-diy-school-selection
   slug: 51offer-diy-school-selection
+  url: https://artifacts.apis.io/51offer/skills/51offer-diy-school-selection.md
 - name: 51offer-entrance-refund
   slug: 51offer-entrance-refund
+  url: https://artifacts.apis.io/51offer/skills/51offer-entrance-refund.md
 - name: 51offer-gpa-calculation
   slug: 51offer-gpa-calculation
+  url: https://artifacts.apis.io/51offer/skills/51offer-gpa-calculation.md
 slug: 51offer
 tags:
 - Company

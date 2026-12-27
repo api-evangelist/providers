@@ -191,8 +191,10 @@ skill_count: 2
 skills:
 - name: entitysearchhq-com-dataset-search-and-retrieve
   slug: entitysearchhq-com-dataset-search-and-retrieve
+  url: https://artifacts.apis.io/entitysearchhq-com/skills/entitysearchhq-com-dataset-search-and-retrieve.md
 - name: entitysearchhq-com-enquiry-process
   slug: entitysearchhq-com-enquiry-process
+  url: https://artifacts.apis.io/entitysearchhq-com/skills/entitysearchhq-com-enquiry-process.md
 slug: entitysearchhq-com
 tags:
 - Data

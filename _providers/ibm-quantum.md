@@ -16,18 +16,19 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
@@ -42,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: full
     pagination_ratio: false
-    protected_resource_metadata: false
-    rate_limit_signal: derived
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
+    rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-12-20'
+  score: 51.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -254,7 +257,7 @@ arazzos:
 - description: Check instance usage and remaining limit before submitting a job, skipping submission when the limit is reached.
   name: IBM Quantum Usage-Aware Job Submission
   slug: ibm-quantum-usage-aware-job-submission-workflow
-artifact_total: 82
+artifact_total: 84
 collections:
 - collection_type: postman
   name: Qiskit Runtime Analytics API
@@ -320,6 +323,94 @@ collections:
   name: Qiskit Runtime Analytics Accounts Workloads API
   slug: open-ibm-quantum-workloads-api
 common:
+- group: design
+  href: https://artifacts.apis.io/ibm-quantum/rules/ibm-quantum-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ibm-quantum-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ibm-quantum/rules/ibm-quantum-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ibm-quantum-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/ibm-quantum/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/ibm-quantum/data-model/ibm-quantum-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/ibm-quantum-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/ibm-quantum/changelog/ibm-quantum-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/ibm-quantum-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/ibm-quantum/security/ibm-quantum-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/ibm-quantum-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/ibm-quantum/errors/ibm-quantum-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ibm-quantum-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/ibm-quantum/conformance/ibm-quantum-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ibm-quantum-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/ibm-quantum/overlays/ibm-quantum-accounts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/ibm-quantum-accounts-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/ibm-quantum/llms/ibm-quantum-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/ibm-quantum-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/ibm-quantum/well-known/ibm-quantum-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ibm-quantum-security.txt
+- group: agent
+  href: https://artifacts.apis.io/ibm-quantum/well-known/ibm-quantum-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ibm-quantum-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ibm-quantum/hosts/ibm-quantum-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/ibm-quantum-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ibm-quantum/integrations/ibm-quantum-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/ibm-quantum-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/ibm-quantum/vendors/ibm-quantum-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/ibm-quantum-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/ibm-quantum/packages/ibm-quantum-packages.yml
+  title: ''
+  type: Packages
+  url: packages/ibm-quantum-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.ibm.com/account/reg/us-en/signup?formid=urx-52753&cm_sp=ibmdev-_-developer-_-trial
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://quantum.cloud.ibm.com/docs/en/api/qiskit-runtime-rest
 - group: company
   title: ''
   type: Website
@@ -644,14 +735,14 @@ overview: 'IBM Quantum publishes 1 API contract, indexed on the [APIs.io](https:
   The IBM Quantum catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  IBM Quantum''s developer surface includes authentication, developer portal, documentation, pricing, getting-started guide, sandbox, training material, and 51 more developer resources.'
+  IBM Quantum''s developer surface includes changelog, signup flow, API reference, authentication, developer portal, documentation, pricing, and 69 more developer resources.'
 plans:
 - name: IBM Quantum Plans Pricing
   plan_count: 5
   slug: ibm-quantum-plans-pricing
 random_paper: 16
 rate_limits:
-- limit_count: 3
+- limit_count: 0
   name: IBM Quantum Rate Limits
   slug: ibm-quantum-rate-limits
 rules:
@@ -679,8 +770,8 @@ rules:
     warn: 5
   slug: ibm-quantum-rules
 score:
-  band: strong
-  composite: 61.6
+  band: exemplar
+  composite: 66.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -695,41 +786,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.06
+    base: 64.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.59
+    uncapped: 66.6
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 65.0
+    artifact_dirs: 41
+    catalog_earned: 62.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 50.0
+    catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 5.0
   facets:
     access_clarity: 72.3
-    contract_governance: 27.3
+    contract_governance: 31.8
     contract_quality: 68.8
-    developer_ergonomics: 73.3
-    discoverability: 48.2
-    operational_transparency: 35.7
-  previous_composite: 61.4
+    developer_ergonomics: 82.0
+    discoverability: 66.1
+    operational_transparency: 42.9
+  previous_composite: 61.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 100.0
       total: 9
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -747,6 +841,14 @@ security:
   name: IBM Quantum Vulnerability Disclosure
   slug: ibm-quantum-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
+skill_count: 2
+skills:
+- name: ibm-quantum-create-session-workflow
+  slug: ibm-quantum-create-session-workflow
+  url: https://artifacts.apis.io/ibm-quantum/skills/ibm-quantum-create-session-workflow.md
+- name: ibm-quantum-run-job-get-results
+  slug: ibm-quantum-run-job-get-results
+  url: https://artifacts.apis.io/ibm-quantum/skills/ibm-quantum-run-job-get-results.md
 slug: ibm-quantum
 tags:
 - Quantum Computing

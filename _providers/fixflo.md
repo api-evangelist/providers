@@ -43,16 +43,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-12-20'
+  score: 40.5
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 76
   human_in_the_loop: 0
@@ -590,7 +592,7 @@ apis:
     question: How do I stop a webhook from sending events to my URL?
   phrasing_ops: 4
   slug: fixflo-webhook-api
-artifact_total: 40
+artifact_total: 86
 asyncapis:
 - description: ''
   name: Fixflo Webhooks
@@ -600,6 +602,45 @@ collections:
   name: Fixflo
   slug: open-fixflo-api-v2
 common:
+- group: commercial
+  href: https://artifacts.apis.io/fixflo/finops/fixflo-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/fixflo-finops.yml
+- group: design
+  href: https://artifacts.apis.io/fixflo/rules/fixflo-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fixflo-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fixflo/json-ld/fixflo-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/fixflo-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/fixflo/vocabulary/fixflo-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/fixflo-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/fixflo/hosts/fixflo-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/fixflo-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/fixflo/integrations/fixflo-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/fixflo-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/fixflo/vendors/fixflo-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/fixflo-vendors.yml
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.fixflo.com/about/team
 - group: commercial
   href: https://artifacts.apis.io/fixflo/plans/fixflo-plans-pricing.yml
   title: ''
@@ -616,7 +657,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/fixflo/capabilities/fixflo-capability-edges.yml
   title: Fixflo Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/fixflo-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/fixflo/security/fixflo-domain-security.yml
@@ -643,16 +684,6 @@ common:
   title: ''
   type: WellKnown
   url: well-known/fixflo-well-known.yml
-- group: build
-  href: https://artifacts.apis.io/fixflo/packages/fixflo-packages.yml
-  title: ''
-  type: Packages
-  url: packages/fixflo-packages.yml
-- group: build
-  href: https://artifacts.apis.io/fixflo/packages/fixflo-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/fixflo-packages.yml
 - group: design
   href: https://artifacts.apis.io/fixflo/conventions/fixflo-conventions.yml
   title: ''
@@ -712,11 +743,6 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
-- group: agent
-  href: https://artifacts.apis.io/fixflo/llms/fixflo-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/fixflo-llms.txt
 - group: other
   href: https://artifacts.apis.io/fixflo/overlays/fixflo-api-v2-overlay.yaml
   title: ''
@@ -758,10 +784,6 @@ common:
   title: ''
   type: SupportKnowledgeBase
   url: https://help.fixflo.com/support/home
-- group: operate
-  title: ''
-  type: Support
-  url: https://help.fixflo.com/support/solutions/articles/61000295569-api-faqs-commonly-asked-questions-when-creating-an-integration
 - group: operate
   title: ''
   type: StatusPage
@@ -836,6 +858,147 @@ finops:
   slug: fixflo-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/fixflo.png
+json_schemas:
+- name: Agency
+  property_count: 12
+  slug: fixflo-agency
+- name: AgencySettings
+  property_count: 2
+  slug: fixflo-agency-settings
+- name: Asset
+  property_count: 17
+  slug: fixflo-asset-read
+- name: Asset
+  property_count: 15
+  slug: fixflo-asset-write
+- name: AssignedAgent
+  property_count: 8
+  slug: fixflo-assigned-agent
+- name: Block
+  property_count: 18
+  slug: fixflo-block
+- name: Brand
+  property_count: 2
+  slug: fixflo-brand
+- name: Comment
+  property_count: 6
+  slug: fixflo-comment
+- name: Contractor
+  property_count: 17
+  slug: fixflo-contractor
+- name: ContractorService
+  property_count: 3
+  slug: fixflo-contractor-service
+- name: CostCode
+  property_count: 7
+  slug: fixflo-cost-code
+- name: Envelope
+  property_count: 4
+  slug: fixflo-envelope
+- name: Estate
+  property_count: 6
+  slug: fixflo-estate
+- name: FaultTreeBranch
+  property_count: 2
+  slug: fixflo-fault-tree-branch
+- name: IssueDraftAsset
+  property_count: 3
+  slug: fixflo-issue-draft-asset
+- name: IssueDraftMedia
+  property_count: 6
+  slug: fixflo-issue-draft-media
+- name: IssueDraft
+  property_count: 21
+  slug: fixflo-issue-draft
+- name: IssueMergeRequest
+  property_count: 3
+  slug: fixflo-issue-merge-request
+- name: IssueMergeResponse
+  property_count: 3
+  slug: fixflo-issue-merge-response
+- name: Issue
+  property_count: 41
+  slug: fixflo-issue
+- name: IssueSummary
+  property_count: 8
+  slug: fixflo-issue-summary
+- name: Job
+  property_count: 29
+  slug: fixflo-job
+- name: LandlordPropertyJoin
+  property_count: 4
+  slug: fixflo-landlord-property-join
+- name: LandlordProperty
+  property_count: 7
+  slug: fixflo-landlord-property
+- name: Landlord
+  property_count: 17
+  slug: fixflo-landlord
+- name: LeaseholderPropertyJoin
+  property_count: 3
+  slug: fixflo-leaseholder-property-join
+- name: LeaseholderProperty
+  property_count: 10
+  slug: fixflo-leaseholder-property
+- name: Leaseholder
+  property_count: 15
+  slug: fixflo-leaseholder
+- name: Media
+  property_count: 11
+  slug: fixflo-media
+- name: PrevNextPager
+  property_count: 5
+  slug: fixflo-prev-next-pager
+- name: PropertyAddress
+  property_count: 5
+  slug: fixflo-property-address
+- name: Property
+  property_count: 14
+  slug: fixflo-property
+- name: QuoteFurtherWorks
+  property_count: 10
+  slug: fixflo-quote-further-works
+- name: Quote
+  property_count: 13
+  slug: fixflo-quote
+- name: ServiceEventComplete
+  property_count: 2
+  slug: fixflo-service-event-complete
+- name: ServiceEvent
+  property_count: 22
+  slug: fixflo-service-event
+- name: ServiceProgrammeDef
+  property_count: 14
+  slug: fixflo-service-programme-def
+- name: ServiceProgramme
+  property_count: 15
+  slug: fixflo-service-programme
+- name: Tag
+  property_count: 1
+  slug: fixflo-tag
+- name: Team
+  property_count: 3
+  slug: fixflo-team
+- name: TenantProperty
+  property_count: 4
+  slug: fixflo-tenant-property
+- name: Tenant
+  property_count: 15
+  slug: fixflo-tenant
+- name: Warranty
+  property_count: 7
+  slug: fixflo-warranty
+- name: WebhookDeliveryItem
+  property_count: 8
+  slug: fixflo-webhook-delivery-item
+- name: Webhook
+  property_count: 2
+  slug: fixflo-webhook
+jsonld:
+- class_count: 54
+  name: Fixflo Context
+  property_count: 242
+  slug: fixflo-context
 layout: provider
 modified: '2026-10-06'
 name: Fixflo
@@ -844,10 +1007,10 @@ network: true
 overview: 'Fixflo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Agency API, Agent API, Asset API, and 21 more. Tagged areas include Real Estate, United Kingdom, Property Management, PropTech, and Repairs and Maintenance.
 
 
-  The Fixflo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Fixflo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Fixflo''s developer surface includes authentication, sandbox, documentation, getting-started guide, API reference, engineering blog, support, and 42 more developer resources.'
+  Fixflo''s developer surface includes authentication, sandbox, documentation, getting-started guide, API reference, engineering blog, pricing, and 46 more developer resources.'
 plans:
 - name: Fixflo Plans Pricing
   plan_count: 5
@@ -879,8 +1042,8 @@ scopes:
   slug: fixflo-scopes
   summary_line: 4 scopes
 score:
-  band: developing
-  composite: 53.4
+  band: strong
+  composite: 58.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -895,23 +1058,23 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 50.75
+    base: 55.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.42
+    uncapped: 58.3
   coverage:
-    artifact_dirs: 41
-    catalog_earned: 64.5
+    artifact_dirs: 47
+    catalog_earned: 85.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 50.5
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 4.9
   facets:
     access_clarity: 83.0
-    contract_governance: 18.2
-    contract_quality: 53.5
-    developer_ergonomics: 32.0
-    discoverability: 66.1
+    contract_governance: 22.0
+    contract_quality: 66.9
+    developer_ergonomics: 36.5
+    discoverability: 67.9
     operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -921,7 +1084,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 53.1
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -931,15 +1094,15 @@ score:
       marker_coverage: 0.0
       total: 24
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -956,16 +1119,21 @@ security:
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5
 skills:
-- name: Run planned maintenance and compliance programmes in Fixflo
+- name: run-planned-maintenance-and-compliance-programmes-in-fixflo
   slug: fixflo-planned-maintenance-compliance
-- name: Report a repair issue through the Fixflo fault tree
+  url: https://artifacts.apis.io/fixflo/skills/fixflo-planned-maintenance-compliance.md
+- name: report-a-repair-issue-through-the-fixflo-fault-tree
   slug: fixflo-report-an-issue
-- name: Subscribe to Fixflo webhooks and verify their signatures
+  url: https://artifacts.apis.io/fixflo/skills/fixflo-report-an-issue.md
+- name: subscribe-to-fixflo-webhooks-and-verify-their-signatures
   slug: fixflo-subscribe-to-webhooks
-- name: Sync a property portfolio from a CRM into Fixflo
+  url: https://artifacts.apis.io/fixflo/skills/fixflo-subscribe-to-webhooks.md
+- name: sync-a-property-portfolio-from-a-crm-into-fixflo
   slug: fixflo-sync-property-portfolio
-- name: Track a Fixflo repair from quote to completed job and invoice
+  url: https://artifacts.apis.io/fixflo/skills/fixflo-sync-property-portfolio.md
+- name: track-a-fixflo-repair-from-quote-to-completed-job-and-invoice
   slug: fixflo-track-jobs-to-invoice
+  url: https://artifacts.apis.io/fixflo/skills/fixflo-track-jobs-to-invoice.md
 slug: fixflo
 tags:
 - Real Estate

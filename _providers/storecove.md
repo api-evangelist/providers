@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -63,56 +65,198 @@ apis:
   baseurl_source: declared
   description: The AdditionalTaxIdentifiers API from Storecove — 2 operation(s) for additionaltaxidentifiers.
   name: Storecove Additional Tax Identifiers API
+  phrasing_intents:
+  - id: create_additional_tax_identifier
+    intent: Add a secondary EU tax identifier
+    question: How do I add a VAT number for a consumer invoice in the EU?
+  - id: get_additional_tax_identifier
+    intent: Get an additional tax identifier
+    question: How does a business look up its own additional VAT or EORI tax IDs?
+  - id: delete_additional_tax_identifier
+    intent: Delete an additional tax identifier
+    question: Can I remove an extra VAT or EORI tax ID a business added?
+  - id: update_additional_tax_identifier
+    intent: Update an additional tax identifier
+    question: How do I correct or change an additional tax identifier?
+  phrasing_ops: 4
   slug: storecove-additionaltaxidentifiers-api
 - baseURL: https://api.storecove.com/api/v2
   baseurl_source: declared
   description: The Administrations API from Storecove — 2 operation(s) for administrations.
   name: Storecove Administrations API
+  phrasing_intents:
+  - id: create_administration
+    intent: Create an invoice administration
+    question: How do I set up a new email destination for purchase invoices?
+  - id: get_administration
+    intent: Get an invoice administration
+    question: What email and packaging does an invoice administration use?
+  - id: delete_administration
+    intent: Delete an invoice administration
+    question: How do I stop sending purchase invoices to an email address?
+  - id: update_administration
+    intent: Update an invoice administration
+    question: Can I change the email address an administration forwards invoices to?
+  phrasing_ops: 4
   slug: storecove-administrations-api
 - baseURL: https://api.storecove.com/api/v2
   baseurl_source: declared
   description: The C5Activation API from Storecove — 8 operation(s) for c5activation.
   name: Storecove C5Activation API
+  phrasing_intents:
+  - id: create_c5_activation
+    intent: Activate a C5 connection for a legal entity
+    question: How do I activate a C5 connection for a Singapore company's UEN?
+  - id: create_c5_deactivation
+    intent: Deactivate a C5 connection for a legal entity
+    question: How do I deactivate a C5 connection for a Singapore company's UEN?
+  - id: create_c5_email
+    intent: Email a C5 activation for a legal entity
+    question: How do I email a C5 activation to a company's signatory?
+  - id: deactivate_c5_email
+    intent: Request deactivation of a C5 email
+    question: How do I deactivate the C5 email for a Singapore UEN?
+  - id: putApiV2LegalEntitiesByLegalEntityIdC5IrasEmailCancel
+    intent: Cancel a C5 email activation or deactivation
+    question: How do I cancel a C5 email activation that is still pending?
+  - id: activate_c5_redirect
+    intent: Redirect a C5 activation for a legal entity
+    question: How do I redirect a C5 activation to a company's signatory?
+  - id: deactivate_c5_redirect
+    intent: Redirect a C5 deactivation for a legal entity
+    question: How do I redirect a C5 deactivation to a company's signatory?
+  - id: putApiV2LegalEntitiesByLegalEntityIdC5IrasRedirectCancel
+    intent: Cancel a C5 redirect activation or deactivation
+    question: How do I cancel a C5 redirect activation that is still pending?
+  phrasing_ops: 8
   slug: storecove-c5activation-api
 - baseURL: https://api.storecove.com/api/v2
   baseurl_source: declared
   description: The Discovery API from Storecove — 3 operation(s) for discovery.
   name: Storecove Discovery API
+  phrasing_intents:
+  - id: discovery_receives
+    intent: Discover a network participant and their capabilities
+    question: Can I find out what a Peppol sender can receive before sending it to them?
+  - id: discovery_exists
+    intent: Check whether a network participant exists
+    question: Does a Peppol sender with a given identifier exist?
+  - id: discovery_identifiers
+    intent: List country identifiers for routing and tax IDs
+    question: What identifiers are used in each country for routing and tax IDs?
+  phrasing_ops: 3
   slug: storecove-discovery-api
 - baseURL: https://api.storecove.com/api/v2
   baseurl_source: declared
   description: The InvoiceSubmissions API from Storecove — 3 operation(s) for invoicesubmissions.
   name: Storecove Invoice Submissions API
+  phrasing_intents:
+  - id: show_invoice_submission_evidence
+    intent: Get evidence for an invoice submission
+    question: Can I see the evidence behind an invoice submission?
+  - id: create_invoice_submission
+    intent: Submit an invoice for delivery
+    question: How do I send an invoice to a supplier?
+  - id: preflight_invoice_recipient
+    intent: Check if an invoice can be delivered
+    question: Can Storecove deliver an invoice to a given recipient?
+  phrasing_ops: 3
   slug: storecove-invoicesubmissions-api
 - baseURL: https://api.storecove.com/api/v2
   baseurl_source: declared
   description: The LegalEntities API from Storecove — 2 operation(s) for legalentities.
   name: Storecove Legal Entities API
+  phrasing_intents:
+  - id: create_legal_entity
+    intent: Create a legal entity
+    question: How do I register a new company as a legal entity?
+  - id: get_legal_entity
+    intent: Get a legal entity
+    question: What address and country are on file for a legal entity?
+  - id: delete_legal_entity
+    intent: Delete a legal entity
+    question: How do I remove a legal entity from the global API?
+  - id: update_legal_entity
+    intent: Update a legal entity
+    question: How do I change the address of an existing legal entity?
+  phrasing_ops: 4
   slug: storecove-legalentities-api
 - baseURL: https://api.storecove.com/api/v2
   baseurl_source: declared
   description: The PeppolIdentifiers API from Storecove — 2 operation(s) for peppolidentifiers.
   name: Storecove Peppol Identifiers API
+  phrasing_intents:
+  - id: create_peppol_identifier
+    intent: Create a PEPPOL identifier for a legal entity
+    question: How do I advertise my VAT number as a PEPPOL identifier?
+  - id: update_peppol_identifier
+    intent: Update a PEPPOL identifier's annuaire data
+    question: How do I change the address on a PEPPOL identifier?
+  - id: delete_peppol_identifier
+    intent: Delete a PEPPOL identifier
+    question: How do I remove a PEPPOL identifier from a legal entity?
+  phrasing_ops: 3
   slug: storecove-peppolidentifiers-api
 - baseURL: https://api.storecove.com/api/v2
   baseurl_source: declared
   description: The PurchaseInvoices API from Storecove — 3 operation(s) for purchaseinvoices.
   name: Storecove Purchase Invoices API
+  phrasing_intents:
+  - id: get_invoice_json
+    intent: Get a deprecated purchase invoice as JSON
+    question: How do I fetch a deprecated purchase invoice as JSON?
+  - id: get_invoice_ubl
+    intent: Get a deprecated purchase invoice in a packaging
+    question: How do I get a deprecated purchase invoice in a specific packaging?
+  - id: get_invoice_ubl_versioned
+    intent: Get a purchase invoice in a packaged version
+    question: How do I fetch a purchase invoice in a specific packaged version?
+  phrasing_ops: 3
   slug: storecove-purchaseinvoices-api
 - baseURL: https://api.storecove.com/api/v2
   baseurl_source: declared
   description: The ReceivedDocuments API from Storecove — 3 operation(s) for receiveddocuments.
   name: Storecove Received Documents API
+  phrasing_intents:
+  - id: receive_document
+    intent: Notify Storecove of a received document
+    question: How do I tell Storecove I received a new invoice or contract?
+  - id: get_received_document
+    intent: Get a received document as JSON
+    question: How do I fetch the parsed JSON of a document I was notified about?
+  - id: get_received_document_in_format
+    intent: Get a received document in a format
+    question: Can I download a received document as the original file?
+  phrasing_ops: 3
   slug: storecove-receiveddocuments-api
 - baseURL: https://api.storecove.com/api/v2
   baseurl_source: declared
   description: The WebhookInstances API from Storecove — 2 operation(s) for webhookinstances.
   name: Storecove Webhook Instances API
+  phrasing_intents:
+  - id: get_webhook_instances
+    intent: Get the next webhook instance to process
+    question: How do I pull the next webhook instance off the queue?
+  - id: delete_webhook_instance
+    intent: Delete a processed webhook instance
+    question: How do I remove a webhook instance from the queue after processing it?
+  phrasing_ops: 2
   slug: storecove-webhookinstances-api
 - baseURL: https://api.storecove.com/api/v2
   baseurl_source: declared
   description: The document submissions API from Storecove — 3 operation(s) for document submissions.
   name: Storecove document submissions API
+  phrasing_intents:
+  - id: create_document_submission
+    intent: Submit a document for delivery
+    question: How do I send an invoice or order response to a customer?
+  - id: show_document_submission_evidence
+    intent: Get sending evidence for a document submission
+    question: What sending evidence was generated for a document submission?
+  - id: show_document_submission_evidence_by_type
+    intent: Get a specific evidence type for a submission
+    question: Can I fetch only the clearing evidence for a submission?
+  phrasing_ops: 3
   slug: storecove-document-submissions-api
 artifact_total: 54
 common:
@@ -471,7 +615,7 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 23.4
     contract_governance: 22.0
@@ -485,7 +629,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.0
+  previous_composite: 54.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -502,8 +646,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -522,18 +666,25 @@ skill_count: 7
 skills:
 - name: storecove-create-and-manage-legal-entity
   slug: storecove-create-and-manage-legal-entity
+  url: https://artifacts.apis.io/storecove/skills/storecove-create-and-manage-legal-entity.md
 - name: storecove-manage-administration
   slug: storecove-manage-administration
+  url: https://artifacts.apis.io/storecove/skills/storecove-manage-administration.md
 - name: onboard-legal-entity
   slug: storecove-onboard-legal-entity
+  url: https://artifacts.apis.io/storecove/skills/storecove-onboard-legal-entity.md
 - name: storecove-receive-and-retrieve-document
   slug: storecove-receive-and-retrieve-document
+  url: https://artifacts.apis.io/storecove/skills/storecove-receive-and-retrieve-document.md
 - name: receive-documents
   slug: storecove-receive-documents
+  url: https://artifacts.apis.io/storecove/skills/storecove-receive-documents.md
 - name: send-document
   slug: storecove-send-document
+  url: https://artifacts.apis.io/storecove/skills/storecove-send-document.md
 - name: storecove-submit-document-and-retrieve-evidence
   slug: storecove-submit-document-and-retrieve-evidence
+  url: https://artifacts.apis.io/storecove/skills/storecove-submit-document-and-retrieve-evidence.md
 slug: storecove
 tags:
 - Company

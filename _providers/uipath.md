@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -12,22 +12,24 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    cli: quarter
+    auth_clarity: served
+    cli: full
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
@@ -42,16 +44,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    ratelimit_headers_declared: na
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-12-20'
+  score: 48.3
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 1
@@ -59,7 +63,7 @@ agentic_access:
   operation_count: 79
   slug: uipath-agentic-access
   summary_line: 79 operations · 31 acting · 1 human-in-the-loop
-api_count: 6
+api_count: 7
 apis:
 - baseURL: https://cloud.uipath.com/{organizationName}/{tenantName}/orchestrator_
   baseurl_source: declared
@@ -577,7 +581,7 @@ arazzos:
 - description: Query an entity by a key field and update the match or create a new record.
   name: UiPath Upsert a Data Service Entity Record
   slug: uipath-upsert-entity-record-workflow
-artifact_total: 442
+artifact_total: 465
 asyncapis:
 - description: The UiPath Orchestrator webhook system delivers real-time event notifications to registered HTTP endpoints when automation events occur within the platform. Webhooks cover events for jobs, robots, que
   name: UiPath Orchestrator Webhook Events
@@ -1608,12 +1612,63 @@ json_schemas:
 - name: TestSet
   property_count: 5
   slug: test-manager-test-set
+- name: CreateUserCommand
+  property_count: 15
+  slug: uipath-create-user-command
 - name: UiPath Document Understanding Entities
   property_count: 0
   slug: uipath-document-understanding
+- name: GroupDto
+  property_count: 7
+  slug: uipath-group-dto
+- name: JobDto
+  property_count: 58
+  slug: uipath-job-dto
 - name: UiPath Orchestrator Entities
   property_count: 3
   slug: uipath-orchestrator
+- name: ProcessScheduleDto
+  property_count: 50
+  slug: uipath-process-schedule-dto
+- name: QueueItemDto
+  property_count: 45
+  slug: uipath-queue-item-dto
+- name: RobotAccountDto
+  property_count: 6
+  slug: uipath-robot-account-dto
+- name: RobotDto
+  property_count: 25
+  slug: uipath-robot-dto
+- name: TaskFormDto
+  property_count: 38
+  slug: uipath-task-form-dto
+- name: UiPath.DocumentUnderstanding.Framework.Api.Controllers.Model.Discovery.GetClassifierDetailsResponse
+  property_count: 11
+  slug: uipath-ui-path-document-understanding-framework-api-controllers-model-discovery-get-classifier-details-response
+- name: UiPath.DocumentUnderstanding.Framework.Api.Controllers.Model.Discovery.GetDocumentTypeDetailsResponse
+  property_count: 8
+  slug: uipath-ui-path-document-understanding-framework-api-controllers-model-discovery-get-document-type-details-response
+- name: UiPath.DocumentUnderstanding.Framework.Api.Controllers.Model.Discovery.GetExtractorDetailsResponse
+  property_count: 14
+  slug: uipath-ui-path-document-understanding-framework-api-controllers-model-discovery-get-extractor-details-response
+- name: UiPath.DocumentUnderstanding.Framework.Api.Controllers.Model.Discovery.GetProjectDetailsResponse
+  property_count: 10
+  slug: uipath-ui-path-document-understanding-framework-api-controllers-model-discovery-get-project-details-response
+- name: UiPath.DocumentUnderstanding.Framework.Api.Controllers.Model.Validation.StartClassificationValidationTaskRequest
+  property_count: 9
+  slug: uipath-ui-path-document-understanding-framework-api-controllers-model-validation-start-classification-validation-task-request
+- name: UiPath.DocumentUnderstanding.Framework.Api.Controllers.Model.Validation.StartExtractionValidationTaskRequest
+  property_count: 11
+  slug: uipath-ui-path-document-understanding-framework-api-controllers-model-validation-start-extraction-validation-task-request
+- name: UpdateRobotAccountCommand
+  property_count: 4
+  slug: uipath-update-robot-account-command
+- name: UpdateUserCommand
+  property_count: 12
+  slug: uipath-update-user-command
+- name: UserDto
+  property_count: 44
+  slug: uipath-user-dto
 json_structures:
 - name: Automation Hub Add User Request Structure
   property_count: 2
@@ -1939,10 +1994,10 @@ modified: '2026-05-19'
 name: UiPath
 nav: Providers
 network: true
-overview: 'UiPath publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Alerts API, AppInventory API, Assets API, and 29 more. Tagged areas include Automation, RPA, Artificial Intelligence, Document Processing, and Enterprise Automation.
+overview: 'UiPath publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Alerts API, AppInventory API, Assets API, and 29 more. Tagged areas include Automation, RPA, Artificial Intelligence, Document Processing, and Enterprise Automation.
 
 
-  The UiPath catalog on APIs.io includes 1 event-driven AsyncAPI specification, 8 JSON-LD contexts, and 3 Spectral governance rulesets.
+  The UiPath catalog on APIs.io includes 1 event-driven AsyncAPI specification, 8 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
   UiPath''s developer surface includes authentication, documentation, developer portal, engineering blog, pricing, support, academy / training, and 58 more developer resources.'
@@ -1983,6 +2038,18 @@ rules:
     warn: 4
   slug: uipath-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 112
+  extends:
+  - spectral:oas
+  name: UiPath API Rules
+  rule_count: 71
+  severity_counts:
+    error: 39
+    hint: 0
+    info: 6
+    warn: 26
+  slug: uipath-rules
+- authorship: generated
   effective_rule_count: 86
   extends:
   - spectral:oas
@@ -1994,16 +2061,21 @@ rules:
     info: 6
     warn: 24
   slug: uipath-spectral-rules
+scopes:
+- name: UiPath Scopes
+  scope_count: 13
+  slug: uipath-scopes
+  summary_line: 13 scopes · clientCredentials/authorizationCode
 score:
   band: exemplar
-  composite: 69.3
+  composite: 72.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.02
+      contribution: 4.3
       facet: regulatory
       mean: 15.1
-      score: 35.2
+      score: 43.8
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -2011,45 +2083,52 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 63.62
+    base: 65.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.26
+    uncapped: 72.64
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 49
     catalog_earned: 87.0
     catalog_earned_first_party: 12.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.4
+  delta: 3.3
   facets:
     access_clarity: 83.0
-    contract_governance: 27.3
-    contract_quality: 80.7
-    developer_ergonomics: 56.3
-    discoverability: 76.7
+    contract_governance: 45.5
+    contract_quality: 80.0
+    developer_ergonomics: 51.7
+    discoverability: 86.7
     operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 71.7
+  previous_composite: 69.3
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 32
+      total: 35
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 43.8
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -2072,48 +2151,56 @@ security:
   name: UiPath Trust Center
   slug: uipath-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, HIPAA
-skill_count: 20
+skill_count: 40
 skills:
+- name: uipath-admin
+  slug: uipath-admin-2
 - name: uipath-admin
   slug: uipath-admin
 - name: uipath-agents
+  slug: uipath-agents-2
+- name: uipath-agents
   slug: uipath-agents
+- name: uipath-api-workflow
+  slug: uipath-api-workflow-2
 - name: uipath-api-workflow
   slug: uipath-api-workflow
 - name: uipath-coded-apps
+  slug: uipath-coded-apps-2
+- name: uipath-coded-apps
   slug: uipath-coded-apps
+- name: uipath-data-fabric
+  slug: uipath-data-fabric-2
 - name: uipath-data-fabric
   slug: uipath-data-fabric
 - name: uipath-feedback
+  slug: uipath-feedback-2
+- name: uipath-feedback
   slug: uipath-feedback
+- name: uipath-governance
+  slug: uipath-governance-2
 - name: uipath-governance
   slug: uipath-governance
 - name: uipath-human-in-the-loop
+  slug: uipath-human-in-the-loop-2
+- name: uipath-human-in-the-loop
   slug: uipath-human-in-the-loop
+- name: uipath-ixp
+  slug: uipath-ixp-2
 - name: uipath-ixp
   slug: uipath-ixp
 - name: uipath-maestro-bpmn
+  slug: uipath-maestro-bpmn-2
+- name: uipath-maestro-bpmn
   slug: uipath-maestro-bpmn
+- name: uipath-maestro-case
+  slug: uipath-maestro-case-2
 - name: uipath-maestro-case
   slug: uipath-maestro-case
 - name: uipath-maestro-flow
+  slug: uipath-maestro-flow-2
+- name: uipath-maestro-flow
   slug: uipath-maestro-flow
-- name: uipath-planner
-  slug: uipath-planner
-- name: uipath-platform
-  slug: uipath-platform
-- name: uipath-review
-  slug: uipath-review
-- name: uipath-rpa
-  slug: uipath-rpa
-- name: uipath-solution
-  slug: uipath-solution
-- name: uipath-tasks
-  slug: uipath-tasks
-- name: uipath-test
-  slug: uipath-test
-- name: uipath-troubleshoot
-  slug: uipath-troubleshoot
 slug: uipath
 solutions:
 - description: Entry-level cloud automation for individuals and small teams with basic RPA and limited scale.

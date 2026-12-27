@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -329,7 +331,7 @@ score:
     catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
@@ -343,7 +345,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.0
+  previous_composite: 50.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -360,8 +362,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.5
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -380,16 +382,22 @@ skill_count: 6
 skills:
 - name: create-upload
   slug: askeditor-com-create-upload
+  url: https://artifacts.apis.io/askeditor-com/skills/askeditor-com-create-upload.md
 - name: create-video
   slug: askeditor-com-create-video
+  url: https://artifacts.apis.io/askeditor-com/skills/askeditor-com-create-video.md
 - name: estimate
   slug: askeditor-com-estimate
+  url: https://artifacts.apis.io/askeditor-com/skills/askeditor-com-estimate.md
 - name: get-upload
   slug: askeditor-com-get-upload
+  url: https://artifacts.apis.io/askeditor-com/skills/askeditor-com-get-upload.md
 - name: list-templates
   slug: askeditor-com-list-templates
+  url: https://artifacts.apis.io/askeditor-com/skills/askeditor-com-list-templates.md
 - name: upload-file
   slug: askeditor-com-upload-file
+  url: https://artifacts.apis.io/askeditor-com/skills/askeditor-com-upload-file.md
 slug: askeditor-com
 tags:
 - Artificial Intelligence

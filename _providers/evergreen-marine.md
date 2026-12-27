@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 1
@@ -64,42 +66,134 @@ api_count: 9
 apis:
 - description: Endpoints implemented by the adopters who publish arrival notices
   name: Evergreen Marine Corp. AN Publisher Endpoints API
+  phrasing_intents:
+  - id: get-arrival-notices
+    intent: List arrival notices for a vessel
+    question: When is a vessel due to arrive at a port of discharge?
+  phrasing_ops: 1
   slug: evergreen-marine-an-publisher-endpoints-api
 - description: Endpoints implemented by the adopters who receive arrival notices
   name: Evergreen Marine Corp. AN Subscriber Endpoints API
+  phrasing_intents:
+  - id: post-arrival-notices
+    intent: Send arrival notices to a subscriber
+    question: How does a publisher send a batch of arrival notices to a subscriber?
+  - id: post-arrival-notice-notifications
+    intent: Send lightweight arrival notice notifications
+    question: Can I send lightweight notifications of arrival notices to a subscriber?
+  phrasing_ops: 2
   slug: evergreen-marine-an-subscriber-endpoints-api
 - description: Booking endPoints to be implemented by **providers** of the Booking API
   name: Evergreen Marine Corp. Booking API
+  phrasing_intents:
+  - id: create-bookings
+    intent: Submit a shipping booking request
+    question: How do I request a container booking with a shipper's contact and equipment?
+  - id: get-bookings
+    intent: Get a booking request
+    question: What are the details of a booking I submitted?
+  - id: update-bookings
+    intent: Update a booking request
+    question: How do I change the equipment or dates on a booking I submitted?
+  - id: cancel-booking
+    intent: Cancel a booking or amendment
+    question: How do I cancel a booking request before it is confirmed?
+  phrasing_ops: 4
   slug: evergreen-marine-booking-api
 - description: Event Service Controller
   name: Evergreen Marine Corp. Events API
+  phrasing_intents:
+  - id: eventGetUsingGET
+    intent: List shipment and equipment events
+    question: What events happened on a vessel's voyage?
+  phrasing_ops: 1
   slug: evergreen-marine-events-api
 - description: Issuance Response **implemented** by carrier
   name: Evergreen Marine Corp. Issuance Response API
+  phrasing_intents:
+  - id: create-ebl-issuance-response
+    intent: Respond to an eBL issuance request
+    question: How do I tell the shipping line whether an eBL was issued?
+  phrasing_ops: 1
   slug: evergreen-marine-issuance-response-api
 - description: Notifications to be implemented by the **consumers** of the Booking API
   name: Evergreen Marine Corp. Notifications API
+  phrasing_intents:
+  - id: booking-notifications
+    intent: Receive a booking state change notification
+    question: How does a booking subscription notify me when a booking changes?
+  phrasing_ops: 1
   slug: evergreen-marine-notifications-api
 - description: ''
   name: Evergreen Marine Corp. Point To Point API
+  phrasing_intents:
+  - id: get-v1-point-to-point
+    intent: Get point-to-point freight routes
+    question: What are the fastest point-to-point freight routes from Shanghai to Rotterdam?
+  phrasing_ops: 1
   slug: evergreen-marine-point-to-point-api
 - description: ''
   name: Evergreen Marine Corp. Port Schedule API
+  phrasing_intents:
+  - id: get-v1-port-schedules
+    intent: Get vessel arrivals and departures for a port
+    question: Which vessels are arriving and departing from a port on a given date?
+  phrasing_ops: 1
   slug: evergreen-marine-port-schedule-api
 - description: The Shipping Instructions endPoints to be implemented by **providers** of the Bill of Lading API
   name: Evergreen Marine Corp. Shipping Instructions API
+  phrasing_intents:
+  - id: create-shipping-instructions
+    intent: Submit a Bill of Lading or Sea Waybill
+    question: How do I tell the shipping line that freight is prepaid?
+  - id: update-shipping-instructions
+    intent: Update shipping instructions
+    question: Can I change the freight payment term on shipping instructions I already submitted?
+  phrasing_ops: 2
   slug: evergreen-marine-shipping-instructions-api
 - description: Subscriptions Service Controller
   name: Evergreen Marine Corp. Subscriptions API
+  phrasing_intents:
+  - id: subscriptionsGetUsingGET
+    intent: List my active event subscriptions
+    question: Which event subscriptions am I currently receiving?
+  - id: subscriptionsGetIDUsingGET
+    intent: Look up an event subscription
+    question: What callback URL and event types does a particular subscription have?
+  - id: subscriptionsPutIDUsingPUT
+    intent: Update an event subscription
+    question: How do I change the callback URL of an existing subscription?
+  - id: subscriptionsDeleteIDUsingDELETE
+    intent: Stop an event subscription
+    question: How do I stop receiving event notifications for a subscription?
+  phrasing_ops: 4
   slug: evergreen-marine-subscriptions-api
 - description: The Surrender Requests **implemented** by carrier
   name: Evergreen Marine Corp. Surrender Requests API
+  phrasing_intents:
+  - id: create-surrender-request
+    intent: Submit a surrender request for an eBL
+    question: How do I request surrender of an electronic bill of lading?
+  phrasing_ops: 1
   slug: evergreen-marine-surrender-requests-api
 - description: The Transport Document endPoints to be implemented by **providers** of the Bill of Lading API
   name: Evergreen Marine Corp. Transport Document API
+  phrasing_intents:
+  - id: get-transport-document
+    intent: Get a transport document
+    question: Can I fetch a transport document by its reference?
+  - id: approve-transport-document
+    intent: Approve a draft transport document
+    question: How do I approve a draft transport document?
+  phrasing_ops: 2
   slug: evergreen-marine-transport-document-api
 - description: ''
   name: Evergreen Marine Corp. Vessel Schedule API
+  phrasing_intents:
+  - id: get-v1-vessel-schedule
+    intent: Get a vessel's port call schedule
+    question: When does a vessel arrive at and depart from each port on its rotation?
+  phrasing_ops: 1
   slug: evergreen-marine-vessel-schedule-api
 artifact_total: 46
 common:
@@ -376,7 +470,7 @@ score:
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 36.2
     contract_governance: 35.6
@@ -397,7 +491,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 39.3
+  previous_composite: 39.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -414,8 +508,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -434,16 +528,22 @@ skill_count: 6
 skills:
 - name: evergreen-marine-book-a-shipment
   slug: evergreen-marine-book-a-shipment
+  url: https://artifacts.apis.io/evergreen-marine/skills/evergreen-marine-book-a-shipment.md
 - name: evergreen-marine-find-sailing-schedules
   slug: evergreen-marine-find-sailing-schedules
+  url: https://artifacts.apis.io/evergreen-marine/skills/evergreen-marine-find-sailing-schedules.md
 - name: evergreen-marine-retrieve-arrival-notices
   slug: evergreen-marine-retrieve-arrival-notices
+  url: https://artifacts.apis.io/evergreen-marine/skills/evergreen-marine-retrieve-arrival-notices.md
 - name: evergreen-marine-submit-shipping-instructions-and-approve-draft-bl
   slug: evergreen-marine-submit-shipping-instructions-and-approve-draft-bl
+  url: https://artifacts.apis.io/evergreen-marine/skills/evergreen-marine-submit-shipping-instructions-and-approve-draft-bl.md
 - name: evergreen-marine-surrender-an-ebl
   slug: evergreen-marine-surrender-an-ebl
+  url: https://artifacts.apis.io/evergreen-marine/skills/evergreen-marine-surrender-an-ebl.md
 - name: evergreen-marine-track-shipment-events
   slug: evergreen-marine-track-shipment-events
+  url: https://artifacts.apis.io/evergreen-marine/skills/evergreen-marine-track-shipment-events.md
 slug: evergreen-marine
 tags:
 - Company

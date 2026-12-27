@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 50.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -432,7 +434,7 @@ score:
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 57.4
     contract_governance: 19.7
@@ -440,7 +442,7 @@ score:
     developer_ergonomics: 59.9
     discoverability: 91.7
     operational_transparency: 47.6
-  previous_composite: 58.4
+  previous_composite: 58.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -457,8 +459,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 29.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -482,8 +484,10 @@ skill_count: 2
 skills:
 - name: Make a single sum of money tangible
   slug: wegtultrarich-make-a-sum-tangible
+  url: https://artifacts.apis.io/wegtultrarich/skills/wegtultrarich-make-a-sum-tangible.md
 - name: Compare a person's wealth against ultrarich wealth
   slug: wegtultrarich-them-vs-you-comparison
+  url: https://artifacts.apis.io/wegtultrarich/skills/wegtultrarich-them-vs-you-comparison.md
 slug: wegtultrarich
 tags:
 - wealth inequality

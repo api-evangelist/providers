@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 155
   human_in_the_loop: 0
@@ -1148,7 +1150,7 @@ score:
     catalog_gap: 24.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 72.3
     contract_governance: 76.5
@@ -1164,7 +1166,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 74.0
+  previous_composite: 74.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1181,8 +1183,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 35.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1201,16 +1203,22 @@ skill_count: 6
 skills:
 - name: check-in-a-uitpas-passholder
   slug: publiq-check-in-a-uitpas-passholder
+  url: https://artifacts.apis.io/publiq/skills/publiq-check-in-a-uitpas-passholder.md
 - name: create-and-publish-an-event
   slug: publiq-create-and-publish-an-event
+  url: https://artifacts.apis.io/publiq/skills/publiq-create-and-publish-an-event.md
 - name: redeem-a-uitpas-reward
   slug: publiq-redeem-a-uitpas-reward
+  url: https://artifacts.apis.io/publiq/skills/publiq-redeem-a-uitpas-reward.md
 - name: register-a-museum-visit
   slug: publiq-register-a-museum-visit
+  url: https://artifacts.apis.io/publiq/skills/publiq-register-a-museum-visit.md
 - name: register-a-uitpas-ticket-sale
   slug: publiq-register-a-uitpas-ticket-sale
+  url: https://artifacts.apis.io/publiq/skills/publiq-register-a-uitpas-ticket-sale.md
 - name: search-uitdatabank-events
   slug: publiq-search-uitdatabank-events
+  url: https://artifacts.apis.io/publiq/skills/publiq-search-uitdatabank-events.md
 slug: publiq
 tags:
 - Company

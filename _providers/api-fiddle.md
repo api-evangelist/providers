@@ -18,7 +18,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -28,7 +28,7 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -42,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.6
-  scored_at: '2026-12-20'
+  score: 19.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -86,7 +88,7 @@ apis:
   description: Organize projects into workspaces.
   name: API-Fiddle Workspaces API
   slug: api-fiddle-workspaces-api
-artifact_total: 33
+artifact_total: 38
 collections:
 - collection_type: open
   name: API-Fiddle API Fiddle API
@@ -107,6 +109,55 @@ collections:
   name: API-Fiddle API Fiddle Export Workspaces API
   slug: open-api-fiddle-workspaces-api
 common:
+- group: design
+  href: https://artifacts.apis.io/api-fiddle/rules/api-fiddle-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/api-fiddle-rules.yml
+- group: design
+  href: https://artifacts.apis.io/api-fiddle/rules/api-fiddle-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/api-fiddle-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/api-fiddle/vocabulary/api-fiddle-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/api-fiddle-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/api-fiddle/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/api-fiddle/data-model/api-fiddle-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/api-fiddle-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/api-fiddle/errors/api-fiddle-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/api-fiddle-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/api-fiddle/conformance/api-fiddle-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/api-fiddle-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/api-fiddle/hosts/api-fiddle-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/api-fiddle-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/api-fiddle/vendors/api-fiddle-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/api-fiddle-vendors.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/api-fiddle
 - group: commercial
   href: https://artifacts.apis.io/api-fiddle/plans/api-fiddle-plans-pricing.yml
   title: ''
@@ -125,7 +176,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/api-fiddle/capabilities/api-fiddle-capability-edges.yml
   title: API-Fiddle Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/api-fiddle-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/api-fiddle/agentic-access/api-fiddle-agentic-access.yml
@@ -210,10 +261,10 @@ network: true
 overview: 'API-Fiddle publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Export API, Projects API, Sharing API, and 2 more. Tagged areas include API Design, OpenAPI, Collaboration, Documentation, and Platform.
 
 
-  The API-Fiddle catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The API-Fiddle catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  API-Fiddle''s developer surface includes authentication, engineering blog, and 9 more developer resources.'
+  API-Fiddle''s developer surface includes authentication, engineering blog, and 19 more developer resources.'
 plans:
 - name: API-Fiddle Plans Pricing
   plan_count: 3
@@ -235,9 +286,21 @@ rules:
     info: 2
     warn: 3
   slug: api-fiddle-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: API-Fiddle API Rules
+  rule_count: 62
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 1
+  slug: api-fiddle-rules
 score:
   band: thin
-  composite: 29.5
+  composite: 31.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -252,40 +315,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.89
+    base: 32.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.45
+    uncapped: 31.26
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 58.3
+    artifact_dirs: 31
+    catalog_earned: 60.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 56.8
+    catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.8
   facets:
     access_clarity: 6.4
-    contract_governance: 9.8
+    contract_governance: 22.0
     contract_quality: 71.6
-    developer_ergonomics: 12.8
+    developer_ergonomics: 14.5
     discoverability: 64.3
     operational_transparency: 11.9
   previous_composite: 29.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -300,6 +366,20 @@ security:
   name: API-Fiddle Domain Security
   slug: api-fiddle-domain-security
   summary_line: TLSv1.3
+skill_count: 4
+skills:
+- name: api-fiddle-create-and-get-project
+  slug: api-fiddle-create-and-get-project
+  url: https://artifacts.apis.io/api-fiddle/skills/api-fiddle-create-and-get-project.md
+- name: api-fiddle-create-and-get-workspace
+  slug: api-fiddle-create-and-get-workspace
+  url: https://artifacts.apis.io/api-fiddle/skills/api-fiddle-create-and-get-workspace.md
+- name: api-fiddle-create-specification
+  slug: api-fiddle-create-specification
+  url: https://artifacts.apis.io/api-fiddle/skills/api-fiddle-create-specification.md
+- name: api-fiddle-sharing-management
+  slug: api-fiddle-sharing-management
+  url: https://artifacts.apis.io/api-fiddle/skills/api-fiddle-sharing-management.md
 slug: api-fiddle
 tags:
 - API Design

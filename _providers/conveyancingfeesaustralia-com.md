@@ -219,8 +219,10 @@ skill_count: 2
 skills:
 - name: connect-conveyancing-mcp
   slug: conveyancingfeesaustralia-com-connect-mcp
+  url: https://artifacts.apis.io/conveyancingfeesaustralia-com/skills/conveyancingfeesaustralia-com-connect-mcp.md
 - name: submit-conveyancing-enquiry
   slug: conveyancingfeesaustralia-com-submit-conveyancing-enquiry
+  url: https://artifacts.apis.io/conveyancingfeesaustralia-com/skills/conveyancingfeesaustralia-com-submit-conveyancing-enquiry.md
 slug: conveyancingfeesaustralia-com
 tags:
 - Company

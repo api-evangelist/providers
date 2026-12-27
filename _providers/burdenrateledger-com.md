@@ -27,12 +27,43 @@ apis:
   baseurl_source: declared
   description: dataset
   name: burdenrateledger-com Dataset API
+  phrasing_intents:
+  - id: dataset_columns
+    intent: Describe the BurdenRateLedger dataset schema
+    question: What columns does the BurdenRateLedger dataset have, and which are numeric?
+  - id: dataset_search
+    intent: Search BurdenRateLedger for a term
+    question: Which tools in BurdenRateLedger had a search demand containing a given term?
+  - id: dataset_row
+    intent: Look up a row by column value
+    question: What does BurdenRateLedger say about a tool whose column matches a value exactly?
+  - id: dataset_compare
+    intent: Compare several values in a column
+    question: How do BurdenRateLedger search demands compare for a list of tools?
+  - id: dataset_stats
+    intent: Get summary stats for a numeric column
+    question: What is the mean, median and sum of a numeric column in BurdenRateLedger?
+  - id: dataset_top
+    intent: Rank rows by a numeric column
+    question: Which tools have the highest search demand in BurdenRateLedger?
+  - id: dataset_provenance
+    intent: Get data source and citation for BurdenRateLedger
+    question: Where does the BurdenRateLedger data come from and how should it be cited?
+  phrasing_ops: 7
   slug: burdenrateledger-com-dataset-api
 - baseURL: https://burdenrateledger.com
   baseurl_source: declared
   conformant_ops: 0
   description: The mcp API from burdenrateledger-com — 1 operation(s) for mcp.
   name: burdenrateledger-com MCP API
+  phrasing_intents:
+  - id: mcp
+    intent: Call tools over MCP
+    question: How do I call tools through the MCP server?
+  - id: mcpCard
+    intent: Describe the MCP server and how to connect
+    question: What does this MCP server do and how do I connect to it?
+  phrasing_ops: 2
   slug: burdenrateledger-com-mcp-api
 artifact_total: 17
 common:
@@ -259,16 +290,22 @@ skill_count: 6
 skills:
 - name: dataset-columns
   slug: burdenrateledger-com-dataset-columns
+  url: https://artifacts.apis.io/burdenrateledger-com/skills/burdenrateledger-com-dataset-columns.md
 - name: dataset-compare
   slug: burdenrateledger-com-dataset-compare
+  url: https://artifacts.apis.io/burdenrateledger-com/skills/burdenrateledger-com-dataset-compare.md
 - name: dataset-row
   slug: burdenrateledger-com-dataset-row
+  url: https://artifacts.apis.io/burdenrateledger-com/skills/burdenrateledger-com-dataset-row.md
 - name: dataset-search
   slug: burdenrateledger-com-dataset-search
+  url: https://artifacts.apis.io/burdenrateledger-com/skills/burdenrateledger-com-dataset-search.md
 - name: dataset-stats
   slug: burdenrateledger-com-dataset-stats
+  url: https://artifacts.apis.io/burdenrateledger-com/skills/burdenrateledger-com-dataset-stats.md
 - name: dataset-top
   slug: burdenrateledger-com-dataset-top
+  url: https://artifacts.apis.io/burdenrateledger-com/skills/burdenrateledger-com-dataset-top.md
 slug: burdenrateledger-com
 tags:
 - Company

@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -392,7 +394,7 @@ score:
     catalog_gap: 56.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 74.5
     contract_governance: 31.8
@@ -408,7 +410,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 59.4
+  previous_composite: 59.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -425,8 +427,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 33.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -453,10 +455,13 @@ skill_count: 3
 skills:
 - name: Accept a hosted-page payment
   slug: paytabs-accept-hosted-payment
+  url: https://artifacts.apis.io/paytabs/skills/paytabs-accept-hosted-payment.md
 - name: Query a transaction and refund it
   slug: paytabs-query-and-refund
+  url: https://artifacts.apis.io/paytabs/skills/paytabs-query-and-refund.md
 - name: Tokenize a card and charge it recurringly
   slug: paytabs-tokenize-and-recurring-charge
+  url: https://artifacts.apis.io/paytabs/skills/paytabs-tokenize-and-recurring-charge.md
 slug: paytabs
 tags:
 - Payments

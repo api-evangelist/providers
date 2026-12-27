@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -64,32 +66,80 @@ apis:
   conformant_ops: 0
   description: The Catalog API from themassprint-com — 1 operation(s) for catalog.
   name: themassprint-com Catalog API
+  phrasing_intents:
+  - id: getV1Catalog
+    intent: List print-on-demand SKUs and prices
+    question: What book formats and prices does the print-on-demand service offer?
+  phrasing_ops: 1
   slug: themassprint-com-catalog-api
 - baseURL: https://themassprint.com
   baseurl_source: declared
   description: The Enterprise API from themassprint-com — 1 operation(s) for enterprise.
   name: themassprint-com Enterprise API
+  phrasing_intents:
+  - id: postV1EnterpriseApply
+    intent: Apply for an invoiced enterprise account
+    question: How do I apply for an enterprise account billed by invoice?
+  phrasing_ops: 1
   slug: themassprint-com-enterprise-api
 - baseURL: https://themassprint.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Health API from themassprint-com — 1 operation(s) for health.
   name: themassprint-com Health API
+  phrasing_intents:
+  - id: getV1Health
+    intent: Check the service liveness
+    question: Is the service up and responding?
+  phrasing_ops: 1
   slug: themassprint-com-health-api
 - baseURL: https://themassprint.com
   baseurl_source: declared
   description: The Orders API from themassprint-com — 3 operation(s) for orders.
   name: themassprint-com Orders API
+  phrasing_intents:
+  - id: postV1Orders
+    intent: Create a print order
+    question: How do I order a printed storybook from a PDF?
+  - id: getV1OrdersById
+    intent: Check an order's status and tracking
+    question: Has my order been shipped yet?
+  - id: postV1OrdersByIdCancel
+    intent: Cancel an order
+    question: Can I cancel an order before it ships?
+  phrasing_ops: 3
   slug: themassprint-com-orders-api
 - baseURL: https://themassprint.com
   baseurl_source: declared
   description: The Uploads API from themassprint-com — 3 operation(s) for uploads.
   name: themassprint-com Uploads API
+  phrasing_intents:
+  - id: postV1Uploads
+    intent: Start a PDF upload
+    question: How do I begin uploading a PDF for a printed storybook?
+  - id: putV1UploadsByIdContent
+    intent: Upload PDF bytes to an upload
+    question: How do I upload the actual PDF bytes to an upload?
+  - id: getV1UploadsByIdValidation
+    intent: Get the validation report for an upload
+    question: Did my uploaded PDF pass validation?
+  phrasing_ops: 3
   slug: themassprint-com-uploads-api
 - baseURL: https://themassprint.com
   baseurl_source: declared
   description: The Webhook Endpoints API from themassprint-com — 2 operation(s) for webhook endpoints.
   name: themassprint-com Webhook Endpoints API
+  phrasing_intents:
+  - id: postV1WebhookEndpoints
+    intent: Register a status callback URL
+    question: How do I get status updates sent to my own server when a print job completes?
+  - id: getV1WebhookEndpoints
+    intent: List webhook endpoints
+    question: Which webhook endpoints are registered for my account?
+  - id: deleteV1WebhookEndpointsById
+    intent: Deactivate a webhook endpoint
+    question: How do I stop sending status updates to a webhook I no longer use?
+  phrasing_ops: 3
   slug: themassprint-com-webhook-endpoints-api
 artifact_total: 19
 common:
@@ -302,7 +352,7 @@ score:
     catalog_gap: 38.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 36.2
     contract_governance: 19.7
@@ -323,7 +373,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.5
+  previous_composite: 44.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -340,8 +390,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -360,6 +410,7 @@ skill_count: 1
 skills:
 - name: print-book
   slug: themassprint-com-print-book
+  url: https://artifacts.apis.io/themassprint-com/skills/themassprint-com-print-book.md
 slug: themassprint-com
 tags:
 - Print on Demand

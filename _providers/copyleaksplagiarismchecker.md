@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: full
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 8
 apis:
 - description: API for Copyleaks plagiarism detection and content authenticity services.
@@ -59,36 +61,86 @@ apis:
   baseurl_source: declared
   description: The Ai Image Detector Async API from Copyleaksplagiarismchecker — 1 operation(s) for ai image detector async.
   name: Copyleaksplagiarismchecker Ai Image Detector Async API
+  phrasing_intents:
+  - id: put_v1_ai_image_detector_async_my_image_scan_1_submit
+    intent: Submit an image for AI-generated image detection
+    question: Can I check a picture for signs of being AI-generated?
+  phrasing_ops: 1
   slug: copyleaksplagiarismchecker-ai-image-detector-async-api
 - baseURL: https://api.copyleaks.com
   baseurl_source: declared
   description: The Ai Video Detector API from Copyleaksplagiarismchecker — 1 operation(s) for ai video detector.
   name: Copyleaksplagiarismchecker Ai Video Detector API
+  phrasing_intents:
+  - id: post_v1_ai_video_detector_my_video_scan_1_submit
+    intent: Submit a video for AI video detector scan
+    question: How do I check a video for AI-generated content?
+  phrasing_ops: 1
   slug: copyleaksplagiarismchecker-ai-video-detector-api
 - baseURL: https://api.copyleaks.com
   baseurl_source: declared
   description: The Downloads API from Copyleaksplagiarismchecker — 1 operation(s) for downloads.
   name: Copyleaksplagiarismchecker Downloads API
+  phrasing_intents:
+  - id: post_v3_downloads_my_scan_123_export_my_export_1
+    intent: Export results of a scan
+    question: How do I download the results of a scan I already ran?
+  phrasing_ops: 1
   slug: copyleaksplagiarismchecker-downloads-api
 - baseURL: https://api.copyleaks.com
   baseurl_source: declared
   description: The My Scan 123 API from Copyleaksplagiarismchecker — 1 operation(s) for my scan 123.
   name: Copyleaksplagiarismchecker My Scan 123 API
+  phrasing_intents:
+  - id: post_v1_v1id_my_scan_123_check
+    intent: Check text against the My Scan 123 database
+    question: How do I check text against the My Scan 123 plagiarism database?
+  phrasing_ops: 1
   slug: copyleaksplagiarismchecker-my-scan-123-api
 - baseURL: https://api.copyleaks.com
   baseurl_source: declared
   description: The Repositories API from Copyleaksplagiarismchecker — 1 operation(s) for repositories.
   name: Copyleaksplagiarismchecker Repositories API
+  phrasing_intents:
+  - id: get_v3_repositories_repository_my_repo_123_info
+    intent: Get a repository's details
+    question: What is the status of my repository?
+  phrasing_ops: 1
   slug: copyleaksplagiarismchecker-repositories-api
 - baseURL: https://api.copyleaks.com
   baseurl_source: declared
   description: The Scans API from Copyleaksplagiarismchecker — 5 operation(s) for scans.
   name: Copyleaksplagiarismchecker Scans API
+  phrasing_intents:
+  - id: patch_v3_1_scans_delete
+    intent: Delete scans by ID
+    question: How do I delete specific scans by their IDs?
+  - id: get_v3_scans_credits
+    intent: Check scan credits
+    question: How many scan credits do I have left?
+  - id: patch_v3_scans_start
+    intent: Start a scan
+    question: How do I kick off a plagiarism scan?
+  - id: put_v3_scans_submit_submitid_my_scan_123
+    intent: Submit a scan from a base64 image
+    question: How do I submit a scanned document for plagiarism checking?
+  - id: get_v3_scans_usages_history
+    intent: Get scan usage history
+    question: How has my scan usage changed over time?
+  phrasing_ops: 5
   slug: copyleaksplagiarismchecker-scans-api
 - baseURL: https://api.copyleaks.com
   baseurl_source: declared
   description: The Writer Detector API from Copyleaksplagiarismchecker — 2 operation(s) for writer detector.
   name: Copyleaksplagiarismchecker Writer Detector API
+  phrasing_intents:
+  - id: get_v2_writer_detector_credits
+    intent: Check Writer Detector credits
+    question: How many Writer Detector credits do I have left?
+  - id: post_v2_writer_detector_my_scan_123_check
+    intent: Detect the writer of text with Writer Detector
+    question: Can Writer Detector tell me who wrote a piece of text?
+  phrasing_ops: 2
   slug: copyleaksplagiarismchecker-writer-detector-api
 artifact_total: 26
 asyncapis:
@@ -354,13 +406,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 49.04
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 87.0
     catalog_earned_first_party: 24.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
     access_clarity: 72.3
     contract_governance: 19.7
@@ -368,7 +420,7 @@ score:
     developer_ergonomics: 46.5
     discoverability: 71.4
     operational_transparency: 54.8
-  previous_composite: 48.4
+  previous_composite: 49.0
   provenance:
     conformance: derived
     contracts:
@@ -383,8 +435,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 23.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

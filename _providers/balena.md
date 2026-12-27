@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -75,21 +77,65 @@ apis:
   conformant_ops: 2
   description: Fleets (applications)
   name: Balena Applications API
+  phrasing_intents:
+  - id: listApplications
+    intent: List applications (fleets)
+    question: Which fleets exist in my organization?
+  - id: createApplication
+    intent: Create an application (fleet)
+    question: How do I create a new fleet for my devices?
+  - id: getApplication
+    intent: Get an application
+    question: What is the device type and status of a specific application?
+  - id: deleteApplication
+    intent: Delete an application
+    question: How do I delete a fleet I no longer use?
+  phrasing_ops: 4
   slug: balena-applications-api
 - baseURL: https://api.balena-cloud.com/v7
   baseurl_source: declared
   description: Tags associated with devices
   name: Balena Device Tags API
+  phrasing_intents:
+  - id: listDeviceTags
+    intent: List device tags
+    question: Which tags are set on my devices?
+  - id: createDeviceTag
+    intent: Tag a device with a key and value
+    question: How do I tag a device with a key and value?
+  phrasing_ops: 2
   slug: balena-device-tags-api
 - baseURL: https://api.balena-cloud.com/v7
   baseurl_source: declared
   description: Provision, inspect, configure, and remove devices in balenaCloud, including environment variables, tags, status, and OS information.
   name: Balena Devices API
+  phrasing_intents:
+  - id: listDevices
+    intent: List devices
+    question: Which devices are registered in my balena account?
+  - id: createDevice
+    intent: Register a new device
+    question: How do I register a new device in balena?
+  - id: getDevice
+    intent: Get a device
+    question: What is the status of a specific device?
+  - id: updateDevice
+    intent: Modify a device
+    question: Can I change a device's name or status?
+  - id: deleteDevice
+    intent: Delete a device
+    question: How do I remove a device from my account?
+  phrasing_ops: 5
   slug: balena-devices-api
 - baseURL: https://api.balena-cloud.com/v7
   baseurl_source: declared
   description: Manage container-based releases and their assets, pinning, and rollout across a fleet.
   name: Balena Releases API
+  phrasing_intents:
+  - id: listReleases
+    intent: List application releases
+    question: Which releases have been deployed to my fleets?
+  phrasing_ops: 1
   slug: balena-releases-api
 artifact_total: 22
 collections:
@@ -322,7 +368,7 @@ score:
     catalog_gap: 56.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 78.7
     contract_governance: 13.6
@@ -330,7 +376,7 @@ score:
     developer_ergonomics: 44.2
     discoverability: 73.2
     operational_transparency: 47.6
-  previous_composite: 54.1
+  previous_composite: 54.4
   provenance:
     agentic_access: derived
     contracts:
@@ -344,8 +390,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

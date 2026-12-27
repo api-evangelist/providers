@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://acm.altinity.cloud/api/
@@ -59,6 +61,32 @@ apis:
   conformant_ops: 0
   description: The Auth API from Altinity — 8 operation(s) for auth.
   name: Altinity Auth API
+  phrasing_intents:
+  - id: Login
+    intent: Log in with username and password
+    question: How do I get an access token for Altinity Cloud Manager?
+  - id: LoginRecovery
+    intent: Send a password reset email
+    question: How do I reset a forgotten password?
+  - id: LoginResetCheck
+    intent: Check a password reset token
+    question: Is my password reset token still valid?
+  - id: LoginReset
+    intent: Set a new password with a reset token
+    question: How do I set a new password after a reset link?
+  - id: LoginVerify
+    intent: Log in with a 2FA code
+    question: How do I finish logging in with my 2FA code?
+  - id: SystemProbe
+    intent: Probe the auth service
+    question: Is the auth service up?
+  - id: SignupQuick
+    intent: Create a trial account from an email
+    question: How do I sign up for a trial account with just an email?
+  - id: SignupCheck
+    intent: Check a trial signup token
+    question: Is my trial signup token still valid?
+  phrasing_ops: 11
   slug: altinity-auth-api
 artifact_total: 11
 collections:
@@ -291,7 +319,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 72.3
     contract_governance: 18.2
@@ -299,7 +327,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 71.7
     operational_transparency: 19.0
-  previous_composite: 50.5
+  previous_composite: 50.7
   provenance:
     conformance: derived
     contracts:
@@ -315,8 +343,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -335,8 +363,10 @@ skill_count: 2
 skills:
 - name: Authenticate to the Altinity Cloud Manager API
   slug: altinity-authenticate
+  url: https://artifacts.apis.io/altinity/skills/altinity-authenticate.md
 - name: Create an Altinity.Cloud trial account
   slug: altinity-signup-trial
+  url: https://artifacts.apis.io/altinity/skills/altinity-signup-trial.md
 slug: altinity
 tags:
 - Company

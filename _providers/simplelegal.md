@@ -12,14 +12,13 @@ access_model:
   - plans
   - authentication
   - security
-  - '{''url'': ''https://www.simplelegal.com/'', ''status'': 301, ''note'': ''declared website redirects to https://www.onit.com/products/elm/simplelegal/ — a different registrable domain (simplelegal.com -> onit.com), possible rename or acquisition (probed 2026-09-03, roadmap#169)''}'
   trial: false
   try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -43,16 +42,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-12-20'
+  score: 27.6
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -92,7 +93,7 @@ apis:
   description: The Vendors API from SimpleLegal — 2 operation(s) for vendors.
   name: SimpleLegal Vendors API
   slug: simplelegal-vendors-api
-artifact_total: 31
+artifact_total: 37
 collections:
 - collection_type: open
   name: SimpleLegal Cost Codes API
@@ -116,6 +117,81 @@ collections:
   name: SimpleLegal API
   slug: open-simplelegal
 common:
+- group: design
+  href: https://artifacts.apis.io/simplelegal/rules/simplelegal-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/simplelegal-rules.yml
+- group: design
+  href: https://artifacts.apis.io/simplelegal/rules/simplelegal-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/simplelegal-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/simplelegal/json-ld/simplelegal-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/simplelegal-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/simplelegal/vocabulary/simplelegal-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/simplelegal-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/simplelegal/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/simplelegal/data-model/simplelegal-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/simplelegal-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/simplelegal/errors/simplelegal-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/simplelegal-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/simplelegal/conformance/simplelegal-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/simplelegal-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/simplelegal/hosts/simplelegal-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/simplelegal-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/simplelegal/integrations/simplelegal-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/simplelegal-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/simplelegal/vendors/simplelegal-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/simplelegal-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.simplelegal.com/terms-of-use
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.simplelegal.com/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.simplelegal.com/plans
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.onit.com/newsroom/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.onit.com/leadership/
 - group: commercial
   href: https://artifacts.apis.io/simplelegal/plans/simplelegal-plans-pricing.yml
   title: ''
@@ -134,7 +210,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/simplelegal/capabilities/simplelegal-capability-edges.yml
   title: SimpleLegal Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/simplelegal-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/simplelegal/agentic-access/simplelegal-agentic-access.yml
@@ -233,12 +309,24 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/simplelegal.png
 json_schemas:
+- name: CostCode
+  property_count: 6
+  slug: simplelegal-cost-code
 - name: SimpleLegal Invoice
   property_count: 13
   slug: simplelegal-invoice
 - name: SimpleLegal Matter
   property_count: 15
   slug: simplelegal-matter
+- name: PaginatedResponse
+  property_count: 4
+  slug: simplelegal-paginated-response
+- name: Payment
+  property_count: 7
+  slug: simplelegal-payment
+- name: User
+  property_count: 8
+  slug: simplelegal-user
 - name: SimpleLegal Vendor
   property_count: 10
   slug: simplelegal-vendor
@@ -265,7 +353,7 @@ overview: 'SimpleLegal publishes 1 API contract, indexed on the [APIs.io](https:
   The SimpleLegal catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SimpleLegal''s developer surface includes authentication, documentation, engineering blog, GitHub presence, support, and 16 more developer resources.'
+  SimpleLegal''s developer surface includes pricing, authentication, documentation, engineering blog, GitHub presence, support, and 31 more developer resources.'
 plans:
 - name: SimpleLegal Plans Pricing
   plan_count: 3
@@ -300,15 +388,15 @@ rules:
     warn: 5
   slug: simplelegal-rules
 score:
-  band: thin
-  composite: 36.6
+  band: developing
+  composite: 44.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.43
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 24.6
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -316,41 +404,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.84
+    base: 42.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.56
+    uncapped: 43.99
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 55.5
+    artifact_dirs: 30
+    catalog_earned: 64.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 59.5
+    catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 7.4
   facets:
-    access_clarity: 25.5
-    contract_governance: 13.6
-    contract_quality: 58.4
-    developer_ergonomics: 25.6
-    discoverability: 66.1
+    access_clarity: 42.6
+    contract_governance: 18.2
+    contract_quality: 65.0
+    developer_ergonomics: 27.3
+    discoverability: 69.6
     operational_transparency: 21.4
-  previous_composite: 36.2
+  previous_composite: 36.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+    score: 32.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -368,6 +459,14 @@ security:
   name: SimpleLegal Vulnerability Disclosure
   slug: simplelegal-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: simplelegal-create-and-list-users
+  slug: simplelegal-create-and-list-users
+  url: https://artifacts.apis.io/simplelegal/skills/simplelegal-create-and-list-users.md
+- name: simplelegal-create-and-retrieve-matter
+  slug: simplelegal-create-and-retrieve-matter
+  url: https://artifacts.apis.io/simplelegal/skills/simplelegal-create-and-retrieve-matter.md
 slug: simplelegal
 tags:
 - E-Billing

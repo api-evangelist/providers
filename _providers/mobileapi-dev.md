@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,24 +11,27 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
+  - sandbox
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: documented
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -42,16 +45,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
-    protected_resource_metadata: false
+    per_operation_cost_declared: na
+    protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-12-20'
+  score: 40.2
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -59,7 +64,7 @@ agentic_access:
   operation_count: 57
   slug: mobileapi-dev-agentic-access
   summary_line: 57 operations · 1 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.mobileapi.dev/
   baseurl_source: declared
@@ -203,6 +208,11 @@ apis:
     question: Can I read a single firewall log entry by its ID?
   phrasing_ops: 2
   slug: mobileapi-dev-firewall-api
+- baseURL: http://api.mobileapi.dev/
+  baseurl_source: declared
+  description: The demo-sz2ZKOvBxfTXFArUQOVJvt5WTeZ7Vd API from MobileAPI.dev, for demo-sz2zkovbxftxfaruqovjvt5wtez7vd.
+  name: MobileAPI.dev Demo Sz2 ZK Ov Bxf TXF Ar UQOV Jvt5 W Te Z7Vd API
+  slug: mobileapi-dev-demo-sz2zkovbxftxfaruqovjvt5wtez7vd-api
 arazzos:
 - description: Confirm the account, run a natural-language device query, and load the top result's detail.
   name: MobileAPI AI Query with Account Check
@@ -222,7 +232,7 @@ arazzos:
 - description: Search the catalog by device name, then load the full record and gallery images for the best match.
   name: MobileAPI Search Device and Load Full Detail
   slug: mobileapi-dev-search-device-detail-workflow
-artifact_total: 103
+artifact_total: 111
 collections:
 - collection_type: postman
   name: MobileAPI
@@ -258,10 +268,114 @@ collections:
   name: MobileAPI
   slug: open-mobileapi
 common:
+- group: design
+  href: https://artifacts.apis.io/mobileapi-dev/rules/mobileapi-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mobileapi-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mobileapi-dev/rules/mobileapi-dev-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mobileapi-dev-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mobileapi-dev/rules/mobileapi-dev-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mobileapi-dev-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mobileapi-dev/vocabulary/mobileapi-dev-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/mobileapi-dev-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/mobileapi-dev/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/mobileapi-dev/data-model/mobileapi-dev-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/mobileapi-dev-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/mobileapi-dev/conventions/mobileapi-dev-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/mobileapi-dev-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/mobileapi-dev/sandbox/mobileapi-dev-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/mobileapi-dev-sandbox.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://app.getterms.io/view/AG2Np/terms-of-service/en-us
+- group: design
+  href: https://artifacts.apis.io/mobileapi-dev/lifecycle/mobileapi-dev-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/mobileapi-dev-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/mobileapi-dev/errors/mobileapi-dev-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/mobileapi-dev-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/mobileapi-dev/conformance/mobileapi-dev-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/mobileapi-dev-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/mobileapi-dev/overlays/mobileapi-dev-api-token-auth-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/mobileapi-dev-api-token-auth-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/mobileapi-dev/llms/mobileapi-dev-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/mobileapi-dev-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/mobileapi-dev/well-known/mobileapi-dev-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/mobileapi-dev-security.txt
+- group: auth
+  href: https://artifacts.apis.io/mobileapi-dev/well-known/mobileapi-dev-api-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/mobileapi-dev-api-security.txt
+- group: agent
+  href: https://artifacts.apis.io/mobileapi-dev/well-known/mobileapi-dev-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/mobileapi-dev-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/mobileapi-dev/hosts/mobileapi-dev-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/mobileapi-dev-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/mobileapi-dev/vendors/mobileapi-dev-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/mobileapi-dev-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/mobileapi-dev/packages/mobileapi-dev-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/mobileapi-dev-packages.yml
+- group: build
+  href: https://artifacts.apis.io/mobileapi-dev/packages/mobileapi-dev-packages.yml
+  title: ''
+  type: Packages
+  url: packages/mobileapi-dev-packages.yml
 - group: other
   href: https://artifacts.apis.io/mobileapi-dev/capabilities/mobileapi-dev-capability-edges.yml
   title: MobileAPI.dev Business Capability Map
-  type: CapabilityMap
+  type: X-CapabilityMap
   url: capabilities/mobileapi-dev-capability-edges.yml
 - group: company
   title: ''
@@ -380,7 +494,15 @@ common:
 - group: commercial
   title: ''
   type: TermsOfService
-  url: https://app.getterms.io/view/AG2Np/terms-of-service/en-us
+  url: https://mobileapi.dev/legal/terms-of-service/
+- group: company
+  title: ''
+  type: Twitter
+  url: https://twitter.com/mobileapidev
+- group: learn
+  title: ''
+  type: YouTube
+  url: https://www.youtube.com/@MobileAPIdev
 - group: commercial
   title: ''
   type: PrivacyPolicy
@@ -433,7 +555,7 @@ common:
   type: DataLicense
   url: data-license/mobileapi-dev-data-license.yml
 created: '2026-05-06'
-description: MobileAPI.dev is a commercial REST API that provides structured device specifications, product images, and metadata for over 31,500 smartphones, tablets, smartwatches, and laptops from more than 200 brands. The API exposes 12 normalized spec categories per device (Network, Body, Display, Platform, Memory, Main Camera, Selfie Camera, Sound, Comms, Features, Battery, Misc), fuzzy search, autocomplete, manufacturer indices, and a natural-language AI query endpoint, replacing in-house scraping of GSMArena-style sources for device-catalog, comparison, e-commerce, trade-in, repair, and insurance applications.
+description: MobileAPI.dev is a commercial REST API that provides structured device specifications, product images, and metadata for smartphones, tablets, smartwatches, and laptops across hundreds of brands. It exposes normalized spec categories per device (Network, Body, Display, Platform, Memory, Main Camera, Selfie Camera, Sound, Comms, Features, Battery, Misc), fuzzy search, autocomplete, manufacturer indices, and a natural-language AI query endpoint, replacing in-house scraping of GSMArena-style sources for device-catalog, comparison, e-commerce, trade-in, repair, and insurance applications.
 examples:
 - key_count: 3
   name: Mobileapi Ai Query Example
@@ -609,17 +731,17 @@ jsonld:
   property_count: 7
   slug: mobileapi-dev-context
 layout: provider
-modified: '2026-09-16'
+modified: '2026-12-24'
 name: MobileAPI.dev
 nav: Providers
 network: true
-overview: 'MobileAPI.dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including API Token Auth API, Demo X7k9m2p4 API, Devices API, and 6 more. Tagged areas include Data API, Developer Tools, Device Specifications, Mobile Data, and Phone Specs.
+overview: 'MobileAPI.dev publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including API Token Auth API, Demo X7k9m2p4 API, Devices API, and 7 more. Tagged areas include Data API, Developer Tools, Device Specifications, Mobile Data, and Phone Specs.
 
 
-  The MobileAPI.dev catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The MobileAPI.dev catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  MobileAPI.dev''s developer surface includes authentication, developer portal, documentation, pricing, signup flow, engineering blog, support, and 30 more developer resources.'
+  MobileAPI.dev''s developer surface includes sandbox, authentication, developer portal, documentation, pricing, signup flow, engineering blog, and 53 more developer resources.'
 plans:
 - name: MobileAPI.dev Plans Pricing
   plan_count: 3
@@ -644,6 +766,18 @@ rules:
     info: 1
     warn: 4
   slug: mobileapi-dev-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: MobileAPI.dev API Rules
+  rule_count: 59
+  severity_counts:
+    error: 54
+    hint: 0
+    info: 1
+    warn: 4
+  slug: mobileapi-dev-rules
 - authorship: unmarked
   effective_rule_count: 52
   extends:
@@ -657,8 +791,8 @@ rules:
     warn: 4
   slug: mobileapi-rules
 score:
-  band: strong
-  composite: 58.3
+  band: exemplar
+  composite: 68.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -673,41 +807,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.52
+    base: 66.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.35
+    uncapped: 68.78
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 76.5
-    catalog_earned_first_party: 12.0
-    catalog_gap: 38.5
+    artifact_dirs: 46
+    catalog_earned: 86.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 10.5
   facets:
     access_clarity: 74.5
-    contract_governance: 13.6
-    contract_quality: 66.5
-    developer_ergonomics: 57.0
-    discoverability: 73.2
-    operational_transparency: 35.7
-  previous_composite: 58.1
+    contract_governance: 35.6
+    contract_quality: 69.7
+    developer_ergonomics: 72.7
+    discoverability: 83.9
+    operational_transparency: 57.1
+  previous_composite: 58.3
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 9
+      marker_coverage: 90.0
+      total: 10
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
-  trend: flat
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -716,7 +853,7 @@ security:
 - kind: authentication
   name: MobileAPI.dev Authentication
   slug: mobileapi-dev-authentication
-  summary_line: apiKey · 2 schemes
+  summary_line: apiKey · 3 schemes
 - kind: domain-security
   name: MobileAPI.dev Domain Security
   slug: mobileapi-dev-domain-security
@@ -725,6 +862,26 @@ security:
   name: MobileAPI.dev Vulnerability Disclosure
   slug: mobileapi-dev-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 6
+skills:
+- name: mobileapi-dev-ai-query
+  slug: mobileapi-dev-ai-query
+  url: https://artifacts.apis.io/mobileapi-dev/skills/mobileapi-dev-ai-query.md
+- name: mobileapi-dev-assemble-spec-sheet
+  slug: mobileapi-dev-assemble-spec-sheet
+  url: https://artifacts.apis.io/mobileapi-dev/skills/mobileapi-dev-assemble-spec-sheet.md
+- name: mobileapi-dev-autocomplete-resolve-device
+  slug: mobileapi-dev-autocomplete-resolve-device
+  url: https://artifacts.apis.io/mobileapi-dev/skills/mobileapi-dev-autocomplete-resolve-device.md
+- name: mobileapi-dev-browse-manufacturer-catalog
+  slug: mobileapi-dev-browse-manufacturer-catalog
+  url: https://artifacts.apis.io/mobileapi-dev/skills/mobileapi-dev-browse-manufacturer-catalog.md
+- name: mobileapi-dev-browse-type-year
+  slug: mobileapi-dev-browse-type-year
+  url: https://artifacts.apis.io/mobileapi-dev/skills/mobileapi-dev-browse-type-year.md
+- name: mobileapi-dev-search-device-detail
+  slug: mobileapi-dev-search-device-detail
+  url: https://artifacts.apis.io/mobileapi-dev/skills/mobileapi-dev-search-device-detail.md
 slug: mobileapi-dev
 tags:
 - Data API

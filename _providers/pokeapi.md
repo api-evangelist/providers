@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.4
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -69,70 +71,361 @@ apis:
   conformant_ops: 3
   description: Berries, their flavors, and firmness ratings.
   name: PokéAPI Berries API
+  phrasing_intents:
+  - id: listBerries
+    intent: List all berries
+    question: Which berries exist in Pokémon?
+  - id: getBerry
+    intent: Get one berry by id or name
+    question: What stats does a specific berry restore?
+  - id: listBerryFirmnesses
+    intent: List berry firmness categories
+    question: What firmness categories do berries have, like soft or hard?
+  - id: getBerryFirmness
+    intent: Get one berry firmness category
+    question: What does a particular firmness category mean for berries?
+  - id: listBerryFlavors
+    intent: List berry flavor categories
+    question: Which flavor categories do berries belong to?
+  - id: getBerryFlavor
+    intent: Get one berry flavor category
+    question: What does a particular berry flavor do to a Pokémon?
+  - id: berry_list
+    intent: List berries (v2 API)
+    question: Which berries are available in the v2 API?
+  - id: berry_retrieve
+    intent: Get a berry (v2 API)
+    question: What does a specific berry do in the v2 API?
+  phrasing_ops: 12
   slug: pokeapi-berries-api
 - baseURL: https://pokeapi.co/api/v2
   baseurl_source: declared
   conformant_ops: 1
   description: Contest types, contest effects, and super-contest effects.
   name: PokéAPI Contests API
+  phrasing_intents:
+  - id: listContestTypes
+    intent: List contest types
+    question: What types of contests exist in Pokémon contests?
+  - id: getContestType
+    intent: Get a contest type (v2)
+    question: How do I look up a contest type by its name?
+  - id: getContestEffect
+    intent: Get a contest effect (v2)
+    question: What does a move's contest effect do in Pokémon contests?
+  - id: getSuperContestEffect
+    intent: Get a super contest effect (v2)
+    question: What does a move's super contest effect do?
+  - id: contest_type_list
+    intent: List contest types (v1)
+    question: Which contest types exist in the v1 API?
+  - id: contest_type_retrieve
+    intent: Get a contest type (v1)
+    question: How do I look up a v1 contest type by id?
+  - id: contest_effect_list
+    intent: List contest move effects
+    question: What do moves do in regular Pokémon contests?
+  - id: contest_effect_retrieve
+    intent: Get a contest effect (v1)
+    question: How do I look up a v1 contest effect by id?
+  phrasing_ops: 10
   slug: pokeapi-contests-api
 - baseURL: https://pokeapi.co/api/v2
   baseurl_source: declared
   conformant_ops: 3
   description: Encounter methods, conditions, and condition values used in the wild.
   name: PokéAPI Encounters API
+  phrasing_intents:
+  - id: listEncounterMethods
+    intent: List Pokémon encounter methods
+    question: Which methods, like on foot or in a cave, can Pokémon be encountered in?
+  - id: getEncounterMethod
+    intent: Get an encounter method (v2)
+    question: What does a specific encounter method do, like walking in tall grass?
+  - id: listEncounterConditions
+    intent: List encounter conditions
+    question: What weather or terrain conditions affect Pokémon encounters?
+  - id: getEncounterCondition
+    intent: Get an encounter condition (v2)
+    question: What does a specific encounter condition mean, like day or night?
+  - id: listEncounterConditionValues
+    intent: List encounter condition values
+    question: What values does each encounter condition take?
+  - id: getEncounterConditionValue
+    intent: Get an encounter condition value (v2)
+    question: What does a specific encounter condition value mean, like night?
+  - id: encounter_method_list
+    intent: List encounter methods (v2)
+    question: Which methods can a player use to encounter Pokémon in the wild, like walking in tall grass?
+  - id: encounter_method_retrieve
+    intent: Get an encounter method (v2)
+    question: What does a specific encounter method do, like walking in tall grass?
+  phrasing_ops: 13
   slug: pokeapi-encounters-api
 - baseURL: https://pokeapi.co/api/v2
   baseurl_source: declared
   conformant_ops: 1
   description: Evolution chains and the triggers that drive them.
   name: PokéAPI Evolution API
+  phrasing_intents:
+  - id: getEvolutionChain
+    intent: Get a Pokémon evolution chain
+    question: How do I see the full evolution line of a Pokémon?
+  - id: listEvolutionTriggers
+    intent: List Pokémon evolution triggers
+    question: What events cause Pokémon to evolve?
+  - id: getEvolutionTrigger
+    intent: Get one Pokémon evolution trigger
+    question: How do I look up a single evolution trigger by id or name?
+  - id: evolution_chain_list
+    intent: List Pokémon evolution chains
+    question: What are the family tree chains for Pokémon evolutions?
+  - id: evolution_chain_retrieve
+    intent: Get an evolution chain (v2)
+    question: How do I fetch one evolution chain through the v2 API?
+  - id: evolution_trigger_list
+    intent: List evolution triggers (v2)
+    question: How do I list evolution triggers through the v2 API?
+  - id: evolution_trigger_retrieve
+    intent: Get an evolution trigger (v2)
+    question: How do I fetch one evolution trigger through the v2 API?
+  - id: evolution_variable_list
+    intent: List evolution variables (v2)
+    question: What variables are used in form-branching evolutions?
+  phrasing_ops: 9
   slug: pokeapi-evolution-api
 - baseURL: https://pokeapi.co/api/v2
   baseurl_source: declared
   conformant_ops: 4
   description: Generations, Pokédexes, individual versions, and version groups.
   name: PokéAPI Games API
+  phrasing_intents:
+  - id: listGenerations
+    intent: List Pokémon generations
+    question: Which Pokémon generations exist in the games?
+  - id: getGeneration
+    intent: Get a Pokémon generation
+    question: What does a specific generation include?
+  - id: listPokedexes
+    intent: List Pokédexes
+    question: Which Pokédexes are available?
+  - id: getPokedex
+    intent: Get a Pokédex
+    question: What does a specific Pokédex contain?
+  - id: listVersions
+    intent: List game versions
+    question: Which game versions exist?
+  - id: getVersion
+    intent: Get a game version
+    question: What does a specific game version include?
+  - id: listVersionGroups
+    intent: List version groups
+    question: Which version groups exist?
+  - id: getVersionGroup
+    intent: Get a version group
+    question: What does a specific version group contain?
+  phrasing_ops: 16
   slug: pokeapi-games-api
 - baseURL: https://pokeapi.co/api/v2
   baseurl_source: declared
   conformant_ops: 5
   description: Items, item attributes, categories, fling effects, and bag pockets.
   name: PokéAPI Items API
+  phrasing_intents:
+  - id: listItems
+    intent: List Pokémon items
+    question: What items appear in Pokémon games?
+  - id: getItem
+    intent: Get an item (v2)
+    question: What does a specific item do in the Pokémon games?
+  - id: listItemAttributes
+    intent: List item attributes
+    question: What attributes can items have?
+  - id: getItemAttribute
+    intent: Get an item attribute (v2)
+    question: What does a particular item attribute mean?
+  - id: listItemCategories
+    intent: List item categories
+    question: How are items grouped into categories?
+  - id: getItemCategory
+    intent: Get an item category (v2)
+    question: Where does a given item category place items in the bag?
+  - id: listItemFlingEffects
+    intent: List item fling effects
+    question: What fling effect does a held item have?
+  - id: getItemFlingEffect
+    intent: Get an item fling effect (v2)
+    question: What fling effect does a specific item have?
+  phrasing_ops: 22
   slug: pokeapi-items-api
 - baseURL: https://pokeapi.co/api/v2
   baseurl_source: declared
   conformant_ops: 4
   description: Locations, location areas, Pal Park areas, and regions.
   name: PokéAPI Locations API
+  phrasing_intents:
+  - id: listLocations
+    intent: List regions and areas where Pokémon can be found
+    question: Which regions and areas can Pokémon be encountered in?
+  - id: getLocation
+    intent: Get a location by id or name
+    question: How do I look up a location by its name?
+  - id: listLocationAreas
+    intent: List location areas
+    question: What location areas exist in the Pokémon world?
+  - id: getLocationArea
+    intent: Get a location area by id or name
+    question: How do I look up a location area by name?
+  - id: listPalParkAreas
+    intent: List Pal Park areas
+    question: Which Pal Park areas are there?
+  - id: getPalParkArea
+    intent: Get a Pal Park area by id or name
+    question: How do I look up a Pal Park area by name?
+  - id: listRegions
+    intent: List regions
+    question: Which regions are there in the Pokémon world?
+  - id: getRegion
+    intent: Get a region by id or name
+    question: How do I look up a region by name?
+  phrasing_ops: 8
   slug: pokeapi-locations-api
 - baseURL: https://pokeapi.co/api/v2
   baseurl_source: declared
   conformant_ops: 1
   description: Items that teach moves to Pokémon (TMs and HMs).
   name: PokéAPI Machines API
+  phrasing_intents:
+  - id: listMachines
+    intent: List TM and HM machines
+    question: Which TM and HM machines exist in Pokémon?
+  - id: getMachine
+    intent: Get a machine by id
+    question: What move does a specific machine teach?
+  - id: machine_list
+    intent: List machines (v2)
+    question: Which move machines are in the v2 API?
+  - id: machine_retrieve
+    intent: Get a TM or HM machine
+    question: Which move does a TM teach?
+  phrasing_ops: 4
   slug: pokeapi-machines-api
 - baseURL: https://pokeapi.co/api/v2
   baseurl_source: declared
   conformant_ops: 7
   description: Moves, ailments, battle styles, categories, damage classes, learn methods, and targets.
   name: PokéAPI Moves API
+  phrasing_intents:
+  - id: listMoves
+    intent: List Pokémon moves
+    question: What are all the moves a Pokémon can learn?
+  - id: getMove
+    intent: Get a Pokémon move
+    question: What does a specific move do, like Flamethrower?
+  - id: listMoveAilments
+    intent: List status ailments moves cause
+    question: Which ailments can a move inflict on a Pokémon?
+  - id: getMoveAilment
+    intent: Get a move ailment
+    question: What does a particular ailment, like paralysis, do?
+  - id: listMoveBattleStyles
+    intent: List move battle styles
+    question: What battle styles exist for moves?
+  - id: getMoveBattleStyle
+    intent: Get a move battle style
+    question: What does a specific battle style, like high critical hit, mean?
+  - id: listMoveCategories
+    intent: List move categories
+    question: What categories group Pokémon moves?
+  - id: getMoveCategory
+    intent: Get a move category
+    question: What does a particular move category, like special, mean?
+  phrasing_ops: 26
   slug: pokeapi-moves-api
 - baseURL: https://pokeapi.co/api/v2
   baseurl_source: declared
   conformant_ops: 1
   description: Cross-cutting utility resources such as supported languages.
   name: PokéAPI Utility API
+  phrasing_intents:
+  - id: listLanguages
+    intent: List the languages Pokémon species are described in
+    question: What languages are Pokémon species available in?
+  - id: getLanguage
+    intent: Get a supported language
+    question: How do I look up a supported language by its id or name?
+  - id: meta_retrieve
+    intent: Get API metadata
+    question: What git commit hash and deploy date does the current API version have?
+  - id: language_list
+    intent: List languages for translations
+    question: What languages are available for translating API resource information?
+  - id: language_retrieve
+    intent: Get a translation language
+    question: How do I fetch one language for translating API resources?
+  phrasing_ops: 5
   slug: pokeapi-utility-api
 - baseURL: https://pokeapi.co/api/v2
   baseurl_source: declared
   description: Pokémon, species, abilities, types, stats, natures, egg groups, growth rates, genders, characteristics, and Pokéathlon stats.
   name: PokéAPI Pokémon API
+  phrasing_intents:
+  - id: listAbilities
+    intent: List Pokémon abilities
+    question: What abilities can Pokémon have in Pokémon?
+  - id: getAbility
+    intent: Get a Pokémon ability
+    question: How do I look up one Pokémon ability by id or name?
+  - id: listCharacteristics
+    intent: List Pokémon characteristics
+    question: What characteristics define Pokémon?
+  - id: getCharacteristic
+    intent: Get a Pokémon characteristic
+    question: How do I look up one Pokémon characteristic by id?
+  - id: listEggGroups
+    intent: List Pokémon egg groups
+    question: Which egg groups exist for breeding Pokémon?
+  - id: getEggGroup
+    intent: Get a Pokémon egg group
+    question: How do I look up one Pokémon egg group by id or name?
+  - id: listGenders
+    intent: List Pokémon gender designations
+    question: What gender designations exist for Pokémon?
+  - id: getGender
+    intent: Get a Pokémon gender designation
+    question: How do I look up one Pokémon gender by id or name?
+  phrasing_ops: 55
   slug: pokeapi-pokemon-api
 - baseURL: https://pokeapi.co
   baseurl_source: declared
   description: Locations that can be visited within the games. Locations make up sizable portions of regions, like cities or routes.
   name: PokéAPI Location API
+  phrasing_intents:
+  - id: location_list
+    intent: List locations
+    question: Which cities and routes can I visit in the Pokémon games?
+  - id: location_retrieve
+    intent: Get a location
+    question: What is the name and description of a specific location?
+  - id: location_area_list
+    intent: List location areas
+    question: What are the location areas where Pokémon can be encountered?
+  - id: location_area_retrieve
+    intent: Get a location area
+    question: What Pokémon can I encounter in a specific location area?
+  - id: pal_park_area_list
+    intent: List Pal Park areas
+    question: Which areas group Pokémon encounters in Pal Park?
+  - id: pal_park_area_retrieve
+    intent: Get a Pal Park area
+    question: What Pokémon can I catch in a specific Pal Park area?
+  - id: region_list
+    intent: List regions
+    question: Which regions exist in the Pokémon world?
+  - id: region_retrieve
+    intent: Get a region
+    question: What Pokémon species are found in a particular region?
+  phrasing_ops: 8
   slug: pokeapi-location-api
 - description: Hasura-powered GraphQL interface to the complete PokéAPI dataset, providing flexible queries over Pokémon species, moves, abilities, items, evolutions, encounters, and game version data via a single e
   name: PokéAPI GraphQL API
@@ -984,13 +1277,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 52.1
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 77.0
     catalog_earned_first_party: 8.0
     catalog_gap: 38.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.7
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 31.8
@@ -998,7 +1291,7 @@ score:
     developer_ergonomics: 59.8
     discoverability: 66.1
     operational_transparency: 33.3
-  previous_composite: 50.4
+  previous_composite: 52.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1015,8 +1308,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 12.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

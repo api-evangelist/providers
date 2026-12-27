@@ -43,8 +43,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -52,7 +54,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 64.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 124
   human_in_the_loop: 0
@@ -957,7 +959,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
     access_clarity: 59.6
     contract_governance: 18.2
@@ -972,7 +974,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 61.0
+  previous_composite: 60.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -995,8 +997,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 28.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1023,36 +1025,52 @@ skill_count: 16
 skills:
 - name: ai-model-profiler
   slug: cordial-ai-model-profiler
+  url: https://artifacts.apis.io/cordial/skills/cordial-ai-model-profiler.md
 - name: audience-ai-breakdown
   slug: cordial-audience-ai-breakdown
+  url: https://artifacts.apis.io/cordial/skills/cordial-audience-ai-breakdown.md
 - name: audience-count-snapshot
   slug: cordial-audience-count-snapshot
+  url: https://artifacts.apis.io/cordial/skills/cordial-audience-count-snapshot.md
 - name: audience-overlap-diff
   slug: cordial-audience-overlap-diff
+  url: https://artifacts.apis.io/cordial/skills/cordial-audience-overlap-diff.md
 - name: capability-adoption-audit
   slug: cordial-capability-adoption-audit
+  url: https://artifacts.apis.io/cordial/skills/cordial-capability-adoption-audit.md
 - name: contact-360-trace
   slug: cordial-contact-360-trace
+  url: https://artifacts.apis.io/cordial/skills/cordial-contact-360-trace.md
 - name: data-dependency-trace
   slug: cordial-data-dependency-trace
+  url: https://artifacts.apis.io/cordial/skills/cordial-data-dependency-trace.md
 - name: experiment-report
   slug: cordial-experiment-report
+  url: https://artifacts.apis.io/cordial/skills/cordial-experiment-report.md
 - name: frequency-volume-revenue
   slug: cordial-frequency-volume-revenue
+  url: https://artifacts.apis.io/cordial/skills/cordial-frequency-volume-revenue.md
 - name: list-growth-churn-trend
   slug: cordial-list-growth-churn-trend
+  url: https://artifacts.apis.io/cordial/skills/cordial-list-growth-churn-trend.md
 - name: orchestration-performance-report
   slug: cordial-orchestration-performance-report
+  url: https://artifacts.apis.io/cordial/skills/cordial-orchestration-performance-report.md
 - name: personalization-discovery
   slug: cordial-personalization-discovery
+  url: https://artifacts.apis.io/cordial/skills/cordial-personalization-discovery.md
 - name: program-performance-report
   slug: cordial-program-performance-report
+  url: https://artifacts.apis.io/cordial/skills/cordial-program-performance-report.md
 - name: send-health-diagnostic
   slug: cordial-send-health-diagnostic
+  url: https://artifacts.apis.io/cordial/skills/cordial-send-health-diagnostic.md
 - name: tag-coverage-audit
   slug: cordial-tag-coverage-audit
+  url: https://artifacts.apis.io/cordial/skills/cordial-tag-coverage-audit.md
 - name: where-used-lookup
   slug: cordial-where-used-lookup
+  url: https://artifacts.apis.io/cordial/skills/cordial-where-used-lookup.md
 slug: cordial
 tags:
 - Company

@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -47,78 +49,199 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 34.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - baseURL: https://api.smartcustomer.com/v1
   baseurl_source: declared
   description: The Authentication API from SiteJabber — 1 operation(s) for authentication.
   name: SiteJabber Authentication API
+  phrasing_intents:
+  - id: login
+    intent: Log in and get a user token
+    question: How do I get a token to call the Sitejabber business API?
+  phrasing_ops: 1
   slug: sitejabber-authentication-api
 - baseURL: https://api.smartcustomer.com/v1
   baseurl_source: declared
   description: The Business Info API from SiteJabber — 2 operation(s) for business info.
   name: SiteJabber Business Info API
+  phrasing_intents:
+  - id: getBusiness
+    intent: Get a business's info
+    question: How do I get the info for one business?
+  - id: getBusinessesBulk
+    intent: Get info for several businesses
+    question: Can I fetch info for many businesses in one request?
+  phrasing_ops: 2
   slug: sitejabber-business-info-api
 - baseURL: https://api.smartcustomer.com/v1
   baseurl_source: declared
   description: The Business Questions API from SiteJabber — 1 operation(s) for business questions.
   name: SiteJabber Business Questions API
+  phrasing_intents:
+  - id: getBusinessQuestions
+    intent: List a business's questions
+    question: What questions have customers asked about a business?
+  phrasing_ops: 1
   slug: sitejabber-business-questions-api
 - baseURL: https://api.smartcustomer.com/v1
   baseurl_source: declared
   description: The Messages API from SiteJabber — 2 operation(s) for messages.
   name: SiteJabber Messages API
+  phrasing_intents:
+  - id: getMessages
+    intent: List messages sent to a business
+    question: How do I see all messages sent to my business?
+  - id: sendMessage
+    intent: Message a reviewer who left a review
+    question: How do I reply to a reviewer who left a review?
+  phrasing_ops: 2
   slug: sitejabber-messages-api
 - baseURL: https://api.smartcustomer.com/v1
   baseurl_source: declared
   description: The Partners API from SiteJabber — 2 operation(s) for partners.
   name: SiteJabber Partners API
+  phrasing_intents:
+  - id: getWriteReviewLink
+    intent: Get a link to write a review
+    question: How do I give a customer a link to write a review for my business?
+  - id: getEditReviewLink
+    intent: Get a link to edit a review
+    question: How do I get an edit link for a review a customer already wrote?
+  phrasing_ops: 2
   slug: sitejabber-partners-api
 - baseURL: https://api.smartcustomer.com/v1
   baseurl_source: declared
   description: The Privacy API from SiteJabber — 2 operation(s) for privacy.
   name: SiteJabber Privacy API
+  phrasing_intents:
+  - id: accessCustomerInformation
+    intent: Access a customer's personal information
+    question: How do I get a customer's personal information from Sitejabber?
+  - id: removeCustomerInformation
+    intent: Erase a customer's personal information
+    question: How do I delete a customer's personal information from Sitejabber?
+  phrasing_ops: 2
   slug: sitejabber-privacy-api
 - baseURL: https://api.smartcustomer.com/v1
   baseurl_source: declared
   description: The Product Questions API from SiteJabber — 1 operation(s) for product questions.
   name: SiteJabber Product Questions API
+  phrasing_intents:
+  - id: getProductQuestions
+    intent: List a business's product questions
+    question: What questions have customers asked about a product on a business's page?
+  phrasing_ops: 1
   slug: sitejabber-product-questions-api
 - baseURL: https://api.smartcustomer.com/v1
   baseurl_source: declared
   description: The Product Review Requests API from SiteJabber — 2 operation(s) for product review requests.
   name: SiteJabber Product Review Requests API
+  phrasing_intents:
+  - id: createProductReviewRequest
+    intent: Request a customer review of a purchased product
+    question: Can I ask a customer to review a specific product they bought?
+  - id: removeProductReviewRequest
+    intent: Remove a product review request
+    question: How do I cancel a review request I sent to a customer?
+  phrasing_ops: 2
   slug: sitejabber-product-review-requests-api
 - baseURL: https://api.smartcustomer.com/v1
   baseurl_source: declared
   description: The Product Reviews API from SiteJabber — 5 operation(s) for product reviews.
   name: SiteJabber Product Reviews API
+  phrasing_intents:
+  - id: getProductReviews
+    intent: List a business's product reviews
+    question: What do customers say about a product on a business's site?
+  - id: addProductReview
+    intent: Add a product review
+    question: How do I post a customer review for a product on a business's site?
+  - id: addProductReviewVote
+    intent: Vote on a product review
+    question: Can a visitor vote on a product review?
+  - id: getTopRatedProduct
+    intent: Find the top-rated product
+    question: Which product at a business has the highest rating?
+  - id: getProductReviewsStats
+    intent: Get product review statistics
+    question: What are the overall ratings and review counts for a product?
+  phrasing_ops: 5
   slug: sitejabber-product-reviews-api
 - baseURL: https://api.smartcustomer.com/v1
   baseurl_source: declared
   description: The Products API from SiteJabber — 4 operation(s) for products.
   name: SiteJabber Products API
+  phrasing_intents:
+  - id: getProducts
+    intent: List a business's products
+    question: What products does a business sell?
+  - id: addProduct
+    intent: Add a product to a business
+    question: How do I add a new product to a business's listing?
+  - id: removeProduct
+    intent: Remove a product from a business
+    question: How do I remove a product from a business's listing?
+  - id: addProductImage
+    intent: Add an image to a product
+    question: How do I upload an image for a product?
+  phrasing_ops: 4
   slug: sitejabber-products-api
 - baseURL: https://api.smartcustomer.com/v1
   baseurl_source: declared
   description: The Resolution Attempts API from SiteJabber — 1 operation(s) for resolution attempts.
   name: SiteJabber Resolution Attempts API
+  phrasing_intents:
+  - id: sendResolutionMessage
+    intent: Send a resolution message to a reviewer
+    question: How do I message a reviewer who left a bad review?
+  phrasing_ops: 1
   slug: sitejabber-resolution-attempts-api
 - baseURL: https://api.smartcustomer.com/v1
   baseurl_source: declared
   description: The Review Comments API from SiteJabber — 2 operation(s) for review comments.
   name: SiteJabber Review Comments API
+  phrasing_intents:
+  - id: getReviewComments
+    intent: Get comments left on a review
+    question: What has been said in response to a specific review?
+  - id: addReviewComment
+    intent: Reply to a review
+    question: How do I respond to a customer's review?
+  phrasing_ops: 2
   slug: sitejabber-review-comments-api
 - baseURL: https://api.smartcustomer.com/v1
   baseurl_source: declared
   description: The Review Requests API from SiteJabber — 2 operation(s) for review requests.
   name: SiteJabber Review Requests API
+  phrasing_intents:
+  - id: createReviewRequest
+    intent: Send a post-purchase review request
+    question: How do I ask a customer to leave a review after their order?
+  - id: removeReviewRequest
+    intent: Cancel a review request
+    question: Can I delete a review request I sent to the wrong customer?
+  phrasing_ops: 2
   slug: sitejabber-review-requests-api
 - baseURL: https://api.smartcustomer.com/v1
   baseurl_source: declared
   description: The Reviews API from SiteJabber — 4 operation(s) for reviews.
   name: SiteJabber Reviews API
+  phrasing_intents:
+  - id: getBusinessReview
+    intent: Get one review of a business
+    question: How do I fetch a single review from a business's review page?
+  - id: getBusinessReviews
+    intent: List a business's reviews
+    question: What reviews have customers left for a business?
+  - id: publishReview
+    intent: Publish an unpublished review
+    question: How do I make an unpublished review go live?
+  - id: flagReview
+    intent: Flag a review for removal
+    question: How do I report a review as inappropriate?
+  phrasing_ops: 4
   slug: sitejabber-reviews-api
 artifact_total: 25
 collections:
@@ -316,7 +439,7 @@ score:
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
@@ -324,7 +447,7 @@ score:
     developer_ergonomics: 25.0
     discoverability: 73.2
     operational_transparency: 23.8
-  previous_composite: 43.8
+  previous_composite: 44.0
   provenance:
     conformance: derived
     contracts:
@@ -340,8 +463,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -360,12 +483,16 @@ skill_count: 4
 skills:
 - name: sitejabber-handle-privacy-requests
   slug: sitejabber-handle-privacy-requests
+  url: https://artifacts.apis.io/sitejabber/skills/sitejabber-handle-privacy-requests.md
 - name: sitejabber-monitor-and-respond-to-reviews
   slug: sitejabber-monitor-and-respond-to-reviews
+  url: https://artifacts.apis.io/sitejabber/skills/sitejabber-monitor-and-respond-to-reviews.md
 - name: sitejabber-request-reviews-after-purchase
   slug: sitejabber-request-reviews-after-purchase
+  url: https://artifacts.apis.io/sitejabber/skills/sitejabber-request-reviews-after-purchase.md
 - name: sitejabber-sync-product-catalog-and-reviews
   slug: sitejabber-sync-product-catalog-and-reviews
+  url: https://artifacts.apis.io/sitejabber/skills/sitejabber-sync-product-catalog-and-reviews.md
 slug: sitejabber
 tags:
 - Company

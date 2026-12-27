@@ -44,16 +44,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: paginated
+    per_operation_cost_declared: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: partial
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.6
-  scored_at: '2026-12-20'
+  score: 48.7
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 47
   human_in_the_loop: 5
@@ -650,8 +652,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -674,12 +676,16 @@ skill_count: 4
 skills:
 - name: Predict UI actions from a screenshot
   slug: coasty-predict-ui-actions
+  url: https://artifacts.apis.io/coasty/skills/coasty-predict-ui-actions.md
 - name: Provision and control a machine
   slug: coasty-provision-and-control-machine
+  url: https://artifacts.apis.io/coasty/skills/coasty-provision-and-control-machine.md
 - name: Run an autonomous computer-use task
   slug: coasty-run-autonomous-task
+  url: https://artifacts.apis.io/coasty/skills/coasty-run-autonomous-task.md
 - name: Schedule recurring automation
   slug: coasty-schedule-automation
+  url: https://artifacts.apis.io/coasty/skills/coasty-schedule-automation.md
 slug: coasty
 tags:
 - Company

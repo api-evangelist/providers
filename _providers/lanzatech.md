@@ -38,8 +38,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 7.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 149
   human_in_the_loop: 0
@@ -262,18 +264,18 @@ rules:
   slug: lanzatech-rules
 score:
   band: emerging
-  composite: 23.7
+  composite: 23.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.39
+      contribution: 0.42
       facet: regulatory
       mean: 13.2
-      score: 15.8
+      score: 16.0
       weight: 0.15
     base: 23.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.74
+    uncapped: 23.77
   coverage:
     artifact_dirs: 36
     catalog_earned: 42.8
@@ -281,7 +283,7 @@ score:
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 29.8
     contract_governance: 22.0
@@ -305,9 +307,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 15.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 16.0
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -327,8 +329,10 @@ skill_count: 2
 skills:
 - name: map-lanzatech-leadership-and-board
   slug: lanzatech-people-and-governance
+  url: https://artifacts.apis.io/lanzatech/skills/lanzatech-people-and-governance.md
 - name: research-lanzatech-from-its-own-content-api
   slug: lanzatech-research-company
+  url: https://artifacts.apis.io/lanzatech/skills/lanzatech-research-company.md
 slug: lanzatech
 tags:
 - Company

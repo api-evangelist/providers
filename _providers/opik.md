@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: most
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 49.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 364
   human_in_the_loop: 4
@@ -1444,7 +1446,7 @@ rules:
   slug: opik-rules
 score:
   band: exemplar
-  composite: 67.0
+  composite: 67.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1454,9 +1456,9 @@ score:
       score: 23.8
       weight: 0.15
     - against: base
-      contribution: 0.18
+      contribution: 0.28
       facet: open_source
-      score: 64.7
+      score: 65.7
       weight: 0.1
     - against: peer mean
       contribution: 2.62
@@ -1466,7 +1468,7 @@ score:
       weight: 0.1
     base: 62.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.01
+    uncapped: 67.11
   coverage:
     artifact_dirs: 39
     catalog_earned: 93.0
@@ -1474,7 +1476,7 @@ score:
     catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.8
+  delta: 0.1
   facets:
     access_clarity: 70.2
     contract_governance: 31.8
@@ -1484,8 +1486,8 @@ score:
     operational_transparency: 61.9
   open_source:
     applies: true
-    score: 64.7
-  previous_composite: 65.2
+    score: 65.7
+  previous_composite: 67.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1502,8 +1504,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -1526,12 +1528,16 @@ skill_count: 4
 skills:
 - name: opik-create-and-run-experiment
   slug: opik-create-and-run-experiment
+  url: https://artifacts.apis.io/opik/skills/opik-create-and-run-experiment.md
 - name: opik-create-dataset-with-items
   slug: opik-create-dataset-with-items
+  url: https://artifacts.apis.io/opik/skills/opik-create-dataset-with-items.md
 - name: opik-list-project-resources
   slug: opik-list-project-resources
+  url: https://artifacts.apis.io/opik/skills/opik-list-project-resources.md
 - name: opik-runner-job-execution
   slug: opik-runner-job-execution
+  url: https://artifacts.apis.io/opik/skills/opik-runner-job-execution.md
 slug: opik
 tags:
 - LLM

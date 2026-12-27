@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -507,14 +509,14 @@ scopes:
   summary_line: 3 scopes · clientCredentials
 score:
   band: strong
-  composite: 61.7
+  composite: 61.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.91
+      contribution: 1.98
       facet: regulatory
       mean: 20.4
-      score: 33.1
+      score: 33.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -524,7 +526,7 @@ score:
       weight: 0.1
     base: 60.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.72
+    uncapped: 61.8
   coverage:
     artifact_dirs: 39
     catalog_earned: 62.8
@@ -532,7 +534,7 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.1
+  delta: 0.1
   facets:
     access_clarity: 36.2
     contract_governance: 35.6
@@ -554,7 +556,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 63.8
+  previous_composite: 61.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -574,9 +576,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 33.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 33.6
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -603,12 +605,16 @@ skill_count: 4
 skills:
 - name: create-an-ades-signature-with-the-swisscom-all-in-signing-servic
   slug: swisscom-ais-sign-document-digests
+  url: https://artifacts.apis.io/swisscom/skills/swisscom-ais-sign-document-digests.md
 - name: Audit and reconcile Swisscom Sign processes
   slug: swisscom-audit-and-reconcile-processes
+  url: https://artifacts.apis.io/swisscom/skills/swisscom-audit-and-reconcile-processes.md
 - name: draft-a-swisscom-sign-process-and-hand-it-to-the-swisscom-ui
   slug: swisscom-draft-and-hand-over-to-ui
+  url: https://artifacts.apis.io/swisscom/skills/swisscom-draft-and-hand-over-to-ui.md
 - name: invite-a-signer-and-complete-a-swisscom-sign-process
   slug: swisscom-invite-and-sign
+  url: https://artifacts.apis.io/swisscom/skills/swisscom-invite-and-sign.md
 slug: swisscom
 tags:
 - Telecommunications

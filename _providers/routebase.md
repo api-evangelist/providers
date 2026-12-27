@@ -45,16 +45,18 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: partial
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: full
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 64.4
-  scored_at: '2026-12-20'
+  score: 64.8
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -698,7 +700,7 @@ score:
     catalog_gap: 4.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.0
   facets:
     access_clarity: 68.1
     contract_governance: 100.0
@@ -706,7 +708,7 @@ score:
     developer_ergonomics: 85.5
     discoverability: 91.7
     operational_transparency: 71.4
-  previous_composite: 90.5
+  previous_composite: 88.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -723,8 +725,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 46.1
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -747,12 +749,16 @@ skill_count: 4
 skills:
 - name: promote-an-openapi-spec-version-into-an-environment
   slug: routebase-promote-spec-version
+  url: https://artifacts.apis.io/routebase/skills/routebase-promote-spec-version.md
 - name: provision-users-and-groups-via-scim-2-0
   slug: routebase-provision-scim-users
+  url: https://artifacts.apis.io/routebase/skills/routebase-provision-scim-users.md
 - name: run-an-owasp-security-scan-and-export-findings-as-sarif
   slug: routebase-run-security-scan
+  url: https://artifacts.apis.io/routebase/skills/routebase-run-security-scan.md
 - name: run-a-routebase-test-suite-in-ci-and-gate-the-build
   slug: routebase-run-tests-in-ci
+  url: https://artifacts.apis.io/routebase/skills/routebase-run-tests-in-ci.md
 slug: routebase
 tags:
 - API lifecycle management

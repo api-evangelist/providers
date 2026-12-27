@@ -44,8 +44,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: documented
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -53,7 +55,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 39.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -524,7 +526,7 @@ score:
     catalog_gap: 31.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
@@ -538,7 +540,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.6
+  previous_composite: 60.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -555,8 +557,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -579,26 +581,37 @@ skill_count: 11
 skills:
 - name: list-purchases
   slug: kairossignal-com-list-purchases
+  url: https://artifacts.apis.io/kairossignal-com/skills/kairossignal-com-list-purchases.md
 - name: x402-competitive-landscape
   slug: kairossignal-com-x402_competitive_landscape
+  url: https://artifacts.apis.io/kairossignal-com/skills/kairossignal-com-x402_competitive_landscape.md
 - name: x402-depin-networks
   slug: kairossignal-com-x402_depin_networks
+  url: https://artifacts.apis.io/kairossignal-com/skills/kairossignal-com-x402_depin_networks.md
 - name: x402-depin-provenance
   slug: kairossignal-com-x402_depin_provenance
+  url: https://artifacts.apis.io/kairossignal-com/skills/kairossignal-com-x402_depin_provenance.md
 - name: x402-depin-revenue-snapshot
   slug: kairossignal-com-x402_depin_revenue_snapshot
+  url: https://artifacts.apis.io/kairossignal-com/skills/kairossignal-com-x402_depin_revenue_snapshot.md
 - name: x402-dev-velocity
   slug: kairossignal-com-x402_dev_velocity
+  url: https://artifacts.apis.io/kairossignal-com/skills/kairossignal-com-x402_dev_velocity.md
 - name: x402-dilution-risk-map
   slug: kairossignal-com-x402_dilution_risk_map
+  url: https://artifacts.apis.io/kairossignal-com/skills/kairossignal-com-x402_dilution_risk_map.md
 - name: x402-geo-concentration
   slug: kairossignal-com-x402_geo_concentration
+  url: https://artifacts.apis.io/kairossignal-com/skills/kairossignal-com-x402_geo_concentration.md
 - name: x402-gpu-supply-demand
   slug: kairossignal-com-x402_gpu_supply_demand
+  url: https://artifacts.apis.io/kairossignal-com/skills/kairossignal-com-x402_gpu_supply_demand.md
 - name: x402-node-quality-score
   slug: kairossignal-com-x402_node_quality_score
+  url: https://artifacts.apis.io/kairossignal-com/skills/kairossignal-com-x402_node_quality_score.md
 - name: x402-sector-health-index
   slug: kairossignal-com-x402_sector_health_index
+  url: https://artifacts.apis.io/kairossignal-com/skills/kairossignal-com-x402_sector_health_index.md
 slug: kairossignal-com
 tags:
 - Company

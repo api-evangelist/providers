@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: true
     oss_license_coverage: full
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.6
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 5
 apis:
 - description: Elastic Email REST API for sending emails, managing contacts, campaigns, and more.
@@ -59,21 +61,47 @@ apis:
   baseurl_source: declared
   description: The Elastic Email API API from Elastic Email — 1 operation(s) for elastic email api.
   name: Elastic Email Elastic Email API
+  phrasing_intents:
+  - id: post
+    intent: Send a test email
+    question: Can I send a test email to check my API key works?
+  phrasing_ops: 1
   slug: elastic-email-elastic-email-api-api
 - baseURL: https://api.elasticemail.com/v4
   baseurl_source: declared
   description: The Emails API from Elastic Email — 1 operation(s) for emails.
   name: Elastic Email Emails API
+  phrasing_intents:
+  - id: post_emails
+    intent: Send an email over a channel
+    question: Can I send an email through a named channel?
+  phrasing_ops: 1
   slug: elastic-email-emails-api
 - baseURL: https://api.elasticemail.com/v4
   baseurl_source: declared
   description: The Hooks API from Elastic Email — 1 operation(s) for hooks.
   name: Elastic Email Hooks API
+  phrasing_intents:
+  - id: post_hooks_elastic
+    intent: Verify and accept Elastic Email webhook requests
+    question: How do I verify a webhook signature Elastic Email sends me?
+  phrasing_ops: 1
   slug: elastic-email-hooks-api
 - baseURL: https://api.elasticemail.com/v4
   baseurl_source: declared
   description: The Webhook API from Elastic Email — 3 operation(s) for webhook.
   name: Elastic Email Webhook API
+  phrasing_intents:
+  - id: post_v4_webhook
+    intent: Add a webhook endpoint
+    question: How do I get Elastic Email to send delivery notifications to my own URL?
+  - id: put_v4_webhook_id
+    intent: Update a webhook
+    question: How do I change the URL a webhook posts to?
+  - id: post_v4_webhook_id_secret_rotate
+    intent: Rotate a webhook secret
+    question: How do I rotate the secret on an existing webhook?
+  phrasing_ops: 3
   slug: elastic-email-webhook-api
 artifact_total: 20
 asyncapis:
@@ -369,7 +397,7 @@ score:
     catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
@@ -377,7 +405,7 @@ score:
     developer_ergonomics: 57.4
     discoverability: 81.7
     operational_transparency: 54.8
-  previous_composite: 53.0
+  previous_composite: 53.4
   provenance:
     conformance: derived
     contracts:
@@ -392,8 +420,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.6
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true

@@ -42,8 +42,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -51,7 +53,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.7
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 1
 apis:
 - description: API Blueprint is a high-level API description language using Markdown-based syntax for designing, documenting, and prototyping APIs. Files use the .apib extension with media type text/vnd.apiblueprint
@@ -329,8 +331,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -349,10 +351,13 @@ skill_count: 3
 skills:
 - name: Convert between API description formats
   slug: api-blueprint-convert-openapi-to-blueprint
+  url: https://artifacts.apis.io/api-blueprint/skills/api-blueprint-convert-openapi-to-blueprint.md
 - name: Parse an API description into API Elements
   slug: api-blueprint-parse-api-description
+  url: https://artifacts.apis.io/api-blueprint/skills/api-blueprint-parse-api-description.md
 - name: Validate an API description and read its annotations
   slug: api-blueprint-validate-api-description
+  url: https://artifacts.apis.io/api-blueprint/skills/api-blueprint-validate-api-description.md
 slug: api-blueprint
 tags:
 - API Design

@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.3
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -592,8 +594,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.7
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -612,12 +614,16 @@ skill_count: 4
 skills:
 - name: Build, size and page a company segment
   slug: thecompaniesapi-build-and-size-a-segment
+  url: https://artifacts.apis.io/thecompaniesapi/skills/thecompaniesapi-build-and-size-a-segment.md
 - name: Enrich a company from a domain, email or social profile
   slug: thecompaniesapi-enrich-company-from-identifier
+  url: https://artifacts.apis.io/thecompaniesapi/skills/thecompaniesapi-enrich-company-from-identifier.md
 - name: Create and maintain saved company lists
   slug: thecompaniesapi-manage-company-lists
+  url: https://artifacts.apis.io/thecompaniesapi/skills/thecompaniesapi-manage-company-lists.md
 - name: Run bulk work through the Actions queue
   slug: thecompaniesapi-run-bulk-work-as-actions
+  url: https://artifacts.apis.io/thecompaniesapi/skills/thecompaniesapi-run-bulk-work-as-actions.md
 slug: thecompaniesapi
 tags:
 - Company Data

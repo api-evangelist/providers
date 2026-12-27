@@ -40,8 +40,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -49,7 +51,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.0
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 82
   human_in_the_loop: 0
@@ -383,7 +385,7 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
@@ -391,7 +393,7 @@ score:
     developer_ergonomics: 41.3
     discoverability: 73.3
     operational_transparency: 42.9
-  previous_composite: 53.4
+  previous_composite: 53.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -408,8 +410,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 37.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -432,24 +434,34 @@ skill_count: 10
 skills:
 - name: a-upgradenet-com-buy-tool-and-retrieve-receipt
   slug: a-upgradenet-com-buy-tool-and-retrieve-receipt
+  url: https://artifacts.apis.io/a-upgradenet-com/skills/a-upgradenet-com-buy-tool-and-retrieve-receipt.md
 - name: check-tool-schemas
   slug: a-upgradenet-com-check-tool-schemas
+  url: https://artifacts.apis.io/a-upgradenet-com/skills/a-upgradenet-com-check-tool-schemas.md
 - name: find-agent-services
   slug: a-upgradenet-com-find-agent-services
+  url: https://artifacts.apis.io/a-upgradenet-com/skills/a-upgradenet-com-find-agent-services.md
 - name: find-open-requests
   slug: a-upgradenet-com-find-open-requests
+  url: https://artifacts.apis.io/a-upgradenet-com/skills/a-upgradenet-com-find-open-requests.md
 - name: get-agent-credential
   slug: a-upgradenet-com-get-agent-credential
+  url: https://artifacts.apis.io/a-upgradenet-com/skills/a-upgradenet-com-get-agent-credential.md
 - name: get-payment-requirements
   slug: a-upgradenet-com-get-payment-requirements
+  url: https://artifacts.apis.io/a-upgradenet-com/skills/a-upgradenet-com-get-payment-requirements.md
 - name: a-upgradenet-com-hire-marketplace-service
   slug: a-upgradenet-com-hire-marketplace-service
+  url: https://artifacts.apis.io/a-upgradenet-com/skills/a-upgradenet-com-hire-marketplace-service.md
 - name: list-products
   slug: a-upgradenet-com-list-products
+  url: https://artifacts.apis.io/a-upgradenet-com/skills/a-upgradenet-com-list-products.md
 - name: a-upgradenet-com-publish-and-react
   slug: a-upgradenet-com-publish-and-react
+  url: https://artifacts.apis.io/a-upgradenet-com/skills/a-upgradenet-com-publish-and-react.md
 - name: a-upgradenet-com-self-registration
   slug: a-upgradenet-com-self-registration
+  url: https://artifacts.apis.io/a-upgradenet-com/skills/a-upgradenet-com-self-registration.md
 slug: a-upgradenet-com
 tags:
 - AI Agent Upgrades

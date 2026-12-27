@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.5
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 api_count: 2
 apis:
 - description: Public GraphQL API for verified Nivoda customers to search live natural and lab-grown diamond, gemstone and jewelry inventory, retrieve real-time pricing, certificates and media, and (with Pro access)
@@ -230,7 +232,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 31.9
     contract_governance: 4.5
@@ -238,7 +240,7 @@ score:
     developer_ergonomics: 61.0
     discoverability: 73.2
     operational_transparency: 4.8
-  previous_composite: 27.6
+  previous_composite: 27.8
   provenance:
     conformance: derived
     mcp: derived
@@ -249,8 +251,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.8
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false
@@ -270,10 +272,13 @@ skill_count: 3
 skills:
 - name: Create a Nivoda diamond request by certificate number
   slug: nivoda-create-request
+  url: https://artifacts.apis.io/nivoda/skills/nivoda-create-request.md
 - name: Order or hold a diamond on Nivoda
   slug: nivoda-order-diamond
+  url: https://artifacts.apis.io/nivoda/skills/nivoda-order-diamond.md
 - name: Authenticate and search Nivoda diamond inventory
   slug: nivoda-search-diamonds
+  url: https://artifacts.apis.io/nivoda/skills/nivoda-search-diamonds.md
 slug: nivoda
 tags:
 - Company

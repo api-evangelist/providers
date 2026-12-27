@@ -17,7 +17,7 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
     cli: na
     consent_identity: false
     delegated_identity: false
@@ -34,27 +34,75 @@ agent_readiness:
     model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: derived
+    ratelimit_headers_declared: na
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-20'
-api_count: 1
+  scored_at: '2026-12-26'
+api_count: 3
 apis:
+- description: A sample gRPC service provided by ProgrammableWeb for demonstration purposes.
+  name: Simple Node gRPC Service
+  slug: simple-node-grpc
 - description: 'ProgrammableWeb maintained the world''s largest directory of open web APIs, mashups, and developer tools. The directory documented over 19,000 APIs and served as the primary resource for API discovery '
   name: ProgrammableWeb API Directory
   slug: programmableweb-directory
-artifact_total: 5
+- baseURL: https://anypoint.mulesoft.com
+  baseurl_source: declared
+  description: ProgrammableWeb API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-20); not the provider's own document.
+  name: ProgrammableWeb API
+  slug: programmableweb-api
+artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/programmableweb/vendors/programmableweb-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/programmableweb-vendors.yml
+- group: design
+  href: https://artifacts.apis.io/programmableweb/rules/programmableweb-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/programmableweb-rules.yml
+- group: design
+  href: https://artifacts.apis.io/programmableweb/vocabulary/programmableweb-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/programmableweb-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/programmableweb/changelog/programmableweb-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/programmableweb-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/programmableweb/conformance/programmableweb-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/programmableweb-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/programmableweb/hosts/programmableweb-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/programmableweb-hosts.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.mulesoft.com/tutorials-and-howtos/postman-anypoint-platform-apis-getting-started-tutorial/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.mulesoft.com/
 - group: commercial
   href: https://artifacts.apis.io/programmableweb/plans/programmableweb-plans-pricing.yml
   title: ''
@@ -83,10 +131,6 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/programmableweb
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/programmableweb
 - group: company
   title: ''
   type: Website
@@ -127,7 +171,13 @@ modified: '2026-04-28'
 name: ProgrammableWeb
 nav: Providers
 network: true
-overview: ProgrammableWeb is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include API Aggregation, API Directory, API Discovery, Archived, and Developer Resources.
+overview: 'ProgrammableWeb is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include API Aggregation, API Directory, API Discovery, Archived, and Developer Resources.
+
+
+  The ProgrammableWeb catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  ProgrammableWeb''s developer surface includes changelog, getting-started guide, documentation, and 17 more developer resources.'
 plans:
 - name: ProgrammableWeb Plans Pricing
   plan_count: 3
@@ -137,14 +187,27 @@ rate_limits:
 - limit_count: 5
   name: ProgrammableWeb Rate Limits
   slug: programmableweb-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 79
+  extends:
+  - spectral:oas
+  name: ProgrammableWeb API Rules
+  rule_count: 38
+  severity_counts:
+    error: 34
+    hint: 0
+    info: 1
+    warn: 3
+  slug: programmableweb-rules
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 8
-    catalog_earned: 38.0
+    artifact_dirs: 20
+    catalog_earned: 46.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 77.0
+    catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
@@ -157,15 +220,22 @@ score:
     operational_transparency: 0.0
   lifecycle: defunct
   previous_composite: 0.0
-  provenance: null
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.4
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    score: 9.1
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: false

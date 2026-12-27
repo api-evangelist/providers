@@ -39,8 +39,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 56.8
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -65,6 +67,23 @@ apis:
   baseurl_source: declared
   description: Facts the Equals AI analyst remembers about a workspace.
   name: Equals Memories API
+  phrasing_intents:
+  - id: listMemories
+    intent: List the workspace memories
+    question: What facts has the analyst learned about my workspace?
+  - id: createMemory
+    intent: Add a new memory
+    question: How do I teach the analyst a new fact?
+  - id: getMemory
+    intent: Get a memory
+    question: What does a specific memory contain?
+  - id: updateMemory
+    intent: Replace a memory's content
+    question: Can I correct the content of an existing memory?
+  - id: deleteMemory
+    intent: Delete a memory
+    question: How do I remove a memory from the workspace?
+  phrasing_ops: 5
   slug: equals-memories-api
 artifact_total: 13
 common:
@@ -335,13 +354,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 52.14
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
@@ -349,7 +368,7 @@ score:
     developer_ergonomics: 60.5
     discoverability: 75.0
     operational_transparency: 33.3
-  previous_composite: 52.2
+  previous_composite: 52.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -366,8 +385,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.3
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -386,8 +405,10 @@ skill_count: 2
 skills:
 - name: Equals
   slug: equals-equals
+  url: https://artifacts.apis.io/equals/skills/equals-equals.md
 - name: Manage Equals analyst memories
   slug: equals-manage-analyst-memories
+  url: https://artifacts.apis.io/equals/skills/equals-manage-analyst-memories.md
 slug: equals
 tags:
 - Company

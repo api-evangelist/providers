@@ -26,7 +26,7 @@ agent_readiness:
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
@@ -37,29 +37,38 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: na
+    per_operation_cost_declared: na
     protected_resource_metadata: false
     rate_limit_signal: false
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-12-20'
+  score: 0.7
+  scored_at: '2026-12-26'
 api_count: 0
 artifact_total: 1
 common:
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.midstream.health/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.midstream.health/media
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.midstream.health/blog
 - group: other
   href: https://artifacts.apis.io/midstream-health/hosts/midstream-health-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/midstream-health-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/midstream-health/vendors/midstream-health-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/midstream-health-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/midstream-health/security/midstream-health-domain-security.yml
   title: ''
@@ -78,41 +87,46 @@ coverage:
   reason: no-machine-readable-spec
   state: unreadable
 created: '2026-12-16'
-description: 'Midstream Health is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Midstream Health provides a cloud-based platform that connects contract pricing, rebates, and item master data into a unified system for healthcare providers and payers. Their solution enables streamlined data integration, real-time analytics, and improved financial operations across the healthcare supply chain, helping organizations reduce costs and increase efficiency.
+image: https://framerusercontent.com/images/iwBLctwKwSWEvWePHu13JHZO0A.jpg
 layout: provider
 modified: '2026-12-16'
 name: Midstream Health
 nav: Providers
 network: true
-overview: Midstream Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: 'Midstream Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare, Data Integration, Cloud Platform, Financial Operations, and Health Tech.
+
+
+  Midstream Health''s developer surface includes engineering blog and 5 more developer resources.'
 random_paper: 1
 score:
   band: minimal
-  composite: 1.0
+  composite: 6.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.63
+      contribution: -0.96
       facet: regulatory
-      mean: 15.1
-      score: 4.2
+      mean: 12.1
+      score: 5.7
       weight: 0.15
-    base: 2.68
+    base: 7.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 1.05
+    uncapped: 6.2
   coverage:
-    artifact_dirs: 4
-    catalog_earned: 15.0
+    artifact_dirs: 7
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 5.3
   facets:
-    access_clarity: 0.0
+    access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 26.8
+    developer_ergonomics: 2.3
+    discoverability: 50.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -120,15 +134,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  provenance: null
+  previous_composite: 0.9
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 4.2
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 5.7
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -137,9 +154,14 @@ security:
 - kind: domain-security
   name: Midstream Health Domain Security
   slug: midstream-health-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: midstream-health
 tags:
+- Healthcare
+- Data Integration
+- Cloud Platform
+- Financial Operations
+- Health Tech
 - Company
 website: https://midstream.health
 ---

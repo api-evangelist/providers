@@ -46,8 +46,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
+    ratelimit_headers_declared: na
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
@@ -55,7 +57,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 63.2
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -471,7 +473,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 87.2
     contract_governance: 31.8
@@ -479,7 +481,7 @@ score:
     developer_ergonomics: 43.0
     discoverability: 75.0
     operational_transparency: 61.9
-  previous_composite: 65.9
+  previous_composite: 66.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -496,8 +498,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 47.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -524,24 +526,34 @@ skill_count: 10
 skills:
 - name: full-crm
   slug: fullenrich-full-crm
+  url: https://artifacts.apis.io/fullenrich/skills/fullenrich-full-crm.md
 - name: full-csv
   slug: fullenrich-full-csv
+  url: https://artifacts.apis.io/fullenrich/skills/fullenrich-full-csv.md
 - name: Full Enrich
   slug: fullenrich-full-enrich
+  url: https://artifacts.apis.io/fullenrich/skills/fullenrich-full-enrich.md
 - name: full-lookalike
   slug: fullenrich-full-lookalike
+  url: https://artifacts.apis.io/fullenrich/skills/fullenrich-full-lookalike.md
 - name: full-meeting
   slug: fullenrich-full-meeting
+  url: https://artifacts.apis.io/fullenrich/skills/fullenrich-full-meeting.md
 - name: full-org
   slug: fullenrich-full-org
+  url: https://artifacts.apis.io/fullenrich/skills/fullenrich-full-org.md
 - name: full-outreach
   slug: fullenrich-full-outreach
+  url: https://artifacts.apis.io/fullenrich/skills/fullenrich-full-outreach.md
 - name: full-prospecting
   slug: fullenrich-full-prospecting
+  url: https://artifacts.apis.io/fullenrich/skills/fullenrich-full-prospecting.md
 - name: full-sequence
   slug: fullenrich-full-sequence
+  url: https://artifacts.apis.io/fullenrich/skills/fullenrich-full-sequence.md
 - name: full-talent
   slug: fullenrich-full-talent
+  url: https://artifacts.apis.io/fullenrich/skills/fullenrich-full-talent.md
 slug: fullenrich
 tags:
 - B2B Data

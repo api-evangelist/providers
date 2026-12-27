@@ -161,6 +161,7 @@ skill_count: 1
 skills:
 - name: dataset-search
   slug: depreo-com-dataset-search
+  url: https://artifacts.apis.io/depreo-com/skills/depreo-com-dataset-search.md
 slug: depreo-com
 tags:
 - Asset Management

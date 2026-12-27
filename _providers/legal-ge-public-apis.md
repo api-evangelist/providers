@@ -41,8 +41,10 @@ agent_readiness:
     oss_agent_tooling: na
     oss_license_coverage: na
     pagination_ratio: false
+    per_operation_cost_declared: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
+    ratelimit_headers_declared: na
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
@@ -50,7 +52,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 55.9
-  scored_at: '2026-12-20'
+  scored_at: '2026-12-26'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -64,16 +66,49 @@ apis:
   baseurl_source: spec
   description: Look up services, practice areas and verified specialists on legal.ge.
   name: legal.ge Public APIs Directory API
+  phrasing_intents:
+  - id: searchServicesAndCategories
+    intent: Search the legal service and category taxonomy
+    question: Which legal services and categories are published in Georgia?
+  - id: searchSpecialistsByName
+    intent: Look up legal specialists by name
+    question: How do I find a Georgian lawyer by name?
+  - id: revealSpecialistContact
+    intent: Reveal a specialist's phone or email
+    question: How do I get a lawyer's phone number or email?
+  phrasing_ops: 3
   slug: legal-ge-public-apis-directory-api
 - baseURL: https://legal.ge
   baseurl_source: spec
   description: Map a free-text legal question to practice areas, and optionally to ranked verified specialists.
   name: legal.ge Public APIs Matching API
+  phrasing_intents:
+  - id: askMatchSpecialists
+    intent: Classify a legal question and find matching lawyers
+    question: How do I find a verified lawyer who handles family law in a city I name?
+  - id: askMatchSpecialistsGet
+    intent: Find lawyers who match a legal question
+    question: Which lawyers in Tbilisi can answer my question about a contract dispute?
+  - id: classifyLegalIntent
+    intent: Classify legal text into practice areas
+    question: Which legal practice areas does a given text match?
+  phrasing_ops: 3
   slug: legal-ge-public-apis-matching-api
 - baseURL: https://legal.ge
   baseurl_source: spec
   description: The Law API from legal.ge Public APIs — 3 operation(s) for law.
   name: legal.ge Public APIs Law API
+  phrasing_intents:
+  - id: searchLaw
+    intent: Search the text of Georgian laws
+    question: How do I find articles in Georgian laws by keyword?
+  - id: getLawArticle
+    intent: Read one article of a Georgian law
+    question: What does article 5 of a Georgian law say?
+  - id: getLawTerm
+    intent: Look up a legal term defined in Georgian law
+    question: What does a specific legal term mean in Georgian legislation?
+  phrasing_ops: 3
   slug: legal-ge-public-apis-law-api
 artifact_total: 17
 collections:
@@ -322,7 +357,7 @@ score:
     catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
@@ -330,7 +365,7 @@ score:
     developer_ergonomics: 36.6
     discoverability: 73.3
     operational_transparency: 33.3
-  previous_composite: 52.6
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -347,8 +382,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.0
-  schema_version: 0.42.1
-  scored_at: '2026-12-20'
+  schema_version: 0.43.0
+  scored_at: '2026-12-26'
   trend: flat
   upsert:
     applies: true
@@ -367,10 +402,13 @@ skill_count: 3
 skills:
 - name: Classify a legal question into Georgian practice areas
   slug: legal-ge-public-apis-classify-a-legal-question
+  url: https://artifacts.apis.io/legal-ge-public-apis/skills/legal-ge-public-apis-classify-a-legal-question.md
 - name: Find a verified legal specialist in Georgia
   slug: legal-ge-public-apis-find-a-verified-specialist
+  url: https://artifacts.apis.io/legal-ge-public-apis/skills/legal-ge-public-apis-find-a-verified-specialist.md
 - name: Look up a specialist by name and reveal a contact field
   slug: legal-ge-public-apis-look-up-a-specialist-by-name
+  url: https://artifacts.apis.io/legal-ge-public-apis/skills/legal-ge-public-apis-look-up-a-specialist-by-name.md
 slug: legal-ge-public-apis
 tags:
 - Legal
