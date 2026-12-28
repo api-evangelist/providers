@@ -224,12 +224,44 @@ def artifact_summary(fm):
     return phrases, total
 
 
+# Mirrors api-search/network/scripts/build.py (_URL_SCHEME_RE, _RAW_GH, _resolve_repo_url) so both
+# sites resolve a common[] url to the same address.
+_URL_SCHEME_RE = re.compile(r"^[a-z][a-z0-9+.\-]*:", re.I)
+_RAW_GH = re.compile(r"https?://(?:raw\.githubusercontent\.com/api-evangelist/([A-Za-z0-9._-]+)/(?:refs/heads/)?main/"
+                     r"|github\.com/api-evangelist/([A-Za-z0-9._-]+)/(?:blob|raw)/main/)(.+)$")
+
+
+def artifact_url(slug, u):
+    """An apis.yml url as a page can link it (roadmap#1352).
+
+    common[] entries carry repository-relative paths (plans/<slug>-plans-pricing.yml). Printed
+    as-is they resolve under /providers/<slug>/ and 404; the file is served by the profile store
+    at https://artifacts.apis.io/<slug>/<path>, as apis.io links it. Raw-GitHub URLs into the
+    provider's own repo were emptied by the 2026-10-26 S3 move and get the same rewrite. Any
+    other absolute URL (the provider's docs, status page, ...) is returned untouched.
+    """
+    v = str(u or "").strip()
+    if not v or v.startswith("#"):
+        return v
+    if v.startswith("//") or _URL_SCHEME_RE.match(v):
+        m = _RAW_GH.match(v)
+        return f"https://artifacts.apis.io/{m.group(1) or m.group(2)}/{m.group(3)}" if m else v
+    path = v.lstrip("/")
+    while path.startswith("./"):
+        path = path[2:]
+    return f"https://artifacts.apis.io/{slug}/{path}"
+
+
 def trim(fm):
     """Keep only the fields the narrative page needs."""
     out = {}
     for k in KEEP:
         if k in fm and fm[k] not in (None, "", [], {}):
             out[k] = fm[k]
+    slug = out.get("slug")
+    if slug and isinstance(out.get("common"), list):
+        out["common"] = [dict(c, url=artifact_url(slug, c.get("url"))) if isinstance(c, dict) and c.get("url") else c
+                         for c in out["common"]]
     return out
 
 
