@@ -13272,14 +13272,6 @@
    "url": "https://providers.apis.io/providers/agent402-tools/"
   },
   {
-   "description": "agent402.dev is a pay-per-call agent-commerce service that sells website release evidence and offline tools to AI agents over the x402 v2 protocol, settled in USDC on Base (eip155:8453) with no accounts, sign-up or API keys — payment is the authorization. Its primary product is a 5.00 USDC AI Discovery Site Audit: 22 deterministic technical SEO / AEO / GEO checks on one public HTTPS page plus five evidence-derived remediation slots for JSON-LD, metadata, robots.txt, llms.txt and sitemap.xml, with a free exact-body eligibility check, a live sample report and a machine-readable methodology published beside it. Seven auxiliary direct HTTP resources are priced from 0.01 to 5.99 USDC: a Verified URL Evidence Snapshot, a HEAD-only website preflight, an x402 endpoint health check and launch-readiness audit, a deterministic task-priority day scheduler, and two downloadable ZIP packs. The whole surface is published machine-first — an OpenAPI 3.1 contract at /openapi.json, an x402 v2 manifest at /.well-known/x402, a conformant A2A agent card, llms.txt and a JSON endpoint map at /meta.json — while the operator is not named anywhere on the site. An earlier MCP surface has been deliberately retired (410 Gone).",
-   "name": "agent402.dev",
-   "screenshot": "https://artifacts.apis.io/agent402-dev/screenshots/agent402-dev-2026-10-11T093045.png",
-   "slug": "agent402-dev",
-   "type": "API Provider",
-   "url": "https://providers.apis.io/providers/agent402-dev/"
-  },
-  {
    "description": "Agenta is an open-source LLMOps platform that brings prompt management, LLM evaluation, and LLM observability together in one place. Its cloud REST API at https://cloud.agenta.ai/api exposes apps and variants, versioned prompt configurations, evaluations and evaluators, testsets, and OpenTelemetry-based tracing, all authenticated with a Bearer API key. The platform is MIT licensed and can be self-hosted or used via Agenta Cloud.",
    "name": "Agenta",
    "screenshot": "https://artifacts.apis.io/agenta/screenshots/agenta-2026-06-20T170004.png",
@@ -123031,13 +123023,6 @@
    "slug": "cti-biopharma",
    "type": "API Provider",
    "url": "https://providers.apis.io/providers/cti-biopharma/"
-  },
-  {
-   "description": "CTlogs.io is a Certificate Transparency search service operated by Lyalpha GmbH (Düsseldorf, Germany; HRB 106435, Amtsgericht Düsseldorf). It indexes publicly-trusted TLS certificates from major CT logs and offers structured search by exact hostname or SHA-256 fingerprint (issuer, validity window, names on the certificate), a live check of the certificate a host serves right now, and CA certificate lookups. It provides a subscription REST API at https://api.ctlogs.io authenticated with an X-API-Key header, an MCP server at https://mcp.ctlogs.io/mcp, and free single-purpose web tools. It comes from the same team as DomainKits.",
-   "name": "CTlogs.io",
-   "slug": "ctlogs-io",
-   "type": "API Provider",
-   "url": "https://providers.apis.io/providers/ctlogs-io/"
   },
   {
    "description": "ctlsurf is a shared workspace for people and their AI agents, built by Phenx Machine Learning Technologies Inc. Users create and revise documents, presentations, diagrams, datasets and tasks in the browser, and connected AI coding agents (Claude Code, Cursor, Codex, Copilot, ChatGPT) continue from the saved edits over MCP at app.ctlsurf.com/api/mcp using cpk_ API keys. A local Worker runs the installed coding agent, and the documented MCP tool reference lists 114 tools. Free, Pro and Business plans are published.",
@@ -502397,13 +502382,6 @@
    "slug": "xscape-photonics",
    "type": "API Provider",
    "url": "https://providers.apis.io/providers/xscape-photonics/"
-  },
-  {
-   "description": "XSI-AI provides x402 trust, fraud, compliance and verification APIs for AI agents, paid via USDC on Base. It offers a catalogue of 1,617 routes covering 862 distinct products and 755 preset configurations, including career site job search, invoice pre‑flight, product feed validation, supplier payment screening, e‑invoice diagnostics, company verification, URL safety checks, VAT verification, domain RDAP lookup and more. All services are billed per call, with transparent pricing and no subscription required.",
-   "name": "XSI-AI",
-   "slug": "xsi-ai-com",
-   "type": "API Provider",
-   "url": "https://providers.apis.io/providers/xsi-ai-com/"
   },
   {
    "description": "Xsight Labs is a fabless semiconductor company redefining AI and cloud connectivity with end-to-end, software-defined silicon for hyperscale data centers. Its X-Series programmable Ethernet switch silicon (X1, X2) delivers 3.2-12.8 Tbps with sub-700ns latency and is programmable through XISA, the first fully open, documented switch instruction set architecture, published under MPLv2. Its E-Series is billed as the industry's first fully software-defined 800G DPU family, placing 64 Arm Neoverse N2 cores directly in the data path and programmable with standard Linux tooling (XDP, DPDK, SPDK) with no proprietary SDK. Xsight Labs contributes SONiC platform code and a SAI implementation through its public GitHub organization. Backed by Battery Ventures among other investors. The company publishes technical documentation, XISA specifications, and programming examples rather than a hosted web API; no public OpenAPI, REST endpoints, or hosted API surface were found during enrichment.",

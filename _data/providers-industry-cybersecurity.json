@@ -1,6 +1,6 @@
 {
- "total": 4413,
- "shown": 1000,
+ "total": 4412,
+ "shown": 999,
  "limit": 1000,
  "bands": [
   {
@@ -16045,8 +16045,8 @@
    "label": "Strong",
    "range": "54.4 – 66.5",
    "blurb": "Solid contracts, transparent operations, and an easy start.",
-   "count": 470,
-   "shown": 470,
+   "count": 469,
+   "shown": 469,
    "providers": [
     {
      "name": "Nord Security",
@@ -45794,70 +45794,6 @@
       "ratelimit_headers_declared": "na"
      },
      "rank": 688
-    },
-    {
-     "name": "CTlogs.io",
-     "slug": "ctlogs-io",
-     "description": "CTlogs.io is a Certificate Transparency search service operated by Lyalpha GmbH (Düsseldorf, Germany; HRB 106435, Amtsgericht Düsseldorf). It indexes publicly-trusted TLS certificates from major CT logs and offers structured search by exact hostname or SHA-256 fingerprint (issuer, validity window, names on the certificate), a live check of the certificate a host serves right now, and CA certificate lookups. It provides a subscription REST API at https://api.ctlogs.io authenticated with an X-API-Key header, an MCP server at https://mcp.ctlogs.io/mcp, and free single-purpose web tools. It comes from the same team as DomainKits.",
-     "score": 54.6,
-     "band": "strong",
-     "band_label": "Strong",
-     "facets": {
-      "discoverability": 75.0,
-      "contract_quality": 67.1,
-      "contract_governance": 22.0,
-      "operational_transparency": 33.3,
-      "developer_ergonomics": 36.6,
-      "access_clarity": 76.6
-     },
-     "scored_at": "2026-12-26",
-     "schema_version": "0.43.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 19.8,
-      "matched_via": "fallback"
-     },
-     "agent_score": 54.1,
-     "agent_band": "agent-native",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": "na",
-      "mcp_server": "documented",
-      "auth_clarity": "served",
-      "idempotency": "na",
-      "error_semantics": "verified",
-      "openapi_examples": false,
-      "rate_limit_signal": "documented",
-      "event_surface_described": false,
-      "agent_skills": "documented",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": "na",
-      "delegated_identity": "served",
-      "protected_resource_metadata": "verified",
-      "dynamic_client_registration": true,
-      "agentic_commerce": false,
-      "pagination_ratio": "paginated",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na",
-      "oss_license_coverage": "na",
-      "usage_api": "na",
-      "mcp_registry_listing": "hosted",
-      "model_metadata": "na",
-      "per_operation_cost_declared": "na",
-      "ratelimit_headers_declared": "na"
-     },
-     "rank": 689
     },
     {
      "name": "Enigma Analytics",

@@ -1,6 +1,6 @@
 {
- "total": 2902,
- "shown": 1000,
+ "total": 2901,
+ "shown": 999,
  "limit": 1000,
  "bands": [
   {
@@ -28851,8 +28851,8 @@
    "label": "Developing",
    "range": "39.4 – 54.3",
    "blurb": "Real signal across most facets with visible, nameable gaps.",
-   "count": 624,
-   "shown": 565,
+   "count": 623,
+   "shown": 564,
    "providers": [
     {
      "name": "Silverflow",
@@ -48006,70 +48006,6 @@
       "ratelimit_headers_declared": "na"
      },
      "rank": 726
-    },
-    {
-     "name": "XSI-AI",
-     "slug": "xsi-ai-com",
-     "description": "XSI-AI provides x402 trust, fraud, compliance and verification APIs for AI agents, paid via USDC on Base. It offers a catalogue of 1,617 routes covering 862 distinct products and 755 preset configurations, including career site job search, invoice pre‑flight, product feed validation, supplier payment screening, e‑invoice diagnostics, company verification, URL safety checks, VAT verification, domain RDAP lookup and more. All services are billed per call, with transparent pricing and no subscription required.",
-     "score": 47.5,
-     "band": "developing",
-     "band_label": "Developing",
-     "facets": {
-      "discoverability": 85.0,
-      "contract_quality": 60.7,
-      "contract_governance": 22.0,
-      "operational_transparency": 14.3,
-      "developer_ergonomics": 32.6,
-      "access_clarity": 61.7
-     },
-     "scored_at": "2026-12-26",
-     "schema_version": "0.43.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Payments",
-      "regime_id": "payments",
-      "score": 27.5,
-      "matched_via": "tags"
-     },
-     "agent_score": 50.9,
-     "agent_band": "agent-native",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": "documented",
-      "auth_clarity": "bearer",
-      "idempotency": "verified",
-      "error_semantics": "verified",
-      "openapi_examples": "verified",
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": true,
-      "consent_identity": "signal",
-      "agent_card": "conformant",
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": "documented",
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": true,
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na",
-      "oss_license_coverage": "na",
-      "usage_api": "na",
-      "mcp_registry_listing": "na",
-      "model_metadata": "na",
-      "per_operation_cost_declared": "full",
-      "ratelimit_headers_declared": "na"
-     },
-     "rank": 727
     },
     {
      "name": "Finnhub",

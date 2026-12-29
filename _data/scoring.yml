@@ -1,7 +1,4 @@
-# Mirrored from api-search/signals/_data/scoring.yml by build-sections.py — do not edit here.
-# GENERATED — mirrored from signals/_data/scoring.yml by build.py (_mirror_rubric).
-# Do not edit here; edit the source and rebuild. Rendered by /rating/ and the
-# per-provider rating popover.
+# Mirrored from api-search/signals/_data/scoring.yml by build-listing.py — do not edit here.
 # Kin Score — Scoring Rubric (the API Evangelist rating system, licensed by APIs.io)
 #
 # Per-artifact checks produce raw points. Points roll up into facet sub-scores
@@ -11,8 +8,8 @@
 # All weights and point values are tunable. Keep this file the single source
 # of truth for the rubric — code that scores providers should read from here.
 
-schema_version: 0.43.0
-last_updated: '2026-12-21'
+schema_version: 0.44.0
+last_updated: '2026-12-28'
 maintainer: kin@apievangelist.com
 
 # The public "what changed" note. The apis.io /rating/ page renders this rather than
@@ -22,19 +19,22 @@ maintainer: kin@apievangelist.com
 # checked against schema_version by test_rubric_record.py: a rubric cannot reach a
 # rebuild carrying the previous release's story.
 release_note:
-  version: 0.43.0
+  version: 0.44.0
   body: |
-    Three new checks, all additive (N/A where the provider ships nothing to judge). Agent Readiness gains
-    per_operation_cost_declared (roadmap#1238, slot 33) and ratelimit_headers_declared (roadmap#1239, slot
-    34), 2 points each, graded: a first-party OpenAPI that publishes a machine-readable cost per operation, or
-    the IETF RateLimit / RateLimit-Policy response headers (full) or only the earlier draft names (partial).
-    Vendor X-RateLimit-* does not earn the second; it is already credited by rate_limit_signal. The
-    open-source portfolio gains os_registry_release_agree (roadmap#1281, 6 points): the share of compared
-    packages whose latest registry version equals the repo's latest stable GitHub release, with a pair more
-    than one major apart set aside. Full-catalog snapshots of 0.42.1 and 0.43.0 (57,899 providers each): 420
-    providers earn the cost check (346 full, 74 partial) and 495 the header check (315 full, 180 partial);
-    no provider changes composite band, 49 composites move by at most 0.7, and 10 providers move up an
-    agent band (8 agent-aware to agent-ready, 2 agent-ready to agent-native). Band cuts unchanged.
+    Three corrections, each narrowing or fixing how an existing check reads the evidence. No new checks,
+    no weight or band changes. Machine-Readable Auth (roadmap#1354) now decides `bound` before `served`, so
+    a provider that serves a discovery document can still grade bound -- on the RESOURCE's evidence: a
+    mutualTLS / DPoP / HTTP-signature scheme in its contract, or RFC 9728 protected-resource metadata that
+    accepts or requires sender-constrained tokens. An authorization server advertising DPoP is not enough
+    (Keycloak, Okta, Auth0 and Entra publish it by default). Measured over the 13,362 providers graded
+    served: 163 move to bound, +0.6 to +0.8 agent readiness each, composite unchanged. Registration Without
+    a Human (roadmap#1340) also credits an open wallet sign-in -- a POST declaring `security: []` on an
+    /auth/ path with a wallet, web3, SIWE or SIWS segment -- as documented, because the agent's own keypair
+    is the account: 8 providers. Write classification (roadmap#1332): a POST that signs the CALLER up
+    (signup, register under auth/account/user/agent, and their verify/confirm steps) is no longer counted
+    as the API accepting writes, so a read-only API is not docked on create-or-update and idempotency for
+    its onboarding route: 13 providers, effective once the data step re-derives the upsert-surface stamps.
+    Band cuts unchanged.
 
 aliases:
   # 0.13 (roadmap#71) — the Examples family. A provider publishing a separate example
@@ -3786,6 +3786,15 @@ write_classification:
       read_only_flags: [x-read-only, x-readonly, x-readOnly]
       side_effect_none: [x-side-effect]
       read_only_hint_in: [x-mcp, x-annotations]
+    # 0.44.0 (roadmap#1332) -- a POST that signs the CALLER up is onboarding, not a write: it creates the
+    # caller's own account, never a resource of the API. engine/write_vocab.py is_onboarding_post().
+    onboarding:
+      signup_segments: [signup, sign-up, sign_up]
+      register_segments: [register, registration]
+      register_parents: [auth, account, accounts, user, users, agent, agents, me]
+      confirm_segments: [verify, confirm, activate, verification, confirmation, activation]
+      confirm_parents: [signup, sign-up, sign_up, register, registration, account, accounts, auth]
+      root_parent_rx: 'v\d+|api|public'
 
 agent_readiness:
   schema_version: '0.2'
