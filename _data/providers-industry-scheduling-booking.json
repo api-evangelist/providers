@@ -1,6 +1,6 @@
 {
- "total": 1072,
- "shown": 1000,
+ "total": 1071,
+ "shown": 999,
  "limit": 1000,
  "bands": [
   {
@@ -33819,8 +33819,8 @@
    "label": "Emerging",
    "range": "11.2 – 26.3",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 325,
-   "shown": 325,
+   "count": 324,
+   "shown": 324,
    "providers": [
     {
      "name": "DooDates",
@@ -53211,71 +53211,6 @@
       "ratelimit_headers_declared": "na"
      },
      "rank": 811
-    },
-    {
-     "name": "tryneverclosed-com",
-     "slug": "tryneverclosed-com",
-     "description": "Neverclosed provides a 24/7 AI receptionist that answers website visitors, books appointments, and texts leads in real time for service businesses. The platform integrates with popular CRMs, Zapier, and webhooks, offering live lead capture, conversation history, and priority support. Pricing is transparent on the site with no hidden fees, and the service includes a private owner dashboard for managing leads, chats, and bookings. Its AI engine can handle multiple languages, route inquiries, and provide instant responses, reducing missed opportunities and improving customer satisfaction. Neverclosed aims to streamline client acquisition for businesses without needing a human receptionist.",
-     "screenshot": "https://artifacts.apis.io/tryneverclosed-com/screenshots/tryneverclosed-com-2026-11-03T145152.png",
-     "score": 11.9,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 55.4,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 2.3,
-      "access_clarity": 34.0
-     },
-     "scored_at": "2026-12-26",
-     "schema_version": "0.43.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 9.0,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na",
-      "oss_license_coverage": "na",
-      "usage_api": "na",
-      "mcp_registry_listing": "na",
-      "model_metadata": "na",
-      "per_operation_cost_declared": "na",
-      "ratelimit_headers_declared": "na"
-     },
-     "rank": 812
     },
     {
      "name": "Bookmd",

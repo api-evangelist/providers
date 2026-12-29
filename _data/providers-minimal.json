@@ -1,12 +1,12 @@
 {
- "total": 26115,
+ "total": 26114,
  "bands": [
   {
    "band": "minimal",
    "label": "Minimal",
    "range": "0 – 11.1",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 26115,
+   "count": 26114,
    "providers": [
     {
      "name": "2NDNATURE",
@@ -81641,72 +81641,6 @@
       "ratelimit_headers_declared": "na"
      },
      "rank": 1223
-    },
-    {
-     "name": "Stimhaus",
-     "slug": "stimhaus-ai",
-     "url": "https://providers.apis.io/providers/stimhaus-ai/",
-     "type": "API Provider",
-     "description": "Stimhaus provides the Emma bubble, an AI‑powered conversational assistant that integrates with websites and WhatsApp to answer customer queries, handle bookings, and automate sales interactions in multiple languages. The service offers a free tier with up to 100 replies per month and paid plans for larger businesses, targeting retailers, restaurants, and service providers across Europe. It emphasizes privacy, no audio recordings, and seamless integration with platforms like Shopify, WordPress, and Wix.",
-     "score": 10.5,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 55.4,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 0.0,
-      "access_clarity": 27.7
-     },
-     "scored_at": "2026-12-26",
-     "schema_version": "0.43.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 11.0,
-      "matched_via": "fallback"
-     },
-     "agent_score": 5.6,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": "conformant",
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na",
-      "oss_license_coverage": "na",
-      "usage_api": "na",
-      "mcp_registry_listing": "na",
-      "model_metadata": "na",
-      "per_operation_cost_declared": "na",
-      "ratelimit_headers_declared": "na"
-     },
-     "rank": 1224
     },
     {
      "name": "StudioMotion",

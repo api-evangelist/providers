@@ -433330,13 +433330,6 @@
    "url": "https://providers.apis.io/providers/stilta/"
   },
   {
-   "description": "Stimhaus provides the Emma bubble, an AI‑powered conversational assistant that integrates with websites and WhatsApp to answer customer queries, handle bookings, and automate sales interactions in multiple languages. The service offers a free tier with up to 100 replies per month and paid plans for larger businesses, targeting retailers, restaurants, and service providers across Europe. It emphasizes privacy, no audio recordings, and seamless integration with platforms like Shopify, WordPress, and Wix.",
-   "name": "Stimhaus",
-   "slug": "stimhaus-ai",
-   "type": "API Provider",
-   "url": "https://providers.apis.io/providers/stimhaus-ai/"
-  },
-  {
    "description": "Stimulsoft provides a comprehensive suite of reporting and data analysis tools for developers across multiple platforms, including .NET, JavaScript, Blazor, PHP, Angular, and more. Their products enable creation of reports, dashboards, and forms with rich visualizations, supporting export to formats like PDF, Excel, HTML, and CSV. Stimulsoft serves a global customer base, offering cloud and on‑premise solutions, extensive documentation, and a free trial, positioning itself as a versatile reporting engine for enterprise and individual developers.",
    "name": "Stimulsoft",
    "slug": "stimulsoft-com",
@@ -467281,14 +467274,6 @@
    "slug": "trynearby",
    "type": "API Provider",
    "url": "https://providers.apis.io/providers/trynearby/"
-  },
-  {
-   "description": "Neverclosed provides a 24/7 AI receptionist that answers website visitors, books appointments, and texts leads in real time for service businesses. The platform integrates with popular CRMs, Zapier, and webhooks, offering live lead capture, conversation history, and priority support. Pricing is transparent on the site with no hidden fees, and the service includes a private owner dashboard for managing leads, chats, and bookings. Its AI engine can handle multiple languages, route inquiries, and provide instant responses, reducing missed opportunities and improving customer satisfaction. Neverclosed aims to streamline client acquisition for businesses without needing a human receptionist.",
-   "name": "tryneverclosed-com",
-   "screenshot": "https://artifacts.apis.io/tryneverclosed-com/screenshots/tryneverclosed-com-2026-11-03T145152.png",
-   "slug": "tryneverclosed-com",
-   "type": "API Provider",
-   "url": "https://providers.apis.io/providers/tryneverclosed-com/"
   },
   {
    "description": "Tryp.com is an all-in-one travel platform founded in 2020 in Odense, Denmark by six engineering students and now operated by Tryp.com LDA (NIF 518319776) from Lisbon, Portugal. It uses AI to scan flights, trains, buses, ferries, hotels and activities, builds multi-city and open-jaw itineraries, and organises bookings, automated check-in and 24/7 support in one web and mobile app for consumer travellers.",
