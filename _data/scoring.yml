@@ -8,8 +8,8 @@
 # All weights and point values are tunable. Keep this file the single source
 # of truth for the rubric — code that scores providers should read from here.
 
-schema_version: 0.44.0
-last_updated: '2026-12-28'
+schema_version: 0.44.1
+last_updated: '2026-12-29'
 maintainer: kin@apievangelist.com
 
 # The public "what changed" note. The apis.io /rating/ page renders this rather than
@@ -19,9 +19,14 @@ maintainer: kin@apievangelist.com
 # checked against schema_version by test_rubric_record.py: a rubric cannot reach a
 # rebuild carrying the previous release's story.
 release_note:
-  version: 0.44.0
+  version: 0.44.1
   body: |
-    Three corrections, each narrowing or fixing how an existing check reads the evidence. No new checks,
+    0.44.1 sorts the Agent Readiness checks into six named groups (roadmap#1375): Understand it, Act safely, Agent
+    tools, Get in without a person, Run and pay, Find it. No check, point, credit or band changes and no score
+    moves. The groups let a reader see which part of Agent Readiness a provider is strong on, and let Your
+    Priorities on APIs.io weigh them separately. It goes live together with 0.44.0, described next.
+
+    0.44.0: three corrections, each narrowing or fixing how an existing check reads the evidence. No new checks,
     no weight or band changes. Machine-Readable Auth (roadmap#1354) now decides `bound` before `served`, so
     a provider that serves a discovery document can still grade bound -- on the RESOURCE's evidence: a
     mutualTLS / DPoP / HTTP-signature scheme in its contract, or RFC 9728 protected-resource metadata that
@@ -3805,6 +3810,49 @@ agent_readiness:
     this API. Measures machine-readable contracts, agent-native access controls,
     and the operational signals (idempotency, stable errors, rate-limit state)
     an agent needs to act without a human papering over the gaps.
+  # 0.44.1 (roadmap#1375) -- SIX GROUPS. 34 checks and one number is too coarse to act on and too long to read. Every
+  # dimension sits in EXACTLY ONE group (test_agent_groups.py), and each group answers one question about an agent
+  # using the API. The groups move nothing: a provider's Agent Readiness is still earned / applicable points over all
+  # of them. They exist so a reader can weigh the parts (kin-score/priorities) and a page can show them.
+  # `strength` is what a search result says when a provider is strong on a group the reader raised.
+  groups:
+    - id: understand
+      label: Understand it
+      question: Can an agent read what the API does?
+      strength: easy for agents to understand
+      dimensions: [spec_presence, openapi_examples, event_surface_described, operation_distinctiveness, model_metadata, markdown_negotiation]
+    - id: act_safely
+      label: Act safely
+      question: Can an agent retry, undo and recover?
+      strength: safe for agents to retry and undo
+      dimensions: [agentic_access, idempotency, error_semantics, reversibility_documented, dry_run_mode]
+    - id: agent_tools
+      label: Agent tools
+      question: Is there something ready to plug in?
+      strength: ready-made tools for agents
+      dimensions: [mcp_server, cli, mcp_tool_quality, agent_skills, oss_agent_tooling, oss_license_coverage]
+    - id: onboard
+      label: Get in without a person
+      question: Can an agent sign up and authenticate by itself?
+      strength: agents can get access by themselves
+      dimensions: [auth_clarity, dynamic_client_registration, delegated_identity, protected_resource_metadata, consent_identity, unattended_agent_grants]
+    - id: run_and_pay
+      label: Run and pay
+      question: Can an agent manage limits and cost?
+      strength: clear limits and costs for agents
+      dimensions: [rate_limit_signal, pagination_ratio, agentic_commerce, usage_api, per_operation_cost_declared, ratelimit_headers_declared]
+    - id: find
+      label: Find it
+      question: Can an agent discover the API by itself?
+      strength: easy for agents to find
+      dimensions: [agent_card, well_known_catalog, onboarding_descriptor, dns_aid_index, mcp_registry_listing]
+  # WHEN A READER REQUIRES A CHECK. A provider meets it by earning at least `min_credit` of its points: a documented
+  # but unproven MCP server (0.4) counts, a file we derived for them or a plugin somebody else hosts (0.25) does not.
+  # `na` normally means "nothing to measure", which is not having it. For the checks in `na_is_met` it means a
+  # read-only API, which has nothing to retry or undo and so meets them.
+  must_have:
+    min_credit: 0.4
+    na_is_met: [idempotency, reversibility_documented, dry_run_mode]
   dimensions:
     - id: spec_presence
       label: Machine-Readable Contract
