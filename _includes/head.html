@@ -1,9 +1,21 @@
 <head>
     <meta charset="utf-8" />
 
+    {%- comment -%}
+      Provider pages carry `name` and no `title`, so Jekyll titled them from the file name:
+      "Govinfo - API Evangelist Providers". Searches name the provider's API ("govinfo api",
+      "arxiv api", "last.fm api") and Google ranked several narrower store pages instead, splitting
+      the query (govinfo api: 40.8K impressions across two store pages @8.2, 2026-12-30). Title the
+      hub for the search it answers. No API count: api_count disagrees with the store (govinfo 1 vs 5).
+    {%- endcomment -%}
+    {%- if page.layout == 'provider' and page.name -%}
+      {%- capture doc_title -%}{{ page.name }} API: All APIs, Endpoints & OpenAPI{%- endcapture -%}
+    {%- else -%}
+      {%- assign doc_title = page.title -%}
+    {%- endif -%}
     <!-- Title: avoid duplication when page.title == site.title -->
-    {% if page.title and page.title != site.title %}
-    <title>{{ page.title | escape }} - {{ site.title | escape }}</title>
+    {% if doc_title and doc_title != site.title %}
+    <title>{{ doc_title | escape }} - {{ site.title | escape }}</title>
     {% else %}
     <title>{{ site.title | escape }} - {{ site.description | escape }}</title>
     {% endif %}
@@ -44,14 +56,14 @@
       {% assign og_image_alt = page.name | append: ': Kin Score ' | append: page.score.composite | append: ' out of 100 (' | append: page.score.band | append: ')' %}
     {% else %}
       {% assign og_image = page.image | default: site.logo %}
-      {% assign og_image_alt = page.title | default: site.title %}
+      {% assign og_image_alt = doc_title | default: site.title %}
     {% endif %}
 
     <!-- Open Graph -->
     <meta property="og:url" content="{{ page.url | absolute_url }}">
     <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
-    {% if page.title and page.title != site.title %}
-    <meta property="og:title" content="{{ page.title | escape }}">
+    {% if doc_title and doc_title != site.title %}
+    <meta property="og:title" content="{{ doc_title | escape }}">
     {% else %}
     <meta property="og:title" content="{{ site.title | escape }}">
     {% endif %}
@@ -69,8 +81,8 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    {% if page.title and page.title != site.title %}
-    <meta name="twitter:title" content="{{ page.title | escape }}">
+    {% if doc_title and doc_title != site.title %}
+    <meta name="twitter:title" content="{{ doc_title | escape }}">
     {% else %}
     <meta name="twitter:title" content="{{ site.title | escape }}">
     {% endif %}
